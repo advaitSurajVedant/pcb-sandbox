@@ -25,11 +25,11 @@
    "note": "see-copper plan, fit test, laying check C and C2: NO-GO (6 of 24)"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The planner's room model is the part that failed, before the wire layer could be tested. On P8000's PA region (24 nets, 44 connections, designer copper of the other nets locked), seeing that copper moved the plan's overuse only 58 to 53 cells and the laying 16 to 18 of 44 connections (at most 6 of 24 nets fully laid, rule 12). The fit test shows why: the designer's own wires for the same 24 nets…",
  "created": "2026-10-30T06:47:46",
  "by": "lead",
  "cycle": "20261030-064422-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261030-064422-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-30T07:18:32",
+   "by": "lead",
+   "cycle": "20261030-071718-c1",
+   "what": "stopped: The planner's room model is the part that failed, before the wire layer could be tested. On P8000's PA region (24 nets, 44 connections, designer copper of the other nets locked), seeing that copper moved the plan's overuse only 58 to 53 cells and the laying 16 to 18 of 44 connections (at m…"
   }
- ]
+ ],
+ "ended": "2026-10-30T07:18:32"
 }

@@ -1,0 +1,47 @@
+{
+ "id": "E236",
+ "title": "Room model that fits the designer, and the layer on a feasible plan: calibrate the planner's capacity on P8000's PA region until the designer's own wires fit,…",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "E235 failed in the planner: its room model says the designer's own wires do not fit (105 of 993 edges overused). If the capacity per grid edge is computed from the real free span (pin areas exempt, lanes = free span / (width + clearance) per layer, via caps from real via size), the designer's copper fits, the plan becomes feasible, and guided.py lays 12 or more of the 24 nets. Laying from the designer's own paths as the plan says whether the layer can lay this region at all.",
+ "change": "router/e235_job.py (or a new router/e236_job.py), default off: (1) capacity calibration in the planner grid (pin-area exemption, per-layer lane count from free span over width+clearance, via cap from via diameter+clearance); (2) --fit reports overuse of the designer's 24-net copper on the calibrated grid; (3) lay-only arm K: plan with calibrated grid, lay with guided.py; (4) lay-only arm D: the designer's own paths of the 24 nets turned into the plan (cells/edges/layers they use), laid by guided.py.",
+ "check": "Step 1, lay-only, no Freerouting: fit overuse 105 of 993 -> 10 or fewer edges (1%); arm K plan overuse 0-5 and 12 of 24 nets fully laid; arm D nets laid. Reading: K >= 12 -> step 2 runs the 2 Router v40 routes (bar: P8000 opens below 18 of v40 alone and below 19.5 of E229 H); K < 12 and D >= 12 -> the planner is still the part, stop with lesson; D < 12 -> the layer (guided.py) is the part, stop with lesson naming its rejects.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E075 learned room per tile edge from Router v40's copper and judged it by planner verdicts across boards; this computes geometric room from the real free span on one region, judged by whether the designer's own copper fits and by laying. E088 tested lane pitch with the core's old layer; this splits planner from layer with the designer's paths as an oracle plan. E235 never gave the layer a feasible plan.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-30T07:18:43",
+ "by": "lead",
+ "cycle": "20261030-071718-c1",
+ "similar": [
+  {
+   "id": "E235",
+   "score": 0.35
+  },
+  {
+   "id": "E213",
+   "score": 0.29
+  },
+  {
+   "id": "E075",
+   "score": 0.28
+  }
+ ],
+ "tasks": [],
+ "target": "wires on P8000: 14 of 18 opens blocked by other nets' wires (v40 e14-c2); with the designer's copper locked and the PA bus plus 16 nets left empty Freerouting leaves 19.5 (E229 H), designer copper 8; our planner's room model rejects the designer's own wires (105 of 993 edges overused, E235) and laid at most 6 of 24 nets",
+ "history": [
+  {
+   "when": "2026-10-30T07:18:43",
+   "by": "lead",
+   "cycle": "20261030-071718-c1",
+   "what": "created"
+  }
+ ]
+}

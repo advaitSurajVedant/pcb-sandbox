@@ -4,8 +4,8 @@
  "when": "2026-10-29T12:48:00",
  "source": "to Claude, Oct 29 (pcb 8.5)",
  "status": "planned",
- "reading": "You ask four things. First, whether to rewrite the system in C or C++ because a board can take up to 10,000 seconds. Second, what a bundle is: wires that already start side by side should stay together, not wires from different places that wander and run parallel for a short stretch. Third, much more work before any wire is laid: which wires form a bundle and which layer each bundle takes, with karabas-nano as the model (long bundled stretches, mirrored pin orders). Fourth, think radically: perhaps a neural net that learns bundling with a clear score, or something simpler; then build the plan-first core as pcb 8.5 sets it, where a bundle may change layer as a group through a row of vias as often as it needs.",
- "plan": "Speed, answered: no C or C++; our own code is at most 6.6% of a board's time, the outside router (Freerouting) 80 to 97%. Plan-first core: every way of handing our bundles to the outside router has failed, locked (it cannot move them, the other nets are walled in) or movable (it rips them up and the board gets worse). The last test, on P8000's 8-wire bus, says why: with the designer's own copper in place, the bus costs about 8 missing connections from the path we pick, and about 11.5 more because the outside router re-lays the 16 nets around the bus worse than the designer did; layer changes cost nothing. Now (E235): our own planner lays the bus AND those 16 nets together, then the outside router finishes. If that leaves 14 or fewer missing (the outside router alone leaves 19.5, the designer 8), the core should lay whole crowded regions, not only bundles; if 19 or more, it cannot beat the outside router even in the easiest setting and the core changes form. First step this cycle: build it and check how many of the 24 nets our router lays legally.",
+ "reading": "Bundles are wires planned as one ribbon from adjacent pins to adjacent pins, changing layer together through rows of vias; plan them before laying any wire; speed was answered (no C/C++ port).",
+ "plan": "E235 stopped: the planner's room model rejects the designer's own wires on P8000. E236 calibrates that room model until the designer's copper fits, then lays from it and from the designer's paths to split planner from layer; first step this cycle.",
  "question": "",
  "experiments": [
   "E209",
@@ -22,7 +22,8 @@
   "E229",
   "E232",
   "E234",
-  "E235"
+  "E235",
+  "E236"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -200,6 +201,18 @@
    "by": "lead",
    "cycle": "20261030-064422-c1",
    "what": "read: Speed, answered: no C or C++; our own code is at most 6.6% of a board's time, the outside router (Freerouting) 80 to 97%. Plan-first core: every way of handing our bundles to the outside router has failed, locked (it cannot move them, the other nets are walled in) or movable (it rips them up…"
+  },
+  {
+   "when": "2026-10-30T07:18:43",
+   "by": "lead",
+   "cycle": "20261030-071718-c1",
+   "what": "experiment E236: Room model that fits the designer, and the layer on a feasible plan: calibrate the planner's capacity on P8000's PA region until the designer's own wires fit,…"
+  },
+  {
+   "when": "2026-10-30T07:19:25",
+   "by": "lead",
+   "cycle": "20261030-071718-c1",
+   "what": "read: E235 stopped: the planner's room model rejects the designer's own wires on P8000. E236 calibrates that room model until the designer's copper fits, then lays from it and from the designer's paths to split planner from layer; first step this cycle."
   }
  ]
 }
