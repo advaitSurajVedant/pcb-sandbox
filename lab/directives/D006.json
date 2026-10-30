@@ -5,7 +5,7 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "Before spending GPU time, think hard about the data and the training method, and learn from similar programs in other fields (AlphaChip and the like). Use enough data (a couple hundred boards at the very least); decide how to feed each board in (whole, in sections, in parts) and what information to remove or add; choose the training method; and build a score and a setting that reward the right thing.",
- "plan": "Three tests that gave the bundle plan the designer's own answers (each bundle's layer, its via-row spots, its whole path) did not lay more bundle wires, so no model of bundle paths is worth training (E215, E219, E220 stopped). The next data question comes from the main bet's failure: laying bundles first walls in the other wires. E221 counts, on the designers' boards with bundles (379 of 711), every place another wire crosses a bundle and who changes layer there. If a plain rule explains at least 9 in 10 crossings, the plan uses the rule; if not, those crossings are the labels for the next model, trained on part of the boards and checked against that rule on boards it never saw.",
+ "plan": "Three tests that handed the bundle plan the designer's own answers (layer, layer-change spots, whole path) did not help, so no model of those is trained. The count of where other wires cross bundles on 713 designers' boards (21684 crossings) found no plain rule for who changes layer there (best 61% of decided crossings). Experiment E224 learns it: each crossing is one example, cut from the board around it, with only facts our own boards also have (bundle width and layer, the wire's pin layers, distance to its pins, local crowding); split by board, judged against that rule on boards it never saw, with a model card. If it beats the rule by 10 points, it is tried inside the bundle re-lay after the route (E223) on karabas-nano and must keep more of the designer's side-by-side length than the re-lay without it. First step: after the re-lay pass is built and Aleste's pour stage is sped up.",
  "question": "",
  "experiments": [
   "E076",
@@ -51,7 +51,8 @@
   "E218",
   "E219",
   "E220",
-  "E221"
+  "E221",
+  "E224"
  ],
  "result": "",
  "owner_note": "",
@@ -487,6 +488,18 @@
    "by": "lead",
    "cycle": "20261029-184253-c1",
    "what": "read: Three tests that gave the bundle plan the designer's own answers (each bundle's layer, its via-row spots, its whole path) did not lay more bundle wires, so no model of bundle paths is worth training (E215, E219, E220 stopped). The next data question comes from the main bet's failure: laying b…"
+  },
+  {
+   "when": "2026-10-29T18:59:13",
+   "by": "lead",
+   "cycle": "20261029-185737-c1",
+   "what": "experiment E224: Who yields where a wire crosses a bundle, learned from designers: model vs the pin-layer rule on held-out boards, then used in the bundle re-lay"
+  },
+  {
+   "when": "2026-10-29T18:59:25",
+   "by": "lead",
+   "cycle": "20261029-185737-c1",
+   "what": "read: Three tests that handed the bundle plan the designer's own answers (layer, layer-change spots, whole path) did not help, so no model of those is trained. The count of where other wires cross bundles on 713 designers' boards (21684 crossings) found no plain rule for who changes layer there (be…"
   }
  ]
 }

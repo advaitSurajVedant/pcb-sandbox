@@ -555,6 +555,8 @@ def run(src, planf, dst, repf, lock=False, prm=None, layfn=None, layall=None):
     c = S.Ctx(src)
     ob = Obst(c)
     accepted, acc, vias_all = [], [], []
+    if os.environ.get("E223_VIAS") == "1":   # E223 (default off): vias already on the board are obstacles too (a routed board)
+        vias_all += [(S.mm(t.GetPosition()), t.GetNetname()) for t in c.b.GetTracks() if t.GetClass() == "PCB_VIA"]
     allw, allv, reps = [], [], []
     global NET2B
     first = [int(x) for x in os.environ.get("E217_FIRST", "").split(",") if x != ""]

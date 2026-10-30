@@ -19,11 +19,11 @@
    "note": "Crossing count on 713 designer boards: 21684 crossings, best plain rule 25% (61% decided-only) <90%; labels for learning. runs/builder/e221/read.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "No plain rule decides who changes layer where a single wire crosses a bundle: on 713 designer boards (381 with bundles, 21684 crossings, 11.9 per bundle) the single wire changes layer within 3 mm at 21%, the bundle 20%, both 21%, neither 38%; the best rule (pin on the other layer) is right on 25% of all and 61% of decided crossings, far below the 90% bar. On karabas-nano 36-46 of E216's 101-115 s…",
  "created": "2026-10-29T18:45:53",
  "by": "lead",
  "cycle": "20261029-184253-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261029-184253-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-29T18:58:59",
+   "by": "lead",
+   "cycle": "20261029-185737-c1",
+   "what": "stopped: No plain rule decides who changes layer where a single wire crosses a bundle: on 713 designer boards (381 with bundles, 21684 crossings, 11.9 per bundle) the single wire changes layer within 3 mm at 21%, the bundle 20%, both 21%, neither 38%; the best rule (pin on the other layer) is right…"
   }
- ]
+ ],
+ "ended": "2026-10-29T18:58:59"
 }

@@ -1,0 +1,47 @@
+{
+ "id": "E224",
+ "title": "Who yields where a wire crosses a bundle, learned from designers: model vs the pin-layer rule on held-out boards, then used in the bundle re-lay",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "Where a single wire crosses a bundle, which of the two changes layer depends on things our own boards have (bundle width and layer, the wire's pin layers at both ends, how far the crossing is from those pins, local wire density, room for vias); a small model learns it from the designers' 21684 crossings better than the best plain rule (pin on the other layer: 61% of decided crossings), and the bundle re-lay after the route keeps more bundle length when it lets the predicted side change layer.",
+ "change": "Step 1: re-cut E221's crossing labels with whole-net via positions (fix the 38% 'neither' of the 3 mm window), compute only features our own routed boards also have, train a small model (gradient boosting, or a small MLP on the GPU) with a split by board, compare with the pin-layer rule and the majority class on held-out boards; model card. Step 2: in E223's re-lay pass on karabas-nano, at each crossing of a re-laid ribbon with a fixed wire, the predicted side changes layer (ribbon via row, or rip and re-route the single wire); compare with the pass's default and with the rule.",
+ "check": "Step 1 GO if on held-out boards the model is right on >= 71% of decided crossings (rule 61% + 10) and beats the rule on all 4 classes' macro-F1; stop with the card if < 66%. Step 2 GO if on karabas-nano the re-lay with the model keeps more designer side-by-side length than the default pass and than the rule, with opens <= Router v40's 10 (e14) and 0 shorts.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E212 learned which bundle wires the finder should keep, E215/E219/E220 fed the designer's trunk layer, via spots and corridors to the bundle-first plan; this learns, per crossing of a wire with a bundle, which of the two yields, and uses it in the re-lay after Router v40's route (E223), not before it.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-29T18:59:13",
+ "by": "lead",
+ "cycle": "20261029-185737-c1",
+ "similar": [
+  {
+   "id": "E212",
+   "score": 0.49
+  },
+  {
+   "id": "E162",
+   "score": 0.46
+  },
+  {
+   "id": "E221",
+   "score": 0.46
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano, P8000_WDC_Emulator: 36-46 of E216's 101-115 signal opens on karabas-nano sit on the 60 nets that cross bundles (561 designer crossings); who changes layer at a crossing has no plain rule (best 25% of all, 61% of decided, of 21684 designer crossings); bundle score 0.483 (17288 of 35808 mm)",
+ "history": [
+  {
+   "when": "2026-10-29T18:59:13",
+   "by": "lead",
+   "cycle": "20261029-185737-c1",
+   "what": "created"
+  }
+ ]
+}

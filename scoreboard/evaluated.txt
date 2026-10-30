@@ -41,3 +41,5 @@ bus-vias@v1 bc36d50 no
 fr-keepout@v52 0aeea2d5 no
 fr-keepout-v41 e13 no
 fr-keepout-v54 e14 no
+fr-keepout@v57 e14 no
+fr-keepout@v58 e14 no
