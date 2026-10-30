@@ -23,10 +23,18 @@
    "cycle": "20261030-063820-c1",
    "by": "builder",
    "note": "e231 launching"
+  },
+  {
+   "when": "2026-10-30T07:21:10",
+   "cycle": "20261030-071718-c1",
+   "by": "builder",
+   "note": "read e231 results, register neck-walled-v1"
   }
  ],
- "status": "running",
- "versions": [],
+ "status": "scoring",
+ "versions": [
+  "neck-walled-v1"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -55,6 +63,12 @@
    "by": "lead",
    "cycle": "20261030-035818-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-30T07:21:10",
+   "by": "builder",
+   "cycle": "20261030-071718-c1",
+   "what": "version neck-walled-v1 registered"
   }
  ]
 }
