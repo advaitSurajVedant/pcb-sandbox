@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Accept test ignored the measure (E225 A2 6/41 kept, 2803<3082 mm) → measure in accept rule; 5+ own lay ways failed → designer-copper ceiling E227](plan_accept_test_ignored_measure_then_ceiling.md) — 10-29
 - [Arm NO-GO void: job ran tool w/o its enabling flags (E225 A: no --room/--fr-s, opens_after_core==after 41/41) → rg cmd vs argv, spell flags in bead](plan_arm_run_without_its_flags_void.md) — 10-29
 - [Learn bar set on old-label rule (E224 71% from 61%; re-cut rule 53%, MLP 64% = +11 still stopped) → bar = margin over baseline on same labels, same step](plan_learn_bar_on_old_label_baseline.md) — 10-29
 - [Bundles only ever tested on densest boards (karabas/P8000: walls before, no room after, E216/E223) → E225 same arms on v40-clean boards w/ room](plan_bundles_only_tested_on_densest_boards.md) — 10-29
