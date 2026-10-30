@@ -19,11 +19,11 @@
    "note": "write measuring script for bundle self-crossings"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Bundle self-crossings are not the general cause of our vias or opens. On the 10 unclean v40 boards, 108 bundles: our wires cross each other 1606 times, the designer's 1563 (needed 3x); only 96 of our 1081 bundle-net vias (9%, needed 40%) sit within 1 mm of such a crossing. Aleste (1358 vs 1444) and karabas-nano (177 vs 110) cross like the designer. The exception is P8000: 62 vs 0, 6 bundles with…",
  "created": "2026-10-30T04:17:27",
  "by": "lead",
  "cycle": "20261030-041517-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261030-041517-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-30T04:22:05",
+   "by": "lead",
+   "cycle": "20261030-042113-c1",
+   "what": "stopped: Bundle self-crossings are not the general cause of our vias or opens. On the 10 unclean v40 boards, 108 bundles: our wires cross each other 1606 times, the designer's 1563 (needed 3x); only 96 of our 1081 bundle-net vias (9%, needed 40%) sit within 1 mm of such a crossing. Aleste (1358 vs…"
   }
- ]
+ ],
+ "ended": "2026-10-30T04:22:05"
 }
