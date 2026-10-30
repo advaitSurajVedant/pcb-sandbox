@@ -25,11 +25,11 @@
    "note": "Footprint keep-outs of unlaid buses (flag off): DE sequence 15->11 of 44, S 11->7; NO-GO (<=20). Planner already charges full lanes; see runs/builder/e244/step2.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The plan itself is the part that fails, not the laying: the planned lanes of different buses are not legal against each other. On P8000's PA region (44 connections) DE (designer legs + our spines) has 7 bus pairs with planned lanes closer than width+clearance (173 segments), S (our legs) 2 pairs (6 segments); the planner charges planned lanes into its cell room map but never checks lanes of two b…",
  "created": "2026-10-30T12:03:24",
  "by": "lead",
  "cycle": "20261030-120146-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261030-120146-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-30T13:46:24",
+   "by": "lead",
+   "cycle": "20261030-134423-c1",
+   "what": "stopped: The plan itself is the part that fails, not the laying: the planned lanes of different buses are not legal against each other. On P8000's PA region (44 connections) DE (designer legs + our spines) has 7 bus pairs with planned lanes closer than width+clearance (173 segments), S (our legs) 2…"
   }
- ]
+ ],
+ "ended": "2026-10-30T13:46:24"
 }

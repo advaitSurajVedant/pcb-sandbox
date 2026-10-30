@@ -1,0 +1,47 @@
+{
+ "id": "E246",
+ "title": "Legal plan first: all buses' pin legs charged before any spine, planned lanes of every bus pair checked at width+clearance and conflicting buses re-planned unt…",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Buses block each other in sequence because the plan is not legal as a whole (DE 7 bus pairs, 173 lane segments within width+clearance; legs never charged against other buses' spines): if every bus's legs are obstacles from the start and conflicting buses are re-planned until 0 lane conflicts, the sequence keeps most of the 34 each bus lays alone, and the E244 keep-outs stop costing room",
+ "change": "Part A (measure, plan only): split E244's tight segments by kind: leg-leg (both given), leg-spine (one bus's leg vs another's planned spine), spine-spine. Part B behind a flag default off in router/core/spine.py: (1) stamp every bus's legs (designer's in DE, ours in S) as exact obstacles before planning any spine; (2) after all spines are planned, check every pair of buses' planned lanes at width+clearance; re-plan the later bus of each conflicting pair with the other's lanes as hard obstacles (history cost on conflicting cells), up to 5 rounds; (3) lay in sequence with and without PCB_E244_FOOT=1. Leg-leg conflicts are not re-planned (given copper): count them.",
+ "check": "Part A table decides nothing alone. GO if, with plan conflicts between buses at 0 (leg-leg excepted), DE in SEQUENCE lays 28 or more of 44 AND S 14 or more, with 0 new clearance/track_width/short DRC on the region. NO-GO if plan conflicts reach 0 and DE in sequence still lays 20 or fewer (then the plan's legality is not the cause). If conflicts can't reach 0 in 5 rounds, report buses left with no legal plan (room) and stop.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E240 made a bus's laid lanes obstacles for the next (after laying) and E244 made unlaid buses' planned lanes keep-outs at laying, both with a plan that was never checked as a whole. Here the plan itself is checked pair by pair before laying and conflicting buses are re-planned (negotiated, history cost) until it is legal; legs are charged before the first spine.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-30T13:46:44",
+ "by": "lead",
+ "cycle": "20261030-134423-c1",
+ "similar": [
+  {
+   "id": "E243",
+   "score": 0.52
+  },
+  {
+   "id": "E244",
+   "score": 0.45
+  },
+  {
+   "id": "E239",
+   "score": 0.41
+  }
+ ],
+ "tasks": [],
+ "target": "wires on P8000: 14 of 18 opens blocked by other nets' wires (v40 e14-c2); PA region (44 connections): designer legs + our spines lay 34 alone, 15 in sequence; planned lanes of different buses within width+clearance: DE 7 pairs (173 segments), S 2 pairs (6); keep-outs at laying cut DE 15 to 11 (E244); bundle score 0.483 all boards",
+ "history": [
+  {
+   "when": "2026-10-30T13:46:44",
+   "by": "lead",
+   "cycle": "20261030-134423-c1",
+   "what": "created"
+  }
+ ]
+}

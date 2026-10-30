@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 29 (pcb 8.5)",
  "status": "planned",
  "reading": "Bundles are wires planned as one ribbon from adjacent pins to adjacent pins, kept together, changing layer together through rows of vias; plan them before laying any wire; speed was answered (no C/C++ port).",
- "plan": "Our planned buses on P8000's crowded bus region lay 34 of 44 connections when each is laid on its own (with the designer's pin legs) but only 15 when laid one after another: they block each other. Next (E244): find how (two planned buses crossing on one layer, sharing the same room, or a laid wire leaving its plan), then fix only that; for crossings, the later bus changes layer as a group through a row of vias. Pass: 28 of 44 in sequence with the designer's legs, 14 with ours, no new rule errors. Our own pin legs (16 of 44 even alone) come after.",
+ "plan": "Our planned buses on P8000's crowded bus region lay 34 of 44 connections when each is laid on its own (with the designer's pin legs) but only 15 one after another. The last test found why: the plan is never checked as a whole, so the lanes of two buses sit closer than the rules allow (7 pairs of buses), and reserving room for later buses while laying made it worse (15 to 11). Next (E246, its first step follows the Aleste job's build): put every bus's pin legs on the map before any bus is planned, check every pair of planned buses against each other, and re-plan the ones that clash until the whole plan is legal, then lay them. Pass: 28 of 44 one after another, no new rule errors.",
  "question": "",
  "experiments": [
   "E209",
@@ -30,7 +30,8 @@
   "E240",
   "E241",
   "E243",
-  "E244"
+  "E244",
+  "E246"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -292,6 +293,18 @@
    "by": "lead",
    "cycle": "20261030-120146-c1",
    "what": "read: Our planned buses on P8000's crowded bus region lay 34 of 44 connections when each is laid on its own (with the designer's pin legs) but only 15 when laid one after another: they block each other. Next (E244): find how (two planned buses crossing on one layer, sharing the same room, or a laid…"
+  },
+  {
+   "when": "2026-10-30T13:46:44",
+   "by": "lead",
+   "cycle": "20261030-134423-c1",
+   "what": "experiment E246: Legal plan first: all buses' pin legs charged before any spine, planned lanes of every bus pair checked at width+clearance and conflicting buses re-planned unt…"
+  },
+  {
+   "when": "2026-10-30T13:47:39",
+   "by": "lead",
+   "cycle": "20261030-134423-c1",
+   "what": "read: Our planned buses on P8000's crowded bus region lay 34 of 44 connections when each is laid on its own (with the designer's pin legs) but only 15 one after another. The last test found why: the plan is never checked as a whole, so the lanes of two buses sit closer than the rules allow (7 pairs…"
   }
  ]
 }
