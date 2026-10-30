@@ -25,7 +25,8 @@
   "E235",
   "E236",
   "E237",
-  "E238"
+  "E238",
+  "E239"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -233,6 +234,12 @@
    "by": "lead",
    "cycle": "20261030-080859-c1",
    "what": "read: E237 found why our wire layer fails on the designer's own P8000 paths: the designer's bus runs at 0.5 mm pitch, and our wires at full class width plus class clearance need 0.508, so the lanes close (24 of 44 laid). Lowering clearance is not legal (85 DRC errors). E238 narrows each bus wire to…"
+  },
+  {
+   "when": "2026-10-30T09:03:15",
+   "by": "lead",
+   "cycle": "20261030-090159-c1",
+   "what": "experiment E239: Spine planner: the bundle planner outputs one exact centreline per bus with room for its lanes and via rows, and the ribbon layer lays along it"
   }
  ]
 }

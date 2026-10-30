@@ -1,0 +1,47 @@
+{
+ "id": "E239",
+ "title": "Spine planner: the bundle planner outputs one exact centreline per bus with room for its lanes and via rows, and the ribbon layer lays along it",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "E238: with an exact path the ribbon layer lays 39/44 legally; with our planner's cell chain it lays 12/44 because there is no exact lane to push a ribbon from. A planner that searches each bus's spine on a fine grid (exact corners) where a corridor n lanes wide at pitch 0.4602 fits, and changes layer through a via row where it must pass under other routes, gives the ribbon layer the same kind of input the designer's path did.",
+ "change": "router/core (plan.py or a new spine.py), behind a flag default off (E239_SPINE=1): per bus (wires sharing a bundle number, in pin order), A* on a fine grid (0.1-0.25 mm) over both layers for the centreline, cost = length + via-row cost, legal only where the room model (E236, fits designer copper) has n*0.4602 mm free across the spine at clearance 0.254; a layer change places all n vias as one row across the spine. Output the spine as exact points (dpts) with its via rows; then the E238 ribbon layer (PCB_CORE_NARROW=1 E238_RIBBON=1 E238_DIRECT=1, lay_two_pass) lays the lanes as offsets of it. Dedupe same-net vias at one point.",
+ "check": "Step 1: E237/E238 trace test on P8000's PA region with our own spines (arm S) vs E238 arm K (12/44) and arm D (39/44): SEQUENCE >= 30 of 44 AND kicad-cli DRC adds 0 clearance and 0 track_width errors over the input; report per bus the spine's distance to the designer's wire and its via rows. Step 2: SEQUENCE >= 36. Step 3 (only if step 2 passes): full P8000 route, core lays the PA region then Router v40 routes the rest, against v40's 18 opens (14 wires) and P8000's bundle score. NO-GO = step 1 arm S <= 18 of 44: the lesson names the spine part that fails per bus (no room, no via row fits, search limit).",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E238 tested the wire layer only, with the designer's path or E236's cell-chain plan as input. E059/E091 laid buses with older cores on coarse plans. Here the planner itself changes: an exact fine-grid spine with a width test for n lanes and via rows as part of the search, not a cell chain.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-30T09:03:15",
+ "by": "lead",
+ "cycle": "20261030-090159-c1",
+ "similar": [
+  {
+   "id": "E238",
+   "score": 0.31
+  },
+  {
+   "id": "E130",
+   "score": 0.3
+  },
+  {
+   "id": "E135",
+   "score": 0.3
+  }
+ ],
+ "tasks": [],
+ "target": "wires on P8000: 14 of 18 opens blocked by other nets' wires (v40 e14-c2); on the PA region our wire layer lays 39 of 44 on the designer's paths but 12 of 44 on our own plan (E238), whose path is a 2.5 mm cell chain with 0 layer changes, 3-12 mm off the designer's wire; bundle score 0.483 all boards",
+ "history": [
+  {
+   "when": "2026-10-30T09:03:15",
+   "by": "lead",
+   "cycle": "20261030-090159-c1",
+   "what": "created"
+  }
+ ]
+}
