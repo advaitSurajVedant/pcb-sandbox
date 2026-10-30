@@ -1,0 +1,125 @@
+"""E237 (default off): lay P8000's 44 PA connections along the designer's own paths, ALONE (each on the clean input) and in
+SEQUENCE (all, in bundle order), with guided.py unchanged; per fail: first blocked spot on the designer path, blocker class, the
+designer's real gap. Run with /usr/bin/python3 (pcbnew). usage: e237_trace.py <dir with plain_input + plan/plan.json>"""
+import json
+import math
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "router/core"))
+sys.path.insert(0, str(ROOT / "router/escape"))
+import guided as G  # noqa: E402
+import e197_stubs as S  # noqa: E402
+
+OUT = Path(sys.argv[1])
+PLAN = json.loads((OUT / "plan/plan.json").read_text())["bundles"]
+CLR_SCALE = float(sys.argv[2]) if len(sys.argv) > 2 else 1.0
+MM = S.MM
+DIAG = {}
+TAG = "" if CLR_SCALE == 1.0 else f"_clr{CLR_SCALE}"
+
+
+def first_block(c, bd, accepted):
+    """walk the designer's own path (legs, then vias) against the same legality checks guided.py ends with"""
+    net = bd["nets"][0]
+    nc = c.b.FindNet(net).GetNetCode()
+    pad = [p for p in c.pads if p.GetNetCode() == nc][0]
+    w = c.width_of(net)
+    pts = bd["dpts"]
+    for u, v in zip(pts, pts[1:]):
+        if (u[0], u[1]) == (v[0], v[1]):
+            if not G.via_ok(c, S.v(u[0], u[1]), accepted, nc):
+                return dict(at=[u[0], u[1]], what="via", gap=gap_for(c, lambda: G.via_ok(c, S.v(u[0], u[1]), accepted, nc)))
+            continue
+        ly = G.LAY[u[2]]
+        a, b = S.v(u[0], u[1]), S.v(v[0], v[1])
+        wn = G.why_not(c, pad, a, b, w, G.PYL[ly], accepted)
+        if wn:
+            return dict(at=[round(u[0], 2), round(u[1], 2)], what=wn.split(" ")[0], detail=wn, layer=ly,
+                        gap=gap_for(c, lambda: not G.why_not(c, pad, a, b, w, G.PYL[ly], accepted)))
+    return None
+
+
+def gap_for(c, ok):
+    """the largest clearance (mm) at which the designer's piece still passes: its real gap to that copper"""
+    keep = c.clr
+    try:
+        for k in range(0, 41):
+            c.clr = int(keep * (1 - k / 40))
+            if ok():
+                return round(c.clr / MM, 3)
+        return 0.0
+    finally:
+        c.clr = keep
+
+
+CAP = {}
+_astar = G.astar
+_bm = G.build_masks
+
+
+def _cap(mw, mvia, lane, s, g, slay, glay, nx, ny, b, v, k):
+    r = _astar(mw, mvia, lane, s, g, slay, glay, nx, ny, b, v, k)
+    CAP["last"] = (mw, nx, ny, s, g, G.H, r[0] is None)
+    return r
+
+
+def _bmc(ob, x0, y0, nx, ny, *a):
+    CAP["org"] = (x0, y0)
+    return _bm(ob, x0, y0, nx, ny, *a)
+
+
+G.astar = _cap
+G.build_masks = _bmc
+
+
+def mask_walk(bd):
+    """designer path sampled every 0.05 mm against the last search's mask: how much is masked, the first masked spot"""
+    mw, nx, ny, s, g, H, failed = CAP["last"]
+    x0, y0 = CAP["org"]
+    tot = bad = 0
+    first = None
+    for u, v in zip(bd["dpts"], bd["dpts"][1:]):
+        if (u[0], u[1]) == (v[0], v[1]):
+            continue
+        m = max(int(math.dist(u[:2], v[:2]) / 0.05), 1)
+        for q in range(m + 1):
+            x, y = u[0] + (v[0] - u[0]) * q / m, u[1] + (v[1] - u[1]) * q / m
+            i, j = int(round((x - x0) / H)), int(round((y - y0) / H))
+            if 0 <= i < nx and 0 <= j < ny:
+                tot += 1
+                if mw[u[2]][i * ny + j]:
+                    bad += 1
+                    if first is None:
+                        first = [round(x, 2), round(y, 2), G.LAY[u[2]]]
+    return dict(samples=tot, masked=bad, first=first, h=H)
+
+
+def make_layfn(mode, store):
+    def fn(c, ob, bd, accepted, acc, vias_all, grid, prm):
+        if CLR_SCALE != 1.0 and CAP.get("scaled") != id(c):
+            c.clr = int(c.clr * CLR_SCALE)
+            CAP["scaled"] = id(c)
+        if mode == "alone":
+            w, v, r = G.lay_bundle(c, ob, bd, [], [], [], grid, prm)
+            fb = first_block(c, bd, [])
+        else:
+            w, v, r = G.lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, prm)
+            fb = first_block(c, bd, accepted) if r["laid"] == 0 else None
+        store.append(dict(net=bd["nets"][0], bundle=bd.get("bundle"), laid=r["laid"], fails=r["fails"], designer_block=fb,
+                          dlen=round(sum(math.dist(a[:2], b[:2]) for a, b in zip(bd["dpts"], bd["dpts"][1:])), 1),
+                          len=r["len_mm"], vias=r["vias"], h_used=r.get("h_used"), wide=r.get("wide"),
+                          mask=mask_walk(bd) if (r["laid"] == 0 and "org" in CAP and "last" in CAP) else None))
+        return w, v, r
+    return fn
+
+
+res = json.loads((OUT / f"trace{TAG}.json").read_text()) if (OUT / f"trace{TAG}.json").exists() else {}
+for mode in (sys.argv[3].split(",") if len(sys.argv) > 3 else ["alone", "sequence"]):
+    st = []
+    G.run(str(OUT / "plain_input.kicad_pcb"), str(OUT / "plan/plan.json"), str(OUT / f"{mode}{TAG}.kicad_pcb"),
+          str(OUT / f"{mode}{TAG}_report.json"), True, None, make_layfn(mode, st))
+    res[mode] = st
+    print(mode, sum(x["laid"] for x in st), "of", len(st), flush=True)
+    (OUT / f"trace{TAG}.json").write_text(json.dumps(res, indent=1))

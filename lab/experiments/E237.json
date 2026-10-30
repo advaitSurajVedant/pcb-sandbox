@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E107 measured via walls inside the old finisher's search on whole boards; E192/E115 rip up blockers. None lays the designer's own paths one connection at a time with the main bet's layer to split geometry mismatch from order.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-30T07:36:40",
+   "cycle": "20261030-073232-c1",
+   "by": "builder",
+   "note": "trace designer paths alone and in sequence"
+  },
+  {
+   "when": "2026-10-30T08:07:50",
+   "cycle": "20261030-073232-c1",
+   "by": "builder",
+   "note": "ALONE 24/44 (clr 0.254), 36 (0.2), 42 (0.15); SEQUENCE 20/27/28. Geometry mismatch: guided.py clearance 0.254 vs designer gap ~0.24, board min 0.15; then own earlier wires (lane order) cap sequence at 28. runs/builder/e237/result.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
