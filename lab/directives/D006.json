@@ -5,7 +5,7 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "Before spending GPU time, think hard about the data and the training method, and learn from similar programs in other fields (AlphaChip and the like). Use enough data (a couple hundred boards at the very least); decide how to feed each board in (whole, in sections, in parts) and what information to remove or add; choose the training method; and build a score and a setting that reward the right thing.",
- "plan": "Three tests that handed the bundle plan the designer's own answers (layer, layer-change spots, whole path) did not help, so no model of those is trained. The count of where other wires cross bundles on 713 designers' boards (21684 crossings) found no plain rule for who changes layer there (best 61% of decided crossings). Experiment E224 learns it: each crossing is one example, cut from the board around it, with only facts our own boards also have (bundle width and layer, the wire's pin layers, distance to its pins, local crowding); split by board, judged against that rule on boards it never saw, with a model card. If it beats the rule by 10 points, it is tried inside the bundle re-lay after the route (E223) on karabas-nano and must keep more of the designer's side-by-side length than the re-lay without it. First step: after the re-lay pass is built and Aleste's pour stage is sped up.",
+ "plan": "The crossing model (E224) learned from 713 designers' boards who changes layer where a wire crosses a bundle: 64% right on boards it never saw, 11 points over the plain rule but under its 66% stop line, and it memorised the training boards; stopped. Next, like AlphaChip's value net, the model learns from our own routes instead of copying the designer: E226 tries each bundle alone on up to 120 training boards (route, lay the bundle, keep it only if the board stays as good) and learns which bundles can be laid without walling other wires in; judged against plain rules on held-out boards. First step: right after the bundle test on roomy boards (E225 step 1), whose result decides which way to lay them.",
  "question": "",
  "experiments": [
   "E076",
@@ -52,7 +52,8 @@
   "E219",
   "E220",
   "E221",
-  "E224"
+  "E224",
+  "E226"
  ],
  "result": "",
  "owner_note": "",
@@ -500,6 +501,18 @@
    "by": "lead",
    "cycle": "20261029-185737-c1",
    "what": "read: Three tests that handed the bundle plan the designer's own answers (layer, layer-change spots, whole path) did not help, so no model of those is trained. The count of where other wires cross bundles on 713 designers' boards (21684 crossings) found no plain rule for who changes layer there (be…"
+  },
+  {
+   "when": "2026-10-29T21:56:19",
+   "by": "lead",
+   "cycle": "20261029-215328-c1",
+   "what": "experiment E226: Which bundles to lay: a value model learned from our own keep-or-restore outcomes, against plain rules, on boards it did not train on"
+  },
+  {
+   "when": "2026-10-29T21:56:33",
+   "by": "lead",
+   "cycle": "20261029-215328-c1",
+   "what": "read: The crossing model (E224) learned from 713 designers' boards who changes layer where a wire crosses a bundle: 64% right on boards it never saw, 11 points over the plain rule but under its 66% stop line, and it memorised the training boards; stopped. Next, like AlphaChip's value net, the model…"
   }
  ]
 }

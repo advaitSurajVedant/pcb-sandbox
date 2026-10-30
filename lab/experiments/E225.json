@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E216 (before) and E223 (after) ran only on karabas-nano and P8000, the densest boards, where ribbons cross 11-18 nets; this runs the same two arms on the boards v40 already finishes, where there is room, and judges them by bundle score with every board kept clean.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-29T21:58:51",
+   "cycle": "20261029-215328-c1",
+   "by": "builder",
+   "note": "step 1: list clean boards with bundles, run arm F and arm A"
+  },
+  {
+   "when": "2026-10-29T22:16:22",
+   "cycle": "20261029-215328-c1",
+   "by": "builder",
+   "note": "step 1 done (informational): 7 clean boards with bundles; arm A keeps all clean, 2 of 41 bundles accepted, kept mm -1.0%; arm F kept mm +10.6% but 3 boards left open (srambo, 74Logic F pending, needs gpu-run next step); share kept 5%. NO-GO. runs/builder/e225/step1.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

@@ -1,0 +1,47 @@
+{
+ "id": "E226",
+ "title": "Which bundles to lay: a value model learned from our own keep-or-restore outcomes, against plain rules, on boards it did not train on",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "Whether one bundle can be laid as a ribbon without raising the board's open connections depends on facts known before the route (its width and length, the room along its cheapest ribbon path on each layer, how many other nets' pin-to-pin lines that path crosses, pin crowding and free start cells at its ends); a small model trained on per-bundle keep-or-restore outcomes of our own routes picks the bundles to lay better than plain rules (lay all; lay those whose path crosses at most k other nets).",
+ "change": "Step 1 (after E225 step 1; uses whichever of its arms kept more bundles): pilot on 5 boards to time one accept-or-restore test per bundle, then a data job on up to 120 training-pool boards (never dev-v2 or the hidden test) with >= 2 designer bundles that Router v40 routes in under 10 min: route with v40, then try each bundle alone with the arm and keep or restore it; label per bundle = kept (opens not up, DRC not up) or restored, plus the change in opens by cause and in side-by-side mm; features computed before the route. Step 2: train (gradient boosting or a small torch MLP, split by board), compare with the plain rules on E225's dev-v2 boards (held out); model card. Step 3: lay the model's picks on the held-out boards and measure.",
+ "check": "Step 1 GO if >= 300 bundles are labelled and each outcome is >= 20% of them; stop if E225's step 1 kept < 10% or > 90% of the bundles it tried (then a plain rule, lay none or lay all, already decides). Step 2 GO if on held-out boards the model's picks beat the best plain rule by >= 10 points of keep precision at the same recall, the rule's numbers computed on the same labels in the same step; stop if < 5 points. Step 3 GO if laying the model's picks keeps every chosen board clean and keeps more side-by-side mm than the best rule's picks.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E212 and E224 learned from the designers' boards (which wires the bundle finder keeps; who yields at a crossing) and E120 learned which legal path to keep for one net; this learns, per bundle, from our own routes whether laying it keeps the board's open connections and DRC: a label that measures the board, for the choice the core makes (which bundles to lay), on boards with room, as the Direction's value net over the core's choices.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-29T21:56:19",
+ "by": "lead",
+ "cycle": "20261029-215328-c1",
+ "similar": [
+  {
+   "id": "E224",
+   "score": 0.46
+  },
+  {
+   "id": "E212",
+   "score": 0.45
+  },
+  {
+   "id": "E225",
+   "score": 0.43
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano, P8000 and the dev-v2 boards with designer bundles: laying every bundle first walls other nets in (E216 ALL: karabas-nano 122-127 opens vs Router v40's 22); re-laid after the route only 2 of 21 karabas bundles keep (E223); over dev-v2 we keep 17288 of the designers' 35808 mm side by side (bundle score 0.483), vias in rows 171 vs 394",
+ "history": [
+  {
+   "when": "2026-10-29T21:56:19",
+   "by": "lead",
+   "cycle": "20261029-215328-c1",
+   "what": "created"
+  }
+ ]
+}

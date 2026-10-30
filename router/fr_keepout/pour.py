@@ -77,13 +77,13 @@ def accept(before: tuple, after: tuple) -> bool:
     return len(after[0]) < len(before[0]) and after[1] <= before[1] and after[2] <= before[2]
 
 
-BATCH = 10 # E222: pours tried per refill + DRC; E222_OFF=1 -> one refill + DRC per pour (old path)
+BATCH = 10 # E222: pours tried per refill + DRC; E222_ON=1 -> batched refill (default: one refill + DRC per pour)
 
 
 def power_pour(out, input_board, deadline: float, clock=time.monotonic) -> dict:
-    if os.environ.get("E222_OFF") == "1":
-        return power_pour_single(out, input_board, deadline, clock)
-    return power_pour_batched(out, input_board, deadline, clock)
+    if os.environ.get("E222_ON") == "1":
+        return power_pour_batched(out, input_board, deadline, clock)
+    return power_pour_single(out, input_board, deadline, clock)
 
 
 def power_pour_batched(out, input_board, deadline: float, clock=time.monotonic) -> dict:
