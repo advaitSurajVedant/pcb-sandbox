@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E075 learned room per tile edge from Router v40's copper and judged it by planner verdicts across boards; this computes geometric room from the real free span on one region, judged by whether the designer's own copper fits and by laying. E088 tested lane pitch with the core's old layer; this splits planner from layer with the designer's paths as an oracle plan. E235 never gave the layer a feasible plan.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-30T07:24:37",
+   "cycle": "20261030-072229-c1",
+   "by": "builder",
+   "note": "read E235 job, calibrate capacity"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
