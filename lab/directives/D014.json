@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 29 (pcb 8.5)",
  "status": "planned",
  "reading": "You ask four things. First, whether to rewrite the system in C or C++ because a board can take up to 10,000 seconds. Second, what a bundle is: wires that already start side by side should stay together, not wires from different places that wander and run parallel for a short stretch. Third, much more work before any wire is laid: which wires form a bundle and which layer each bundle takes, with karabas-nano as the model (long bundled stretches, mirrored pin orders). Fourth, think radically: perhaps a neural net that learns bundling with a clear score, or something simpler; then build the plan-first core as pcb 8.5 sets it, where a bundle may change layer as a group through a row of vias as often as it needs.",
- "plan": "Speed, answered: no C or C++; our own code is at most 6.6% of a board's time, Freerouting (the outside router) 80 to 97%. Plan-first core: every way we have laid bundles so far fails. On the dense boards, laid before the route they wall the other nets in (karabas-nano 122-127 open against 22); re-laid after it they find no room. On the 7 roomy boards Router v40 already finishes (E225, stopped), laid before the route they kept 11% more of the designers' length but cost 3 boards their clean state; re-laid after it they kept 6 of 41 bundles and lost length elsewhere (2803 mm against 3082). Now (E227): a ceiling test that skips our plan entirely. We put the designer's own bundle wires on karabas-nano and P8000, fixed, and let Router v40 route only the other wires. If it finishes about as well as today, the hand-off works and the core's job is to lay bundles where the designer would. If it walls the board in as our bundles did, the hand-off itself must change (for example the single wires first). The learned part (E226, which bundles to lay) was stopped before it began, because it had no laying method that gains length to learn from.",
+ "plan": "Speed, answered: no C or C++; our own code is at most 6.6% of a board's time, the outside router (Freerouting) 80 to 97%. Plan-first core: every way of handing our bundles to the outside router has failed, locked (it cannot move them, the other nets are walled in) or movable (it rips them up and the board gets worse). The last test, on P8000's 8-wire bus, says why: with the designer's own copper in place, the bus costs about 8 missing connections from the path we pick, and about 11.5 more because the outside router re-lays the 16 nets around the bus worse than the designer did; layer changes cost nothing. Now (E235): our own planner lays the bus AND those 16 nets together, then the outside router finishes. If that leaves 14 or fewer missing (the outside router alone leaves 19.5, the designer 8), the core should lay whole crowded regions, not only bundles; if 19 or more, it cannot beat the outside router even in the easiest setting and the core changes form. First step this cycle: build it and check how many of the 24 nets our router lays legally.",
  "question": "",
  "experiments": [
   "E209",
@@ -20,7 +20,9 @@
   "E225",
   "E227",
   "E229",
-  "E232"
+  "E232",
+  "E234",
+  "E235"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -180,6 +182,24 @@
    "by": "lead",
    "cycle": "20261030-041517-c1",
    "what": "experiment E232: Do our bundles cross themselves where the designer's don't? Count, per bundle, our wires' crossings with each other against the designer's"
+  },
+  {
+   "when": "2026-10-30T06:46:58",
+   "by": "lead",
+   "cycle": "20261030-064422-c1",
+   "what": "experiment E234: Movable bundles: our core's ribbons handed to Freerouting as ordinary wires it may push or rip, not locked copper"
+  },
+  {
+   "when": "2026-10-30T06:47:46",
+   "by": "lead",
+   "cycle": "20261030-064422-c1",
+   "what": "experiment E235: Own router lays the whole crowded region: the PA bus and the 16 nets it pushes out, planned and laid together, before Freerouting finishes"
+  },
+  {
+   "when": "2026-10-30T06:48:29",
+   "by": "lead",
+   "cycle": "20261030-064422-c1",
+   "what": "read: Speed, answered: no C or C++; our own code is at most 6.6% of a board's time, the outside router (Freerouting) 80 to 97%. Plan-first core: every way of handing our bundles to the outside router has failed, locked (it cannot move them, the other nets are walled in) or movable (it rips them up…"
   }
  ]
 }

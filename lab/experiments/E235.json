@@ -1,0 +1,54 @@
+{
+ "id": "E235",
+ "title": "Own router lays the whole crowded region: the PA bus and the 16 nets it pushes out, planned and laid together, before Freerouting finishes",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "E229 says the region around the PA bus is lost twice: our bus path costs about 8 opens and Freerouting re-laying the 24 nets around locked copper costs about 11.5. If our own planner negotiates all 24 nets at once (the bus as one ribbon in pin order, the 16 singles around it) and lays them, fewer are walled in than when Freerouting lays them one by one, and the plan-first core can own crowded regions instead of handing them over.",
+ "change": "New default-off job router/e235_job.py: build the E229 H board (router/e229_job.py: designer copper locked, PA bus and its 16 pushed-out nets removed), run router/core/plan.py's negotiated plan on those 24 nets only (PA as one bundle), lay them with router/core/ribbons.py and router/core/guided.py, then Router v40 unchanged finishes; 2 routes, PCB_STAGES=1, autopsy per route.",
+ "check": "Opens on P8000, mean of 2 routes, against E229 H 19.5 (Freerouting lays the 24) and designer 8. GO: 14 or fewer, no shorts. NO-GO: 19 or more. Between: MIXED. The lesson also gives how many of the 24 our router laid before Freerouting, and the opens among the 24 against among the rest.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E202/E216/E225 laid only bundles and left every single net to Freerouting; E074 laid a coarse traffic plan. Here our planner and layer (router/core/plan.py negotiation, ribbons.py, guided.py) lay the bundle AND the single nets around it in one region, in the setting where E229 measured Freerouting's own loss (11.5 opens).",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-30T06:49:45",
+   "cycle": "20261030-064422-c1",
+   "by": "builder",
+   "note": "write e235 job, check laying of 24 nets"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-30T06:47:46",
+ "by": "lead",
+ "cycle": "20261030-064422-c1",
+ "similar": [
+  {
+   "id": "E234",
+   "score": 0.37
+  },
+  {
+   "id": "E086",
+   "score": 0.29
+  },
+  {
+   "id": "E223",
+   "score": 0.29
+  }
+ ],
+ "tasks": [],
+ "target": "wires on P8000: with the designer's copper locked and the PA bus plus the 16 nets it pushes out left empty (E229 H), Freerouting lays those 24 nets and leaves 19.5 opens (13-14 wire-blocked, 6 free) where the designer's copper leaves 8 and Router v40 alone 18; our PA path with Freerouting laying the 16 leaves 27.5",
+ "history": [
+  {
+   "when": "2026-10-30T06:47:46",
+   "by": "lead",
+   "cycle": "20261030-064422-c1",
+   "what": "created"
+  }
+ ]
+}
