@@ -7,7 +7,7 @@
  "hypothesis": "The plan (which wires form a bundle, its layer and via rows) is right but laying it first leaves no room for the nets that cross it. Applied after v40's full route, one bundle at a time (rip up that bundle's nets, lay them as the planned ribbon, re-route what the ribbon displaced with Freerouting while the rest stays fixed, keep only if the board's opens do not rise), it raises the bundle score without costing connections.",
  "change": "A post-route pass (default off, one new script under router/): input = a finished v40 e14 board; for each of the core's planned bundles, largest first: rip up the bundle's nets, lay the ribbon with the core (E214 trunk mode, --c1 rescue, --sv 1), re-route the bundle's unlaid connections and any net the ribbon cut with a short Freerouting run on the rest fixed, autopsy; accept if opens <= before and no new DRC, else restore. Log per bundle: laid, accepted, opens before/after, bundle mm before/after.",
  "check": "On karabas-nano and P8000 from one v40 e14 board each: bundle score (tools/autopsy.py bundles) after the pass vs the same board before; opens <= before, shorts 0, no new DRC. GO if karabas's bundle score rises by at least 0.10 (absolute) or at least 5 of its 21 bundles are accepted, with P8000 not worse. Else the lesson names the part that fails: the ribbon cannot be laid in routed copper (laid count), or it is laid but displaces nets that cannot re-route (rejected count and their causes).",
- "budget": 4,
+ "budget": 5,
  "why_budget": "step 1 build the pass and smoke one karabas bundle, launch the job for both boards; step 2 read and autopsy; step 3 fix the part that fails; step 4 read the fix",
  "why_new": "E066 moved bundles to close opens; E092/E201 handed partial buses to the router before routing; E216 fixed bundle copper first. This keeps v40's whole route and re-lays the plan's bundles after it, one at a time with an accept-or-restore test, so it cannot end with more opens than v40.",
  "bugfix": "",
@@ -61,6 +61,12 @@
    "by": "lead",
    "cycle": "20261029-185030-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-29T20:10:27",
+   "by": "lead",
+   "cycle": "20261029-200920-c1",
+   "what": "budget +1: Step 1 was logged twice (a start note and a done note), so the record shows 3 of 4 while 2 builder steps ran. Step 2 named the failing part: the room cut takes 5-64 other nets off a free-board ribbon path and Freerouting cannot re-route them (karabas 2 of 21 accepted, P8000 4 of 13). Ste…"
   }
  ]
 }
