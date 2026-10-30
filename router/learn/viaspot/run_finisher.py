@@ -33,8 +33,10 @@ def fr_log(work):
     return {"passes_done": len(passes), "unrouted_after_pass": passes, "wrote_result": wrote}
 
 
-def run_one(board, arm, fr_s, out):
+def run_one(board, arm, fr_s, out, scope=False, dry=False):
     from router.learn.viaspot import finisher as F
+    F.SCOPE = scope
+    F.DRY = dry
     F.NO_RIP = True
     F.PRUNE = True
     bid = NAMES[board]
@@ -49,17 +51,18 @@ def run_one(board, arm, fr_s, out):
     return info
 
 
-def run_plan(board, out, jobs):
+def run_plan(board, out, jobs, scope=False, dry=False):
     if os.getloadavg()[0] >= 24:
         sys.exit("load >= 24: not launching")
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     procs = []
-    for arm, s in PLAN[board][:max(1, min(jobs, 4))]:
+    arms = [x for x in PLAN[board] if not (scope and x[1] != 989)] if scope else PLAN[board]
+    for arm, s in arms[:max(1, min(jobs, 4))]:
         tag = "%s-%s-%d" % (board, arm, s)
         w = out / tag
         procs.append((arm, s, w, subprocess.Popen(
-            [sys.executable, __file__, "--board", board, "--arm", arm, "--fr-seconds", str(s), "--out", str(w)],
+            [sys.executable, __file__, "--board", board, "--arm", arm, "--fr-seconds", str(s), "--out", str(w)] + (["--scope"] if scope else []) + (["--dry"] if dry else []),
             stdout=open(out / (tag + ".out"), "w"), stderr=subprocess.STDOUT)))
     rows = []
     for arm, s, w, p in procs:
@@ -88,11 +91,13 @@ def main():
     ap.add_argument("--out", default="runs/builder/e245/run")
     ap.add_argument("--plan", default="")
     ap.add_argument("--jobs", type=int, default=4)
+    ap.add_argument("--scope", action="store_true", help="E249: hand Freerouting only the open connections")
+    ap.add_argument("--dry", action="store_true", help="E249: build the DSN and count, no route")
     a = ap.parse_args()
     if a.plan:
-        run_plan(a.plan, a.out, a.jobs)
+        run_plan(a.plan, a.out, a.jobs, a.scope, a.dry)
     else:
-        print(json.dumps(run_one(a.board, a.arm, a.fr_seconds, a.out), default=str)[:1500])
+        print(json.dumps(run_one(a.board, a.arm, a.fr_seconds, a.out, a.scope, a.dry), default=str)[:1500])
 
 
 if __name__ == "__main__":

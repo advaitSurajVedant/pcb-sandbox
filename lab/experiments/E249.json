@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E242 and E245 stripped whole via nets, so on Aleste Freerouting re-routed hundreds of connections; this keeps every routed wire and hands over only the open connections.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-30T15:03:52",
+   "cycle": "20261030-150032-c1",
+   "by": "builder",
+   "note": "make finisher hand Freerouting only open connections; dry-run count on Aleste"
+  },
+  {
+   "when": "2026-10-30T15:11:40",
+   "cycle": "20261030-150032-c1",
+   "by": "builder",
+   "note": "scope: nets without opens lose ratsnest in DSN (copper fixed). Aleste dry M/R/N: 170 connections (autopsy list; score says 165), 133 nets, same per arm; Freerouting start items 843 -> 385. PSLab M scoped routed: kept, 14->7 via opens = E242's 7, 0 new DRC."
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
