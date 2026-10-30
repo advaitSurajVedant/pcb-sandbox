@@ -43,11 +43,11 @@
    "note": "Step 3 done: ribbon path searched on the routed board with a per-cell crossing cost (RP.Field.costed, E223_CROSS), cap 8, FR max(120s,15s/net). karabas 2/21 accepted, P8000 board unchanged (opens 18). Cost cuts crossings (23->16) but min stays 11-18 over the cap; no path at all for ~half the bundle…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The re-lay after the route is the part that fails on dense boards: even with a price per crossed net, most ribbon paths cross 11-18 other nets (over the cap of 8 on 13 of karabas-nano's 21 bundles and 7 of P8000's 13), and where the cap held (3-8 nets) Freerouting left 5-6 more opens than before (karabas bundle 3: 10 to 16). Kept 2 of 21 on karabas (the same 2 as step 2; side-by-side mm 1008 to 9…",
  "created": "2026-10-29T18:52:52",
  "by": "lead",
  "cycle": "20261029-185030-c1",
@@ -79,6 +79,13 @@
    "by": "lead",
    "cycle": "20261029-200920-c1",
    "what": "budget +1: Step 1 was logged twice (a start note and a done note), so the record shows 3 of 4 while 2 builder steps ran. Step 2 named the failing part: the room cut takes 5-64 other nets off a free-board ribbon path and Freerouting cannot re-route them (karabas 2 of 21 accepted, P8000 4 of 13). Ste…"
+  },
+  {
+   "when": "2026-10-29T21:47:50",
+   "by": "lead",
+   "cycle": "20261029-214512-c1",
+   "what": "stopped: The re-lay after the route is the part that fails on dense boards: even with a price per crossed net, most ribbon paths cross 11-18 other nets (over the cap of 8 on 13 of karabas-nano's 21 bundles and 7 of P8000's 13), and where the cap held (3-8 nets) Freerouting left 5-6 more opens than…"
   }
- ]
+ ],
+ "ended": "2026-10-29T21:47:50"
 }

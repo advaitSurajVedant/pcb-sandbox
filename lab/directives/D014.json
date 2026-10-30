@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 29 (pcb 8.5)",
  "status": "planned",
  "reading": "You ask four things. First, whether to rewrite the system in C or C++ because a board can take up to 10,000 seconds. Second, what a bundle is: wires that already start side by side should stay together, not wires from different places that wander and run parallel for a short stretch. Third, much more work before any wire is laid: which wires form a bundle and which layer each bundle takes, with karabas-nano as the model (long bundled stretches, mirrored pin orders). Fourth, think radically: perhaps a neural net that learns bundling with a clear score, or something simpler; then build the plan-first core as pcb 8.5 sets it, where a bundle may change layer as a group through a row of vias as often as it needs.",
- "plan": "Speed, answered: no C or C++; our own code is at most 6.6% of a board's time, Freerouting (the outside router) 80 to 97%. The slow copper-pour stage on Aleste is now 2 to 4 times faster when switched on (682 to 471 s), but it runs after Freerouting, so the saved time cannot help routing; it stays optional because one board (PSLab) lost a pour with it. Plan-first core: laying the bundles first walled the other nets in (karabas-nano 122 to 127 open against 22), so bundles are now laid after Router v40's whole route, one ribbon at a time, kept only if no connection is lost (E223). Its second try kept 2 of karabas-nano's 21 bundles: it cut 5 to 64 other nets to make room and Freerouting could not put them back. Third try, next builder step: the ribbon's path is searched on the routed board with a price for each net it crosses, cutting at most 3 to 8 nets. Then a small model learns from 713 designers' boards who gives way where a wire crosses a bundle (E224) and sets those prices.",
+ "plan": "Speed, answered: no C or C++; our own code is at most 6.6% of a board's time, Freerouting (the outside router) 80 to 97%. Plan-first core: on the two densest boards (karabas-nano, P8000) bundles fail both ways: laid before the route they wall the other nets in (karabas 122-127 open against 22); re-laid after the route, even the cheapest ribbon path crosses 11-18 other nets, and Freerouting cannot put them back (2 of 21 kept). Next (E225): run both ways on the boards Router v40 already finishes, where there is room, and keep a board's bundles only if it stays clean; judged by how much of the designers' side-by-side length we keep. Beside it, a small model learns from 713 designers' boards who gives way where a wire crosses a bundle (E224); if it beats the plain rule, it sets the crossing prices.",
  "question": "",
  "experiments": [
   "E209",
@@ -16,7 +16,8 @@
   "E214",
   "E216",
   "E222",
-  "E223"
+  "E223",
+  "E225"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -134,6 +135,18 @@
    "by": "lead",
    "cycle": "20261029-203913-c1",
    "what": "read: Speed, answered: no C or C++; our own code is at most 6.6% of a board's time, Freerouting (the outside router) 80 to 97%. The slow copper-pour stage on Aleste is now 2 to 4 times faster when switched on (682 to 471 s), but it runs after Freerouting, so the saved time cannot help routing; it s…"
+  },
+  {
+   "when": "2026-10-29T21:47:59",
+   "by": "lead",
+   "cycle": "20261029-214512-c1",
+   "what": "experiment E225: Bundles where there is room: the bundle plan laid before the route, and the re-lay after it, on the dev-v2 boards Router v40 already finishes clean"
+  },
+  {
+   "when": "2026-10-29T21:48:15",
+   "by": "lead",
+   "cycle": "20261029-214512-c1",
+   "what": "read: Speed, answered: no C or C++; our own code is at most 6.6% of a board's time, Freerouting (the outside router) 80 to 97%. Plan-first core: on the two densest boards (karabas-nano, P8000) bundles fail both ways: laid before the route they wall the other nets in (karabas 122-127 open against 22…"
   }
  ]
 }
