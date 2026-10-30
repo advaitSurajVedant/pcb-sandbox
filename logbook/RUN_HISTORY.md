@@ -595,3 +595,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-29 10:39 | referee | ok | 18 | 32/3.0k (521.4k) | 0 | 0 | 8210d411 | The v57 and v58 scoring job is running, and I've deferred the task to 01:30Z on 2026-10-3… |
 | | logbook | | | | | | 4383e418 | run history and failures updated |
 
+job-wait e229s-20261030-043413 23
