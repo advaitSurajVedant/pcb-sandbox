@@ -7,7 +7,7 @@
  "hypothesis": "The 25-open gap between our core's bundle copper and the designer's on P8000 sits in a few bundles and one part of how the core lays them (layer, path through pin fields, via count or rows, length); swapping one bundle at a time names it, and fixing that part closes most of the gap.",
  "change": "Step 1: a tool that builds P8000 inputs with the designer's bundle copper fixed (E227 FIX) except bundle i, which takes our core's copper from E216 ALL (runs/builder/e216/p_ALL_0); copy DRC per swap (clashes of our bundle with the designer's others count as a finding); a static per-bundle table, ours vs designer (layer per wire, length ratio, vias and vias in rows, other-net pads within 0.5 mm of the ribbon, other nets' straight lines crossed); one gpu-run job (--jobs 4) of the 13 swaps, PCB_STAGES=1, table of opens and causes per swap. Step 2: change the core's laying in the part the top-cost bundles share (default off, one flag). Step 3: full route P8000 and karabas-nano with the changed core's copper fixed (E216 ALL mode), 2 runs each. Step 4: read, autopsy, bundle score.",
  "check": "Step 1 names the part: the swaps of at most 4 bundles carry at least 60% of the 25-open gap (opens over 8) and the static table shows one difference they share. GO: P8000 with the changed core's copper at most 13 opens (v40 18) in both runs and karabas-nano at most 78 (half the gap from 122 to 34), DRC no worse than E216 ALL. NO-GO: no 4 bundles carry 60% of the gap (the loss is spread over the plan), or P8000 stays at 25 or more after the change.",
- "budget": 4,
+ "budget": 5,
  "why_budget": "",
  "why_new": "E086 compared an older bundle core with the designer's buses on whole boards and E220 steered the plan by the designer's corridors inside the plan; this is the first test where the designer's copper beats v40 (P8000 8 vs 18), and it swaps single bundles in a full route to price each of our bundles in opens.",
  "bugfix": "",
@@ -55,6 +55,12 @@
    "by": "lead",
    "cycle": "20261030-015359-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-30T02:03:37",
+   "by": "lead",
+   "cycle": "20261030-020145-c1",
+   "what": "budget +1: step 1 was logged twice by the builder (start and end note, one real step), so 2 of 4 showed after 1 step; +1 so the launch, the read and the fix fit"
   }
  ]
 }
