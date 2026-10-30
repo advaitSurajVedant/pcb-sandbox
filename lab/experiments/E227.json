@@ -31,11 +31,11 @@
    "note": "launch dense-board hand-off job"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The hand-off works on P8000 and fails on karabas-nano at layer changes. With the designer's own bundle copper (13 bundles, 57 wires, 809 tracks, 11 vias) fixed, Router v40's stages left 8 opens on P8000 (unfixed 7) against v40 alone 18 and our core's bundles 32-34 (E216): wire-blocked opens fell from 14 to 1, so our core's laying, not the order, costs P8000 about 25 opens. On karabas-nano (21 bun…",
  "created": "2026-10-29T23:01:03",
  "by": "lead",
  "cycle": "20261029-225800-c1",
@@ -67,6 +67,13 @@
    "by": "lead",
    "cycle": "20261029-235535-c1",
    "what": "budget +1: The builder logged step 1 twice (start and done notes), so 2/2 shows with only the build done; the launch of the dense-board job is the real step 2."
+  },
+  {
+   "when": "2026-10-30T01:55:41",
+   "by": "lead",
+   "cycle": "20261030-015359-c1",
+   "what": "stopped: The hand-off works on P8000 and fails on karabas-nano at layer changes. With the designer's own bundle copper (13 bundles, 57 wires, 809 tracks, 11 vias) fixed, Router v40's stages left 8 opens on P8000 (unfixed 7) against v40 alone 18 and our core's bundles 32-34 (E216): wire-blocked open…"
   }
- ]
+ ],
+ "ended": "2026-10-30T01:55:41"
 }
