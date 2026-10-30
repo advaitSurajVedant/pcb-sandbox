@@ -14,3 +14,6 @@ so KiCad checks width only against the board minimum).
 **How to apply:** when a designer-copper oracle fails by a hair, spec narrower wires (min(class, pitch - clearance) >= board
 min) at the class clearance plus an exact distance check, with "0 new clearance and track_width DRC errors" in the bar
 (E238). Related: [[plan-layer-fails-designer-paths-trace-test]].
+Outcome E238 s1: ALONE 24 -> 40/44 legal (mask margin -0.75 cell; exact test must see the input's own tracks or 6 clearance
+errors), but SEQUENCE fell 20 -> 13: a fix that helps each wire alone can hurt laying in sequence. Spec both arms in every
+lay-layer bar, and a per-fail "who refused it" table before the next change.

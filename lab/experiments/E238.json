@@ -17,6 +17,12 @@
    "cycle": "20261030-080859-c1",
    "by": "builder",
    "note": "Step 1: narrow bus wires to lane pitch at legal clearance, rerun E237 trace test"
+  },
+  {
+   "when": "2026-10-30T08:28:52",
+   "cycle": "20261030-082549-c1",
+   "by": "builder",
+   "note": "Step 2: lane order and fail causes for SEQUENCE"
   }
  ],
  "status": "running",
