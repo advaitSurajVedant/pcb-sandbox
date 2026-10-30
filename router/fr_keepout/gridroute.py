@@ -9,6 +9,7 @@ vias; zones are left to the refill). Writes <out> and prints one JSON line {ok, 
 import heapq
 import json
 import math
+import os
 import sys
 import time
 
@@ -32,11 +33,21 @@ class _V:
         return pcbnew.VECTOR2I(int(x), int(y))
 
 
+_DISKS: dict = {}
+
+
 def _stamp(blk, cx, cy, r_cells):
     h, w = blk.shape
     r = int(math.ceil(r_cells))
     y0, y1, x0, x1 = max(0, cy - r), min(h, cy + r + 1), max(0, cx - r), min(w, cx + r + 1)
     if y0 >= y1 or x0 >= x1:
+        return
+    if os.environ.get("GRID_FAST"):   # E210: the disk of this radius is built once, then cut to the board
+        dk = _DISKS.get(r_cells)
+        if dk is None:
+            g = np.arange(-r, r + 1)
+            dk = _DISKS[r_cells] = (g[:, None] ** 2 + g[None, :] ** 2) <= r_cells ** 2
+        blk[y0:y1, x0:x1] |= dk[y0 - (cy - r):y1 - (cy - r), x0 - (cx - r):x1 - (cx - r)]
         return
     yy, xx = np.ogrid[y0:y1, x0:x1]
     blk[y0:y1, x0:x1] |= ((yy - cy) ** 2 + (xx - cx) ** 2) <= r_cells ** 2
@@ -74,6 +85,104 @@ FINE_MARGIN_MM = 12.0
 FINE_CELLS = 1_500_000
 
 
+def _search_fast(blk, vblk, start, goal, W, H, nl, gx0, gx1, gy0, gy1, t0, budget):
+    """The same A* as in main() (same neighbour order, costs, heap keys, so the same path), on flat lists with a
+    blocked 1-cell border; returns (found key, {node: parent} along the path, expanded) in main()'s key space."""
+    Wp, Hp = W + 2, H + 2
+    capp = Wp * Hp
+    cap = W * H
+
+    def pad(a, val):
+        p = np.full((Hp, Wp), val, bool)
+        p[1:-1, 1:-1] = a
+        return p.ravel().tolist()
+
+    bl = [pad(b, True) for b in blk]
+    vb = pad(vblk, True)
+    gl = [pad(g, False) for g in goal]
+    best = [1e18] * (nl * capp)
+    par = {}
+    heap = []
+    push, pop = heapq.heappush, heapq.heappop
+    for i in range(nl):
+        for y, x in zip(*np.nonzero(start[i])):
+            x, y = int(x), int(y)
+            k = i * capp + (y + 1) * Wp + x + 1
+            best[k] = 0.0
+            dx = max(gx0 - x, 0, x - gx1)
+            dy = max(gy0 - y, 0, y - gy1)
+            push(heap, (max(dx, dy) + 0.414 * min(dx, dy), 0.0, k))
+    offs = [(1, 1.0), (-1, 1.0), (Wp, 1.0), (-Wp, 1.0), (Wp + 1, 1.414), (1 - Wp, 1.414), (Wp - 1, 1.414), (-Wp - 1, 1.414)]
+    found, expanded = None, 0
+    while heap:
+        f, g, k = pop(heap)
+        if g > best[k]:
+            continue
+        i, r = divmod(k, capp)
+        if gl[i][r]:
+            found = k
+            break
+        expanded += 1
+        if expanded % 2000 == 0 and time.monotonic() - t0 > budget:
+            break
+        b = bl[i]
+        base = i * capp
+        y, x = divmod(r, Wp)
+        x -= 1
+        y -= 1
+        for d, cost in offs:
+            if b[r + d]:
+                continue
+            if cost > 1.0:   # diagonal: both orthogonal neighbours must be free (same test as the dx/dy one)
+                if d == Wp + 1:
+                    o1, o2 = 1, Wp
+                elif d == 1 - Wp:
+                    o1, o2 = 1, -Wp
+                elif d == Wp - 1:
+                    o1, o2 = -1, Wp
+                else:
+                    o1, o2 = -1, -Wp
+                if b[r + o1] or b[r + o2]:
+                    continue
+            k2 = base + r + d
+            g2 = g + cost
+            if g2 < best[k2]:
+                best[k2] = g2
+                par[k2] = k
+                r2 = r + d
+                ny, nx = divmod(r2, Wp)
+                nx -= 1
+                ny -= 1
+                dx = max(gx0 - nx, 0, nx - gx1)
+                dy = max(gy0 - ny, 0, ny - gy1)
+                push(heap, (g2 + (max(dx, dy) + 0.414 * min(dx, dy)), g2, k2))
+        if not vb[r]:
+            dx = max(gx0 - x, 0, x - gx1)
+            dy = max(gy0 - y, 0, y - gy1)
+            h = max(dx, dy) + 0.414 * min(dx, dy)
+            for j in range(nl):
+                if j != i and not bl[j][r]:
+                    k2 = j * capp + r
+                    g2 = g + VIA_COST
+                    if g2 < best[k2]:
+                        best[k2] = g2
+                        par[k2] = k
+                        push(heap, (g2 + h, g2, k2))
+
+    def orig(k):
+        i, r = divmod(k, capp)
+        yy, xx = divmod(r, Wp)
+        return i * cap + (yy - 1) * W + (xx - 1)
+
+    if found is None:
+        return None, {}, expanded
+    parent, k = {}, found
+    while k in par:
+        parent[orig(k)] = orig(par[k])
+        k = par[k]
+    return orig(found), parent, expanded
+
+
 def main():
     t0 = time.monotonic()
     src, dst, netname, ua, ub = sys.argv[1:6]
@@ -87,6 +196,7 @@ def main():
     w, c, e = int(min_w * MM), int(clr * MM), int(edge * MM)
     c_in = c
     board = pcbnew.LoadBoard(src)
+    _ph = {"load": round(time.monotonic() - t0, 2)}
     ds = board.GetDesignSettings()
     try:  # the DRC clearance is the netclass one, often larger than the board minimum
         ns = ds.m_NetSettings
@@ -181,6 +291,7 @@ def main():
         return {x.m_Uuid.AsString(): x for x in got}
 
     ca, cb = comp(A), comp(B)
+    _ph["pre_obst"] = round(time.monotonic() - t0, 2)
     # obstacles
     for it in items.values():
         if it.GetNetCode() == netcode:
@@ -200,6 +311,22 @@ def main():
                 _capsule(vblk, s.x, s.y, en.x, en.y, ox, oy, pitch, it.GetWidth() / 2 + c + via_d / 2 + slack)
         else:  # pad
             bx = it.GetBoundingBox()
+            if os.environ.get("GRID_FAST"):   # E210: one HitTest sweep per pad and clearance, applied to every layer it is on
+                ls = it.GetLayerSet()
+                on = [i for i, l in enumerate(layers) if ls.Contains(l)]
+                if not on:
+                    continue
+                for extra, tgt in ((w / 2, [blk[i] for i in on]), (via_d / 2, [vblk])):
+                    acc = int(c + extra + slack)
+                    cx0, cy0 = (bx.GetX() - acc - ox) // pitch, (bx.GetY() - acc - oy) // pitch
+                    cx1, cy1 = (bx.GetRight() + acc - ox) // pitch + 1, (bx.GetBottom() + acc - oy) // pitch + 1
+                    ya, yb, xa, xb = max(0, cy0), min(H, cy1 + 1), max(0, cx0), min(W, cx1 + 1)
+                    for yy in range(ya, yb):
+                        for xx in range(xa, xb):
+                            if not all(a[yy, xx] for a in tgt) and it.HitTest(_V(ox + xx * pitch, oy + yy * pitch), acc):
+                                for a in tgt:
+                                    a[yy, xx] = True
+                continue
             for i, l in enumerate(layers):
                 if not it.GetLayerSet().Contains(l):
                     continue
@@ -290,6 +417,7 @@ def main():
                             for xx in range(max(0, cx0), min(W, cx1 + 1)):
                                 if not arr[yy, xx] and it.HitTest(_V(ox + xx * pitch, oy + yy * pitch), acc):
                                     arr[yy, xx] = True
+    _ph["post_pads_tracks"] = round(time.monotonic() - t0, 2)
     # edge keepout
     for d in board.GetDrawings():
         if d.GetLayer() != pcbnew.Edge_Cuts:
@@ -340,6 +468,7 @@ def main():
                         cx0, cy0 = int((bx.GetX() - reach - ox) // pitch), int((bx.GetY() - reach - oy) // pitch)
                         cx1, cy1 = int((bx.GetRight() + reach - ox) // pitch) + 1, int((bx.GetBottom() + reach - oy) // pitch) + 1
                         arr[max(0, cy0):min(H, cy1 + 1), max(0, cx0):min(W, cx1 + 1)] = True
+    _ph["post_edge_fp"] = round(time.monotonic() - t0, 2)
     # start / goal
     def paint(target, comp_items):
         for it in comp_items.values():
@@ -366,6 +495,7 @@ def main():
         blk[i][start[i] | goal[i]] = False
     if not legal:  # v30: with grid-legal a via at a start cell still keeps the other nets' clearance
         vblk[np.any(start, axis=0)] = False
+    _ph["pre_astar"] = round(time.monotonic() - t0, 2)
     # A*
     cap = W * H
     blk_l = [b.ravel().tolist() for b in blk]
@@ -382,16 +512,21 @@ def main():
         dy = max(gy0 - y, 0, y - gy1)
         return max(dx, dy) + 0.414 * min(dx, dy)
 
-    best = {}
-    parent = {}
-    heap = []
-    for i in range(nl):
-        for y, x in zip(*np.nonzero(start[i])):
-            k = i * cap + y * W + x
-            best[k] = 0.0
-            heapq.heappush(heap, (hfun(x, y), 0.0, k))
+    if os.environ.get("GRID_FAST"):   # E210: same search, flat lists + a blocked border (no bounds checks, no dict)
+        found, parent, expanded = _search_fast(blk, vblk, start, goal, W, H, nl, int(gx0), int(gx1), int(gy0), int(gy1),
+                                               t0, budget)
+        heap = []
+    else:
+        best = {}
+        parent = {}
+        heap = []
+        for i in range(nl):
+            for y, x in zip(*np.nonzero(start[i])):
+                k = i * cap + y * W + x
+                best[k] = 0.0
+                heapq.heappush(heap, (hfun(x, y), 0.0, k))
+        found, expanded = None, 0
     nbr = [(1, 0, 1.0), (-1, 0, 1.0), (0, 1, 1.0), (0, -1, 1.0), (1, 1, 1.414), (1, -1, 1.414), (-1, 1, 1.414), (-1, -1, 1.414)]
-    found, expanded = None, 0
     while heap:
         f, g, k = heapq.heappop(heap)
         if g > best.get(k, 1e18):
@@ -424,6 +559,9 @@ def main():
                         best[k2] = g2
                         parent[k2] = k
                         heapq.heappush(heap, (g2 + hfun(x, y), g2, k2))
+    _ph["post_astar"] = round(time.monotonic() - t0, 2)
+    if os.environ.get("GRID_TIMING"):
+        print(json.dumps(_ph), file=sys.stderr)
     if found is None:
         print(json.dumps({"ok": False, "error": "no path", "expanded": expanded, "grid": [W, H, pitch / MM]}))
         return
@@ -481,4 +619,11 @@ def main():
                       "s": round(time.monotonic() - t0, 1)}))
 
 
-main()
+if os.environ.get("GRID_PROF"):   # E210: top functions by own time to stderr
+    import cProfile
+    import pstats
+    _pr = cProfile.Profile()
+    _pr.runcall(main)
+    pstats.Stats(_pr, stream=sys.stderr).sort_stats("tottime").print_stats(6)
+else:
+    main()

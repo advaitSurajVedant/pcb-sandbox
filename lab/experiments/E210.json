@@ -41,6 +41,12 @@
    "cycle": "20261029-162700-c1",
    "by": "builder",
    "note": "read fast loop vs v40 e14 refs; slow stages table"
+  },
+  {
+   "when": "2026-10-29T16:57:20",
+   "cycle": "20261029-165348-c1",
+   "by": "builder",
+   "note": "speed up fallback grid A* inner loop, flat arrays, env flag"
   }
  ],
  "status": "running",
