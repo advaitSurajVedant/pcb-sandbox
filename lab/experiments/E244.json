@@ -17,6 +17,12 @@
    "cycle": "20261030-122928-c1",
    "by": "builder",
    "note": "Part A: 19 lost conns classed WANDER 10 (mostly designer legs), SHARE 8, CROSS 0; no fix built, see runs/builder/e244/step1.md"
+  },
+  {
+   "when": "2026-10-30T13:43:07",
+   "cycle": "20261030-133039-c1",
+   "by": "builder",
+   "note": "Footprint keep-outs of unlaid buses (flag off): DE sequence 15->11 of 44, S 11->7; NO-GO (<=20). Planner already charges full lanes; see runs/builder/e244/step2.md"
   }
  ],
  "status": "running",
