@@ -15,7 +15,7 @@ if O.exists():
 O.mkdir(parents=True)
 for f in src.glob("plain_input.*"):
     shutil.copy(f, O)
-env = dict(os.environ, E241_MODE=arm, PCB_E248="1")
+env = dict(os.environ, E241_MODE=arm, PCB_E248="1", E248_ROUNDS=os.environ.get("E248_ROUNDS", "0"))
 t = time.time()
 try:
     r = subprocess.run(["/usr/bin/python3", str(R / "router/core/spine.py"), str(O), str(R / "runs/builder/e238x/plan/plan.json")],

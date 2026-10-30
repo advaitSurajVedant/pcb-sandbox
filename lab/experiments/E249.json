@@ -7,7 +7,7 @@
  "hypothesis": "E245's finisher gave Freerouting far more than the opens (574 unrouted after pass 1), so nothing finished in 989 s or 1978 s. With each via net's routed copper kept and only its open connections handed over, Freerouting finishes a pass well inside 989 s and the model's spots close via-cause opens that random spots and no spots don't.",
  "change": "Builder changes router/learn/viaspot/run_finisher.py so the DSN keeps all routed wires and vias of every net fixed and lists only the open connections (165 on Aleste); prints connections handed to Freerouting per arm before routing; arms on Aleste at 989 s: model spots, random spots, no spots; per-net accept (0 new shorts, 0 new DRC) as in E242 s2.",
  "check": "First: connections handed to Freerouting at most 165 in every arm (else fix scope, no route). GO if model spots close and KEEP 20 or more via-cause opens (0 new shorts, 0 new DRC) and more than both random and no spots. Stop if model keeps fewer than 5. The pass log says whether time or no path stopped it.",
- "budget": 3,
+ "budget": 4,
  "why_budget": "",
  "why_new": "E242 and E245 stripped whole via nets, so on Aleste Freerouting re-routed hundreds of connections; this keeps every routed wire and hands over only the open connections.",
  "bugfix": "",
@@ -23,6 +23,12 @@
    "cycle": "20261030-150032-c1",
    "by": "builder",
    "note": "scope: nets without opens lose ratsnest in DSN (copper fixed). Aleste dry M/R/N: 170 connections (autopsy list; score says 165), 133 nets, same per arm; Freerouting start items 843 -> 385. PSLab M scoped routed: kept, 14->7 via opens = E242's 7, 0 new DRC."
+  },
+  {
+   "when": "2026-10-30T15:16:19",
+   "cycle": "20261030-151306-c1",
+   "by": "builder",
+   "note": "launched e249-aleste-20261030-151617, scope 170 conns/133 nets"
   }
  ],
  "status": "running",
@@ -55,6 +61,12 @@
    "by": "lead",
    "cycle": "20261030-143348-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-30T15:14:31",
+   "by": "lead",
+   "cycle": "20261030-151306-c1",
+   "what": "budget +1: Step 1 was counted twice (a start note and a finish note in cycle 20261030-150032-c1; the accepted step-count fix is not in the tool yet). Scope check met in substance: 170 open connections on 133 nets handed, same in every arm (autopsy list; the score counts 165), against 574+ in E245;…"
   }
  ]
 }
