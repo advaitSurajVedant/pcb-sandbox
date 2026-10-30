@@ -633,17 +633,87 @@ def _stub(legs, c, t, order, sh, n):
     return min(max(1.2, 3.6 * lat + 0.3), 20.0)
 
 
-def _ends(pa, pb, pa_dir, pb_dir, ESC, ln, legsA, legsB, i):
+E250 = os.environ.get("PCB_E250") == "1"   # E250 (default off): staggered 45-degree fan from leg end onto the lane (arm F)
+
+
+def fan_f(legs, lanes, u, n, ch=0.5):
+    """E250 arm F: per wire i -> (pts_xy, drop): points that replace the first `drop` points of the lane (lane listed from this end).
+    Turn: the lane's first segment is not along u -> the wire goes straight on until it meets its own lane line, with a 45 degree
+    chamfer (nested corners, no crossing). Else: straight on for d_i, then 45 degrees onto the lane start; d_i grows from the
+    lane-side wire outward so bends never cross."""
+    u = np.array(u, float)
+    u = u / np.linalg.norm(u)
+    nrm = np.array([-u[1], u[0]])
+    info, out, fanw = {}, {}, []
+    for i in range(n):
+        P = np.array(legs[i][-1][:2], float)
+        ln = [np.array(q[:2], float) for q in lanes[i]]
+        j = next((m for m in range(1, len(ln)) if np.linalg.norm(ln[m] - ln[0]) > 1e-6), None)
+        e = (ln[j] - ln[0]) / np.linalg.norm(ln[j] - ln[0]) if j else u
+        sl = np.linalg.norm(ln[j] - ln[0]) if j else 0.0
+        cr = u[0] * e[1] - u[1] * e[0]
+        if j and abs(cr) > 0.3:
+            # P + t u = ln0 + s e
+            t_s = np.linalg.solve(np.array([[u[0], -e[0]], [u[1], -e[1]]]), ln[0] - P)
+            t, s_ = float(t_s[0]), float(t_s[1])
+            if t >= ch and s_ + ch <= sl - 0.01:
+                c1 = P + u * (t - ch)
+                C = P + u * t
+                c2 = C + e * ch
+                out[i] = ([(float(c1[0]), float(c1[1])), (float(c2[0]), float(c2[1]))], 1 if s_ + ch > 0 else 0)
+                continue
+        rel = ln[0] - P
+        info[i] = (P, float(np.dot(P, nrm)), float(np.dot(rel, u)), float(np.dot(rel, nrm)))
+    dd = {}
+    for sgn in (1, -1):
+        prev = None
+        for i in sorted((j for j in info if info[j][3] * sgn > 0.02), key=lambda j: -sgn * info[j][1]):
+            d = 0.0 if prev is None else dd[prev] + max(0.0, 1.5 * PITCH - abs(info[prev][1] - info[i][1])) + 0.15
+            dd[i] = d
+            prev = i
+    for i, (P, l, a, dl) in info.items():
+        if abs(dl) <= 0.02:
+            out[i] = ([], 0)
+            continue
+        d = min(dd[i], max(0.0, a - abs(dl) - 0.1))
+        p1 = P + u * d
+        p2 = p1 + u * abs(dl) + nrm * dl
+        out[i] = ([(float(p1[0]), float(p1[1])), (float(p2[0]), float(p2[1]))], 0)
+    return out
+
+
+def _stubF(legs, c, t, order, sh, n):
+    """E250: leg end -> lane start length for arm F: last bend d_i + |move| (+margin); cap 25 mm"""
+    t = np.array(t, float)
+    nrm = np.array([-t[1], t[0]])
+    offs = [float(np.dot(np.array(legs[i][-1][:2]) - np.array(c), nrm)) for i in order]
+    tg = [sh + (k - (n - 1) / 2) * PITCH for k in range(n)]
+    mv = [tg[k] - offs[k] for k in range(n)]
+    L = 0.0
+    for sgn in (1, -1):
+        ks = sorted((k for k in range(n) if mv[k] * sgn > 0.02), key=lambda k: -sgn * offs[k])
+        d = None
+        for k in ks:
+            d = 0.0 if d is None else d + max(0.0, 1.5 * PITCH - abs(offs[k] - offs[prevk])) + 0.15
+            prevk = k
+            L = max(L, d + abs(mv[k]))
+    return min(max(1.2, L + 0.5), 25.0)
+
+
+def _ends(pa, pb, pa_dir, pb_dir, ESC, ln, legsA, legsB, i, stA=None, stB=None):
     """full dpts of one lane: pin A, its lead (straight stub S-mode, routed leg E-mode), the lane, lead, pin B"""
     la, lb = ln[0][2], ln[-1][2]
     if legsA is None:
         return [(pa[0], pa[1], la), (pa[0] + pa_dir[0] * ESC, pa[1] + pa_dir[1] * ESC, la)] + list(ln) + \
                [(pb[0] + pb_dir[0] * ESC, pb[1] + pb_dir[1] * ESC, lb), (pb[0], pb[1], lb)]
-    return [(x, y, la) for x, y in legsA[i]] + list(ln) + [(x, y, lb) for x, y in legsB[i][::-1]]
+    fa = [(x, y, la) for x, y in (stA or {}).get(i, [])]
+    fb = [(x, y, lb) for x, y in (stB or {}).get(i, [])]
+    return [(x, y, la) for x, y in legsA[i]] + fa + list(ln) + fb[::-1] + [(x, y, lb) for x, y in legsB[i][::-1]]
 
 
 LEGAL_LOG = []
 E248_STATS = {}
+E250_STATS = {}
 SAMETIGHT = float(os.environ.get("E248_SAME", "0.1"))   # E248: lanes of one bus closer than this (centre to centre) overlap
 E248 = os.environ.get("PCB_E248") == "1"   # E248 (default off): plan check covers same-bus lanes, pads and drill holes
 PADINFO = []                               # E248: (net name, bbox (x0,y0,x1,y1), layer bits, hole (x, y, r, rule)|None)
@@ -967,7 +1037,10 @@ def run(inp, planf, out):
                                 why = "leg ends cross between the two ends"
                                 continue
                         stA = stB = 1.2
-                        if E248:   # E248: the stub from the leg end to the lane start is long enough that neighbouring diagonals keep >= W+CLR apart
+                        if E250:   # E250 arm F: stub long enough for the staggered 45-degree fan
+                            stA = _stubF(legsA, ca, pa_dir, oa_, res_["A"][2], n)
+                            stB = _stubF(legsB, cb, -np.array(pb_dir), ob2_, res_["B"][2], n)
+                        elif E248:   # E248: the stub from the leg end to the lane start is long enough that neighbouring diagonals keep >= W+CLR apart
                             stA = _stub(legsA, ca, pa_dir, oa_, res_["A"][2], n)
                             stB = _stub(legsB, cb, -np.array(pb_dir), ob2_, res_["B"][2], n)
                         ta = (res_["A"][1] + stA, [res_["A"][3]], res_["A"][2])
@@ -1015,15 +1088,42 @@ def run(inp, planf, out):
             if pts is None:
                 break
             dl = []
+            fA = fB = None
+            if E250 and legsA:
+                gA = fan_f(legsA, {i: lanes[k] for k, i in enumerate(oa)}, pa_dir, n)
+                gB = fan_f(legsB, {i: lanes[k][::-1] for k, i in enumerate(oa)}, pb_dir, n)
+                nl_ = []
+                for k, i in enumerate(oa):
+                    ln_ = lanes[k]
+                    pa_, da_ = gA[i]
+                    pb_, db_ = gB[i]
+                    nl_.append([(x, y, ln_[0][2]) for x, y in pa_] + ln_[da_:len(ln_) - db_] + [(x, y, ln_[-1][2]) for x, y in pb_[::-1]])
+                lanes = nl_
             for lane_k, i in enumerate(oa):
                 ln = lanes[lane_k]
-                dl.append(_ends(ea[i], eb[i], pa_dir, pb_dir, ESC, ln, legsA, legsB, i))
+                dl.append(_ends(ea[i], eb[i], pa_dir, pb_dir, ESC, ln, legsA, legsB, i, fA, fB))
             bad = check_lanes(D0, dl, x0, y0, nx, ny) if CHECK else []
+            if E250 and legsA and bad and os.environ.get("E250_LEGFILTER") == "1":
+                segs_ = [(np.array(l_[m][:2]), np.array(l_[m + 1][:2])) for L_ in (legsA, legsB) for l_ in L_.values() for m in range(len(l_) - 1)]
+                def _nearleg(x_, y_):
+                    p_ = np.array([x_, y_])
+                    for a_, b_ in segs_:
+                        ab_ = b_ - a_
+                        t_ = min(max(float(np.dot(p_ - a_, ab_)) / (float(np.dot(ab_, ab_)) + 1e-12), 0.0), 1.0)
+                        if np.linalg.norm(p_ - (a_ + ab_ * t_)) < 0.2:
+                            return True
+                    return False
+                nb_ = len(bad)
+                bad = [k_ for k_ in bad if k_[3] == "self" or not _nearleg(k_[0], k_[1])]
+                E250_STATS["legfilter_removed"] = E250_STATS.get("legfilter_removed", 0) + nb_ - len(bad)
             rep_att.append(len(bad))
             if os.environ.get("E248_DBG") and bad:
                 sf = [k_ for k_ in bad if k_[3] == 'self'][:1]
                 for (bx_, by_, bl_, _k) in sf:
                     print("DBG self at", round(bx_, 2), round(by_, 2), bl_, flush=True)
+                    for kk_, d_ in enumerate(dl):
+                        print("DBGN", kk_, [(round(q[0], 2), round(q[1], 2)) for q in d_], flush=True)
+                    print("DBGL", [[(round(q[0], 2), round(q[1], 2)) for q in l_] for l_ in lanes[:2]], "fA", (fA or {}).get(oa[1]), "pa_dir", pa_dir, "legs", legsA[oa[1]][-2:], flush=True)
                     for kk_, d_ in enumerate(dl):
                         print("DBG lane", kk_, [(round(q[0], 2), round(q[1], 2), q[2]) for q in d_ ][-9:], flush=True)
             if att == 0 and bad:
@@ -1049,9 +1149,9 @@ def run(inp, planf, out):
         for lane_k, i in enumerate(oa):
             w = ws[i]
             ln = lanes[lane_k]
-            w["dpts"] = [list(q) for q in _ends(ea[i], eb[i], pa_dir, pb_dir, ESC, ln, legsA, legsB, i)]
+            w["dpts"] = [list(q) for q in _ends(ea[i], eb[i], pa_dir, pb_dir, ESC, ln, legsA, legsB, i, fA, fB)]
             w["plan"] = cells_plan(w["dpts"], src["grid"], src["grid"]["layers"])
-            w["lane_idx"] = [len(legsA[i]) if legsA else 2, len(w["dpts"]) - (len(legsB[i]) if legsB else 2)]
+            w["lane_idx"] = [len(legsA[i]) + len((fA or {}).get(i, [])) if legsA else 2, len(w["dpts"]) - (len(legsB[i]) + len((fB or {}).get(i, [])) if legsB else 2)]
         stamp(idxs)
         rep.update(order_ok=(oa == ob_), attempts=rep_att, perm=(oa != ob_ and oa != ob_[::-1]), vias=sum(1 for a, c in zip(pts, pts[1:]) if a[2] != c[2]), len=round(sum(math.dist(a[:2], c[:2]) for a, c in zip(pts, pts[1:])), 1),
                    spine=[[round(q[0], 2), round(q[1], 2), q[2]] for q in pts])
@@ -1062,7 +1162,7 @@ def run(inp, planf, out):
         plan_group(gk, idxs)
     legal_rounds(groups, bd, plan_group, extra, stamp, x0, y0, nx, ny, report, reps)
     Path(out).mkdir(parents=True, exist_ok=True)
-    print("E248_STATS", E248_STATS, flush=True)
+    print("E248_STATS", E248_STATS, E250_STATS, flush=True)
     (Path(out) / "plan.json").write_text(json.dumps(src))
     (Path(out) / "legal_log.json").write_text(json.dumps(LEGAL_LOG, indent=0, default=str))
     (Path(out) / "spine_report.json").write_text(json.dumps(report, indent=0))

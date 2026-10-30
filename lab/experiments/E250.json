@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E248 drew each stub as one tapered piece (slope 0.29) and E243/E246 joined legs to lanes with straight stubs; E104 stepped vias out along a pad stub and E197 tested straight escapes on karabas. None bent the wires at staggered distances (45 degrees) or searched each stub in bus order against earlier stubs.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-30T15:43:06",
+   "cycle": "20261030-153827-c1",
+   "by": "builder",
+   "note": "build staggered-leg arms F and Z"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
