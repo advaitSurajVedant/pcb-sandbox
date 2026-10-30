@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E221 looked at OTHER single wires crossing a bundle on designers' boards (who yields). This counts a bundle's OWN wires crossing each other in OUR routed copper against the designer's, a new finding from E229 step 5 (our P8000 PA bus cannot go flat: 7 self-crossings at best).",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-30T04:19:05",
+   "cycle": "20261030-041517-c1",
+   "by": "builder",
+   "note": "write measuring script for bundle self-crossings"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
