@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E240 made a bus's laid lanes obstacles for the next (after laying) and E244 made unlaid buses' planned lanes keep-outs at laying, both with a plan that was never checked as a whole. Here the plan itself is checked pair by pair before laying and conflicting buses are re-planned (negotiated, history cost) until it is legal; legs are charged before the first spine.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-30T14:25:20",
+   "cycle": "20261030-135350-c1",
+   "by": "builder",
+   "note": "step 1 of 3: legal-plan flag built; DE leg-spine 152 -> 0 in 1 round; laid DE seq 15 (foot on 11), S seq 11/7, alone DE 32 S 16; DRC clean; NO-GO read"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
