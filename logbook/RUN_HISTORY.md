@@ -593,3 +593,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-28 18:31 | referee | ok | 8 | 14/1.6k (198.7k) | 0 | 0 | bad65ddb | Nothing to score in this step, so I stopped without scoring or launching anything. - **fr… |
 | | logbook | | | | | | 5f5e8316 | run history and failures updated |
 
+near-cap builder 67
