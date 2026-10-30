@@ -55,11 +55,11 @@
    "note": "E229 read: H 19.5, Z 27.5, S 27.5, designer 8 -> mixed: vias not the cost; ~8 opens from our path, ~11.5 from Freerouting re-routing the 24 nets. runs/builder/e229s/read.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The PA bus on P8000 costs opens two ways, and neither is its layer changes. Our bus path with its 24 vias flattened (Z) still leaves 27.5 opens, the same as with them (S 27.5): vias are not the cost. With the PA bus and the 16 nets it pushes out left to Freerouting (H, PA hole) it leaves 19.5, so our bus path costs about 8. The designer's full copper leaves 8, so Freerouting laying those 24 nets…",
  "created": "2026-10-30T01:56:18",
  "by": "lead",
  "cycle": "20261030-015359-c1",
@@ -97,6 +97,13 @@
    "by": "lead",
    "cycle": "20261030-040604-c1",
    "what": "budget +2: step 4 priced the swaps: the PA bus is 19.5 of the 25-open gap, but its price follows the 16 designer nets it pushes out as much as our 24 vias. A 3-way control (step 5 build, 6 launch, 7 read) splits vias vs path vs re-routing before any core change"
+  },
+  {
+   "when": "2026-10-30T06:46:50",
+   "by": "lead",
+   "cycle": "20261030-064422-c1",
+   "what": "stopped: The PA bus on P8000 costs opens two ways, and neither is its layer changes. Our bus path with its 24 vias flattened (Z) still leaves 27.5 opens, the same as with them (S 27.5): vias are not the cost. With the PA bus and the 16 nets it pushes out left to Freerouting (H, PA hole) it leaves 1…"
   }
- ]
+ ],
+ "ended": "2026-10-30T06:46:50"
 }

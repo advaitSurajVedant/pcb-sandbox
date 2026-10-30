@@ -1,0 +1,54 @@
+{
+ "id": "E234",
+ "title": "Movable bundles: our core's ribbons handed to Freerouting as ordinary wires it may push or rip, not locked copper",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Every pre-laid start so far was locked (router/core/launch.py always passes --lock; --no-lock was never run), so Freerouting could not move a bundle wire that walls another net in. Handed over unlocked, the bundles are a starting route: Freerouting keeps those that fit and rips only those in the way, so opens fall to near Router v40's while more of the designer's side-by-side length survives than v40 keeps.",
+ "change": "Run the existing core launch (router/core/launch.py, ribbons then Router v40) with --no-lock on karabas-nano and P8000, 2 routes each, PCB_STAGES=1; autopsy and bundle score per route. No new routing code.",
+ "check": "Per board, mean of 2 routes against Router v40 (karabas 10, P8000 18) and v40's own bundle share on that board (tools/autopsy.py bundles). GO: opens at most v40+2 on both boards and bundle share above v40's on both. MIXED: one board. NO-GO otherwise; the lesson says whether Freerouting ripped the bundles (share back near v40) or kept them and walled anyway (opens near the locked 32-127).",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [],
+ "status": "stopped",
+ "versions": [],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "Not run (0 steps): E202 already handed side-by-side ribbons to Freerouting as movable wires on karabas-nano; Freerouting ripped 18 of 19 groups and left 38.7 opens against 22 for plain Router v40. Movable and locked pre-laid copper both lose there, so a P8000 repeat would not change the plan. Replaced by E235: our own router lays the whole dense region (bundle and the nets it pushes out), the ste…",
+ "created": "2026-10-30T06:46:58",
+ "by": "lead",
+ "cycle": "20261030-064422-c1",
+ "similar": [
+  {
+   "id": "E202",
+   "score": 0.29
+  },
+  {
+   "id": "E225",
+   "score": 0.29
+  },
+  {
+   "id": "E223",
+   "score": 0.28
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano, P8000: with our core's bundles locked (E216 ALL) karabas-nano leaves 122-127 opens (104 of 104 wire-blocked opens behind a bundle wire) against Router v40's 10, P8000 32-34 against 18; locked designer copper with a 24-net hole (E229 H) leaves 19.5 on P8000, worse than v40 alone; bundle score over dev-v2 0.483",
+ "history": [
+  {
+   "when": "2026-10-30T06:46:58",
+   "by": "lead",
+   "cycle": "20261030-064422-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-30T06:47:46",
+   "by": "lead",
+   "cycle": "20261030-064422-c1",
+   "what": "stopped: Not run (0 steps): E202 already handed side-by-side ribbons to Freerouting as movable wires on karabas-nano; Freerouting ripped 18 of 19 groups and left 38.7 opens against 22 for plain Router v40. Movable and locked pre-laid copper both lose there, so a P8000 repeat would not change the pl…"
+  }
+ ],
+ "ended": "2026-10-30T06:47:46"
+}
