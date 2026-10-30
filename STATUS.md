@@ -1,11 +1,11 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet (plan the bundles first), on P8000's crowded bus region (44 connections): the last test failed its check and is closed. With the designer's own short pin legs, our bus paths laid 15 of 44 (our own legs 11; the designer's whole paths 39). The rule checks reject the slanted joint where each leg meets its lane, because our lanes start at a different spacing than the legs end. Next test: first lay each bus on its own, to see whether buses block each other; then start each bus's lanes exactly where its legs end. Pass is 30 of 44 with the designer's legs and 20 with ours, no new rule errors. No answer needed.
-- Learning bet, on the largest cause (136 of 280 missing connections need a layer change that fits): a quick finisher that keeps the router's finished board and re-routes only the missing nets near each suggested layer change, tested against random spots and no spot on three saved boards. The builder starts it next. No answer needed.
-- Small fix for the 13 "walled in" misses (narrower power wires at close pads): the Referee's scoring run started at 11:05. No answer needed.
+- Main bet (plan the bundles first), on P8000's crowded bus region (44 connections): the builder runs it next. First lay each bus on its own, to see whether buses block each other (our paths laid 11-15 of 44, the designer's 39); then start each bus's lanes exactly where its pin legs end. Pass is 30 of 44 with the designer's legs and 20 with ours, no new rule errors. No answer needed.
+- Learning bet, on the largest cause (136 of 280 missing connections need a layer change that fits): the first try failed. It tore up every wire within 3 mm of each suggested layer change (36 to 133 nets per board) and could not lay them back in the time allowed, so every board ended 40 to 280 connections worse; the model's spots beat random ones by only 10 to 15. The diagnosis says these connections have nothing in their way, so the next try tears up nothing: it keeps all copper and routes only the missing nets through the suggested layer change, and checks whether the diagnosis's own paths pass the board's rules. No answer needed.
+- Small fix for the 13 "walled in" misses (narrower power wires at close pads): the Referee's scoring run, started at 11:05, is still running. No answer needed.
 - The diagnosis tool request (read each board's own clearance; count a half-finished connection as half): approved, no option picked, so nothing changed. Reply "A for both" on the dashboard to apply my picks. If you don't, I keep correcting the counts by hand.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today: $49 of $140.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today: $51 of $140.
 
 ## Results (referee)
 - Router v47 (v40 + a snapshot after each stage, nothing else; E079) under e12 on dev-v2, run 1 (Referee pcb-75bc, runs/referee/pcb-e079/summary.txt): 45 of 56 clean, the same as v40, gained none, lost none, T0/T1 0. Per stage: Aleste 660 open at Freerouting's import, 666 after legalize, unchanged after; the other 10 unclean boards 233 -> 288 (legalize) -> 250 (fallback) -> 241 (pour).
@@ -35,8 +35,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261030-110633-c1, 10-30)
-- Builder: pcb-w8a5 (P0, E242 step 1 of 3, learn, D012): via-spot finisher on v40 e14-c2's saved PSLab, 120-channel, Aleste boards, rip a 3 mm window per spot; arms M/R/N; GO M >= 40 of 130 via-cause opens and >= 1.5x R and N, time <= 10% of budget.
-- Builder after it: pcb-ild8 (P1 -> P0 next PLAN, E243 step 1 of 3, main bet, D014): part A ALONE vs SEQUENCE for E241's S and DE (DE ALONE >= 35 -> stop: buses block each other); part B matched lanes (E243_MATCH=1). GO DE+M >= 30 and S+M >= 20, 0 new DRC; NO-GO DE+M <= 20.
-- Referee: pcb-41i0 scores neck-walled-v1 for E231 (job e14-neck-walled-v1-r1 started 11:05).
-- E241 stopped (S 11, DE 15 of 44; leg-to-lane stub 12 illegal + 8 pops). Step-count RFC accepted 10-30.
+## Next (PLAN c20261030-115309-c1, 10-30)
+- Builder: pcb-ild8 (P0, E243 step 1 of 3, main bet, D014): part A ALONE vs SEQUENCE for E241's S and DE (DE ALONE >= 35 -> stop: buses block each other); part B matched lanes (E243_MATCH=1). GO DE+M >= 30 and S+M >= 20, 0 new DRC; NO-GO DE+M <= 20.
+- Builder after it: pcb-rfh0 (P1, dep on ild8, E242 step 2, D012): rip radius 0, all copper locked, route only via-cause nets at the spot (M/R/N) on 120-ch + PSLab; arm A lays the autopsy's own via paths + DRC. GO M >= 10 of 30, >= 1.5x R and N, 0 new DRC; NO-GO M <= 4 or not above R.
+- E242 step 1 NO-GO (w8a5): 3 mm rip = 36-133 nets, all arms 40-280 opens worse; record shows 2/3 by the double count (real 1).
+- Referee: pcb-41i0 scores neck-walled-v1 for E231 (job e14-neck-walled-v1-r1, running since 11:05).
