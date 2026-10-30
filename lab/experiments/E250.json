@@ -1,0 +1,47 @@
+{
+ "id": "E250",
+ "title": "Staggered fan-out legs: each bus wire leaves its pin row straight and bends at a staggered distance onto its lane, so legs never cross",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "The bus plan on P8000's bus region fails at the pin fan-out: stubs from legs 2.5 mm apart to lanes 0.5 mm apart are drawn as one tapered piece and clash. A staggered 45-degree fan (the way designers leave a DIP row) or a short ordered maze per stub gives legal fan-outs, so most buses pass the full check and lay in sequence.",
+ "change": "Builder, router/core/spine.py behind flag PCB_E250 (default off), designer-leg arm only: arm F = each wire goes straight out from its leg end along the leave direction for d_i, then 45 degrees onto its lane; d_i grows from the lane-side wire outward so bends never cross; pitch = width + clearance + 0.03 mm. Arm Z = each stub found by a small grid search from leg end to lane start, outermost wire first, pads, drill holes and earlier stubs as obstacles, cap 25 mm. Keep E248's lane order from leg ends and its drop of buses failing the check.",
+ "check": "Part 1: multi-wire buses legal when drawn (of 9; E248 had 0) and the clash table by kind, per arm. Part 2 for the better arm: literal lay of the region ALONE and in SEQUENCE plus region DRC. GO if 6 or more of 9 buses legal and SEQUENCE 28 or more of 44 with 0 new DRC. Stop if both arms leave 2 or fewer of 9 legal: the fan-out is not the fix and the main bet leaves this region.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E248 drew each stub as one tapered piece (slope 0.29) and E243/E246 joined legs to lanes with straight stubs; E104 stepped vias out along a pad stub and E197 tested straight escapes on karabas. None bent the wires at staggered distances (45 degrees) or searched each stub in bus order against earlier stubs.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-30T15:41:20",
+ "by": "lead",
+ "cycle": "20261030-153827-c1",
+ "similar": [
+  {
+   "id": "E243",
+   "score": 0.46
+  },
+  {
+   "id": "E246",
+   "score": 0.42
+  },
+  {
+   "id": "E091",
+   "score": 0.39
+  }
+ ],
+ "tasks": [],
+ "target": "wires on P8000: 14 of 18 opens blocked by other nets' wires (v40 e14-c2); bus region (44 connections): E248 plan legal at generation kept 0 of 9 multi-wire buses (6 dropped by the check: stubs over 18 mm needed at slope 0.29), literal lay in sequence 7 of 44, search 15 of 44; bundle score 0.483 all boards",
+ "history": [
+  {
+   "when": "2026-10-30T15:41:20",
+   "by": "lead",
+   "cycle": "20261030-153827-c1",
+   "what": "created"
+  }
+ ]
+}

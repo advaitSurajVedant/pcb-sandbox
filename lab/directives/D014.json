@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 29 (pcb 8.5)",
  "status": "planned",
  "reading": "Bundles are wires planned as one ribbon from adjacent pins to adjacent pins, kept together, changing layer together through rows of vias; plan them before laying any wire; speed was answered (no C/C++ port).",
- "plan": "Our planned buses on P8000's crowded bus region lay 34 of 44 connections when each is laid on its own (with the designer's pin legs) but only 15 one after another. The last test found why: the plan is never checked as a whole, so the lanes of two buses sit closer than the rules allow (7 pairs of buses), and reserving room for later buses while laying made it worse (15 to 11). Next (E246, its first step follows the Aleste job's build): put every bus's pin legs on the map before any bus is planned, check every pair of planned buses against each other, and re-plan the ones that clash until the whole plan is legal, then lay them. Pass: 28 of 44 one after another, no new rule errors.",
+ "plan": "E250 fixes the pin fan-out of the planned buses on P8000's bus region (staggered 45-degree fan or ordered stub search), then lays the region; first step this cycle.",
  "question": "",
  "experiments": [
   "E209",
@@ -33,7 +33,8 @@
   "E244",
   "E246",
   "E247",
-  "E248"
+  "E248",
+  "E250"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -319,6 +320,18 @@
    "by": "lead",
    "cycle": "20261030-143348-c1",
    "what": "experiment E248: Fully legal plan: the plan check covers same-bus lanes, other pads and drill holes; re-plan until 0 clashes, then lay the lanes literally and by the guided sea…"
+  },
+  {
+   "when": "2026-10-30T15:41:20",
+   "by": "lead",
+   "cycle": "20261030-153827-c1",
+   "what": "experiment E250: Staggered fan-out legs: each bus wire leaves its pin row straight and bends at a staggered distance onto its lane, so legs never cross"
+  },
+  {
+   "when": "2026-10-30T15:41:58",
+   "by": "lead",
+   "cycle": "20261030-153827-c1",
+   "what": "read: E250 fixes the pin fan-out of the planned buses on P8000's bus region (staggered 45-degree fan or ordered stub search), then lays the region; first step this cycle."
   }
  ]
 }

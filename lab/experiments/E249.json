@@ -31,11 +31,11 @@
    "note": "launched e249-aleste-20261030-151617, scope 170 conns/133 nets"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Freerouting is the part that fails on Aleste, not the scope or the spots. Given only the 170 open connections (133 nets) with every other wire fixed, it ran 1 pass in 989 s and connected 0 of 84 via-cause nets, with model spots and with none. Random spots connected 11, but all were rejected (163 new dangling or unconnected errors; opens 165 to 499 before the restore). On PSLab the same finisher k…",
  "created": "2026-10-30T14:35:46",
  "by": "lead",
  "cycle": "20261030-143348-c1",
@@ -67,6 +67,13 @@
    "by": "lead",
    "cycle": "20261030-151306-c1",
    "what": "budget +1: Step 1 was counted twice (a start note and a finish note in cycle 20261030-150032-c1; the accepted step-count fix is not in the tool yet). Scope check met in substance: 170 open connections on 133 nets handed, same in every arm (autopsy list; the score counts 165), against 574+ in E245;…"
+  },
+  {
+   "when": "2026-10-30T15:40:59",
+   "by": "lead",
+   "cycle": "20261030-153827-c1",
+   "what": "stopped: Freerouting is the part that fails on Aleste, not the scope or the spots. Given only the 170 open connections (133 nets) with every other wire fixed, it ran 1 pass in 989 s and connected 0 of 84 via-cause nets, with model spots and with none. Random spots connected 11, but all were rejecte…"
   }
- ]
+ ],
+ "ended": "2026-10-30T15:40:59"
 }
