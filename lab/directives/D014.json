@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 29 (pcb 8.5)",
  "status": "planned",
  "reading": "Bundles are wires planned as one ribbon from adjacent pins to adjacent pins, changing layer together through rows of vias; plan them before laying any wire; speed was answered (no C/C++ port).",
- "plan": "E235 stopped: the planner's room model rejects the designer's own wires on P8000. E236 calibrates that room model until the designer's copper fits, then lays from it and from the designer's paths to split planner from layer; first step this cycle.",
+ "plan": "E237 found why our wire layer fails on the designer's own P8000 paths: the designer's bus runs at 0.5 mm pitch, and our wires at full class width plus class clearance need 0.508, so the lanes close (24 of 44 laid). Lowering clearance is not legal (85 DRC errors). E238 narrows each bus wire to fit the lane at the legal clearance, then lays lanes in pin order; first step this cycle: the same trace test, bar 40 of 44 with no new DRC errors.",
  "question": "",
  "experiments": [
   "E209",
@@ -24,7 +24,8 @@
   "E234",
   "E235",
   "E236",
-  "E237"
+  "E237",
+  "E238"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -220,6 +221,18 @@
    "by": "lead",
    "cycle": "20261030-073232-c1",
    "what": "experiment E237: Layer trace test on P8000's PA region: can our wire layer lay each of the 44 connections along the designer's own path, alone and then in bundle order, and wha…"
+  },
+  {
+   "when": "2026-10-30T08:11:10",
+   "by": "lead",
+   "cycle": "20261030-080859-c1",
+   "what": "experiment E238: Ribbon lanes that fit legally: guided.py narrows each bus wire to fit the designer's lane pitch at the real clearance, then lays lanes in pin order"
+  },
+  {
+   "when": "2026-10-30T08:11:24",
+   "by": "lead",
+   "cycle": "20261030-080859-c1",
+   "what": "read: E237 found why our wire layer fails on the designer's own P8000 paths: the designer's bus runs at 0.5 mm pitch, and our wires at full class width plus class clearance need 0.508, so the lanes close (24 of 44 laid). Lowering clearance is not legal (85 DRC errors). E238 narrows each bus wire to…"
   }
  ]
 }

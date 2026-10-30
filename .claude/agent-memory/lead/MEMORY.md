@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Designer paths illegal at class rule (P8000 bus 0.5 pitch < 0.508; 0.15 clr = 85 DRC) → narrow width, keep clearance, 0-new-DRC bar (E238)](plan_designer_oracle_illegal_narrow_not_clearance.md) — 10-30
 - [Room fixed (E236 105→1/993) but layer laid 7/44 on designer's own paths ("pops" 20M) → stop per check, trace test ALONE/SEQUENCE (E237)](plan_layer_fails_designer_paths_trace_test.md) — 10-30
 - [Planner room model rejected designer's own copper (E235 105/993 overused, 6/24 laid) → step 1 = fit test + designer-path arm (E236 K/D)](plan_planner_fit_test_designer_copper_first.md) — 10-30
 - [Lay-only NO-GO void: plan.py Grid free map = pads+edge, blind to locked copper guided.py avoids (E235 7/24) → copper-aware flag + designer fit test](plan_laying_nogo_planner_blind_to_locked_copper.md) — 10-30
