@@ -19,11 +19,11 @@
    "note": "Part A: ALONE vs SEQUENCE; DE 34/15, S 16/11; Part B not built"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Buses blocking each other is the part that fails, not the leg-to-lane stub. On P8000's PA region (44 connections, trace test, no new code): the designer's legs + our spines lay 34 of 44 when each bus is laid alone but 15 in sequence (19 lost to other buses' wires); our own legs lay 16 alone, 11 in sequence (buses 0, 2, 4, 6-8 and the singles fail even alone: our leg geometry). Matched lanes could…",
  "created": "2026-10-30T11:08:06",
  "by": "lead",
  "cycle": "20261030-110633-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261030-110633-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-30T12:03:14",
+   "by": "lead",
+   "cycle": "20261030-120146-c1",
+   "what": "stopped: Buses blocking each other is the part that fails, not the leg-to-lane stub. On P8000's PA region (44 connections, trace test, no new code): the designer's legs + our spines lay 34 of 44 when each bus is laid alone but 15 in sequence (19 lost to other buses' wires); our own legs lay 16 alon…"
   }
- ]
+ ],
+ "ended": "2026-10-30T12:03:14"
 }
