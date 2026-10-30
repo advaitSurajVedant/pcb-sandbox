@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E215 tested one layer per bundle (majority), not where it changes layer; E204/E207 gave single-net via spots to Freerouting, not bundle via rows to the plan; E218 fixed pads, this attacks the 23 wires blocked by earlier bundles.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-29T17:24:00",
+   "cycle": "20261029-171127-c1",
+   "by": "builder",
+   "note": "oracle NO-GO: designer via rows lay 58 vs R 60, random 59.5 on karabas; P8000 has 2 rows (no target); runs/builder/e219/step1.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
