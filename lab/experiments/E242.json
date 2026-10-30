@@ -7,7 +7,7 @@
  "hypothesis": "The model's spots help (E228 offline at full budget: PSLab 27 to 12, 120-channel 25 to 16) but a second full route does not fit the frozen budget; a local finish that keeps v40's copper and routes only the via-cause nets through the spots needs minutes, not 40% of the budget",
  "change": "router/learn/viaspot finisher mode: load v40's routed board, give each open its cause (autopsy code, imported), lock all routed copper, place the model's top spot (viaspot.pt, copper channels zeroed as in E228) as a via on each via-cause net, route only those nets with Freerouting, keep the result only if legal with fewer opens. Arms: M model spot, R random spot from the same candidate set, N no spot (same finisher)",
  "check": "Step 1 offline on v40 e14-c2's saved routed boards (runs/eval/fr-keepout@v40-e14-c2/dev-v2-rs2/<board>/s0/routed.kicad_pcb) for PSLab, 120-channel, Aleste: GO if arm M closes 40 or more of their 130 via-cause opens, at least 1.5x arm R and arm N, 0 new shorts/DRC, and its time per board is at most 10% of the board's budget; NO-GO if M closes 15 or fewer or not more than R. Step 2: version = v40 with that reserve, Referee screen on dev-v2: via-cause opens 136 to 90 or fewer, no board v40 routes clean is lost. Model card: baseline random spots and no spot",
- "budget": 3,
+ "budget": 4,
  "why_budget": "",
  "why_new": "E233 cut v40 to 60% of the budget and re-routed the whole board in the other 40%; here v40's copper stays and only the via-cause nets are routed, so the stage needs minutes; arms R and N are the plain baselines E233 lacked",
  "bugfix": "",
@@ -61,6 +61,12 @@
    "by": "lead",
    "cycle": "20261030-103140-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-30T12:30:48",
+   "by": "lead",
+   "cycle": "20261030-122928-c1",
+   "what": "budget +1: Record reads 3/3 but only 2 builder cycles ran (step 1 noted twice; RFC 'count steps once per cycle' accepted, not yet in the tool). Step 2 no-rip: model spots connect 11 of 29 via-cause nets on 120-channel+PSLab (12 opens) vs random 1, none 0, but +16/+4 dangling/hole_to_hole DRC blocke…"
   }
  ]
 }

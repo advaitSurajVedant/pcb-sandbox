@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Model spots 11 vs random 1 nets but whole-board DRC gate kept 0 (E242 s2 dangling stubs) → strip + per-net accept, GO on KEPT](plan_whole_board_gate_kept_zero_per_net_accept.md) — 10-30
 - [Stop line missed by 1 (E243 DE alone 34<35) but seq bar unreachable (seq 15, stub ≤10) → stop, blocker-class exp E244](plan_alone_vs_sequence_gap_names_part.md) — 10-30
 - [Via-cause opens have blockers [] → rip nothing; my 3 mm rip spec lost 40-280 opens (E242 s1) → lock-all + autopsy-path legality arm (s2)](plan_via_opens_have_no_blockers_rip_nothing.md) — 10-30
 - [Core blame moved 6 exps on P8000 PA (E236-E241), own spines never laid ALONE (DE 15/44) → E243 part A ALONE vs SEQUENCE first](plan_six_part_blame_chain_measure_alone_first.md) — 10-30
