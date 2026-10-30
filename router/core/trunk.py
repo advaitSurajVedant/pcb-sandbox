@@ -183,7 +183,8 @@ def lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, prm):
             ska, skb = R.skips(ea, ca, ea_dir), R.skips(eb, cb, eb_dir)
             ra, rb = R.ESC + R.fan_spread(ea, ca, ea_dir, lp0) + 0.5, R.ESC + R.fan_spread(eb, cb, eb_dir, lp0) + 0.5
             ptsA = RP.find(FIELD[0], lay_try, rad, set(bd["nets"]), ca, ea_dir, cb, eb_dir, c.clr / MM, c.edge_clr / MM, ra, rb,
-                           ra + 3.0, rb + 3.0, skip_a=ska, skip_b=skb)
+                           ra + 3.0, rb + 3.0, skip_a=ska, skip_b=skb,
+                           corr=(RP.corridor_mask(FIELD[0], bd["corridor"][lay_try], bd["corridor"]["r_mm"]) if bd.get("corridor") and bd["corridor"].get(lay_try) else None))
             if ptsA:
                 plan_pts = R.clean(ptsA)
                 layers0, via_rows = [lay_try], []
