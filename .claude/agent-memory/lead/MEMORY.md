@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Core blame moved 6 exps on P8000 PA (E236-E241), own spines never laid ALONE (DE 15/44) → E243 part A ALONE vs SEQUENCE first](plan_six_part_blame_chain_measure_alone_first.md) — 10-30
 - [Post-route full re-route can't fit frozen budget (E233 60/40: via 62→113) → local finisher w/ rip window + random/none arms (E242); E084 lock-all 7/207](plan_post_route_stage_budget_frozen_go_local.md) — 10-30
 - [Pin leg fails, not spine (E240 12/44, 89/119 violations below pin row) → split arm designer legs + own spine (E241 DE)](plan_pin_zone_fails_split_leg_vs_spine.md) — 10-30
 - [Designer-path arm passes, own plan fails (E238 39/44 vs 12/44: cell chain) → stop, new planner exp w/ S/K/D arms (E239)](plan_designer_arm_passes_own_plan_fails_new_planner_exp.md) — 10-30

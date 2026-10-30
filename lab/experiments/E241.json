@@ -31,11 +31,11 @@
    "note": "S 11/44, DE 15/44 (<=20, 0 new DRC): spine/lane join fails even from designer legs; E not built; stop per check"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The join between the pin legs and our lanes fails, not only the legs. On P8000's PA region (44 connections, trace test in sequence, 0 new DRC): our legs + our spine laid 11, the designer's legs + our spine 15, the designer's full paths 39 (E238). With the designer's legs the planner found spines for 10 of 12 groups, but the laid-ribbon checks rejected the slanted stub from each leg end (designer…",
  "created": "2026-10-30T10:10:36",
  "by": "lead",
  "cycle": "20261030-100914-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261030-100914-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-30T11:07:56",
+   "by": "lead",
+   "cycle": "20261030-110633-c1",
+   "what": "stopped: The join between the pin legs and our lanes fails, not only the legs. On P8000's PA region (44 connections, trace test in sequence, 0 new DRC): our legs + our spine laid 11, the designer's legs + our spine 15, the designer's full paths 39 (E238). With the designer's legs the planner found…"
   }
- ]
+ ],
+ "ended": "2026-10-30T11:07:56"
 }
