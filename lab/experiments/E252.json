@@ -1,0 +1,47 @@
+{
+ "id": "E252",
+ "title": "Own-search finisher stage after v40 on every unclean board: lay each open with our two-layer search (free vias), plus a bigger cap, an order retry and net-clas…",
+ "directive": "D012",
+ "line": "",
+ "lever": "finish",
+ "hypothesis": "Most of v40's 280 opens can be laid legally by our own two-layer search after Freerouting stops (E251: 51 of Aleste's 165, 14 of PSLab's 21, 10 of 120ch's 25, 0 new shorts or DRC). With a board-sized search cap, a retry round in a new order for opens blocked by the finisher's own wires, and the net class's minimum width where the evaluator allows it, the finisher closes at least 100 of 280 and cleans at least one board.",
+ "change": "router/: a post-route finisher stage (E251's router/learn/viaspot/maze_finisher.py) after v40's last stage. Round 1: lay every open, shortest first, keep a wire only if a batch KiCad DRC shows 0 new shorts and 0 new errors (strip the failures). Round 2: retry the misses with cap 3M expansions and 40 mm margin. Round 3: lift the finisher's own wires that block a miss, lay the miss, re-lay them. Width: the net's class width; narrower only down to the board's minimum and only where the evaluator counts no constraint breach. ON only in the new version.",
+ "check": "Referee on dev-v2 against v40 (e14): opens on the 10 unclean boards 280 to at most 180, 0 new shorts, 0 new DRC errors, no clean board lost (45 of 56 stays at least 45). GO if opens at most 180 or clean boards at least 46. Step 1 (informational, v40 e14-c2 outputs): kept per board per round; if rounds 2 and 3 add fewer than 15 over round 1, ship round 1 alone.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E132/E134/E137/E192 re-laid lifted windows with an engine whose checker rejected 12-16% of v40's own copper (7 of 45 windows put back). This lays only the open connections with E251's two-layer search, which already keeps 0-new-DRC copper on 6 boards (51 on Aleste), and adds the three fixes E251 measured on its 68 misses (order 31, cap 17, width 19).",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-30T16:37:55",
+ "by": "lead",
+ "cycle": "20261030-163611-c1",
+ "similar": [
+  {
+   "id": "E192",
+   "score": 0.33
+  },
+  {
+   "id": "E251",
+   "score": 0.32
+  },
+  {
+   "id": "E066",
+   "score": 0.3
+  }
+ ],
+ "tasks": [],
+ "target": "via on Aleste, PSLab, 120-channel: 136 of v40's 280 opens need a via (Aleste 100, 120ch 16, PSLab 14), free 62, wires 69; Aleste vias 368 vs designer 1041; E251's plain search kept 51 of 165 on Aleste, 14 of 21 PSLab, 10 of 25 120ch with 0 new DRC; 0 of 10 unclean boards reach 0 opens",
+ "history": [
+  {
+   "when": "2026-10-30T16:37:55",
+   "by": "lead",
+   "cycle": "20261030-163611-c1",
+   "what": "created"
+  }
+ ]
+}

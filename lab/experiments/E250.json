@@ -23,6 +23,18 @@
    "cycle": "20261030-161559-c1",
    "by": "builder",
    "note": "step 2: Part A table, stub search for failed buses, literal+guided SEQUENCE"
+  },
+  {
+   "when": "2026-10-30T16:39:49",
+   "cycle": "20261030-163611-c1",
+   "by": "builder",
+   "note": "step 3: per-stub grid search arm Z, litseq"
+  },
+  {
+   "when": "2026-10-30T16:57:17",
+   "cycle": "20261030-163611-c1",
+   "by": "builder",
+   "note": "step 3 result: Z 4 of 9 stub searches ok, 5 of 6 buses legal, litseq 26 of 44, 0 new DRC: NOT GO (stub ends blocked)"
   }
  ],
  "status": "running",

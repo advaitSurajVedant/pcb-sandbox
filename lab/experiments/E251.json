@@ -37,11 +37,11 @@
    "note": "step 3: Part A split, chains, held-out; NO-GO for model"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The model's forced layer-change spot is the part that fails, not the search: our plain two-layer search kept 27 of Aleste's 100 via-cause opens (0 new shorts, 0 new DRC, 29 s) where Freerouting kept 0 (E249); the model's spots after it added 0 (A+M 27 = A+A 27, random 28) on Aleste and on 6 held-out boards (120ch 11/16, PSLab 13/14, all three arms equal). Of the 68 the plain search missed: 31 wer…",
  "created": "2026-10-30T15:41:30",
  "by": "lead",
  "cycle": "20261030-153827-c1",
@@ -73,6 +73,12 @@
    "by": "builder",
    "cycle": "20261030-162321-c1",
    "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
+  },
+  {
+   "when": "2026-10-30T16:37:29",
+   "by": "lead",
+   "cycle": "20261030-163611-c1",
+   "what": "stopped: The model's forced layer-change spot is the part that fails, not the search: our plain two-layer search kept 27 of Aleste's 100 via-cause opens (0 new shorts, 0 new DRC, 29 s) where Freerouting kept 0 (E249); the model's spots after it added 0 (A+M 27 = A+A 27, random 28) on Aleste and on…"
   }
  ],
  "card": {
@@ -86,5 +92,6 @@
   "baseline": 27.0,
   "train": 21.0,
   "heldout": 0.0
- }
+ },
+ "ended": "2026-10-30T16:37:29"
 }
