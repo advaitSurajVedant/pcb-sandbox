@@ -8,3 +8,4 @@ metadata:
 Run neck-walled@v1-e14-c1 on dev-v2-rs2, router commit 8eaab78f, spec has PCB_NECK_WALLED=1 PCB_E190=1. Plan: runs/referee/pcb-41i0/make_plan.py (copy of the via-spot one, reuse cmp.py/ap.py in runs/referee/pcb-9p9d).
 Judge: walled opens ExG + pwm-2420-lus 13 -> <=4, no clean board lost vs v40 (46), no new DRC types.
 gpu-run must be its own bare Bash call.
+- 10-30 15:15 poll: running, ~14 of 56 boards done (output in runs/wt/e14-neck-walled-v1-r1/runs/eval/, copied to runs/eval only at end); empty out.log is normal

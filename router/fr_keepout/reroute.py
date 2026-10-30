@@ -29,6 +29,8 @@ def _stalled(t_gain, clock=time.monotonic) -> bool:
 MIN_S = 60.0       # skip the pass when less budget than this remains
 RESERVE_S = 60.0   # kept for import-ses + legalize + clear_starved after Freerouting
 MAX_ROUNDS = 3
+SCOPE_NETS = None  # E249: set of net names; if set, other nets add no connection to the DSN
+DRY = False  # E249: stop after writing the DSN
 PROTECT = True  # existing wires become (type protect): Freerouting may only add routes
 EARLY_AT_S = 0.0   # v32 (pcb-vfti): `--reroute-early`: >0 = elapsed second (of the route) by which the stage ends when over EARLY_OPEN open
 EARLY_OPEN = 8
@@ -118,7 +120,14 @@ def reroute(out, base_board, input_board, inp, work: Path, spots, remaining_s: f
         text = keepout.clamp_dsn(keepout.patch_dsn(text, items + extra), minima)
         text = keepout.inflate_edge_keepouts(text, minima.get("min_copper_edge_clearance", 0))[0]
         from router.fr_keepout import rules
-        dsn.write_text(rules.apply_board_rules(text, tree, minima)[0])
+        text = rules.apply_board_rules(text, tree, minima)[0]
+        if SCOPE_NETS is not None:  # E249 (default off)
+            from router.learn.viaspot import scope
+            text, rd["scope"] = scope.limit_nets(text, SCOPE_NETS)
+        dsn.write_text(text)
+        if DRY:  # E249: build the DSN, do not route
+            rd["dry"] = True
+            break
         job = int(max(5, min(MAX_FR_S, left - RESERVE_S)))
         cmd = [str(base.FREEROUTING), "-de", str(dsn), "-do", str(ses), "-mt", str(base.THREADS),
                f"--router.job_timeout={base._hms(job)}"]

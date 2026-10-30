@@ -19,6 +19,8 @@ from eval import metrics, sexpr, geom
 RIP_MM = 3.0
 WHOLE_NET = True
 NO_RIP = False  # E242 step 2: rip nothing, all copper stays locked
+SCOPE = False  # E249: hand Freerouting only the open connections
+DRY = False  # E249: build the DSN and count, no route
 PRUNE = False  # E242 step 4: hole-to-hole-safe spots, delete new dangling vias/stubs after the import
 H2H_MM = 0.25  # hole-to-hole clearance assumed when the board states none
 
@@ -264,10 +266,20 @@ def finish(routed, inp, base_board, work, arm, job_s, seed=0, only=None):
     cand = work / "cand.kicad_pcb"
     info.update(make_candidate(routed, sites, arm != "N", cand))
     before, _, bt0 = last_pass._score(routed, inp)
+    if SCOPE or DRY:  # E249: only nets with open connections get a ratsnest; their copper and all others' stays fixed
+        allop = S.via_opens(cand, inp)
+        reroute.SCOPE_NETS = {o["net"] for o in allop}
+        info["scope_connections"] = len(allop)
+        info["scope_nets"] = len(reroute.SCOPE_NETS)
+    reroute.DRY = DRY
     reroute.MAX_FR_S = float(job_s)
     reroute.RESERVE_S = 60.0
     r = reroute.reroute(cand, base_board, inp, inp, work, [], job_s + 70.0, True, rounds=1)
     info["reroute"] = {k: r.get(k) for k in ("before", "after", "stopped", "skipped")}
+    if DRY:
+        info["scope_dsn"] = (r.get("rounds") or [{}])[0].get("scope")
+        info["s"] = round(time.monotonic() - t0, 1)
+        return info
     if PRUNE:
         info["pruned_vias_tracks"] = prune_dangling(cand, routed)
     after, _, bt1 = last_pass._score(cand, inp)
