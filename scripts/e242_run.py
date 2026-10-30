@@ -15,17 +15,18 @@ NAMES = {"pslab": "pcbench__kitspace_PSLab", "120": "pcbench__kitspace_120-chann
 
 def main():
     F.NO_RIP = True  # step 2: no rip
+    F.PRUNE = True  # step 4: spot shift + dangling prune
     bid = NAMES[sys.argv[1]]
     arm = sys.argv[2]
     k = int(sys.argv[3]) if len(sys.argv) > 3 else 0
     d = json.load(open(AUT / (bid + ".json")))
     budget = d["runtime_s"]
-    job = 0.10 * budget
+    job = min(0.10 * budget, 400.0)  # step 4: call cap 560 s incl. scoring
     s0 = EV / bid / "s0"
     routed = s0 / "routed.kicad_pcb"
     base = s0 / "fr-work/board.kicad_pcb"
     inp = s0 / "fr-work/input.kicad_pcb"
-    work = Path("runs/builder/e242").resolve() / f"{sys.argv[1]}-{arm}"
+    work = Path("runs/builder/e242").resolve() / f"s4-{sys.argv[1]}-{arm}"
     only = None
     if k:
         def only(opens):

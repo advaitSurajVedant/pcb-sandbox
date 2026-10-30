@@ -19,6 +19,8 @@ from eval import metrics, sexpr, geom
 RIP_MM = 3.0
 WHOLE_NET = True
 NO_RIP = False  # E242 step 2: rip nothing, all copper stays locked
+PRUNE = False  # E242 step 4: hole-to-hole-safe spots, delete new dangling vias/stubs after the import
+H2H_MM = 0.25  # hole-to-hole clearance assumed when the board states none
 
 
 def _seg_d(px, py, a, b):
@@ -120,6 +122,124 @@ def make_candidate(routed, sites, with_via, dst, drop_min=0.0):
     return {"ripped_nets": len(rn), "ripped_items": len(uu), "vias_added": n_via}
 
 
+def _key(c):
+    pts = tuple((round(x, 3), round(y, 3)) for x, y in geom.end_points(c))
+    lay = sexpr.find(c, "layer")
+    return (sexpr.head(c), pts if sexpr.head(c) == "via" else tuple(sorted(pts)), str(lay[1]) if lay is not None else "")
+
+
+def drills(tree):
+    """[(x, y, drill_diameter)] of every via and drilled pad."""
+    out = []
+    for c in geom.copper(tree):
+        if sexpr.head(c) == "via":
+            d = sexpr.find(c, "drill")
+            x, y = geom.xy(c, "at")
+            out.append((x, y, float(d[1]) if d is not None else 0.4))
+    for fp in sexpr.children(tree, "footprint"):
+        at = sexpr.find(fp, "at")
+        fx, fy = float(at[1]), float(at[2])
+        fa = float(at[3]) if len(at) > 3 and not isinstance(at[3], list) else 0.0
+        for p in sexpr.children(fp, "pad"):
+            d = sexpr.find(p, "drill")
+            if d is None:
+                continue
+            nums = [float(v) for v in d[1:] if not isinstance(v, list) and re.match(r"^-?[\d.]+$", str(v))]
+            if not nums:
+                continue
+            pat = sexpr.find(p, "at")
+            x, y = geom.transform(fx, fy, fa, float(pat[1]), float(pat[2]))
+            out.append((x, y, max(nums)))
+    return out
+
+
+def shift_sites(routed, sites, h2h=H2H_MM):
+    """Move a spot to the nearest point (rings of 0.1 mm up to 1.2 mm) whose drill keeps h2h from every other drill."""
+    dr = drills(sexpr.parse_file(routed))
+    out, moved, dropped = [], 0, 0
+    for s in sites:
+        r = float(s.get("drill", 0.4)) / 2
+
+        def ok(x, y):
+            return all(math.hypot(x - a, y - b) >= r + d / 2 + h2h for a, b, d in dr)
+        if ok(s["x"], s["y"]):
+            out.append(s)
+            continue
+        found = None
+        for ring in range(1, 13):
+            for k in range(8 * ring):
+                th = 2 * math.pi * k / (8 * ring)
+                x, y = s["x"] + 0.1 * ring * math.cos(th), s["y"] + 0.1 * ring * math.sin(th)
+                if ok(x, y):
+                    found = (x, y)
+                    break
+            if found:
+                break
+        if found:
+            out.append(dict(s, x=round(found[0], 4), y=round(found[1], 4)))
+            moved += 1
+        else:
+            dropped += 1
+    return out, moved, dropped
+
+
+def prune_dangling(cand, orig):
+    """Delete new copper (not in orig) left dangling: a via touching fewer than two layers of its net's copper, a
+    track with an end touching nothing of its net. Repeats until stable. Returns (vias removed, tracks removed)."""
+    old = {_key(c) for c in geom.copper(sexpr.parse_file(orig))}
+    tree = sexpr.parse_file(cand)
+    metrics._normalize_uuids(tree)
+    nets = metrics.item_nets(tree)
+    pads = geom.pads(tree)
+    nv = nt = 0
+    while True:
+        items = [c for c in geom.copper(tree) if sexpr.head(c) in ("segment", "arc", "via")]
+        new = [c for c in items if _key(c) not in old]
+        dead = set()
+        for c in new:
+            n = nets.get(geom.uuid_of(c), "")
+            same = [d for d in items if d is not c and id(d) not in dead and nets.get(geom.uuid_of(d), "") == n]
+            pn = [p for p in pads if p.net == n]
+            if sexpr.head(c) == "via":
+                x, y = geom.xy(c, "at")
+                lays = set()
+                for d in same:
+                    if sexpr.head(d) != "via" and any(math.hypot(x - a, y - b) < 0.02 for a, b in geom.end_points(d)):
+                        lays.update(geom.layers_of(d))
+                for p in pn:
+                    if math.hypot(x - p.x, y - p.y) <= min(p.w, p.h) / 2:
+                        lays.update(["F.Cu", "B.Cu"] if any("*" in l for l in p.layers) else [l for l in p.layers if l.endswith(".Cu")])
+                if len(lays) < 2:
+                    dead.add(id(c))
+            else:
+                lay = geom.layers_of(c)[0]
+                for a, b in geom.end_points(c):
+                    hit = False
+                    for d in same:
+                        if sexpr.head(d) == "via":
+                            vx, vy = geom.xy(d, "at")
+                            hit = math.hypot(a - vx, b - vy) < 0.02
+                        elif lay in geom.layers_of(d):
+                            hit = any(math.hypot(a - u, b - v) < 0.02 for u, v in geom.end_points(d))
+                        if hit:
+                            break
+                    if not hit:
+                        for p in pn:
+                            if math.hypot(a - p.x, b - p.y) <= min(p.w, p.h) / 2 + 0.01 and (lay in p.layers or any("*" in l for l in p.layers)):
+                                hit = True
+                                break
+                    if not hit:
+                        dead.add(id(c))
+                        break
+        if not dead:
+            break
+        nv += sum(1 for c in new if id(c) in dead and sexpr.head(c) == "via")
+        nt += sum(1 for c in new if id(c) in dead and sexpr.head(c) != "via")
+        tree[:] = [c for c in tree if id(c) not in dead]
+    metrics._write(tree, Path(cand))
+    return nv, nt
+
+
 def finish(routed, inp, base_board, work, arm, job_s, seed=0, only=None):
     """arm: M, R or N. job_s: the Freerouting job seconds. only: restrict to these open indices (list of via opens)."""
     from router.fr_keepout import last_pass, reroute
@@ -137,6 +257,9 @@ def finish(routed, inp, base_board, work, arm, job_s, seed=0, only=None):
         sites = random_sites(routed, inp, opens, seed)
     else:
         sites = mid_sites(opens)
+    if PRUNE and sites:
+        sites, mv, dr = shift_sites(routed, sites)
+        info.update(sites_moved=mv, sites_dropped_h2h=dr)
     info["sites"] = len(sites)
     cand = work / "cand.kicad_pcb"
     info.update(make_candidate(routed, sites, arm != "N", cand))
@@ -145,6 +268,8 @@ def finish(routed, inp, base_board, work, arm, job_s, seed=0, only=None):
     reroute.RESERVE_S = 60.0
     r = reroute.reroute(cand, base_board, inp, inp, work, [], job_s + 70.0, True, rounds=1)
     info["reroute"] = {k: r.get(k) for k in ("before", "after", "stopped", "skipped")}
+    if PRUNE:
+        info["pruned_vias_tracks"] = prune_dangling(cand, routed)
     after, _, bt1 = last_pass._score(cand, inp)
     new_types = sorted(t for t, n in bt1.items() if n > bt0.get(t, 0))
     info.update(score_before=list(before), score_after=list(after), new_types=new_types,
