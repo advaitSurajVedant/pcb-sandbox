@@ -14,6 +14,7 @@ NAMES = {"pslab": "pcbench__kitspace_PSLab", "120": "pcbench__kitspace_120-chann
 
 
 def main():
+    F.NO_RIP = True  # step 2: no rip
     bid = NAMES[sys.argv[1]]
     arm = sys.argv[2]
     k = int(sys.argv[3]) if len(sys.argv) > 3 else 0

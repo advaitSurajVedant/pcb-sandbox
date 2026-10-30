@@ -1,0 +1,47 @@
+{
+ "id": "E244",
+ "title": "Buses that don't block each other: find how our planned buses block the next ones (cross on one layer, share room, or wander off plan), then fix that one way",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Our spines are planned one bus at a time, so a later bus finds an earlier bus's wires where its plan expected room: if we find how (planned spines crossing on one layer, planned ribbons sharing a cell beyond its room, or laid wires leaving their planned ribbon) and fix that one, the designer's legs + our spines keep most of the 34 they lay alone in sequence.",
+ "change": "Part A (measure, no router change): for each of the 19 connections DE lays alone but not in sequence (E243 arms, scripts/e243_alone.py), name the earlier bus whose copper blocks it and the class: CROSS (the two planned spines cross on one layer), SHARE (the planned ribbons overlap in room-map cells beyond their room), WANDER (the blocking wire lies outside its own planned ribbon). Part B fixes the largest class only, behind a flag default off in router/core/spine.py or plan.py: CROSS = the later bus changes layer as a group through a row of vias to pass under the earlier one; SHARE = the room map charges each ribbon its full width (lanes x pitch + clearance); WANDER = the planned ribbons of buses not yet laid are keep-outs while laying.",
+ "check": "Part A table (19 rows: bus, blocker bus, class) decides Part B. GO if DE (designer legs + our spines) in SEQUENCE lays 28 or more of 44 AND S (our legs) 14 or more, with 0 new clearance/track_width/short DRC errors on the region; NO-GO if DE in sequence lays 20 or fewer.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E237/E238 measured alone vs sequence only on the designer's own paths (39 in sequence); E243 measured it for our spines (34 -> 15) but did not say how the buses block each other. This names the blocking class per lost connection and fixes only that class; CROSS adds group layer changes through via rows (8.5) to the spine planner, never tried there.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-30T12:03:24",
+ "by": "lead",
+ "cycle": "20261030-120146-c1",
+ "similar": [
+  {
+   "id": "E239",
+   "score": 0.36
+  },
+  {
+   "id": "E243",
+   "score": 0.35
+  },
+  {
+   "id": "E240",
+   "score": 0.34
+  }
+ ],
+ "tasks": [],
+ "target": "wires on P8000: 14 of 18 opens blocked by other nets' wires (v40 e14-c2); on the PA region (44 connections) the designer's legs + our spines lay 34 alone but 15 in sequence, our legs 16 alone / 11 in sequence (E243); the designer's full paths lay 39 in sequence (E238); bundle score 0.483 all boards",
+ "history": [
+  {
+   "when": "2026-10-30T12:03:24",
+   "by": "lead",
+   "cycle": "20261030-120146-c1",
+   "what": "created"
+  }
+ ]
+}
