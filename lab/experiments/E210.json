@@ -55,11 +55,11 @@
    "note": "step 7: check fast A* on Aleste and ExG, answer C or C++"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Our own code is not what makes boards slow, so no C++: the fallback path search rewritten in plain Python gives identical results on 4 boards at 2.4-3.4x (aim 5x missed: about 0.5 s per call is loading and saving the board), leaving our own code at most 6.6% of a board's time (Aleste 209 of 3178 s), 4.1% P8000, 1.0% ExG. Freerouting takes 80-97% on P8000, ExG, 74Logic. The one slow piece left is…",
  "created": "2026-10-29T10:23:57",
  "by": "owner",
  "cycle": "",
@@ -101,6 +101,13 @@
    "by": "lead",
    "cycle": "20261029-163307-c1",
    "what": "budget +2: Part 3 of the change (move our own slow code to C++ when the profile names it) is not done: the read names one stage, the fallback grid A* (169-624 s per board, karabas 624, Aleste 577). Step 6 ports its inner loop, step 7 checks same result and at least 5x faster on the 4 boards."
+  },
+  {
+   "when": "2026-10-29T17:32:40",
+   "by": "lead",
+   "cycle": "20261029-173153-c1",
+   "what": "stopped: Our own code is not what makes boards slow, so no C++: the fallback path search rewritten in plain Python gives identical results on 4 boards at 2.4-3.4x (aim 5x missed: about 0.5 s per call is loading and saving the board), leaving our own code at most 6.6% of a board's time (Aleste 209 o…"
   }
- ]
+ ],
+ "ended": "2026-10-29T17:32:40"
 }

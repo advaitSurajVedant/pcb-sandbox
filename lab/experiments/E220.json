@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E215 gave only one layer per bundle and E219 only the via-row spots; this gives the whole designer path (where it runs on each layer), the ceiling for any corridor model. E098/E100 steered the old bus core, not the 8.5 bundle plan, and E218's corridor map only steered past pads.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-29T17:34:05",
+   "cycle": "20261029-173153-c1",
+   "by": "builder",
+   "note": "step 1: add designer-corridor option to plan, run arms R/O/X on karabas and P8000"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

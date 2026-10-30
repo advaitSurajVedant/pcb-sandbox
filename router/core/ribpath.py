@@ -15,6 +15,16 @@ DIRS = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
 STEP = [1.0, math.sqrt(2)] * 4
 
 
+def corridor_mask(field, pts, r_mm):
+    """E220: bool grid, True within r_mm of any of the points (mm)"""
+    m = np.zeros((field.nx, field.ny), bool)
+    k = int(math.ceil(r_mm / G))
+    for x, y in pts:
+        i, j = field.ix(x), field.iy(y)
+        m[max(i - k, 0):min(i + k + 1, field.nx), max(j - k, 0):min(j + k + 1, field.ny)] = True
+    return m
+
+
 class Field:
     """obstacle boxes of a board per layer, and the polylines of ribbons laid so far"""
 
@@ -85,7 +95,7 @@ class Field:
         return m
 
 
-def find(field, layer, rad, nets, start, tip_dir_a, end, tip_dir_b, clr, edge_clr, reach0, reach0b, reach1, reach1b, max_pops=400000, skip_a=(0.0, 0.0), skip_b=(0.0, 0.0)):
+def find(field, layer, rad, nets, start, tip_dir_a, end, tip_dir_b, clr, edge_clr, reach0, reach0b, reach1, reach1b, max_pops=400000, skip_a=(0.0, 0.0), skip_b=(0.0, 0.0), corr=None):
     """start/end: pin-row centres; tip_dir: unit vector leaving the row. -> polyline [start, ..., end] or None"""
     m = field.blocked(layer, rad, nets, clr, edge_clr)
 
@@ -155,7 +165,7 @@ def find(field, layer, rad, nets, start, tip_dir_a, end, tip_dir_b, clr, edge_cl
             if di and dj and (m[i + di, j] or m[i, j + dj]):
                 continue
             turn = 0.0 if nd == d else (0.6 if (nd - d) % 8 in (1, 7) else 2.5)
-            ng = g + STEP[nd] + turn
+            ng = g + STEP[nd] * (0.3 if (corr is not None and corr[ni, nj]) else 1.0) + turn   # E220: corridor step cost x0.3
             ns = (ni, nj, nd)
             if ns not in best or ng < best[ns][0]:
                 best[ns] = (ng, st)
