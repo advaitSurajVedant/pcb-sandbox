@@ -1,12 +1,12 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Your bundle plan: laying the bundles first walled the other nets in (karabas-nano 122 to 127 connections open against 22 for Router v40 alone), so the plan is now applied after the route: Router v40 routes the whole board, then each planned bundle is ripped up and re-laid as one ribbon, one at a time, and kept only if no connection is lost. It cannot end worse than Router v40; we measure how much of the designer's side-by-side length it wins back. The builder builds it and tries it on karabas-nano's 3 largest bundles in the next step. No answer needed.
+- Your bundle plan, applied after the route (Router v40 routes the whole board, then each planned bundle is ripped up, re-laid as one ribbon and kept only if no connection is lost): first try on karabas-nano's 3 largest bundles kept none. Two parts failed: the freed space is the old scattered paths, so 2 of 3 ribbons found no room; and Freerouting's clean-up of the leftover wires touched other nets (4 shorts). Next re-lay step: fix the clean-up, and make room by also lifting the few other nets' wires that lie on the ribbon's path, then try all bundles on karabas-nano and P8000. It runs after the copper-pour step below. No answer needed.
 - Bundle learning (your training-data question): the count is done. On 713 designers' boards, other wires cross bundles 21684 times; at a crossing the single wire changes layer in 21%, the bundle in 20%, both in 21%, neither in 38%. No plain rule explains it: the best (the wire changes layer if its pin sits on the other layer) is right on 61% of the crossings where someone changes layer, far from the 9 in 10 we asked. So it becomes training data: a new test teaches a small model who gives way at a crossing, from facts our own boards also have, judged against that rule on boards it never saw. If it beats the rule by 10 points, it is tried inside the bundle re-lay above. It runs after the two steps below. No answer needed.
-- Your speed question (C or C++?), answered: no; Freerouting takes 80 to 97% of a board's time, our own code at most 6.6%. Aleste's copper-pour stage (1223 s, 38% of its time) gets its own small test right after the bundle re-lay step: same pours, faster, saved time to the router. No answer needed.
-- Your board-time question: the fixed last pass is not kept (same 46 of 56 clean as Router v40; free-path opens on the 5 hardest boards 51-60 down to 40, short of the 35 it needed). The router that runs both routes and keeps the better one is still being scored. No answer needed.
+- Your speed question (C or C++?), answered: no; Freerouting takes 80 to 97% of a board's time, our own code at most 6.6%. Aleste's copper-pour stage (1223 s, 38% of its time) is the builder's next step: same pours, faster, saved time to the router. No answer needed.
+- Your board-time question: neither try is kept. The fixed last pass: 46 of 56 clean, same as Router v40. The router that runs both routes and keeps the better one: also 46, but 10 of the hardest boards ran out of time unscored, where Router v40 finishes them. No answer needed.
 - The diagnosis tool request (read each board's own clearance; count a half-finished connection as half): approved, no option picked, so nothing changed. Reply "A for both" on the dashboard to apply my picks. If you don't, I keep correcting the counts by hand.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today: $76 of $140.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today: $78 of $140.
 
 ## Results (referee)
 - Router v47 (v40 + a snapshot after each stage, nothing else; E079) under e12 on dev-v2, run 1 (Referee pcb-75bc, runs/referee/pcb-e079/summary.txt): 45 of 56 clean, the same as v40, gained none, lost none, T0/T1 0. Per stage: Aleste 660 open at Freerouting's import, 666 after legalize, unchanged after; the other 10 unclean boards 233 -> 288 (legalize) -> 250 (fallback) -> 241 (pour).
@@ -36,10 +36,11 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261029-185737-c1, 10-29)
-- E221 stopped (pcb-15hv): 21684 designer crossings, best rule 25% all / 61% decided < 90%; karabas 36-46 of E216's opens on 60 crossing nets.
-- E223 core main bet (D014) = pcb-7tbk (p0, ready): re-lay pass under router/ + smoke 3 karabas bundles. Step 2 (next PLAN): launch both boards, all bundles.
-- E222 time (D014) = pcb-19ec (p1) after 7tbk. E224 learn (D006, new) = pcb-7ntm (p1) after 19ec: whole-net labels, torch logistic+MLP vs rule on held-out boards, GO >= 71% decided.
-- Builder order: 7tbk -> 19ec -> E223 step 2 (dep on 19ec) -> 7ntm. Main bet every other step.
-- Referee pcb-s32m: v58 (E203) still in job e14-v57-v58-r1.
-- Next PLAN: read 7tbk smoke -> E223 step-2 launch bead (path under router/, committed); v58 verdict.
+## Next (PLAN c20261029-191144-c1, 10-29)
+- E223 step 1 (pcb-7tbk): karabas 3 bundles, 0 accepted (laid 4/6, 0/6, 0/6; FR clean-up 4 shorts /D5-/A5). Bundles take 5-13 s each: foreground.
+- E223 step 2 = pcb-livv (p0, after 19ec): (a) FR re-route of ripped nets w/ nothing laid must be clean; (b) no ribbon path -> rip the other nets on the soft path (<= 8), lay, FR, accept-or-restore; (c) all 21 karabas + P8000 bundles, bundle score before/after.
+- E223 logged 2/4 for 1 real step (start+done notes); spec says ONE note. Extend once at budget if step 3 reads a GO.
+- E222 time (D014) = pcb-19ec (p1, ready now). E224 learn (D006) = pcb-7ntm (p1) after livv.
+- Builder order: 19ec -> livv -> 7ntm -> E223 step 3. Main bet every other step.
+- Referee: idle; v57 (E208), v58 (E203) no-gain filed. Nothing waits.
+- Next PLAN: read 19ec (pour time, saved s to FR); if livv done, GO/NO-GO on E223.
