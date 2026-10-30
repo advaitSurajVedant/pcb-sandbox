@@ -19,7 +19,8 @@
   "E223",
   "E225",
   "E227",
-  "E229"
+  "E229",
+  "E232"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -173,6 +174,12 @@
    "by": "lead",
    "cycle": "20261030-015359-c1",
    "what": "experiment E229: Our bundle copper against the designer's, one bundle at a time on P8000: find which bundles and which part of our laying cost the opens, then fix that part in…"
+  },
+  {
+   "when": "2026-10-30T04:17:27",
+   "by": "lead",
+   "cycle": "20261030-041517-c1",
+   "what": "experiment E232: Do our bundles cross themselves where the designer's don't? Count, per bundle, our wires' crossings with each other against the designer's"
   }
  ]
 }

@@ -1,0 +1,54 @@
+{
+ "id": "E232",
+ "title": "Do our bundles cross themselves where the designer's don't? Count, per bundle, our wires' crossings with each other against the designer's",
+ "directive": "D014",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "On P8000 our 8-wire PA bus crosses itself in 7 or more places that no layer choice removes (the designer's: 0 on one layer), so its 24 layer changes are forced by our path, not chosen. If most of our bundles cross themselves like this, the plan-first core's next fix is to plan bundle paths in pin order; if few do, it is not.",
+ "change": "Measure only: for each bundle of tools/autopsy.py bundles on the 10 unclean v40 boards (dev-v2-rs2), count crossings between its own wires seen from above (ours and the designer's), our and the designer's vias on its nets, and how many of our vias sit within 1 mm of such a crossing.",
+ "check": "Table per board and in all: bundles, self-crossings ours vs designer, vias ours vs designer, our vias within 1 mm of a self-crossing. Order fix: our self-crossings at least 3x the designer's AND at least 40% of our bundle vias within 1 mm of one. Otherwise the crossings are not the cause; say what the vias sit next to instead. P8000's PA must show 7 or more (sanity check).",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E221 looked at OTHER single wires crossing a bundle on designers' boards (who yields). This counts a bundle's OWN wires crossing each other in OUR routed copper against the designer's, a new finding from E229 step 5 (our P8000 PA bus cannot go flat: 7 self-crossings at best).",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-30T04:19:05",
+   "cycle": "20261030-041517-c1",
+   "by": "builder",
+   "note": "write measuring script for bundle self-crossings"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-30T04:17:27",
+ "by": "lead",
+ "cycle": "20261030-041517-c1",
+ "similar": [
+  {
+   "id": "E221",
+   "score": 0.5
+  },
+  {
+   "id": "E142",
+   "score": 0.37
+  },
+  {
+   "id": "E144",
+   "score": 0.34
+  }
+ ],
+ "tasks": [],
+ "target": "via and wires on P8000, karabas-nano, Aleste, PSLab, 120-channel: 136 opens need a via that fits, 69 are blocked by other wires; our vias on bundle nets 1246 with 171 in rows, the designers' 1453 with 394 in rows (v40 e14-c2)",
+ "history": [
+  {
+   "when": "2026-10-30T04:17:27",
+   "by": "lead",
+   "cycle": "20261030-041517-c1",
+   "what": "created"
+  }
+ ]
+}
