@@ -23,6 +23,18 @@
    "cycle": "20261030-160656-c1",
    "by": "builder",
    "note": "A kept 27, M 21, R 11 of 100; 0 new shorts/DRC; M not above A"
+  },
+  {
+   "when": "2026-10-30T16:25:20",
+   "cycle": "20261030-162321-c1",
+   "by": "builder",
+   "note": "Part A/B/C measurements of plain vs model finisher"
+  },
+  {
+   "when": "2026-10-30T16:34:55",
+   "cycle": "20261030-162321-c1",
+   "by": "builder",
+   "note": "step 3: Part A split, chains, held-out; NO-GO for model"
   }
  ],
  "status": "running",
@@ -55,6 +67,24 @@
    "by": "lead",
    "cycle": "20261030-153827-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-30T16:34:55",
+   "by": "builder",
+   "cycle": "20261030-162321-c1",
+   "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
   }
- ]
+ ],
+ "card": {
+  "task": "Predicts the best layer-change spot (via position) for an open connection that needs a layer change",
+  "inputs": "pad pair, local copper and free-space maps around the open, layers",
+  "label": "spots of the designer's vias on the same nets",
+  "data": "Aleste 100 via opens; held-out PSLab, 120-channel, ExG, karabas, Balthazar, pwm-2420 (36 via opens)",
+  "metric": "via-cause opens kept legally",
+  "baseline_name": "plain two-layer search, free via",
+  "why_failed": "a forced spot only narrows what the free search finds; after the plain search it adds 0 on Aleste and all 6 held-out boards; the misses are search cap, order and width, not spot choice",
+  "baseline": 27.0,
+  "train": 21.0,
+  "heldout": 0.0
+ }
 }
