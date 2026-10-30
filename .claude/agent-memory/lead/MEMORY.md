@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Deferred beads idle: job ended early (e229d 03:58 < 04:15 guess) → check gpu-run status each PLAN, undefer; launch in read bead line 1](plan_deferred_reads_job_ended_early.md) — 10-30
 - [Builder NO-GO from 3-epoch flat retrain while step 1 had copper-zeroed 120ch 12/16 vs rule 0 (E228) → re-read check halves, extend, use test](plan_builder_nogo_ignores_step1_strong_arm.md) — 10-30
 - [Builder ran its handoff's gpu-run lines, ignored my bead notes (E228 s3 lost, exit 75, 18 s) → new bead, change in description line 1 + lead note in builder handoffs](plan_builder_follows_own_handoff_over_bead_notes.md) — 10-30
 - [Train step lost: gpu-run refused (uncommitted + slot held by E229 job, E228 s2) → spec foreground calls, epochs cut to <9 min](plan_train_step_slot_held_foreground_short_epochs.md) — 10-30

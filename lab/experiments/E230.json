@@ -19,11 +19,11 @@
    "note": "measure walled opens at board's own rules"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Measured, check met: all 13 walled opens (ExG 9 of 17, pwm-2420-lus 4 of 6) are Power-class nets that v40 and the autopsy lay at the class width (0.508 ExG, 0.4 pwm), which cannot leave 0.25-wide pads at 0.5 pitch (U1). The designer necked to 0.254 (pwm 0.25) on F.Cu at every one of the 13 pins, with a via on the same net; designer tracks and vias join 9 of 13 pairs, 4 only through pours (AGND x3…",
  "created": "2026-10-30T02:21:26",
  "by": "lead",
  "cycle": "20261030-021832-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261030-021832-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-30T04:00:49",
+   "by": "lead",
+   "cycle": "20261030-035818-c1",
+   "what": "stopped: Measured, check met: all 13 walled opens (ExG 9 of 17, pwm-2420-lus 4 of 6) are Power-class nets that v40 and the autopsy lay at the class width (0.508 ExG, 0.4 pwm), which cannot leave 0.25-wide pads at 0.5 pitch (U1). The designer necked to 0.254 (pwm 0.25) on F.Cu at every one of the 13…"
   }
- ]
+ ],
+ "ended": "2026-10-30T04:00:49"
 }
