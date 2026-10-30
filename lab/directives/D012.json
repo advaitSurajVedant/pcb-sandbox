@@ -4,8 +4,8 @@
  "when": "2026-10-26T10:57:00",
  "source": "to Claude, Oct 26 (pcb 8.4)",
  "status": "planned",
- "reading": "Learn when vias help and when they hurt, and how to split the routing into parts, the way the ExG shield's designer did.",
- "plan": "The bus plan (via-free bundles first, layer changes only for what is left) runs beside the plain router on every board and the better legal board is kept. The last scoring was void: the step that picks the better board never wrote it out. That fix is tested on 3 small boards this morning, then the Referee scores it from about 15:00 UTC (E203). The perfect-label test (E199, ends about 08:50 UTC) checks whether knowing up front which connections need a via helps at all.",
+ "reading": "Learn when and where a connection should change layer, and how to split wires between layers, as the designer does on OpenHardwareExG_Shield.",
+ "plan": "E251 lays Aleste's 100 via-cause opens with our own search, via at the model's spots vs a free search vs random spots; first step after the main bet's step.",
  "question": "",
  "experiments": [
   "E142",
@@ -31,7 +31,8 @@
   "E203",
   "E242",
   "E245",
-  "E249"
+  "E249",
+  "E251"
  ],
  "result": "",
  "owner_note": "pcb 8.4's via plan (program.md, How we work (8.4); docs/PCB_VIAS.md): the autopsy's order test says which connections between two parts can run side by side on one layer with no via (a bundle) and which must change layer; it counts how many we and the designer kept on one layer, our vias on nets one layer could carry against the designer's, and signal wire on the designer's plane layers. Freerouting's via cost, directions and signal layers are unfrozen. Three experiments start: our bundle and layer plan, planes and via cost, and which signals the designers bundle.",
@@ -209,6 +210,18 @@
    "by": "lead",
    "cycle": "20261030-143348-c1",
    "what": "experiment E249: Via-spot finisher on Aleste that re-routes only the open connections: keep every net's routed copper locked, hand Freerouting just the 165 opens, with model la…"
+  },
+  {
+   "when": "2026-10-30T15:41:30",
+   "by": "lead",
+   "cycle": "20261030-153827-c1",
+   "what": "experiment E251: Own-search finisher on Aleste: lay each via-cause open with our own two-layer search against all fixed copper, via at the model's spot vs none vs random"
+  },
+  {
+   "when": "2026-10-30T15:41:58",
+   "by": "lead",
+   "cycle": "20261030-153827-c1",
+   "what": "read: E251 lays Aleste's 100 via-cause opens with our own search, via at the model's spots vs a free search vs random spots; first step after the main bet's step."
   }
  ]
 }

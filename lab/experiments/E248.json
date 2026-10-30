@@ -37,11 +37,11 @@
    "note": "End legs: lane order from leg ends (pin-column tie was the crossing), stub taper, check-drop. DE 0/9 buses legal (6 dropped by check), S 0/9; clashes 0 only because nothing kept. runs/builder/e248/step2.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The pin-leg stubs are the part that fails now, not the lane order. Taking lane order from where the legs end fixed the leg crossings (the old pin sort tied on pin columns), but then 0 of 9 multi-wire buses on P8000's bus region were legal when drawn: designer-leg arm 6 dropped by the check, straight-stub arm 7 (it clashes with itself on every bus). Legs 2.5 mm apart joining lanes about 0.5 mm apa…",
  "created": "2026-10-30T14:35:33",
  "by": "lead",
  "cycle": "20261030-143348-c1",
@@ -73,6 +73,13 @@
    "by": "lead",
    "cycle": "20261030-150032-c1",
    "what": "budget +1: Step count is off by one: the builder wrote two step notes in one cycle (20261030-143348-c1), which the accepted step-count request counts as one step. Real use 1 of 3; +1 restores 2 steps: leg fix + plan check, then literal lay + DRC."
+  },
+  {
+   "when": "2026-10-30T15:40:59",
+   "by": "lead",
+   "cycle": "20261030-153827-c1",
+   "what": "stopped: The pin-leg stubs are the part that fails now, not the lane order. Taking lane order from where the legs end fixed the leg crossings (the old pin sort tied on pin columns), but then 0 of 9 multi-wire buses on P8000's bus region were legal when drawn: designer-leg arm 6 dropped by the check…"
   }
- ]
+ ],
+ "ended": "2026-10-30T15:40:59"
 }

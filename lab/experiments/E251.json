@@ -1,0 +1,47 @@
+{
+ "id": "E251",
+ "title": "Own-search finisher on Aleste: lay each via-cause open with our own two-layer search against all fixed copper, via at the model's spot vs none vs random",
+ "directive": "D012",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "The diagnosis tool already finds a layer-change path that fits for each of Aleste's 100 via-cause opens; Freerouting's one pass is what fails there. Our own search, laid in sequence and checked, closes many of them, and the model's layer-change spots close more than a free search or random spots.",
+ "change": "Builder, new router/learn/viaspot/maze_finisher.py (flag-free, standalone): read v40 e14-c2's Aleste board and its autopsy list (runs/autopsy/fr-keepout@v40-e14-c2/dev-v2-rs2/pcbench__Aleste-520EX_aleste.json, 100 class via); fix all copper; for each via-cause open, search a two-layer path on the 0.2 mm grid (reuse the search tools/autopsy.py classifies with; else an A* on the same grid) at the net's width and clearance, against all copper laid so far. Arms: A = autopsy-style free search with via cost (the plain baseline), M = path forced through the E242 model's layer-change spot, R = random spot. Accept by batch: lay all of an arm, one DRC, drop nets with new errors, DRC again, at most 3 rounds.",
+ "check": "First: arm A paths found and kept of 100 (if under 20, the via label is wrong: say why). GO if M keeps 20 or more via-cause opens with 0 new shorts and 0 new DRC and more than A and R. Stop if M keeps fewer than 5. Report seconds per arm.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E242, E245 and E249 all handed the open connections to Freerouting (400 s cap, time share, scoped DSN); E084 also used Freerouting. This lays the connections with our own search, the one the diagnosis tool uses to call them via-cause, so Freerouting's slow pass on Aleste is out of the loop.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-30T15:41:30",
+ "by": "lead",
+ "cycle": "20261030-153827-c1",
+ "similar": [
+  {
+   "id": "E249",
+   "score": 0.51
+  },
+  {
+   "id": "E245",
+   "score": 0.46
+  },
+  {
+   "id": "E242",
+   "score": 0.43
+  }
+ ],
+ "tasks": [],
+ "target": "via on Aleste: 100 of v40's 136 via-cause opens (165 opens; vias 368 vs designer 1041, v40 e14-c2); E249 Freerouting with every wire fixed connected 0 of 84 via nets in 989 s (model and no spots), random 11 all rejected; model spots kept 12 vs 0 random, 0 none on 120-channel and PSLab (E242)",
+ "history": [
+  {
+   "when": "2026-10-30T15:41:30",
+   "by": "lead",
+   "cycle": "20261030-153827-c1",
+   "what": "created"
+  }
+ ]
+}
