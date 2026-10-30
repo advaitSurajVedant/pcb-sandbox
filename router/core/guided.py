@@ -112,6 +112,11 @@ def eps():
     return -H * float(os.environ.get("E238_EPS", "0.75")) if NARROW else 0.02
 
 
+CORR_N = float(os.environ.get("E238_CORR", "0"))   # E238: corridor half width round the lane (mm); 0 = old corridor
+DIRECT_ONLY = False
+DIRECT = os.environ.get("E238_DIRECT", "0") == "1"   # E238: try the lane path itself first
+DEAD_N = float(os.environ.get("E238_DEAD", "0.02"))   # E238: free play round the lane centre (mm)
+WSLACK = float(os.environ.get("E238_WS", "0"))   # E238: extra width taken off a lane wire for grid rounding (mm)
 SAMENET_VIA = 0  # E214 step 4: a new via keeps via pitch from vias of its own net
 
 
@@ -427,7 +432,10 @@ def lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, prm):
     cb = (sum(e[0] for e in eb) / n, sum(e[1] for e in eb) / n)
     raw = R.build_poly(bd, ca, cb, grid)
     plan_pts = R.clean(raw)
-    P = R.Poly(plan_pts) if len(plan_pts) >= 2 else None
+    if NARROW and CORR_N > 0 and bd.get("dpts"):   # E238: the lane is the designer's own path when we have it
+        dp = [(q[0], q[1]) for q in bd["dpts"]]
+        plan_pts = [q for k, q in enumerate(dp) if k == 0 or q != dp[k - 1]]
+    P =R.Poly(plan_pts) if len(plan_pts) >= 2 else None
     if P is None:
         rep["why"] = "path too short"
         return [], [], rep
@@ -437,6 +445,8 @@ def lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, prm):
     pit = [x for x in (bd.get("pitch_a"), bd.get("pitch_b")) if x]
     lp = min(max(min(pit) if pit else minp, minp), 3 * minp)
     lp_n = bd.get("lane_pitch") or (min(pit) if pit else 0)
+    if NARROW and lp_n:
+        lp = lp_n   # E238: lanes at the real pitch, not the class width + clearance
     qa = [P.lateral(*ea[i]) for i in range(n)]
     order = sorted(range(n), key=lambda i: qa[i])
     clr, eclr, via_d = c.clr / MM, c.edge_clr / MM, c.via_d / MM
@@ -444,10 +454,48 @@ def lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, prm):
     for i in order:
         w_iu = c.width_of(bd["nets"][i])
         if NARROW and lp_n:
-            w_iu = max(min(w_iu, int((lp_n - c.clr / MM) * MM)), c.minw)
+            w_iu = max(min(w_iu, int((lp_n - c.clr / MM - WSLACK) * MM)), c.minw)
         wmm = w_iu / MM
         net = bd["nets"][i]
         p0, p1 = S.mm(pa[i].GetPosition()), S.mm(pb[i].GetPosition())
+        if NARROW and DIRECT and bd.get("dpts"):   # E238: the lane itself, exact (no grid snapping), if it is legal now
+            dp = bd["dpts"]
+            dlegs, dvias = [], []
+            for u_, v_ in zip(dp, dp[1:]):
+                if (u_[0], u_[1]) == (v_[0], v_[1]):
+                    dvias.append((u_[0], u_[1]))
+                else:
+                    dlegs.append((LAY[u_[2]], (u_[0], u_[1]), (v_[0], v_[1])))
+            dnew, dok = [], bool(dlegs)
+            for ly, a_, b_ in dlegs:
+                if why_not(c, pa[i], S.v(*a_), S.v(*b_), w_iu, PYL[ly], base + accepted + dnew):
+                    dok = False
+                    break
+                dnew.append((S.seg_shape(S.v(*a_), S.v(*b_), w_iu), pa[i].GetNetCode(), PYL[ly]))
+            if dok:
+                for vp in dvias:
+                    if not via_ok(c, S.v(*vp), base + accepted + dnew, pa[i].GetNetCode()):
+                        dok = False
+                        break
+                    sh = S.seg_shape(S.v(*vp), S.v(*vp), int(c.via_d))
+                    dnew += [(sh, pa[i].GetNetCode(), pcbnew.F_Cu), (sh, pa[i].GetNetCode(), pcbnew.B_Cu)]
+            if dok:
+                accepted += dnew
+                wires = rep.setdefault("_w", [])
+                for ly, a_, b_ in dlegs:
+                    wires.append((pa[i].GetNetCode(), ly, a_, b_, w_iu))
+                    acc.append((ly, a_, b_, wmm / 2, net))
+                    rep["len_mm"] += math.hypot(b_[0] - a_[0], b_[1] - a_[1])
+                for vp in dvias:
+                    rep.setdefault("_v", []).append((pa[i].GetNetCode(), vp))
+                    vias_all.append((vp, net))
+                rep["laid"] += 1
+                rep["vias"] += len(dvias)
+                rep["direct"] = rep.get("direct", 0) + 1
+                continue
+            if DIRECT_ONLY:
+                rep["fails"].append([i, "direct"])
+                continue
         lane_pts = prev if prev is not None else plan_pts
         allp = [p0, p1] + lane_pts
         for pd_ in (pa[i], pb[i]):   # the whole connector / chip: a pin may have to leave it round its end
@@ -478,13 +526,16 @@ def lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, prm):
         s = (int(round((t0[0] - x0) / H)), int(round((t0[1] - y0) / H)))
         g = (int(round((t1[0] - x0) / H)), int(round((t1[1] - y0) / H)))
         if prev is None:
-            lane, D = lane_field(lane_pts, x0, y0, nx, ny, 0.0, (n / 2) * lp + 0.3)
+            lane, D = lane_field(lane_pts, x0, y0, nx, ny, 0.0, DEAD_N if NARROW and CORR_N > 0 else (n / 2) * lp + 0.3)
         else:
             lane, D = lane_field(lane_pts, x0, y0, nx, ny, lp * (gap + 1), 0.05)
         slay, glay = [l0], [l1]
         ii, jj = np.meshgrid(np.arange(nx), np.arange(ny), indexing="ij")
         near_end = ((ii - s[0]) ** 2 + (jj - s[1]) ** 2 < (END_R / H) ** 2) | ((ii - g[0]) ** 2 + (jj - g[1]) ** 2 < (END_R / H) ** 2)
-        out_c = ~((D <= (CORR if prev is None else CORR2)) | near_end)
+        if NARROW and CORR_N > 0:   # E238: stay on the lane (the designer's path), also near the ends
+            out_c = ~((D <= CORR_N) | (near_end & (D <= 3 * CORR_N)))
+        else:
+            out_c = ~((D <= (CORR if prev is None else CORR2)) | near_end)
         mw_full = [mw[0].copy(), mw[1].copy()]
         mw = [mw[0] | out_c, mw[1] | out_c]
         for li in (0, 1):
@@ -567,6 +618,18 @@ def lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, prm):
     w_out, v_out = rep.pop("_w", []), rep.pop("_v", [])
     rep["len_mm"] = round(rep["len_mm"], 1)
     return w_out, v_out, rep
+
+
+def lay_two_pass(c, ob, bundles, accepted, acc, vias_all, grid, prm):
+    """E238: pass 1 lays every wire that has an exact legal lane (its own path), pass 2 searches for the rest round them"""
+    global DIRECT_ONLY, DIRECT
+    DIRECT_ONLY, DIRECT = True, True
+    res = [lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, prm) for bd in bundles]
+    DIRECT_ONLY, DIRECT = False, False
+    for k, bd in enumerate(bundles):
+        if res[k][2]["laid"] == 0:
+            res[k] = lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, prm)
+    return res
 
 
 UNLOCK_W, UNLOCK_V = set(), set()   # E216: rescued wires/vias left unlocked (TRUNK arm)

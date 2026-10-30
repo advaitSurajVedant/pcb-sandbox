@@ -72,6 +72,29 @@ def _bmc(ob, x0, y0, nx, ny, *a):
 
 
 G.astar = _cap
+WLOG = []
+_wn = G.why_not
+
+
+def _wnl(c, pad, a, b, w, layer, others):
+    r = _wn(c, pad, a, b, w, layer, others)
+    if r == "wire" and os.environ.get("E238_DIAG"):
+        sh = S.seg_shape(a, b, w)
+        net = pad.GetNetCode()
+        for osh, onet, olay in others:
+            if onet != net and olay == layer and sh.Collide(osh, c.clr):
+                lo, hi = 0, c.clr
+                while hi - lo > 100:
+                    m = (lo + hi) // 2
+                    lo, hi = (m, hi) if sh.Collide(osh, m) else (lo, m)
+                bb = osh.BBox()
+                WLOG.append(dict(net=pad.GetNetname(), a=[round(a.x / MM, 2), round(a.y / MM, 2)], b=[round(b.x / MM, 2), round(b.y / MM, 2)],
+                                 w=round(w / MM, 3), gap=round(lo / MM, 3), other=onet, obb=[round(bb.GetX() / MM, 2), round(bb.GetY() / MM, 2), round(bb.GetWidth() / MM, 2), round(bb.GetHeight() / MM, 2)]))
+                break
+    return r
+
+
+G.why_not = _wnl
 G.build_masks = _bmc
 
 
@@ -121,8 +144,21 @@ def make_layfn(mode, store):
 res = json.loads((OUT / f"trace{TAG}.json").read_text()) if (OUT / f"trace{TAG}.json").exists() else {}
 for mode in (sys.argv[3].split(",") if len(sys.argv) > 3 else ["alone", "sequence"]):
     st = []
+    lall = None
+    if mode == "twopass":
+        def lall(c, ob, bundles, accepted, acc, vias_all, grid, prm, st=st):
+            if CLR_SCALE != 1.0:
+                c.clr = int(c.clr * CLR_SCALE)
+            out = G.lay_two_pass(c, ob, bundles, accepted, acc, vias_all, grid, prm)
+            for bd, (w_, v_, r_) in zip(bundles, out):
+                st.append(dict(net=bd["nets"][0], bundle=bd.get("bundle"), laid=r_["laid"], fails=r_["fails"], designer_block=None,
+                               dlen=0, len=r_["len_mm"], vias=r_["vias"], direct=r_.get("direct"), wide=r_.get("wide"), mask=None))
+            return out
     G.run(str(OUT / "plain_input.kicad_pcb"), str(OUT / "plan/plan.json"), str(OUT / f"{mode}{TAG}.kicad_pcb"),
-          str(OUT / f"{mode}{TAG}_report.json"), True, None, make_layfn(mode, st))
+          str(OUT / f"{mode}{TAG}_report.json"), True, None, make_layfn(mode, st), lall)
     res[mode] = st
     print(mode, sum(x["laid"] for x in st), "of", len(st), flush=True)
     (OUT / f"trace{TAG}.json").write_text(json.dumps(res, indent=1))
+
+if os.environ.get('E238_DIAG'):
+    (OUT / 'wlog.json').write_text(json.dumps(WLOG, indent=0))
