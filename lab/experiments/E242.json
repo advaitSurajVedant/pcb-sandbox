@@ -29,6 +29,12 @@
    "cycle": "20261030-120146-c1",
    "by": "builder",
    "note": "step 2: no-rip finisher (all copper locked), arms M/R/N + arm A autopsy-path legality"
+  },
+  {
+   "when": "2026-10-30T13:29:25",
+   "cycle": "20261030-123530-c1",
+   "by": "builder",
+   "note": "step 4: spot shift + dangling prune, M/R/N on 120/PSLab/Aleste: M keeps 12 of 130 via opens (120: 5, PSLab: 7, Aleste 0, Freerouting did nothing in the 400 s cap), R 0, N 0, 0 new DRC on kept boards. NO-GO by rule (<=15); legal gain real on the two small boards. runs/builder/e242/step4.md"
   }
  ],
  "status": "running",
