@@ -97,6 +97,20 @@ def raster(b, nets_own, x0, y0, nx, ny):
 def dist_fields(b, own, x0, y0, nx, ny, extra=None):
     """per layer: distance (mm) from each cell to the nearest other copper or the board edge"""
     obs = raster(b, own, x0, y0, nx, ny)
+    if E248 and PADINFO:   # E248: drill holes at the board's/pad's own rule, as extra obstacle disks
+        xs_ = x0 + np.arange(nx) * RES
+        ys_ = y0 + np.arange(ny) * RES
+        for (net_, box_, lm_, hole_) in PADINFO:
+            if hole_ is None or net_ in own:
+                continue
+            hx, hy, hr, hrule = hole_
+            rr = hr + max(hrule - CLR, 0.0)
+            i0, i1 = max(int((hx - rr - x0) / RES) - 1, 0), min(int((hx + rr - x0) / RES) + 2, nx)
+            j0, j1 = max(int((hy - rr - y0) / RES) - 1, 0), min(int((hy + rr - y0) / RES) + 2, ny)
+            if i0 < i1 and j0 < j1:
+                m_ = (xs_[i0:i1, None] - hx) ** 2 + (ys_[None, j0:j1] - hy) ** 2 <= rr * rr
+                for li in (0, 1):
+                    obs[li][i0:i1, j0:j1] |= m_
     if extra is not None:   # lanes and vias of buses planned before this one
         for li in (0, 1):
             if extra[0][li].any():
@@ -618,6 +632,31 @@ def _ends(pa, pb, pa_dir, pb_dir, ESC, ln, legsA, legsB, i):
 
 
 LEGAL_LOG = []
+SAMETIGHT = float(os.environ.get("E248_SAME", "0.1"))   # E248: lanes of one bus closer than this (centre to centre) overlap
+E248 = os.environ.get("PCB_E248") == "1"   # E248 (default off): plan check covers same-bus lanes, pads and drill holes
+PADINFO = []                               # E248: (net name, bbox (x0,y0,x1,y1), layer bits, hole (x, y, r, rule)|None)
+
+
+def load_padinfo(inp):
+    """E248: every pad of the input via pcbnew: net, bbox, copper layers (through-hole = both), drill hole with its rule"""
+    import pcbnew
+    sys.path.insert(0, str(ROOT / "router/escape"))
+    sys.path.insert(0, str(ROOT / "router/core"))
+    import e197_stubs as S_
+    import guided as G_
+    c = S_.Ctx(str(inp))
+    PADINFO.clear()
+    for p in c.pads:
+        r = p.GetBoundingBox()
+        box = (r.GetX() / S_.MM, r.GetY() / S_.MM, r.GetRight() / S_.MM, r.GetBottom() / S_.MM)
+        hs = p.GetDrillSize()
+        hole = None
+        if hs.x > 0:
+            q = S_.mm(p.GetPosition())
+            hole = (q[0], q[1], max(hs.x, hs.y) / S_.MM / 2, G_.hole_rule(c, p))
+        th = hs.x > 0
+        lm = (1 if (p.IsOnLayer(pcbnew.F_Cu) or th) else 0) | (2 if (p.IsOnLayer(pcbnew.B_Cu) or th) else 0)
+        PADINFO.append((p.GetNetname(), box, lm, hole))
 TIGHT = W + CLR - 0.02            # E246: two lanes of different buses closer than this (centre to centre) clash
 
 
@@ -646,40 +685,84 @@ def plan_conflicts(bd, order):
             continue
         T = cKDTree(np.array(pts[li]))
         for a, c in T.query_pairs(TIGHT):
+            if E248 and meta[li][a][0] == meta[li][c][0] and math.dist(pts[li][a], pts[li][c]) >= SAMETIGHT:
+                continue
             ga, ka, sa = meta[li][a]
             gb, kb, sb = meta[li][c]
-            if ga == gb:
-                continue
+            same = ga == gb
+            if E248 and bd[sa[0]]["nets"][0] == bd[sb[0]]["nets"][0]:
+                continue    # one net's own wires may touch
+            if same and (not E248 or sa[0] == sb[0]):
+                continue    # E248: lanes of one bus are checked too (different wires only)
             key = (li,) + tuple(sorted((sa, sb)))
             if key in seen:
                 continue
             seen.add(key)
             kk = "-".join(sorted((ka, kb)))
-            if kk == "leg-leg":
+            if kk == "leg-leg" and E248:
+                owner = ga if same else (ga if order.index(ga) > order.index(gb) else gb)
+            elif kk == "leg-leg":
                 owner = None
             elif kk == "leg-spine":
                 owner = ga if ka == "spine" else gb
+            elif same:
+                owner = ga
             else:
                 owner = ga if order.index(ga) > order.index(gb) else gb
+            if same:
+                kk = "same:" + kk
             cnt[kk] = cnt.get(kk, 0) + 1
             rows.append((owner, kk, pts[li][a][0], pts[li][a][1], li, ga, gb))
+    if E248 and PADINFO:
+        for li in (0, 1):
+            if not pts[li]:
+                continue
+            P_ = np.array(pts[li])
+            own = [None] * len(P_)
+            for q_, (gk_, kd_, (k_, i_)) in enumerate(meta[li]):
+                own[q_] = k_
+            kidx = np.array(own)
+            for pi, (net_, box_, lm_, hole_) in enumerate(PADINFO):
+                if not (lm_ >> li) & 1:
+                    continue
+                cands = []
+                tc = W / 2 + CLR - 0.02
+                dx = np.maximum(np.maximum(box_[0] - P_[:, 0], P_[:, 0] - box_[2]), 0)
+                dy = np.maximum(np.maximum(box_[1] - P_[:, 1], P_[:, 1] - box_[3]), 0)
+                hit = np.hypot(dx, dy) < tc
+                if hole_ is not None:
+                    hit_h = np.hypot(P_[:, 0] - hole_[0], P_[:, 1] - hole_[1]) < hole_[2] + hole_[3] + W / 2 - 0.02
+                else:
+                    hit_h = np.zeros(len(P_), bool)
+                for kind_, hh in (("pad", hit & ~hit_h), ("hole", hit_h)):
+                    seen_k = set()
+                    for q_ in np.nonzero(hh)[0]:
+                        k_ = int(kidx[q_])
+                        if net_ in bd[k_]["nets"] or (kind_, pi, k_) in seen_k:
+                            continue
+                        seen_k.add((kind_, pi, k_))
+                        gk_, kd_, _ = meta[li][q_]
+                        owner = gk_
+                        kk = kind_ + "-" + kd_
+                        cnt[kk] = cnt.get(kk, 0) + 1
+                        rows.append((owner, kk, P_[q_][0], P_[q_][1], li, gk_, None))
     return cnt, rows
 
 
 def legal_rounds(groups, bd, plan_group, extra, stamp, x0, y0, nx, ny, report, reps):
     """E246 (PCB_E246_LEGAL=1): check every bus pair's planned lanes; re-plan the bus that owns a clashing spine with all other
     buses' copper (legs and lanes) charged and the clash spots banned; up to 5 rounds, stop when no fewer clashes over two rounds"""
-    if os.environ.get("PCB_E246_LEGAL") != "1":
+    if os.environ.get("PCB_E246_LEGAL") != "1" and not E248:
         return
     order = list(groups)
     hist = []
-    for rnd in range(6):
+    for rnd in range(int(os.environ.get("E248_ROUNDS", "6"))):
         cnt, rows = plan_conflicts(bd, order)
-        fixable = sum(v for k_, v in cnt.items() if k_ != "leg-leg")
+        fixable = sum(1 for r in rows if r[0] is not None) if E248 else sum(v for k_, v in cnt.items() if k_ != "leg-leg")
         LEGAL_LOG.append(dict(round=rnd, by_kind=cnt, fixable=fixable, buses_with_clash=sorted({str(r[0]) for r in rows if r[0] is not None})))
         print("legal round", rnd, cnt, "fixable", fixable, flush=True)
         hist.append(fixable)
-        if fixable == 0 or rnd == 5 or (len(hist) >= 3 and hist[-1] >= hist[-3]):
+        if fixable == 0 or rnd == int(os.environ.get("E248_ROUNDS", "6")) - 1 or (len(hist) >= 3 and hist[-1] >= hist[-3]):
             break
         todo = [g for g in order if any(r[0] == g for r in rows)]
         for gk in todo:
@@ -705,6 +788,8 @@ def legal_rounds(groups, bd, plan_group, extra, stamp, x0, y0, nx, ny, report, r
 def run(inp, planf, out):
     A = P._autopsy()
     b = A.parse_board(Path(inp))
+    if E248:
+        load_padinfo(inp)
     src = json.loads(Path(planf).read_text())
     bd = src["bundles"]
     x0, y0, x1, y1 = b["bbox"]
