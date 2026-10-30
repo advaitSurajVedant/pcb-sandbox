@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E237/E238 measured alone vs sequence only on the designer's own paths (39 in sequence); E243 measured it for our spines (34 -> 15) but did not say how the buses block each other. This names the blocking class per lost connection and fixes only that class; CROSS adds group layer changes through via rows (8.5) to the spine planner, never tried there.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-30T12:34:08",
+   "cycle": "20261030-122928-c1",
+   "by": "builder",
+   "note": "Part A: 19 lost conns classed WANDER 10 (mostly designer legs), SHARE 8, CROSS 0; no fix built, see runs/builder/e244/step1.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
