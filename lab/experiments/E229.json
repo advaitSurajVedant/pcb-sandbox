@@ -47,6 +47,12 @@
    "cycle": "20261030-043104-c1",
    "by": "builder",
    "note": "launched e229s-20261030-043413 (H1,H2,Z1,Z2), heartbeat ok, 4 routes started; est. end ~06:40"
+  },
+  {
+   "when": "2026-10-30T06:42:48",
+   "cycle": "20261030-063820-c1",
+   "by": "builder",
+   "note": "E229 read: H 19.5, Z 27.5, S 27.5, designer 8 -> mixed: vias not the cost; ~8 opens from our path, ~11.5 from Freerouting re-routing the 24 nets. runs/builder/e229s/read.md"
   }
  ],
  "status": "running",

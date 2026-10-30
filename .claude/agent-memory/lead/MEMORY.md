@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Short side launch + main-bet read gated by one job end → both in ONE builder step; lead pre-reads summary.json into the read bead (E231/E229)](plan_fold_short_launch_into_main_bet_step.md) — 10-30
 - [Learn offline GO at full budget (E228 PSLab 27→12, 120ch 25→16) → stop, follow-on version exp (E233), referee bead dep-linked to build bead same PLAN](plan_offline_go_followon_prelink_referee.md) — 10-30
 - [One-board cause (P8000 PA self-crossings) not general (E232 1606 vs 1563, 9% vias near) → 1-step all-board count before a general fix](plan_one_board_anomaly_check_all_boards_first.md) — 10-30
 - [Job end gates launch + read → launch first (read deps on it, defer to ETA); idle slot step = 1-step diagnose for main bet (E232)](plan_launch_before_read_when_slot_frees.md) — 10-30
