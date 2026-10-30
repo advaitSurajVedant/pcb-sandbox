@@ -594,3 +594,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-29 13:03 | referee | ok | 4 | 8/621 (108.7k) | 1 | 0 | 09ee9e30 | Nothing to score this step, so I stopped without scoring anything. I have no in-progress … |
 | | logbook | | | | | | 16bd2e49 | run history and failures updated |
 
+near-cap builder 74
