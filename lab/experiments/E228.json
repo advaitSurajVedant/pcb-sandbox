@@ -47,6 +47,12 @@
    "cycle": "20261030-035818-c1",
    "by": "builder",
    "note": "e228use launched: e228use-20261030-040330"
+  },
+  {
+   "when": "2026-10-30T04:40:02",
+   "cycle": "20261030-043616-c1",
+   "by": "builder",
+   "note": "step7 read: autopsy confirmed. PSLab opens 12 (via 3, wires 5, free 4), DRC 8 courtyards = input's, no new type; 120ch opens 16 (via 7, free 7, wires 2), DRC 0. Baselines random 17/via7, 42/via34; designer sites 19/via1, 11/via4. Via-cause <=7 and <=10 met, total <=27/25 met. GO (1 run per arm; E19…"
   }
  ],
  "status": "running",
@@ -97,18 +103,24 @@
    "by": "lead",
    "cycle": "20261030-024901-c1",
    "what": "budget +1: step 4 was logged twice by the builder (02:45 and 02:47, one task), so 5 of 6 shows after 4 real steps; +1 so the launch (step 5) and the read (step 6) both fit"
+  },
+  {
+   "when": "2026-10-30T04:40:02",
+   "by": "builder",
+   "cycle": "20261030-043616-c1",
+   "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
   }
  ],
  "card": {
-  "task": "Predict where a via goes on a net (top spot within 1 mm of the designer's via) from pads, keep-outs and board edge only",
-  "inputs": "pads, keep-outs, board edge (no routed copper)",
-  "label": "designer via within 1 mm",
-  "data": "train: designers' boards, 3 epochs; held-out: 301 connections on held-out designers' boards (partial, stopped early); targets not run",
-  "metric": "top1 within 1 mm",
+  "task": "Predict where a layer-change via should sit for an open connection that needs one (top spot within 1 mm of the designer's via)",
+  "inputs": "pads, keep-outs, edge; copper channels zeroed at use (E125 viaspot.pt, copper0 variant)",
+  "label": "designer's via positions on the routed designer boards (E125 data, 484 train boards)",
+  "data": "train 484 boards; held-out designers' boards, plus PSLab and 120-channel (no name or pad-set match, leak.json clean)",
+  "metric": "top spot within 1 mm of a designer via",
   "baseline_name": "plain rule",
-  "why_failed": "loss stays flat (5.39 to 5.29) so it learned almost nothing without copper; 2.0% vs rule 8.3%, far under 2x",
-  "baseline": 0.083,
-  "train": 0.0,
-  "heldout": 0.02
+  "why_failed": "one route run per arm (repeat spread up to 49 opens on big boards); the no-copper retrain failed (2.0% vs rule 8.3%), so the copper-zeroed use of the old model is what works; PSLab 2 of 14 hits only",
+  "baseline": 7.6,
+  "train": 43.8,
+  "heldout": 46.7
  }
 }
