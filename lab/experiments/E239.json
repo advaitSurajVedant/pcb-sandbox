@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E238 tested the wire layer only, with the designer's path or E236's cell-chain plan as input. E059/E091 laid buses with older cores on coarse plans. Here the planner itself changes: an exact fine-grid spine with a width test for n lanes and via rows as part of the search, not a cell chain.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-30T09:04:52",
+   "cycle": "20261030-090159-c1",
+   "by": "builder",
+   "note": "Step 1: fine-grid spine planner (arm S) on P8000 PA region"
+  },
+  {
+   "when": "2026-10-30T09:27:48",
+   "cycle": "20261030-090159-c1",
+   "by": "builder",
+   "note": "Step 1 done: arm S (own fine-grid spines, router/core/spine.py) lays 14/44, 0 new DRC; K 12, D 39. NO-GO (<=18). Spines found for 12/12 buses; lanes fail at tapers (pad 12, hole 12, wire 11), 5 buses need a twist. runs/builder/e239/step1.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
