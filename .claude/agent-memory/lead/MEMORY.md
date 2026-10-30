@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Builder skipped bar halves (E238 s2: arm K + DRC not run) → next bead part A = missing measurements on current best, then code](plan_bar_halves_skipped_measure_first.md) — 10-30
 - [Designer paths illegal at class rule (P8000 bus 0.5 pitch < 0.508; 0.15 clr = 85 DRC) → narrow width, keep clearance, 0-new-DRC bar (E238)](plan_designer_oracle_illegal_narrow_not_clearance.md) — 10-30
 - [Room fixed (E236 105→1/993) but layer laid 7/44 on designer's own paths ("pops" 20M) → stop per check, trace test ALONE/SEQUENCE (E237)](plan_layer_fails_designer_paths_trace_test.md) — 10-30
 - [Planner room model rejected designer's own copper (E235 105/993 overused, 6/24 laid) → step 1 = fit test + designer-path arm (E236 K/D)](plan_planner_fit_test_designer_copper_first.md) — 10-30

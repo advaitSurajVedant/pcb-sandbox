@@ -6,9 +6,9 @@ import sys
 from pathlib import Path
 
 R = Path(__file__).resolve().parents[1]
-O = R / "runs/builder/e238"
+O = R / os.environ.get("E238_DIR", "runs/builder/e238")
 O.mkdir(parents=True, exist_ok=True)
-S = R / "runs/builder/e237"
+S = R / os.environ.get("E238_SRC", "runs/builder/e237")
 if not (O / "plan").exists():
     shutil.copytree(S / "plan", O / "plan")
     for f in S.glob("plain_input.*"):
@@ -22,4 +22,5 @@ for a_ in sys.argv[7:]:   # extra KEY=VALUE settings
 sc = sys.argv[2] if len(sys.argv) > 2 else "1.0"
 r = subprocess.run(["/usr/bin/python3", str(R / "router/e237_trace.py"), str(O), sc, sys.argv[1]], env=env,
                    capture_output=True, text=True, timeout=570)
-print(r.stdout[-600:], r.stderr[-800:])
+(O / 'last_stdout.txt').write_text(r.stdout)
+print(r.stdout[-300:], r.stderr[-800:])

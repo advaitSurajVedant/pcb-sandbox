@@ -468,8 +468,11 @@ def lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, prm):
                     dlegs.append((LAY[u_[2]], (u_[0], u_[1]), (v_[0], v_[1])))
             dnew, dok = [], bool(dlegs)
             for ly, a_, b_ in dlegs:
-                if why_not(c, pa[i], S.v(*a_), S.v(*b_), w_iu, PYL[ly], base + accepted + dnew):
+                wn_ = why_not(c, pa[i], S.v(*a_), S.v(*b_), w_iu, PYL[ly], base + accepted + dnew)
+                if wn_:
                     dok = False
+                    if os.environ.get("E238_DIAG") and DIRECT_ONLY:
+                        print("DIRECTFAIL", net, ly, [round(x, 2) for x in a_], [round(x, 2) for x in b_], wn_, flush=True)
                     break
                 dnew.append((S.seg_shape(S.v(*a_), S.v(*b_), w_iu), pa[i].GetNetCode(), PYL[ly]))
             if dok:
@@ -620,9 +623,134 @@ def lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, prm):
     return w_out, v_out, rep
 
 
+def _pseg(p, a, b):
+    """distance from point p to segment a-b and the nearest point"""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    L = dx * dx + dy * dy
+    t = 0.0 if L == 0 else max(0.0, min(1.0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L))
+    q = (a[0] + t * dx, a[1] + t * dy)
+    return math.hypot(p[0] - q[0], p[1] - q[1]), q
+
+
+def _near_lane(p, lay, ref):
+    """nearest point of the reference lane (same layer) to p: (distance, point)"""
+    best = (1e9, None)
+    for u, v in zip(ref, ref[1:]):
+        if u[2] != lay or v[2] != lay or (u[0], u[1]) == (v[0], v[1]):
+            continue
+        d, q = _pseg(p, u, v)
+        if d < best[0]:
+            best = (d, q)
+    return best
+
+
+def ribbon_push(pts, refs, vrefs, req, vreq, net=None, cap=0.8):
+    """E238 step 3: move the corners of lane pts away from the lanes in refs (laid before it, any bus) until every corner and
+    segment middle is req (centre to centre) from them and vreq from their vias; the two pin ends stay, a via moves with its
+    two layer points. None if it needs more than cap."""
+    q = [list(x) for x in pts]
+    xs, ys = [x[0] for x in q], [x[1] for x in q]
+    box = (min(xs) - cap - 1, min(ys) - cap - 1, max(xs) + cap + 1, max(ys) + cap + 1)
+    refs = [r for n_, r in refs if n_ != net]
+    vrefs = [(x, y) for n_, x, y in vrefs if n_ != net]
+    near = [r for r in refs if not (max(x[0] for x in r) < box[0] or min(x[0] for x in r) > box[2]
+                                    or max(x[1] for x in r) < box[1] or min(x[1] for x in r) > box[3])]
+    nv = [v for v in vrefs if box[0] <= v[0] <= box[2] and box[1] <= v[1] <= box[3]]
+    if not near and not nv:
+        return q
+    fixed = [True] + [False] * (len(q) - 2) + [True]
+    twin = {}
+    for j in range(len(q) - 1):
+        if (q[j][0], q[j][1]) == (q[j + 1][0], q[j + 1][1]):
+            twin[j], twin[j + 1] = j + 1, j
+            if fixed[j] or fixed[j + 1]:
+                fixed[j] = fixed[j + 1] = True
+    for _ in range(80):
+        moved = False
+        disp = {}
+        probes = [(j, j, q[j][:2], q[j][2], vreq if j in twin else req) for j in range(len(q))]
+        for j in range(len(q) - 1):
+            if (q[j][0], q[j][1]) != (q[j + 1][0], q[j + 1][1]) and q[j][2] == q[j + 1][2]:
+                ln_ = math.hypot(q[j + 1][0] - q[j][0], q[j + 1][1] - q[j][1])
+                nn_ = min(max(int(ln_ / 0.4), 3), 40)
+                for f in [(m_ + 0.5) / nn_ for m_ in range(nn_)]:
+                    probes.append((j, j + 1, (q[j][0] + f * (q[j + 1][0] - q[j][0]), q[j][1] + f * (q[j + 1][1] - q[j][1])), q[j][2], req))
+        for ja, jb, p, lay, rq in probes:
+            cand = []
+            for r in near:
+                d, nq = _near_lane(p, lay, r)
+                if nq is not None:
+                    cand.append((d - rq, nq))
+            for v in nv:   # another net's via: copper on both layers
+                cand.append((math.hypot(p[0] - v[0], p[1] - v[1]) - (vreq if ja == jb and ja in twin else vreq), v))
+            if not cand:
+                continue
+            gap, nq = min(cand, key=lambda t: t[0])
+            if gap >= -1e-4:
+                continue
+            d = math.hypot(p[0] - nq[0], p[1] - nq[1])
+            if d < 1e-6:
+                continue
+            ux, uy = (p[0] - nq[0]) / d, (p[1] - nq[1]) / d
+            sh = -gap + 0.0005
+            mv = {ja, jb}
+            mv |= {twin[j] for j in mv if j in twin}
+            mv = {j for j in mv if not fixed[j]}
+            if not mv:
+                continue
+            for j in mv:   # the biggest push a corner is asked for this round, not the sum of them
+                if math.hypot(*disp.get(j, (0, 0))) < sh:
+                    disp[j] = (ux * sh, uy * sh)
+            moved = True
+        for j, (dx_, dy_) in disp.items():
+            q[j][0] += dx_
+            q[j][1] += dy_
+        if not moved:
+            break
+    for j in range(len(q)):
+        if math.hypot(q[j][0] - pts[j][0], q[j][1] - pts[j][1]) > cap:
+            if os.environ.get("E238_DIAG"):
+                print("RIBBON cap", j, [round(x, 2) for x in pts[j]], [round(x, 2) for x in q[j]], "iters", _, flush=True)
+            return None
+    return q
+
+
+def ribbon_regularise(c, bundles, rev=False):
+    """E238 step 3: each bus (wires sharing a 'bundle' number, in pin order) as one ribbon: every lane is pushed off the lanes
+    laid before it (its neighbour in the ribbon, other buses, their vias) to the legal pitch (class width + class clearance),
+    so the whole ribbon shifts sideways as a group where the designer's lanes were tighter than that. Rewrites bd['dpts'] of the
+    wires that move. Returns how many moved."""
+    groups = {}
+    for k, bd in enumerate(bundles):
+        if bd.get("dpts"):
+            groups.setdefault(bd["bundle"] if bd.get("bundle") is not None else ("s", k), []).append(bd)
+    req = max(c.width_of(nm) for bd in bundles for nm in bd["nets"]) / MM + c.clr / MM + 0.003
+    vreq = c.via_d / MM / 2 + c.width_of(bundles[0]["nets"][0]) / MM / 2 + c.clr / MM + 0.003
+    moved = 0
+    refs, vrefs = [], []
+    for g in groups.values():
+        g = g[::-1] if rev else g
+        for bd in g:
+            pts = [list(x) for x in bd["dpts"]]
+            nq = ribbon_push(pts, refs, vrefs, req, vreq, bd["nets"][0])
+            if nq is None:
+                if os.environ.get("E238_DIAG"):
+                    print("RIBBON none", bd["nets"][0], bd.get("bundle"), flush=True)
+                nq = pts
+            elif nq != pts:
+                moved += 1
+            bd["dpts"] = nq
+            refs.append((bd["nets"][0], nq))
+            vrefs += [(bd["nets"][0], x[0], x[1]) for j, x in enumerate(nq[:-1]) if (x[0], x[1]) == (nq[j + 1][0], nq[j + 1][1])]
+    return moved
+
+
 def lay_two_pass(c, ob, bundles, accepted, acc, vias_all, grid, prm):
     """E238: pass 1 lays every wire that has an exact legal lane (its own path), pass 2 searches for the rest round them"""
     global DIRECT_ONLY, DIRECT
+    if NARROW and os.environ.get("E238_RIBBON") in ("1", "-1"):
+        rep_n = ribbon_regularise(c, bundles, rev=os.environ["E238_RIBBON"] == "-1")
+        print("ribbon moved", rep_n, flush=True)
     DIRECT_ONLY, DIRECT = True, True
     res = [lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, prm) for bd in bundles]
     DIRECT_ONLY, DIRECT = False, False

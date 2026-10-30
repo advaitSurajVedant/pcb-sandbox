@@ -86,7 +86,7 @@ def _wnl(c, pad, a, b, w, layer, others):
                 lo, hi = 0, c.clr
                 while hi - lo > 100:
                     m = (lo + hi) // 2
-                    lo, hi = (m, hi) if sh.Collide(osh, m) else (lo, m)
+                    lo, hi = (lo, m) if sh.Collide(osh, m) else (m, hi)
                 bb = osh.BBox()
                 WLOG.append(dict(net=pad.GetNetname(), a=[round(a.x / MM, 2), round(a.y / MM, 2)], b=[round(b.x / MM, 2), round(b.y / MM, 2)],
                                  w=round(w / MM, 3), gap=round(lo / MM, 3), other=onet, obb=[round(bb.GetX() / MM, 2), round(bb.GetY() / MM, 2), round(bb.GetWidth() / MM, 2), round(bb.GetHeight() / MM, 2)]))
