@@ -16,6 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 os.environ["E223_VIAS"] = "1"   # the core sees the routed board's vias as obstacles
+MAXROOM = int(os.environ.get("E223_MAXROOM", "8"))   # most other nets cut for room
 CORE = ["--inner", "1", "--c1", "1", "--sv", "1", "--minseg", "--lock"]
 FR_FLAGS = ["--grid-net-width", "--reroute-net-width", "--mask-clearance", "--grid-rules", "--grid-legal", "--dangling-clean"]
 
@@ -112,6 +113,86 @@ def _rip(src, dst, nets):
     return n
 
 
+def _strip(src, dst, nets):
+    """free board for the path search: every track and via of a net outside `nets` removed."""
+    import pcbnew
+    b = pcbnew.LoadBoard(str(src))
+    n = 0
+    for t in list(b.GetTracks()):
+        if t.GetNetname() not in nets:
+            b.Remove(t)
+            n += 1
+    pcbnew.SaveBoard(str(dst), b)
+    copy_rules(src, dst)
+    return n
+
+
+def _sd(p, q, r, s):
+    """distance between segments pq and rs (mm tuples)."""
+    def pt(a, b, c):
+        dx, dy = c[0] - b[0], c[1] - b[1]
+        L = dx * dx + dy * dy
+        u = 0.0 if L == 0 else max(0.0, min(1.0, ((a[0] - b[0]) * dx + (a[1] - b[1]) * dy) / L))
+        return ((a[0] - b[0] - u * dx) ** 2 + (a[1] - b[1] - u * dy) ** 2) ** 0.5
+
+    def cross(a, b, c, d):
+        def o(x, y, z):
+            return (y[0] - x[0]) * (z[1] - x[1]) - (y[1] - x[1]) * (z[0] - x[0])
+        return o(a, b, c) * o(a, b, d) < 0 and o(c, d, a) * o(c, d, b) < 0
+    if cross(p, q, r, s):
+        return 0.0
+    return min(pt(p, r, s), pt(q, r, s), pt(r, p, q), pt(s, p, q))
+
+
+def _room(ripped, laid_free, dst, nets, maxnets):
+    """Remove from `ripped` the tracks/vias of other nets that lie within clearance of the copper the core laid for `nets` on the
+    free board. Writes dst and dst.rm (the names of the nets cut). Returns the number of nets cut (-1 if over maxnets)."""
+    import pcbnew
+    MM = 1e6
+    bf = pcbnew.LoadBoard(str(laid_free))
+    br = pcbnew.LoadBoard(str(ripped))
+    try:
+        clr = br.GetDesignSettings().m_NetSettings.GetDefaultNetclass().GetClearance() / MM
+    except Exception:  # noqa: BLE001
+        clr = 0.2
+    clr = max(clr, 0.2)
+
+    def key(t):
+        return (t.GetClass(), t.GetLayer(), t.GetStart().x, t.GetStart().y, t.GetEnd().x, t.GetEnd().y, t.GetNetname())
+    have = {key(t) for t in br.GetTracks() if t.GetNetname() in nets}
+    new = []
+    for t in bf.GetTracks():
+        if t.GetNetname() in nets and key(t) not in have:
+            via = t.GetClass() == "PCB_VIA"
+            a = (t.GetStart().x / MM, t.GetStart().y / MM)
+            e = a if via else (t.GetEnd().x / MM, t.GetEnd().y / MM)
+            new.append((via, t.GetLayer(), a, e, (t.GetWidth() if not via else t.GetWidth(t.GetLayer())) / MM / 2))
+    cut, names = [], set()
+    for t in list(br.GetTracks()):
+        if t.GetNetname() in nets:
+            continue
+        via = t.GetClass() == "PCB_VIA"
+        a = (t.GetStart().x / MM, t.GetStart().y / MM)
+        e = a if via else (t.GetEnd().x / MM, t.GetEnd().y / MM)
+        hw = t.GetWidth() / MM / 2 if not via else t.GetWidth(t.GetLayer()) / MM / 2
+        for nv, nl, na, ne, nhw in new:
+            if not (via or nv) and nl != t.GetLayer():
+                continue
+            if _sd(a, e, na, ne) < hw + nhw + clr:
+                cut.append(t)
+                names.add(t.GetNetname())
+                break
+    Path(str(dst) + ".rm").write_text(json.dumps(sorted(names)))
+    if len(names) > maxnets:
+        return -1
+    for t in cut:
+        br.Remove(t)
+    pcbnew.SaveBoard(str(dst), br)
+    copy_rules(ripped, dst)
+    Path(str(dst) + ".rm").write_text(json.dumps(sorted(names)))
+    return len(names)
+
+
 def unlock(src, dst, nets=None):
     helper("unlock", src, dst)
 
@@ -174,8 +255,9 @@ def fr_cleanup(board, nets, secs, out):
     # lock everything already there so Freerouting treats it as fixed
     src = out.with_name(out.stem + "_in.kicad_pcb")
     helper("lock", board, src)
-    r = subprocess.run(["uv", "run", "python", "-m", "router.fr_keepout", str(src), str(out), str(int(secs)), "0"] + FR_FLAGS,
+    r = subprocess.run(["uv", "run", "python", "router/escape/e201_bundles_first.py", "stage-a", str(src), str(out), str(nf), str(secs)],
                        cwd=ROOT, env=env, capture_output=True, text=True, timeout=secs * 3 + 300)
+    out.with_suffix(".err").write_text((r.stdout or "")[-1500:] + (r.stderr or "")[-3000:])
     return out if out.exists() else None
 
 
@@ -184,6 +266,10 @@ def main():
     if a and a[0] == "--helper":
         if a[1] == "rip":
             print("\nRESULT=%d" % _rip(a[2], a[3], json.loads(Path(a[4]).read_text())))
+        elif a[1] == "strip":
+            print("\nRESULT=%d" % _strip(a[2], a[3], set(json.loads(Path(a[4]).read_text()))))
+        elif a[1] == "room":
+            print("\nRESULT=%d" % _room(a[2], a[3], a[4], set(json.loads(Path(a[5]).read_text())), int(a[6])))
         elif a[1] == "unlock":
             _unlock(a[2], a[3])
             print("\nRESULT=0")
@@ -194,6 +280,7 @@ def main():
     routed, inp, planf, out = Path(pos[0]).resolve(), Path(pos[1]).resolve(), Path(pos[2]).resolve(), Path(pos[3])
     nmax = int(a[a.index("--n") + 1]) if "--n" in a else 10 ** 6
     only = [int(x) for x in a[a.index("--only") + 1].split(",")] if "--only" in a else None
+    room = "--room" in a
     frs = float(a[a.index("--fr-s") + 1]) if "--fr-s" in a else 0.0
     out.mkdir(parents=True, exist_ok=True)
     plan = json.loads(planf.read_text())
@@ -226,20 +313,46 @@ def main():
         ripped, laid = w / "ripped.kicad_pcb", w / "laid.kicad_pcb"
         rec["ripped_items"] = rip(cur, ripped, {n: [bd["ends_a"][i], bd["ends_b"][i]] for i, n in enumerate(bd["nets"])})
         (w / "plan.json").write_text(json.dumps(dict(plan, bundles=[bd])))
-        r = sh(["/usr/bin/python3", "router/core/trunk.py", str(ripped), str(w / "plan.json"), str(laid), str(w / "core.json")] + CORE, timeout=580)
-        if r.returncode or not laid.exists():
-            rec.update(laid=0, accepted=False, why="core: " + r.stderr[-200:])
+        def run_core(src, tag):
+            lp = w / (tag + ".kicad_pcb")
+            r = sh(["/usr/bin/python3", "router/core/trunk.py", str(src), str(w / "plan.json"), str(lp), str(w / (tag + ".json"))] + CORE, timeout=580)
+            if r.returncode or not lp.exists():
+                return None, 0, r.stderr[-200:]
+            return lp, json.loads((w / (tag + ".json")).read_text())["bundles"][0].get("laid", 0), ""
+        laid_p, nlaid, err = run_core(ripped, "laid")
+        nwires = rec["wires"]
+        cutnets = set()
+        if room and (laid_p is None or nlaid < nwires):
+            # room for the ribbon: path on a board without the other nets, then rip the other nets' copper that lies on it
+            (w / "nets.json").write_text(json.dumps(sorted(nets)))
+            helper("strip", ripped, w / "free.kicad_pcb", w / "nets.json")
+            fp, nfree, _ = run_core(w / "free.kicad_pcb", "laid_free")
+            rec["laid_free"] = nfree
+            if fp is not None and nfree:
+                nc = helper("room", ripped, fp, w / "roomed.kicad_pcb", w / "nets.json", MAXROOM)
+                rec["room_nets"] = nc
+                rec["room_would_cut"] = len(json.loads(Path(str(w / "roomed.kicad_pcb") + ".rm").read_text()))
+                if nc >= 0:
+                    cutnets = set(json.loads(Path(str(w / "roomed.kicad_pcb") + ".rm").read_text()))
+                    lp2, nl2, err2 = run_core(w / "roomed.kicad_pcb", "laid2")
+                    if lp2 is not None and nl2 >= nlaid:
+                        laid_p, nlaid, err = lp2, nl2, err2
+                    else:
+                        cutnets = set()
+        if laid_p is None:
+            rec.update(laid=0, accepted=False, why="core: " + err)
             log.write(json.dumps(rec) + "\n")
             log.flush()
             print(json.dumps(rec), flush=True)
             continue
-        cj = json.loads((w / "core.json").read_text())["bundles"][0]
-        rec["laid"] = cj.get("laid")
+        laid = laid_p
+        rec["laid"] = nlaid
+        rec["cut_nets"] = sorted(cutnets)
         a1 = autopsy(laid, inp, w / "a_laid.json")
         rec["opens_after_core"] = a1["opens"]
         final = laid
-        if frs and a1["opens"] > a0["opens"]:
-            fr = fr_cleanup(laid, nets, frs, w / "fr.kicad_pcb")
+        if frs and (a1["opens"] > a0["opens"] or cutnets):
+            fr = fr_cleanup(laid, nets | cutnets, frs, w / "fr.kicad_pcb")
             if fr:
                 a2 = autopsy(fr, inp, w / "a_fr.json")
                 rec["opens_after_fr"] = a2["opens"]
