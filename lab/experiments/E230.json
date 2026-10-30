@@ -1,0 +1,47 @@
+{
+ "id": "E230",
+ "title": "Walled-in opens: real walls, or only at the clearance the autopsy assumes?",
+ "directive": "",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Most of the 13 walled opens are walled only at the default clearance and track width the autopsy assumes, or by a pad row the designer passes with a necked wire or a via in or next to the pad; at the board's own rules a path exists.",
+ "change": "Measure only, foreground, no router change: for each of the 13 walled opens, name what walls it (which pads of which nets, keep-out, edge, pour), the widest gap left against the board's own clearance and minimum track width (its .kicad_dru and net classes), and whether the designer's routed board connects that pin and how (track width, via in or next to the pad, which layer). Table per open.",
+ "check": "Decides the next fix: if at least 7 of 13 have a path at the board's own rules or at a width the designer used, the next experiment necks wires or uses the board's rules in the router on ExG; if most are walled at the designer's rules too, they need placement or pours and no router experiment goes there.",
+ "budget": 1,
+ "why_budget": "one foreground measuring step",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-30T02:21:26",
+ "by": "lead",
+ "cycle": "20261030-021832-c1",
+ "similar": [
+  {
+   "id": "E087",
+   "score": 0.32
+  },
+  {
+   "id": "E150",
+   "score": 0.31
+  },
+  {
+   "id": "E068",
+   "score": 0.28
+  }
+ ],
+ "tasks": [],
+ "target": "walled on OpenHardwareExG_Shield and the other dev-v2 boards: 13 opens walled in by pads or edge (ExG 9 of its 17; v40 e14)",
+ "history": [
+  {
+   "when": "2026-10-30T02:21:26",
+   "by": "lead",
+   "cycle": "20261030-021832-c1",
+   "what": "created"
+  }
+ ]
+}
