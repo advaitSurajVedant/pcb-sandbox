@@ -17,6 +17,12 @@
    "cycle": "20261030-153827-c1",
    "by": "builder",
    "note": "build staggered-leg arms F and Z"
+  },
+  {
+   "when": "2026-10-30T16:18:35",
+   "cycle": "20261030-161559-c1",
+   "by": "builder",
+   "note": "step 2: Part A table, stub search for failed buses, literal+guided SEQUENCE"
   }
  ],
  "status": "running",

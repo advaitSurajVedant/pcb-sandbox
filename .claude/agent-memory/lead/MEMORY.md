@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Learn baseline arm beat model (E251 A* 27 vs M 21 vs FR 0, 0 DRC) → chain A+M vs A+A, then baseline = own finisher exp](plan_learn_baseline_arm_wins_promote_it.md) — 10-30
 - [Arm near bar (E250 s1 SEQ 23<28, 5/6 legal), 2nd arm unbuilt → loss table + 2nd arm on failures only + old search finishes rest](plan_arm_near_bar_measure_losses_add_fallback.md) — 10-30
 - [FR 1 pass 989 s joined 0/84 Aleste via nets even scoped (E249); 4th FR finisher on Aleste → own search E251; read finished job at PLAN](plan_fr_one_pass_fails_big_board_use_own_search.md) — 10-30
 - [Full check ~360 clashes in legs: B-end legs reused A-end order + planner kept plans its check rejected; ban loop no converge (E248 s1) → fix at generation](plan_planner_keeps_rejected_plan_fix_generation.md) — 10-30
