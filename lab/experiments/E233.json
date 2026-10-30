@@ -19,13 +19,13 @@
    "note": "Via-spot stage built (router/learn/viaspot/stage.py, hook PCB_E233=1 in fr_keepout/__main__), test matches E228 sites, version via-spot-v1 registered with card. Full re-route does not fit v40's leftover time on 9 of 10 boards (Aleste 20 s left), so v40 gets 60% and the stage 40%."
   }
  ],
- "status": "scoring",
+ "status": "done",
  "versions": [
   "via-spot-v1"
  ],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "no-gain",
+ "result": "dev-v2 run 1 e14: clean 46 = v40 (46,46), no board gained or lost, T0/T1 0. Mean T2 .9907 vs .9938/.9928. Total opens 235 vs v40 175; via-cause 113 vs 62 (target was 136 to 90 or fewer; rose). PSLab opens 67 vs 28, 120-channel 37 vs 25, Aleste 66 vs 61.",
+ "lesson": "The stage's re-route in a 40% budget leaves boards worse than v40's: via-cause opens 62 to 113, PSLab 28 to 67; shortened v40 pass loses more than the spots gain",
  "created": "2026-10-30T05:06:47",
  "by": "lead",
  "cycle": "20261030-050522-c1",
@@ -63,6 +63,12 @@
    "by": "builder",
    "cycle": "20261030-050522-c1",
    "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
+  },
+  {
+   "when": "2026-10-30T10:30:53",
+   "by": "referee",
+   "cycle": "20261030-100914-c1",
+   "what": "verdict no-gain: dev-v2 run 1 e14: clean 46 = v40 (46,46), no board gained or lost, T0/T1 0. Mean T2 .9907 vs .9938/.9928. Total opens 235 vs v40 175; via-cause 113 vs 62 (target was 136 to 90 or fewer; rose). PSLab opens 67 vs 28, 120-channel 37 vs 25, Aleste 66 vs 61."
   }
  ],
  "card": {
@@ -76,5 +82,110 @@
   "baseline": 0.076,
   "train": 0.0,
   "heldout": 0.467
+ },
+ "ended": "2026-10-30T10:30:53",
+ "diagnosis": {
+  "run": "via-spot@v1-e14-c1",
+  "suite": "dev-v2-rs2",
+  "totals": {
+   "free": 52,
+   "via": 113,
+   "wires": 57,
+   "walled": 13
+  },
+  "opens": 235,
+  "unclean": 10,
+  "boards": {
+   "pcbench__Aleste-520EX_aleste": {
+    "opens": 66,
+    "classes": {
+     "free": 21,
+     "via": 37,
+     "wires": 8,
+     "walled": 0
+    }
+   },
+   "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield": {
+    "opens": 20,
+    "classes": {
+     "free": 10,
+     "via": 1,
+     "wires": 0,
+     "walled": 9
+    }
+   },
+   "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator": {
+    "opens": 21,
+    "classes": {
+     "free": 5,
+     "via": 0,
+     "wires": 16,
+     "walled": 0
+    }
+   },
+   "pcbench__karabas-nano_karabas-nano-revB": {
+    "opens": 10,
+    "classes": {
+     "free": 0,
+     "via": 2,
+     "wires": 8,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_120-channel-test-board": {
+    "opens": 37,
+    "classes": {
+     "free": 10,
+     "via": 24,
+     "wires": 3,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_BalthazarKeyboard3-keycaps": {
+    "opens": 4,
+    "classes": {
+     "free": 1,
+     "via": 3,
+     "wires": 0,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_PSLab": {
+    "opens": 67,
+    "classes": {
+     "free": 3,
+     "via": 45,
+     "wires": 19,
+     "walled": 0
+    }
+   },
+   "pcbench__nunchuk_rf_hw_NunchukRF_V3": {
+    "opens": 2,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 2,
+     "walled": 0
+    }
+   },
+   "pcbench__ponchoeduciaaiot_ponchoeduciaaiot": {
+    "opens": 1,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 1,
+     "walled": 0
+    }
+   },
+   "pcbench__pwm-2420-lus_pwm-2420-lus": {
+    "opens": 7,
+    "classes": {
+     "free": 2,
+     "via": 1,
+     "wires": 0,
+     "walled": 4
+    }
+   }
+  }
  }
 }
