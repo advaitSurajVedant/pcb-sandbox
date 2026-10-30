@@ -11,8 +11,15 @@
  "why_budget": "one foreground measuring step",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-30T02:52:45",
+   "cycle": "20261030-024901-c1",
+   "by": "builder",
+   "note": "measure walled opens at board's own rules"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
