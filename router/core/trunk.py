@@ -126,7 +126,9 @@ def _forced_layer(bd, prm):
 
 
 def lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, prm):
-    arm = int(prm.get("arm", 0))
+    if bd.get("noastar") and prm.get("astar", 1):   # E219 (plan json flag only): lay this bundle from the plan's own rows
+        prm = dict(prm, astar=0)
+    arm =int(prm.get("arm", 0))
     if arm and bd["plan"] is not None and not bd.get("_armed"):
         # E212 step 3 (default off): keep call per wire, layer-change call per bundle
         n0 = bd["wires"]
