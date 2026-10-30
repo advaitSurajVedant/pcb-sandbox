@@ -1,0 +1,47 @@
+{
+ "id": "E249",
+ "title": "Via-spot finisher on Aleste that re-routes only the open connections: keep every net's routed copper locked, hand Freerouting just the 165 opens, with model la…",
+ "directive": "D012",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "E245's finisher gave Freerouting far more than the opens (574 unrouted after pass 1), so nothing finished in 989 s or 1978 s. With each via net's routed copper kept and only its open connections handed over, Freerouting finishes a pass well inside 989 s and the model's spots close via-cause opens that random spots and no spots don't.",
+ "change": "Builder changes router/learn/viaspot/run_finisher.py so the DSN keeps all routed wires and vias of every net fixed and lists only the open connections (165 on Aleste); prints connections handed to Freerouting per arm before routing; arms on Aleste at 989 s: model spots, random spots, no spots; per-net accept (0 new shorts, 0 new DRC) as in E242 s2.",
+ "check": "First: connections handed to Freerouting at most 165 in every arm (else fix scope, no route). GO if model spots close and KEEP 20 or more via-cause opens (0 new shorts, 0 new DRC) and more than both random and no spots. Stop if model keeps fewer than 5. The pass log says whether time or no path stopped it.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E242 and E245 stripped whole via nets, so on Aleste Freerouting re-routed hundreds of connections; this keeps every routed wire and hands over only the open connections.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-30T14:35:46",
+ "by": "lead",
+ "cycle": "20261030-143348-c1",
+ "similar": [
+  {
+   "id": "E245",
+   "score": 0.69
+  },
+  {
+   "id": "E242",
+   "score": 0.63
+  },
+  {
+   "id": "E233",
+   "score": 0.44
+  }
+ ],
+ "tasks": [],
+ "target": "via on Aleste: 100 of v40's 136 via-cause opens (165 opens; vias 368 vs designer 1041, v40 e14-c2); E245 finisher handed Freerouting 574+ connections, kept 0 at 989 s and 1978 s; on PSLab and 120-channel model kept 12, random 0 (E242)",
+ "history": [
+  {
+   "when": "2026-10-30T14:35:46",
+   "by": "lead",
+   "cycle": "20261030-143348-c1",
+   "what": "created"
+  }
+ ]
+}

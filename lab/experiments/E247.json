@@ -25,11 +25,11 @@
    "note": "literal DE seq 7/44 (alone 32), S seq 5/44; clashes DE: 15 same-bus (plan check skips same-bus), 10 other-bus track, 0 vias, 8 holes; 0 new DRC; NO-GO. part A not done"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The plan is still not legal, so writing it as copper is worse than the search: literal lay on P8000's PA region got 7 of 44 in sequence (guided search 15, each alone 32), S arm 5 of 44. Of the DE losses: 15 hit a lane of the same bus (14 of these pairs are planned within 0.025 mm; the plan check skips same-bus pairs), 8 hit other pads' drill holes (the plan ignores holes), 10 other-bus track rows…",
  "created": "2026-10-30T14:28:08",
  "by": "lead",
  "cycle": "20261030-142631-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261030-142631-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-30T14:35:20",
+   "by": "lead",
+   "cycle": "20261030-143348-c1",
+   "what": "stopped: The plan is still not legal, so writing it as copper is worse than the search: literal lay on P8000's PA region got 7 of 44 in sequence (guided search 15, each alone 32), S arm 5 of 44. Of the DE losses: 15 hit a lane of the same bus (14 of these pairs are planned within 0.025 mm; the plan…"
   }
- ]
+ ],
+ "ended": "2026-10-30T14:35:20"
 }

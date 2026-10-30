@@ -19,11 +19,11 @@
    "note": "Moved E242 runner to router/learn/viaspot/run_finisher.py with Aleste plan mode (M@989, M@1978, N@989, R@989) and Freerouting pass log; 120-channel M check reproduces 25->20, 0 new shorts/DRC. Not launched."
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The finisher's re-route scope fails on Aleste, not the spots or the time: Freerouting got far more than the 165 open connections (574 still unrouted after pass 1 at 989 s, 416 after 2 passes at 1978 s), so the model spots kept 0 of 84 via nets at both times, no spots 0, random 0 kept (7 raw, 167 new errors). Stop rule (<5 at both) met. Next: hand Freerouting only the open connections and keep eac…",
  "created": "2026-10-30T13:32:50",
  "by": "lead",
  "cycle": "20261030-133039-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261030-133039-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-30T14:35:20",
+   "by": "lead",
+   "cycle": "20261030-143348-c1",
+   "what": "stopped: The finisher's re-route scope fails on Aleste, not the spots or the time: Freerouting got far more than the 165 open connections (574 still unrouted after pass 1 at 989 s, 416 after 2 passes at 1978 s), so the model spots kept 0 of 84 via nets at both times, no spots 0, random 0 kept (7 ra…"
   }
- ]
+ ],
+ "ended": "2026-10-30T14:35:20"
 }

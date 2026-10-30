@@ -1,0 +1,60 @@
+{
+ "id": "E248",
+ "title": "Fully legal plan: the plan check covers same-bus lanes, other pads and drill holes; re-plan until 0 clashes, then lay the lanes literally and by the guided sea…",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Literal laying lost 37 of 44 because the plan itself overlaps: same-bus lanes 0.025 mm apart (15 losses) and drill holes (8). If the plan check tests every lane pair (same bus too), pads and holes at the board's clearance, and the planner re-plans until none clash, the literal lay keeps most of what each wire gets alone (32 of 44).",
+ "change": "Builder extends E246's plan_conflicts (router/core) to same-bus lane pairs (drop the ga == gb skip), other pads and drill holes at the board's clearance; re-plan rounds until 0 clashes (count per round); then re-run E247's literal and guided sequence on P8000's PA region, DE and S arms; fix the S clash split crash and resolve the 10 other-bus rows' layer.",
+ "check": "GO if literal DE in sequence lays 28 or more of 44 AND S 14 or more, plan check 0 clashes of every kind, 0 new clearance/track_width/short DRC on the region. NO-GO if literal DE lays 20 or fewer with 0 plan clashes: then the clash table by kind names what still differs between plan and copper. 21-27: report and stop.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E246 and E247 checked only pairs of different buses and ignored pads and holes; this makes the check cover same-bus lanes, pads and holes, which E247's clash table found were 23 of 37 losses.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-30T14:37:26",
+   "cycle": "20261030-143348-c1",
+   "by": "builder",
+   "note": "make plan check cover same-bus, pads, holes; replan; relay literal"
+  },
+  {
+   "when": "2026-10-30T14:59:14",
+   "cycle": "20261030-143348-c1",
+   "by": "builder",
+   "note": "Full plan check built (flag PCB_E248): DE1 plan has 141+59 same-bus, 95 other-bus leg, 27 pad, 13 hole clashes; re-plan 411->358 in 1 round, 300s/round, no legal plan so no literal re-run; end legs cross (PA5/PA3). runs/builder/e248/step1.md"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-30T14:35:33",
+ "by": "lead",
+ "cycle": "20261030-143348-c1",
+ "similar": [
+  {
+   "id": "E247",
+   "score": 0.55
+  },
+  {
+   "id": "E246",
+   "score": 0.36
+  },
+  {
+   "id": "E238",
+   "score": 0.32
+  }
+ ],
+ "tasks": [],
+ "target": "wires on P8000: 14 of 18 opens blocked by other nets' wires (v40 e14-c2); PA region (44 connections): literal lay 7 in sequence vs 32 alone; losses 15 same-bus lane overlaps (plan check skips same-bus pairs), 8 drill holes, 10 other-bus unresolved; bundle score 0.483 all boards",
+ "history": [
+  {
+   "when": "2026-10-30T14:35:33",
+   "by": "lead",
+   "cycle": "20261030-143348-c1",
+   "what": "created"
+  }
+ ]
+}
