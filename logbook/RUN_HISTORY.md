@@ -593,3 +593,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-28 11:03 | referee | ok | 8 | 14/1.4k (193.3k) | 0 | 0 | 6c64a581 | The v54 job is still running, and it holds the one job slot. I have nothing to score unti… |
 | | logbook | | | | | | 4a800811 | run history and failures updated |
 
+near-cap builder 64
