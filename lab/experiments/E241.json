@@ -1,0 +1,54 @@
+{
+ "id": "E241",
+ "title": "Escape first: each pin threads the pad-row gaps to its lane's entry point, then the spine runs between entry points",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "The spine search is not what fails; the leg from each pin to the ribbon is. If each pin first gets its own short route through the gaps of the pad field (exact pads and drills, lanes in order so they do not cross) to an entry point beyond it, and the spine runs between those entry points, the ribbon layer lays most of the region, as it did on the designer's paths (39 of 44).",
+ "change": "router/core/spine.py behind its flag (default off): (0) revert the S2b taper pre-test (ESC_LIST=(1.6,), no taper_layers in the search) and confirm arm S still lays 14 of 44; (1) the spine search takes given entry points at both ends of a bus instead of the pins; (2) arm DE: entry points = where the designer's wire of each net first leaves its part's pad field (pad box + 2 mm), legs = the designer's copper up to there; (3) arm E: a per-pin grid A* on the exact field (pads, drills, earlier lanes and legs) from each pin to an entry slot on a line just beyond the pad field, lanes taken outermost first so legs never cross, mirror buses enter from the side that keeps order; true permutations (buses 4, 8) are laid untwisted and counted apart. Ribbon layer unchanged (PCB_CORE_NARROW=1 E238_RIBBON…",
+ "check": "Step 1, E239 trace test on P8000's PA region: arm S reproduces 14 of 44 first; then DE and E. Pass: E >= 30 of 44 SEQUENCE and kicad-cli DRC adds 0 clearance and 0 track_width errors; per bus lanes laid and fails (pad, drill, wire) against E240's 15/10/8. NO-GO: E <= 20; the lesson then names the part from DE: DE >= 30 means our pin legs fail, DE <= 20 means the spine between good entries fails. Step 2: twist via rows for the 2 permuted buses, E >= 36. Step 3: full P8000 route (core lays the region, Router v40 the rest) against v40's 18 opens (14 wires) and P8000's bundle score.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E239/E240 searched spines from the pins with a straight or wedge leg; E091 dropped lanes that could not leave their pad one at a time; E133 gave the designer's escapes on 120-channel to the old ribbon corridor. Here each pin gets its own routed leg through the pad-row gaps to an entry slot, and the spine starts at those slots; arm DE splits leg from spine on the same region.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-30T10:12:00",
+   "cycle": "20261030-100914-c1",
+   "by": "builder",
+   "note": "revert S2b, add entry-point spine + per-pin leg A*; trace test on P8000 PA"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-30T10:10:36",
+ "by": "lead",
+ "cycle": "20261030-100914-c1",
+ "similar": [
+  {
+   "id": "E239",
+   "score": 0.53
+  },
+  {
+   "id": "E240",
+   "score": 0.51
+  },
+  {
+   "id": "E091",
+   "score": 0.3
+  }
+ ],
+ "tasks": [],
+ "target": "wires on P8000: 14 of 18 opens blocked by other nets' wires (v40 e14-c2); on the PA region our spines lay 12-14 of 44, the designer's paths 39 (E239/E240); E240's violations sit below the pin row (bus 0: 89 of 119), a 2.5 mm pad row at y~34.5 blocks every straight taper; bundle score 0.483 all boards",
+ "history": [
+  {
+   "when": "2026-10-30T10:10:36",
+   "by": "lead",
+   "cycle": "20261030-100914-c1",
+   "what": "created"
+  }
+ ]
+}

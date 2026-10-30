@@ -3,6 +3,7 @@ via row where it changes layer; lanes = offsets of the spine. Output: plan.json 
 router/e237_plan.py, each wire its own one-wire bundle tagged with its bus, dpts = exact points (x, y, layer index)).
 Does not read the designer's copper. usage: python3 router/core/spine.py <dir with plain_input.kicad_pcb> <bus plan.json> <out dir>"""
 import heapq
+import os
 import json
 import math
 import sys
@@ -47,8 +48,8 @@ def raster(b, nets_own, x0, y0, nx, ny):
         x, y, pw, ph, pa, shape, mask, net = p[:8]
         if p[8] and names[net] not in nets_own:
             r_ = p[8] / 2 + 0.05
-            a_, c_ = max(ix(x - r_), 0), min(ix(x + r_) + 1, nx)
-            d_, e_ = max(iy(y - r_), 0), min(iy(y + r_) + 1, ny)
+            a_, c_ = max(ix(x - r_), 0), min(max(ix(x + r_) + 1, 0), nx)
+            d_, e_ = max(iy(y - r_), 0), min(max(iy(y + r_) + 1, 0), ny)
             if a_ < c_ and d_ < e_:
                 gx = x0 + np.arange(a_, c_)[:, None] * RES
                 gy = y0 + np.arange(d_, e_)[None, :] * RES
@@ -57,8 +58,12 @@ def raster(b, nets_own, x0, y0, nx, ny):
             continue
         if abs(math.sin(math.radians(pa))) > 0.7:
             pw, ph = ph, pw
-        a, c = max(ix(x - pw / 2), 0), min(ix(x + pw / 2) + 1, nx)
-        d, e = max(iy(y - ph / 2), 0), min(iy(y + ph / 2) + 1, ny)
+        if RES < 0.07:   # E241 fine grid: cells whose centre lies in the pad (the +1 cell margin would close the 0.9 mm pad-row gaps)
+            a, c = max(int(math.ceil((x - pw / 2 - x0) / RES - 1e-9)), 0), min(max(int(math.floor((x + pw / 2 - x0) / RES + 1e-9)) + 1, 0), nx)
+            d, e = max(int(math.ceil((y - ph / 2 - y0) / RES - 1e-9)), 0), min(max(int(math.floor((y + ph / 2 - y0) / RES + 1e-9)) + 1, 0), ny)
+        else:
+            a, c = max(ix(x - pw / 2), 0), min(max(ix(x + pw / 2) + 1, 0), nx)
+            d, e = max(iy(y - ph / 2), 0), min(max(iy(y + ph / 2) + 1, 0), ny)
         for li in (0, 1):
             if mask >> li & 1:
                 M[li][a:c, d:e] = True
@@ -414,6 +419,165 @@ def taper_layers(D, c, es, dirv, Lg, order, x0, y0, nx, ny):
     return ok
 
 
+MODE = "S"                       # E241: "S" = old straight/taper-free ends, "E" = per-pin legs through the pad field to entry slots
+SLOT_P = 0.6                     # slot pitch (legs need grid room); the stub to the lane start tapers to PITCH
+LE_LIST = (2.0, 3.0, 4.0, 5.0, 6.5, 8.0)
+SHIFTS = (0.0, 1.0, -1.0, 2.0, -2.0, 3.5, -3.5, 5.0, -5.0, 7.0, -7.0)   # mm from the pin-row centre to the slot line
+
+
+def leg_astar(Dk, x0, y0, nx, ny, li, s, g, relax_r=0.5):
+    """one pin leg: 8-neighbour A* on layer li of the exact field Dk (window cropped), start/goal relaxed near the ends. -> [(x, y)] or None"""
+    pad = 4.0
+    xa, xb = min(s[0], g[0]) - pad, max(s[0], g[0]) + pad
+    ya, yb = min(s[1], g[1]) - pad, max(s[1], g[1]) + pad
+    i0, i1 = max(int((xa - x0) / RES), 0), min(int((xb - x0) / RES) + 1, nx)
+    j0, j1 = max(int((ya - y0) / RES), 0), min(int((yb - y0) / RES) + 1, ny)
+    d = Dk[li][i0:i1, j0:j1]
+    thr = W / 2 + CLR + LMARG
+    free = d > thr
+    cs = (int(round((s[0] - x0) / RES)) - i0, int(round((s[1] - y0) / RES)) - j0)
+    cg = (int(round((g[0] - x0) / RES)) - i0, int(round((g[1] - y0) / RES)) - j0)
+    r = int(relax_r / RES)
+    for c in (cs, cg):
+        a0, a1, b0, b1 = max(c[0] - r, 0), min(c[0] + r + 1, free.shape[0]), max(c[1] - r, 0), min(c[1] + r + 1, free.shape[1])
+        free[a0:a1, b0:b1] |= d[a0:a1, b0:b1] > W / 2 + CLR - 0.03
+    if not (0 <= cs[0] < free.shape[0] and 0 <= cs[1] < free.shape[1] and 0 <= cg[0] < free.shape[0] and 0 <= cg[1] < free.shape[1]):
+        return None
+    if os.environ.get('E241_DBG2'):
+        print('   astar s', cs, bool(free[cs]), round(float(d[cs]), 2), 'g', cg, bool(free[cg]), round(float(d[cg]), 2), free.shape, 'win', round(float(d.max()), 2), 'near', [round(float(v), 2) for v in d[cs[0]-3:cs[0]+4:3, cs[1]-3:cs[1]+4:3].ravel()], flush=True)
+    if not free[cs] or not free[cg]:
+        return None
+    lab, _ = ndimage.label(free, structure=np.ones((3, 3)))
+    if lab[cs] != lab[cg]:
+        return None
+    pq, best, prev = [(0.0, 0.0, cs)], {cs: 0.0}, {}
+    nbr = [(1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)]
+    n = 0
+    while pq:
+        f, gc, u = heapq.heappop(pq)
+        if gc > best.get(u, 1e18):
+            continue
+        if u == cg:
+            break
+        n += 1
+        if n > 400000:
+            return None
+        for di, dj in nbr:
+            a, c = u[0] + di, u[1] + dj
+            if 0 <= a < free.shape[0] and 0 <= c < free.shape[1] and free[a, c]:
+                nc = gc + RES * (1.4142 if di and dj else 1.0)
+                if nc < best.get((a, c), 1e18):
+                    best[(a, c)], prev[(a, c)] = nc, u
+                    heapq.heappush(pq, (nc + math.hypot(a - cg[0], c - cg[1]) * RES, nc, (a, c)))
+    if cg not in best:
+        return None
+    cells, u = [cg], cg
+    while u in prev:
+        u = prev[u]
+        cells.append(u)
+    cells.reverse()
+    xy = [(x0 + (c[0] + i0) * RES, y0 + (c[1] + j0) * RES) for c in cells]
+
+    def ok(x, y):
+        i, j = int(round((x - x0) / RES)) - i0, int(round((y - y0) / RES)) - j0
+        return 0 <= i < free.shape[0] and 0 <= j < free.shape[1] and bool(free[i, j])
+    q = smooth(xy, ok)
+    q[0], q[-1] = tuple(s), tuple(g)
+    return q
+
+
+def stamp_leg(Dk, x0, y0, nx, ny, li, pts):
+    """other pins' legs must stay W + CLR from this one: lower Dk on layer li round the leg"""
+    xs = [p[0] for p in pts]
+    ys = [p[1] for p in pts]
+    R = 2.0
+    i0, i1 = max(int((min(xs) - R - x0) / RES), 0), min(int((max(xs) + R - x0) / RES) + 1, nx)
+    j0, j1 = max(int((min(ys) - R - y0) / RES), 0), min(int((max(ys) + R - y0) / RES) + 1, ny)
+    m = np.zeros((i1 - i0, j1 - j0), bool)
+    for u, v in zip(pts, pts[1:]):
+        k = max(int(math.dist(u, v) / (RES / 2)), 1)
+        for q in range(k + 1):
+            i = int(round((u[0] + (v[0] - u[0]) * q / k - x0) / RES)) - i0
+            j = int(round((u[1] + (v[1] - u[1]) * q / k - y0) / RES)) - j0
+            if 0 <= i < m.shape[0] and 0 <= j < m.shape[1]:
+                m[i, j] = True
+    dd = ndimage.distance_transform_edt(~m) * RES - W / 2 + LMARG - 0.01
+    Dk[li][i0:i1, j0:j1] = np.minimum(Dk[li][i0:i1, j0:j1], dd)
+
+
+FRES = 0.05      # E241: leg grid (pad-row gaps are 0.8 mm: the 0.1 mm grid with its margin closes them)
+LMARG = 0.03
+
+
+def end_window(es, c, out, nrm):
+    """window (x0, y0, nx, ny) at FRES: a square round the pin row that holds every slot line (any side) and the room between"""
+    A = np.array([np.array(e, float) for e in es] + [np.array(c, float)])
+    R = max(LE_LIST) + max(SHIFTS) + 3.0
+    lo, hi = A.min(0) - R, A.max(0) + R
+    return float(lo[0]), float(lo[1]), int((hi[0] - lo[0]) / FRES) + 1, int((hi[1] - lo[1]) / FRES) + 1
+
+
+def window_extra(extra, x0, y0, nx, ny, win):
+    """earlier buses' copper (coarse global rasters) cut to the window and repeated to FRES"""
+    wx0, wy0, wnx, wny = win
+
+    def cut(a):
+        i0, j0 = int(round((wx0 - x0) / RES)), int(round((wy0 - y0) / RES))
+        out = np.zeros((wnx, wny), bool)
+        cn, cm = wnx // 2 + 2, wny // 2 + 2
+        sub = a[max(i0, 0):i0 + cn, max(j0, 0):j0 + cm]
+        up = np.repeat(np.repeat(sub, 2, 0), 2, 1)
+        oi, oj = max(-i0, 0) * 2, max(-j0, 0) * 2
+        up = up[:wnx - oi, :wny - oj]
+        out[oi:oi + up.shape[0], oj:oj + up.shape[1]] = up
+        return out
+    return ([cut(extra[0][0]), cut(extra[0][1])], cut(extra[1]))
+
+
+def esc_legs(b, extra, es, nets, c, t, out, order, Le, li, shift, win, x0, y0, nx, ny, cache):
+    """E241: legs of one bus end: pin -> slot k on the line Le beyond c (shifted sideways), on layer li, exact fine grid.
+    t = travel direction of the spine, order = pins left to right. Outermost lanes first so legs never cross.
+    -> (dict pin index -> [(x, y)], slots) or (None, why)"""
+    global RES
+    n = len(es)
+    t = np.array(t, float)
+    nrm = np.array([-t[1], t[0]])
+    wx0, wy0, wnx, wny = win
+    slots = {i: tuple(np.array(c) + np.array(out, float) * Le + nrm * (shift + (k - (n - 1) / 2) * SLOT_P)) for k, i in enumerate(order)}
+    sorder = sorted(range(n), key=lambda i: abs(order.index(i) - (n - 1) / 2))   # innermost first: outer legs wrap round them
+    legs = {}
+    old = RES
+    RES = FRES
+    try:
+        if "ex" not in cache.setdefault(id(win), {}):
+            cache[id(win)]["ex"] = window_extra(extra, x0, y0, nx, ny, win)
+        for i in sorder:
+            key = (id(win), nets[i])
+            if key not in cache:
+                cache[key] = dist_fields(b, {nets[i]}, wx0, wy0, wnx, wny, cache[id(win)]["ex"])
+            Dw = cache[key]
+            if legs:
+                Dw = [Dw[0].copy(), Dw[1].copy()]
+                for lg in legs.values():
+                    stamp_leg(Dw, wx0, wy0, wnx, wny, li, lg)
+            pts = leg_astar(Dw, wx0, wy0, wnx, wny, li, es[i], slots[i])
+            if pts is None:
+                return None, "leg %d blocked" % i
+            legs[i] = pts
+    finally:
+        RES = old
+    return legs, slots
+
+
+def _ends(pa, pb, pa_dir, pb_dir, ESC, ln, legsA, legsB, i):
+    """full dpts of one lane: pin A, its lead (straight stub S-mode, routed leg E-mode), the lane, lead, pin B"""
+    la, lb = ln[0][2], ln[-1][2]
+    if legsA is None:
+        return [(pa[0], pa[1], la), (pa[0] + pa_dir[0] * ESC, pa[1] + pa_dir[1] * ESC, la)] + list(ln) + \
+               [(pb[0] + pb_dir[0] * ESC, pb[1] + pb_dir[1] * ESC, lb), (pb[0], pb[1], lb)]
+    return [(x, y, la) for x, y in legsA[i]] + list(ln) + [(x, y, lb) for x, y in legsB[i][::-1]]
+
+
 def run(inp, planf, out):
     A = P._autopsy()
     b = A.parse_board(Path(inp))
@@ -430,6 +594,8 @@ def run(inp, planf, out):
     for p in b["pads"]:
         padmask[(round(p[0], 2), round(p[1], 2))] = p[6]
     import os
+    global MODE
+    MODE = os.environ.get("E241_MODE", "S")
     only = os.environ.get("E240_ONLY")
     for gk, idxs in groups.items():
         if only and str(gk) not in only.split(","):
@@ -447,11 +613,15 @@ def run(inp, planf, out):
         sl = [li for li in (0, 1) if all(padmask.get((round(e[0], 2), round(e[1], 2)), 3) >> li & 1 for e in ea)]
         gl = [li for li in (0, 1) if all(padmask.get((round(e[0], 2), round(e[1], 2)), 3) >> li & 1 for e in eb)]
         cand_a, cand_b = _leave(ea, ca, D, x0, y0, RES), _leave(eb, cb, D, x0, y0, RES)
+        if MODE == 'E':
+            cand_a = cand_b = [(0, -1), (0, 1), (-1, 0), (1, 0)]
         spread = max([math.dist(e, ca) for e in ea] + [math.dist(e, cb) for e in eb])
         global FUNNEL, ESC
         la = 3.0
         FUNNEL = la + 1.0
         D0, bans, rep_att = D, [], []
+        legcache = {}
+        legres = {}
         for att in range(ATT):
             D = [d.copy() for d in D0]
             for (bx_, by_, bl_, br_) in bans:
@@ -469,39 +639,57 @@ def run(inp, planf, out):
                 for pb_dir in cand_b:
                     oa_ = sorted(range(n), key=lambda i: cr_(np.array(pa_dir), ea[i], ca))
                     ob2_ = sorted(range(n), key=lambda i: cr_(-np.array(pb_dir), eb[i], cb))
-                    ta = tb = None
-                    for esc_ in ESC_LIST:
-                        ESC = esc_
-                        ta = tb = None
-                        for fx in TAPER_F:
-                            La = ESC + max(spread - hw + W / 2, 0.0) * fx + 0.3
-                            r_ = taper_layers(D, ca, ea, np.array(pa_dir), La, oa_, x0, y0, nx, ny)
-                            if set(r_).intersection(sl):
-                                ta = (La, [li for li in r_ if li in sl])
-                                break
-                        for fx in TAPER_F:
-                            Lb = ESC + max(spread - hw + W / 2, 0.0) * fx + 0.3
-                            r_ = taper_layers(D, cb, eb, np.array(pb_dir), Lb, ob2_[::-1], x0, y0, nx, ny)
-                            if set(r_).intersection(gl):
-                                tb = (Lb, [li for li in r_ if li in gl])
-                                break
-                        if ta is not None and tb is not None:
-                            break
-                    if ta is None or tb is None:
-                        why = "taper blocked"
-                        continue
-                    esc_used = ESC
-                    sa = (ca[0] + pa_dir[0] * ta[0], ca[1] + pa_dir[1] * ta[0])
-                    sb = (cb[0] + pb_dir[0] * tb[0], cb[1] + pb_dir[1] * tb[0])
+                    legsA = legsB = None
+                    if MODE == "E":
+                        nets_ = [w["nets"][0] for w in ws]
+                        tA, tB = np.array(pa_dir, float), -np.array(pb_dir, float)
+                        res_ = {}
+                        wins = {'A': end_window(ea, ca, pa_dir, np.array([-pa_dir[1], pa_dir[0]])), 'B': end_window(eb, cb, pb_dir, np.array([pb_dir[1], -pb_dir[0]]))}
+                        for nm_, es_, c_, t_, o_, ord_, lays_ in (("A", ea, ca, tA, pa_dir, oa_, sl), ("B", eb, cb, tB, pb_dir, ob2_, gl)):
+                            got = None
+                            ck_ = (nm_, tuple(o_), tuple(ord_))
+                            if ck_ in legres:
+                                res_[nm_] = legres[ck_]
+                                continue
+                            for Le in LE_LIST:
+                                for sh in SHIFTS:
+                                    for li_ in lays_:
+                                        lg_, sl_ = esc_legs(b, extra, es_, nets_, c_, t_, o_, ord_, Le, li_, sh, wins[nm_], x0, y0, nx, ny, legcache)
+                                        if os.environ.get('E241_DBG') and lg_ is None:
+                                            print('  try', nm_, Le, sh, li_, sl_, flush=True)
+                                        if lg_ is not None:
+                                            got = (lg_, Le, sh, li_)
+                                            break
+                                    if got:
+                                        break
+                                if got:
+                                    break
+                            res_[nm_] = legres[ck_] = got
+                        if res_["A"] is None or res_["B"] is None:
+                            why = "legs blocked (%s)" % ",".join(k for k, v in res_.items() if v is None)
+                            continue
+                        legsA, legsB = res_["A"][0], res_["B"][0]
+                        ta = (res_["A"][1] + 1.2, [res_["A"][3]], res_["A"][2])
+                        tb = (res_["B"][1] + 1.2, [res_["B"][3]], res_["B"][2])
+                        esc_used = 0.0
+                        nA, nB = np.array([-pa_dir[1], pa_dir[0]]), np.array([pb_dir[1], -pb_dir[0]])
+                        sa = (ca[0] + pa_dir[0] * ta[0] + nA[0] * ta[2], ca[1] + pa_dir[1] * ta[0] + nA[1] * ta[2])
+                        sb = (cb[0] + pb_dir[0] * tb[0] + nB[0] * tb[2], cb[1] + pb_dir[1] * tb[0] + nB[1] * tb[2])
+                    else:
+                        ESC = 1.6
+                        La = ESC + max(spread - hw + W / 2, 0.0) + 0.3
+                        ta, tb, esc_used = (La, sl), (La, gl), ESC
+                        sa = (ca[0] + pa_dir[0] * ta[0], ca[1] + pa_dir[1] * ta[0])
+                        sb = (cb[0] + pb_dir[0] * tb[0], cb[1] + pb_dir[1] * tb[0])
                     q, w_ = spine_search(D, x0, y0, nx, ny, hw, rowhw, sa, sb, ta[1], tb[1], [], [(sa, pa_dir), (sb, pb_dir)])
                     if q is not None:
                         L_ = (0 if oa_ == ob2_ else 1000.0) + sum(math.dist(u[:2], v[:2]) for u, v in zip(q, q[1:])) + VIA_COST * sum(u[2] != v[2] for u, v in zip(q, q[1:]))
                         if L_ < bestlen:
-                            bestlen, pts, why, bd_ = L_, q, w_, (pa_dir, pb_dir, ta[0], tb[0], esc_used)
+                            bestlen, pts, why, bd_ = L_, q, w_, (pa_dir, pb_dir, ta[0], tb[0], esc_used, legsA, legsB)
                     elif pts is None:
                         why = w_
             if pts is not None:
-                pa_dir, pb_dir, La_, Lb_, ESC = bd_
+                pa_dir, pb_dir, La_, Lb_, ESC, legsA, legsB = bd_
             rep = dict(bus=str(gk), n=n, nets=[w["nets"][0] for w in ws], why=why)
             if pts is None:
                 report.append(rep)
@@ -520,8 +708,7 @@ def run(inp, planf, out):
             dl = []
             for lane_k, i in enumerate(oa):
                 ln = lanes[lane_k]
-                dl.append([(ea[i][0], ea[i][1], ln[0][2]), (ea[i][0] + pa_dir[0] * ESC, ea[i][1] + pa_dir[1] * ESC, ln[0][2])] + list(ln)
-                           + [(eb[i][0] + pb_dir[0] * ESC, eb[i][1] + pb_dir[1] * ESC, ln[-1][2]), (eb[i][0], eb[i][1], ln[-1][2])])
+                dl.append(_ends(ea[i], eb[i], pa_dir, pb_dir, ESC, ln, legsA, legsB, i))
             bad = check_lanes(D0, dl, x0, y0, nx, ny) if CHECK else []
             rep_att.append(len(bad))
             if att == 0 and bad:
@@ -540,11 +727,7 @@ def run(inp, planf, out):
         for lane_k, i in enumerate(oa):
             w = ws[i]
             ln = lanes[lane_k]
-            pa_ = (ea[i][0], ea[i][1], ln[0][2])
-            pb_ = (eb[i][0], eb[i][1], ln[-1][2])
-            ea_ = (ea[i][0] + pa_dir[0] * ESC, ea[i][1] + pa_dir[1] * ESC, ln[0][2])
-            eb_ = (eb[i][0] + pb_dir[0] * ESC, eb[i][1] + pb_dir[1] * ESC, ln[-1][2])
-            w["dpts"] = [list(pa_), list(ea_)] + [list(q) for q in ln] + [list(eb_), list(pb_)]
+            w["dpts"] = [list(q) for q in _ends(ea[i], eb[i], pa_dir, pb_dir, ESC, ln, legsA, legsB, i)]
             w["plan"] = cells_plan(w["dpts"], src["grid"], src["grid"]["layers"])
         for k in idxs:
             dp = bd[k]["dpts"]

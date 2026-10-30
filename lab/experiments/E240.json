@@ -25,11 +25,11 @@
    "note": "Built check_lanes+retry, order-aware ends, taper pre-test in router/core/spine.py. S2a 12/44 (S 14): retry cannot fix pin-zone failures; taper pre-test finds bus 0 blocked by a pad row at the pins (needs per-pin gap routing); 5 buses need twists. Bar 30 not met."
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The pin zone is the part that fails, not the spine search. On P8000's PA region (44 connections) the whole-ribbon check (S2a) laid 12 of 44 (E239 own spines 14, designer's paths 39; 33 fails: drill 15, wire 10, pad 8). Ban-and-retry left bus 0 at 119 violations because they sit below the pin row (89 wire violations at y 34.4-36.4, where the old end funnel let the spine run through room for one wi…",
  "created": "2026-10-30T09:30:41",
  "by": "lead",
  "cycle": "20261030-092922-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261030-092922-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-30T10:10:24",
+   "by": "lead",
+   "cycle": "20261030-100914-c1",
+   "what": "stopped: The pin zone is the part that fails, not the spine search. On P8000's PA region (44 connections) the whole-ribbon check (S2a) laid 12 of 44 (E239 own spines 14, designer's paths 39; 33 fails: drill 15, wire 10, pad 8). Ban-and-retry left bus 0 at 119 violations because they sit below the p…"
   }
- ]
+ ],
+ "ended": "2026-10-30T10:10:24"
 }
