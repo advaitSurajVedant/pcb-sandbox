@@ -35,6 +35,12 @@
    "cycle": "20261030-035818-c1",
    "by": "builder",
    "note": "priced 13 swaps: PA bus (8 nets, 24 vias) costs ~19.5 of 25 but confounded by 16 dropped designer nets; flag not built; price.md"
+  },
+  {
+   "when": "2026-10-30T04:13:54",
+   "cycle": "20261030-040604-c1",
+   "by": "builder",
+   "note": "step 5: built H (hole, no PA, 16 nets absent; DRC clean) and Z (flat PA, 24 vias removed; best 2-layer fit still crosses itself 7x) with e229_swap.py split; e229_job.py runs H1,H2,Z1,Z2; launch line in runs/builder/e229/split_launch.md"
   }
  ],
  "status": "running",

@@ -24,9 +24,14 @@ BID = "pcbench__" + NAME
 def one(n, out):
     inp = ROOT / f"runs/structure-freeze/dev-v2-rs2/{BID}/input.kicad_pcb"
     des = ROOT / f"runs/fixtures/{NAME}/raw.kicad_pcb"
-    d = out / f"S{n}"
+    d = out / (f"S{n}" if isinstance(n, int) else n)
     res = dict(swap=n)
-    if not (d / "input.kicad_pcb").exists():
+    if not isinstance(n, int):
+        base = out / n[0]  # H1, H2 are run copies of the split input H (Z1, Z2 of Z)
+        if not (base / "input.kicad_pcb").exists():
+            r = E.sh(["/usr/bin/python3", "router/e229_swap.py", "split", "--which", n[0], "--out", str(out)])
+        shutil.copytree(base, d, dirs_exist_ok=True)
+    elif not (d / "input.kicad_pcb").exists():
         r = E.sh(["/usr/bin/python3", "router/e229_swap.py", "build", "--only", str(n), "--out", str(out)])
         if r.returncode:
             res["error"] = "build: " + r.stderr[-300:]
@@ -62,7 +67,7 @@ def one(n, out):
 
 def main():
     a = sys.argv[1:]
-    only = [int(x) for x in a[a.index("--only") + 1].split(",")] if "--only" in a else list(range(1, 14))
+    only = [x if x[0] in "HZ" else int(x) for x in a[a.index("--only") + 1].split(",")] if "--only" in a else list(range(1, 14))
     jobs = int(a[a.index("--jobs") + 1]) if "--jobs" in a else 4
     out = Path(a[a.index("--out") + 1]) if "--out" in a else ROOT / "runs/builder/e229"
     out.mkdir(parents=True, exist_ok=True)
@@ -75,7 +80,7 @@ def main():
     rows = ["| swap | opens (v40 18, designer-all 8, ours-all 32-34) | causes | wire blockers bundle/single | DRC | copper kept | route s |",
             "|---|---|---|---|---|---|---|"]
     for r in allres:
-        rows.append(f"| S{r['swap']} | {r.get('opens')} | {r.get('causes')} | {r.get('wire_blockers')} | {r.get('drc')} | "
+        rows.append(f"| {'S' if isinstance(r['swap'], int) else ''}{r['swap']} | {r.get('opens')} | {r.get('causes')} | {r.get('wire_blockers')} | {r.get('drc')} | "
                     f"{r.get('copper_check')} | {r.get('route_s')} |")
     (out / "swap.md").write_text("\n".join(rows) + "\n")
 
