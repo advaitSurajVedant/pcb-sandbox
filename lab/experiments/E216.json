@@ -25,11 +25,11 @@
    "note": "step 2 read: NO-GO. karabas 122-127 opens (v40 22), P8000 32/34 (v40 18); shorts 0, no new DRC; every wire-blocked open has a bundle net in the way, ~48 bundle nets stay open too; suggest bundle-after-route next. runs/builder/e216/read.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Fixed bundle copper laid before routing is the part that fails: with the core's 72 of 87 karabas-nano bundle wires fixed, Freerouting ran to its clock in all 6 runs and left 122-127 opens (v40 alone 22), P8000 32-34 (v40 18). Every wire-blocked open on karabas had a bundle net's wire in its way (ALL 104/104, TRUNK 76/79) and about 48 opens were on bundle nets themselves; laying only the trunk-kep…",
  "created": "2026-10-29T14:56:40",
  "by": "lead",
  "cycle": "20261029-145406-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261029-145406-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-29T18:52:36",
+   "by": "lead",
+   "cycle": "20261029-185030-c1",
+   "what": "stopped: Fixed bundle copper laid before routing is the part that fails: with the core's 72 of 87 karabas-nano bundle wires fixed, Freerouting ran to its clock in all 6 runs and left 122-127 opens (v40 alone 22), P8000 32-34 (v40 18). Every wire-blocked open on karabas had a bundle net's wire in it…"
   }
- ]
+ ],
+ "ended": "2026-10-29T18:52:36"
 }

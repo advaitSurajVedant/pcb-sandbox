@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Pre-laid bundles lost 5th time (E216 122-127 vs 22, walls 104/104) + layer holds failed (E142/E145) → bundles after v40 route, accept-or-restore (E223)](plan_prelaid_lost_fifth_time_bundle_after_route.md) — 10-29
 - [3 designer oracles fail (E215/E219/E220 53<60) + bundle-first lost 5x (E216) → stop learn, diagnose crossings of other nets (E221)](plan_three_oracles_fail_diagnose_crossings.md) — 10-29
 - [Builder step note refused + lead can't `exp step` (E210 s7) → numbers into exp stop lesson or next bead notes](plan_builder_step_note_refused_lead_cannot_log.md) — 10-29
 - [2 partial designer oracles fail in bundle plan (E215 layer, E219 via rows 58<60) → full designer-corridor ceiling next (E220), NO-GO = leave the plan](plan_partial_oracles_fail_test_full_path_ceiling.md) — 10-29
