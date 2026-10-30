@@ -17,6 +17,12 @@
    "cycle": "20261030-000202-c1",
    "by": "builder",
    "note": "step1: model 43.8/rule 7.6 reproduced; own0 36.0, copper0 11.2; on PSLab+120ch with v40 copper 13.3%, copper zeroed 46.7% (120ch 12/16, PSLab 2/14); retrain without copper channels"
+  },
+  {
+   "when": "2026-10-30T02:13:26",
+   "cycle": "20261030-020857-c1",
+   "by": "builder",
+   "note": "step2: wrote e228_nc.py (no-copper retrain, 2 variants, heldout+3 target boards); gpu-run needs committed code, launch next step"
   }
  ],
  "status": "running",
