@@ -25,11 +25,11 @@
    "note": "batched pour stage: Aleste 682->471 s, karabas 102->36, PSLab 422->115; opens equal on 2 of 3 (PSLab 112->115); batch 25 loses all pours"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The pour stage does not take Freerouting's time, so the premise failed: on Aleste it runs after Freerouting, which already gets the board budget minus a 30 s reserve; saved seconds only end the board sooner. The batched refill (10 pours per refill and rule check) made the stage 2 to 4x faster (Aleste 682 to 471 s, karabas-nano 102 to 36, PSLab 422 to 115) with opens equal on Aleste (41) and karab…",
  "created": "2026-10-29T18:46:10",
  "by": "lead",
  "cycle": "20261029-184253-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261029-191649-c1",
    "what": "budget +1: step 1 went to adding stage timers only: the replay job could not start because jobs run only committed code; step 2 = timing job + fix + same-pour check on 3 boards, step 3 = one full Aleste route and its autopsy"
+  },
+  {
+   "when": "2026-10-29T20:40:38",
+   "by": "lead",
+   "cycle": "20261029-203913-c1",
+   "what": "stopped: The pour stage does not take Freerouting's time, so the premise failed: on Aleste it runs after Freerouting, which already gets the board budget minus a 30 s reserve; saved seconds only end the board sooner. The batched refill (10 pours per refill and rule check) made the stage 2 to 4x fas…"
   }
- ]
+ ],
+ "ended": "2026-10-29T20:40:38"
 }
