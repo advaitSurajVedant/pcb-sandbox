@@ -1,0 +1,47 @@
+{
+ "id": "E220",
+ "title": "Bundle corridors from the designers: test the designer's whole bundle paths in the plan first, then learn them",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "Bundles block each other because the plan picks paths that take space a later bundle needs; the designers' boards show paths that leave room for all bundles, and a corridor model trained on them would steer the plan the same way.",
+ "change": "Step 1 (oracle, no training): bias the bundle plan's cost toward each bundle's own designer corridor (cells near the designer's copper of its nets, on the layer they use; via spots included) on karabas-nano and P8000, against arm R (today's plan, trunk.py --r 1) and arm X (the same corridors moved to wrong places: each bundle gets another bundle's corridor or a random shift, 2 seeds). Step 2 only if step 1 passes: a corridor model trained on the designers' training boards (never dev-v2 or the hidden test; reuse the E076/E218 corridor net if it fits), baseline = arm R's plain cost, held out by board; step 3 = use in the plan.",
+ "check": "Step 1 GO if the designer corridors lay at least 6 more of the 32 not-laid bundle wires than both arm R and arm X (sum of both boards), with 0 new DRC errors; report the leftover blockers (earlier bundle, pads, other) per arm. Else stop: no corridor a model could learn lets the bundles pass each other. Step 2 GO if held-out corridor agreement beats the baseline (+0.05 AUC) AND in use lays at least 4 more wires than arm R.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E215 gave only one layer per bundle and E219 only the via-row spots; this gives the whole designer path (where it runs on each layer), the ceiling for any corridor model. E098/E100 steered the old bus core, not the 8.5 bundle plan, and E218's corridor map only steered past pads.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-29T17:26:45",
+ "by": "lead",
+ "cycle": "20261029-172516-c1",
+ "similar": [
+  {
+   "id": "E219",
+   "score": 0.57
+  },
+  {
+   "id": "E098",
+   "score": 0.47
+  },
+  {
+   "id": "E218",
+   "score": 0.44
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano, P8000_WDC_Emulator (core trunks): today's plan lays 60 of 87 and 20 of 57 bundle wires; 23 of the 32 not laid are blocked by an earlier bundle's trunk; designer via rows (E219) and designer layers (E215) did not change that (58 vs 60)",
+ "history": [
+  {
+   "when": "2026-10-29T17:26:45",
+   "by": "lead",
+   "cycle": "20261029-172516-c1",
+   "what": "created"
+  }
+ ]
+}
