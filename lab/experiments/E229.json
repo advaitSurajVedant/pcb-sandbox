@@ -41,6 +41,12 @@
    "cycle": "20261030-040604-c1",
    "by": "builder",
    "note": "step 5: built H (hole, no PA, 16 nets absent; DRC clean) and Z (flat PA, 24 vias removed; best 2-layer fit still crosses itself 7x) with e229_swap.py split; e229_job.py runs H1,H2,Z1,Z2; launch line in runs/builder/e229/split_launch.md"
+  },
+  {
+   "when": "2026-10-30T04:34:27",
+   "cycle": "20261030-043104-c1",
+   "by": "builder",
+   "note": "launched e229s-20261030-043413 (H1,H2,Z1,Z2), heartbeat ok, 4 routes started; est. end ~06:40"
   }
  ],
  "status": "running",
