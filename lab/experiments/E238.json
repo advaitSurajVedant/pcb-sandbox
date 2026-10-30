@@ -37,11 +37,11 @@
    "note": "Step 3 result: arm D SEQUENCE 26->39/44 (bar 36 met; ALONE 44/44; 0 new clearance/track_width DRC), arm K 12/44 (fails on PATH: 2.5mm cell chain, no layer change, 3-12mm off designer, no exact spine). Ribbon push behind E238_RIBBON; details runs/builder/e238/step3.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The planner's path is now the part that fails, not the wire layer. On P8000's PA region (44 connections, legal 0.254 clearance, 0 new clearance/track_width DRC): on the designer's exact paths the wire layer lays 44/44 alone and 39/44 in sequence (13 at E237, 26 at step 2; exact coordinates 26->30, ribbon pushed sideways as a group to pitch 0.4602: 30->39). Narrowing below class width is not possi…",
  "created": "2026-10-30T08:11:09",
  "by": "lead",
  "cycle": "20261030-080859-c1",
@@ -67,6 +67,13 @@
    "by": "lead",
    "cycle": "20261030-080859-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-30T09:03:03",
+   "by": "lead",
+   "cycle": "20261030-090159-c1",
+   "what": "stopped: The planner's path is now the part that fails, not the wire layer. On P8000's PA region (44 connections, legal 0.254 clearance, 0 new clearance/track_width DRC): on the designer's exact paths the wire layer lays 44/44 alone and 39/44 in sequence (13 at E237, 26 at step 2; exact coordinates…"
   }
- ]
+ ],
+ "ended": "2026-10-30T09:03:03"
 }
