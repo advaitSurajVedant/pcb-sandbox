@@ -29,6 +29,12 @@
    "cycle": "20261029-221745-c1",
    "by": "builder",
    "note": "rerun after-route re-lay with room + FR clean-up"
+  },
+  {
+   "when": "2026-10-29T22:56:34",
+   "cycle": "20261029-222342-c1",
+   "by": "builder",
+   "note": "A2 rerun in foreground on all 7 boards: 6/41 kept, 2803 mm vs v40 3082 -> NO-GO"
   }
  ],
  "status": "running",

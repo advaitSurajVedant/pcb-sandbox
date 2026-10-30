@@ -23,7 +23,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [Hybrid (E214 ribbon+guided) DROPPED failed-trunk wires, 3 trunk knobs laid fewer (49-51 vs 59) → spec fallback to the better half's router, bar = its count](plan_hybrid_drops_failed_part_add_fallback.md) — 10-29
 - [Parallel builder run (fastloop 9 boards = cores//3) while Referee job scores → spec --jobs cap + uptime < 24/32 in bead notes](plan_parallel_builder_run_cap_while_referee_scores.md) — 10-29
 - [Bundle score capped when our wires are shorter (E213 karabas 0.44x len → max ~0.45, bar 0.6 unreachable) → read len_ratio, add own-length share bar](plan_bundle_score_capped_by_short_paths.md) — 10-29
-- [Builder ran sh script as background Bash (gpu-run = python only) → died at step end, 0 numbers (E213 ge14) → spec foreground 1 run/call or gpu-run py wrapper](plan_builder_background_bash_dies_spec_foreground.md) — 10-29
+- [Background Bash loop dies at step end, 2x (E213 ge14; E225 22tr A2 when gpu-run slot held) → foreground line for EVERY arm; check mtimes](plan_builder_background_bash_dies_spec_foreground.md) — 10-29
 - [Learn model GO, use test runs in main-bet router (E212 s3) → queue after main bet's next step; next PLAN adds dep on the bead not yet made](plan_learn_use_step_queued_after_main_bet_next_step.md) — 10-29
 - [Builder step cut at turn cap mid-measure (E213 61 turns) → finish+loss table closes bead; fix = NEW bead after side bet, alternate](plan_step_cut_finish_task_then_queue.md) — 10-29
 - [Learn label forced by 1 feature (E212 1319/3614 layer changes = pin on other layer) → add that rule as baseline + score unforced rows; drop copper leaks](plan_learn_label_forced_by_feature_add_rule_baseline.md) — 10-29
