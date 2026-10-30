@@ -29,3 +29,5 @@ Lesson: tools/gpu-run must be alone in its Bash call (no cd/; prefix).
 10-29 17:25 check: job running. NEXT poll.
 10-29 17:32 check: job running. NEXT poll.
 10-29 17:58 check: job running. NEXT poll.
+10-29 18:41 check: v57 arm DONE (record-v57-r1.json), v58 at 51/56 boards. NEXT autopsy v57 now, v58 when done, verdicts.
+10-29 18:50 E208 v57 verdict FILED no-gain (46=46, free 40>35). v58 at 51/56 still running. NEXT autopsy v58 (runs/referee/pcb-s32m/cmp_v57.py <run>), verdict E203, close pcb-s32m.
