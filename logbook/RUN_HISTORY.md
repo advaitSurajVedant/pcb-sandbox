@@ -595,3 +595,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-29 13:07 | referee | ok | 4 | 8/590 (107.8k) | 1 | 0 | eab81e40 | The v57 and v58 screening job (`e14-v57-v58-r1-20261029-100251`) is still running. I have… |
 | | logbook | | | | | | cc08a2d4 | run history and failures updated |
 
+near-cap builder 71
