@@ -178,6 +178,23 @@ for mode in (sys.argv[3].split(",") if len(sys.argv) > 3 else ["alone", "sequenc
                 st.append(dict(net=bd["nets"][0], bundle=bd.get("bundle"), laid=r_["laid"], fails=r_["fails"], designer_block=None,
                                dlen=0, len=r_["len_mm"], vias=r_["vias"], direct=r_.get("direct"), wide=r_.get("wide"), mask=None))
             return out
+    if mode == "litseq":   # E250 step 2: planned buses literally first (pass 1), then guided search for every wire still open (pass 2, original plan for dropped buses)
+        ORIG = json.loads((ROOT / os.environ.get("E250_ORIG", "runs/builder/e238x/plan/plan.json")).read_text())["bundles"]
+
+        def lall(c, ob, bundles, accepted, acc, vias_all, grid, prm, st=st):
+            G.DIRECT_ONLY, G.DIRECT = True, True
+            res = [G.lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, prm) for bd in bundles]
+            G.DIRECT_ONLY, G.DIRECT = False, False
+            for k, bd in enumerate(bundles):
+                if res[k][2]["laid"] == 0:
+                    bd2 = dict(ORIG[k]) if bd["plan"] is None else dict(bd)
+                    bd2["dpts"] = None
+                    res[k] = G.lay_bundle(c, ob, bd2, accepted, acc, vias_all, grid, prm)
+                    res[k][2]["pass"] = 2
+            for bd, (w_, v_, r_) in zip(bundles, res):
+                st.append(dict(net=bd["nets"][0], bundle=bd.get("bundle"), laid=r_["laid"], fails=r_["fails"], designer_block=None,
+                               dlen=0, len=r_["len_mm"], vias=r_["vias"], direct=r_.get("direct"), wide=r_.get("wide"), mask=None))
+            return res
     G.run(str(OUT / "plain_input.kicad_pcb"), str(OUT / "plan/plan.json"), str(OUT / f"{mode}{TAG}.kicad_pcb"),
           str(OUT / f"{mode}{TAG}_report.json"), True, None, make_layfn(mode, st), lall)
     res[mode] = st
