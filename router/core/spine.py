@@ -20,7 +20,7 @@ from router.core import plan as P  # noqa: E402
 T0 = time.time()
 RES = 0.1
 CLR, W, VIA_D, EDGE = 0.254, 0.2032, 1.08, 0.3
-PITCH = W + CLR + 0.003          # lane pitch 0.4572
+PITCH = W + CLR + (0.03 if os.environ.get("PCB_E248") == "1" else 0.003)         # lane pitch 0.4572
 VP = VIA_D + CLR + 0.05           # via row pitch
 VIA_COST = 6.0                    # mm of wire a layer change is worth
 FUNNEL = 4.0                      # mm round each end where only a single wire's room is needed
@@ -622,6 +622,17 @@ def de_legs(ws, nm, es, c, o, order, lays, LeX):
     return None
 
 
+def _stub(legs, c, t, order, sh, n):
+    """E248: stub length from the leg ends to the lane start: tan(angle) of the sideways move <= 0.29, so neighbours stay >= W+CLR apart"""
+    t = np.array(t, float)
+    nrm = np.array([-t[1], t[0]])
+    lat = 0.0
+    for k, i in enumerate(order):
+        off = float(np.dot(np.array(legs[i][-1][:2]) - np.array(c), nrm))
+        lat = max(lat, abs(off - (sh + (k - (n - 1) / 2) * PITCH)))
+    return min(max(1.2, 3.6 * lat + 0.3), 20.0)
+
+
 def _ends(pa, pb, pa_dir, pb_dir, ESC, ln, legsA, legsB, i):
     """full dpts of one lane: pin A, its lead (straight stub S-mode, routed leg E-mode), the lane, lead, pin B"""
     la, lb = ln[0][2], ln[-1][2]
@@ -632,6 +643,7 @@ def _ends(pa, pb, pa_dir, pb_dir, ESC, ln, legsA, legsB, i):
 
 
 LEGAL_LOG = []
+E248_STATS = {}
 SAMETIGHT = float(os.environ.get("E248_SAME", "0.1"))   # E248: lanes of one bus closer than this (centre to centre) overlap
 E248 = os.environ.get("PCB_E248") == "1"   # E248 (default off): plan check covers same-bus lanes, pads and drill holes
 PADINFO = []                               # E248: (net name, bbox (x0,y0,x1,y1), layer bits, hole (x, y, r, rule)|None)
@@ -848,6 +860,48 @@ def run(inp, planf, out):
         la = 3.0
         FUNNEL = la + 1.0
         D0, bans, rep_att = D, list(bans_init), []
+        if E248 and MODE in ('E', 'DE') and n > 1 and not bans_init:
+            # E248 step 2: a bus is one planar ribbon only if pins keep their order at both ends (same frame of travel).
+            best_ = (-1, None)
+            for pa_ in cand_a:
+                for pb_ in cand_b:
+                    oa0 = sorted(range(n), key=lambda i: (pa_[0] * (ea[i][1] - ca[1]) - pa_[1] * (ea[i][0] - ca[0])))
+                    ob0 = sorted(range(n), key=lambda i: (-(-pb_[0]) * 0 + (-pb_[0]) * (eb[i][1] - cb[1]) - (-pb_[1]) * (eb[i][0] - cb[0])))
+                    ka_ = [(pa_[0] * (ea[i][1] - ca[1]) - pa_[1] * (ea[i][0] - ca[0])) for i in range(n)]
+                    kb_ = [(pb_[0] * (eb[i][1] - cb[1]) - pb_[1] * (eb[i][0] - cb[0])) for i in range(n)]
+                    if max(ka_) - min(ka_) < 0.05 or max(kb_) - min(kb_) < 0.05:
+                        continue   # pins in a line along the leave direction: order comes from the legs (below)
+                    posb = {w_: r_ for r_, w_ in enumerate(ob0)}
+                    seq = [posb[i] for i in oa0]
+                    tails, idxl, prev = [], [], [-1] * n
+                    import bisect
+                    for q_, v_ in enumerate(seq):
+                        r_ = bisect.bisect_left([seq[t_] for t_ in tails], v_)
+                        if r_ == len(tails):
+                            tails.append(q_)
+                        else:
+                            tails[r_] = q_
+                        prev[q_] = tails[r_ - 1] if r_ > 0 else -1
+                    keep, q_ = [], tails[-1]
+                    while q_ >= 0:
+                        keep.append(oa0[q_])
+                        q_ = prev[q_]
+                    if len(keep) > best_[0]:
+                        best_ = (len(keep), sorted(keep))
+            E248_STATS.setdefault("buses", 0)
+            E248_STATS["buses"] += 1
+            if best_[1] is not None and best_[0] < n:
+                E248_STATS["split" if best_[0] >= 2 else "dropped_order"] = E248_STATS.get("split" if best_[0] >= 2 else "dropped_order", 0) + 1
+                E248_STATS["wires_left_to_search"] = E248_STATS.get("wires_left_to_search", 0) + n - max(best_[0], 0)
+                sub = [idxs[i] for i in best_[1]] if best_[0] >= 2 else []
+                for k in idxs:
+                    if k not in sub:
+                        bd[k]["dpts"], bd[k]["plan"] = None, None
+                if sub:
+                    plan_group(gk, sub, [(0, 0, 0, 0)][:0] or ())
+                else:
+                    report.append(dict(bus=str(gk), n=n, nets=[w["nets"][0] for w in ws], why="pin order differs at the two ends"))
+                return
         legcache = {}
         legres = {}
         for att in range(ATT):
@@ -904,8 +958,20 @@ def run(inp, planf, out):
                             why = "legs blocked (%s)" % ",".join(k for k, v in res_.items() if v is None)
                             continue
                         legsA, legsB = res_["A"][0], res_["B"][0]
-                        ta = (res_["A"][1] + 1.2, [res_["A"][3]], res_["A"][2])
-                        tb = (res_["B"][1] + 1.2, [res_["B"][3]], res_["B"][2])
+                        if E248:   # lane order = the order in which the legs end across the lane (not the pins' sort, which ties on a column)
+                            nA_ = np.array([-pa_dir[1], pa_dir[0]], float)
+                            nB_ = np.array([pb_dir[1], -pb_dir[0]], float)
+                            oa_ = sorted(range(n), key=lambda i: float(np.dot(np.array(legsA[i][-1][:2]) - np.array(ca), nA_)))
+                            ob2_ = sorted(range(n), key=lambda i: float(np.dot(np.array(legsB[i][-1][:2]) - np.array(cb), nB_)))
+                            if oa_ != ob2_:
+                                why = "leg ends cross between the two ends"
+                                continue
+                        stA = stB = 1.2
+                        if E248:   # E248: the stub from the leg end to the lane start is long enough that neighbouring diagonals keep >= W+CLR apart
+                            stA = _stub(legsA, ca, pa_dir, oa_, res_["A"][2], n)
+                            stB = _stub(legsB, cb, -np.array(pb_dir), ob2_, res_["B"][2], n)
+                        ta = (res_["A"][1] + stA, [res_["A"][3]], res_["A"][2])
+                        tb = (res_["B"][1] + stB, [res_["B"][3]], res_["B"][2])
                         esc_used = 0.0
                         nA, nB = np.array([-pa_dir[1], pa_dir[0]]), np.array([pb_dir[1], -pb_dir[0]])
                         sa = (ca[0] + pa_dir[0] * ta[0] + nA[0] * ta[2], ca[1] + pa_dir[1] * ta[0] + nA[1] * ta[2])
@@ -925,6 +991,7 @@ def run(inp, planf, out):
                     if q is not None:
                         L_ = (0 if oa_ == ob2_ else 1000.0) + sum(math.dist(u[:2], v[:2]) for u, v in zip(q, q[1:])) + VIA_COST * sum(u[2] != v[2] for u, v in zip(q, q[1:]))
                         if L_ < bestlen:
+                            ord_best = (oa_, ob2_)
                             bestlen, pts, why, bd_ = L_, q, w_, (pa_dir, pb_dir, ta[0], tb[0], esc_used, legsA, legsB)
                     elif pts is None:
                         why = w_
@@ -941,6 +1008,8 @@ def run(inp, planf, out):
             cross = lambda t, e, c: t[0] * (e[1] - c[1]) - t[1] * (e[0] - c[0])   # noqa: E731
             oa = sorted(range(n), key=lambda i: cross(t0, ea[i], ca))
             ob_ = sorted(range(n), key=lambda i: cross(t1, eb[i], cb))
+            if E248:
+                oa, ob_ = ord_best
             tpts = pts
             lanes = offset_lanes(tpts, n, ea, eb, oa)
             if pts is None:
@@ -951,6 +1020,12 @@ def run(inp, planf, out):
                 dl.append(_ends(ea[i], eb[i], pa_dir, pb_dir, ESC, ln, legsA, legsB, i))
             bad = check_lanes(D0, dl, x0, y0, nx, ny) if CHECK else []
             rep_att.append(len(bad))
+            if os.environ.get("E248_DBG") and bad:
+                sf = [k_ for k_ in bad if k_[3] == 'self'][:1]
+                for (bx_, by_, bl_, _k) in sf:
+                    print("DBG self at", round(bx_, 2), round(by_, 2), bl_, flush=True)
+                    for kk_, d_ in enumerate(dl):
+                        print("DBG lane", kk_, [(round(q[0], 2), round(q[1], 2), q[2]) for q in d_ ][-9:], flush=True)
             if att == 0 and bad:
                 import collections
                 print("  kinds", dict(collections.Counter(k_[3] for k_ in bad)), "wire-only first/last", [(round(a_, 1), round(c_, 1)) for a_, c_, l_, k_ in bad if k_ == 'wire'][::8], flush=True)
@@ -963,6 +1038,13 @@ def run(inp, planf, out):
             for (bx_, by_, bl_, kind_) in bad[:40]:
                 bans.append((bx_, by_, -1 if kind_ == 'via' else bl_, BANR))
         if pts is None:
+            return
+        if E248 and any(k_[3] in ('self', 'wire') for k_ in bad):
+            E248_STATS["dropped_check"] = E248_STATS.get("dropped_check", 0) + 1
+            for k in idxs:
+                bd[k]["dpts"], bd[k]["plan"] = None, None
+            rep["why"] = "plan check not clean: " + str(sorted({k_[3] for k_ in bad}))
+            report.append(rep)
             return
         for lane_k, i in enumerate(oa):
             w = ws[i]
@@ -980,6 +1062,7 @@ def run(inp, planf, out):
         plan_group(gk, idxs)
     legal_rounds(groups, bd, plan_group, extra, stamp, x0, y0, nx, ny, report, reps)
     Path(out).mkdir(parents=True, exist_ok=True)
+    print("E248_STATS", E248_STATS, flush=True)
     (Path(out) / "plan.json").write_text(json.dumps(src))
     (Path(out) / "legal_log.json").write_text(json.dumps(LEGAL_LOG, indent=0, default=str))
     (Path(out) / "spine_report.json").write_text(json.dumps(report, indent=0))
