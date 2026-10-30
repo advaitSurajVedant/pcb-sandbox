@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Mixed-copper swaps clash (E229 11/13, S1 31 shorts) → drop hit designer nets in a scripts/ pre-pass, launch committed router/ job w/ --out](plan_mixed_copper_swap_clashes_drop_before_launch.md) — 10-30
 - [Ceiling split by board (E227 P8000 designer copper 8 < v40 18 < ours 32-34; karabas 34, via 22) → price our bundles by 1-bundle swaps (E229); guard refuses $VAR in Bash](plan_ceiling_split_by_board_price_bundles_by_swap.md) — 10-30
 - [Learn model 43.8% held-out, 10% ours: inputs had routed own-net/other-net copper (E206) → rescore w/ channels zeroed first (E228)](plan_learn_model_inputs_leak_routed_copper.md) — 10-29
 - [Accept test ignored the measure (E225 A2 6/41 kept, 2803<3082 mm) → measure in accept rule; 5+ own lay ways failed → designer-copper ceiling E227](plan_accept_test_ignored_measure_then_ceiling.md) — 10-29
