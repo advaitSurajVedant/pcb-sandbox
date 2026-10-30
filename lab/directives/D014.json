@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 29 (pcb 8.5)",
  "status": "planned",
  "reading": "You ask four things. First, whether to rewrite the system in C or C++ because a board can take up to 10,000 seconds. Second, what a bundle is: wires that already start side by side should stay together, not wires from different places that wander and run parallel for a short stretch, which is what our grouping did and which does not help. Third, much more work before any wire is laid: which wires form a bundle and which layer each bundle takes, with karabas-nano as the model (long bundled stretches, mirrored pin orders). Fourth, think radically: perhaps a neural net that learns bundling with a clear score, or something simpler; then build the plan-first core as pcb 8.5 sets it, where a bundle may change layer as a group through a row of vias as often as it needs, to pass under or over another route.",
- "plan": "Speed: the fast test loop ran 9 boards at once in 2 h 21 min; nearly all time is in Freerouting, the outside router (Aleste 6718 s in one stage). Only one piece of our own code takes over a minute: the fallback path search (169 to 624 s per board). The next free builder step makes it at least 5 times faster with the same result, first in plain Python, in C++ only if that falls short (a C++ compiler needs your approval by request). Plan-first core: the whole-board test (bundles laid first, then Router v40 routes the rest, against v40 alone on karabas-nano and P8000) launches in the next builder step and runs about 3 hours. Bundle learning: other nets' pads block most failed bundle wires, so a plain pad-avoiding rule comes first (next step), then a model learned from designers' boards that must beat it.",
+ "plan": "Speed, answered: no C or C++. Our own slow piece, the fallback path search, is now 2.4 to 3.4 times faster in plain Python with identical results on 4 boards; what is left of our own code is at most 6.6% of a board's time. Freerouting, the outside router, takes 80 to 97% on most boards. The one slow piece left is the copper-pour stage on Aleste (1223 s, 38% of its time); it gets its own small test when a slot frees. Plan-first core: the whole-board test (bundles laid first, Router v40 routes the rest, on karabas-nano and P8000) runs now; its read is the builder's first step when the job ends (about 19:50 local). The learning side (E220) tests the designer's whole bundle paths as a guide before any model is trained.",
  "question": "",
  "experiments": [
   "E209",
@@ -96,6 +96,12 @@
    "by": "lead",
    "cycle": "20261029-163307-c1",
    "what": "read: Speed: the fast test loop ran 9 boards at once in 2 h 21 min; nearly all time is in Freerouting, the outside router (Aleste 6718 s in one stage). Only one piece of our own code takes over a minute: the fallback path search (169 to 624 s per board). The next free builder step makes it at least…"
+  },
+  {
+   "when": "2026-10-29T17:32:46",
+   "by": "lead",
+   "cycle": "20261029-173153-c1",
+   "what": "read: Speed, answered: no C or C++. Our own slow piece, the fallback path search, is now 2.4 to 3.4 times faster in plain Python with identical results on 4 boards; what is left of our own code is at most 6.6% of a board's time. Freerouting, the outside router, takes 80 to 97% on most boards. The o…"
   }
  ]
 }

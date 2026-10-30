@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Builder step note refused + lead can't `exp step` (E210 s7) → numbers into exp stop lesson or next bead notes](plan_builder_step_note_refused_lead_cannot_log.md) — 10-29
 - [2 partial designer oracles fail in bundle plan (E215 layer, E219 via rows 58<60) → full designer-corridor ceiling next (E220), NO-GO = leave the plan](plan_partial_oracles_fail_test_full_path_ceiling.md) — 10-29
 - [Speed aim missed (E210 A* 2.8x<5x, load/save floor) → last step = C++ call by share table (RFC only if own code ≥10% of a board's time)](plan_speed_aim_missed_decide_cpp_by_share.md) — 10-29
 - [Learn exp hit stop rule (E218 pads 7<8, leftover 23/32 earlier trunks) → same PLAN opens next learn exp on leftover cause: layer-change spots oracle (E219), not order](plan_learn_stop_next_cause_layer_not_order.md) — 10-29
