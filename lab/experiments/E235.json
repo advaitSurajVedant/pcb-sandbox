@@ -17,6 +17,12 @@
    "cycle": "20261030-064422-c1",
    "by": "builder",
    "note": "write e235 job, check laying of 24 nets"
+  },
+  {
+   "when": "2026-10-30T07:15:54",
+   "cycle": "20261030-070352-c1",
+   "by": "builder",
+   "note": "see-copper plan, fit test, laying check C and C2: NO-GO (6 of 24)"
   }
  ],
  "status": "running",
