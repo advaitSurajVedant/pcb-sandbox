@@ -4,8 +4,8 @@
  "when": "2026-10-29T12:48:00",
  "source": "to Claude, Oct 29 (pcb 8.5)",
  "status": "planned",
- "reading": "Bundles are wires planned as one ribbon from adjacent pins to adjacent pins, changing layer together through rows of vias; plan them before laying any wire; speed was answered (no C/C++ port).",
- "plan": "On P8000's crowded bus region our own bus paths lay only 12-14 of 44 connections (39 on the designer's paths) because the short leg from each pin into the bus is drawn straight and hits a row of pads just past the pins. E241 gives each pin its own short route through the gaps in that pad row to the start of its lane, then plans the bus from there; a second arm uses the designer's own legs to show which half fails. Pass is 30 of 44 with no new rule errors; then crossover via rows and a full P8000 route.",
+ "reading": "Bundles are wires planned as one ribbon from adjacent pins to adjacent pins, kept together, changing layer together through rows of vias; plan them before laying any wire; speed was answered (no C/C++ port).",
+ "plan": "Our bus paths on P8000's crowded bus region still lay 11-15 of 44 (the designer's paths 39). The latest test showed the weak spot is where each pin's short leg joins its lane: the lanes start at a different spacing than the legs end, and the slanted joint breaks the rules. Next (E243): first lay each bus alone to see whether buses block each other, then start each bus's lanes exactly where its legs end. Pass: 30 of 44 with the designer's legs, 20 with ours, no new rule errors; then via rows and a full P8000 route.",
  "question": "",
  "experiments": [
   "E209",
@@ -28,7 +28,8 @@
   "E238",
   "E239",
   "E240",
-  "E241"
+  "E241",
+  "E243"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -266,6 +267,18 @@
    "by": "lead",
    "cycle": "20261030-100914-c1",
    "what": "read: On P8000's crowded bus region our own bus paths lay only 12-14 of 44 connections (39 on the designer's paths) because the short leg from each pin into the bus is drawn straight and hits a row of pads just past the pins. E241 gives each pin its own short route through the gaps in that pad row…"
+  },
+  {
+   "when": "2026-10-30T11:08:06",
+   "by": "lead",
+   "cycle": "20261030-110633-c1",
+   "what": "experiment E243: Matched lanes: each bus's lanes start exactly where its pin legs end (the leg ends set the lane pitch and offsets) and the spine is searched for that ribbon, s…"
+  },
+  {
+   "when": "2026-10-30T11:08:11",
+   "by": "lead",
+   "cycle": "20261030-110633-c1",
+   "what": "read: Our bus paths on P8000's crowded bus region still lay 11-15 of 44 (the designer's paths 39). The latest test showed the weak spot is where each pin's short leg joins its lane: the lanes start at a different spacing than the legs end, and the slanted joint breaks the rules. Next (E243): first…"
   }
  ]
 }

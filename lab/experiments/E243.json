@@ -1,0 +1,47 @@
+{
+ "id": "E243",
+ "title": "Matched lanes: each bus's lanes start exactly where its pin legs end (the leg ends set the lane pitch and offsets) and the spine is searched for that ribbon, s…",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "On P8000's PA region the laid-ribbon checks reject the slanted stub between leg ends and our lane starts (E241 DE: 12 illegal, 8 pops); if the lanes keep the legs' own pitch and offsets until the room forces a neck, our spine with the designer's legs lays near the designer's 39, and with our own legs well above 15.",
+ "change": "router/core/spine.py: new mode (env E243_MATCH=1, default off) that takes the leg end points of each bus as the lane start set, searches the spine for a ribbon of that pitch, and necks to the planned pitch only where the room map has no room; legs from E241 (S own, DE designer). Part A first: lay E241's S and DE arms one bus at a time (ALONE) to split per-bus geometry from buses blocking each other.",
+ "check": "Part A: ALONE vs SEQUENCE for S and DE (E241 arms, no new code). If DE ALONE is 35 or more, the stub is not the cause: stop, the lesson names buses blocking each other. Else build matched lanes: GO if DE+matched lays 30 or more of 44 in sequence AND S+matched 20 or more, 0 new clearance/track_width/short DRC; NO-GO if DE+matched is 20 or fewer.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E088 set each bus at its own net width/gap in the old core; this keeps the legs' measured end points as the lane starts in the spine planner (E239-E241 code), and first measures ALONE for our own spines, never done in E239-E241.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-30T11:08:06",
+ "by": "lead",
+ "cycle": "20261030-110633-c1",
+ "similar": [
+  {
+   "id": "E241",
+   "score": 0.44
+  },
+  {
+   "id": "E239",
+   "score": 0.41
+  },
+  {
+   "id": "E240",
+   "score": 0.37
+  }
+ ],
+ "tasks": [],
+ "target": "wires on P8000: 14 of 18 opens blocked by other nets' wires (v40 e14-c2); on the PA region (44 connections) our legs + our spine lay 11, designer legs + our spine 15, designer paths 39 (E241, E238); 20 of DE's misses are the leg-to-lane stub (12 illegal, 8 pops); bundle score 0.483 all boards",
+ "history": [
+  {
+   "when": "2026-10-30T11:08:06",
+   "by": "lead",
+   "cycle": "20261030-110633-c1",
+   "what": "created"
+  }
+ ]
+}
