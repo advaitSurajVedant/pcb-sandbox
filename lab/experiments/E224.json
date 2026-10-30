@@ -19,11 +19,11 @@
    "note": "Step1 STOP: re-cut labels (50% neither), MLP held-out decided 64.0% (rule 53.1%, logistic 48.2%), macro-F1 0.61 vs 0.16; overfits (94% train). Step 2 not started. runs/builder/e224/read.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The crossing model is the part that fails: where a single wire crosses a bundle on designers' boards, which of the two leaves its main layer is barely decided by local facts. Held-out (144 boards, 2236 crossings): MLP right on 64.0% of decided crossings (stop line 66%), pin-layer rule 53.1%, logistic 48.2%; single vs bundle is near a coin flip (326/309 single rows split). The MLP overfits board i…",
  "created": "2026-10-29T18:59:13",
  "by": "lead",
  "cycle": "20261029-185737-c1",
@@ -55,6 +55,12 @@
    "by": "builder",
    "cycle": "20261029-214512-c1",
    "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
+  },
+  {
+   "when": "2026-10-29T21:55:53",
+   "by": "lead",
+   "cycle": "20261029-215328-c1",
+   "what": "stopped: The crossing model is the part that fails: where a single wire crosses a bundle on designers' boards, which of the two leaves its main layer is barely decided by local facts. Held-out (144 boards, 2236 crossings): MLP right on 64.0% of decided crossings (stop line 66%), pin-layer rule 53.1…"
   }
  ],
  "card": {
@@ -68,5 +74,6 @@
   "baseline": 0.531,
   "train": 0.941,
   "heldout": 0.64
- }
+ },
+ "ended": "2026-10-29T21:55:53"
 }
