@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Swap price confounded by dropped designer nets (E229 PA 19.5/25, 16 nets 2.9 m vs 24 vias) → hole + flattened arms, 3-way rule, 3 steps](plan_swap_price_confounded_add_hole_control.md) — 10-30
 - [Deferred beads idle: job ended early (e229d 03:58 < 04:15 guess) → check gpu-run status each PLAN, undefer; launch in read bead line 1](plan_deferred_reads_job_ended_early.md) — 10-30
 - [Builder NO-GO from 3-epoch flat retrain while step 1 had copper-zeroed 120ch 12/16 vs rule 0 (E228) → re-read check halves, extend, use test](plan_builder_nogo_ignores_step1_strong_arm.md) — 10-30
 - [Builder ran its handoff's gpu-run lines, ignored my bead notes (E228 s3 lost, exit 75, 18 s) → new bead, change in description line 1 + lead note in builder handoffs](plan_builder_follows_own_handoff_over_bead_notes.md) — 10-30
