@@ -11,9 +11,18 @@
  "why_budget": "",
  "why_new": "E084 used the E076 net, whose inputs carried routed copper and closed 7 of 207; E228 showed the E125 model with copper zeroed works offline on two held-out boards. New here: it runs as a router stage under the time budget, with accept-or-restore, scored by the Referee on all boards",
  "bugfix": "",
- "steps": [],
- "status": "planned",
- "versions": [],
+ "steps": [
+  {
+   "when": "2026-10-30T05:11:32",
+   "cycle": "20261030-050522-c1",
+   "by": "builder",
+   "note": "Via-spot stage built (router/learn/viaspot/stage.py, hook PCB_E233=1 in fr_keepout/__main__), test matches E228 sites, version via-spot-v1 registered with card. Full re-route does not fit v40's leftover time on 9 of 10 boards (Aleste 20 s left), so v40 gets 60% and the stage 40%."
+  }
+ ],
+ "status": "scoring",
+ "versions": [
+  "via-spot-v1"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -42,6 +51,30 @@
    "by": "lead",
    "cycle": "20261030-050522-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-30T05:11:26",
+   "by": "builder",
+   "cycle": "20261030-050522-c1",
+   "what": "version via-spot-v1 registered"
+  },
+  {
+   "when": "2026-10-30T05:11:26",
+   "by": "builder",
+   "cycle": "20261030-050522-c1",
+   "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
   }
- ]
+ ],
+ "card": {
+  "task": "Pick the spot for a layer-change via on a connection that needs one",
+  "inputs": "Pad pair, routed-copper-free 64x64 crop around the connection (copper channels zeroed), geometry features",
+  "label": "Designer's via positions on held-out boards: hit if within R of the model's top spot",
+  "data": "E125: 547 boards, 484 train; held-out boards E228 heldout set; PSLab and 120-channel not in training",
+  "metric": "top-1 hit rate within R",
+  "baseline_name": "plain rule (spot nearest the straight line)",
+  "why_failed": "copper-free retrain failed, so the model trained with copper and run with copper zeroed is used; one spot per open, no check it routes",
+  "baseline": 0.076,
+  "train": 0.0,
+  "heldout": 0.467
+ }
 }
