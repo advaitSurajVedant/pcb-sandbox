@@ -37,11 +37,11 @@
    "note": "step 4: spot shift + dangling prune, M/R/N on 120/PSLab/Aleste: M keeps 12 of 130 via opens (120: 5, PSLab: 7, Aleste 0, Freerouting did nothing in the 400 s cap), R 0, N 0, 0 new DRC on kept boards. NO-GO by rule (<=15); legal gain real on the two small boards. runs/builder/e242/step4.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The finisher works on the small boards and was never really tested on Aleste. Model layer-change spots closed and kept 12 of 130 via-cause opens (120-channel 5: opens 25 to 20; PSLab 7: 21 to 14; 0 new shorts or DRC after pruning dangling stubs) against 0 for random spots and 0 for none, under the bar of 40. On Aleste (100 of the 130) Freerouting changed nothing inside the 400 s call cap, while i…",
  "created": "2026-10-30T10:33:40",
  "by": "lead",
  "cycle": "20261030-103140-c1",
@@ -73,6 +73,13 @@
    "by": "lead",
    "cycle": "20261030-122928-c1",
    "what": "budget +1: Record reads 3/3 but only 2 builder cycles ran (step 1 noted twice; RFC 'count steps once per cycle' accepted, not yet in the tool). Step 2 no-rip: model spots connect 11 of 29 via-cause nets on 120-channel+PSLab (12 opens) vs random 1, none 0, but +16/+4 dangling/hole_to_hole DRC blocke…"
+  },
+  {
+   "when": "2026-10-30T13:32:40",
+   "by": "lead",
+   "cycle": "20261030-133039-c1",
+   "what": "stopped: The finisher works on the small boards and was never really tested on Aleste. Model layer-change spots closed and kept 12 of 130 via-cause opens (120-channel 5: opens 25 to 20; PSLab 7: 21 to 14; 0 new shorts or DRC after pruning dangling stubs) against 0 for random spots and 0 for none, u…"
   }
- ]
+ ],
+ "ended": "2026-10-30T13:32:40"
 }

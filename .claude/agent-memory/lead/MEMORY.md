@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Big board 0 under a 400 s cap < ~2 FR passes (E242 Aleste, 1st pass ~312 s) → not a NO-GO; gpu-run time arms (E245)](plan_board_zero_under_cap_shorter_than_fr_pass.md) — 10-30
 - [Near-even class split (E244 s1 WANDER 10/SHARE 8/CROSS 0) stalled "fix largest" → merge classes by shared cause (room not charged), spec that](plan_split_classes_share_cause_fix_the_cause.md) — 10-30
 - [Model spots 11 vs random 1 nets but whole-board DRC gate kept 0 (E242 s2 dangling stubs) → strip + per-net accept, GO on KEPT](plan_whole_board_gate_kept_zero_per_net_accept.md) — 10-30
 - [Stop line missed by 1 (E243 DE alone 34<35) but seq bar unreachable (seq 15, stub ≤10) → stop, blocker-class exp E244](plan_alone_vs_sequence_gap_names_part.md) — 10-30
@@ -58,34 +59,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [Builder left part-done task in_progress (pcb-264u) → blocked main bet via deps → lead closes it, follow-on bead, check bd ready](plan_builder_left_task_open_blocks_main_bet.md) — 10-29
 - [bd create --deps blocks:X is REVERSED (X waits on new task; main bet pcb-xlyt got blocked) → bd dep add <new> <X>, check bd ready](plan_bd_create_deps_blocks_reversed.md) — 10-29
 - [ALWAYS bd --append-notes: --notes wiped pcb-w7jo/pcb-264u notes again 10-29 (rule was only in env_facts)](plan_bd_notes_flag_wipes_again.md) — 10-29
-- [PLAN: directive's p1 side exps ran 0 steps while new p0s kept coming (D014 E210/E211) → p0 + bd dep on main-bet task; pair w/ launch](plan_directive_subexp_p1_passed_over_dep_order.md) — 10-29
-- [PLAN: builder logged 1 step twice (E209 start+done → 2/6) → count from handoffs, spec "ONE step note at end", extend once at budget](plan_builder_double_step_log_inflates_budget.md) — 10-29
-- [PLAN: owner's 8.5 directive came with E209-E211 + tasks pre-made → link (--exp), no duplicates; fold deferred launch into in-progress main-bet task notes](plan_owner_precreated_exps_link_and_fold_launch.md) — 10-29
-- [PLAN: run-both "v40 arm ≠ v40" was the builder's check script w/o candidate flags (E203) → diff check cmd vs candidate first; arm = champion call, run first](plan_run_both_champion_arm_not_champion_run_first.md) — 10-29
-- [PLAN: Referee job on version predating a shared-code fix (v56 c59c6b8d < E208 66a6bc35) → referee stops (lead --stop refused), re-register, 1 job both](plan_scoring_job_predates_shared_fix_stop_rereg.md) — 10-29
-- [PLAN: 2 versions lose SAME v40-clean boards (v41, e190-v1: beast-phat/deskbot/flypi), own change tried 0 → suspect tree drift vs pinned v40, 3-arm test (E208)](plan_same_small_boards_lost_by_two_versions_tree_drift.md) — 10-29
-- [PLAN: cheaper via hit designer's count (E205 karabas 593 vs 555) w/o cutting wire-blocked opens → test via PLACE (E207), not count; twice-extended exp's step → follow-on exp step 1](plan_count_vs_place_of_vias_karabas.md) — 10-29
-- [PLAN: designer via SITES GO (E204 PSLab via 14→1, 120ch 16→4) where via-need labels failed (E199); PSLab random total 17 ≤ oracle 19 → judge totals vs random, Aleste before model](plan_oracle_sites_go_where_labels_failed.md) — 10-29
-- [PLAN: foreground pool of full routes spec'd while slot held, but routes 1150-1600 s > 600 s call (E204 PSLab/120ch) → read runtime_s first; build now, launch deferred](plan_foreground_spec_check_route_runtime.md) — 10-29
-- [PLAN: oracle via list = random arm, opens shift via→wires/free (E199 Aleste totals 302/302/316) → stop "which", test "where" (E204); control = existing runs](plan_oracle_list_equals_random_causes_shift.md) — 10-29
-- [PLAN: Referee run "54/56 done" was void, 55/55 "no output board" (E196 v55 harness never copied pick to out) → open results.jsonl flags each PLAN; test via eval/run_suite.py](plan_referee_run_void_open_first_board_record.md) — 10-29
-- [PLAN: 2-stage exp dies at stage A (E201 1/19) but old exp had good stage A (E200 19/19 fixed) → join them, one change (E202 movable)](plan_failed_stage_swap_in_proven_layer.md) — 10-29
-- [PLAN: pre-laid copper lost 4x on karabas (E197 38.3, E200 49, E202 38.7, E216 8.5 core 122-127 vs 22; FR ran to clock) → no pre-laid starts; plan as FR hints or bundle after route](plan_prelaid_copper_shifts_cause_to_via.md) — 10-29
-- [PLAN: arms script sequential (E199 9 runs ~11 h) vs directive job on same 1 slot → pool 4 + chain launch tasks by bd deps, each defers next](plan_sequential_arms_job_pool_and_chain_slot.md) — 10-29
-- [PLAN: 2-half diagnose GO fails one half (E198 len 1.38x<2x), other decisive (9/9 blockers) + directive → stop, start fix exp (E200); old board lessons into spec](plan_two_half_gate_one_half_strong_directive_go.md) — 10-29
-- [PLAN: learn model lost on ranking w/ use never tested (E194 AUC .71<.80, Aleste .44 vs crossing .80) → oracle-label use diagnose before training (E199)](plan_learn_test_use_with_oracle_labels_first.md) — 10-29
-- [PLAN: step 1 measures owner's premise absent (D013 first-mm straight 46 vs 47%) → next idea as 1-step diagnose beside route job (E198)](plan_owner_claim_measured_equal_start_next_idea_diagnose.md) — 10-29
-- [PLAN: bd --defer +135m = 135 MONTHS (2038), ISO w/ time refused → --defer +Nh, read defer_until back (E197 pcb-xmz1)](plan_bd_defer_minutes_parsed_as_months.md) — 10-28
-- [PLAN: planned 2nd Referee job "after 01:00Z" while its 11 h job ran; gpu-run = 1 job/role → own task deferred to job end, or 3rd plan in same job](plan_second_referee_job_one_per_role.md) — 10-28
-- [PLAN: relaunch died 1 s (quarantine w/o worktree prune; no v55 plan) + load 17-19 from E194 → pair now, 3rd plan after data job; prune in spec](plan_relaunch_died_stale_worktree_load_split.md) — 10-28
-- [PLAN: verdict closed E189 w/ fix built unregistered + builder sandbox check void under E194 load (plain v40 flypi unclean) → new exp budget 2, v55 as 3rd plan in Referee job](plan_verdict_ends_exp_fixed_code_unregistered.md) — 10-28
-- [PLAN: run-both v54 kept worse route (flypi v40 8/1 vs plan 1/0, Horticulture 207 both; plain v40 clean) + Aleste no board → read s0/e182.json vs results.jsonl; diagnose E195](plan_run_both_pick_keys_vs_score_check_e182_json.md) — 10-28
-- [PLAN: E191 repeat spread 1-49 ≥ via-cost gap (5/6 boards), job done before deferred read; Aleste baseline AUC 0.84 → bar "beat baseline"](plan_noise_diagnose_labels_and_strong_baseline_bar.md) — 10-28
-- [PLAN: read fails on a board where the add-only pass kept 0 (E190 P8000 16>15, ExG 13 vs 1 noise) → lead GO in notes; guards pass-level](plan_result_check_fails_where_change_kept_nothing.md) — 10-28
-- [PLAN: autopsy partial = 1-dead/total → all-live board scores 1.0, flips with cause class (E191 Mailbox .97→.67 opens flat) → labels = open counts; RFC pt 2](plan_partial_score_all_live_scores_one.md) — 10-28
-- [PLAN: Referee task deferred only for an early check → lead reads 3 boards' records in runs/wt/<run>/…/s0, defers to job end (E189 v54)](plan_lead_does_early_check_defer_referee_to_end.md) — 10-28
-- [PLAN: builder slot held 3 h + queue blocked → 3rd slot = foreground replay reusing the just-proven engine (E192 on E190's gate), new file only](plan_slot_held_reuse_proven_engine_new_file.md) — 10-28
-- [PLAN: last-pass replay GO on saved boards (E190 Aleste 58→41 in 487 s) but full route uses 9880/9912 s → read runtime vs budget, reserve time before full-route step](plan_stage_replay_go_check_full_route_time_left.md) — 10-28
+- [Older entries (28, moved 2026-10-30, from 'PLAN: directive's p1 side exps ran 0 ste' on)](index_older_2026-10-30.md) — rg there first
 - [Older entries (54, moved 2026-10-29, from 'PLAN: per-board one-run labels passed spre' on)](index_older_2026-10-29.md) — rg there first
 - [Older entries (20, moved 2026-10-28, from 'PLAN: gate fails only on time (E160 v40 ' on)](index_older_2026-10-28.md) — rg there first
 - [Older entries (36, moved 2026-10-27 b, from 'PLAN: diagnose blames a post-Freerouting s' on)](index_older_2026-10-27b.md) — rg there first

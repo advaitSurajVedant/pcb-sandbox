@@ -120,6 +120,10 @@ def mask_walk(bd):
     return dict(samples=tot, masked=bad, first=first, h=H)
 
 
+FOOT_HW = float(os.environ.get("E244_HW", "0.1016"))   # half width charged for a keep-out lane
+store_bd = []
+
+
 def make_layfn(mode, store):
     def fn(c, ob, bd, accepted, acc, vias_all, grid, prm):
         bd["dpts"] = bd.get("dpts") or []
@@ -132,7 +136,18 @@ def make_layfn(mode, store):
             w, v, r = G.lay_bundle(c, ob, bd, [], [], [], grid, prm)
             fb = first_block(c, bd, [])
         else:
-            w, v, r = G.lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, prm)
+            acc_k = acc
+            if os.environ.get("PCB_E244_FOOT") == "1":   # E244 (default off): unlaid buses' planned footprints are keep-outs
+                done = set(store_bd)
+                acc_k = list(acc)
+                for o in PLAN:
+                    if o["nets"][0] in done or o["nets"][0] == bd["nets"][0] or not o.get("dpts") or (o.get("bundle") is not None and o.get("bundle") == bd.get("bundle")):
+                        continue
+                    for u_, v_ in zip(o["dpts"], o["dpts"][1:]):
+                        if (u_[0], u_[1]) != (v_[0], v_[1]):
+                            acc_k.append((G.LAY[int(u_[2])], (u_[0], u_[1]), (v_[0], v_[1]), FOOT_HW, o["nets"][0]))
+            store_bd.append(bd["nets"][0])
+            w, v, r = G.lay_bundle(c, ob, bd, accepted, acc_k, vias_all, grid, prm)
             fb = first_block(c, bd, accepted) if r["laid"] == 0 else None
         store.append(dict(net=bd["nets"][0], bundle=bd.get("bundle"), laid=r["laid"], fails=r["fails"], designer_block=fb,
                           dlen=round(sum(math.dist(a[:2], b[:2]) for a, b in zip(bd.get("dpts") or [], (bd.get("dpts") or [])[1:])), 1),
