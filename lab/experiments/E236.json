@@ -19,11 +19,11 @@
    "note": "read E235 job, calibrate capacity"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The wire layer (router/core/guided.py) is the part that failed, now that the planner's room fits. Calibrated room (free span over pitch per layer, pin cells exempt) made the designer's own 24-net copper fit: overused edges 105 to 1 of 993 (bar 10). On that grid the planner still overused 60 cells and guided.py laid 16 of 44 connections (about 6 of 24 nets, bar 12). Given the designer's own paths…",
  "created": "2026-10-30T07:18:43",
  "by": "lead",
  "cycle": "20261030-071718-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261030-071718-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-30T07:34:49",
+   "by": "lead",
+   "cycle": "20261030-073232-c1",
+   "what": "stopped: The wire layer (router/core/guided.py) is the part that failed, now that the planner's room fits. Calibrated room (free span over pitch per layer, pin cells exempt) made the designer's own 24-net copper fit: overused edges 105 to 1 of 993 (bar 10). On that grid the planner still overused 6…"
   }
- ]
+ ],
+ "ended": "2026-10-30T07:34:49"
 }

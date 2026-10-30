@@ -1,0 +1,47 @@
+{
+ "id": "E237",
+ "title": "Layer trace test on P8000's PA region: can our wire layer lay each of the 44 connections along the designer's own path, alone and then in bundle order, and wha…",
+ "directive": "D014",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "E236 arm D laid 7 of 44 connections along the designer's own paths, rejects 'pops' (search found no path). The designer's wires prove every path fits, so a fail alone means a geometry mismatch inside the layer (clearance, width, via size, grid snap, or leftover copper of the 24 nets); a fail only in sequence means our own earlier wires take the room. Measuring which one decides what the main bet fixes next.",
+ "change": "New scripts only (router/e237_trace.py, default off; reuse router/e236_arm_d.py and router/core/guided.py, change neither): (1) input check: the 24 nets' designer copper removed (segment count 0), other nets' copper locked; (2) each connection's designer path taken straight from its own segments and vias, no search; (3) ALONE: lay each connection by itself; (4) SEQUENCE: lay all 44 in bundle order; (5) per fail, the first blocked spot on the designer's path, what blocks it (pad or keep-out, other net's copper, own earlier wire, edge) and the gap there (designer's wire-to-copper distance vs guided.py's clearance + half width; our via size vs the board's via rule).",
+ "check": "ALONE laid count (bar 40 of 44: the designer's wire fits there) and SEQUENCE laid count, with a blocker table. Reading: ALONE < 40 -> a geometry mismatch inside guided.py, the table names which -> next core step fixes that one; ALONE >= 40 and SEQUENCE < 36 -> own earlier wires (lane order inside the layer) are the part; both >= 40 -> the plan-to-corridor handoff (corridor width k) is the part.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E107 measured via walls inside the old finisher's search on whole boards; E192/E115 rip up blockers. None lays the designer's own paths one connection at a time with the main bet's layer to split geometry mismatch from order.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-30T07:35:00",
+ "by": "lead",
+ "cycle": "20261030-073232-c1",
+ "similar": [
+  {
+   "id": "E236",
+   "score": 0.38
+  },
+  {
+   "id": "E123",
+   "score": 0.36
+  },
+  {
+   "id": "E217",
+   "score": 0.34
+  }
+ ],
+ "tasks": [],
+ "target": "wires on P8000: 14 of 18 opens blocked by other nets' wires (v40 e14-c2); our wire layer laid 7 of 44 PA-region connections along the designer's own paths (E236 arm D, rejects 'pops'), 16 of 44 on our own plan",
+ "history": [
+  {
+   "when": "2026-10-30T07:35:00",
+   "by": "lead",
+   "cycle": "20261030-073232-c1",
+   "what": "created"
+  }
+ ]
+}

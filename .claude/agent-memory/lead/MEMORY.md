@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Room fixed (E236 105→1/993) but layer laid 7/44 on designer's own paths ("pops" 20M) → stop per check, trace test ALONE/SEQUENCE (E237)](plan_layer_fails_designer_paths_trace_test.md) — 10-30
 - [Planner room model rejected designer's own copper (E235 105/993 overused, 6/24 laid) → step 1 = fit test + designer-path arm (E236 K/D)](plan_planner_fit_test_designer_copper_first.md) — 10-30
 - [Lay-only NO-GO void: plan.py Grid free map = pads+edge, blind to locked copper guided.py avoids (E235 7/24) → copper-aware flag + designer fit test](plan_laying_nogo_planner_blind_to_locked_copper.md) — 10-30
 - [exp new accepted a repeat at 0.29 (E234 movable = E202, lost 38.7 vs 22) → `exp similar` 2 phrasings, read lessons ≥0.25 first](plan_exp_similar_below_threshold_check_lessons.md) — 10-30

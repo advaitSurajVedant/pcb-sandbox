@@ -1,11 +1,11 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet (plan the bundles first), on P8000's crowded bus region: the last check showed our planner's model of how much room each spot has says even the designer's own wires don't fit (about 1 spot in 10 overfilled), so the wire layer never got a plan that fits. The builder's next step corrects that room model until the designer's wires fit, then lays wires from it and, separately, from the designer's own paths. That tells us whether the planner or the wire layer fails. No answer needed.
-- Learning bet on the largest cause (136 of 280 missing connections need a layer change that fits): the Referee is scoring the router with the layer-change model on all 56 boards (8 done at 07:25). Early look, not yet a result: on Aleste, the board with most misses, about 65 connections are missing against about 170 for the champion, in 40% less time. Pass: those misses 136 to 90 or fewer and no board worse. No answer needed.
+- Main bet (plan the bundles first), on P8000's crowded bus region: the planner's room model is fixed (the designer's own wires now fit: 1 overfilled spot of 993, was 105). But our own wire-laying code fails even when handed the designer's own paths: it laid 7 of 44 connections there (16 of 44 from our plan). So that code, not the plan, is what fails now; no full route was earned. Next, a one-step test lays each connection alone along the designer's path, then all in order, and records what blocks each failure: a size or clearance mismatch in our code, or our own earlier wires. That says what to fix. No answer needed.
+- Learning bet on the largest cause (136 of 280 missing connections need a layer change that fits): the Referee is scoring the router with the layer-change model on all 56 boards (11 done at 07:40). Early look, not yet a result: on Aleste, the board with most misses, about 65 connections are missing against about 170 for the champion, in 40% less time. Pass: those misses 136 to 90 or fewer and no board worse. No answer needed.
 - Small fix for the 13 "walled in" misses (narrower power wires at close pads): it passed the builder's own check (those misses 13 to 0; the two boards 17 to 7 and 6 to 1 misses). The Referee scores it on all boards after the current job ends. No answer needed.
 - The diagnosis tool request (read each board's own clearance; count a half-finished connection as half): approved, no option picked, so nothing changed. Reply "A for both" on the dashboard to apply my picks. If you don't, I keep correcting the counts by hand.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today: $29 of $140.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today: $31 of $140.
 
 ## Results (referee)
 - Router v47 (v40 + a snapshot after each stage, nothing else; E079) under e12 on dev-v2, run 1 (Referee pcb-75bc, runs/referee/pcb-e079/summary.txt): 45 of 56 clean, the same as v40, gained none, lost none, T0/T1 0. Per stage: Aleste 660 open at Freerouting's import, 666 after legalize, unchanged after; the other 10 unclean boards 233 -> 288 (legalize) -> 250 (fallback) -> 241 (pour).
@@ -35,9 +35,10 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261030-072229-c1, 10-30)
-- Builder: pcb-sw75 (P1, E236 step 1, main bet). pcb-u1nn (E233 read) waits on Referee pcb-9p9d (job e14-via-spot-v1-r1, 8/56 at 07:25; Aleste T2 .962 vs v40 .900, 5930 s vs 9891 s, informational).
+## Next (PLAN c20261030-073232-c1, 10-30)
+- Builder: pcb-pv6a (P0, E237, main bet). pcb-u1nn (E233 read) waits on Referee pcb-9p9d (job e14-via-spot-v1-r1, 11/56 at 07:40).
 - Referee: pcb-9p9d running; then pcb-41i0 scores neck-walled-v1 (needs PCB_NECK_WALLED=1 PCB_E190=1; one job per role).
-- E236 [core, D014, main bet] 0/3: calibrate plan.py capacity until designer 24-net copper fits (105/993 -> <=10); lay-only arm K (calibrated plan), arm D (designer paths). K>=12/24 -> 2 v40 routes; K<12, D>=12 -> planner; D<12 -> guided.py.
+- E236 stopped: room fit 105->1/993, but guided.py laid K 16/44, D 7/44 (6/41 bundle wires on designer paths; rejects "pops").
+- E237 [diagnose, D014] 0/2: trace test, designer paths straight from segments (44/44), ALONE (bar 40/44) and SEQUENCE (36/44), blocker table. ALONE<40 -> geometry fix in guided.py (next core exp); SEQUENCE<36 -> lane order; both ok -> corridor handoff.
 - E233 [learn, D006] 1/4: after 9p9d, u1nn: keep / stage only on spare time / stop.
 - E231 [fr-wrapper bug fix] 3/3: builder PASS (informational walled 13->0, ExG 17->7, pwm 6->1); verdict from 41i0.
