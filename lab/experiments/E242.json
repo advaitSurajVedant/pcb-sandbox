@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E233 cut v40 to 60% of the budget and re-routed the whole board in the other 40%; here v40's copper stays and only the via-cause nets are routed, so the stage needs minutes; arms R and N are the plain baselines E233 lacked",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-30T11:09:34",
+   "cycle": "20261030-110633-c1",
+   "by": "builder",
+   "note": "build local via-spot finisher, test M/R/N arms offline"
+  },
+  {
+   "when": "2026-10-30T11:51:54",
+   "cycle": "20261030-110633-c1",
+   "by": "builder",
+   "note": "NO-GO: 3 mm rip touches 36-133 nets; all arms end 40-280 opens worse than v40 (M 65/75 vs R, N 80 on 3 boards); M beats R and N only by 10-15 opens, M closes 0 net. Failed part: rip window / job time, not the spot model. Table: runs/builder/e242/step1.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
