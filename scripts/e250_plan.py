@@ -15,8 +15,14 @@ if O.exists():
 O.mkdir(parents=True)
 for f in src.glob("plain_input.*"):
     shutil.copy(f, O)
-env = dict(os.environ, E241_MODE=arm, PCB_E248="1", PCB_E250="1", E248_ROUNDS=os.environ.get("E248_ROUNDS", "0"))
+env = dict(os.environ, PCB_E250Z=os.environ.get("PCB_E250Z", "1"), E241_MODE=arm, PCB_E248="1", PCB_E250="1", E248_ROUNDS=os.environ.get("E248_ROUNDS", "0"))
 flags = sys.argv[2].split(",") if len(sys.argv) > 2 else []
+if "dbg2" in flags:
+    env["E241_DBG2"] = "1"
+if "zdbg" in flags:
+    env["E250_ZDBG"] = "1"
+if "noz" in flags:
+    env["PCB_E250Z"] = "0"
 if "dbg" in flags:
     env["E248_DBG"] = "1"
 if "leg" in flags:

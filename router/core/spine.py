@@ -439,7 +439,7 @@ LE_LIST = (2.0, 3.0, 4.0, 5.0, 6.5, 8.0)
 SHIFTS = (0.0, 1.0, -1.0, 2.0, -2.0, 3.5, -3.5, 5.0, -5.0, 7.0, -7.0)   # mm from the pin-row centre to the slot line
 
 
-def leg_astar(Dk, x0, y0, nx, ny, li, s, g, relax_r=0.5):
+def leg_astar(Dk, x0, y0, nx, ny, li, s, g, relax_r=0.5, relax_m=0.03):
     """one pin leg: 8-neighbour A* on layer li of the exact field Dk (window cropped), start/goal relaxed near the ends. -> [(x, y)] or None"""
     pad = 4.0
     xa, xb = min(s[0], g[0]) - pad, max(s[0], g[0]) + pad
@@ -454,15 +454,19 @@ def leg_astar(Dk, x0, y0, nx, ny, li, s, g, relax_r=0.5):
     r = int(relax_r / RES)
     for c in (cs, cg):
         a0, a1, b0, b1 = max(c[0] - r, 0), min(c[0] + r + 1, free.shape[0]), max(c[1] - r, 0), min(c[1] + r + 1, free.shape[1])
-        free[a0:a1, b0:b1] |= d[a0:a1, b0:b1] > W / 2 + CLR - 0.03
+        free[a0:a1, b0:b1] |= d[a0:a1, b0:b1] > W / 2 + CLR - relax_m
     if not (0 <= cs[0] < free.shape[0] and 0 <= cs[1] < free.shape[1] and 0 <= cg[0] < free.shape[0] and 0 <= cg[1] < free.shape[1]):
         return None
     if os.environ.get('E241_DBG2'):
         print('   astar s', cs, bool(free[cs]), round(float(d[cs]), 2), 'g', cg, bool(free[cg]), round(float(d[cg]), 2), free.shape, 'win', round(float(d.max()), 2), 'near', [round(float(v), 2) for v in d[cs[0]-3:cs[0]+4:3, cs[1]-3:cs[1]+4:3].ravel()], flush=True)
     if not free[cs] or not free[cg]:
+        if os.environ.get("E250_ZDBG"):
+            print("ZDBG leg_astar end blocked", bool(free[cs]), bool(free[cg]), flush=True)
         return None
     lab, _ = ndimage.label(free, structure=np.ones((3, 3)))
     if lab[cs] != lab[cg]:
+        if os.environ.get("E250_ZDBG"):
+            print("ZDBG leg_astar disconnected: comp sizes", int((lab == lab[cs]).sum()), int((lab == lab[cg]).sum()), free.shape, flush=True)
         return None
     pq, best, prev = [(0.0, 0.0, cs)], {cs: 0.0}, {}
     nbr = [(1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)]
@@ -680,6 +684,70 @@ def fan_f(legs, lanes, u, n, ch=0.5):
         p2 = p1 + u * abs(dl) + nrm * dl
         out[i] = ([(float(p1[0]), float(p1[1])), (float(p2[0]), float(p2[1]))], 0)
     return out
+
+
+E250Z = os.environ.get("PCB_E250Z") == "1"   # E250 arm Z (default off): each stub leg end -> lane end found by a small grid search
+
+
+def _head(pts, L):
+    """polyline cut to its first L mm"""
+    out, acc = [pts[0]], 0.0
+    for p in pts[1:]:
+        d = math.dist(out[-1][:2], p[:2])
+        if acc + d >= L:
+            t = (L - acc) / max(d, 1e-9)
+            out.append((out[-1][0] + (p[0] - out[-1][0]) * t, out[-1][1] + (p[1] - out[-1][1]) * t))
+            break
+        out.append((p[0], p[1]))
+        acc += d
+    return [(q[0], q[1]) for q in out]
+
+
+def z_stubs(b, extra, nets, legs, lanes, side, order, li, x0, y0, nx, ny, cap=25.0):
+    """E250 arm Z: for one bus end, per wire a stub from its leg end to its lane's first (side 0) / last (side 1) point, found by a
+    grid search on a fine grid (outermost wire first). Obstacles: other nets' copper, pads, drill holes, earlier buses, and this
+    bus's other legs, lanes and earlier stubs. -> {wire index: [(x, y), ...] points after the leg end, ending on the lane end} or None"""
+    global RES
+    n = len(order)
+    lane = {}
+    for k, i in enumerate(order):
+        ln = lanes[k] if side == 0 else lanes[k][::-1]
+        lane[i] = ln
+    ends = {i: tuple(legs[i][-1][:2]) for i in order}
+    allp = [np.array(p) for i in order for p in (ends[i], lane[i][0][:2])]
+    lo, hi = np.min(allp, 0) - cap * 0 - 4.0, np.max(allp, 0) + 4.0
+    win = (float(lo[0]), float(lo[1]), int((hi[0] - lo[0]) / FRES) + 1, int((hi[1] - lo[1]) / FRES) + 1)
+    wx0, wy0, wnx, wny = win
+    exw = window_extra(extra, x0, y0, nx, ny, win)
+    sorder = sorted(order, key=lambda i: -abs(order.index(i) - (n - 1) / 2))
+    placed = {}
+    old = RES
+    RES = FRES
+    try:
+        for i in sorder:
+            Dw = dist_fields(b, {nets[i]}, wx0, wy0, wnx, wny, exw)
+            Dw = [Dw[0].copy(), Dw[1].copy()]
+            for j in order:
+                if j == i:
+                    continue
+                stamp_leg(Dw, wx0, wy0, wnx, wny, li, legs[j])
+                stamp_leg(Dw, wx0, wy0, wnx, wny, li, placed[j] if j in placed else _head([(q[0], q[1]) for q in lane[j]], 12.0))
+                if j in placed:
+                    stamp_leg(Dw, wx0, wy0, wnx, wny, li, _head([(q[0], q[1]) for q in lane[j]], 12.0))
+            s = ends[i]
+            g = tuple(lane[i][0][:2])
+            if os.environ.get("E250_ZDBG"):
+                sx, sy = int(round((s[0] - wx0) / FRES)), int(round((s[1] - wy0) / FRES))
+                gx, gy = int(round((g[0] - wx0) / FRES)), int(round((g[1] - wy0) / FRES))
+                print("ZDBG", side, order.index(i), "s d", round(float(Dw[li][sx, sy]), 2), "g d", round(float(Dw[li][gx, gy]), 2), "layer", li, flush=True)
+            q = leg_astar(Dw, wx0, wy0, wnx, wny, li, s, g, relax_r=float(os.environ.get('E250_RELAX', '1.5')), relax_m=float(os.environ.get('E250_RM', '0.1')))
+            if q is None or sum(math.dist(u, v) for u, v in zip(q, q[1:])) > cap:
+                E250_STATS.setdefault("z_fail_at", []).append((side, order.index(i), n, [round(v, 1) for v in s + g], None if q is None else "cap"))
+                return None
+            placed[i] = [tuple(p) for p in q]
+    finally:
+        RES = old
+    return {i: p[1:] for i, p in placed.items()}
 
 
 def _stubF(legs, c, t, order, sh, n):
@@ -1099,6 +1167,24 @@ def run(inp, planf, out):
                     pb_, db_ = gB[i]
                     nl_.append([(x, y, ln_[0][2]) for x, y in pa_] + ln_[da_:len(ln_) - db_] + [(x, y, ln_[-1][2]) for x, y in pb_[::-1]])
                 lanes = nl_
+            if E250Z and legsA:   # arm Z: stubs by grid search, from the raw lanes (not the fan)
+                lz = offset_lanes(tpts, n, ea, eb, oa)
+                nets_z = [w["nets"][0] for w in ws]
+                zA = z_stubs(b, extra, nets_z, legsA, lz, 0, oa, int(lz[0][0][2]), x0, y0, nx, ny)
+                zB = z_stubs(b, extra, nets_z, legsB, lz, 1, oa, int(lz[0][-1][2]), x0, y0, nx, ny)
+                E250_STATS["z_try"] = E250_STATS.get("z_try", 0) + 1
+                if zA is not None and zB is not None:
+                    E250_STATS["z_ok"] = E250_STATS.get("z_ok", 0) + 1
+                    lanesZ = [[(x, y, lz[k][0][2]) for x, y in zA[i][:-1]] + list(lz[k]) + [(x, y, lz[k][-1][2]) for x, y in zB[i][:-1][::-1]]
+                              for k, i in enumerate(oa)]
+                    bF = check_lanes(D0, [_ends(ea[i], eb[i], pa_dir, pb_dir, ESC, lanes[k], legsA, legsB, i, None, None) for k, i in enumerate(oa)], x0, y0, nx, ny)
+                    bZ = check_lanes(D0, [_ends(ea[i], eb[i], pa_dir, pb_dir, ESC, lanesZ[k], legsA, legsB, i, None, None) for k, i in enumerate(oa)], x0, y0, nx, ny)
+                    E250_STATS["z_bad_F_Z"] = E250_STATS.get("z_bad_F_Z", []) + [(str(gk), n, len(bF), len(bZ))]
+                    if len(bZ) <= len(bF):
+                        lanes = lanesZ
+                        E250_STATS["z_used"] = E250_STATS.get("z_used", 0) + 1
+                else:
+                    E250_STATS["z_fail"] = E250_STATS.get("z_fail", 0) + 1
             for lane_k, i in enumerate(oa):
                 ln = lanes[lane_k]
                 dl.append(_ends(ea[i], eb[i], pa_dir, pb_dir, ESC, ln, legsA, legsB, i, fA, fB))
