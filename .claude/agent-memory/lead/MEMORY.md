@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Arm near bar (E250 s1 SEQ 23<28, 5/6 legal), 2nd arm unbuilt → loss table + 2nd arm on failures only + old search finishes rest](plan_arm_near_bar_measure_losses_add_fallback.md) — 10-30
 - [FR 1 pass 989 s joined 0/84 Aleste via nets even scoped (E249); 4th FR finisher on Aleste → own search E251; read finished job at PLAN](plan_fr_one_pass_fails_big_board_use_own_search.md) — 10-30
 - [Full check ~360 clashes in legs: B-end legs reused A-end order + planner kept plans its check rejected; ban loop no converge (E248 s1) → fix at generation](plan_planner_keeps_rejected_plan_fix_generation.md) — 10-30
 - ["Legal" plan skipped same-bus pairs+holes (E247 7/44); Aleste finisher gave FR 574 not 165 (E245 0 kept) → count what a check covers first](plan_check_skipped_same_group_pairs_and_scope_too_wide.md) — 10-30

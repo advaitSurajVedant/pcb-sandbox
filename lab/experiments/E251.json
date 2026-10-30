@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E242, E245 and E249 all handed the open connections to Freerouting (400 s cap, time share, scoped DSN); E084 also used Freerouting. This lays the connections with our own search, the one the diagnosis tool uses to call them via-cause, so Freerouting's slow pass on Aleste is out of the loop.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-30T16:09:19",
+   "cycle": "20261030-160656-c1",
+   "by": "builder",
+   "note": "build maze finisher, run arm A on Aleste"
+  },
+  {
+   "when": "2026-10-30T16:14:29",
+   "cycle": "20261030-160656-c1",
+   "by": "builder",
+   "note": "A kept 27, M 21, R 11 of 100; 0 new shorts/DRC; M not above A"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
