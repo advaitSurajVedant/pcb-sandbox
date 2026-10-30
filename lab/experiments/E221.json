@@ -11,8 +11,15 @@
  "why_budget": "one measurement step on existing designer boards, no routing",
  "why_new": "E219 and E220 gave the plan the designer's via rows and corridors for the bundles themselves; this measures the other nets that cross a bundle, which no experiment has counted, after E216 showed bundle copper laid first leaves 5x the opens",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-29T18:56:23",
+   "cycle": "20261029-185030-c1",
+   "by": "builder",
+   "note": "Crossing count on 713 designer boards: 21684 crossings, best plain rule 25% (61% decided-only) <90%; labels for learning. runs/builder/e221/read.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
