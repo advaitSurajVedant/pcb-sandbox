@@ -595,3 +595,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-29 12:10 | referee | ok | 5 | 10/710 (140.6k) | 1 | 0 | cc1ce351 | Nothing to score yet. The v57 and v58 screen job (`e14-v57-v58-r1-20261029-100251`) is st… |
 | | logbook | | | | | | 176edf41 | run history and failures updated |
 
+near-cap builder 66
