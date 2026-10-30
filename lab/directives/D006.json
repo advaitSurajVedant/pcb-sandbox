@@ -53,7 +53,8 @@
   "E220",
   "E221",
   "E224",
-  "E226"
+  "E226",
+  "E228"
  ],
  "result": "",
  "owner_note": "",
@@ -513,6 +514,12 @@
    "by": "lead",
    "cycle": "20261029-215328-c1",
    "what": "read: The crossing model (E224) learned from 713 designers' boards who changes layer where a wire crosses a bundle: 64% right on boards it never saw, 11 points over the plain rule but under its 66% stop line, and it memorised the training boards; stopped. Next, like AlphaChip's value net, the model…"
+  },
+  {
+   "when": "2026-10-29T23:58:02",
+   "by": "lead",
+   "cycle": "20261029-235535-c1",
+   "what": "experiment E228: Via sites learned without the routed board's copper: train and use on the same inputs"
   }
  ]
 }
