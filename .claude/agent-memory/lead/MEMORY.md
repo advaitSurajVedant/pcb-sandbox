@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Near-even class split (E244 s1 WANDER 10/SHARE 8/CROSS 0) stalled "fix largest" → merge classes by shared cause (room not charged), spec that](plan_split_classes_share_cause_fix_the_cause.md) — 10-30
 - [Model spots 11 vs random 1 nets but whole-board DRC gate kept 0 (E242 s2 dangling stubs) → strip + per-net accept, GO on KEPT](plan_whole_board_gate_kept_zero_per_net_accept.md) — 10-30
 - [Stop line missed by 1 (E243 DE alone 34<35) but seq bar unreachable (seq 15, stub ≤10) → stop, blocker-class exp E244](plan_alone_vs_sequence_gap_names_part.md) — 10-30
 - [Via-cause opens have blockers [] → rip nothing; my 3 mm rip spec lost 40-280 opens (E242 s1) → lock-all + autopsy-path legality arm (s2)](plan_via_opens_have_no_blockers_rip_nothing.md) — 10-30
