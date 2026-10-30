@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Legal plan (E246 152→0 clashes) still seq 15/44 vs alone 32 → laying search fails, not plan → lay plan geometry literally + blocker trace (E247)](plan_legal_plan_still_loses_lay_literally.md) — 10-30
 - [Keep-outs of unlaid buses lost 4 (E244 DE seq 15→11): plan not legal (7 tight bus pairs) → legs first + pairwise check + re-plan (E246)](plan_keepouts_worse_plan_not_legal.md) — 10-30
 - [Big board 0 under a 400 s cap < ~2 FR passes (E242 Aleste, 1st pass ~312 s) → not a NO-GO; gpu-run time arms (E245)](plan_board_zero_under_cap_shorter_than_fr_pass.md) — 10-30
 - [Near-even class split (E244 s1 WANDER 10/SHARE 8/CROSS 0) stalled "fix largest" → merge classes by shared cause (room not charged), spec that](plan_split_classes_share_cause_fix_the_cause.md) — 10-30

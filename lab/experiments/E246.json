@@ -19,11 +19,11 @@
    "note": "step 1 of 3: legal-plan flag built; DE leg-spine 152 -> 0 in 1 round; laid DE seq 15 (foot on 11), S seq 11/7, alone DE 32 S 16; DRC clean; NO-GO read"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The plan's legality is not the part that fails: after one re-plan round the planned buses had 0 leg-vs-other-bus-spine clashes (152 to 0) and never any spine-spine, yet laying them one after another on P8000's PA region still gave 15 of 44 (11 with keep-outs), each alone 32. The loss is in laying (guided.py): earlier buses' laid copper or vias end up where later buses' legal plan runs. Not yet me…",
  "created": "2026-10-30T13:46:44",
  "by": "lead",
  "cycle": "20261030-134423-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261030-134423-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-30T14:27:29",
+   "by": "lead",
+   "cycle": "20261030-142631-c1",
+   "what": "stopped: The plan's legality is not the part that fails: after one re-plan round the planned buses had 0 leg-vs-other-bus-spine clashes (152 to 0) and never any spine-spine, yet laying them one after another on P8000's PA region still gave 15 of 44 (11 with keep-outs), each alone 32. The loss is in…"
   }
- ]
+ ],
+ "ended": "2026-10-30T14:27:29"
 }

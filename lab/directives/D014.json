@@ -31,7 +31,8 @@
   "E241",
   "E243",
   "E244",
-  "E246"
+  "E246",
+  "E247"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -305,6 +306,12 @@
    "by": "lead",
    "cycle": "20261030-134423-c1",
    "what": "read: Our planned buses on P8000's crowded bus region lay 34 of 44 connections when each is laid on its own (with the designer's pin legs) but only 15 one after another. The last test found why: the plan is never checked as a whole, so the lanes of two buses sit closer than the rules allow (7 pairs…"
+  },
+  {
+   "when": "2026-10-30T14:28:08",
+   "by": "lead",
+   "cycle": "20261030-142631-c1",
+   "what": "experiment E247: Lay what was planned: write each bus's legal planned lanes, legs and via rows straight onto the board as copper (no search), and trace what blocks each connect…"
   }
  ]
 }
