@@ -596,3 +596,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-29 10:53 | referee | ok | 12 | 24/2.5k (365.9k) | 0 | 0 | afa2b759 | The v57 and v58 screens are running and have produced real output, but they're nowhere ne… |
 | | logbook | | | | | | bea5c087 | run history and failures updated |
 
+job-wait e14-via-spot-v1-r1-20261030-051311 84
