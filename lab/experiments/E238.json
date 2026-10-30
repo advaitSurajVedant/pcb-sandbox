@@ -23,6 +23,18 @@
    "cycle": "20261030-082549-c1",
    "by": "builder",
    "note": "Step 2: lane order and fail causes for SEQUENCE"
+  },
+  {
+   "when": "2026-10-30T08:47:14",
+   "cycle": "20261030-084439-c1",
+   "by": "builder",
+   "note": "Step 3: Part A arm K + DRC table, Part B ribbon"
+  },
+  {
+   "when": "2026-10-30T09:00:15",
+   "cycle": "20261030-084439-c1",
+   "by": "builder",
+   "note": "Step 3 result: arm D SEQUENCE 26->39/44 (bar 36 met; ALONE 44/44; 0 new clearance/track_width DRC), arm K 12/44 (fails on PATH: 2.5mm cell chain, no layer change, 3-12mm off designer, no exact spine). Ribbon push behind E238_RIBBON; details runs/builder/e238/step3.md"
   }
  ],
  "status": "running",

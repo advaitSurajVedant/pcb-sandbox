@@ -49,7 +49,9 @@ def designer_plan(inp, out):
     allb += singles
 
     def key(x, y):
-        return (round(x, 1), round(y, 1))
+        import os
+        kp = int(os.environ.get("E238_KEYP", "1"))   # E238: 3 = the designer's exact coordinates (default 1: rounded to 0.1)
+        return (round(x, kp), round(y, kp))
 
     def path_for(net, pa, pb):
         adj = {}
