@@ -17,6 +17,18 @@
    "cycle": "20261030-100914-c1",
    "by": "builder",
    "note": "revert S2b, add entry-point spine + per-pin leg A*; trace test on P8000 PA"
+  },
+  {
+   "when": "2026-10-30T10:35:39",
+   "cycle": "20261030-103140-c1",
+   "by": "builder",
+   "note": "DE arm: designer legs control, then planned fan"
+  },
+  {
+   "when": "2026-10-30T11:04:26",
+   "cycle": "20261030-103140-c1",
+   "by": "builder",
+   "note": "S 11/44, DE 15/44 (<=20, 0 new DRC): spine/lane join fails even from designer legs; E not built; stop per check"
   }
  ],
  "status": "running",

@@ -569,6 +569,45 @@ def esc_legs(b, extra, es, nets, c, t, out, order, Le, li, shift, win, x0, y0, n
     return legs, slots
 
 
+DE_LE = tuple(float(x) for x in os.environ.get('E241_DE_LE', '5,7,9,12').split(','))
+
+
+def de_legs(ws, nm, es, c, o, order, lays, LeX):
+    """E241 arm DE (control): legs = the designer's own copper from each pin up to the slot line Le beyond c, one layer, no via.
+    -> (legs {i: pts}, Le, shift, layer) or None"""
+    o = np.array(o, float)
+    nrm = np.array([-o[1], o[0]]) if nm == 'A' else np.array([o[1], -o[0]])
+    for Le in (LeX,):
+        legs, cross, lay = {}, {}, set()
+        for i, w in enumerate(ws):
+            d = w.get("dpts")
+            if not d:
+                break
+            pts = list(d) if nm == "A" else list(d)[::-1]
+            leg = []
+            for k, p in enumerate(pts):
+                leg.append(p)
+                if np.dot(np.array(p[:2]) - np.array(c), o) >= Le:
+                    break
+            else:
+                break
+            if len(leg) < 2 or len({int(p[2]) for p in leg}) != 1 or int(leg[0][2]) not in lays:
+                break
+            lay.add(int(leg[0][2]))
+            q0, q1 = np.array(leg[-2][:2]), np.array(leg[-1][:2])
+            t_ = (Le - np.dot(q0 - np.array(c), o)) / max(np.dot(q1 - q0, o), 1e-9)
+            qx = q0 + (q1 - q0) * min(max(t_, 0.0), 1.0)
+            leg[-1] = (float(qx[0]), float(qx[1]), leg[-1][2])
+            legs[i] = [(float(p[0]), float(p[1])) for p in leg]
+            cross[i] = float(np.dot(qx - np.array(c), nrm))
+        else:
+            if len(lay) == 1:
+                n = len(es)
+                sh = sum(cross.values()) / n
+                return (legs, Le, sh, lay.pop())
+    return None
+
+
 def _ends(pa, pb, pa_dir, pb_dir, ESC, ln, legsA, legsB, i):
     """full dpts of one lane: pin A, its lead (straight stub S-mode, routed leg E-mode), the lane, lead, pin B"""
     la, lb = ln[0][2], ln[-1][2]
@@ -613,7 +652,7 @@ def run(inp, planf, out):
         sl = [li for li in (0, 1) if all(padmask.get((round(e[0], 2), round(e[1], 2)), 3) >> li & 1 for e in ea)]
         gl = [li for li in (0, 1) if all(padmask.get((round(e[0], 2), round(e[1], 2)), 3) >> li & 1 for e in eb)]
         cand_a, cand_b = _leave(ea, ca, D, x0, y0, RES), _leave(eb, cb, D, x0, y0, RES)
-        if MODE == 'E':
+        if MODE in ('E', 'DE'):
             cand_a = cand_b = [(0, -1), (0, 1), (-1, 0), (1, 0)]
         spread = max([math.dist(e, ca) for e in ea] + [math.dist(e, cb) for e in eb])
         global FUNNEL, ESC
@@ -635,21 +674,28 @@ def run(inp, planf, out):
                     D[li_][a_:c_, d_:e_][msk] = -1.0
             pts, why, bestlen = None, "no room", 1e18
             cr_ = lambda t, e, c: t[0] * (e[1] - c[1]) - t[1] * (e[0] - c[0])   # noqa: E731
-            for pa_dir in cand_a:
-                for pb_dir in cand_b:
+            LES_ = DE_LE if MODE == 'DE' else (None,)
+            for pa_dir, LeA_ in [(d_, L_) for d_ in cand_a for L_ in LES_]:
+                for pb_dir, LeB_ in [(d_, L_) for d_ in cand_b for L_ in LES_]:
+                    if MODE == 'DE' and pts is not None:
+                        continue
                     oa_ = sorted(range(n), key=lambda i: cr_(np.array(pa_dir), ea[i], ca))
                     ob2_ = sorted(range(n), key=lambda i: cr_(-np.array(pb_dir), eb[i], cb))
                     legsA = legsB = None
-                    if MODE == "E":
+                    if MODE in ("E", "DE"):
                         nets_ = [w["nets"][0] for w in ws]
                         tA, tB = np.array(pa_dir, float), -np.array(pb_dir, float)
                         res_ = {}
                         wins = {'A': end_window(ea, ca, pa_dir, np.array([-pa_dir[1], pa_dir[0]])), 'B': end_window(eb, cb, pb_dir, np.array([pb_dir[1], -pb_dir[0]]))}
                         for nm_, es_, c_, t_, o_, ord_, lays_ in (("A", ea, ca, tA, pa_dir, oa_, sl), ("B", eb, cb, tB, pb_dir, ob2_, gl)):
                             got = None
-                            ck_ = (nm_, tuple(o_), tuple(ord_))
+                            ck_ = (nm_, tuple(o_), tuple(ord_), LeA_ if nm_ == 'A' else LeB_)
                             if ck_ in legres:
                                 res_[nm_] = legres[ck_]
+                                continue
+                            if MODE == "DE":
+                                got = de_legs(ws, nm_, es_, c_, o_, ord_, lays_, ck_[3])
+                                res_[nm_] = legres[ck_] = got
                                 continue
                             for Le in LE_LIST:
                                 for sh in SHIFTS:
@@ -681,7 +727,12 @@ def run(inp, planf, out):
                         ta, tb, esc_used = (La, sl), (La, gl), ESC
                         sa = (ca[0] + pa_dir[0] * ta[0], ca[1] + pa_dir[1] * ta[0])
                         sb = (cb[0] + pb_dir[0] * tb[0], cb[1] + pb_dir[1] * tb[0])
-                    q, w_ = spine_search(D, x0, y0, nx, ny, hw, rowhw, sa, sb, ta[1], tb[1], [], [(sa, pa_dir), (sb, pb_dir)])
+                    if not all(0 <= (u_[0] - x0) / RES < nx - 1 and 0 <= (u_[1] - y0) / RES < ny - 1 for u_ in (sa, sb)):
+                        q, w_ = None, "spine start outside window"
+                    else:
+                        q, w_ = spine_search(D, x0, y0, nx, ny, hw, rowhw, sa, sb, ta[1], tb[1], [], [(sa, pa_dir), (sb, pb_dir)])
+                    if os.environ.get('E241_DBG'):
+                        print('  spine', gk, pa_dir, pb_dir, 'ok' if q is not None else w_, [round(x, 1) for x in sa + sb], flush=True)
                     if q is not None:
                         L_ = (0 if oa_ == ob2_ else 1000.0) + sum(math.dist(u[:2], v[:2]) for u, v in zip(q, q[1:])) + VIA_COST * sum(u[2] != v[2] for u, v in zip(q, q[1:]))
                         if L_ < bestlen:
