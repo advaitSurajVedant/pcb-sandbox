@@ -109,6 +109,9 @@ def build(bid, arm, work, seed=0, nets="via"):
         nets_v = wires_nets(bid)
     dv, dpath = designer_vias(bid, au)
     offered = [v for v in dv if v[4] in set(nets_v)]
+    if arm == "model":  # E228: the model's top spot per via-cause open (runs/builder/e228/use/<board>-model.json), one via per spot
+        sj = json.loads((ROOT / "runs/builder/e228/use" / (bid.replace("pcbench__", "") + "-model.json")).read_text())
+        offered = [(s_["x"], s_["y"], s_["size"], s_["drill"], s_["net"]) for s_ in sj["sites"]]
     inb = au.parse_board(str(work / "plain_input.kicad_pcb"))
     txt = (work / "plain_input.kicad_pcb").read_text()
     # the file's own net ids: the parsed net list is not indexed by them

@@ -29,6 +29,18 @@
    "cycle": "20261030-021832-c1",
    "by": "builder",
    "note": "step3: no-copper retrain 3 epochs, loss flat 5.39->5.29; heldout top1 2.0% vs rule 8.3% on 301 conns; NO-GO (targets skipped)"
+  },
+  {
+   "when": "2026-10-30T02:45:29",
+   "cycle": "20261030-024032-c1",
+   "by": "builder",
+   "note": "build model arm of via-site test (no launch)"
+  },
+  {
+   "when": "2026-10-30T02:47:24",
+   "cycle": "20261030-024032-c1",
+   "by": "builder",
+   "note": "step4: leak check clean (no name/pad-set match in 547 data boards); model-arm sites 14/16 per board, offered 13/15 after 1 illegal drop each, no new DRC types; launch.md written, not launched"
   }
  ],
  "status": "running",
