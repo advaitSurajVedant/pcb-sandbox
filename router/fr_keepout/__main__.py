@@ -102,7 +102,16 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
                 plan_info["e138_removed"] = _e138_strip(inp)
             budget_s = budget_s + (time.monotonic() - tp)
             print("e138: arm %s, budget now %.0f s" % (arm, budget_s), file=sys.stderr, flush=True)
-    info = _route_v40(inp, out, budget_s, seed)
+    e233 = os.environ.get("PCB_E233") == "1"   # E233 (default off): v40 gets (1 - share) of the budget, the via-spot stage the rest
+    share = float(os.environ.get("PCB_E233_SHARE", "0.4")) if e233 else 0.0
+    info = _route_v40(inp, out, budget_s * (1 - share), seed)
+    if e233 and Path(out).exists():
+        try:
+            from router.learn.viaspot import stage as e233_stage
+            info["e233"] = e233_stage.via_stage(lambda i, o, b, sd: _route_v40(i, o, b, sd), out, inp, t0 + budget_s - 3.0, seed)
+        except Exception as e:  # optional stage: never lose the routed board to it
+            info["e233"] = {"error": f"{type(e).__name__}: {str(e)[:150]}"}
+        snaps.snap(out, "via_spot")
     if e155:
         info["e155"] = {"plan": e155_plan}
     if plan_info:

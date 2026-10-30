@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Learn offline GO at full budget (E228 PSLab 27→12, 120ch 25→16) → stop, follow-on version exp (E233), referee bead dep-linked to build bead same PLAN](plan_offline_go_followon_prelink_referee.md) — 10-30
 - [One-board cause (P8000 PA self-crossings) not general (E232 1606 vs 1563, 9% vias near) → 1-step all-board count before a general fix](plan_one_board_anomaly_check_all_boards_first.md) — 10-30
 - [Job end gates launch + read → launch first (read deps on it, defer to ETA); idle slot step = 1-step diagnose for main bet (E232)](plan_launch_before_read_when_slot_frees.md) — 10-30
 - [Swap price confounded by dropped designer nets (E229 PA 19.5/25, 16 nets 2.9 m vs 24 vias) → hole + flattened arms, 3-way rule, 3 steps](plan_swap_price_confounded_add_hole_control.md) — 10-30

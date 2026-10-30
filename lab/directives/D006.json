@@ -54,7 +54,8 @@
   "E221",
   "E224",
   "E226",
-  "E228"
+  "E228",
+  "E233"
  ],
  "result": "",
  "owner_note": "",
@@ -520,6 +521,12 @@
    "by": "lead",
    "cycle": "20261029-235535-c1",
    "what": "experiment E228: Via sites learned without the routed board's copper: train and use on the same inputs"
+  },
+  {
+   "when": "2026-10-30T05:06:47",
+   "by": "lead",
+   "cycle": "20261030-050522-c1",
+   "what": "experiment E233: Via-spot model as a router stage: Router v40, then the model's layer-change spots on via-cause nets, re-route, scored on all 56 boards"
   }
  ]
 }

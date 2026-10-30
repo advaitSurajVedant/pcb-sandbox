@@ -55,11 +55,11 @@
    "note": "step7 read: autopsy confirmed. PSLab opens 12 (via 3, wires 5, free 4), DRC 8 courtyards = input's, no new type; 120ch opens 16 (via 7, free 7, wires 2), DRC 0. Baselines random 17/via7, 42/via34; designer sites 19/via1, 11/via4. Via-cause <=7 and <=10 met, total <=27/25 met. GO (1 run per arm; E19…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Informational GO, one route per arm: the old via-spot model (E125) with the routed copper hidden at use places layer changes that work on two boards it never trained on. PSLab opens 27 to 12 (via-cause 14 to 3; designer's own spots 19 and 1, random 17 and 7); 120-channel 25 to 16 (via-cause 16 to 7; designer 11 and 4, random 42 and 34); no new DRC types. Held-out hit rate 46.7% vs plain rule 7.6%…",
  "created": "2026-10-29T23:58:02",
  "by": "lead",
  "cycle": "20261029-235535-c1",
@@ -109,6 +109,12 @@
    "by": "builder",
    "cycle": "20261030-043616-c1",
    "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
+  },
+  {
+   "when": "2026-10-30T05:06:33",
+   "by": "lead",
+   "cycle": "20261030-050522-c1",
+   "what": "stopped: Informational GO, one route per arm: the old via-spot model (E125) with the routed copper hidden at use places layer changes that work on two boards it never trained on. PSLab opens 27 to 12 (via-cause 14 to 3; designer's own spots 19 and 1, random 17 and 7); 120-channel 25 to 16 (via-caus…"
   }
  ],
  "card": {
@@ -122,5 +128,6 @@
   "baseline": 7.6,
   "train": 43.8,
   "heldout": 46.7
- }
+ },
+ "ended": "2026-10-30T05:06:33"
 }

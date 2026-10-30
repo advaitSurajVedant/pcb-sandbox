@@ -1,0 +1,80 @@
+{
+ "id": "E233",
+ "title": "Via-spot model as a router stage: Router v40, then the model's layer-change spots on via-cause nets, re-route, scored on all 56 boards",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "The via-spot model that worked offline on PSLab and 120-channel (E228: via-cause 14 to 3 and 16 to 7) closes via-cause opens when it runs inside the router under each board's own time budget, on all unclean boards including Aleste",
+ "change": "New version = v40 + one stage after its route: on a board left unclean, give each open its cause with the autopsy's own code (imported, not copied), put the model's top spot (E125 viaspot.pt, copper channels zeroed, as in E228) on each via-cause net, re-route with Freerouting in the board's remaining budget, keep the new board only if it is legal with fewer opens, else v40's board",
+ "check": "Referee screen on dev-v2 against v40 (e14): via-cause opens on the boards v40 leaves unclean fall from 136 to 90 or fewer, no board v40 routes clean is lost, and PSLab and 120-channel total opens fall (27 and 25 now). Model card on the version (baseline: plain rule 7.6% held-out hits; random spots).",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E084 used the E076 net, whose inputs carried routed copper and closed 7 of 207; E228 showed the E125 model with copper zeroed works offline on two held-out boards. New here: it runs as a router stage under the time budget, with accept-or-restore, scored by the Referee on all boards",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-30T05:11:32",
+   "cycle": "20261030-050522-c1",
+   "by": "builder",
+   "note": "Via-spot stage built (router/learn/viaspot/stage.py, hook PCB_E233=1 in fr_keepout/__main__), test matches E228 sites, version via-spot-v1 registered with card. Full re-route does not fit v40's leftover time on 9 of 10 boards (Aleste 20 s left), so v40 gets 60% and the stage 40%."
+  }
+ ],
+ "status": "scoring",
+ "versions": [
+  "via-spot-v1"
+ ],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-30T05:06:47",
+ "by": "lead",
+ "cycle": "20261030-050522-c1",
+ "similar": [
+  {
+   "id": "E228",
+   "score": 0.45
+  },
+  {
+   "id": "E084",
+   "score": 0.32
+  },
+  {
+   "id": "E206",
+   "score": 0.3
+  }
+ ],
+ "tasks": [],
+ "target": "via on Aleste, PSLab, 120-channel: 100, 14 and 16 opens need a layer change that fits (v40 e14-c2, 136 of 280 on 10 unclean boards); our vias 368/78/200 vs the designer's 1041/174/285",
+ "history": [
+  {
+   "when": "2026-10-30T05:06:47",
+   "by": "lead",
+   "cycle": "20261030-050522-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-10-30T05:11:26",
+   "by": "builder",
+   "cycle": "20261030-050522-c1",
+   "what": "version via-spot-v1 registered"
+  },
+  {
+   "when": "2026-10-30T05:11:26",
+   "by": "builder",
+   "cycle": "20261030-050522-c1",
+   "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
+  }
+ ],
+ "card": {
+  "task": "Pick the spot for a layer-change via on a connection that needs one",
+  "inputs": "Pad pair, routed-copper-free 64x64 crop around the connection (copper channels zeroed), geometry features",
+  "label": "Designer's via positions on held-out boards: hit if within R of the model's top spot",
+  "data": "E125: 547 boards, 484 train; held-out boards E228 heldout set; PSLab and 120-channel not in training",
+  "metric": "top-1 hit rate within R",
+  "baseline_name": "plain rule (spot nearest the straight line)",
+  "why_failed": "copper-free retrain failed, so the model trained with copper and run with copper zeroed is used; one spot per open, no check it routes",
+  "baseline": 0.076,
+  "train": 0.0,
+  "heldout": 0.467
+ }
+}
