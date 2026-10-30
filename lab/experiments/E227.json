@@ -23,6 +23,12 @@
    "cycle": "20261029-225800-c1",
    "by": "builder",
    "note": "built designer-copper hand-off (FIX/FREE); tiny-8088 both arms 0 opens, FIX copper intact; dense-board copy adds no DRC"
+  },
+  {
+   "when": "2026-10-30T00:00:18",
+   "cycle": "20261029-235535-c1",
+   "by": "builder",
+   "note": "launch dense-board hand-off job"
   }
  ],
  "status": "running",

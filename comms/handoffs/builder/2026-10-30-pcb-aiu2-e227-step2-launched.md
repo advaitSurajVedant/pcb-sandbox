@@ -1,0 +1,12 @@
+# pcb-aiu2 (E227 step 2): hand-off job launched on karabas-nano and P8000
+- Task pcb-aiu2 closed. Step counted (E227 step 3 of 3 by the lab's count).
+- Launched: tools/gpu-run e227 uv run python router/e227_job.py --jobs 4 -> job e227-20261030-000021.
+- Plain `python3 router/e227_job.py` fails (no shapely); it needs `uv run`.
+- Checks before launch: e227_job.py committed; load 0.33 of 32.
+- FIX copy loaded: k_FIX/copy.json written at launch; karabas-nano fix.json shows 21 bundles, 87 wires, 2163 tracks, 157 vias. P8000 FIX copy not checked.
+- The job prints only when a board finishes, so the log is empty at first.
+- Results: runs/builder/e227/table.md when done (opens, causes, blocker, DRC, bundle score, vias, runtime per board and arm).
+- Poll: tools/gpu-run --status e227-20261030-000021
+- Check: GO if FIX opens <= 25 karabas-nano and <= 21 P8000; NO-GO if >= 60 / >= 30; between, the cause split decides.
+- Expect FIX to run long on karabas-nano (retry rounds).
+- Next: E228 (pcb-vvsa), foreground, no second job.
