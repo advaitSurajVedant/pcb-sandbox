@@ -37,11 +37,11 @@
    "note": "A2 rerun in foreground on all 7 boards: 6/41 kept, 2803 mm vs v40 3082 -> NO-GO"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Both ways of laying bundles fail even where there is room. Re-laid after Router v40's route (A2: room cut, crossing price 6, Freerouting clean-up 60 s), 6 of 41 bundles were kept on the 7 boards v40 finishes clean and every board stayed clean, but the accepted re-lays lost more of the designers' side-by-side length than they gained: 2803 mm against v40's 3082 (Control_20Board 996 to 785 with 1 bu…",
  "created": "2026-10-29T21:47:59",
  "by": "lead",
  "cycle": "20261029-214512-c1",
@@ -73,6 +73,13 @@
    "by": "lead",
    "cycle": "20261029-221745-c1",
    "what": "budget +1: Step 1's arm A (re-lay after the route) ran without --room and --fr-s: the crossing price, the cut cap and the Freerouting clean-up were all off (41 of 41 bundles: opens after the core = opens after, no repair ran), so its 2 of 41 kept says nothing about the idea; step 2 reruns it with E…"
+  },
+  {
+   "when": "2026-10-29T23:00:31",
+   "by": "lead",
+   "cycle": "20261029-225800-c1",
+   "what": "stopped: Both ways of laying bundles fail even where there is room. Re-laid after Router v40's route (A2: room cut, crossing price 6, Freerouting clean-up 60 s), 6 of 41 bundles were kept on the 7 boards v40 finishes clean and every board stayed clean, but the accepted re-lays lost more of the desi…"
   }
- ]
+ ],
+ "ended": "2026-10-29T23:00:31"
 }

@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 29 (pcb 8.5)",
  "status": "planned",
  "reading": "You ask four things. First, whether to rewrite the system in C or C++ because a board can take up to 10,000 seconds. Second, what a bundle is: wires that already start side by side should stay together, not wires from different places that wander and run parallel for a short stretch. Third, much more work before any wire is laid: which wires form a bundle and which layer each bundle takes, with karabas-nano as the model (long bundled stretches, mirrored pin orders). Fourth, think radically: perhaps a neural net that learns bundling with a clear score, or something simpler; then build the plan-first core as pcb 8.5 sets it, where a bundle may change layer as a group through a row of vias as often as it needs.",
- "plan": "Speed, answered: no C or C++; our own code is at most 6.6% of a board's time, Freerouting (the outside router) 80 to 97%. Plan-first core: on the two densest boards (karabas-nano, P8000) bundles fail both ways: laid before the route they wall the other nets in (karabas 122-127 open against 22); re-laid after the route, even the cheapest ribbon path crosses 11-18 other nets and Freerouting cannot put them back (2 of 21 kept). Now (E225, this cycle): both ways on the boards Router v40 already finishes, where there is room, keeping a board's bundles only if it stays clean; judged by how much of the designers' side-by-side length we keep (now 48%). The learned part: a model of who gives way at a crossing missed its bar (64%, E224); next a model learns from our own routes which bundles can be laid without walling others in (E226), after E225's first step.",
+ "plan": "Speed, answered: no C or C++; our own code is at most 6.6% of a board's time, Freerouting (the outside router) 80 to 97%. Plan-first core: every way we have laid bundles so far fails. On the dense boards, laid before the route they wall the other nets in (karabas-nano 122-127 open against 22); re-laid after it they find no room. On the 7 roomy boards Router v40 already finishes (E225, stopped), laid before the route they kept 11% more of the designers' length but cost 3 boards their clean state; re-laid after it they kept 6 of 41 bundles and lost length elsewhere (2803 mm against 3082). Now (E227): a ceiling test that skips our plan entirely. We put the designer's own bundle wires on karabas-nano and P8000, fixed, and let Router v40 route only the other wires. If it finishes about as well as today, the hand-off works and the core's job is to lay bundles where the designer would. If it walls the board in as our bundles did, the hand-off itself must change (for example the single wires first). The learned part (E226, which bundles to lay) was stopped before it began, because it had no laying method that gains length to learn from.",
  "question": "",
  "experiments": [
   "E209",
@@ -17,7 +17,8 @@
   "E216",
   "E222",
   "E223",
-  "E225"
+  "E225",
+  "E227"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -153,6 +154,18 @@
    "by": "lead",
    "cycle": "20261029-215328-c1",
    "what": "read: Speed, answered: no C or C++; our own code is at most 6.6% of a board's time, Freerouting (the outside router) 80 to 97%. Plan-first core: on the two densest boards (karabas-nano, P8000) bundles fail both ways: laid before the route they wall the other nets in (karabas 122-127 open against 22…"
+  },
+  {
+   "when": "2026-10-29T23:01:03",
+   "by": "lead",
+   "cycle": "20261029-225800-c1",
+   "what": "experiment E227: Hand-off ceiling: the designer's own bundle copper fixed, Router v40 routes only the single wires, on karabas-nano and P8000"
+  },
+  {
+   "when": "2026-10-29T23:02:04",
+   "by": "lead",
+   "cycle": "20261029-225800-c1",
+   "what": "read: Speed, answered: no C or C++; our own code is at most 6.6% of a board's time, Freerouting (the outside router) 80 to 97%. Plan-first core: every way we have laid bundles so far fails. On the dense boards, laid before the route they wall the other nets in (karabas-nano 122-127 open against 22)…"
   }
  ]
 }

@@ -12,11 +12,11 @@
  "why_new": "E212 and E224 learned from the designers' boards (which wires the bundle finder keeps; who yields at a crossing) and E120 learned which legal path to keep for one net; this learns, per bundle, from our own routes whether laying it keeps the board's open connections and DRC: a label that measures the board, for the choice the core makes (which bundles to lay), on boards with room, as the Direction's value net over the core's choices.",
  "bugfix": "",
  "steps": [],
- "status": "planned",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Stopped before its first step: there is no way of laying bundles for it to choose from. Its labels would come from the after-route re-lay, and the bundles that re-lay keeps cost length elsewhere (E225 A2: 6 of 41 kept, side-by-side length 2803 mm against Router v40's 3082), so a 'kept' label does not mark a gain; and the first arm kept 2 of 41 (5%), below its own 10% gate.",
  "created": "2026-10-29T21:56:19",
  "by": "lead",
  "cycle": "20261029-215328-c1",
@@ -42,6 +42,13 @@
    "by": "lead",
    "cycle": "20261029-215328-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-29T23:00:31",
+   "by": "lead",
+   "cycle": "20261029-225800-c1",
+   "what": "stopped: Stopped before its first step: there is no way of laying bundles for it to choose from. Its labels would come from the after-route re-lay, and the bundles that re-lay keeps cost length elsewhere (E225 A2: 6 of 41 kept, side-by-side length 2803 mm against Router v40's 3082), so a 'kept' lab…"
   }
- ]
+ ],
+ "ended": "2026-10-29T23:00:31"
 }

@@ -1,0 +1,47 @@
+{
+ "id": "E227",
+ "title": "Hand-off ceiling: the designer's own bundle copper fixed, Router v40 routes only the single wires, on karabas-nano and P8000",
+ "directive": "D014",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Freerouting can route a dense board's single wires around fixed bundle copper when the bundles sit where the designer put them; E216's walls came from where and how our plan laid them, not from the hand-off itself.",
+ "change": "Step 1: a default-off option of E216's full-route mode that takes the fixed copper from the designer's board instead of the core: every track and via of the nets in the 8.5 bundles (tools/autopsy.py bundles), copied onto the stripped input board and fixed; then Router v40's stages with the e14 time plan route the rest. Second arm: the same copper left unfixed (Freerouting may rip it). Check on tiny-8088 in the foreground. Step 2: one gpu-run job (pool, --jobs <= 4) on karabas-nano and P8000, both arms, PCB_STAGES=1; table per board and arm: opens, autopsy causes, whose wire blocks each wire-blocked open (bundle net or single), DRC, bundle score, vias, runtime.",
+ "check": "GO (the hand-off works; the plan and the laying are what fail): fixed arm opens <= Router v40's in E216's runs + 3 on both boards (karabas-nano <= 25, P8000 <= 21). NO-GO (Freerouting cannot route the singles around fixed bundles even where the designer put them, so the core must change the hand-off): fixed arm >= 60 on karabas-nano or >= 30 on P8000. In between: the cause split decides.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E215, E219 and E220 fed designer facts (layers, via rows, corridors) into our own plan and our own ribbon laying, which itself laid only 53-60 of 87 karabas-nano wires with 200 DRC errors; this skips our plan and laying entirely and fixes the designer's own bundle-net copper, so it measures whether the hand-off the 8.5 core relies on (bundles fixed first, Freerouting for the singles) can work at all.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-29T23:01:03",
+ "by": "lead",
+ "cycle": "20261029-225800-c1",
+ "similar": [
+  {
+   "id": "E216",
+   "score": 0.4
+  },
+  {
+   "id": "E225",
+   "score": 0.4
+  },
+  {
+   "id": "E209",
+   "score": 0.37
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano, P8000: bundle copper laid before the route walls the other nets in (E216 ALL: karabas-nano 122-127 opens vs Router v40's 22, P8000 32-34 vs 18; 104 of 104 wire-blocked karabas opens had a bundle wire in the way); over dev-v2 we keep 17288 of the designers' 35808 mm side by side (bundle score 0.483), about 85% of the missing length on the 5 dense boards v40 does not finish",
+ "history": [
+  {
+   "when": "2026-10-29T23:01:03",
+   "by": "lead",
+   "cycle": "20261029-225800-c1",
+   "what": "created"
+  }
+ ]
+}
