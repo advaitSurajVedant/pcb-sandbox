@@ -1,12 +1,11 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet (plan the bundles first), on P8000's crowded bus region: the second laying check also failed (6 of 24 nets laid; the rule was 12), and it showed why. Our planner's model of how many wires fit through each spot says even the designer's own wires don't fit there (about 1 spot in 10 overfilled). So the plan was impossible before any wire was laid, and the wire layer was never tested on a plan that fits. That experiment is closed with this lesson. Next check: correct the room model until the designer's wires fit, then lay from it, and separately lay from the designer's own paths. That tells us whether the planner or the wire layer is what fails. No answer needed.
-- Learning bet on the largest cause (136 of 280 missing connections need a layer change that fits): the layer-change model runs inside the router after the normal route. The Referee is scoring it on all 56 boards (started 05:13, the big boards take hours). Pass: those misses go from 136 to 90 or fewer, and no board gets worse. No answer needed.
-- Small fix for the 13 "walled in" misses (power wires too wide between close pads): routes are done. In the builder's own run (informational) those misses went from 11 to 0, with 7 and 1 misses left against 20 and 8 without the fix. Builder reads it next. If it passes, the Referee scores it on all boards. No answer needed.
+- Main bet (plan the bundles first), on P8000's crowded bus region: the last check showed our planner's model of how much room each spot has says even the designer's own wires don't fit (about 1 spot in 10 overfilled), so the wire layer never got a plan that fits. The builder's next step corrects that room model until the designer's wires fit, then lays wires from it and, separately, from the designer's own paths. That tells us whether the planner or the wire layer fails. No answer needed.
+- Learning bet on the largest cause (136 of 280 missing connections need a layer change that fits): the Referee is scoring the router with the layer-change model on all 56 boards (8 done at 07:25). Early look, not yet a result: on Aleste, the board with most misses, about 65 connections are missing against about 170 for the champion, in 40% less time. Pass: those misses 136 to 90 or fewer and no board worse. No answer needed.
+- Small fix for the 13 "walled in" misses (narrower power wires at close pads): it passed the builder's own check (those misses 13 to 0; the two boards 17 to 7 and 6 to 1 misses). The Referee scores it on all boards after the current job ends. No answer needed.
 - The diagnosis tool request (read each board's own clearance; count a half-finished connection as half): approved, no option picked, so nothing changed. Reply "A for both" on the dashboard to apply my picks. If you don't, I keep correcting the counts by hand.
-- Your accepted change to count builder steps once per cycle: thank you. No answer needed.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today: $28 of $140.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today: $29 of $140.
 
 ## Results (referee)
 - Router v47 (v40 + a snapshot after each stage, nothing else; E079) under e12 on dev-v2, run 1 (Referee pcb-75bc, runs/referee/pcb-e079/summary.txt): 45 of 56 clean, the same as v40, gained none, lost none, T0/T1 0. Per stage: Aleste 660 open at Freerouting's import, 666 after legalize, unchanged after; the other 10 unclean boards 233 -> 288 (legalize) -> 250 (fallback) -> 241 (pour).
@@ -36,9 +35,9 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261030-071718-c1, 10-30)
-- Builder: pcb-gfop (P0, E231 read, job done) then pcb-sw75 (P1, E236 step 1, main bet). pcb-u1nn (E233 read) waits on Referee pcb-9p9d; Referee pcb-41i0 (score E231 version) waits on gfop.
-- E236 [core, D014, main bet] 0/3: calibrate plan.py capacity (pin exempt, lanes = free span/(w+clr) per layer, via cap) until designer 24-net copper fits (105/993 -> <=10); lay-only arm K (calibrated plan) and arm D (designer paths as plan). K>=12/24 -> 2 v40 routes (bar <18 v40, <19.5 H); K<12, D>=12 -> planner; D<12 -> guided.py.
-- E235 stopped: see-copper overuse 58->53, laid 16->18/44, <=6/24 nets; fit 105/993 (2.5 mm), 425/2752 (1.25 mm).
-- E233 [learn, D006] 1/4: Referee job e14-via-spot-v1-r1-20261030-051311 running; then u1nn: keep / stage only on spare time / stop.
-- E231 [fr-wrapper bug fix] 2/3: job finished; out.log exg on 7 (walled 0) / off 20 (walled 7, 11 clearance); pwm on 1 / off 8 (walled 4). gfop decides vs 13->4 bar, registers version.
+## Next (PLAN c20261030-072229-c1, 10-30)
+- Builder: pcb-sw75 (P1, E236 step 1, main bet). pcb-u1nn (E233 read) waits on Referee pcb-9p9d (job e14-via-spot-v1-r1, 8/56 at 07:25; Aleste T2 .962 vs v40 .900, 5930 s vs 9891 s, informational).
+- Referee: pcb-9p9d running; then pcb-41i0 scores neck-walled-v1 (needs PCB_NECK_WALLED=1 PCB_E190=1; one job per role).
+- E236 [core, D014, main bet] 0/3: calibrate plan.py capacity until designer 24-net copper fits (105/993 -> <=10); lay-only arm K (calibrated plan), arm D (designer paths). K>=12/24 -> 2 v40 routes; K<12, D>=12 -> planner; D<12 -> guided.py.
+- E233 [learn, D006] 1/4: after 9p9d, u1nn: keep / stage only on spare time / stop.
+- E231 [fr-wrapper bug fix] 3/3: builder PASS (informational walled 13->0, ExG 17->7, pwm 6->1); verdict from 41i0.

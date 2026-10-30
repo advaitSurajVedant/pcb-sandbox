@@ -15,3 +15,6 @@ and the Freerouting clean-up runs only with `--fr-s` (default 0). Tell-tale: ope
 (which flags are inert without another), and look for a "before repair == after repair" column. Spec the full flag
 list in the bead ("--room --cross-cost 6 --max-cut 8 --fr-s 60"), not "E223's settings". Same family as
 [[plan-run-both-champion-arm-not-champion-run-first]].
+Same for Referee scores: a version switched on by env vars (E231 neck-walled-v1 needs PCB_NECK_WALLED=1 AND PCB_E190=1,
+only in the builder's handoff) → copy every switch into the referee bead notes the PLAN the version is registered,
+and check the referee spec carries them before reading its verdict (missing = plain v40 run, void).
