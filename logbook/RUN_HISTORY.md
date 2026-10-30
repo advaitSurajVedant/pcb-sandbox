@@ -595,3 +595,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-29 08:10 | referee | ok | 6 | 12/910 (148.9k) | 0 | 0 | 918e5269 | Nothing is scored this step. The job `e14-e190r1-20261028-235430` (E190 run 1) was still … |
 | | logbook | | | | | | 53e578ea | run history and failures updated |
 
+job-wait e229d-20261030-020722 63
