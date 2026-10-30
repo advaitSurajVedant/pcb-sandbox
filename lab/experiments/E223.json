@@ -11,8 +11,21 @@
  "why_budget": "step 1 build the pass and smoke one karabas bundle, launch the job for both boards; step 2 read and autopsy; step 3 fix the part that fails; step 4 read the fix",
  "why_new": "E066 moved bundles to close opens; E092/E201 handed partial buses to the router before routing; E216 fixed bundle copper first. This keeps v40's whole route and re-lays the plan's bundles after it, one at a time with an accept-or-restore test, so it cannot end with more opens than v40.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-29T19:01:16",
+   "cycle": "20261029-185737-c1",
+   "by": "builder",
+   "note": "build bundles-after-route pass, smoke on karabas-nano"
+  },
+  {
+   "when": "2026-10-29T19:09:55",
+   "cycle": "20261029-185737-c1",
+   "by": "builder",
+   "note": "Built router/bundle_after.py (rip bundle pin-to-pin copper, core trunk re-lay, optional FR on its nets, accept if opens<=before and no new DRC). Smoke karabas 3 largest bundles: laid 4/6, 0/6, 0/6; none accepted (opens 14,22,18 vs 10); FR cleanup reaches 10 but adds shorts. Needed a core fix: route…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
