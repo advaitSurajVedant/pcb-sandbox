@@ -5,7 +5,7 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "Spend more effort on the data and the training method for the network (what data, how much, how to format and feed it, how to score it, what environment), looking at similar programs, before training.",
- "plan": "E217 found what blocks the bundle plan: other nets' pads block 65% of failed bundle wires, earlier bundles 28%, so order is not the thing to learn. E218 trains on the designers' boards where bundles pass pad rows (starting from the corridor network of E076, trained on 900 designers' boards), and steers the bundle plan with it, judged against a plain pad-avoiding rule on boards it never saw. First step: the builder builds the plain rule and counts bundle wires laid, right after launching the bundle full-route test.",
+ "plan": "E218's pad rule left little for a learned pad map (7 pad-blocked wires); 23 of the 32 bundle wires still not laid are blocked by an earlier bundle. E219 asks whether the designers' own spots for changing a bundle's layer (their via rows) let the bundle plan pass those: first with the designer's spots given directly (no training), against today's plan and random spots; only if that lays at least 6 more wires do we build the training data from designers' boards (not the test boards) and a model judged against the plan's own cost on boards it never saw. First step: the builder runs the three arms on karabas-nano and P8000, planner only (about 2 to 3 min a run).",
  "question": "",
  "experiments": [
   "E076",
@@ -48,7 +48,8 @@
   "E212",
   "E215",
   "E217",
-  "E218"
+  "E218",
+  "E219"
  ],
  "result": "",
  "owner_note": "",
@@ -448,6 +449,18 @@
    "by": "lead",
    "cycle": "20261029-162700-c1",
    "what": "read: E217 found what blocks the bundle plan: other nets' pads block 65% of failed bundle wires, earlier bundles 28%, so order is not the thing to learn. E218 trains on the designers' boards where bundles pass pad rows (starting from the corridor network of E076, trained on 900 designers' boards),…"
+  },
+  {
+   "when": "2026-10-29T16:55:36",
+   "by": "lead",
+   "cycle": "20261029-165348-c1",
+   "what": "experiment E219: Where bundles change layer, from the designers: test the designers' own via-row spots in the bundle plan first"
+  },
+  {
+   "when": "2026-10-29T16:55:48",
+   "by": "lead",
+   "cycle": "20261029-165348-c1",
+   "what": "read: E218's pad rule left little for a learned pad map (7 pad-blocked wires); 23 of the 32 bundle wires still not laid are blocked by an earlier bundle. E219 asks whether the designers' own spots for changing a bundle's layer (their via rows) let the bundle plan pass those: first with the designer…"
   }
  ]
 }

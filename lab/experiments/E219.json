@@ -1,0 +1,47 @@
+{
+ "id": "E219",
+ "title": "Where bundles change layer, from the designers: test the designers' own via-row spots in the bundle plan first",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "A bundle blocked by an earlier bundle can pass it by changing layer as a group at the right spot; the designers' boards show those spots (their via rows), and a model trained on them ranks the plan's via-row spots better than the plan's own cost.",
+ "change": "Step 1 (oracle, no training): feed the bundle plan the designer's own via-row spots and layers for each bundle on karabas-nano and P8000, against arm R (today's plan) and a random-spot arm with the same number of rows. Step 2 only if step 1 passes: data from the designers' training boards (never dev-v2 or the hidden test), a small model ranking candidate via-row spots, baseline = the plan's own cost (and distance to the crossing), held-out boards by board.",
+ "check": "Step 1 GO if the designer's spots lay at least 6 more of the 32 not-laid bundle wires than both arm R and the random arm (sum of both boards), with 0 new DRC errors; else stop: spots are not what blocks. Step 2 GO if held-out ranking beats the baseline (AUC +0.05) AND in use lays at least 4 more wires than arm R on the two boards.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E215 tested one layer per bundle (majority), not where it changes layer; E204/E207 gave single-net via spots to Freerouting, not bundle via rows to the plan; E218 fixed pads, this attacks the 23 wires blocked by earlier bundles.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-29T16:55:36",
+ "by": "lead",
+ "cycle": "20261029-165348-c1",
+ "similar": [
+  {
+   "id": "E212",
+   "score": 0.39
+  },
+  {
+   "id": "E162",
+   "score": 0.38
+  },
+  {
+   "id": "E126",
+   "score": 0.37
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano, P8000_WDC_Emulator (core trunks): after the pad rule, 32 planned bundle wires are still not laid (karabas 15 of 87, P8000 17 of 57... laid 60/87 and 20/57); 23 of 32 are blocked by an earlier bundle's trunk; designers keep 394 of 1453 vias in rows on dev-v2, we 171 of 1246",
+ "history": [
+  {
+   "when": "2026-10-29T16:55:36",
+   "by": "lead",
+   "cycle": "20261029-165348-c1",
+   "what": "created"
+  }
+ ]
+}

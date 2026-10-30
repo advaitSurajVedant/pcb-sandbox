@@ -31,11 +31,11 @@
    "note": "part A: after arm R only 7 trunk-fail wires are pad/hole-blocked (k 0, P8000 7; 23 of 32 by earlier trunks) < 8: arm M has no pad target; part B skipped. runs/builder/e218/data.md. Informational."
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The pad-avoiding rule did the model's job, so the learned corridor map had nothing left to fix: arm R (narrow the ribbon past pads) laid P8000 20 of 57 bundle wires (was 15; narrow-only 24), karabas-nano 60 of 87 (no change); of the 32 trunk wires still not laid, other nets' pads block only 7 (P8000 7, karabas 0, under the stop line of 8). 23 of 32 are blocked by an earlier bundle's trunk, 2 by t…",
  "created": "2026-10-29T16:29:23",
  "by": "lead",
  "cycle": "20261029-162700-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261029-162700-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-29T16:55:36",
+   "by": "lead",
+   "cycle": "20261029-165348-c1",
+   "what": "stopped: The pad-avoiding rule did the model's job, so the learned corridor map had nothing left to fix: arm R (narrow the ribbon past pads) laid P8000 20 of 57 bundle wires (was 15; narrow-only 24), karabas-nano 60 of 87 (no change); of the 32 trunk wires still not laid, other nets' pads block onl…"
   }
- ]
+ ],
+ "ended": "2026-10-29T16:55:36"
 }
