@@ -17,6 +17,12 @@
    "cycle": "20261029-191144-c1",
    "by": "builder",
    "note": "profile and speed up pour stage"
+  },
+  {
+   "when": "2026-10-29T20:37:56",
+   "cycle": "20261029-200920-c1",
+   "by": "builder",
+   "note": "batched pour stage: Aleste 682->471 s, karabas 102->36, PSLab 422->115; opens equal on 2 of 3 (PSLab 112->115); batch 25 loses all pours"
   }
  ],
  "status": "running",

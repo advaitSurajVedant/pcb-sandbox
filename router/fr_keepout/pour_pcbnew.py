@@ -25,8 +25,7 @@ if cmd == "layers":
         if n not in order:
             order.append(n)
     print(json.dumps({"order": order}))
-elif cmd == "zone":
-    out, net, layer, pro_path = sys.argv[3:7]
+def add_zone(net, layer, pro_path, full=False):
     lid = b.GetLayerID(layer)
     ni = b.FindNet(net)
     if ni is None:
@@ -56,11 +55,24 @@ elif cmd == "zone":
     z.SetLocalClearance(int(cl * 1e6))
     z.SetMinThickness(int(minw * 1e6))
     z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
-    z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL if len(sys.argv) > 7 and sys.argv[7] == "FULL"
-                       else pcbnew.ZONE_CONNECTION_THERMAL)
+    z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL if full else pcbnew.ZONE_CONNECTION_THERMAL)
     z.SetThermalReliefGap(int(0.5e6))
     z.SetThermalReliefSpokeWidth(int(0.5e6))
     z.Outline().Append(area)
     b.Add(z)
+    return {"layer": layer, "clearance": cl, "min_width": minw, "keepouts_cut": cut}
+
+
+if cmd == "zone":
+    out, net, layer, pro_path = sys.argv[3:7]
+    r = add_zone(net, layer, pro_path, len(sys.argv) > 7 and sys.argv[7] == "FULL")
     pcbnew.SaveBoard(out, b)
-    print(json.dumps({"layer": layer, "clearance": cl, "min_width": minw, "keepouts_cut": cut}))
+    print(json.dumps(r))
+elif cmd == "zones":  # E222: zones <in> <out> <pro> <pairs.json>: several net/layer zones, one save
+    out, pro_path, pairs = sys.argv[3:6]
+    n = 0
+    for net, layer in json.load(open(pairs)):
+        add_zone(net, layer, pro_path)
+        n += 1
+    pcbnew.SaveBoard(out, b)
+    print(json.dumps({"zones": n}))
