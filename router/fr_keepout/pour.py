@@ -32,7 +32,24 @@ MIN_S = 20.0         # a trial = save + refill + DRC
 ENABLED = False      # `--power-pour`
 
 
+TIMES: dict = {}
+
+
+def _t(key, t0):
+    d = TIMES.setdefault(key, [0, 0.0])
+    d[0] += 1
+    d[1] = round(d[1] + time.monotonic() - t0, 2)
+
+
 def _pcbnew(args: list[str]) -> dict:
+    t0 = time.monotonic()
+    try:
+        return _pcbnew_run(args)
+    finally:
+        _t("pcbnew_" + args[0], t0)
+
+
+def _pcbnew_run(args: list[str]) -> dict:
     p = subprocess.run(["/usr/bin/python3", str(HELPER)] + args, capture_output=True, text=True, timeout=300)
     if p.returncode:
         raise RuntimeError((p.stderr or p.stdout)[-200:])
@@ -40,7 +57,9 @@ def _pcbnew(args: list[str]) -> dict:
 
 
 def _score(path: Path, rules_from: Path) -> tuple[list[str], int, int]:
+    t0 = time.monotonic()
     r = drc.run(path, rules_from=rules_from, severity_overrides=metrics.POLICY, return_report=True)
+    _t("drc", t0)
     return [c[0] for c in fallback.connections_pos(r["report"])], r["errors"], r["shorts"]
 
 
@@ -85,7 +104,9 @@ def power_pour(out, input_board, deadline: float, clock=time.monotonic) -> dict:
             info["tried"] += 1
             try:
                 _pcbnew(["zone", str(out), str(cand), net, lay, str(pro)])
+                t0 = time.monotonic()
                 kicad_py.run("refill", cand, cand)
+                _t("refill", t0)
                 new = _score(cand, input_board)
             except Exception as e:
                 info.setdefault("errors", []).append(f"{net}/{lay}: {str(e)[:80]}")

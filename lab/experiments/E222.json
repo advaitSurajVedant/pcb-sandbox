@@ -11,8 +11,15 @@
  "why_budget": "step 1 profile + fix + equality check on 3 boards; step 2 one full Aleste route as a job and its autopsy",
  "why_new": "E210 measured where time goes and sped up the fallback path search; the pour stage was named there but never changed",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-29T19:14:27",
+   "cycle": "20261029-191144-c1",
+   "by": "builder",
+   "note": "profile and speed up pour stage"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
