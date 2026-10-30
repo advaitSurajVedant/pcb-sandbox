@@ -4,12 +4,13 @@ other-net pad, hole, the edge and earlier ribbons, on the layer it runs on. It l
 and arrives the same way. Turns are 45 degrees. Returns None when no such line exists (the caller falls back)."""
 import heapq
 import math
+import os
 
 import numpy as np
 import pcbnew
 
 G = 0.25  # mm grid
-DEBUG = False
+DEBUG = bool(os.environ.get("E223_DBG"))
 FAR = 0   # E214 B2: pin-row exits hemmed in by pads: keep looking outward for a free start instead of giving up
 DIRS = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
 STEP = [1.0, math.sqrt(2)] * 4
@@ -53,6 +54,19 @@ class Field:
                 if p.IsOnLayer(L) or hole:
                     self.pads[ly].append(box)
         self.laid = {"F.Cu": [], "B.Cu": []}   # (pts, half width incl. nothing else)
+        self.routed = {"F.Cu": [], "B.Cu": []}   # E223 step 3 (default off): other nets' copper of a routed board, a costed obstacle
+        self.rvias = []
+        cb = os.environ.get("E223_COSTBOARD")
+        if cb:
+            b2 = pcbnew.LoadBoard(cb)
+            for t in b2.GetTracks():
+                if t.GetClass() == "PCB_VIA":
+                    self.rvias.append((t.GetStart().x / MM, t.GetStart().y / MM, t.GetWidth(t.GetLayer()) / MM / 2, t.GetNetname()))
+                else:
+                    ly = "F.Cu" if t.GetLayer() == pcbnew.F_Cu else ("B.Cu" if t.GetLayer() == pcbnew.B_Cu else None)
+                    if ly:
+                        self.routed[ly].append(((t.GetStart().x / MM, t.GetStart().y / MM), (t.GetEnd().x / MM, t.GetEnd().y / MM),
+                                                t.GetWidth() / MM / 2, t.GetNetname()))
 
     def ix(self, x):
         return int(round((x - self.x0) / G))
@@ -94,10 +108,32 @@ class Field:
                 self._seg_mark(m, a, b, rad + hw + clr)
         return m
 
+    def costed(self, layer, rad, nets, clr):
+        """E223 step 3: (float grid of the step surcharge where a ribbon of half-width rad would lie on another net's track,
+        set of nets whose copper lies under cost). Vias of other nets are hard (returned as a bool grid)."""
+        cc = float(os.environ.get("E223_CROSS", "0"))
+        cost = np.zeros((self.nx, self.ny), np.float32)
+        hard = np.zeros((self.nx, self.ny), bool)
+        if cc <= 0:
+            return cost, hard
+        for a, b, hw, nm in self.routed[layer]:
+            if nm in nets:
+                continue
+            mk = np.zeros((self.nx, self.ny), bool)
+            self._seg_mark(mk, a, b, rad + hw + clr)
+            cost[mk] = cc
+        for x, y, r, nm in self.rvias:
+            if nm in nets:
+                continue
+            self._seg_mark(hard, (x, y), (x, y), rad + r + clr)
+        return cost, hard
+
 
 def find(field, layer, rad, nets, start, tip_dir_a, end, tip_dir_b, clr, edge_clr, reach0, reach0b, reach1, reach1b, max_pops=400000, skip_a=(0.0, 0.0), skip_b=(0.0, 0.0), corr=None):
     """start/end: pin-row centres; tip_dir: unit vector leaving the row. -> polyline [start, ..., end] or None"""
     m = field.blocked(layer, rad, nets, clr, edge_clr)
+    cost, hard = field.costed(layer, rad, nets, clr)
+    m |= hard
 
     ms = field.blocked(layer, rad * 0.5, nets, clr, edge_clr)   # the fan near the pins is narrower than the ribbon
 
@@ -167,7 +203,7 @@ def find(field, layer, rad, nets, start, tip_dir_a, end, tip_dir_b, clr, edge_cl
             if di and dj and (m[i + di, j] or m[i, j + dj]):
                 continue
             turn = 0.0 if nd == d else (0.6 if (nd - d) % 8 in (1, 7) else 2.5)
-            ng = g + STEP[nd] * (0.3 if (corr is not None and corr[ni, nj]) else 1.0) + turn   # E220: corridor step cost x0.3
+            ng = g + STEP[nd] * (0.3 if (corr is not None and corr[ni, nj]) else 1.0) + turn + float(cost[ni, nj])   # E220: corridor step cost x0.3
             ns = (ni, nj, nd)
             if ns not in best or ng < best[ns][0]:
                 best[ns] = (ng, st)

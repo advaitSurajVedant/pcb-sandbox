@@ -276,12 +276,16 @@ def main():
         else:
             print("\nRESULT=%d" % _lock(a[2], a[3]))
         return
-    pos = [x for i, x in enumerate(a) if not x.startswith("--") and (i == 0 or a[i - 1] not in ("--n", "--only", "--fr-s"))]
+    pos = [x for i, x in enumerate(a) if not x.startswith("--") and (i == 0 or a[i - 1] not in ("--n", "--only", "--fr-s", "--cross-cost", "--max-cut"))]
     routed, inp, planf, out = Path(pos[0]).resolve(), Path(pos[1]).resolve(), Path(pos[2]).resolve(), Path(pos[3])
     nmax = int(a[a.index("--n") + 1]) if "--n" in a else 10 ** 6
     only = [int(x) for x in a[a.index("--only") + 1].split(",")] if "--only" in a else None
     room = "--room" in a
     frs = float(a[a.index("--fr-s") + 1]) if "--fr-s" in a else 0.0
+    cross = float(a[a.index("--cross-cost") + 1]) if "--cross-cost" in a else 0.0   # step 3: step surcharge on other nets' copper
+    global MAXROOM
+    if "--max-cut" in a:
+        MAXROOM = int(a[a.index("--max-cut") + 1])
     out.mkdir(parents=True, exist_ok=True)
     plan = json.loads(planf.read_text())
     order = sorted(range(len(plan["bundles"])), key=lambda k: -plan["bundles"][k]["wires"] if isinstance(plan["bundles"][k]["wires"], int)
@@ -326,12 +330,18 @@ def main():
             # room for the ribbon: path on a board without the other nets, then rip the other nets' copper that lies on it
             (w / "nets.json").write_text(json.dumps(sorted(nets)))
             helper("strip", ripped, w / "free.kicad_pcb", w / "nets.json")
+            if cross:   # the path search sees the routed board's tracks as costed (not hard) obstacles
+                os.environ["E223_COSTBOARD"], os.environ["E223_CROSS"] = str(ripped), str(cross)
             fp, nfree, _ = run_core(w / "free.kicad_pcb", "laid_free")
+            os.environ.pop("E223_COSTBOARD", None)
+            os.environ.pop("E223_CROSS", None)
             rec["laid_free"] = nfree
             if fp is not None and nfree:
                 nc = helper("room", ripped, fp, w / "roomed.kicad_pcb", w / "nets.json", MAXROOM)
                 rec["room_nets"] = nc
                 rec["room_would_cut"] = len(json.loads(Path(str(w / "roomed.kicad_pcb") + ".rm").read_text()))
+                if nc < 0:
+                    rec["why"] = "over cap"
                 if nc >= 0:
                     cutnets = set(json.loads(Path(str(w / "roomed.kicad_pcb") + ".rm").read_text()))
                     lp2, nl2, err2 = run_core(w / "roomed.kicad_pcb", "laid2")
@@ -352,7 +362,9 @@ def main():
         rec["opens_after_core"] = a1["opens"]
         final = laid
         if frs and (a1["opens"] > a0["opens"] or cutnets):
-            fr = fr_cleanup(laid, nets | cutnets, frs, w / "fr.kicad_pcb")
+            secs_ = max(frs, 15.0 * len(cutnets)) if cross else frs
+            rec["fr_s"] = secs_
+            fr = fr_cleanup(laid, nets | cutnets, secs_, w / "fr.kicad_pcb")
             if fr:
                 a2 = autopsy(fr, inp, w / "a_fr.json")
                 rec["opens_after_fr"] = a2["opens"]
