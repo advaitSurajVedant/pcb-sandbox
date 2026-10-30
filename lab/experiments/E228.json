@@ -1,0 +1,47 @@
+{
+ "id": "E228",
+ "title": "Via sites learned without the routed board's copper: train and use on the same inputs",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "E206's model learned from the routed board's own-net and other-net copper, which shows where the via is and is absent on our unrouted input; trained and used on the same inputs (pads, keep-outs, edge, and other nets' copper only where it exists at use), it keeps most of its held-out lead and finds the designer's spots on our boards.",
+ "change": "Step 1 (foreground, measure): score E125's viaspot.pt on its held-out designers' boards with the copper channels zeroed as on our input, and on PSLab and 120-channel with the other-net copper taken from v40's routed board. Step 2: retrain without own-net copper, other-net copper from the board state at use (none, or v40's route). Step 3: offer the model's top spots as movable vias on the via-cause nets with E204's harness on PSLab and 120-channel (Aleste if time).",
+ "check": "Offline on held-out designers' boards and PSLab and 120-channel: top spot within 1 mm of a designer via at least 2x the plain rule on the same rows and at least 25%. Then the route: via-cause opens PSLab <= 7 and 120-channel <= 10 with total opens not above v40's (27, 25). NO-GO if step 1 shows the zeroed-copper model at the rule's level and the retrained one stays under 2x the rule.",
+ "budget": 4,
+ "why_budget": "1 measure, 1 retrain, 1 route test, 1 spare for Aleste or a rerun",
+ "why_new": "E206 reused E125's model as trained, with the routed board's own-net copper among its inputs (a label leak) and other-net copper that our unrouted input lacks; this one first measures that mismatch, then retrains on the inputs the router actually has at use time.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-29T23:58:02",
+ "by": "lead",
+ "cycle": "20261029-235535-c1",
+ "similar": [
+  {
+   "id": "E206",
+   "score": 0.49
+  },
+  {
+   "id": "E126",
+   "score": 0.36
+  },
+  {
+   "id": "E084",
+   "score": 0.35
+  }
+ ],
+ "tasks": [],
+ "target": "via on PSLab, 120-channel, Aleste: 14, 16 and 100 opens need a layer change that fits (v40 e14); the designer's via spots offered as movable vias cut PSLab 14 to 1 and 120-channel 16 to 4 (E204), but E206's site model found 3 of 30 (10%, rule 6.7%) on our inputs against 43.8% on designers' boards",
+ "history": [
+  {
+   "when": "2026-10-29T23:58:02",
+   "by": "lead",
+   "cycle": "20261029-235535-c1",
+   "what": "created"
+  }
+ ]
+}
