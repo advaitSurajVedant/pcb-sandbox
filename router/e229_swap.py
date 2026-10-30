@@ -196,6 +196,195 @@ def static(out, boards):
     return rows
 
 
+# ---- E229 step 5: H (hole) and Z (flat PA) ------------------------------------
+SRC1 = ROOT / "runs/builder/e229/S1"       # S1 before the clash pre-pass
+DROP1 = ROOT / "runs/builder/e229d/S1"     # S1 after it (16 designer nets dropped)
+KEYS = ("tracks_crossing", "shorting_items", "clearance")
+
+
+def _copy_cfg(d):
+    for ext in (".kicad_pro", ".kicad_dru"):
+        s = INP.with_suffix(ext)
+        if s.exists():
+            (d / f"input{ext}").write_bytes(s.read_bytes())
+
+
+def _item_nets(v):
+    import re
+    rx = re.compile(r"^(?:Track|Via|Arc) \[(.*)\] on")
+    return [m.group(1) for it in v["items"] for m in [rx.match(it["description"])] if m]
+
+
+def build_h(out):
+    """H: S1 after the pre-pass (designer copper of the other bundle nets minus the 16 dropped) with all 8 PA nets' copper removed."""
+    import pcbnew
+    cj = json.load(open(DROP1 / "copy.json"))
+    pa = set(cj["swap_nets"])
+    b = pcbnew.LoadBoard(str(DROP1 / "input.kicad_pcb"))
+    n = 0
+    for t in list(b.GetTracks()):
+        if t.GetNetname() in pa:
+            b.Remove(t)
+            n += 1
+    d = out / "H"
+    d.mkdir(parents=True, exist_ok=True)
+    pcbnew.SaveBoard(str(d / "input.kicad_pcb"), b)
+    _copy_cfg(d)
+    rep = dict(name="H", pa_nets=sorted(pa), removed_pa_items=n, dropped_nets=cj["dropped_nets"], dropped_count=cj["dropped_count"],
+               dropped_len_mm=cj["dropped_len_mm"], ours_items=0)
+    (d / "copy.json").write_text(json.dumps(dict(rep, swap_nets=sorted(pa)), indent=1))
+    return rep
+
+
+def flatten(b, pa, des):
+    """Move each of our PA copper pieces (segments joined at vias, not at pads) onto ONE layer, the layer of the designer's
+    nearest segment of that net; delete the PA vias. Returns (n_components, n_vias_removed, segments_moved)."""
+    import pcbnew
+    pads = {}
+    for fp in b.GetFootprints():
+        for p in fp.Pads():
+            pads.setdefault(p.GetNetname(), []).append((p.GetPosition().x, p.GetPosition().y))
+    dsegs = defaultdict(list)
+    for t in des.GetTracks():
+        if t.Type() != pcbnew.PCB_VIA_T and t.GetNetname() in pa:
+            dsegs[t.GetNetname()].append((t.GetStart().x / 1e6, t.GetStart().y / 1e6, t.GetEnd().x / 1e6, t.GetEnd().y / 1e6, t.GetLayer()))
+    ncomp = nvia = nchg = 0
+    alltr = list(b.GetTracks())
+    rmv = []
+    allc = []
+    for nm in sorted(pa):
+        segs, vias = [], []
+        for t in alltr:
+            if t.GetNetname() == nm:
+                (vias if t.Type() == pcbnew.PCB_VIA_T else segs).append(t)
+        par = list(range(len(segs)))
+
+        def find(i):
+            while par[i] != i:
+                par[i] = par[par[i]]
+                i = par[i]
+            return i
+        key = defaultdict(list)
+        for i, t in enumerate(segs):
+            for q in (t.GetStart(), t.GetEnd()):
+                if any(abs(q.x - px) < 2000 and abs(q.y - py) < 2000 for px, py in pads.get(nm, [])):
+                    continue
+                key[(round(q.x / 2000), round(q.y / 2000))].append(i)
+        for ids in key.values():
+            for j in ids[1:]:
+                par[find(j)] = find(ids[0])
+        comps = defaultdict(list)
+        for i in range(len(segs)):
+            comps[find(i)].append(segs[i])
+        for cs in comps.values():
+            lg = max(cs, key=seglen)
+            mx = (lg.GetStart().x + lg.GetEnd().x) / 2e6
+            my = (lg.GetStart().y + lg.GetEnd().y) / 2e6
+            near = min(dsegs[nm], key=lambda s: pdist((mx, my), s[:2], s[2:4]))
+            allc.append((nm, cs, near[4]))
+        rmv += vias
+    ncomp = len(allc)
+    layers = [pcbnew.F_Cu, pcbnew.B_Cu]
+
+    def sd(a, c):
+        p, q = (a.GetStart().x / 1e6, a.GetStart().y / 1e6), (a.GetEnd().x / 1e6, a.GetEnd().y / 1e6)
+        r, s2 = (c.GetStart().x / 1e6, c.GetStart().y / 1e6), (c.GetEnd().x / 1e6, c.GetEnd().y / 1e6)
+        if cross(p, q, r, s2):
+            return 0.0
+        return min(pdist(p, r, s2), pdist(q, r, s2), pdist(r, p, q), pdist(s2, p, q))
+    n = len(allc)
+    conf = [[0] * n for _ in range(n)]
+    for i in range(n):
+        for j in range(i + 1, n):
+            if allc[i][0] == allc[j][0]:
+                continue
+            for x in allc[i][1]:
+                for y in allc[j][1]:
+                    if sd(x, y) < (x.GetWidth() + y.GetWidth()) / 2e6 + 0.2:
+                        conf[i][j] += 1
+    best = None
+    for m in range(2 ** n):
+        ly = [(m // 2 ** i) % 2 for i in range(n)]
+        cost = sum(conf[i][j] for i in range(n) for j in range(i + 1, n) if conf[i][j] and ly[i] == ly[j]) * 1000
+        cost += sum(layers[ly[i]] != allc[i][2] for i in range(n))
+        if best is None or cost < best[0]:
+            best = (cost, ly)
+    for i, (nm, cs, pref) in enumerate(allc):
+        for t in cs:
+            if t.GetLayer() != layers[best[1][i]]:
+                nchg += 1
+            t.SetLayer(layers[best[1][i]])
+    for v in rmv:
+        b.Remove(v)
+        nvia += 1
+    flatten.info = dict(layer_assign_cost=best[0], unresolved_conflicts=best[0] // 1000, comps_off_designer_layer=best[0] % 1000)
+    return ncomp, nvia, nchg
+
+
+def drop_nets(path, nets):
+    import pcbnew
+    import shutil
+    tmp = Path(path).with_name('tmp_in.kicad_pcb')
+    shutil.copyfile(path, tmp)
+    b = pcbnew.LoadBoard(str(tmp))
+    cnt, ln = 0, 0.0
+    for t in list(b.GetTracks()):
+        if t.GetNetname() in nets:
+            cnt += 1
+            if t.Type() != pcbnew.PCB_VIA_T:
+                ln += seglen(t)
+            b.Remove(t)
+    pcbnew.SaveBoard(str(path), b)
+    return cnt, ln
+
+
+def build_z(out, boards):
+    import pcbnew
+    cj = json.load(open(SRC1 / "copy.json"))
+    pa = set(cj["swap_nets"])
+    b = pcbnew.LoadBoard(str(SRC1 / "input.kicad_pcb"))
+    ncomp, nvia, nchg = flatten(b, pa, boards[0])
+    d = out / "Z"
+    d.mkdir(parents=True, exist_ok=True)
+    path = d / "input.kicad_pcb"
+    pcbnew.SaveBoard(str(path), b)
+    _copy_cfg(d)
+    base = json.load(open(ROOT / "runs/builder/e229/drc_base.json"))
+    dropped, cnt, ln = set(), 0, 0.0
+    cur = dict(drc_types(path, d / "drc_copy.json"))
+    for _ in range(3):
+        hit = set()
+        for v in json.load(open(d / "drc_copy.json"))["violations"]:
+            if v["type"] in KEYS:
+                ns = _item_nets(v)
+                if any(x in pa for x in ns):
+                    hit.update(x for x in ns if x not in pa)
+        hit -= dropped
+        if not hit:
+            break
+        r = subprocess.run([sys.executable, __file__, 'dropnets', str(path), json.dumps(sorted(hit))], capture_output=True, text=True)
+        import re
+        res = ['RES ' + m for m in re.findall(r'RES (\[[^\]]*\])', r.stdout)]
+        if not res:
+            raise SystemExit('dropnets failed rc=%s hit=%s out=%s' % (r.returncode, sorted(hit)[:3], r.stdout[-300:]))
+        c, l1 = json.loads(res[-1][4:])
+        dropped |= hit
+        cnt += c
+        ln += l1
+        cur = dict(drc_types(path, d / "drc_copy.json"))
+    selfc = defaultdict(int)
+    for v in json.load(open(d / "drc_copy.json"))["violations"]:
+        if v["type"] in KEYS:
+            ns = _item_nets(v)
+            if len(ns) == 2 and all(x in pa for x in ns):
+                selfc[f"{v['type']} {' x '.join(sorted(ns))}"] += 1
+    new = {k: cur.get(k, 0) - base.get(k, 0) for k in KEYS}
+    rep = dict(name="Z", flat_components=ncomp, vias_removed=nvia, segments_moved_layer=nchg, **flatten.info, dropped_nets=sorted(dropped),
+               dropped_count=cnt, dropped_len_mm=round(ln, 1), drc_after=new, pa_self_clash=dict(selfc))
+    (d / "copy.json").write_text(json.dumps(dict(rep, swap_nets=sorted(pa)), indent=1))
+    return rep
+
+
 def arg(a, k, dflt=None):
     return a[a.index(k) + 1] if k in a else dflt
 
@@ -207,6 +396,9 @@ if __name__ == "__main__":
         from e227_handoff import verify
         print(json.dumps(verify(a[1], a[2])))
         sys.exit(0)
+    if a[0] == "dropnets":
+        print('RES ' + json.dumps(drop_nets(a[1], set(json.loads(a[2])))))
+        sys.exit(0)
     import pcbnew
     out = Path(arg(a, "--out", ROOT / "runs/builder/e229"))
     out.mkdir(parents=True, exist_ok=True)
@@ -215,6 +407,12 @@ if __name__ == "__main__":
     if a[0] == "table":
         static(out, boards)
         print("ok")
+        sys.exit(0)
+    if a[0] == "split":
+        for w in arg(a, "--which", "H,Z").split(","):
+            r = build_h(out) if w == "H" else build_z(out, boards)
+            (out / f"{w}_report.json").write_text(json.dumps(r, indent=1))
+            print(json.dumps(r)[:700], flush=True)
         sys.exit(0)
     bl = bundles()
     for n in ([int(only)] if only else range(1, len(bl) + 1)):
