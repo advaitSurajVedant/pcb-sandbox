@@ -1,0 +1,60 @@
+{
+ "id": "E240",
+ "title": "Ribbon-checked spines: the spine search tests the whole laid ribbon (pad tapers, via-row fans, earlier buses' laid lanes) and twists buses whose lane order fli…",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "E239 found a spine for all 12 buses, but its legality test was only the centreline's room. If the search scores each candidate step by the ribbon actually laid there (n lanes at pitch, the taper from each pad's escape into the ribbon, the fan at each via row, exact pad and drill shapes, earlier buses as their laid lanes with fans), and gives buses whose lane order differs at the two ends a twist via row, the ribbon layer gets paths it can lay, as it did on the designer's (39 of 44).",
+ "change": "router/core/spine.py behind its flag (default off): (1) the legality raster for a bus = the swept ribbon (n lanes at pitch plus clearance), the taper polygons from each pad escape to the ribbon entry and the via-row fan, tested against exact pad outlines and drill discs; (2) after a bus is laid, its laid lanes, tapers and vias (not its centreline) become obstacles for the next; (3) for each bus, test whether the order change between the two ends is a mirror (no twist needed: enter from the other side) or a true permutation, and for a permutation place one twist via row where the lanes swap on the other layer. Reuse the E238 ribbon layer unchanged (PCB_CORE_NARROW=1 E238_RIBBON=1 E238_DIRECT=1, lay_two_pass).",
+ "check": "Step 1: E239 trace test on P8000's PA region, arm S2 (this change) vs E239 arm S (14 of 44) and arm D (39 of 44): SEQUENCE >= 30 of 44 AND kicad-cli DRC adds 0 clearance and 0 track_width errors; report per bus lanes laid, the failure kinds (pad, hole, wire) against E239's 12/12/11, twist rows placed. NO-GO = S2 <= 20 of 44: the lesson names which test still lets bad lanes through. Step 2: >= 36 of 44. Step 3 (only if step 2 passes): full P8000 route, core lays the PA region then Router v40 routes the rest, against v40's 18 opens (14 wires) and P8000's bundle score.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E239 searched spines with a centreline-room test only and treated earlier buses as centre lines; E135 shifted ribbons off pad rows in the old bus core; E091 fixed pad stubs one lane at a time. Here the search's legality is the full laid ribbon including tapers, fans and earlier laid lanes, and twist via rows are new.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-30T09:32:13",
+   "cycle": "20261030-092922-c1",
+   "by": "builder",
+   "note": "Read E239 spine code, plan ribbon-checked legality"
+  },
+  {
+   "when": "2026-10-30T10:07:31",
+   "cycle": "20261030-092922-c1",
+   "by": "builder",
+   "note": "Built check_lanes+retry, order-aware ends, taper pre-test in router/core/spine.py. S2a 12/44 (S 14): retry cannot fix pin-zone failures; taper pre-test finds bus 0 blocked by a pad row at the pins (needs per-pin gap routing); 5 buses need twists. Bar 30 not met."
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-30T09:30:41",
+ "by": "lead",
+ "cycle": "20261030-092922-c1",
+ "similar": [
+  {
+   "id": "E239",
+   "score": 0.54
+  },
+  {
+   "id": "E091",
+   "score": 0.44
+  },
+  {
+   "id": "E135",
+   "score": 0.43
+  }
+ ],
+ "tasks": [],
+ "target": "wires on P8000: 14 of 18 opens blocked by other nets' wires (v40 e14-c2); on the PA region our own spines lay 14 of 44, the designer's paths 39 (E239); lanes fail where the search never looked: tapers over neighbour pads 12, over drills 12, two buses in one corridor 11; 5 buses flip lane order; bundle score 0.483 all boards",
+ "history": [
+  {
+   "when": "2026-10-30T09:30:41",
+   "by": "lead",
+   "cycle": "20261030-092922-c1",
+   "what": "created"
+  }
+ ]
+}
