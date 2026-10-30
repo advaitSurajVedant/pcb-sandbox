@@ -7,7 +7,7 @@
  "hypothesis": "E206's model learned from the routed board's own-net and other-net copper, which shows where the via is and is absent on our unrouted input; trained and used on the same inputs (pads, keep-outs, edge, and other nets' copper only where it exists at use), it keeps most of its held-out lead and finds the designer's spots on our boards.",
  "change": "Step 1 (foreground, measure): score E125's viaspot.pt on its held-out designers' boards with the copper channels zeroed as on our input, and on PSLab and 120-channel with the other-net copper taken from v40's routed board. Step 2: retrain without own-net copper, other-net copper from the board state at use (none, or v40's route). Step 3: offer the model's top spots as movable vias on the via-cause nets with E204's harness on PSLab and 120-channel (Aleste if time).",
  "check": "Offline on held-out designers' boards and PSLab and 120-channel: top spot within 1 mm of a designer via at least 2x the plain rule on the same rows and at least 25%. Then the route: via-cause opens PSLab <= 7 and 120-channel <= 10 with total opens not above v40's (27, 25). NO-GO if step 1 shows the zeroed-copper model at the rule's level and the retrained one stays under 2x the rule.",
- "budget": 4,
+ "budget": 6,
  "why_budget": "1 measure, 1 retrain, 1 route test, 1 spare for Aleste or a rerun",
  "why_new": "E206 reused E125's model as trained, with the routed board's own-net copper among its inputs (a label leak) and other-net copper that our unrouted input lacks; this one first measures that mismatch, then retrains on the inputs the router actually has at use time.",
  "bugfix": "",
@@ -67,6 +67,12 @@
    "by": "builder",
    "cycle": "20261030-021832-c1",
    "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
+  },
+  {
+   "when": "2026-10-30T02:43:42",
+   "by": "lead",
+   "cycle": "20261030-024032-c1",
+   "what": "budget +2: Step 1 found the existing via-spot model with the routed copper hidden puts 12 of 16 spots on 120-channel within 1 mm of the designer's (rule 0 of 16), PSLab 2 of 14 (= rule). Steps 2-3 retrained without copper for 3 epochs only (loss flat 5.39 to 5.29, train hit 0): a detour, not a verd…"
   }
  ],
  "card": {
