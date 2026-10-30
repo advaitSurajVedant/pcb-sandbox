@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Bundles only ever tested on densest boards (karabas/P8000: walls before, no room after, E216/E223) → E225 same arms on v40-clean boards w/ room](plan_bundles_only_tested_on_densest_boards.md) — 10-29
 - [Time exp "saved time to router" void: pour stage runs AFTER FR (E222 682→471 s, opens same, PSLab lost pour) → check stage order first; shared-code speedups default OFF](plan_time_exp_stage_after_router_premise_false.md) — 10-29
 - [Room cut on empty-board ribbon path displaced 5-64 nets, FR can't re-route (E223 s2 2/21) → crossing-cost search on routed board, cap cuts](plan_room_cut_free_board_path_displaces_too_many.md) — 10-29
 - [Side task in_progress w/ job steals builder steps 3x (E222 19ec over livv), notes ignored → set side OPEN + dep on main bet, bd ready shows main only](plan_job_task_in_progress_blocks_main_bet_dep.md) — 10-29

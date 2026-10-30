@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E212 learned which bundle wires the finder should keep, E215/E219/E220 fed the designer's trunk layer, via spots and corridors to the bundle-first plan; this learns, per crossing of a wire with a bundle, which of the two yields, and uses it in the re-lay after Router v40's route (E223), not before it.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-29T21:52:02",
+   "cycle": "20261029-214512-c1",
+   "by": "builder",
+   "note": "Step1 STOP: re-cut labels (50% neither), MLP held-out decided 64.0% (rule 53.1%, logistic 48.2%), macro-F1 0.61 vs 0.16; overfits (94% train). Step 2 not started. runs/builder/e224/read.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
@@ -42,6 +49,24 @@
    "by": "lead",
    "cycle": "20261029-185737-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-29T21:52:02",
+   "by": "builder",
+   "cycle": "20261029-214512-c1",
+   "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
   }
- ]
+ ],
+ "card": {
+  "task": "At a place where a single wire crosses a bundle on a designer board, predict which of the two runs off its own net's main layer there (single, bundle, both, neither)",
+  "inputs": "25 numbers from tracks, vias and pads: bundle width and main layer, the wire's main layer and pin layers at the near and far end, distances to pins, wire crowding within 2 mm per layer, crossings per wire, angle, layer count",
+  "label": "Which of the two crossing nets sits off its main layer at the crossing, in the designers' routed boards",
+  "data": "712 boards of the train/val/test split, 21688 crossings; train 14028 rows (+4862 for early stop), held-out 144 boards (2236 rows); karabas-nano revB 562 rows extra",
+  "metric": "accuracy on decided crossings (single or bundle) on held-out boards",
+  "baseline_name": "pin-layer rule (net with a pin off its main layer yields)",
+  "why_failed": "overfits (94% train vs 64% held-out): features identify the board, not the cause; single vs bundle is near a coin flip; labels from main layer say little where the two cross on different layers",
+  "baseline": 0.531,
+  "train": 0.941,
+  "heldout": 0.64
+ }
 }
