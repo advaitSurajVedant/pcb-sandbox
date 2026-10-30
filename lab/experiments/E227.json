@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E215, E219 and E220 fed designer facts (layers, via rows, corridors) into our own plan and our own ribbon laying, which itself laid only 53-60 of 87 karabas-nano wires with 200 DRC errors; this skips our plan and laying entirely and fixes the designer's own bundle-net copper, so it measures whether the hand-off the 8.5 core relies on (bundles fixed first, Freerouting for the singles) can work at all.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-29T23:03:19",
+   "cycle": "20261029-225800-c1",
+   "by": "builder",
+   "note": "add designer-copper hand-off option (fixed/unfixed) and check on tiny-8088"
+  },
+  {
+   "when": "2026-10-29T23:54:05",
+   "cycle": "20261029-225800-c1",
+   "by": "builder",
+   "note": "built designer-copper hand-off (FIX/FREE); tiny-8088 both arms 0 opens, FIX copper intact; dense-board copy adds no DRC"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

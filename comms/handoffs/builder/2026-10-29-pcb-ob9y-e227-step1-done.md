@@ -1,0 +1,11 @@
+# pcb-ob9y (E227 step 1): designer-copper hand-off built, tiny-8088 checked (informational)
+- Task pcb-ob9y closed. Step counted (E227 step 1 of 2).
+- Built: router/e227_handoff.py (copy designer bundle-net copper onto the stripped input, locked or not; --verify checks locked copper survives routing) and router/e227_job.py (copy, Router v40 route, DRC, autopsy, bundle score, table.md).
+- Designer copper comes from runs/fixtures/<board>/raw.kicad_pcb (the suites reference.kicad_pcb has no copper).
+- tiny-8088: copy equals the designer's (479 tracks, 26 vias, 21 nets). FIX arm: 0 opens, 505 locked items intact, 1254 s (the first run, 176 s, left 1 open; the rerun ended at 0 after retry rounds). FREE arm: 0 opens, 168 s. Both show 26 annular-width DRC errors, which come from the designer's vias against our input rules.
+- karabas-nano and P8000 copy only: no DRC errors beyond the input's own.
+- Table and copy check: runs/builder/e227/step1.md.
+- Not done: the dense-board job (the task forbids launching it in the same step).
+- Step 2 launch: tools/gpu-run e227 uv run python router/e227_job.py --jobs 4
+- The wire-blocker split (bundle net or single) in the job's summary is untested. On tiny-8088 there were no wire-blocked opens to split.
+- Expect the fixed arm to run long on dense boards: retry-left rounds repeat while 1 open remains.
