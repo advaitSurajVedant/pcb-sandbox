@@ -1,0 +1,47 @@
+{
+ "id": "E242",
+ "title": "Via-spot finisher: on Router v40's finished board, route only the via-cause opens through the model's layer-change spots, v40's copper kept",
+ "directive": "D012",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "The model's spots help (E228 offline at full budget: PSLab 27 to 12, 120-channel 25 to 16) but a second full route does not fit the frozen budget; a local finish that keeps v40's copper and routes only the via-cause nets through the spots needs minutes, not 40% of the budget",
+ "change": "router/learn/viaspot finisher mode: load v40's routed board, give each open its cause (autopsy code, imported), lock all routed copper, place the model's top spot (viaspot.pt, copper channels zeroed as in E228) as a via on each via-cause net, route only those nets with Freerouting, keep the result only if legal with fewer opens. Arms: M model spot, R random spot from the same candidate set, N no spot (same finisher)",
+ "check": "Step 1 offline on v40 e14-c2's saved routed boards (runs/eval/fr-keepout@v40-e14-c2/dev-v2-rs2/<board>/s0/routed.kicad_pcb) for PSLab, 120-channel, Aleste: GO if arm M closes 40 or more of their 130 via-cause opens, at least 1.5x arm R and arm N, 0 new shorts/DRC, and its time per board is at most 10% of the board's budget; NO-GO if M closes 15 or fewer or not more than R. Step 2: version = v40 with that reserve, Referee screen on dev-v2: via-cause opens 136 to 90 or fewer, no board v40 routes clean is lost. Model card: baseline random spots and no spot",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E233 cut v40 to 60% of the budget and re-routed the whole board in the other 40%; here v40's copper stays and only the via-cause nets are routed, so the stage needs minutes; arms R and N are the plain baselines E233 lacked",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-30T10:33:40",
+ "by": "lead",
+ "cycle": "20261030-103140-c1",
+ "similar": [
+  {
+   "id": "E233",
+   "score": 0.73
+  },
+  {
+   "id": "E228",
+   "score": 0.44
+  },
+  {
+   "id": "E084",
+   "score": 0.4
+  }
+ ],
+ "tasks": [],
+ "target": "via on Aleste, PSLab, 120-channel: 130 of v40's 136 via-cause opens are on these 3 boards (Aleste 100, PSLab 14, 120-channel 16; v40 e14-c2); E233's full re-route in 40% of the budget raised them (62 to 113 vs v40 c1)",
+ "history": [
+  {
+   "when": "2026-10-30T10:33:40",
+   "by": "lead",
+   "cycle": "20261030-103140-c1",
+   "what": "created"
+  }
+ ]
+}

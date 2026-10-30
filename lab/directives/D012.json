@@ -28,7 +28,8 @@
   "E182",
   "E189",
   "E196",
-  "E203"
+  "E203",
+  "E242"
  ],
  "result": "",
  "owner_note": "pcb 8.4's via plan (program.md, How we work (8.4); docs/PCB_VIAS.md): the autopsy's order test says which connections between two parts can run side by side on one layer with no via (a bundle) and which must change layer; it counts how many we and the designer kept on one layer, our vias on nets one layer could carry against the designer's, and signal wire on the designer's plane layers. Freerouting's via cost, directions and signal layers are unfrozen. Three experiments start: our bundle and layer plan, planes and via cost, and which signals the designers bundle.",
@@ -188,6 +189,12 @@
    "by": "lead",
    "cycle": "20261028-235523-c1",
    "what": "read: The bus plan (via-free bundles first, layer changes only for what is left) runs beside the plain router on every board and the better legal board is kept. The last scoring was void: the step that picks the better board never wrote it out. That fix is tested on 3 small boards this morning, the…"
+  },
+  {
+   "when": "2026-10-30T10:33:40",
+   "by": "lead",
+   "cycle": "20261030-103140-c1",
+   "what": "experiment E242: Via-spot finisher: on Router v40's finished board, route only the via-cause opens through the model's layer-change spots, v40's copper kept"
   }
  ]
 }
