@@ -31,14 +31,14 @@
    "note": "v58: v40 arm = plain v40 call run first, plan arm only if v40 unclean. Step-2 mismatch was my check omitting the candidate flags. dev-v2-rs2 real command: beast-phat, deskbot, flypi all clean with v40 picked (flypi 83 s); flypi forced-both: both keys [0,-1,0], v40 103 s, plan 264 s. GO, registered."
   }
  ],
- "status": "stopped",
+ "status": "done",
  "versions": [
   "fr-keepout-v56",
   "fr-keepout-v58"
  ],
- "verdict": "inconclusive",
- "result": "",
- "lesson": "Stopped while its version fr-keepout-v58 (run-both with the width fix) waits for the Referee, to give the main bet (E213, plan-first bundles) a slot: at most 3 lead experiments open. Nothing failed yet: the Referee job e14-v57-v58-r1-20261029-100251 still scores v58 beside v57, and lab.py exp verdict E203 still records its verdict.",
+ "verdict": "no-gain",
+ "result": "v58 run 1 e14 dev-v2: clean 46 = v40 (46, 46); no board gained or lost; T0/T1 0. But 10 boards timed out with no scored board (Aleste, ExG, P8000, karabas-nano, 120-channel, Balthazar, PSLab, nunchuk, poncho, pwm-2420), all of which v40 finished (not clean); target hard boards give no opens to count. Mean T2 over 56 .821 vs .994/.993.",
+ "lesson": "Run-both arm exceeds the board time on the hardest 10 boards (runtime 630-9912 s vs v40 386-2178 s), so they time out unscored; clean count no better than v40 (46 vs 46).",
  "created": "2026-10-28T23:56:39",
  "by": "lead",
  "cycle": "20261028-235523-c1",
@@ -112,6 +112,12 @@
    "by": "lead",
    "cycle": "20261029-120209-c1",
    "what": "stopped: Stopped while its version fr-keepout-v58 (run-both with the width fix) waits for the Referee, to give the main bet (E213, plan-first bundles) a slot: at most 3 lead experiments open. Nothing failed yet: the Referee job e14-v57-v58-r1-20261029-100251 still scores v58 beside v57, and lab.py…"
+  },
+  {
+   "when": "2026-10-29T19:10:58",
+   "by": "referee",
+   "cycle": "20261029-185737-c1",
+   "what": "verdict no-gain: v58 run 1 e14 dev-v2: clean 46 = v40 (46, 46); no board gained or lost; T0/T1 0. But 10 boards timed out with no scored board (Aleste, ExG, P8000, karabas-nano, 120-channel, Balthazar, PSLab, nunchuk, poncho, pwm-2420), all of which v40 finished (not clean); target hard boards give…"
   }
  ],
  "directives": [
@@ -120,5 +126,18 @@
   "D005",
   "D012"
  ],
- "ended": "2026-10-29T12:05:10"
+ "ended": "2026-10-29T19:10:58",
+ "diagnosis": {
+  "run": "fr-keepout@v58-e14-c1",
+  "suite": "dev-v2-rs2",
+  "totals": {
+   "free": 0,
+   "via": 0,
+   "wires": 0,
+   "walled": 0
+  },
+  "opens": 0,
+  "unclean": 0,
+  "boards": {}
+ }
 }
