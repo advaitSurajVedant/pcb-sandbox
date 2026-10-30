@@ -25,11 +25,11 @@
    "note": "Step 1 done: arm S (own fine-grid spines, router/core/spine.py) lays 14/44, 0 new DRC; K 12, D 39. NO-GO (<=18). Spines found for 12/12 buses; lanes fail at tapers (pad 12, hole 12, wire 11), 5 buses need a twist. runs/builder/e239/step1.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The spine planner's lane geometry is the part that fails, not the spine search. On P8000's PA region (44 connections) our own fine-grid spines (0.1 mm A*, both layers) were found for 12 of 12 buses in about 25 s, 1-2 mm from the designer's wire on 3 buses, 4-24 mm on the rest, with 3 via rows; but the ribbon layer laid only 14 of 44 along them (cell plan 12, designer path 39; 0 new clearance or w…",
  "created": "2026-10-30T09:03:15",
  "by": "lead",
  "cycle": "20261030-090159-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261030-090159-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-30T09:30:28",
+   "by": "lead",
+   "cycle": "20261030-092922-c1",
+   "what": "stopped: The spine planner's lane geometry is the part that fails, not the spine search. On P8000's PA region (44 connections) our own fine-grid spines (0.1 mm A*, both layers) were found for 12 of 12 buses in about 25 s, 1-2 mm from the designer's wire on 3 buses, 4-24 mm on the rest, with 3 via r…"
   }
- ]
+ ],
+ "ended": "2026-10-30T09:30:28"
 }
