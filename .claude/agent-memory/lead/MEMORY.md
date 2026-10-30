@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Diagnose no rule (E221 crossings 61%<90%) → learn exp same PLAN (E224); torch only in pyproject, no sklearn → spec torch logistic+MLP](plan_diagnose_no_rule_learn_spec_torch_only.md) — 10-29
 - [Pre-laid bundles lost 5th time (E216 122-127 vs 22, walls 104/104) + layer holds failed (E142/E145) → bundles after v40 route, accept-or-restore (E223)](plan_prelaid_lost_fifth_time_bundle_after_route.md) — 10-29
 - [3 designer oracles fail (E215/E219/E220 53<60) + bundle-first lost 5x (E216) → stop learn, diagnose crossings of other nets (E221)](plan_three_oracles_fail_diagnose_crossings.md) — 10-29
 - [Builder step note refused + lead can't `exp step` (E210 s7) → numbers into exp stop lesson or next bead notes](plan_builder_step_note_refused_lead_cannot_log.md) — 10-29
