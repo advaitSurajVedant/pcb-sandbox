@@ -1,0 +1,54 @@
+{
+ "id": "E238",
+ "title": "Ribbon lanes that fit legally: guided.py narrows each bus wire to fit the designer's lane pitch at the real clearance, then lays lanes in pin order",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "E237: the designer's PA bus runs at 0.5 mm pitch; class width 0.254 + class clearance 0.254 = 0.508 cannot fit, so guided.py's mask closes the lane ('pops'). KiCad's DRC checks clearance from the net class but width only against the board minimum, so a wire narrowed to pitch - clearance (0.5 - 0.254 = 0.246, at least the board minimum) is legal and fits the designer's lane; an exact distance check instead of the grid mask's rounding removes the rest. Then laying each bundle's lanes in pin order (outer lane first, the next lanes' corridors reserved) stops our own earlier wires taking a later lane.",
+ "change": "router/core/guided.py behind a flag, default off (PCB_CORE_NARROW=1): (1) per bundle, lane width = min(class width, lane pitch - class clearance), never below the board's minimum track width; clearance stays the net-class value (0.254 on P8000); (2) legality by exact segment-to-copper distance at that clearance (the grid mask only proposes, the exact check decides; mask dilation = clearance + half width - half a cell); (3) step 2: lanes of a bundle laid in pin order, the not-yet-laid lanes' corridors reserved as soft cost. Reuse router/e237_plan.py and router/e237_trace.py for the test.",
+ "check": "Step 1: E237 trace test at the legal 0.254 clearance with the flag on: ALONE >= 40 of 44 AND kicad-cli DRC of the laid board adds 0 clearance and 0 track_width errors over the input board (input: 163 annular, 163 drill, 7 courtyard, 2 mask bridge). Step 2: SEQUENCE >= 36 of 44 with the same 0 new errors, on the designer-path plan and on our own plan (E236 arm K: 16 of 44 now). Step 3 (only if step 2 passes on our own plan): full P8000 route, core lays the PA region then v40 routes the rest, against v40's 18 opens (14 wires) and the bundle score. NO-GO = step 1 ALONE < 40 legal: the lesson names the blocker per fail.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E088 laid buses at each net's CLASS width and gap (that is the 0.508 pitch that cannot fit here) with an older core on other boards. This narrows below the class width to the designer's pitch at the legal clearance, in the isolated E237 trace test with kicad-cli DRC as the legality bar, then fixes lane order inside the same layer.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-30T08:12:40",
+   "cycle": "20261030-080859-c1",
+   "by": "builder",
+   "note": "Step 1: narrow bus wires to lane pitch at legal clearance, rerun E237 trace test"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-30T08:11:09",
+ "by": "lead",
+ "cycle": "20261030-080859-c1",
+ "similar": [
+  {
+   "id": "E088",
+   "score": 0.49
+  },
+  {
+   "id": "E059",
+   "score": 0.37
+  },
+  {
+   "id": "E213",
+   "score": 0.36
+  }
+ ],
+ "tasks": [],
+ "target": "wires on P8000: 14 of 18 opens blocked by other nets' wires (v40 e14-c2); our wire layer lays 24 of 44 PA-region connections alone and 20 in sequence along the designer's own paths at the legal 0.254 clearance (E237), bundle score 0.483 all boards",
+ "history": [
+  {
+   "when": "2026-10-30T08:11:09",
+   "by": "lead",
+   "cycle": "20261030-080859-c1",
+   "what": "created"
+  }
+ ]
+}

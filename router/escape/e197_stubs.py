@@ -60,6 +60,7 @@ class Ctx:
         self.edge_clr = max(ds.m_CopperEdgeClearance, self.clr)
         self.hole_clr = max(ds.m_HoleClearance, self.clr)
         self.width0 = nc.GetTrackWidth()
+        self.minw = ds.m_TrackMinWidth
         self.via_d = nc.GetViaDiameter()
         self.widths = net_widths(path, self.width0 / MM)
         self.edges = [d.GetEffectiveShape() for d in self.b.GetDrawings() if d.GetLayer() == EDGE and d.GetClass() != "PCB_TARGET"]

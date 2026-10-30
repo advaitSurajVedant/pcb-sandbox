@@ -25,11 +25,11 @@
    "note": "ALONE 24/44 (clr 0.254), 36 (0.2), 42 (0.15); SEQUENCE 20/27/28. Geometry mismatch: guided.py clearance 0.254 vs designer gap ~0.24, board min 0.15; then own earlier wires (lane order) cap sequence at 28. runs/builder/e237/result.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The wire layer's geometry is the part that fails, then its lane order. On P8000's PA region (44 connections, designer's own paths, guided.py unchanged): ALONE 24/44 at the net-class clearance 0.254, 36 at 0.2, 42 at 0.15; SEQUENCE 20/27/28. The designer's bus runs at 0.5 mm pitch with 0.254 wires (gap 0.241-0.248 < 0.254), so class width + class clearance cannot fit the designer's lanes; 18 of 20…",
  "created": "2026-10-30T07:35:00",
  "by": "lead",
  "cycle": "20261030-073232-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261030-073232-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-30T08:11:09",
+   "by": "lead",
+   "cycle": "20261030-080859-c1",
+   "what": "stopped: The wire layer's geometry is the part that fails, then its lane order. On P8000's PA region (44 connections, designer's own paths, guided.py unchanged): ALONE 24/44 at the net-class clearance 0.254, 36 at 0.2, 42 at 0.15; SEQUENCE 20/27/28. The designer's bus runs at 0.5 mm pitch with 0.25…"
   }
- ]
+ ],
+ "ended": "2026-10-30T08:11:09"
 }

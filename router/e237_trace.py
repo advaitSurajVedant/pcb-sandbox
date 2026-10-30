@@ -3,6 +3,7 @@ SEQUENCE (all, in bundle order), with guided.py unchanged; per fail: first block
 designer's real gap. Run with /usr/bin/python3 (pcbnew). usage: e237_trace.py <dir with plain_input + plan/plan.json>"""
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -98,6 +99,8 @@ def mask_walk(bd):
 
 def make_layfn(mode, store):
     def fn(c, ob, bd, accepted, acc, vias_all, grid, prm):
+        if os.environ.get("E238_PITCH"):
+            bd["lane_pitch"] = float(os.environ["E238_PITCH"])
         if CLR_SCALE != 1.0 and CAP.get("scaled") != id(c):
             c.clr = int(c.clr * CLR_SCALE)
             CAP["scaled"] = id(c)
