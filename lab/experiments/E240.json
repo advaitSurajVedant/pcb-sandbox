@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E239 searched spines with a centreline-room test only and treated earlier buses as centre lines; E135 shifted ribbons off pad rows in the old bus core; E091 fixed pad stubs one lane at a time. Here the search's legality is the full laid ribbon including tapers, fans and earlier laid lanes, and twist via rows are new.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-30T09:32:13",
+   "cycle": "20261030-092922-c1",
+   "by": "builder",
+   "note": "Read E239 spine code, plan ribbon-checked legality"
+  },
+  {
+   "when": "2026-10-30T10:07:31",
+   "cycle": "20261030-092922-c1",
+   "by": "builder",
+   "note": "Built check_lanes+retry, order-aware ends, taper pre-test in router/core/spine.py. S2a 12/44 (S 14): retry cannot fix pin-zone failures; taper pre-test finds bus 0 blocked by a pad row at the pins (needs per-pin gap routing); 5 buses need twists. Bar 30 not met."
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

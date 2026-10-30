@@ -6,6 +6,7 @@ import heapq
 import json
 import math
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -15,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from router.core import plan as P  # noqa: E402
 
+T0 = time.time()
 RES = 0.1
 CLR, W, VIA_D, EDGE = 0.254, 0.2032, 1.08, 0.3
 PITCH = W + CLR + 0.003          # lane pitch 0.4572
@@ -22,6 +24,11 @@ VP = VIA_D + CLR + 0.05           # via row pitch
 VIA_COST = 6.0                    # mm of wire a layer change is worth
 FUNNEL = 4.0                      # mm round each end where only a single wire's room is needed
 MARG = 0.08                       # grid rounding margin (cell centres are up to 0.07 mm off)
+ATT = 6                           # E240: plan attempts per bus (each bans the spots the laid ribbon failed at)
+BANR = 0.9                        # mm radius of a ban round a failed spot
+CHECK = True
+ESC_LIST = (1.6, 2.6, 3.6, 4.6, 5.6, 7.0)   # straight-out lengths tried (clear a pad row before the taper)
+TAPER_F = (1.0, 1.4, 1.9, 2.6, 3.6, 5.0)  # taper length factors tried (45 degrees = 1.0)
 FAN = 4.0                         # mm over which lanes go from lane pitch to via pitch before / after a row
 
 
@@ -30,6 +37,7 @@ def raster(b, nets_own, x0, y0, nx, ny):
     M = [np.zeros((nx, ny), bool), np.zeros((nx, ny), bool)]
     T = [np.zeros((nx, ny), bool), np.zeros((nx, ny), bool)]   # centre lines of tracks (dilated later)
     V = np.zeros((nx, ny), bool)
+    TW = {}
     Hc = np.zeros((nx, ny), bool)   # drill centres (all pads: a hole is copper-free but needs hole clearance)
     hr = 0.0
     names = b["nets"]
@@ -62,6 +70,8 @@ def raster(b, nets_own, x0, y0, nx, ny):
             i, j = ix(t[0] + (t[2] - t[0]) * q / m), iy(t[1] + (t[3] - t[1]) * q / m)
             if 0 <= i < nx and 0 <= j < ny:
                 T[t[5]][i, j] = True
+                if t[4] > W + 0.01:   # wider track: its own raster, dilated by its own half width (E240)
+                    TW.setdefault((t[5], round(t[4], 2)), np.zeros((nx, ny), bool))[i, j] = True
     for v in b["vias"]:
         i, j = ix(v[0]), iy(v[1])
         if 0 <= i < nx and 0 <= j < ny:
@@ -69,6 +79,9 @@ def raster(b, nets_own, x0, y0, nx, ny):
     out = []
     for li in (0, 1):
         m = M[li] | (ndimage.distance_transform_edt(~T[li]) * RES <= W / 2) if T[li].any() else M[li]
+        for (tl_, tw_), tr_ in TW.items():
+            if tl_ == li:
+                m = m | (ndimage.distance_transform_edt(~tr_) * RES <= tw_ / 2)
         m = m | Hc
         if V.any():
             m = m | (ndimage.distance_transform_edt(~V) * RES <= VIA_D / 2)
@@ -201,6 +214,56 @@ def spine_search(D, x0, y0, nx, ny, hw, rowhw, s, g, slay, glay, funnel_pts, hal
     return pts, "ok"
 
 
+def check_lanes(D, lanes_pts, x0, y0, nx, ny):
+    """E240 whole laid ribbon test: lanes_pts = list of dpts [(x, y, layer)] (vias = duplicate xy, layer change).
+    -> list of (x, y, layer, kind) violations: 'wire' (other copper, pads, drills, earlier lanes), 'via', 'self' (two lanes of this bus)"""
+    bad = []
+    thr = W / 2 + CLR - 0.01
+    seen = set()
+    for ln in lanes_pts:
+        for u, v in zip(ln, ln[1:]):
+            if abs(u[0] - v[0]) < 1e-9 and abs(u[1] - v[1]) < 1e-9:
+                i, j = int(round((u[0] - x0) / RES)), int(round((u[1] - y0) / RES))
+                for li in (0, 1):
+                    if 0 <= i < nx and 0 <= j < ny and D[li][i, j] < VIA_D / 2 + CLR - 0.02:
+                        bad.append((u[0], u[1], li, "via"))
+                continue
+            m = max(int(math.dist(u[:2], v[:2]) / 0.05), 1)
+            for q in range(m + 1):
+                x, y = u[0] + (v[0] - u[0]) * q / m, u[1] + (v[1] - u[1]) * q / m
+                i, j = int(round((x - x0) / RES)), int(round((y - y0) / RES))
+                if 0 <= i < nx and 0 <= j < ny and D[u[2]][i, j] < thr:
+                    key = (u[2], i // 5, j // 5)
+                    if key not in seen:
+                        seen.add(key)
+                        bad.append((x, y, u[2], "wire"))
+    samp = []
+    for k, ln in enumerate(lanes_pts):
+        for u, v in zip(ln, ln[1:]):
+            if abs(u[0] - v[0]) < 1e-9 and abs(u[1] - v[1]) < 1e-9:
+                continue
+            m = max(int(math.dist(u[:2], v[:2]) / 0.1), 1)
+            for q in range(m + 1):
+                samp.append((k, u[2], u[0] + (v[0] - u[0]) * q / m, u[1] + (v[1] - u[1]) * q / m))
+    if samp:
+        A = np.array([(a[2], a[3]) for a in samp])
+        K = np.array([a[0] for a in samp])
+        L = np.array([a[1] for a in samp])
+        for k in range(len(lanes_pts)):
+            for li in (0, 1):
+                a = A[(K == k) & (L == li)]
+                o = A[(K != k) & (L == li)]
+                if len(a) == 0 or len(o) == 0:
+                    continue
+                for ch in range(0, len(a), 400):
+                    c_ = a[ch:ch + 400]
+                    d = np.hypot(c_[:, None, 0] - o[None, :, 0], c_[:, None, 1] - o[None, :, 1]).min(1)
+                    # lanes legitimately converge at their own pads (pitch of the pads may be < lane pitch): ignore the first/last 1.2 mm
+                    for idx in np.nonzero(d < W + CLR - 0.02)[0][:3]:
+                        bad.append((c_[idx][0], c_[idx][1], li, "self"))
+    return bad
+
+
 ESC = 1.6    # mm: each wire leaves its pad straight out for this far (clears the pad row)
 LEAD = 3.0   # mm: a bus leaves its pin row straight away from it for this far
 
@@ -322,6 +385,35 @@ def cells_plan(pts, grid, layers, n=1):
     return {"stretches": stretches, "via_rows": rows}
 
 
+def taper_layers(D, c, es, dirv, Lg, order, x0, y0, nx, ny):
+    """E240: layers (0/1) on which every pin's wire can go pin -> ESC straight out -> its ribbon entry lane (ribbon entry Lg from c
+    along dirv), with room (W/2 + CLR) on the exact obstacle field D"""
+    n = len(es)
+    nrm = np.array([-dirv[1], dirv[0]])
+    ok = []
+
+    def clear(li, u, v):
+        m = max(int(np.linalg.norm(v - u) / 0.05), 1)
+        for q in range(m + 1):
+            x, y = u + (v - u) * q / m
+            ii, jj = int(round((x - x0) / RES)), int(round((y - y0) / RES))
+            if not (0 <= ii < nx and 0 <= jj < ny) or D[li][ii, jj] < W / 2 + CLR - 0.01:
+                return False
+        return True
+    for li in (0, 1):
+        good = True
+        for k, i in enumerate(order):
+            e = np.array(es[i])
+            p1 = e + dirv * ESC
+            p2 = np.array(c) + dirv * Lg + nrm * (k - (n - 1) / 2) * PITCH
+            if not (clear(li, p1, p2) and clear(li, e + dirv * 0.6, p1)):
+                good = False
+                break
+        if good:
+            ok.append(li)
+    return ok
+
+
 def run(inp, planf, out):
     A = P._autopsy()
     b = A.parse_board(Path(inp))
@@ -337,7 +429,11 @@ def run(inp, planf, out):
     padmask = {}
     for p in b["pads"]:
         padmask[(round(p[0], 2), round(p[1], 2))] = p[6]
+    import os
+    only = os.environ.get("E240_ONLY")
     for gk, idxs in groups.items():
+        if only and str(gk) not in only.split(","):
+            continue
         ws = [bd[k] for k in idxs]
         n = len(ws)
         own = {w["nets"][0] for w in ws}
@@ -352,36 +448,95 @@ def run(inp, planf, out):
         gl = [li for li in (0, 1) if all(padmask.get((round(e[0], 2), round(e[1], 2)), 3) >> li & 1 for e in eb)]
         cand_a, cand_b = _leave(ea, ca, D, x0, y0, RES), _leave(eb, cb, D, x0, y0, RES)
         spread = max([math.dist(e, ca) for e in ea] + [math.dist(e, cb) for e in eb])
-        la = ESC + max(spread - hw, 0.0) + 1.0   # pins go straight out ESC mm, then at <= 45 deg into the ribbon
-        global FUNNEL
+        global FUNNEL, ESC
+        la = 3.0
         FUNNEL = la + 1.0
-        pts, why, bestlen = None, "no room", 1e18
-        for pa_dir in cand_a:
-            for pb_dir in cand_b:
-                sa = (ca[0] + pa_dir[0] * ESC, ca[1] + pa_dir[1] * ESC)
-                sb = (cb[0] + pb_dir[0] * ESC, cb[1] + pb_dir[1] * ESC)
-                q, w_ = spine_search(D, x0, y0, nx, ny, hw, rowhw, sa, sb, sl, gl, [ca, cb], [(sa, pa_dir), (sb, pb_dir)])
-                if q is not None:
-                    L_ = sum(math.dist(u[:2], v[:2]) for u, v in zip(q, q[1:])) + VIA_COST * sum(u[2] != v[2] for u, v in zip(q, q[1:]))
-                    if L_ < bestlen:
-                        bestlen, pts, why, bd_ = L_, q, w_, (pa_dir, pb_dir)
-                elif pts is None:
-                    why = w_
-        if pts is not None:
-            pa_dir, pb_dir = bd_
-        rep = dict(bus=str(gk), n=n, nets=[w["nets"][0] for w in ws], why=why)
+        D0, bans, rep_att = D, [], []
+        for att in range(ATT):
+            D = [d.copy() for d in D0]
+            for (bx_, by_, bl_, br_) in bans:
+                i0_, j0_, r_ = int(round((bx_ - x0) / RES)), int(round((by_ - y0) / RES)), int(br_ / RES)
+                a_, c_ = max(i0_ - r_, 0), min(i0_ + r_ + 1, nx)
+                d_, e_ = max(j0_ - r_, 0), min(j0_ + r_ + 1, ny)
+                gx_ = (np.arange(a_, c_)[:, None] - i0_) * RES
+                gy_ = (np.arange(d_, e_)[None, :] - j0_) * RES
+                msk = gx_ ** 2 + gy_ ** 2 <= br_ ** 2
+                for li_ in ((bl_,) if bl_ in (0, 1) else (0, 1)):
+                    D[li_][a_:c_, d_:e_][msk] = -1.0
+            pts, why, bestlen = None, "no room", 1e18
+            cr_ = lambda t, e, c: t[0] * (e[1] - c[1]) - t[1] * (e[0] - c[0])   # noqa: E731
+            for pa_dir in cand_a:
+                for pb_dir in cand_b:
+                    oa_ = sorted(range(n), key=lambda i: cr_(np.array(pa_dir), ea[i], ca))
+                    ob2_ = sorted(range(n), key=lambda i: cr_(-np.array(pb_dir), eb[i], cb))
+                    ta = tb = None
+                    for esc_ in ESC_LIST:
+                        ESC = esc_
+                        ta = tb = None
+                        for fx in TAPER_F:
+                            La = ESC + max(spread - hw + W / 2, 0.0) * fx + 0.3
+                            r_ = taper_layers(D, ca, ea, np.array(pa_dir), La, oa_, x0, y0, nx, ny)
+                            if set(r_).intersection(sl):
+                                ta = (La, [li for li in r_ if li in sl])
+                                break
+                        for fx in TAPER_F:
+                            Lb = ESC + max(spread - hw + W / 2, 0.0) * fx + 0.3
+                            r_ = taper_layers(D, cb, eb, np.array(pb_dir), Lb, ob2_[::-1], x0, y0, nx, ny)
+                            if set(r_).intersection(gl):
+                                tb = (Lb, [li for li in r_ if li in gl])
+                                break
+                        if ta is not None and tb is not None:
+                            break
+                    if ta is None or tb is None:
+                        why = "taper blocked"
+                        continue
+                    esc_used = ESC
+                    sa = (ca[0] + pa_dir[0] * ta[0], ca[1] + pa_dir[1] * ta[0])
+                    sb = (cb[0] + pb_dir[0] * tb[0], cb[1] + pb_dir[1] * tb[0])
+                    q, w_ = spine_search(D, x0, y0, nx, ny, hw, rowhw, sa, sb, ta[1], tb[1], [], [(sa, pa_dir), (sb, pb_dir)])
+                    if q is not None:
+                        L_ = (0 if oa_ == ob2_ else 1000.0) + sum(math.dist(u[:2], v[:2]) for u, v in zip(q, q[1:])) + VIA_COST * sum(u[2] != v[2] for u, v in zip(q, q[1:]))
+                        if L_ < bestlen:
+                            bestlen, pts, why, bd_ = L_, q, w_, (pa_dir, pb_dir, ta[0], tb[0], esc_used)
+                    elif pts is None:
+                        why = w_
+            if pts is not None:
+                pa_dir, pb_dir, La_, Lb_, ESC = bd_
+            rep = dict(bus=str(gk), n=n, nets=[w["nets"][0] for w in ws], why=why)
+            if pts is None:
+                report.append(rep)
+                for k in idxs:
+                    bd[k]["dpts"], bd[k]["plan"] = None, None
+                break
+            t0 = np.array(pa_dir)
+            t1 = -np.array(pb_dir)
+            cross = lambda t, e, c: t[0] * (e[1] - c[1]) - t[1] * (e[0] - c[0])   # noqa: E731
+            oa = sorted(range(n), key=lambda i: cross(t0, ea[i], ca))
+            ob_ = sorted(range(n), key=lambda i: cross(t1, eb[i], cb))
+            tpts = pts
+            lanes = offset_lanes(tpts, n, ea, eb, oa)
+            if pts is None:
+                break
+            dl = []
+            for lane_k, i in enumerate(oa):
+                ln = lanes[lane_k]
+                dl.append([(ea[i][0], ea[i][1], ln[0][2]), (ea[i][0] + pa_dir[0] * ESC, ea[i][1] + pa_dir[1] * ESC, ln[0][2])] + list(ln)
+                           + [(eb[i][0] + pb_dir[0] * ESC, eb[i][1] + pb_dir[1] * ESC, ln[-1][2]), (eb[i][0], eb[i][1], ln[-1][2])])
+            bad = check_lanes(D0, dl, x0, y0, nx, ny) if CHECK else []
+            rep_att.append(len(bad))
+            if att == 0 and bad:
+                import collections
+                print("  kinds", dict(collections.Counter(k_[3] for k_ in bad)), "wire-only first/last", [(round(a_, 1), round(c_, 1)) for a_, c_, l_, k_ in bad if k_ == 'wire'][::8], flush=True)
+                print("  badpos", [(round(a_, 1), round(c_, 1), l_, k_) for a_, c_, l_, k_ in bad[:12]], "ends", [tuple(round(v, 1) for v in e) for e in ea[:2]], [tuple(round(v, 1) for v in e) for e in eb[:2]], flush=True)
+            if att > 0 and len(bad) >= rep_att[-2]:
+                break   # no fewer violations than the last round: stop (no progress)
+            print("bus", gk, "n", n, "att", att, "bad", len(bad), sorted({k_[3] for k_ in bad}), round(time.time() - T0, 1), flush=True)
+            if not bad or att == ATT - 1:
+                break
+            for (bx_, by_, bl_, kind_) in bad[:40]:
+                bans.append((bx_, by_, -1 if kind_ == 'via' else bl_, BANR))
         if pts is None:
-            report.append(rep)
-            for k in idxs:
-                bd[k]["dpts"], bd[k]["plan"] = None, None
             continue
-        t0 = np.array(pa_dir)
-        t1 = -np.array(pb_dir)
-        cross = lambda t, e, c: t[0] * (e[1] - c[1]) - t[1] * (e[0] - c[0])   # noqa: E731
-        oa = sorted(range(n), key=lambda i: cross(t0, ea[i], ca))
-        ob_ = sorted(range(n), key=lambda i: cross(t1, eb[i], cb))
-        tpts = _trim(pts, la - ESC, la - ESC)
-        lanes = offset_lanes(tpts, n, ea, eb, oa)
         for lane_k, i in enumerate(oa):
             w = ws[i]
             ln = lanes[lane_k]
@@ -404,7 +559,7 @@ def run(inp, planf, out):
                     j_ = int(round((u[1] + (v[1] - u[1]) * q / m_ - y0) / RES))
                     if 0 <= i_ < nx and 0 <= j_ < ny:
                         extra[0][u[2]][i_, j_] = True
-        rep.update(order_ok=(oa == ob_), vias=sum(1 for a, c in zip(pts, pts[1:]) if a[2] != c[2]), len=round(sum(math.dist(a[:2], c[:2]) for a, c in zip(pts, pts[1:])), 1),
+        rep.update(order_ok=(oa == ob_), attempts=rep_att, perm=(oa != ob_ and oa != ob_[::-1]), vias=sum(1 for a, c in zip(pts, pts[1:]) if a[2] != c[2]), len=round(sum(math.dist(a[:2], c[:2]) for a, c in zip(pts, pts[1:])), 1),
                    spine=[[round(q[0], 2), round(q[1], 2), q[2]] for q in pts])
         report.append(rep)
     Path(out).mkdir(parents=True, exist_ok=True)
