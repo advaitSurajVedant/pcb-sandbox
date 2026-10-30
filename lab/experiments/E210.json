@@ -47,6 +47,12 @@
    "cycle": "20261029-165348-c1",
    "by": "builder",
    "note": "speed up fallback grid A* inner loop, flat arrays, env flag"
+  },
+  {
+   "when": "2026-10-29T17:28:16",
+   "cycle": "20261029-172516-c1",
+   "by": "builder",
+   "note": "step 7: check fast A* on Aleste and ExG, answer C or C++"
   }
  ],
  "status": "running",

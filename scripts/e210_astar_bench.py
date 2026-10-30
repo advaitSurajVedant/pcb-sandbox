@@ -35,7 +35,7 @@ for net, ua, ub in todo:
         t = time.monotonic()
         p = subprocess.run(["/usr/bin/python3", str(fallback.GRIDROUTE), str(src), str(dst), net, ua, ub,
                             str(minima["min_track_width"]), str(minima["min_clearance"]),
-                            str(minima.get("min_copper_edge_clearance", 0.3)), "120"],
+                            str(minima.get("min_copper_edge_clearance", 0.3)), "120", "grid-legal"],
                            capture_output=True, text=True, env=env)
         row[mode + "_wall"] = round(time.monotonic() - t, 1)
         try:
