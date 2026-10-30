@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "Spend more effort on the data and the training method for the network (what data, how much, how to format and feed it, how to score it, what environment), looking at similar programs, before training.",
- "plan": "E218's pad rule left little for a learned pad map (7 pad-blocked wires); 23 of the 32 bundle wires still not laid are blocked by an earlier bundle. E219 asks whether the designers' own spots for changing a bundle's layer (their via rows) let the bundle plan pass those: first with the designer's spots given directly (no training), against today's plan and random spots; only if that lays at least 6 more wires do we build the training data from designers' boards (not the test boards) and a model judged against the plan's own cost on boards it never saw. First step: the builder runs the three arms on karabas-nano and P8000, planner only (about 2 to 3 min a run).",
+ "reading": "Think hard about the training data and the training method before spending GPU time, and learn from similar programs; train only on labels that measure what fails.",
+ "plan": "The designers' via-row spots (E219) did not help: 58 bundle wires laid against 60 for today's plan. E220 now gives the plan each bundle's whole designer path as a guide, against today's plan and wrong-place paths, on karabas-nano and P8000. Only if that lays at least 6 more of the 32 wires not laid do we train a path model on the designers' boards (tested on boards it never saw). First step: the next builder step.",
  "question": "",
  "experiments": [
   "E076",
@@ -49,7 +49,8 @@
   "E215",
   "E217",
   "E218",
-  "E219"
+  "E219",
+  "E220"
  ],
  "result": "",
  "owner_note": "",
@@ -461,6 +462,18 @@
    "by": "lead",
    "cycle": "20261029-165348-c1",
    "what": "read: E218's pad rule left little for a learned pad map (7 pad-blocked wires); 23 of the 32 bundle wires still not laid are blocked by an earlier bundle. E219 asks whether the designers' own spots for changing a bundle's layer (their via rows) let the bundle plan pass those: first with the designer…"
+  },
+  {
+   "when": "2026-10-29T17:26:45",
+   "by": "lead",
+   "cycle": "20261029-172516-c1",
+   "what": "experiment E220: Bundle corridors from the designers: test the designer's whole bundle paths in the plan first, then learn them"
+  },
+  {
+   "when": "2026-10-29T17:26:56",
+   "by": "lead",
+   "cycle": "20261029-172516-c1",
+   "what": "read: The designers' via-row spots (E219) did not help: 58 bundle wires laid against 60 for today's plan. E220 now gives the plan each bundle's whole designer path as a guide, against today's plan and wrong-place paths, on karabas-nano and P8000. Only if that lays at least 6 more of the 32 wires no…"
   }
  ]
 }

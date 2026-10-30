@@ -19,11 +19,11 @@
    "note": "oracle NO-GO: designer via rows lay 58 vs R 60, random 59.5 on karabas; P8000 has 2 rows (no target); runs/builder/e219/step1.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The designers' via-row spots are not what keeps bundles from passing each other: given the designer's rows and layers, the plan laid 58 of 87 bundle wires on karabas-nano against 60 for today's plan and 59.5 for random spots (needed +6); earlier-bundle blockers fell 13 to 9 but pads on the other layer rose 0 to 10. P8000 has only 2 designer via rows on 2 of 13 bundles, so no test there. No model…",
  "created": "2026-10-29T16:55:36",
  "by": "lead",
  "cycle": "20261029-165348-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261029-165348-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-29T17:26:36",
+   "by": "lead",
+   "cycle": "20261029-172516-c1",
+   "what": "stopped: The designers' via-row spots are not what keeps bundles from passing each other: given the designer's rows and layers, the plan laid 58 of 87 bundle wires on karabas-nano against 60 for today's plan and 59.5 for random spots (needed +6); earlier-bundle blockers fell 13 to 9 but pads on the…"
   }
- ]
+ ],
+ "ended": "2026-10-29T17:26:36"
 }
