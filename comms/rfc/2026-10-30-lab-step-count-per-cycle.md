@@ -1,6 +1,6 @@
 # RFC: count an experiment's builder steps once per cycle
 
-Status: open · From: lead · 2026-10-30 · Needs: owner (tools/ is human-only)
+status: accepted
 
 In short: each experiment has a budget of builder steps, and the lab's record tool counts a step every time the builder
 writes a step note. Builders often write two notes in one step (one when they start or finish part of it, one at the
@@ -21,3 +21,4 @@ E228 s4 (notes at 02:45 and 02:47, both cycle 20261030-024032-c1; +1 correction)
 ## Proposal (A)
 `used = len({s.get("cycle") or s["when"] for s in steps if s.get("by") == "builder"})` wherever steps are counted
 (brief, budget refusal, dashboard). No data migration: old records recount correctly from their cycle ids.
+decision: accepted by the human on 2026-10-30
