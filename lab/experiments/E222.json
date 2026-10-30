@@ -7,7 +7,7 @@
  "hypothesis": "The pour stage's 1223 s comes out of Aleste's time budget, so Freerouting stops before paths it has; the same pours made in under 300 s, with the saved time going to the router, close some of Aleste's free-path opens without opening others.",
  "change": "Profile the pour stage on Aleste (PCB_STAGES=1 snapshots, per-call times), find what takes the time and make it fast with the same pours (default on, a flag to turn it off); if the board's budget is shared between our stages and Freerouting, the saved seconds go to Freerouting's pass time by the existing time plan (no new Freerouting setting).",
  "check": "Step 1: pour stage time on Aleste and 2 other dev-v2 boards with pours, old vs new, with the same zones (count, filled area within 1%) and the same DRC; say whether the saved time reaches Freerouting. Step 2: one full Aleste route with the fix: free-path opens below 37 and total opens at most 170 (v40 e14 run), shorts 0. GO = both.",
- "budget": 2,
+ "budget": 3,
  "why_budget": "step 1 profile + fix + equality check on 3 boards; step 2 one full Aleste route as a job and its autopsy",
  "why_new": "E210 measured where time goes and sped up the fallback path search; the pour stage was named there but never changed",
  "bugfix": "",
@@ -49,6 +49,12 @@
    "by": "lead",
    "cycle": "20261029-184253-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-29T19:17:50",
+   "by": "lead",
+   "cycle": "20261029-191649-c1",
+   "what": "budget +1: step 1 went to adding stage timers only: the replay job could not start because jobs run only committed code; step 2 = timing job + fix + same-pour check on 3 boards, step 3 = one full Aleste route and its autopsy"
   }
  ]
 }
