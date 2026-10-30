@@ -27,7 +27,7 @@ def first_block(c, bd, accepted):
     nc = c.b.FindNet(net).GetNetCode()
     pad = [p for p in c.pads if p.GetNetCode() == nc][0]
     w = c.width_of(net)
-    pts = bd["dpts"]
+    pts = bd.get("dpts") or []
     for u, v in zip(pts, pts[1:]):
         if (u[0], u[1]) == (v[0], v[1]):
             if not G.via_ok(c, S.v(u[0], u[1]), accepted, nc):
@@ -122,6 +122,7 @@ def mask_walk(bd):
 
 def make_layfn(mode, store):
     def fn(c, ob, bd, accepted, acc, vias_all, grid, prm):
+        bd["dpts"] = bd.get("dpts") or []
         if os.environ.get("E238_PITCH"):
             bd["lane_pitch"] = float(os.environ["E238_PITCH"])
         if CLR_SCALE != 1.0 and CAP.get("scaled") != id(c):
@@ -134,7 +135,7 @@ def make_layfn(mode, store):
             w, v, r = G.lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, prm)
             fb = first_block(c, bd, accepted) if r["laid"] == 0 else None
         store.append(dict(net=bd["nets"][0], bundle=bd.get("bundle"), laid=r["laid"], fails=r["fails"], designer_block=fb,
-                          dlen=round(sum(math.dist(a[:2], b[:2]) for a, b in zip(bd["dpts"], bd["dpts"][1:])), 1),
+                          dlen=round(sum(math.dist(a[:2], b[:2]) for a, b in zip(bd.get("dpts") or [], (bd.get("dpts") or [])[1:])), 1),
                           len=r["len_mm"], vias=r["vias"], h_used=r.get("h_used"), wide=r.get("wide"),
                           mask=mask_walk(bd) if (r["laid"] == 0 and "org" in CAP and "last" in CAP) else None))
         return w, v, r
