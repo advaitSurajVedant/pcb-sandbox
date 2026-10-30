@@ -1,0 +1,10 @@
+---
+name: neck-walled screen
+description: pcb-41i0 launched 10-30 11:06 (job e14-neck-walled-v1-r1-20261030-110557); NEXT poll, autopsy, verdict E231
+metadata:
+  type: project
+---
+
+Run neck-walled@v1-e14-c1 on dev-v2-rs2, router commit 8eaab78f, spec has PCB_NECK_WALLED=1 PCB_E190=1. Plan: runs/referee/pcb-41i0/make_plan.py (copy of the via-spot one, reuse cmp.py/ap.py in runs/referee/pcb-9p9d).
+Judge: walled opens ExG + pwm-2420-lus 13 -> <=4, no clean board lost vs v40 (46), no new DRC types.
+gpu-run must be its own bare Bash call.
