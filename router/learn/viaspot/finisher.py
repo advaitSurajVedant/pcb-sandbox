@@ -18,6 +18,7 @@ from eval import metrics, sexpr, geom
 
 RIP_MM = 3.0
 WHOLE_NET = True
+NO_RIP = False  # E242 step 2: rip nothing, all copper stays locked
 
 
 def _seg_d(px, py, a, b):
@@ -95,7 +96,7 @@ def make_candidate(routed, sites, with_via, dst, drop_min=0.0):
     for s in sites:
         pts = [(s["x"], s["y"])] + sample_line(tuple(s["open_a"]), (s["x"], s["y"])) + sample_line((s["x"], s["y"]), tuple(s["open_b"]))
         wins.append((s["net"], pts))
-    uu, rn = rip_set(tree, wins)
+    uu, rn = (set(), set()) if NO_RIP else rip_set(tree, wins)
     shutil.copyfile(routed, dst)
     p = Path(routed)
     for ext in (".kicad_pro", ".kicad_dru"):
@@ -153,7 +154,16 @@ def finish(routed, inp, base_board, work, arm, job_s, seed=0, only=None):
         shutil.copyfile(cand, work / "kept.kicad_pcb")
     # via-cause opens after
     try:
-        info["via_opens_after"] = sum(1 for o in S.via_opens(cand, inp) if o["class"] == "via")
+        al = S.via_opens(cand, inp)
+        info["via_opens_after"] = sum(1 for o in al if o["class"] == "via")
+        nb, na = {}, {}
+        for o in opens:
+            nb[o["net"]] = nb.get(o["net"], 0) + 1
+        for o in al:
+            na[o["net"]] = na.get(o["net"], 0) + 1
+        info["via_nets_before"] = len(nb)
+        info["via_nets_fully_connected"] = sum(1 for n in nb if na.get(n, 0) == 0)
+        info["via_net_opens_closed"] = sum(max(0, nb[n] - na.get(n, 0)) for n in nb)
     except Exception as e:  # noqa: BLE001
         info["via_opens_after"] = f"err {type(e).__name__}"
     info["s"] = round(time.monotonic() - t0, 1)

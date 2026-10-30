@@ -23,6 +23,12 @@
    "cycle": "20261030-110633-c1",
    "by": "builder",
    "note": "NO-GO: 3 mm rip touches 36-133 nets; all arms end 40-280 opens worse than v40 (M 65/75 vs R, N 80 on 3 boards); M beats R and N only by 10-15 opens, M closes 0 net. Failed part: rip window / job time, not the spot model. Table: runs/builder/e242/step1.md"
+  },
+  {
+   "when": "2026-10-30T12:05:24",
+   "cycle": "20261030-120146-c1",
+   "by": "builder",
+   "note": "step 2: no-rip finisher (all copper locked), arms M/R/N + arm A autopsy-path legality"
   }
  ],
  "status": "running",
