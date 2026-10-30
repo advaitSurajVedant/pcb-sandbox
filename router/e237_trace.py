@@ -132,7 +132,15 @@ def make_layfn(mode, store):
         if CLR_SCALE != 1.0 and CAP.get("scaled") != id(c):
             c.clr = int(c.clr * CLR_SCALE)
             CAP["scaled"] = id(c)
-        if mode == "alone":
+        if mode in ("literal", "literal_alone"):   # E247: planned lanes exactly, no search
+            G.DIRECT_ONLY, G.DIRECT = True, True
+            store_bd.append(bd["nets"][0])
+            if mode == "literal_alone":
+                w, v, r = G.lay_bundle(c, ob, bd, [], [], [], grid, prm)
+            else:
+                w, v, r = G.lay_bundle(c, ob, bd, accepted, acc, vias_all, grid, prm)
+            fb = None
+        elif mode == "alone":
             w, v, r = G.lay_bundle(c, ob, bd, [], [], [], grid, prm)
             fb = first_block(c, bd, [])
         else:

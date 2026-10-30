@@ -1,0 +1,60 @@
+{
+ "id": "E247",
+ "title": "Lay what was planned: write each bus's legal planned lanes, legs and via rows straight onto the board as copper (no search), and trace what blocks each connect…",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "E246 made the bus plan legal (0 clashes between buses) yet laying the buses one after another on P8000's PA region still lays 15 of 44 against 32 alone. If the laying step (guided.py: it rebuilds lanes by offsetting a centreline and searches when they fail) puts copper off the plan, then writing the plan's own lane geometry as copper lays 28 or more of 44 with no new rule errors. If it lays 20 or fewer, the plan as geometry clashes with something the plan check never saw (vias, pads, locked copper), and part A names which.",
+ "change": "Part A (measure, on E246's DE sequence run, flag off): for each connection laid ALONE but lost in SEQUENCE, the reason guided.py gives, the first object in its way (which bus, track or via) and how far that object sits from its own bus's planned lane (on plan < 0.05 mm / off plan). Also per bus: max and mean distance of laid copper from its planned lanes. Part B, flag PCB_E247_LITERAL=1 default off in router/core/guided.py: lay_bundle writes each wire on exactly the lane geometry E246's legality check used (legs + spine + via rows from plan.json, lane_idx), no centreline offset, no search; a wire whose exact copper would clash with copper already laid or the input board is left out and counted with what it hit (track, via, pad, edge). Lay DE (designer legs + our legal spines) and S (our l…",
+ "check": "GO if literal DE in sequence lays 28 or more of 44 AND S 14 or more, with 0 new clearance/track_width/short DRC on the region. NO-GO if literal DE lays 20 or fewer: then part B's clash table (vias / pads / locked copper / leg-leg) names what the plan check must add, and part A says whether guided.py also strays. Between 21 and 27: report the clash table and stop.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E243/E244/E246 changed the plan (stub joins, keep-outs, legality) and always laid with guided.py's offset+search; this one removes the laying search entirely and writes the planned geometry itself, and measures for the first time how far laid copper sits from the plan and whether vias clash.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-30T14:29:39",
+   "cycle": "20261030-142631-c1",
+   "by": "builder",
+   "note": "step 1: part A table, literal lay (flag PCB_E247_LITERAL)"
+  },
+  {
+   "when": "2026-10-30T14:32:21",
+   "cycle": "20261030-142631-c1",
+   "by": "builder",
+   "note": "literal DE seq 7/44 (alone 32), S seq 5/44; clashes DE: 15 same-bus (plan check skips same-bus), 10 other-bus track, 0 vias, 8 holes; 0 new DRC; NO-GO. part A not done"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-30T14:28:08",
+ "by": "lead",
+ "cycle": "20261030-142631-c1",
+ "similar": [
+  {
+   "id": "E243",
+   "score": 0.45
+  },
+  {
+   "id": "E246",
+   "score": 0.45
+  },
+  {
+   "id": "E244",
+   "score": 0.4
+  }
+ ],
+ "tasks": [],
+ "target": "wires on P8000: 14 of 18 opens blocked by other nets' wires (v40 e14-c2); PA region (44 connections): legal bus plan (E246, 0 clashes between buses) lays 32 alone, 15 in sequence, 11 with keep-outs; vias and laid-vs-planned distance never measured; bundle score 0.483 all boards",
+ "history": [
+  {
+   "when": "2026-10-30T14:28:08",
+   "by": "lead",
+   "cycle": "20261030-142631-c1",
+   "what": "created"
+  }
+ ]
+}
