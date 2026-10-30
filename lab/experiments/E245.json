@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E242 tested Aleste only under a 400 s call cap (5% of its budget, barely past Freerouting's first pass); E233 re-routed the whole board in a 40% budget; E084 used the old E076 spots without the prune. Here: same finisher, Aleste only, with time arms.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-30T13:52:23",
+   "cycle": "20261030-134423-c1",
+   "by": "builder",
+   "note": "Moved E242 runner to router/learn/viaspot/run_finisher.py with Aleste plan mode (M@989, M@1978, N@989, R@989) and Freerouting pass log; 120-channel M check reproduces 25->20, 0 new shorts/DRC. Not launched."
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
