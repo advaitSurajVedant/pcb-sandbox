@@ -37,11 +37,11 @@
    "note": "2-segment stubs + multi-pin legs, 5 boards vs v40 control"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Coverage is the part that fails: stand-ins went to only 21 wires in 5 bundles (about 420 of the designers' 2518 mm counted once on the 5 boards; Control 0: its 4 bundles have under 3 wires; wavegen 0: pin stubs blocked by pads). On the bundles they cover, stand-ins beat Router v40 (s3 284->409 of 422 mm; s4 165->214 mm vs same-seed control), but the 5 boards fell 1441->1198 mm with 5-6 opens: sra…",
  "created": "2026-10-31T02:24:25",
  "by": "lead",
  "cycle": "20261031-022135-c1",
@@ -73,6 +73,13 @@
    "by": "lead",
    "cycle": "20261031-025114-c1",
    "what": "budget +2: Step 3 was spent on a count bug (split nets dropped on save). With it fixed, the 4 bundles that got a stand-in keep 409 of the designer's 422 mm (v40 284), the first core idea to beat v40 on the bundles it touches; total 1040->1192 mm on 3 boards. The limit is coverage (16 wires; srambo…"
+  },
+  {
+   "when": "2026-10-31T03:25:20",
+   "by": "lead",
+   "cycle": "20261031-032245-c1",
+   "what": "stopped: Coverage is the part that fails: stand-ins went to only 21 wires in 5 bundles (about 420 of the designers' 2518 mm counted once on the 5 boards; Control 0: its 4 bundles have under 3 wires; wavegen 0: pin stubs blocked by pads). On the bundles they cover, stand-ins beat Router v40 (s3 284-…"
   }
- ]
+ ],
+ "ended": "2026-10-31T03:25:20"
 }
