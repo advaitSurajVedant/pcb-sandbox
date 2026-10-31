@@ -1,0 +1,47 @@
+{
+ "id": "E284",
+ "title": "Weave-gated lanes on the full board: lay a lane ribbon only for the bundles Freerouting weaves when it routes the bundle-only board alone, then route the full…",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Lanes cut the weave where Freerouting weaves a bus (karabas-nano span weave -88%) and cost kept length where it already keeps the bus together (srambo). Laying lanes only for the bundles Freerouting alone weaves keeps karabas-nano's gain without srambo's loss, and the gain holds on the full board with Router v40",
+ "change": "router/fr_keepout/lane_ribbon.py + scripts/: (1) gate: route the bundle-only board with lanes off (about 1 min), count a3 weave per bundle inside its span, mark bundles with span weave >= 5 mm; (2) --lane-ribbon gated lays lanes only for marked bundles (all = E279 behaviour); (3) the flag works in Router v40's full-board run; default off",
+ "check": "Full boards karabas-nano, srambo, P8000; same seed and v40 time plan; arms off / all / gated. Per board: KiCad unconnected, DRC errors, a3 weave in span and on legs, kept side-by-side mm counted once per wire over the designer's kept mm on the same bundles (one denominator), run time. GO (gated vs off): kept share up >= 10% summed over the 3 boards, no board down > 5%; karabas-nano span weave down >= 50%; unconnected <= off + 1 per board; 0 new DRC errors; then Aleste and a version for the Referee. STOP: gated karabas-nano full-board span weave cut < 30%, or any board unconnected > off + 5",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E279 laid every lane, on bundle-only boards only. New: a gate from Freerouting's own weave picks which bundles get lanes, and the test is the full board with Router v40",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T10:25:53",
+ "by": "lead",
+ "cycle": "20261031-102353-c1",
+ "similar": [
+  {
+   "id": "E279",
+   "score": 0.48
+  },
+  {
+   "id": "E238",
+   "score": 0.34
+  },
+  {
+   "id": "E059",
+   "score": 0.32
+  }
+ ],
+ "tasks": [],
+ "target": "bundles (8.5) a3 weave on karabas-nano, srambo, P8000: on bundle-only boards lanes cut karabas-nano span weave 104 -> 12 mm (legs 497 -> 353, kept 866 -> 944 mm) but on srambo kept fell 797 -> 644 mm (weave 8 -> 25); lanes never ran on a full board; all boards: designers keep 35808 mm side by side, we keep 17288 mm (score 0.483)",
+ "history": [
+  {
+   "when": "2026-10-31T10:25:53",
+   "by": "lead",
+   "cycle": "20261031-102353-c1",
+   "what": "created"
+  }
+ ]
+}

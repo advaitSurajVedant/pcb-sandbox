@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 29 (pcb 8.5)",
  "status": "planned",
  "reading": "Two asks. Speed: should the slow parts move to C or C++, since big boards take up to 10,000 seconds. Bundling: take wires whose pins already sit next to each other and keep them together from end to end (as on karabas-nano, mirrored order too), decided by computation before routing about which wires form groups and which layer each group uses; a group may change layer together through a row of vias as often as it needs; try radical changes, a learned bundling model with a clear score or something simpler; do this as the plan-first core.",
- "plan": "Why the outside router pulls bus wires apart on a board with nothing else on it was measured: where the two chips' pin rows have different spacing (karabas-nano, srambo: 1570 mm), it fans the wires out along the whole run; most of the rest has a pad or other copper between the two wires. First fix (E274): lay those unequal-spacing buses ourselves as a tight ribbon that the outside router cannot move, and let it fan only near the wide end; tested on the bus-only board, then the full board. In parallel, the other-copper share is split by kind (pads, wires of the same bus, other buses) to choose the next fix (E273), and a small model learns from designers' boards where they start the fan (E275).",
+ "plan": "Fixed lanes for a bus (laid by us, the outside router joins each pin to its lane) cut the tangling inside karabas-nano's buses by 88% and kept 9% more side-by-side length, but on srambo, whose buses the outside router already keeps together, they made things worse. Next (E284): lay lanes only for the buses the outside router tangles when it routes them alone, and test that on the full boards (karabas-nano, srambo, P8000) with the champion router, counting missing connections and side-by-side length against the designer's; if it holds, Aleste (the board with most of the gap) and a version for the Referee. The learning bet (E283) ranks the same buses from designers' boards. Speed: the slow part is the outside router's own passes, not our code, so a port would not shorten them; no port planned.",
  "question": "",
  "experiments": [
   "E209",
@@ -53,7 +53,8 @@
   "E276",
   "E277",
   "E278",
-  "E279"
+  "E279",
+  "E284"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -543,6 +544,18 @@
    "by": "lead",
    "cycle": "20261031-075752-c1",
    "what": "experiment E279: Staggered stand-ins for laned ribbons: spread each lane's start stand-in along its lane, at least 1.5 mm from any fixed copper, so Freerouting can enter, then…"
+  },
+  {
+   "when": "2026-10-31T10:25:53",
+   "by": "lead",
+   "cycle": "20261031-102353-c1",
+   "what": "experiment E284: Weave-gated lanes on the full board: lay a lane ribbon only for the bundles Freerouting weaves when it routes the bundle-only board alone, then route the full…"
+  },
+  {
+   "when": "2026-10-31T10:26:02",
+   "by": "lead",
+   "cycle": "20261031-102353-c1",
+   "what": "read: Fixed lanes for a bus (laid by us, the outside router joins each pin to its lane) cut the tangling inside karabas-nano's buses by 88% and kept 9% more side-by-side length, but on srambo, whose buses the outside router already keeps together, they made things worse. Next (E284): lay lanes only…"
   }
  ]
 }

@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E212 learned the same keep share but used its calls inside the old rigid trunk core (E209), where it laid 54 of 87 wires vs 60 without; it never checked whether its ranking covers more designer length than a simple rule. This ranks bundles for the laned-ribbon core with stand-in starts (E278/E279), checks coverage against a length rule first on the dev boards' designer copper, and is the Direction's learning bet (rank the core's plans) rather than a via/layer or finisher-order model (E280-E282 found no headroom there)",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T10:27:55",
+   "cycle": "20261031-102353-c1",
+   "by": "builder",
+   "note": "started"
+  },
+  {
+   "when": "2026-10-31T10:28:59",
+   "cycle": "20261031-102353-c1",
+   "by": "builder",
+   "note": "s1 offline: dev-v2 146 bundles/21 boards, 0 train overlap; top-half coverage model .662, plain .637, length .731 (denom 55977 mm); Spearman .27/.07/-.17. STOP (model < length+0.10)"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
