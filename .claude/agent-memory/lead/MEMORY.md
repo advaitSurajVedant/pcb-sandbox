@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Walled opens = power pins (12/13 after finisher; pwm/poncho GND only); blocker-set lift 0/51 (E259) → local zone per open (E260)](plan_walled_are_power_pins_local_zone.md) — 10-31
 - [Total kept-mm stop line hid changed bundles at 0.0 (E258 s1; pad-less nets dropped on save; fixed 284→409 of 422) → per-bundle split before stop](plan_stop_line_check_per_bundle_on_changed_bundles.md) — 10-31
 - [Copies into finished board fit 0 bundles even whole-group stripped (E257 s5 1319→1319) → reserve room during FR route: wide stand-in net (E258)](plan_copies_into_finished_board_reserve_room_during_route.md) — 10-31
 - [Join NO-GO (E257 s3 46/65 hops walled) but script stripped 1 follower at a time, siblings kept old copper → +2: blocker count, whole-bundle strip](plan_join_fail_check_siblings_stripped.md) — 10-31

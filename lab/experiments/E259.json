@@ -19,11 +19,11 @@
    "note": "measure blockers of 51 wires opens, lift-all and re-lay"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The blocker set is the part that fails: lifting ALL blocker nets in a 10 mm window (100-350 items, up to 6 nets) laid the target in 17 of 51 'wires' opens but lost a lifted net in 16 and added 35 DRC errors in 1 (PSLab); 0 of 51 ended legal (rule < 10 -> no rip-up experiment). P8000's 16 are never laid even with the room freed, so pads/edge/via room limit them, not wires. The first net re-laid ta…",
  "created": "2026-10-31T02:45:23",
  "by": "lead",
  "cycle": "20261031-024239-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261031-024239-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T03:06:39",
+   "by": "lead",
+   "cycle": "20261031-030310-c1",
+   "what": "stopped: The blocker set is the part that fails: lifting ALL blocker nets in a 10 mm window (100-350 items, up to 6 nets) laid the target in 17 of 51 'wires' opens but lost a lifted net in 16 and added 35 DRC errors in 1 (PSLab); 0 of 51 ended legal (rule < 10 -> no rip-up experiment). P8000's 16 a…"
   }
- ]
+ ],
+ "ended": "2026-10-31T03:06:39"
 }
