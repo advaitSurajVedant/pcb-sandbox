@@ -23,6 +23,12 @@
    "cycle": "20261031-155439-c1",
    "by": "builder",
    "note": "Part 3: raw pass-1 ses has 0 clashes with fix lanes; passes 2-4 use protect (40 raw clashes); 496 not yet explained. Rerun launched, unread"
+  },
+  {
+   "when": "2026-10-31T16:13:11",
+   "cycle": "20261031-160926-c1",
+   "by": "builder",
+   "note": "read srambo rerun: lock holds to stage 08 (1372 mm), dangling-clean (stage 09) deletes 1128 mm, unconnected 40; s3.md"
   }
  ],
  "status": "running",
