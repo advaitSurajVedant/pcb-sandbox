@@ -13,3 +13,4 @@ gpu-run must be its own bare Bash call.
 - 10-30 16:23 poll: running, ~31 of 56 boards
 - 10-30 16:36 poll: running
 - 10-30 17:15 poll: running
+- 10-30 17:30 poll: running, ~34 of 56 boards (PSLab in progress)
