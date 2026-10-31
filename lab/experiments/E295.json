@@ -7,7 +7,7 @@
  "hypothesis": "srambo's laned nets lose their far legs because Freerouting does not see our fixed lanes as obstacles (496 of 570 clashes at import are its wires across lanes); written into its input as fixed wiring of their net on the right layer, it routes around them, legalize deletes few wires and the legs survive",
  "change": "Part A (no routing): on E291's srambo run count the 189 locked lanes in the .dsn wiring (present, type fix/protect, layer name, net, width) and Freerouting's .ses wires that cross a lane; a toy .dsn (one fixed wire across a 2-pin net) shows whether Freerouting routes around fixed wiring. Part B: fix the export part A points to, behind the lane flag; rerun srambo (router/e295_launch.py, gpu-run)",
  "check": "srambo, lanes on vs E291/E293 run: clashes at import (496), KiCad unconnected at stage 08 (47, off 0) and final (line <=3), lane mm on the final board (line >=766), srambo bundle score vs off run. Stop after part A if lanes reach Freerouting as fixed wiring on the right layers and the toy shows it avoids them: the export is not the fault",
- "budget": 3,
+ "budget": 5,
  "why_budget": "",
  "why_new": "E291 locked lanes in our legalize after the import; this checks and fixes what Freerouting is given, so it never draws across them in the first place. No past experiment checked the lanes in the .dsn or a toy .dsn",
  "bugfix": "",
@@ -61,6 +61,12 @@
    "by": "lead",
    "cycle": "20261031-163403-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T16:54:32",
+   "by": "lead",
+   "cycle": "20261031-165246-c1",
+   "what": "budget +2: Step 2's result note counted as a step (3/3), and the srambo run never ran: the builder's one job slot is held by E292 until ~18:15. Step 3 splits where the 17 kept lanes lose their far leg and fixes it (no routing); step 4 runs srambo once with the cap and the fix; then the verdict."
   }
  ]
 }
