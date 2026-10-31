@@ -49,11 +49,11 @@
    "note": "step 5: part A own followers block 23 of 37 failing (>=15); part B whole-bundle replace kept 1319->1319, 0 bundles kept (srambo 4 dropped by DRC), opens 0; NO-GO under 1519"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The joins are the part that fails: copies of v40's leader path, cut into lanes on the routed board, kept 0 bundles (kept 1319 -> 1319 mm counted once, GO 1719; opens 0, new DRC 0). One follower at a time: 28 of 65 joined alone; of the 37 that failed, 23 were blocked by their own bundle's other followers, 4 by the leader, 5 by other nets, 5 by pads or edge. Whole bundle stripped at once: joins sti…",
  "created": "2026-10-30T18:43:26",
  "by": "lead",
  "cycle": "20261030-184111-c1",
@@ -85,6 +85,13 @@
    "by": "lead",
    "cycle": "20261031-010222-c1",
    "what": "budget +2: Step 3 replaced one follower at a time while the other followers of the same bundle kept their old v40 wires, and lanes were cut on the full v40 board; 46 of 65 searched followers failed at lane ends walled by neighbours' copper. Steps 5-6 strip a whole bundle's followers at once, cut la…"
+  },
+  {
+   "when": "2026-10-31T02:23:58",
+   "by": "lead",
+   "cycle": "20261031-022135-c1",
+   "what": "stopped: The joins are the part that fails: copies of v40's leader path, cut into lanes on the routed board, kept 0 bundles (kept 1319 -> 1319 mm counted once, GO 1719; opens 0, new DRC 0). One follower at a time: 28 of 65 joined alone; of the 37 that failed, 23 were blocked by their own bundle's o…"
   }
- ]
+ ],
+ "ended": "2026-10-31T02:23:58"
 }

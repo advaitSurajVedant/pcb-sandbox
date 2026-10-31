@@ -1,0 +1,47 @@
+{
+ "id": "E258",
+ "title": "Wide stand-in per bundle: Freerouting routes one wide net per bundle with the whole board, then it is split into its wires and a row of vias",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "If Freerouting routes each bundle as one wide stand-in net (width of its k wires) among all other nets, the ribbon's room is reserved while the board is routed, so the k wires laid inside it keep at least 1719 mm side by side (v40 1319) with 0 opens and 0 new DRC.",
+ "change": "scripts/ only: per bundle of two-pin nets, pre-lay short pin stubs to k lanes at a mouth outside each pin group, lock them, drop the k nets from the to-route set, add one stand-in net (pad at each mouth, width k wires, via padstack wide enough for a row of k vias); run the frozen Freerouting step; split each stand-in wire into k offset wires and each stand-in via into a row of k vias joined to the stubs.",
+ "check": "Per board vs v40: stand-ins routed by Freerouting, other nets' opens, kept side-by-side mm counted once, opens and new DRC after the split, vias in rows. GO: stand-ins routed >= 80% and kept >= 1719 mm with 0 opens and 0 new DRC. Stop: stand-ins routed < 50% or kept < 1519 mm.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "Not our own search (E256), not copies cut into a finished board (E257), not a pre-laid bus (E253): Freerouting itself routes the wide stand-in with rip-up among all nets, so the room is negotiated during routing; only short pin stubs are pre-laid; a stand-in via becomes a row of vias as D014 asks.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T02:24:25",
+ "by": "lead",
+ "cycle": "20261031-022135-c1",
+ "similar": [
+  {
+   "id": "E214",
+   "score": 0.3
+  },
+  {
+   "id": "E209",
+   "score": 0.26
+  },
+  {
+   "id": "E213",
+   "score": 0.25
+  }
+ ],
+ "tasks": [],
+ "target": "bundles on srambo, Control board, wavegen, thermal printer, tiny-8088: same-layer-but-apart loss 1105 mm; v40 keeps 1319 of 2507 designer mm counted once; E257's copies cut into the routed board kept 0 bundles (joins walled by copper, 67 new DRC on srambo)",
+ "history": [
+  {
+   "when": "2026-10-31T02:24:25",
+   "by": "lead",
+   "cycle": "20261031-022135-c1",
+   "what": "created"
+  }
+ ]
+}
