@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Learn lost to rule, bimodal labels found after training (E275 2.89 vs 3.11 mm; rule 1.75 on targets) → binned-majority headroom table first (E280)](plan_learning_headroom_before_training.md) — 10-31
 - [Budget ends, GO test never ran (E278 s4 FR 0/126) → extend once, bisect; no fix = stop + new exp w/ only the fix (E279)](plan_test_never_ran_plumbing_extend_bisect.md) — 10-31
 - [Split whole-net metric by bundle SPAN, not bundle nets (E278 s3 laid-group 346 mm, 309 on long legs vs 3.4 mm ribbon)](plan_split_whole_net_metric_by_bundle_span.md) — 10-31
 - [exp step counts a step: double log burned E275 + E278 (start+end note) → "LOG ONCE at END" as bead line 1; exp budget --add 1](plan_exp_step_note_burns_budget.md) — 10-31

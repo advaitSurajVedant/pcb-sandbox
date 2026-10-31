@@ -1,0 +1,47 @@
+{
+ "id": "E280",
+ "title": "Learning headroom: which of three via and layer choices a model could learn better than a plain rule",
+ "directive": "D006",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "50 learning tries lost to plain rules because the labels split in groups the features cannot see (E275) or the rule already does the job (E218); one of three choices the designers' boards label (via within 3 mm of a bus pin row, the layer a bundle runs on, a bundle changing layer as a group) has clean labels and a rule that errs",
+ "change": "Measure only, no router change: extract the three labels from the designers' boards (split by board; karabas-nano, srambo, Aleste held out); for each, the plain rule's held-out error, a per-feature-bin majority baseline's error, label count, and whether labels split in two groups at equal features",
+ "check": "A 3-row table. The next learning bet goes to the row where the binned baseline beats the rule by at least 20% on held-out boards with at least 300 labels; if no row does, say so and the learning bet waits for the core's own runs as data",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "Not a model: measures, before any training, which choice has clean labels and room above the rule, the check E275 lacked (bimodal labels found only after training)",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T08:05:01",
+ "by": "lead",
+ "cycle": "20261031-080228-c1",
+ "similar": [
+  {
+   "id": "E221",
+   "score": 0.33
+  },
+  {
+   "id": "E183",
+   "score": 0.3
+  },
+  {
+   "id": "E194",
+   "score": 0.27
+  }
+ ],
+ "tasks": [],
+ "target": "via on karabas-nano, srambo, Aleste: next to bus pin rows we place 68 vias where the designers place 32 (karabas-nano 45 vs 20, srambo 15 vs 0); Aleste 100 opens need a via",
+ "history": [
+  {
+   "when": "2026-10-31T08:05:01",
+   "by": "lead",
+   "cycle": "20261031-080228-c1",
+   "what": "created"
+  }
+ ]
+}

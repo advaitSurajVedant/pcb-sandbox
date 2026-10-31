@@ -31,11 +31,11 @@
    "note": "step3 informational: held-out MAE model 2.89 vs rule 3.52, median 3.11, linear 3.20 (0.93x best, need 0.8); kn+sr model 1.92 vs rule 1.75; NO-GO. misses: long-distance (row_dist>35mm) fans start at the far end. runs/builder/e275/s2.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The model is the part that fails, not the labels' reach: on 576 unequal-pitch bundles (210 designers' boards) it predicts where the fan starts at 2.89 mm mean error on held-out boards vs 3.11 for the plain median (0.93x; GO needed 0.8x), and on karabas-nano and srambo (24 bundles) it is worse than the 45-degree rule (1.92 vs 1.75 mm). Labels split in two: on long runs (40-55 mm) designers fan at…",
  "created": "2026-10-31T06:00:49",
  "by": "lead",
  "cycle": "20261031-055710-c1",
@@ -73,6 +73,12 @@
    "by": "builder",
    "cycle": "20261031-075752-c1",
    "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
+  },
+  {
+   "when": "2026-10-31T08:04:46",
+   "by": "lead",
+   "cycle": "20261031-080228-c1",
+   "what": "stopped: The model is the part that fails, not the labels' reach: on 576 unequal-pitch bundles (210 designers' boards) it predicts where the fan starts at 2.89 mm mean error on held-out boards vs 3.11 for the plain median (0.93x; GO needed 0.8x), and on karabas-nano and srambo (24 bundles) it is wo…"
   }
  ],
  "card": {
@@ -86,5 +92,6 @@
   "baseline": 3.11,
   "train": 2.75,
   "heldout": 2.89
- }
+ },
+ "ended": "2026-10-31T08:04:46"
 }
