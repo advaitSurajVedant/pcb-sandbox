@@ -54,12 +54,18 @@ def local_fill(out, input_board, power_opens: list[dict], deadline: float, log=p
     cur = score(out, inp)
     res = {"opens": len(power_opens), "joined": 0, "new_drc": 0, "tried": 0, "detail": []}
     lays = layers_of(out)
+    used: set = set()
     for o in power_opens:
         net, a, b = o["net"], o["a"], o["b"]
         if not has_open(cur[0], net, a, b):
-            res["detail"].append({"net": net, "a": a, "state": "already closed"})
-            res["joined"] += 1
-            continue
+            # E260 s2: the DRC report can name the open by other pads; match by net, take a not-yet-tried open
+            alt = [c for c in cur[0] if c[0] == net and (tuple(c[3]), tuple(c[4])) not in used]
+            if not alt:
+                res["detail"].append({"net": net, "a": a, "state": "closed in DRC before fill"})
+                res["pre_closed"] = res.get("pre_closed", 0) + 1
+                continue
+            a, b = alt[0][3], alt[0][4]
+        used.add((tuple(a), tuple(b)))
         got = None
         for m in MARGINS:
             for lay in [l for l in lays if l in ("F.Cu", "B.Cu", "Top", "Bottom", "Front", "Back") or True]:
