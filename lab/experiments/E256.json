@@ -25,11 +25,11 @@
    "note": "step1 alone: ribbons keep 110 mm of 2518 on 5 boards (v40 1319, GO needs 1719), out of reach; laid conns srambo 6/58 Control 44/196 tiny 36/63 wavegen 4/7 thermal 17/50; new DRC 2 (srambo)"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The ribbon layer is the part that fails, even alone: on the 5 boards Router v40 finishes clean, ribbons laid on the empty board on v40's own layer kept 110 of 2518 designer mm (v40 keeps 1319; GO line 1719). Wires laid of planned: srambo 6/58 (search cap hit on 42), Control 44/196 (no room for the ribbon width on 77), tiny-8088 36/63, wavegen 4/7, thermal 17/50; a whole bundle is dropped when one…",
  "created": "2026-10-30T18:29:05",
  "by": "lead",
  "cycle": "20261030-182700-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261030-182700-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-30T18:42:32",
+   "by": "lead",
+   "cycle": "20261030-184111-c1",
+   "what": "stopped: The ribbon layer is the part that fails, even alone: on the 5 boards Router v40 finishes clean, ribbons laid on the empty board on v40's own layer kept 110 of 2518 designer mm (v40 keeps 1319; GO line 1719). Wires laid of planned: srambo 6/58 (search cap hit on 42), Control 44/196 (no room…"
   }
- ]
+ ],
+ "ended": "2026-10-30T18:42:32"
 }

@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 29 (pcb 8.5)",
  "status": "planned",
  "reading": "Plan bundles before routing: group wires whose pins already sit side by side, keep them together (layer changes allowed as a group), consider a learned or simpler bundling model, and judge it by a clear bundle score; C or C++ only where speed is the limit.",
- "plan": "E255 counted each wire once: half the lost bundle length is wires we route on one layer but apart, 39% is wires left open (mostly Aleste), only 11% is a neighbour on the other layer. So the next test (E256) plans and lays those apart bundles as ribbons before the route, on the layer our router already picks, on 5 boards we finish cleanly (room to lay them); first step lays them alone on the empty board and counts how much they keep. The open share waits for the scoring of our own finishing stage.",
+ "plan": "E256 laid the side-by-side groups first as wide ribbons: alone on 5 empty boards they kept only 110 mm of the designers' 2518 (our router keeps 1319), because the ribbon search drops a whole group when one wire has no path. Next (E257): lay each group as one legal path plus copies of it shifted by one wire width, so the wires stay together from pin to pin. Step 1 tries it after our router on those 5 boards, where a copy is kept only if it fits; step 2 lays it first on the empty board, the plan-first way.",
  "question": "",
  "experiments": [
   "E209",
@@ -38,7 +38,8 @@
   "E253",
   "E254",
   "E255",
-  "E256"
+  "E256",
+  "E257"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -384,6 +385,18 @@
    "by": "lead",
    "cycle": "20261030-182700-c1",
    "what": "read: E255 counted each wire once: half the lost bundle length is wires we route on one layer but apart, 39% is wires left open (mostly Aleste), only 11% is a neighbour on the other layer. So the next test (E256) plans and lays those apart bundles as ribbons before the route, on the layer our route…"
+  },
+  {
+   "when": "2026-10-30T18:43:26",
+   "by": "lead",
+   "cycle": "20261030-184111-c1",
+   "what": "experiment E257: Leader plus offset copies: lay each bundle as one legal leader path and its other wires as copies of it shifted by one wire pitch, after v40 (arm S) and alone…"
+  },
+  {
+   "when": "2026-10-30T18:43:44",
+   "by": "lead",
+   "cycle": "20261030-184111-c1",
+   "what": "read: E256 laid the side-by-side groups first as wide ribbons: alone on 5 empty boards they kept only 110 mm of the designers' 2518 (our router keeps 1319), because the ribbon search drops a whole group when one wire has no path. Next (E257): lay each group as one legal path plus copies of it shift…"
   }
  ]
 }
