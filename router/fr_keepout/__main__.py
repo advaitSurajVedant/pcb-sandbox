@@ -1059,10 +1059,23 @@ if __name__ == "__main__":
     if "--bundle-finish" in a:  # E066
         a.remove("--bundle-finish")
         bundle_step.ENABLED = True
-    if "--lane-ribbon" in a:  # E278 (replaces --narrow-ribbon)
+    if "--lane-ribbon" in a:  # E278 (replaces --narrow-ribbon); E284: optional value off|all|gated
+        i = a.index("--lane-ribbon")
+        mode = "all"
+        if i + 1 < len(a) and a[i + 1] in ("off", "all", "gated"):
+            mode = a.pop(i + 1)
         a.remove("--lane-ribbon")
-        ribbon.ENABLED = True
-        ribbon.LANE = True
+        if mode != "off":
+            ribbon.ENABLED = True
+            ribbon.LANE = True
+        if mode == "gated":
+            from router.fr_keepout import lane_ribbon as _lg
+            _lg.GATED = True
+    if "--lane-gate" in a:  # E284: gate json from scripts/e284_gate.py (marked nets); used with --lane-ribbon gated
+        i = a.index("--lane-gate")
+        from router.fr_keepout import lane_ribbon as _lg
+        _lg.GATE_FILE = a[i + 1]
+        del a[i:i + 2]
     if "--lane-ribbon" in a:  # E278 (instead of --narrow-ribbon)
         a.remove("--lane-ribbon")
         ribbon.ENABLED = True

@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E279 laid every lane, on bundle-only boards only. New: a gate from Freerouting's own weave picks which bundles get lanes, and the test is the full board with Router v40",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T10:32:54",
+   "cycle": "20261031-103014-c1",
+   "by": "builder",
+   "note": "start"
+  },
+  {
+   "when": "2026-10-31T10:44:33",
+   "cycle": "20261031-103014-c1",
+   "by": "builder",
+   "note": "gate (victims+intruders) + --lane-ribbon off|all|gated; bundle-only: srambo gated kept 818 (off 797, all 644), weave 0, 0 open; karabas gated weave 104->37 (all 12) but kept 638, 5 open; launcher dry-run ok; runs/builder/e284/s1.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
