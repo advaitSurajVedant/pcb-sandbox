@@ -40,3 +40,4 @@ fr-keepout@v56
 fr-keepout@v57
 fr-keepout@v58
 own-finisher-v1
+own-finisher-v2

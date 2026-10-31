@@ -25,11 +25,11 @@
    "note": "forced start works (karabas ribbons 66/66 survive) but only 5/21 and 1/12 laid; spread 1571->1621, 2 bundle nets open: stop line hit. runs/builder/e276/s1.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Laying the ribbon is the part that fails, not Freerouting adopting it. With a stand-in pad at the ribbon end Freerouting routed from it and karabas-nano's ribbon copper survived 66 of 66 segments (E274: all removed as dangling), but only 5 of 21 karabas and 1 of 12 srambo bundles could be laid: 22 blocked by other nets' or unconnected pads at the pin-row exit (0.02-0.3 mm short of clearance even…",
  "created": "2026-10-31T06:27:13",
  "by": "lead",
  "cycle": "20261031-062420-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261031-062420-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T06:52:18",
+   "by": "lead",
+   "cycle": "20261031-065030-c1",
+   "what": "stopped: Laying the ribbon is the part that fails, not Freerouting adopting it. With a stand-in pad at the ribbon end Freerouting routed from it and karabas-nano's ribbon copper survived 66 of 66 segments (E274: all removed as dangling), but only 5 of 21 karabas and 1 of 12 srambo bundles could be…"
   }
- ]
+ ],
+ "ended": "2026-10-31T06:52:18"
 }

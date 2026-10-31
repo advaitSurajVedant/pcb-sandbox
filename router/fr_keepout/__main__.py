@@ -143,7 +143,8 @@ def _own_finish(out, inp, budget_s: float) -> dict:
             return {"skipped": "no opens"}
         work = Path(out).resolve().parent / "own-finisher"
         work.mkdir(parents=True, exist_ok=True)
-        res = of.finish(out, inp, work, rounds=1, budget_s=budget_s * float(os.environ.get("PCB_OWN_FINISHER_SHARE", "0.5")), opens=opens)
+        res = of.finish(out, inp, work, rounds=1, budget_s=budget_s * float(os.environ.get("PCB_OWN_FINISHER_SHARE", "0.5")), opens=opens,
+                     r4=os.environ.get("PCB_FINISHER_R4", "0") == "1")
         fin = Path(res.get("final", ""))
         if res.get("new_shorts", 1) == 0 and res.get("new_drc", 1) == 0 and fin.is_file() and fin.resolve() != Path(out).resolve() \
                 and res.get("opens_after", 1 << 30) < res.get("opens_before", 0):
