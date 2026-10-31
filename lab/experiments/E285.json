@@ -37,11 +37,11 @@
    "note": "Step 2 built and dry-run: labeller works on 3 of 4 boards (1 router error), 0 positives in them; off run is 2.4% of full route time on karabas-nano, 29% on srambo (informational)"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The labels are the part that fails, not the model: on 200 designers' boards labelled by Freerouting's own bundle-only runs (91 with bundles, 296 bundles), Freerouting tangled 4 bundles (1.35%) on 2 boards (OricMouse, minisumo_v3), 0.8% of the designers' side-by-side mm; under the 5% and 1-board-in-25 line. Too few positives to learn, and a model would only save the off-run's time (2.4% of the rou…",
  "created": "2026-10-31T11:00:32",
  "by": "lead",
  "cycle": "20261031-105741-c1",
@@ -73,6 +73,13 @@
    "by": "lead",
    "cycle": "20261031-111703-c1",
    "what": "budget +3: +2: the builder's start notes counted as steps at s1 and s2 (4 logged for 2 done); +1: a positive-rate read of the labels already on disk before the rest of the label job, since few boards outside karabas-nano and srambo may have a tangled bundle"
+  },
+  {
+   "when": "2026-10-31T11:34:34",
+   "by": "lead",
+   "cycle": "20261031-113402-c1",
+   "what": "stopped: The labels are the part that fails, not the model: on 200 designers' boards labelled by Freerouting's own bundle-only runs (91 with bundles, 296 bundles), Freerouting tangled 4 bundles (1.35%) on 2 boards (OricMouse, minisumo_v3), 0.8% of the designers' side-by-side mm; under the 5% and 1-…"
   }
- ]
+ ],
+ "ended": "2026-10-31T11:34:34"
 }

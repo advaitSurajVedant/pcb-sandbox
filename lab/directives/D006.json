@@ -5,7 +5,7 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "Before training on the GPU, think hard about the data and the training method, and look at similar programs in the field, so a model learns something that really helps routing",
- "plan": "Four checks found no room for a model that copies designers' choices: via and layer near pin rows (E280, E281), the finisher's order (E282), and which bundles to lay (E283: even a perfect ranking beats longest-first by only 5 points). Now E285 learns our own router's behaviour instead: which bundles Freerouting tangles when it routes them alone, measured by running it, so the main bet lays lanes only there without an extra Freerouting run. Its first step checks whether a plain geometric rule already matches the measured gate; a model is trained only if the rule falls short by 10 points",
+ "plan": "Learning which bundles Freerouting tangles (E285) stopped on the data: only 4 of 296 bundles on 200 designers' boards tangle, too few to learn. Next, E287 learns our own router's other big failure: which connections end blocked by other nets' wires (47 of 115 missing connections). Data first: its first step labels 6 designers' boards and checks there are enough blocked connections per board and that the cheap labels match what our full router does; it trains on 200+ boards only if the order test (E286, running next) shows routing those connections first helps, and must beat the plain count of crossings by 10 points on boards it never saw",
  "question": "",
  "experiments": [
   "E076",
@@ -61,7 +61,8 @@
   "E281",
   "E282",
   "E283",
-  "E285"
+  "E285",
+  "E287"
  ],
  "result": "",
  "owner_note": "",
@@ -599,6 +600,18 @@
    "by": "lead",
    "cycle": "20261031-105741-c1",
    "what": "read: Four checks found no room for a model that copies designers' choices: via and layer near pin rows (E280, E281), the finisher's order (E282), and which bundles to lay (E283: even a perfect ranking beats longest-first by only 5 points). Now E285 learns our own router's behaviour instead: which…"
+  },
+  {
+   "when": "2026-10-31T11:35:50",
+   "by": "lead",
+   "cycle": "20261031-113402-c1",
+   "what": "experiment E287: Hard-set predictor from our own Freerouting runs on 200+ designers' boards: label which connections end blocked by other nets' wires, learn it before routing"
+  },
+  {
+   "when": "2026-10-31T11:35:59",
+   "by": "lead",
+   "cycle": "20261031-113402-c1",
+   "what": "read: Learning which bundles Freerouting tangles (E285) stopped on the data: only 4 of 296 bundles on 200 designers' boards tangle, too few to learn. Next, E287 learns our own router's other big failure: which connections end blocked by other nets' wires (47 of 115 missing connections). Data first:…"
   }
  ]
 }
