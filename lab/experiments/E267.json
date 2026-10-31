@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E259, E132, E134, E137 and E139 re-laid nets one at a time or handed them to Freerouting; this routes the target and all lifted nets together with a rising price for shared room until none overlap (negotiated congestion), on the half-pitch grid E265 found is the only one with legal paths.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T05:01:52",
+   "cycle": "20261031-045708-c1",
+   "by": "builder",
+   "note": "Measure negotiated window re-route, part A PSLab+karabas-nano"
+  },
+  {
+   "when": "2026-10-31T05:09:17",
+   "cycle": "20261031-045708-c1",
+   "by": "builder",
+   "note": "Part A totals: 0 of 26 windows pass (PSLab 0/16, karabas 0/10); 5 converged (via opens, 0 lifted) all with new DRC errors; wires: target has no path at half pitch even with blockers lifted, or 19-66 lifted opens. Table runs/builder/e267/s1.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

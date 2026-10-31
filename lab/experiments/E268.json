@@ -1,0 +1,47 @@
+{
+ "id": "E268",
+ "title": "Where and why Router v40's bus wires part: the parting point of each diverged pair and what lies there",
+ "directive": "D014",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Our bus wires part for one main reason that a plan before the route can remove: the designer's bus band is taken by other nets' copper on our board (TAKEN), a via or pad of another net sits where they part (OBSTACLE), they leave adjacent pins in different directions (FANOUT), or the band is free and they simply take different free paths (WANDER).",
+ "change": "No router change. Extend scripts/e266_split.py over the 4 boards (Router v40 e14-c2 on dev-v2-rs2 and the designers' boards): for each diverged pair find the parting point (first point from the adjacent-pin end where the two wires are over 3 pitches apart), its distance from the pins, what lies in the gap there (other net's wire, via, pad, nothing), and how much of the designer's pair band (2 pitches wide, same layer) our board fills with other nets' copper. Class each diverged mm TAKEN / OBSTACLE / FANOUT / WANDER; list the other nets that sit most in bus bands.",
+ "check": "Rule: the class holding at least 50% of the diverged mm names the next core experiment (TAKEN: room plan or bus-first order; OBSTACLE: keep other vias out of bus bands; FANOUT: escape stubs laid in pin order before the route; WANDER: a pull toward the neighbour during the route). No class at 50%: the top two and what they share. Totals line names numerator and denominator (diverged mm on the 4 boards).",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T05:00:05",
+ "by": "lead",
+ "cycle": "20261031-045708-c1",
+ "similar": [
+  {
+   "id": "E255",
+   "score": 0.28
+  },
+  {
+   "id": "E211",
+   "score": 0.23
+  },
+  {
+   "id": "E070",
+   "score": 0.22
+  }
+ ],
+ "tasks": [],
+ "target": "bundles on srambo, karabas-nano, Aleste, Control board: of the same-layer bus length we lose, ~5833 mm is diverged (our two wires over 3 pitches apart or no parallel neighbour) against 701 mm loose and 693 mm interleaved (E266 s1); post-route fixes reach only the loose part (+12 mm on srambo)",
+ "history": [
+  {
+   "when": "2026-10-31T05:00:05",
+   "by": "lead",
+   "cycle": "20261031-045708-c1",
+   "what": "created"
+  }
+ ]
+}
