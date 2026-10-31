@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Model replacing a measured gate saves runtime only (E285 vs E284 off-run) → dry run reports off-run time share; big label launch gated on parent GO](plan_model_replacing_measurement_check_its_cost.md) — 10-31
 - [Ranker judged in another unit (E283 share-ranked vs mm coverage: model .662 < length .731) → rank in the check's unit + oracle ceiling first; ceiling .779 = +.048 → closed; 4 designer-copy learn checks empty → learn own router's measured behaviour (E285)](plan_ranker_objective_must_match_metric_unit.md) — 10-31
 - [Fix wins where failure exists, loses where it doesn't (E279 lanes karabas weave -88%, srambo kept -153 mm) → gate on off-run failure, full board (E284)](plan_fix_helps_only_where_failure_present_gate_it.md) — 10-31
 - [Stop line below the GO bar's need (E282 gap 11>=10 passed, GO 62 > ALONE ceiling 61) → stop line = bar x plain; check one board carries it](plan_stop_line_from_go_bar.md) — 10-31
