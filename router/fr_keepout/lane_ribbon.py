@@ -19,6 +19,7 @@ import os
 GAPX = float(os.environ.get("E278_GAPX", "0.02"))
 STEP = float(os.environ.get("E279_STEP", "1.5"))  # E279: start stand-in k of a group sits k*STEP mm along its lane
 CLR0 = float(os.environ.get("E279_CLR", "1.5"))  # E279: fixed lane copper starts this far past the start stand-in
+CAP = bool(os.environ.get("E295_CAP"))  # E295: cap the per-rank stand-in offset to the lane length
 KEEP = False  # E289 (--lane-keep): whole lane goes back (no trim); lane wins clashes in legalize
 GATED = False  # E284: lay lanes only for nets marked in GATE_FILE
 GATE_FILE = ""
@@ -70,6 +71,11 @@ def apply(text: str, lanes: list) -> str:
         eps = None
         import math
         d0 = ln["w"] + ln["clr"] + GAPX
+        if CAP:  # E295: shrink the rank offset so the lane stays long enough (floor 2*d0)
+            import math as _m
+            Ltot = sum(_m.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(ln["pts"], ln["pts"][1:]))
+            amax = (Ltot - 3 * d0) / 2 - max(CLR0, d0) - 0.01
+            ln["a"] = max(min(ln["a"], amax), 2 * d0 if amax >= 2 * d0 else max(amax, 0.0))
         ln["c"] = ln["a"] + max(CLR0, d0)
         ln["cf"] = ln["c"]  # far end mirrors the start
         if tok and sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:])) > ln["c"] + ln["cf"] + 3 * d0:
