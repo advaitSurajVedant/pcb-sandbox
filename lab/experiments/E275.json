@@ -23,6 +23,12 @@
    "cycle": "20261031-070153-c1",
    "by": "builder",
    "note": "step1 informational: 576 unequal-pitch bundles from 210 boards (>=200/30 ok). label median 3.0 mm (q1 1.5, q3 5.75); 45-degree rule MAE 3.6 mm (8+ wires: 5.7). karabas-nano 13 bundles MAE 1.0; srambo 11 bundles MAE 2.65. runs/builder/e275/s1.md"
+  },
+  {
+   "when": "2026-10-31T08:01:02",
+   "cycle": "20261031-075752-c1",
+   "by": "builder",
+   "note": "step3 informational: held-out MAE model 2.89 vs rule 3.52, median 3.11, linear 3.20 (0.93x best, need 0.8); kn+sr model 1.92 vs rule 1.75; NO-GO. misses: long-distance (row_dist>35mm) fans start at the far end. runs/builder/e275/s2.md"
   }
  ],
  "status": "running",
@@ -61,6 +67,24 @@
    "by": "lead",
    "cycle": "20261031-070835-c1",
    "what": "budget +1: Step 1 (labels: 576 unequal-pitch bundles from 210 boards, rule MAE 3.6 mm) used both counted steps because the builder logged its note with exp step; the model-vs-rule check on held-out boards, the part that decides it, is still to run"
+  },
+  {
+   "when": "2026-10-31T08:01:02",
+   "by": "builder",
+   "cycle": "20261031-075752-c1",
+   "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
   }
- ]
+ ],
+ "card": {
+  "task": "predict distance from the wide pin row where a designer starts fanning an unequal-pitch bundle",
+  "inputs": "wire count, both pitches, row distance, 45-degree rule value",
+  "label": "measured fan-start distance in designers' boards (mm)",
+  "data": "576 bundles on 210 designer boards; 5-fold split by board, karabas-nano and srambo held out",
+  "metric": "held-out mean abs error mm",
+  "baseline_name": "train median constant",
+  "why_failed": "labels are bimodal: fan starts at the far end on long runs (40+ mm) that features cannot tell apart; only 576 rows, noisy labels",
+  "baseline": 3.11,
+  "train": 2.75,
+  "heldout": 2.89
+ }
 }
