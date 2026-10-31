@@ -1,0 +1,47 @@
+{
+ "id": "E265",
+ "title": "Finisher keeps the board's own gap per net pair, not the largest class gap for every wire, and accepts each wire on its own DRC",
+ "directive": "D012",
+ "line": "",
+ "lever": "finish",
+ "hypothesis": "The finisher's grid is stricter than the board's rule: effective_clearance applies the largest net-class clearance and the solder-mask gap to every wire, and the via size is the larger of rule and used via; with the pair's own clearance (larger of the two nets' classes) and the rule via, most of the 40 get a legal path, and accepting each wire on its own DRC (not the batch) keeps most of the 18",
+ "change": "Step 1: on the 40 no-path opens, search again with one setting changed at a time (A: autopsy clearance; B: per-pair class clearance; C: rule via size; D: start/goal on any free pad cell; E: half pitch); lay each found path alone and run KiCad DRC: new errors by rule. Log the DRC rule of each of the 18 batch rejects. Step 2: own-finisher v2 = the settings that gave legal paths + per-wire accept (keep a wire only if it alone adds 0 DRC errors and 0 shorts) on the 6 boards. Step 3: full dev-v2-rs2 run, version registered for the Referee.",
+ "check": "Step 1 table: per setting, paths found and legal (0 new DRC alone) out of 40, and rule counts of the 18 rejects. GO for v2: on the 6 boards, at least 20 more of the 64 free+via opens joined than v1 (128 -> 108 or fewer opens), 0 new DRC errors, 0 clean boards lost; then Referee on dev-v2-rs2 vs own-finisher v1. Stop line: fewer than 8 of 40 legal with any setting and fewer than 5 of 18 kept per wire -> stop: the autopsy's 'path existed' is optimistic at the real rule (RFC to the owner: autopsy uses the finisher's gap).",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T04:23:14",
+ "by": "lead",
+ "cycle": "20261031-042144-c1",
+ "similar": [
+  {
+   "id": "E088",
+   "score": 0.31
+  },
+  {
+   "id": "E252",
+   "score": 0.3
+  },
+  {
+   "id": "E107",
+   "score": 0.29
+  }
+ ],
+ "tasks": [],
+ "target": "free and via on Aleste, 120-channel, PSLab, OpenHardwareExG_Shield, P8000, Balthazar: after own-finisher v1 (128 opens on 10 boards), 40 of 64 free+via opens have no path on the finisher's grid where the autopsy found one (via 29: Aleste 21, 120ch 7, Balthazar 1; free 11) and 18 found alone were all 18 rejected by the batch DRC filter",
+ "history": [
+  {
+   "when": "2026-10-31T04:23:14",
+   "by": "lead",
+   "cycle": "20261031-042144-c1",
+   "what": "created"
+  }
+ ]
+}

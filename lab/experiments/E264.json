@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E258/E261 laid all stand-ins before the route (crowding); E223 re-laid our own ribbons after the route on dense boards with no rollback; E257 copied v40's leader path with no rip of other nets. New: post-route, one bus at a time, Freerouting routes the wide stand-in with a corridor of other nets ripped and re-routed in the same run, per-bus rollback, on the 5 small boards with room.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T04:25:04",
+   "cycle": "20261031-042144-c1",
+   "by": "builder",
+   "note": "start: build e264 per-bundle rip/reroute"
+  },
+  {
+   "when": "2026-10-31T04:34:20",
+   "cycle": "20261031-042144-c1",
+   "by": "builder",
+   "note": "step1 srambo+Control: 0 of 35 bundles accepted, +0 mm (<+30). Fails: corridor >15 nets 12, no stand-in 12, split broken 8 on Control, DRC +100..230 when routed. runs/builder/e264/s1.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
