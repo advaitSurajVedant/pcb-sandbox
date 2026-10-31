@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Bundle score on arm's own input (graft copper in it) undercounts: E253 H 297 vs 2016 mm plain → input = plain unrouted board](plan_bundle_measure_plain_input.md) — 10-30
 - [bd defer --until +22m = 22 MONTHS (pcb-fid5 to 2028, E253); no minute unit → leave task open + poll, or +1h](plan_bd_defer_minutes_are_months.md) — 10-30
 - [Long arms (E253 29 min) one job/role + launch needs router/=HEAD → +1 step per arm; spec one parallel launcher in step 1](plan_multi_arm_long_runs_one_job_launcher.md) — 10-30
 - [Add-only finisher (0-new-DRC keep) vs absolute opens bar (E252 ≤180, ~201 after -79) → GO = opens fall + 0 lost, number as stretch](plan_add_only_stage_bar_absolute_count.md) — 10-30
