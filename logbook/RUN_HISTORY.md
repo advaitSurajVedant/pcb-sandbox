@@ -592,3 +592,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-30 02:48 | referee | ok | 8 | 16/1.4k (244.6k) | 0 | 0 | 27dc1d29 | I scored nothing this step, because nothing is waiting for me. - **Tasks:** I have no in-… |
 | | logbook | | | | | | 57974e42 | run history and failures updated |
 
+job-wait e14-own-finisher-v1-r1-20261030-184738 180
