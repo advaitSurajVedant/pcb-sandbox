@@ -29,6 +29,12 @@
    "cycle": "20261031-082019-c1",
    "by": "builder",
    "note": "s2: (b) 4/68 halves unrouted (gate<=5 PASS), (a) 1; 34 of 63 lanes applied; DRC errors 96=96 (informational)"
+  },
+  {
+   "when": "2026-10-31T08:41:44",
+   "cycle": "20261031-083404-c1",
+   "by": "builder",
+   "note": "s3 A: full-lane restore over 29 skipped lanes + halves caused 520 deletes; restore applied lanes between stand-ins only: unconnected 49->6 (off 0), DRC 96=96. STOPPED (6>5). runs/builder/e279/s3.md"
   }
  ],
  "status": "running",

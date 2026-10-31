@@ -842,6 +842,9 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
         if pw_info and pw_info.get("applied"):
             pw_info["merged"] = powerfirst.merge_back(out, work)
         if rb_info and rb_info.get("applied"):
+            if ribbon.LANE and os.environ.get("E279_FULL") != "1":  # E279 s3: applied lanes only, between stand-ins
+                from router.fr_keepout import lane_ribbon as _lr
+                rb_info["trimmed_segments"] = _lr.trim_ribbon(work)
             rb_info["merged"] = ribbon.merge_back(out, work)
         info["output"] = "routed"
         snaps.snap(out, "import")
