@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Join NO-GO (E257 s3 46/65 hops walled) but script stripped 1 follower at a time, siblings kept old copper → +2: blocker count, whole-bundle strip](plan_join_fail_check_siblings_stripped.md) — 10-31
 - [NO-GO on a simplified part (E257 s2 "searched join" built as straight ≤3 mm, 1319→1321) → don't stop; next step builds that part (pcb-x7xv)](plan_join_spec_simplified_check_impl_before_stop.md) — 10-30
 - [Own laying < v40 even ALONE on empty board (E256 110 vs 1319 mm; E213 19%) → copy one legal path at pitch + ceiling part A (E257)](plan_own_laying_loses_alone_copy_legal_path.md) — 10-30
 - [New counter: check totals + zero boards before its rule (E255 35808→9213 mm, P8000 0) → counter fix = part A of E256 s1; exp new --hypothesis](plan_new_counter_check_totals_before_rule.md) — 10-30
