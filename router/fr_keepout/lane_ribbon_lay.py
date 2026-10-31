@@ -1,0 +1,372 @@
+"""E278 (--lane-ribbon): lay neighbouring same-part bundles as one laned ribbon by grid search (needs pcbnew).
+    /usr/bin/python3 -m router.fr_keepout.lane_ribbon_lay <input.kicad_pcb> <ribbon.kicad_pcb>   -> one JSON line
+Groups: bundles that share a part, sit side by side in its row (<= 3 pitches), same pitch, far directions within 45 degrees and
+a non-crossing far order. Per group: a centreline path (8 headings, 0.25 mm grid, the whole ribbon width swept against pads of
+other nets, the board edge band and ribbons already laid) from 1.5 mm past the shared row's pad field to 1.5 mm before the far
+pads; lanes at wire pitch offset from it. Output: the lane copper on ribbon.kicad_pcb and, per lane, its net, pins, ends and
+the polyline (lane_ribbon.py turns that into DSN stand-ins)."""
+import heapq, importlib.util, json, math, sys
+from pathlib import Path
+import numpy as np
+from scipy.ndimage import binary_dilation
+from scipy.spatial import cKDTree
+import pcbnew
+
+ROOT = Path(__file__).resolve().parents[2]
+spec = importlib.util.spec_from_file_location("autopsy", ROOT / "tools/autopsy.py")
+ap = importlib.util.module_from_spec(spec); sys.modules["autopsy"] = ap; spec.loader.exec_module(ap)
+G = 0.25
+tomm, mm = pcbnew.ToMM, pcbnew.FromMM
+DIRS = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
+MIN_RUN = 2.0
+DBG = []
+MAX_START_SHIFT = 3.0
+
+
+def centroid(pts):
+    return (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts))
+
+
+def groups_of(bundles):
+    info = []
+    for i, b in enumerate(bundles):
+        ea, eb = b["ends_a"], b["ends_b"]
+        info.append(dict(i=i, parts={b["a"]: (ea, eb, b["pitch_a"]), b["b"]: (eb, ea, b["pitch_b"])}))
+    par = list(range(len(bundles)))
+
+    def find(x):
+        while par[x] != x:
+            par[x] = par[par[x]]; x = par[x]
+        return x
+    byp = {}
+    for d in info:
+        for p in d["parts"]:
+            byp.setdefault(p, []).append(d["i"])
+    for p, ids in byp.items():
+        for ia in range(len(ids)):
+            for ib in range(ia + 1, len(ids)):
+                A, B = ids[ia], ids[ib]
+                (sa, fa, pa), (sb, fb, pb) = info[A]["parts"][p], info[B]["parts"][p]
+                if abs(pa - pb) > 0.1 * max(pa, pb):
+                    continue
+                if min(math.hypot(x[0] - y[0], x[1] - y[1]) for x in sa for y in sb) > 3 * max(pa, pb):
+                    continue
+                ca, cb, fca, fcb = centroid(sa), centroid(sb), centroid(fa), centroid(fb)
+                ua = (fca[0] - ca[0], fca[1] - ca[1]); ub = (fcb[0] - cb[0], fcb[1] - cb[1])
+                na, nb = math.hypot(*ua), math.hypot(*ub)
+                if na < 1e-6 or nb < 1e-6 or (ua[0] * ub[0] + ua[1] * ub[1]) / (na * nb) < 0.7:
+                    continue
+                ux, uy = ua[0] / na + ub[0] / nb, ua[1] / na + ub[1] / nb
+                n = math.hypot(ux, uy); ux, uy = ux / n, uy / n
+                side = lambda c: -uy * c[0] + ux * c[1]
+                if (side(ca) - side(cb)) * (side(fca) - side(fcb)) <= 0:
+                    continue
+                par[find(A)] = find(B)
+    gr = {}
+    for i in range(len(bundles)):
+        gr.setdefault(find(i), []).append(i)
+    return list(gr.values())
+
+
+def _dense(pl):
+    pts = []
+    for (x1, y1), (x2, y2) in zip(pl, pl[1:]):
+        L = math.hypot(x2 - x1, y2 - y1)
+        m = max(1, int(L / 0.05))
+        pts += [(x1 + (x2 - x1) * q / m, y1 + (y2 - y1) * q / m) for q in range(m + 1)]
+    return np.array(pts)
+
+
+def paint(mask, i, j, d, width):
+    dx, dy = DIRS[d]
+    nrm = math.hypot(dx, dy); px, py = -dy / nrm, dx / nrm
+    h = int(width / 2 / G) + 1
+    for k in range(-h, h + 1):
+        ii, jj = int(round(i + py * k)), int(round(j + px * k))
+        if 0 <= ii < mask.shape[0] and 0 <= jj < mask.shape[1]:
+            mask[ii, jj] = True
+
+
+def path_dirs(path):
+    ds = []
+    for a, b in zip(path, path[1:] + [path[-1]]):
+        v = (int(np.sign(b[1] - a[1])), int(np.sign(b[0] - a[0])))
+        ds.append(DIRS.index(v) if v in DIRS else 0)
+    return ds
+
+
+def line_elem(d, width):
+    dx, dy = DIRS[d]
+    nrm = math.hypot(dx, dy); px, py = -dy / nrm, dx / nrm
+    h = int(width / 2 / G) + 1
+    e = np.zeros((2 * h + 3, 2 * h + 3), bool)
+    for k in range(-h - 1, h + 2):
+        for t in (-0.5, 0, 0.5):
+            e[int(round(h + 1 + py * (k + t))), int(round(h + 1 + px * (k + t)))] = True
+    return e
+
+
+def search(obst, Wr, s, e, turn=0.5):
+    free = [~binary_dilation(obst, structure=line_elem(d, Wr)) for d in range(8)]
+    H, W = obst.shape
+    if not (0 <= s[0] < H and 0 <= s[1] < W and 0 <= e[0] < H and 0 <= e[1] < W):
+        return None
+    if not any(free[d][s] for d in range(8)) or not any(free[d][e] for d in range(8)):
+        return None
+    pq = [(0.0, s, -1)]; dist = {(s, -1): 0.0}; prev = {}
+    goal = None
+    while pq:
+        c, cell, d0 = heapq.heappop(pq)
+        if dist.get((cell, d0), 1e18) < c:
+            continue
+        if math.hypot(cell[0] - e[0], cell[1] - e[1]) * G <= 0.3:
+            goal = (cell, d0); break
+        for d, (dx, dy) in enumerate(DIRS):
+            ni, nj = cell[0] + dy, cell[1] + dx
+            if not (0 <= ni < H and 0 <= nj < W) or not free[d][ni, nj] or not free[d][cell]:
+                continue
+            nc = c + (1.414 if dx and dy else 1.0) + (turn if d0 >= 0 and d != d0 else 0.0)
+            if nc < dist.get(((ni, nj), d), 1e18):
+                dist[((ni, nj), d)] = nc; prev[((ni, nj), d)] = (cell, d0)
+                heapq.heappush(pq, (nc, (ni, nj), d))
+    if goal is None:
+        return None
+    path = []; k = goal
+    while k in prev:
+        path.append(k[0]); k = prev[k]
+    path.append(s)
+    return path[::-1]
+
+
+def corners(pts_dirs):
+    """cell path -> list of (x_cell, y_cell, dir) runs: [(start, end, dir)] in cell coords (i, j)."""
+    runs = []
+    for (c, d) in pts_dirs:
+        if runs and runs[-1][2] == d:
+            runs[-1][1] = c
+        else:
+            if runs:
+                runs[-1][1] = c
+            runs.append([c, c, d])
+    return runs
+
+
+def offset_poly(runs, X0, Y0, off):
+    """polyline of the path shifted by off mm to the left of travel (intersecting the shifted runs)."""
+    segs = []
+    for a, b, d in runs:
+        ax, ay = X0 + a[1] * G, Y0 + a[0] * G
+        bx, by = X0 + b[1] * G, Y0 + b[0] * G
+        dx, dy = DIRS[d]; n = math.hypot(dx, dy)
+        nx, ny = -dy / n, dx / n
+        segs.append(((ax + nx * off, ay + ny * off), (bx + nx * off, by + ny * off)))
+    pts = [segs[0][0]]
+    for s1, s2 in zip(segs, segs[1:]):
+        (x1, y1), (x2, y2) = s1; (x3, y3), (x4, y4) = s2
+        den = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4)
+        if abs(den) < 1e-9:
+            pts.append(s1[1]); continue
+        t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / den
+        pts.append((x1 + t * (x2 - x1), y1 + t * (y2 - y1)))
+    pts.append(segs[-1][1])
+    return pts
+
+
+def simplify(pts, tol):
+    if len(pts) < 3:
+        return pts
+    (x1, y1), (x2, y2) = pts[0], pts[-1]
+    L = math.hypot(x2 - x1, y2 - y1) or 1e-9
+    dm, im = -1, 0
+    for i in range(1, len(pts) - 1):
+        d = abs((x2 - x1) * (y1 - pts[i][1]) - (x1 - pts[i][0]) * (y2 - y1)) / L
+        if d > dm:
+            dm, im = d, i
+    if dm <= tol:
+        return [pts[0], pts[-1]]
+    return simplify(pts[:im + 1], tol)[:-1] + simplify(pts[im:], tol)
+
+
+def offset_pts(P, off):
+    segs = []
+    for (ax, ay), (bx, by) in zip(P, P[1:]):
+        L = math.hypot(bx - ax, by - ay) or 1e-9
+        nx, ny = -(by - ay) / L, (bx - ax) / L
+        segs.append(((ax + nx * off, ay + ny * off), (bx + nx * off, by + ny * off)))
+    pts = [segs[0][0]]
+    for s1, s2 in zip(segs, segs[1:]):
+        (x1, y1), (x2, y2) = s1; (x3, y3), (x4, y4) = s2
+        den = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4)
+        if abs(den) < 1e-9:
+            pts.append(s1[1]); continue
+        t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / den
+        pts.append((x1 + t * (x2 - x1), y1 + t * (y2 - y1)))
+    pts.append(segs[-1][1])
+    return pts
+
+
+def main():
+    src, dst = sys.argv[1], sys.argv[2]
+    board = pcbnew.LoadBoard(src)
+    bi = ap.parse_board(Path(src))
+    bundles = ap.find_bundles(bi, src, ap.ratsnest(bi, max_pads=5000))
+    groups = groups_of(bundles)
+    ns = board.GetDesignSettings().m_NetSettings
+    allpads = list(board.GetPads())
+    xs, ys = [], []
+    for g in board.GetDrawings():
+        if g.GetLayer() == pcbnew.Edge_Cuts:
+            b = g.GetBoundingBox(); xs += [tomm(b.GetLeft()), tomm(b.GetRight())]; ys += [tomm(b.GetTop()), tomm(b.GetBottom())]
+    X0, Y0 = min(xs), min(ys)
+    W, H = int((max(xs) - X0) / G) + 1, int((max(ys) - Y0) / G) + 1
+    ridx = lambda x, y: (int(round((y - Y0) / G)), int(round((x - X0) / G)))
+
+    def pad_at(x, y):
+        best = None
+        for p in allpads:
+            q = p.GetPosition()
+            d = math.hypot(tomm(q.x) - x, tomm(q.y) - y)
+            if d < 0.3 and p.GetNetCode() != 0 and (best is None or d < best[0]):
+                best = (d, p)
+        return best[1] if best else None
+
+    def pad_mask(layer, skip, clr):
+        m = np.zeros((H, W), bool)
+        for p in allpads:
+            if not p.IsOnLayer(layer) or p.GetNetCode() in skip:
+                continue
+            b = p.GetBoundingBox()
+            i0, j0 = ridx(tomm(b.GetLeft()) - clr, tomm(b.GetTop()) - clr); i1, j1 = ridx(tomm(b.GetRight()) + clr, tomm(b.GetBottom()) + clr)
+            m[max(i0, 0):max(i1 + 1, 0), max(j0, 0):max(j1 + 1, 0)] = True
+        return m
+    edge = np.zeros((H, W), bool)
+    edge[:6, :] = edge[-6:, :] = True; edge[:, :6] = edge[:, -6:] = True
+    laid_masks = {pcbnew.F_Cu: np.zeros((H, W), bool), pcbnew.B_Cu: np.zeros((H, W), bool)}
+    order = sorted(groups, key=lambda g: -sum(bundles[i]["wires"] for i in g))
+    lanes_out, groups_out = [], []
+    accepted = {}
+
+    def valid(polys, layer, skip, w, clr, acc):
+        """exact check of the lane copper: lane to lane, to lanes laid before and to other nets' pads on the layer."""
+        S = [_dense(pl) for pl in polys]
+        need = w + clr - 0.03
+        for a_ in range(len(S)):
+            for b_ in range(a_ + 1, len(S)):
+                if cKDTree(S[a_]).query(S[b_], k=1)[0].min() < need:
+                    DBG.append('lane-lane'); return False
+        for other in acc.get(layer, []):
+            tr = cKDTree(_dense(other))
+            if any(tr.query(sp, k=1)[0].min() < need for sp in S):
+                DBG.append('acc'); return False
+        allp = np.vstack(S)
+        m_ = w / 2 + clr - 0.03
+        for pd in allpads:
+            if not pd.IsOnLayer(layer) or pd.GetNetCode() in skip:
+                continue
+            bb = pd.GetBoundingBox()
+            l_, r_, t_, b2 = tomm(bb.GetLeft()) - m_, tomm(bb.GetRight()) + m_, tomm(bb.GetTop()) - m_, tomm(bb.GetBottom()) + m_
+            if ((allp[:, 0] > l_) & (allp[:, 0] < r_) & (allp[:, 1] > t_) & (allp[:, 1] < b2)).any():
+                DBG.append('pad ' + pd.GetParentFootprint().GetReference() + pd.GetNumber()); return False
+        return True
+    new = []
+    for g in order:
+        bs = [bundles[i] for i in g]
+        wires = []   # (near_end, far_end)
+        cnt = {}
+        for b in bs:
+            cnt[b["a"]] = cnt.get(b["a"], 0) + 1; cnt[b["b"]] = cnt.get(b["b"], 0) + 1
+        S = max(cnt, key=lambda k: cnt[k])
+        for b in bs:
+            na, fa = (b["ends_a"], b["ends_b"]) if b["a"] == S else (b["ends_b"], b["ends_a"])
+            wires += list(zip(na, fa))
+        seen, uw = set(), []
+        for ne, fe in wires:
+            p, q = pad_at(*ne), pad_at(*fe)
+            if p is None or q is None or p.GetNetCode() != q.GetNetCode() or p.GetNetCode() in seen:
+                continue
+            seen.add(p.GetNetCode()); uw.append((ne, fe, p, q))
+        n = len(uw)
+        rec = dict(wires=n, bundles=len(g), part=S)
+        if n < 2:
+            rec.update(laid=False, why="few"); groups_out.append(rec); continue
+        nc = ns.GetEffectiveNetClass(uw[0][2].GetNetname())
+        w = tomm(nc.GetTrackWidth()) if nc else 0.25
+        clr = tomm(nc.GetClearance()) if nc else 0.2
+        pe = w + clr + 0.05
+        Wr = (n - 1) * pe + w + 2 * clr
+        near = [u[0] for u in uw]; far = [u[1] for u in uw]
+        cn, cf = centroid(near), centroid(far)
+        D = math.hypot(cf[0] - cn[0], cf[1] - cn[1])
+        if D < 1e-6:
+            rec.update(laid=False, why="run_short"); groups_out.append(rec); continue
+        ux, uy = (cf[0] - cn[0]) / D, (cf[1] - cn[1]) / D
+
+        def box(parts):
+            ps = [p for p in allpads if p.GetParentFootprint().GetReference() in parts]
+            return [tomm(p.GetPosition().x) for p in ps], [tomm(p.GetPosition().y) for p in ps]
+        fparts = {pad_at(*e).GetParentFootprint().GetReference() for e in far}
+        sx_, sy_ = box({S})
+        t_s = 0.0
+        while t_s < D and min(sx_) - 0.5 <= cn[0] + ux * t_s <= max(sx_) + 0.5 and min(sy_) - 0.5 <= cn[1] + uy * t_s <= max(sy_) + 0.5:
+            t_s += 0.25
+        t_s += 1.5
+        fx_, fy_ = box(fparts)
+        t_e = D
+        while t_e > t_s and min(fx_) - 0.5 <= cn[0] + ux * t_e <= max(fx_) + 0.5 and min(fy_) - 0.5 <= cn[1] + uy * t_e <= max(fy_) + 0.5:
+            t_e -= 0.25
+        t_e -= 1.5
+        rec.update(run_mm=round(t_e - t_s, 1), width_mm=round(Wr, 2), parts=sorted({S} | fparts))
+        if t_e - t_s < MIN_RUN:
+            rec.update(laid=False, why="run_short"); groups_out.append(rec); continue
+        skip = {u[2].GetNetCode() for u in uw}
+        path = lay = None
+        for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+            obst = pad_mask(layer, skip, clr) | edge | laid_masks[layer]
+            ts = t_s
+            while ts <= t_s + MAX_START_SHIFT and ts < t_e - MIN_RUN and not path:   # start further out when the pin field blocks it
+                for tp in (8.0, 0.5):      # first a heavy turn cost (long straight runs), then the cheap one
+                    cand = search(obst, Wr, ridx(cn[0] + ux * ts, cn[1] + uy * ts), ridx(cn[0] + ux * t_e, cn[1] + uy * t_e), tp)
+                    if not cand or len(cand) * G < MIN_RUN:
+                        continue
+                    ds_ = path_dirs(cand)
+                    P_ = simplify([(X0 + c[1] * G, Y0 + c[0] * G) for c in cand], 0.3)
+                    nx, ny = -(P_[1][1] - P_[0][1]), P_[1][0] - P_[0][0]
+                    nn = math.hypot(nx, ny) or 1e-9; nx, ny = nx / nn, ny / nn
+                    ax0, ay0 = P_[0]
+                    uw2 = sorted(uw, key=lambda u: (u[0][0] - ax0) * nx + (u[0][1] - ay0) * ny)
+                    polys = [offset_pts(P_, (k - (n - 1) / 2) * pe) for k in range(n)]
+                    if valid(polys, layer, skip, w, clr, accepted):
+                        path, lay, ds, uw = cand, layer, ds_, uw2
+                        break
+                if path:
+                    break
+                ts += 0.5
+            if path:
+                break
+        if not path:
+            rec.update(laid=False, why="no_path"); groups_out.append(rec); continue
+        for (i, j), d in zip(path, ds):
+            paint(laid_masks[lay], i, j, d, Wr + 2 * clr)
+        accepted.setdefault(lay, []).extend(polys)
+        for k, (ne, fe, p, q) in enumerate(uw):
+            pts = polys[k]
+            lanes_out.append(dict(net=p.GetNetname(), near=p.GetParentFootprint().GetReference() + "-" + p.GetNumber(),
+                                  far=q.GetParentFootprint().GetReference() + "-" + q.GetNumber(), w=w, clr=clr,
+                                  layer="F.Cu" if lay == pcbnew.F_Cu else "B.Cu", pts=[[round(x, 3), round(y, 3)] for x, y in pts],
+                                  group=len(groups_out)))
+            for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+                if math.hypot(x2 - x1, y2 - y1) < 1e-4:
+                    continue
+                t = pcbnew.PCB_TRACK(board)
+                t.SetStart(pcbnew.VECTOR2I(mm(x1), mm(y1))); t.SetEnd(pcbnew.VECTOR2I(mm(x2), mm(y2)))
+                t.SetWidth(mm(w)); t.SetLayer(lay); t.SetNet(p.GetNet())
+                board.Add(t)
+        rec.update(laid=True, layer="F" if lay == pcbnew.F_Cu else "B", length_mm=round(len(path) * G, 1), start_mm=0)
+        groups_out.append(rec)
+    pcbnew.SaveBoard(dst, board)
+    print(json.dumps(dict(dbg=DBG[:60], groups=groups_out, lanes=lanes_out, wires=len(lanes_out), laid=sum(1 for r in groups_out if r.get("laid")),
+                          nets=[l["net"] for l in lanes_out])))
+
+
+if __name__ == "__main__":
+    main()
