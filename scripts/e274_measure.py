@@ -1,4 +1,4 @@
-"""E274 s1 measure: on vs off, alone_in routed with Router v40 flags. Informational. Run with uv run python.
+"""E274 s2 measure: on vs off, alone_in routed with Router v40 flags. Informational. Run with uv run python.
 Numbers: kept side-by-side mm (E266 split), class b spread mm (E273 split), FANOUT, open bundle nets, DRC errors."""
 import json, subprocess, sys
 from collections import defaultdict
@@ -24,8 +24,8 @@ def drc(pcb):
 
 
 res, T = {}, defaultdict(float)
-L = ["# E274 s1 (informational): narrow ribbon on vs off, bundle-only boards, Router v40 flags, same seed"]
-for bd in sorted(p for p in E.iterdir() if p.is_dir()):
+L = ["# E274 s2 (informational): narrow ribbon on vs off, bundle-only boards, Router v40 flags, same seed"]
+for bd in sorted(p for p in E.iterdir() if p.is_dir() and p.name.startswith("pcbench")):
     n = bd.name
     inp = E0 / n / "s0/input.kicad_pcb"
     bi = ap.parse_board(inp)
@@ -64,5 +64,5 @@ for bd in sorted(p for p in E.iterdir() if p.is_dir()):
             T[f"{tag}.{a}"] += v
 L.append("TOTAL " + json.dumps({a: round(v) for a, v in T.items()}))
 L.append("Bar: spread_b on <= 785 (off baseline 1570), kept on >= 1991 of designers' 2844 (off 1659), open_bundle 0, drc on <= off")
-(E / "s1.md").write_text("\n".join(L) + "\n")
+(E / "s2_measure.md").write_text("\n".join(L) + "\n")
 print("\n".join(L))

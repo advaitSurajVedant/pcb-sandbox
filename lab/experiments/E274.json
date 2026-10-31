@@ -23,6 +23,18 @@
    "cycle": "20261031-055710-c1",
    "by": "builder",
    "note": "result: NO-GO (informational): class b spread 1571->1576 mm, kept 1659->1333, 3 bundle nets opened; legalize removed 28 of 63 srambo ribbon segs. runs/builder/e274/s1.md"
+  },
+  {
+   "when": "2026-10-31T06:16:05",
+   "cycle": "20261031-061306-c1",
+   "by": "builder",
+   "note": "aim ribbon at wide row, keep through legalize"
+  },
+  {
+   "when": "2026-10-31T06:23:06",
+   "cycle": "20261031-061306-c1",
+   "by": "builder",
+   "note": "result: NO-GO (informational): aimed ribbon spread_b 1571->1350 (-14%), kept 1659->1164, 3 open bundle nets; legalize removes ribbons as track_dangling. runs/builder/e274/s2.md"
   }
  ],
  "status": "running",
