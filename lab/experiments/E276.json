@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E274 laid fixed ribbon copper and let the narrow pad stay a start, so Freerouting routed from the pad and the ribbon dangled; this one removes that start (stand-in pad at the ribbon end) and fixes the two laying losses on srambo (legal exit pitch, staggered ends)",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T06:34:03",
+   "cycle": "20261031-063137-c1",
+   "by": "builder",
+   "note": "Part A measure unlaid ribbons, then build --forced-start stand-in pad"
+  },
+  {
+   "when": "2026-10-31T06:49:09",
+   "cycle": "20261031-063137-c1",
+   "by": "builder",
+   "note": "forced start works (karabas ribbons 66/66 survive) but only 5/21 and 1/12 laid; spread 1571->1621, 2 bundle nets open: stop line hit. runs/builder/e276/s1.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

@@ -827,6 +827,9 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
             info["ses_widened"] += info["ses_class_widened"]
         if info["ses_widened"]:
             ses.write_text(txt)
+        if ribbon.FORCED and rb_info and rb_info.get("standins"):  # E276: stand-in pads are not on the board
+            from router.fr_keepout import ribbon_standin
+            ses.write_text(ribbon_standin.strip_ses(ses.read_text()))
         res = kicad_py.run("import-ses", board, ses, out)
         info["import"] = {k: v for k, v in res.items() if k != "ok"}
         if pw_info and pw_info.get("applied"):
@@ -1046,6 +1049,9 @@ if __name__ == "__main__":
     if "--bundle-finish" in a:  # E066
         a.remove("--bundle-finish")
         bundle_step.ENABLED = True
+    if "--forced-start" in a:  # E276 (with --narrow-ribbon)
+        a.remove("--forced-start")
+        ribbon.FORCED = True
     if "--narrow-ribbon" in a:  # E274
         a.remove("--narrow-ribbon")
         ribbon.ENABLED = True
