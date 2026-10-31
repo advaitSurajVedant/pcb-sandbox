@@ -19,6 +19,8 @@ import os
 GAPX = float(os.environ.get("E278_GAPX", "0.02"))
 STEP = float(os.environ.get("E279_STEP", "1.5"))  # E279: start stand-in k of a group sits k*STEP mm along its lane
 CLR0 = float(os.environ.get("E279_CLR", "1.5"))  # E279: fixed lane copper starts this far past the start stand-in
+GATED = False  # E284: lay lanes only for nets marked in GATE_FILE
+GATE_FILE = ""
 SKIPPED: list = []  # E279 s2: lanes too short for both offsets
 TOKS: dict = {}  # lane index -> the DSN token of its real net
 
@@ -38,6 +40,13 @@ def prepare(board, text: str, work: Path) -> tuple[str, dict]:
         res = json.loads(r.stdout.strip().splitlines()[-1])
     except Exception:
         return text, {"applied": False, "error": (r.stderr or r.stdout)[-200:]}
+    if GATED:
+        if not GATE_FILE:
+            raise SystemExit("--lane-ribbon gated needs --lane-gate <gate.json>")
+        gj = json.loads(Path(GATE_FILE).read_text())
+        marked = {n for v in gj.values() if v.get("marked") for n in v["nets"]}
+        res["lanes"] = [l for l in res["lanes"] if l["net"] in marked]
+        res["wires"] = len(res["lanes"])
     info = {"applied": res["wires"] > 0, "laid_groups": res["laid"], "groups": len(res["groups"]), "wires": res["wires"]}
     if not info["applied"]:
         return text, info
