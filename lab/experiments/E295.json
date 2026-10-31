@@ -1,0 +1,47 @@
+{
+ "id": "E295",
+ "title": "Lanes Freerouting must avoid: check each fixed lane reaches its input as wiring it routes around, fix the export",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "srambo's laned nets lose their far legs because Freerouting does not see our fixed lanes as obstacles (496 of 570 clashes at import are its wires across lanes); written into its input as fixed wiring of their net on the right layer, it routes around them, legalize deletes few wires and the legs survive",
+ "change": "Part A (no routing): on E291's srambo run count the 189 locked lanes in the .dsn wiring (present, type fix/protect, layer name, net, width) and Freerouting's .ses wires that cross a lane; a toy .dsn (one fixed wire across a 2-pin net) shows whether Freerouting routes around fixed wiring. Part B: fix the export part A points to, behind the lane flag; rerun srambo (router/e295_launch.py, gpu-run)",
+ "check": "srambo, lanes on vs E291/E293 run: clashes at import (496), KiCad unconnected at stage 08 (47, off 0) and final (line <=3), lane mm on the final board (line >=766), srambo bundle score vs off run. Stop after part A if lanes reach Freerouting as fixed wiring on the right layers and the toy shows it avoids them: the export is not the fault",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E291 locked lanes in our legalize after the import; this checks and fixes what Freerouting is given, so it never draws across them in the first place. No past experiment checked the lanes in the .dsn or a toy .dsn",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T16:37:01",
+ "by": "lead",
+ "cycle": "20261031-163403-c1",
+ "similar": [
+  {
+   "id": "E291",
+   "score": 0.51
+  },
+  {
+   "id": "E279",
+   "score": 0.38
+  },
+  {
+   "id": "E294",
+   "score": 0.38
+  }
+ ],
+ "tasks": [],
+ "target": "bundles (8.5) and wires on srambo: Freerouting draws 496 of 570 import clashes across our fixed lanes; KiCad counts 47 unconnected at stage 08 (off run 0), 45 of them laned nets whose far end is 3-35 mm from own copper; best final lane 566 mm (line 766)",
+ "history": [
+  {
+   "when": "2026-10-31T16:37:01",
+   "by": "lead",
+   "cycle": "20261031-163403-c1",
+   "what": "created"
+  }
+ ]
+}
