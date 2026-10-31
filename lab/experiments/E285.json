@@ -11,8 +11,21 @@
  "why_budget": "4 steps plus the builder's start note, which counts as a step",
  "why_new": "E283 ranked bundles by what designers keep (no room: ceiling +0.048 over length). This predicts our own router's behaviour (which bundles Freerouting tangles alone), labelled by measuring Freerouting runs on the board, to replace a measured gate that costs one extra Freerouting run; the first step checks whether a plain rule already suffices",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T11:02:59",
+   "cycle": "20261031-105741-c1",
+   "by": "builder",
+   "note": "test plain geometric rules vs measured weave gate"
+  },
+  {
+   "when": "2026-10-31T11:03:47",
+   "cycle": "20261031-105741-c1",
+   "by": "builder",
+   "note": "Step 1 result, informational: 29 labelled bundles, 12 marked, srambo and karabas. mm-weighted F1 pooled: R1 neighbour 0.498, R2 span-cross 0.591, R3 R1 or R2 0.546, best threshold span>=7.6 0.666 (fit on same rows, optimistic), mark-all baseline 0.625. Best rule 0.67 is under 0.85, so GO to step 2.…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
