@@ -31,13 +31,13 @@
    "note": "read e231 results, register neck-walled-v1"
   }
  ],
- "status": "scoring",
+ "status": "done",
  "versions": [
   "neck-walled-v1"
  ],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "no-gain",
+ "result": "dev-v2-rs2 e14 c1: clean 45 vs v40 46/46; lost mppt-2420-hc (84 new track_width DRC errors, T2 .92), gained none; T0/T1 0; mean T2 .9919 vs .9938/.9928. Target cause walled 15 -> 0 (ExG 10->0, pwm-2420-lus 4->0; total opens 175->110) but narrow necks break the width rule.",
+ "lesson": "Narrow wires clear the walled opens (15->0, opens 175->110) but violate the track-width rule: 84 track_width errors cost mppt-2420-hc its clean pass; necks must stay >= min width.",
  "created": "2026-10-30T04:01:01",
  "by": "lead",
  "cycle": "20261030-035818-c1",
@@ -69,6 +69,117 @@
    "by": "builder",
    "cycle": "20261030-071718-c1",
    "what": "version neck-walled-v1 registered"
+  },
+  {
+   "when": "2026-10-30T18:40:32",
+   "by": "referee",
+   "cycle": "20261030-182700-c1",
+   "what": "verdict no-gain: dev-v2-rs2 e14 c1: clean 45 vs v40 46/46; lost mppt-2420-hc (84 new track_width DRC errors, T2 .92), gained none; T0/T1 0; mean T2 .9919 vs .9938/.9928. Target cause walled 15 -> 0 (ExG 10->0, pwm-2420-lus 4->0; total opens 175->110) but narrow necks break the width rule."
   }
- ]
+ ],
+ "ended": "2026-10-30T18:40:32",
+ "diagnosis": {
+  "run": "neck-walled@v1-e14-c1",
+  "suite": "dev-v2-rs2",
+  "totals": {
+   "free": 29,
+   "via": 39,
+   "wires": 42,
+   "walled": 0
+  },
+  "opens": 110,
+  "unclean": 11,
+  "boards": {
+   "pcbench__Aleste-520EX_aleste": {
+    "opens": 42,
+    "classes": {
+     "free": 11,
+     "via": 25,
+     "wires": 6,
+     "walled": 0
+    }
+   },
+   "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield": {
+    "opens": 7,
+    "classes": {
+     "free": 7,
+     "via": 0,
+     "wires": 0,
+     "walled": 0
+    }
+   },
+   "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator": {
+    "opens": 17,
+    "classes": {
+     "free": 3,
+     "via": 0,
+     "wires": 14,
+     "walled": 0
+    }
+   },
+   "pcbench__karabas-nano_karabas-nano-revB": {
+    "opens": 10,
+    "classes": {
+     "free": 0,
+     "via": 1,
+     "wires": 9,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_120-channel-test-board": {
+    "opens": 12,
+    "classes": {
+     "free": 2,
+     "via": 7,
+     "wires": 3,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_BalthazarKeyboard3-keycaps": {
+    "opens": 5,
+    "classes": {
+     "free": 1,
+     "via": 4,
+     "wires": 0,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_PSLab": {
+    "opens": 13,
+    "classes": {
+     "free": 5,
+     "via": 1,
+     "wires": 7,
+     "walled": 0
+    }
+   },
+   "pcbench__nunchuk_rf_hw_NunchukRF_V3": {
+    "opens": 2,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 2,
+     "walled": 0
+    }
+   },
+   "pcbench__ponchoeduciaaiot_ponchoeduciaaiot": {
+    "opens": 1,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 1,
+     "walled": 0
+    }
+   },
+   "pcbench__pwm-2420-lus_pwm-2420-lus": {
+    "opens": 1,
+    "classes": {
+     "free": 0,
+     "via": 1,
+     "wires": 0,
+     "walled": 0
+    }
+   }
+  }
+ }
 }

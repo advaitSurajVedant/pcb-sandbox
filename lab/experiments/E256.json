@@ -1,0 +1,60 @@
+{
+ "id": "E256",
+ "title": "Ribbons where there is room: plan and lay the apart-on-one-layer bundles first on 5 boards Router v40 finishes clean",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "E255: half the lost bundle length is wires v40 already routes on one layer but apart. On boards v40 finishes clean there is room, so plan each such bundle before the route on the layer v40 itself chose (no layer choice; other-layer loss is only 11%), lay it as a ribbon, lock it, let v40 route the rest, then the own-search finisher; keep a board only if it stays clean.",
+ "change": "A core flag that takes per-bundle layers from a v40 board, plans and lays only those bundles on that layer, locks them, then runs v40 and the finisher; a per-board fallback to v40's board when not clean.",
+ "check": "Step 1 ALONE: ribbons laid on each empty board (count laid of planned) and the once-counted kept mm of the ribbons alone. Step 2+ whole board: once-counted kept mm on the 5 boards, opens, DRC. GO if kept mm rises by at least 400 (1319 -> 1719 or more) with all 5 boards still 0 opens and 0 new DRC errors. NO-GO lesson names the part: ribbons not laid alone (laid count), or laid but v40 leaves opens (which nets, blocked by which ribbon).",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E225 tried bundles on clean boards but its arm ran without its flags and its accept test ignored the length (6 of 41 kept). E223 re-laid after the route on dense boards (crossed 11-18 nets). This one picks boards and bundles by E255's apart share, fixes each bundle's layer from v40's own route, tests the ribbons alone first, and accepts on the once-counted kept mm.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-30T18:30:56",
+   "cycle": "20261030-182700-c1",
+   "by": "builder",
+   "note": "start: part A counter, part B ribbons alone"
+  },
+  {
+   "when": "2026-10-30T18:39:12",
+   "cycle": "20261030-182700-c1",
+   "by": "builder",
+   "note": "step1 alone: ribbons keep 110 mm of 2518 on 5 boards (v40 1319, GO needs 1719), out of reach; laid conns srambo 6/58 Control 44/196 tiny 36/63 wavegen 4/7 thermal 17/50; new DRC 2 (srambo)"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-30T18:29:05",
+ "by": "lead",
+ "cycle": "20261030-182700-c1",
+ "similar": [
+  {
+   "id": "E225",
+   "score": 0.48
+  },
+  {
+   "id": "E223",
+   "score": 0.4
+  },
+  {
+   "id": "E255",
+   "score": 0.4
+  }
+ ],
+ "tasks": [],
+ "target": "bundles on srambo, Control board, tiny-8088, wavegen, thermal printer: same-layer-but-apart loss 1105 mm (srambo 662, Control 201, tiny 101, wavegen 90, thermal 51); we keep 1319 of the designers' 2507 mm counted once; all 5 clean under v40 e14-c2",
+ "history": [
+  {
+   "when": "2026-10-30T18:29:05",
+   "by": "lead",
+   "cycle": "20261030-182700-c1",
+   "what": "created"
+  }
+ ]
+}

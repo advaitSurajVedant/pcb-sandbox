@@ -25,11 +25,11 @@
    "note": "ran 27 boards with bundles (31 of 58 have none): once-counted score 0.457; lost 5000 mm: L 11%, A 49%, O 39%"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The measurement worked; the layer plan is the wrong target. Counted once per wire (v40 e14-c2, 27 boards with bundles), the bundle score is 0.457 (0.483 counted per bundle), with about 5000 mm lost: other layer 11% (574 mm), same layer but apart 49% (2459 mm: srambo 662, karabas 640, Aleste 592, Control board 201), open 39% (1967 mm, Aleste 1837 of it). No share reaches 50%; a layer plan fixes at…",
  "created": "2026-10-30T18:23:25",
  "by": "lead",
  "cycle": "20261030-182053-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261030-182053-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-30T18:27:43",
+   "by": "lead",
+   "cycle": "20261030-182700-c1",
+   "what": "stopped: The measurement worked; the layer plan is the wrong target. Counted once per wire (v40 e14-c2, 27 boards with bundles), the bundle score is 0.457 (0.483 counted per bundle), with about 5000 mm lost: other layer 11% (574 mm), same layer but apart 49% (2459 mm: srambo 662, karabas 640, Alest…"
   }
- ]
+ ],
+ "ended": "2026-10-30T18:27:43"
 }

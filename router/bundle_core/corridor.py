@@ -17,7 +17,8 @@ PEN_FILE = os.environ.get("PCB_E098_PEN", "")   # E098 (default off): npz from l
 PEN_W = float(os.environ.get("PCB_E098_W", "0") or 0)  # cells of path length per unit of -log(p) of the network
 _pen = {}
 ORACLE = os.environ.get("PCB_E100_ORACLE_LAYER", "") == "1"  # E100 (default off): each bus on the designer's layer
-SRC = {"path": ""}   # set by core.plan: the input board path (designer copper = sibling ../arm1/input.kicad_pcb)
+E256_LAYERS = os.environ.get("PCB_E256_LAYERS", "")   # E256 (default off): routed board; each bus goes on the layer carrying most of its nets' copper
+SRC = {"path": ""}  # set by core.plan: the input board path (designer copper = sibling ../arm1/input.kicad_pcb)
 
 
 def _load_pen():
@@ -107,6 +108,17 @@ def _oracle_layers():
     """{net name: layer carrying most of the designer's track length for it}, from the arm1 board beside the input."""
     import re
     from pathlib import Path
+    if E256_LAYERS:
+        import pcbnew
+        b = pcbnew.LoadBoard(E256_LAYERS)
+        acc = {}
+        for tr in b.GetTracks():
+            if tr.GetClass() != "PCB_TRACK":
+                continue
+            d = acc.setdefault(tr.GetNetname(), {})
+            ly = b.GetLayerName(tr.GetLayer())
+            d[ly] = d.get(ly, 0.0) + tr.GetLength() / 1e6
+        return {n: max(d, key=d.get) for n, d in acc.items()}
     f = Path(SRC["path"]).parent.parent / "arm1" / "input.kicad_pcb"
     t = f.read_text()
     nets = {int(m.group(1)): m.group(2) for m in re.finditer(r'\n\t\(net (\d+) "([^"]*)"\)', t)}
@@ -158,7 +170,7 @@ def _place_oracle(groups, grid, conns):
 
 def search(ribbons, grid, conns, pitch, spaces=None, log=None, order=None):
     """order: optional list of group indexes (default None = biggest group first)."""
-    if ORACLE and SRC["path"]:
+    if (ORACLE or E256_LAYERS) and SRC["path"]:
         return _place_oracle(ribbons, grid, conns)
     if PEN_FILE and PEN_W > 0 and not OPEN_SPACE_COST:
         return _place_steered(ribbons, grid, conns)

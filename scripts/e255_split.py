@@ -7,6 +7,8 @@ from multiprocessing import Pool
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import e256_lib  # noqa: E402
 spec = importlib.util.spec_from_file_location("autopsy", ROOT / "tools/autopsy.py")
 ap = importlib.util.module_from_spec(spec)
 sys.modules["autopsy"] = ap
@@ -39,9 +41,11 @@ def other_layer_sbs(s1, s2, pitch, clearance=0.15, step=0.25):
     return tot
 
 
-def run(name):
+def run(name, rt_override=None, ignore_open=False):
     d = RUN / name / "s0"
     inp, rt = d / "input.kicad_pcb", d / "routed.kicad_pcb"
+    if rt_override:
+        rt = Path(rt_override)
     des = ap._designer(ROOT, name)
     if not (inp.exists() and rt.exists() and des):
         return {"board": name, "skip": "missing files"}
@@ -51,8 +55,8 @@ def run(name):
         bundles = ap.find_bundles(bi, str(inp), seg_in)
         if not bundles:
             return {"board": name, "skip": "no bundles"}
-        b, dd = ap.parse_board(rt), ap.parse_board(des)
-        open_nets = {b["nets"][o[4]] for o in ap.ratsnest(b, max_pads=5000)}
+        b, dd = ap.parse_board(rt), ap.parse_board(e256_lib.norm_path(des))
+        open_nets = set() if ignore_open else {b["nets"][o[4]] for o in ap.ratsnest(b, max_pads=5000)}
         ob, db = ap._segs_by_net(b), ap._segs_by_net(dd)
         owner = {}
         for i, bd in enumerate(bundles):  # sorted by wires desc: first wins
@@ -86,7 +90,7 @@ if __name__ == "__main__":
     names = sorted(p.name for p in RUN.iterdir() if (p / "s0").is_dir())
     with Pool(8) as p:
         res = p.map(run, names, chunksize=1)
-    out = ROOT / "runs/builder/e255"
+    out = ROOT / "runs/builder/e256/e255fixed"
     out.mkdir(parents=True, exist_ok=True)
     (out / "raw.json").write_text(json.dumps(res))
     lines = ["# E255 table (informational; v40 e14-c2, each net in one bundle)", "",

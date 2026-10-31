@@ -44,3 +44,4 @@ fr-keepout-v54 e14 no
 fr-keepout@v57 e14 no
 fr-keepout@v58 e14 no
 via-spot@v1 e14 no
+neck-walled@v1 e14 no
