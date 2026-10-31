@@ -25,11 +25,11 @@
    "note": "diverged 5833 mm: TAKEN 3068 (53%), FANOUT 2151 (37%), OBSTACLE 453, WANDER 162; fan-out vias ours 68 vs designer 32"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The parting measurement names room, not laying, as the main reason, with one caveat. Of 5833 mm of diverged bus-pair length on srambo, karabas-nano, Aleste and Control (Router v40 e14-c2 vs the designers' boards), 3068 mm (53%) parts where other nets' copper fills the designer's 2-pitch band (TAKEN; Aleste 1926 of its 1990, karabas 972 of 2533), 2151 mm (37%) parts within 3 mm of the pad (FANOUT;…",
  "created": "2026-10-31T05:00:05",
  "by": "lead",
  "cycle": "20261031-045708-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261031-045708-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T05:18:46",
+   "by": "lead",
+   "cycle": "20261031-051625-c1",
+   "what": "stopped: The parting measurement names room, not laying, as the main reason, with one caveat. Of 5833 mm of diverged bus-pair length on srambo, karabas-nano, Aleste and Control (Router v40 e14-c2 vs the designers' boards), 3068 mm (53%) parts where other nets' copper fills the designer's 2-pitch ba…"
   }
- ]
+ ],
+ "ended": "2026-10-31T05:18:46"
 }

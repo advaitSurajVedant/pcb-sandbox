@@ -1,0 +1,47 @@
+{
+ "id": "E270",
+ "title": "Bus-first order: Freerouting routes the bundle nets alone first, then the rest around them with the bus wires unfixed",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Our bus wires part mainly because other nets (other buses, power) take the bus band before the bus is laid. If Freerouting lays the bundle nets first on the bare board, each bus gets its band, and when the rest is routed around them as ordinary (rippable) wires most of that band survives, so kept side-by-side length rises without more opens.",
+ "change": "Two Freerouting calls, Router v40 settings and time plan unchanged: call 1 routes only the nets of the bundles (bundle = adjacent pins to adjacent pins, found from pads and ratsnest only, never from designer copper), plain width; call 2 gets the whole board with call 1's wires as normal wires (not fixed, so Freerouting may rip them) and routes the rest; then v40's later stages as usual. Step 1 measures call 1 ALONE; step 2 the full SEQUENCE; step 3 registers a version for the Referee if step 2 passes.",
+ "check": "Step 1 stop line (ALONE): kept side-by-side designer mm on the bundle nets, counted once per wire, call-1 board vs v40 e14-c2 on the same nets and 4 boards; if ALONE keeps under 1.2x v40, stop: Freerouting parts them even with the board to itself, so the next fix is fan-out, not order. Also re-run the E268 classes on ALONE (diverged mm vs 5833). Step 2 GO: kept mm >= 1.2x v40 on the 4 boards together AND open connections no worse than v40 e14-c2 on every one of the 4 boards. Every total names numerator and denominator (designer mm on the 4 boards' bundles).",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "Not pre-laid or fixed copper (E216, E253 lost: fixed wires), not wide stand-ins (E261 lost: k-wire-wide nets crowded others and had to split), not our own laying (E086, E256 lost). The bus copper here is Freerouting's own, plain width, the same amount v40 lays anyway, and stays rippable; only the order changes, which E268 (TAKEN 53%) says is what decides the band.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T05:18:58",
+ "by": "lead",
+ "cycle": "20261031-051625-c1",
+ "similar": [
+  {
+   "id": "E086",
+   "score": 0.36
+  },
+  {
+   "id": "E077",
+   "score": 0.35
+  },
+  {
+   "id": "E078",
+   "score": 0.35
+  }
+ ],
+ "tasks": [],
+ "target": "bundles on srambo, karabas-nano, Aleste, Control board: of 5833 mm diverged bus-pair length on Router v40 e14-c2, 3068 mm (53%) parts where other nets' copper fills the designer's band (TAKEN), 2151 mm (37%) at the pins (FANOUT); bundle score all dev boards 0.483 (17288 of 35808 designer mm); opens there srambo/karabas 10/Aleste 170/Control per autopsy",
+ "history": [
+  {
+   "when": "2026-10-31T05:18:58",
+   "by": "lead",
+   "cycle": "20261031-051625-c1",
+   "what": "created"
+  }
+ ]
+}

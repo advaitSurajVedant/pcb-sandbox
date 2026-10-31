@@ -1,15 +1,14 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet (keep bus wires together): the next step measures, on 4 boards, where each pair of bus wires parts and why: other nets sit in the bus's path, another net's via or pad is in the way, they leave the pins in different directions, or they just wander apart. The biggest reason picks what the before-the-route plan must fix. It runs next. No answer needed.
-- For your via directive, the same measurement counts our vias right next to each chip's pin rows against the designer's, bus by bus (your point about the ExG board's left side, measured on every board). No answer needed.
-- Moving other wires out of the way after the route does not help: in a small window, even with every wire in its way removed, the missing connection itself had no legal path on 13 of 26 tries; 0 of 26 ended legal. Those leftovers are walled in by pads, not by wires. Test stopped. No answer needed.
+- Main bet (keep bus wires together): we measured where our bus wire pairs part on 4 boards. Of 5833 mm lost, 53% parts where other nets' wires (other buses, power) already fill the bus's path, 37% right at the pins, the rest at a stray via or by wandering. So the order matters. Next test: the outside router lays only the bus wires first on the empty board, then routes the rest around them and may still move them. Step 1 checks the bus wires stay together when they have the board to themselves; if they don't, the fix is at the pins instead. It runs next. No answer needed.
+- For your via directive: right next to the chips' pin rows we put 68 vias where the designers put 32 (karabas-nano 45 vs 20, srambo 15 vs 0). No answer needed.
 - Next finishing test: add the only legal paths found so far (6 of 45, at the board's own wire gap on a finer grid, 5 on Aleste) to the finishing stage as a last round that keeps a wire only if KiCad finds no new error. Small but real; it goes to the Referee if it closes 4 or more. No answer needed.
 - New finishing stage (our own search after Router v40): first Referee run cut missing connections 280 to 128, same 46 clean boards, none lost. The two confirming runs are still going (started 02:50). No answer needed.
 - [human] On 10-28 you approved letting the diagnosis tool read each board's own wire gap; it is not applied yet, and only you can change that shared tool. At the gap it uses now, 29 of 30 paths it says exist break KiCad's rules. If you don't apply it, the builder re-checks at the real gap by hand.
 - [human] 16 of the 128 missing connections are already joined by a copper fill, by KiCad's own check. I asked that the diagnosis tool stop counting them (option A; B: the builder subtracts them by hand). If you don't answer, the builder subtracts them, marked informational.
 - [human] The bundle score counts a bus once for every pair of chips it passes. I asked to count each wire once (option A); option B leaves it as it is. Counted once, we keep 42% (designers 12483 mm, ours 5291 mm). Until you answer, the builder's count is used, marked informational.
-- Learning bet: none open; it reopens if the parting measurement gives per-pair labels a model could learn from. No answer needed.
+- Learning bet: none open. The parting measurement covers only 4 boards, too few to learn from; a model comes back once the bus-first test shows which part (room or pins) needs predicting. No answer needed.
 - Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today (10-31): $24 of $140.
 
 ## Results (referee)
@@ -40,9 +39,9 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261031-051028-c1, 10-31; E267 stopped, E269 opened for D012)
-- E267 stopped: 0/26 windows legal (PSLab 0/16, karabas 0/10); 13 wire windows: target no path even with blockers lifted.
-- Builder next: pcb-vz3m (P1) = E268 s1 parting point + TAKEN/OBSTACLE/FANOUT/WANDER + fan-out-zone vias ours vs designer. Rule: class >= 50% of diverged mm names the next core exp.
+## Next (PLAN c20261031-051625-c1, 10-31; E268 stopped, E270 opened for D014)
+- E268 stopped: diverged 5833 mm = TAKEN 3068 (53%), FANOUT 2151, OBSTACLE 453, WANDER 162; band fillers other bus members + Aleste VCC/GND.
+- Builder next: pcb-xg2i (P1) = E270 s1: FR routes bundle nets ALONE on 4 boards; stop if ALONE kept < 1.2x v40 kept mm (counted once); part B = two-call flag under router/.
 - Then pcb-bq2r (P2) = E269 s1 finisher round 4 (own per-pair gap, 1/4 pitch, keep-only-clean) on Aleste/120ch/PSLab. Stop: < 4 closed with 0 new errors.
 - Referee: pcb-an75 = E252 confirm runs 2-3 (job e14-own-finisher-v1-r23 live since 02:50).
 - RFCs open, no owner answer: bundle score once per wire; autopsy drops zone-joined opens; board clearance approved 10-28, not applied.
