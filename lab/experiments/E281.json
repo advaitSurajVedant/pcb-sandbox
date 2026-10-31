@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E280 used only local bundle inputs with a binned majority; this adds what crosses the bundle's corridor per layer (known before routing) and a real learner; E145 predicted per-net one-layer and was used as a hard hold, E224 learned who yields at single-wire crossings",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T08:32:43",
+   "cycle": "20261031-082822-c1",
+   "by": "builder",
+   "note": "pre-route context + logistic/MLP on 641 boards: best gain over rule 5, 9, 10 percent; DECISION none; runs/builder/e281/s1.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
