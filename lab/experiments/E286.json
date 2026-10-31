@@ -1,0 +1,47 @@
+{
+ "id": "E286",
+ "title": "Does order matter for wire-blocked opens? Route the connections that ended blocked first (oracle), then the rest",
+ "directive": "",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Wire-blocked opens are lost to the order Freerouting routes in, not to room: routed first, the same connections find paths and the rest still route; if not, the lever is room or layers, not order, and a hard-set predictor would not help",
+ "change": "scripts/ only: per board, take the wires-cause open connections from runs/autopsy/own-finisher@v1-e14-c3; arm H routes their nets alone with Freerouting on the plain board, fixes that copper, then runs the v40 pipeline plus own finisher on everything else; arm B is the existing c3 result",
+ "check": "Per board (P8000, PSLab, karabas-nano): total KiCad unconnected, the hard set's own opens, new opens elsewhere, DRC, and how many of the hard nets' fixed copper survives each stage. Headroom (a learning follow-up predicts the hard set) if arm H cuts total opens by >= 30% on 2 of 3 boards with no new DRC; else no headroom: order is not the lever for wire-blocked opens",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E132, E192, E267 moved wires after the route and freed none; E141 tried to predict blocker nets and its model failed. This changes the order before routing with oracle labels and no model, to measure whether order can matter at all",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T11:00:44",
+ "by": "lead",
+ "cycle": "20261031-105741-c1",
+ "similar": [
+  {
+   "id": "E132",
+   "score": 0.32
+  },
+  {
+   "id": "E207",
+   "score": 0.32
+  },
+  {
+   "id": "E237",
+   "score": 0.31
+  }
+ ],
+ "tasks": [],
+ "target": "wires on P8000, PSLab, karabas-nano: 33 of 115 opens after own-finisher v1 c3 are blocked by other nets' wires (15, 9, 9); moving wires after the route freed none (E192 0/27, E267 0/26 even with blockers lifted)",
+ "history": [
+  {
+   "when": "2026-10-31T11:00:44",
+   "by": "lead",
+   "cycle": "20261031-105741-c1",
+   "what": "created"
+  }
+ ]
+}
