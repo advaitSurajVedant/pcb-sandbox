@@ -17,6 +17,18 @@
    "cycle": "20261031-080228-c1",
    "by": "builder",
    "note": "srambo 150s: stagger start stand-ins; unrouted halves (b) full 62/100 (E278 126), (a) no wires 13; STOP>20. far end 50/50 open, start 12/50; far end needs same stagger. runs/builder/e279/s1.md"
+  },
+  {
+   "when": "2026-10-31T08:23:44",
+   "cycle": "20261031-082019-c1",
+   "by": "builder",
+   "note": "step 2: stagger far-end stand-ins, rank-0 offset"
+  },
+  {
+   "when": "2026-10-31T08:26:56",
+   "cycle": "20261031-082019-c1",
+   "by": "builder",
+   "note": "s2: (b) 4/68 halves unrouted (gate<=5 PASS), (a) 1; 34 of 63 lanes applied; DRC errors 96=96 (informational)"
   }
  ],
  "status": "running",
