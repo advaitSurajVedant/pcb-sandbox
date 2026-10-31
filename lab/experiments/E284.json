@@ -49,11 +49,11 @@
    "note": "NO-GO (GO fails; formal STOP not hit). Full boards, Router v40, seed 0, kept mm (one denominator) off/all/gated: karabas 1157/896/805, srambo 867/787/906; summed off 2024 vs gated 1711 = -15% (GO needs +10%). karabas gated span weave 45->0 (-100%) but legs 246->98; unconnected karabas 20/33/24, sra…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The laned bundles themselves lose the side-by-side length, not the bundles they push aside: on karabas-nano laned bundles fell 1049->789 mm (all) and 671->359 mm (gated) with 8 and 12 more of their nets left unconnected, while unlaned bundles lost only 1-40 mm; srambo laned -80 mm (867->787, real: Router v40 keeps 867 on all 3 Referee runs). Karabas-nano's run-to-run spread under v40 is 665-988 m…",
  "created": "2026-10-31T10:25:53",
  "by": "lead",
  "cycle": "20261031-102353-c1",
@@ -91,6 +91,13 @@
    "by": "lead",
    "cycle": "20261031-114617-c1",
    "what": "budget +2: Step 5 was logged while the full-board job still ran (ETA 11:55), so the check was never read. +1 to read the 9 arms against GO/STOP, +1 on GO for Aleste and the version for the Referee. Extended once."
+  },
+  {
+   "when": "2026-10-31T12:06:19",
+   "by": "lead",
+   "cycle": "20261031-120430-c1",
+   "what": "stopped: The laned bundles themselves lose the side-by-side length, not the bundles they push aside: on karabas-nano laned bundles fell 1049->789 mm (all) and 671->359 mm (gated) with 8 and 12 more of their nets left unconnected, while unlaned bundles lost only 1-40 mm; srambo laned -80 mm (867->78…"
   }
- ]
+ ],
+ "ended": "2026-10-31T12:06:19"
 }
