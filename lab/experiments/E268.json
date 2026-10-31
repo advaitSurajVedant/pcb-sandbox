@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T05:14:15",
+   "cycle": "20261031-051028-c1",
+   "by": "builder",
+   "note": "measure where/why diverged bus pairs part"
+  },
+  {
+   "when": "2026-10-31T05:15:17",
+   "cycle": "20261031-051028-c1",
+   "by": "builder",
+   "note": "diverged 5833 mm: TAKEN 3068 (53%), FANOUT 2151 (37%), OBSTACLE 453, WANDER 162; fan-out vias ours 68 vs designer 32"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
