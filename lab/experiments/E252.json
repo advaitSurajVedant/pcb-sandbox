@@ -36,8 +36,8 @@
   "own-finisher-v1"
  ],
  "verdict": "gain",
- "result": "dev-v2-rs2 run 1 (own-finisher@v1-e14-c1): clean 46 vs v40 46/46, 0 lost 0 gained; T0/T1 0; mean T2 .9951 vs .9938/.9928; opens 280 -> 128 (free 62->21, via 136->43, wires 69->51, walled 13->13); finisher ran (own_finisher lines in 17 err logs); runtime 26756 s vs 27880 s. One run only: 2 confirm runs needed before any champion change.",
- "lesson": "Own two-layer search finisher joins 152 of 280 opens (target 180 met), clean boards unchanged at 46, so its gain is in open connections not clean count; walled untouched at 13.",
+ "result": "3 runs dev-v2-rs2 e14: clean 46/46/46 vs v40 46/46 (0 lost, 0 gained, every run); T0/T1 0; mean T2 .9951/.9955/.9955 vs .9938/.9928; opens 280 -> 128/126/115 (pass mark 180); DRC sum 1/2/2 vs 2/2, no board worse than v40 c1",
+ "lesson": "Finisher closes ~55% of opens (via 136->30-43, free 62->12-21) but cleans no extra board: clean count stays 46; wires cause 69->47-66 and walled 13-14 untouched",
  "created": "2026-10-30T16:37:55",
  "by": "lead",
  "cycle": "20261030-163611-c1",
@@ -75,45 +75,51 @@
    "by": "referee",
    "cycle": "20261031-022135-c1",
    "what": "verdict gain: dev-v2-rs2 run 1 (own-finisher@v1-e14-c1): clean 46 vs v40 46/46, 0 lost 0 gained; T0/T1 0; mean T2 .9951 vs .9938/.9928; opens 280 -> 128 (free 62->21, via 136->43, wires 69->51, walled 13->13); finisher ran (own_finisher lines in 17 err logs); runtime 26756 s vs 27880 s. One run onl…"
+  },
+  {
+   "when": "2026-10-31T10:56:51",
+   "by": "referee",
+   "cycle": "20261031-105016-c1",
+   "what": "verdict gain: 3 runs dev-v2-rs2 e14: clean 46/46/46 vs v40 46/46 (0 lost, 0 gained, every run); T0/T1 0; mean T2 .9951/.9955/.9955 vs .9938/.9928; opens 280 -> 128/126/115 (pass mark 180); DRC sum 1/2/2 vs 2/2, no board worse than v40 c1"
   }
  ],
- "ended": "2026-10-31T02:41:56",
+ "ended": "2026-10-31T10:56:51",
  "diagnosis": {
-  "run": "own-finisher@v1-e14-c1",
+  "run": "own-finisher@v1-e14-c3",
   "suite": "dev-v2-rs2",
   "totals": {
-   "free": 21,
+   "free": 12,
    "via": 43,
-   "wires": 51,
+   "wires": 47,
    "walled": 13
   },
-  "opens": 128,
+  "opens": 115,
   "unclean": 10,
   "boards": {
    "pcbench__Aleste-520EX_aleste": {
-    "opens": 32,
+    "opens": 37,
     "classes": {
-     "free": 2,
-     "via": 24,
+     "free": 3,
+     "via": 28,
      "wires": 6,
      "walled": 0
     }
    },
    "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield": {
-    "opens": 18,
+    "opens": 13,
     "classes": {
-     "free": 7,
+     "free": 3,
      "via": 0,
-     "wires": 3,
+     "wires": 2,
      "walled": 8
     }
    },
    "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator": {
-    "opens": 21,
+    "opens": 16,
     "classes": {
-     "free": 5,
+     "free": 1,
      "via": 0,
-     "wires": 16,
+     "wires": 15,
      "walled": 0
     }
    },
@@ -145,11 +151,11 @@
     }
    },
    "pcbench__kitspace_PSLab": {
-    "opens": 20,
+    "opens": 11,
     "classes": {
-     "free": 4,
-     "via": 5,
-     "wires": 11,
+     "free": 1,
+     "via": 1,
+     "wires": 9,
      "walled": 0
     }
    },
@@ -172,9 +178,9 @@
     }
    },
    "pcbench__pwm-2420-lus_pwm-2420-lus": {
-    "opens": 4,
+    "opens": 5,
     "classes": {
-     "free": 0,
+     "free": 1,
      "via": 0,
      "wires": 0,
      "walled": 4
