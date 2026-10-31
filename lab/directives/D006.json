@@ -55,7 +55,8 @@
   "E224",
   "E226",
   "E228",
-  "E233"
+  "E233",
+  "E275"
  ],
  "result": "",
  "owner_note": "",
@@ -527,6 +528,12 @@
    "by": "lead",
    "cycle": "20261030-050522-c1",
    "what": "experiment E233: Via-spot model as a router stage: Router v40, then the model's layer-change spots on via-cause nets, re-route, scored on all 56 boards"
+  },
+  {
+   "when": "2026-10-31T06:00:49",
+   "by": "lead",
+   "cycle": "20261031-055710-c1",
+   "what": "experiment E275: Learn where designers fan out an unequal-pitch bundle: predict the fan start from the wide row, against the 45-degree rule"
   }
  ]
 }

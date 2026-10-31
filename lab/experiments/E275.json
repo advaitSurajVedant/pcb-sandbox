@@ -1,0 +1,47 @@
+{
+ "id": "E275",
+ "title": "Learn where designers fan out an unequal-pitch bundle: predict the fan start from the wide row, against the 45-degree rule",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "Designers start the fan at a distance from the wide row that depends on more than the span difference (wire count, row distance, angle between the rows, pads near the wide row); a small model learned from the designers' boards predicts it better than the 45-degree rule on boards it did not train on.",
+ "change": "Script under scripts/, no router change: from the designers' boards corpus used by E224 (about 713 training boards, never test-set boards), find bundles whose pin rows differ in pitch by 1.5x or more; label = distance from the wide row where the designer's neighbouring wires first part beyond the side-by-side limit, plus the share of the run kept side by side. Features from pads and ratsnest only: both pitches, wire count, row distance, angle between rows, pad count near the wide row. Baseline: 45-degree rule (span difference / 2). Model: gradient boosting or a small MLP, train/held-out split by board.",
+ "check": "Step 1: label count (bundles, boards) and the 45-degree rule's mean absolute error over all of them, informational; stop if fewer than 200 bundles from 30 boards. Step 2: model vs rule on held-out boards: mean absolute error (mm) and the side-by-side mm the wires would keep fanning at the predicted point; GO if the model's error is 20% or more below the rule's on held-out boards; model card (lab.py exp card). Either way E274 uses the better of the two.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E272 predicted exit side and layer for stubs whose use was gone; this predicts where an unequal-pitch bundle fans out, the one number E274's ribbon needs, and its labels also give E274 a measured fallback.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T06:00:49",
+ "by": "lead",
+ "cycle": "20261031-055710-c1",
+ "similar": [
+  {
+   "id": "E274",
+   "score": 0.43
+  },
+  {
+   "id": "E272",
+   "score": 0.42
+  },
+  {
+   "id": "E212",
+   "score": 0.4
+  }
+ ],
+ "tasks": [],
+ "target": "FANOUT unequal pitch on karabas-nano, srambo: 1570 mm of bus wire spreads on the bundle-only board because the pin rows differ in pitch (v40 full board 1050 mm); E274's ribbon needs the point where its fan starts",
+ "history": [
+  {
+   "when": "2026-10-31T06:00:49",
+   "by": "lead",
+   "cycle": "20261031-055710-c1",
+   "what": "created"
+  }
+ ]
+}

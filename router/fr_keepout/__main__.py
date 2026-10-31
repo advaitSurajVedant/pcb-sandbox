@@ -18,7 +18,7 @@ from pathlib import Path
 
 from eval import kicad_py, sexpr
 from eval.baselines import freerouting as base
-from router.fr_keepout import e143_settings, e105, shares, rules as board_rules, snaps, bundle_step, powerfirst, detour, bundle_ripup, fallback, keepout, legalize, pour, regions, repair, reroute, stitch, stub, widthfirst
+from router.fr_keepout import e143_settings, e105, shares, rules as board_rules, snaps, bundle_step, powerfirst, ribbon, detour, bundle_ripup, fallback, keepout, legalize, pour, regions, repair, reroute, stitch, stub, widthfirst
 
 LEGALIZE_MIN_S = 20.0
 STUB_MIN_S = 15.0     # v15: starved-pad stubs need this much time left (each trial = refill + DRC)
@@ -740,6 +740,13 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
         if pw_info.get("applied"):
             shutil.copyfile(work / "power.kicad_pcb", out)
             snaps.snap(out, "power_trunks")
+    rb_info = None
+    if ribbon.ENABLED:  # E274: unequal-pitch bundles laid as fixed narrow ribbons, Freerouting fans the ends
+        text, rb_info = ribbon.prepare(board, text, work)
+        info["narrow_ribbon"] = rb_info
+        if rb_info.get("applied"):
+            shutil.copyfile(work / "ribbon.kicad_pcb", out)
+            snaps.snap(out, "ribbons")
     ses1_text = ""
     if STAGED:
         from router.fr_keepout import bundles, staged
@@ -824,6 +831,8 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
         info["import"] = {k: v for k, v in res.items() if k != "ok"}
         if pw_info and pw_info.get("applied"):
             pw_info["merged"] = powerfirst.merge_back(out, work)
+        if rb_info and rb_info.get("applied"):
+            rb_info["merged"] = ribbon.merge_back(out, work)
         info["output"] = "routed"
         snaps.snap(out, "import")
         if budget_s - (time.monotonic() - t0) >= LEGALIZE_MIN_S:
@@ -1037,6 +1046,9 @@ if __name__ == "__main__":
     if "--bundle-finish" in a:  # E066
         a.remove("--bundle-finish")
         bundle_step.ENABLED = True
+    if "--narrow-ribbon" in a:  # E274
+        a.remove("--narrow-ribbon")
+        ribbon.ENABLED = True
     if "--power-first" in a:  # E095
         a.remove("--power-first")
         powerfirst.ENABLED = True

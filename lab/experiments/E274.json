@@ -1,0 +1,60 @@
+{
+ "id": "E274",
+ "title": "Narrow ribbon, fan at the wide end: unequal-pitch bundles laid at the narrow pitch as fixed copper before Freerouting",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Freerouting routes each wire of an unequal-pitch bundle on its own straight line, so the wires fan apart along the whole run; designers run them at the narrow pitch and fan only near the wide row. Laying that narrow stretch ourselves as fixed copper (Freerouting cannot rip it, unlike E271's unfixed stubs, 35% ripped) leaves Freerouting only the short fan, so class b spread falls by half or more and kept side-by-side length rises.",
+ "change": "Default-off flag in router/ (e.g. --narrow-ribbon). Before Freerouting, for each bundle (adjacent pins to adjacent pins, from pads and ratsnest only, never designer copper) whose two pin rows differ in pitch by 1.5x or more (E273 class b rule, scripts/e273_d1.py): lay its wires as one straight ribbon at the narrow pitch (wire width + the board's own clearance) on the pad layer (top for through-hole), from the narrow row's exit to the fan start, fan start = (wide span - narrow span)/2 from the wide row (45-degree fan). Write them into the DSN as fixed wires (type protect) so Freerouting connects the pads to them and fans the last stretch. A ribbon that hits a pad or keep-out or fails KiCad DRC alone is shifted sideways up to one span, else dropped (count laid and dropped). Router v40 flags…",
+ "check": "Step 1 (bundle-only board on karabas-nano, srambo, Control board, E271's setup scripts/e271_run.py, one run each, flag on vs flag off same seed, informational): class b spread 1570 -> 785 mm or less (scripts/e273_d1.py split, on vs off); kept side by side on the 3 boards 1659 -> 1991 mm or more of the designers' 2844 mm, AND kept share on the class b bundles alone rises (numerator and denominator = the class b bundles' designer mm); 0 open bundle nets; 0 new KiCad DRC errors vs off; ribbons laid/dropped. Stop if class b spread falls less than 30% or any bundle net opens. Step 2: full Router v40 e14 board on karabas-nano and srambo with the flag: opens per board not above v40 e14-c2, bundle kept mm up on both; then a version for the Referee.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E214 laid every bundle's trunk from our own planner and rescued wires one by one; E271 laid unfixed 3-6 mm stubs at every pin row (35% ripped). This lays only the unequal-pitch bundles E273 found with nothing between their wires, as fixed copper along the straight run at the narrow pitch, and leaves only the wide-end fan to Freerouting.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-31T06:02:37",
+   "cycle": "20261031-055710-c1",
+   "by": "builder",
+   "note": "build fixed narrow ribbon flag for class-b bundles"
+  },
+  {
+   "when": "2026-10-31T06:11:54",
+   "cycle": "20261031-055710-c1",
+   "by": "builder",
+   "note": "result: NO-GO (informational): class b spread 1571->1576 mm, kept 1659->1333, 3 bundle nets opened; legalize removed 28 of 63 srambo ribbon segs. runs/builder/e274/s1.md"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T06:00:39",
+ "by": "lead",
+ "cycle": "20261031-055710-c1",
+ "similar": [
+  {
+   "id": "E271",
+   "score": 0.41
+  },
+  {
+   "id": "E258",
+   "score": 0.31
+  },
+  {
+   "id": "E273",
+   "score": 0.31
+  }
+ ],
+ "tasks": [],
+ "target": "FANOUT unequal pitch on karabas-nano, srambo: on the bundle-only board 1570 mm of bus wire spreads with no copper between the two wires because the pin rows differ in pitch 1.5x or more (karabas 972, srambo 598; v40 full board 1050); kept side by side on karabas, srambo, Control 1659 of the designers' 2844 mm (E271 A0)",
+ "history": [
+  {
+   "when": "2026-10-31T06:00:39",
+   "by": "lead",
+   "cycle": "20261031-055710-c1",
+   "what": "created"
+  }
+ ]
+}
