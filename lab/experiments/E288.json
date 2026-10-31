@@ -19,11 +19,11 @@
    "note": "STOP: lane copper is 2 of 357 mm by the end (gone at reroute); finisher joins karabas gated 2/10, all 3/11, srambo all 2/5; open lane nets keep 0.3 of 241 mm. Table runs/builder/e288/s1.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The lane copper not surviving our own full-board pipeline is the part that fails, not the joins: on karabas-nano (gated) 357 mm of lanes laid, 262 mm left after the Freerouting import, 119 after legalize, 2 after reroute, 2 on the final board; the open laned nets keep 0.3 of 241 mm laid. The own-search finisher joined 2 of 10 added laned opens (gated), 3 of 11 (all), srambo 2 of 5, 0 new DRC; kep…",
  "created": "2026-10-31T12:06:19",
  "by": "lead",
  "cycle": "20261031-120430-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261031-120430-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T12:14:53",
+   "by": "lead",
+   "cycle": "20261031-121245-c1",
+   "what": "stopped: The lane copper not surviving our own full-board pipeline is the part that fails, not the joins: on karabas-nano (gated) 357 mm of lanes laid, 262 mm left after the Freerouting import, 119 after legalize, 2 after reroute, 2 on the final board; the open laned nets keep 0.3 of 241 mm laid. T…"
   }
- ]
+ ],
+ "ended": "2026-10-31T12:14:53"
 }
