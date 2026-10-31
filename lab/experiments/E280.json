@@ -25,11 +25,11 @@
    "note": "rows: via-near-pin 15462 labels cv rule .122 vs binned .131; layer 842 labels .333/.335; group 1658 labels .254/.270; none beats rule; DECISION none (informational)"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The inputs are the part that fails, not the label count: on 641 designers' boards, a binned majority over local bundle features (row-from-edge, pitch, wire count, pad layer, side, length) never beat the plain rule in 5 board folds: via within 3 mm of a bus pin row 15162 labels, rule (never) error 0.122 vs binned 0.131; bundle on another layer than its pads 825 labels .333 vs .335; bundle changes…",
  "created": "2026-10-31T08:05:01",
  "by": "lead",
  "cycle": "20261031-080228-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261031-080228-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T08:21:58",
+   "by": "lead",
+   "cycle": "20261031-082019-c1",
+   "what": "stopped: The inputs are the part that fails, not the label count: on 641 designers' boards, a binned majority over local bundle features (row-from-edge, pitch, wire count, pad layer, side, length) never beat the plain rule in 5 board folds: via within 3 mm of a bus pin row 15162 labels, rule (never…"
   }
- ]
+ ],
+ "ended": "2026-10-31T08:21:58"
 }
