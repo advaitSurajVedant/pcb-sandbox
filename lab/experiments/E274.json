@@ -37,11 +37,11 @@
    "note": "result: NO-GO (informational): aimed ribbon spread_b 1571->1350 (-14%), kept 1659->1164, 3 open bundle nets; legalize removes ribbons as track_dangling. runs/builder/e274/s2.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Freerouting adopting our fixed ribbon is the part that fails, plus laying it on srambo. Aimed at the wide row (s2), class b spread fell only 1571 -> 1350 mm (-14%, stop line 30%; karabas 972 -> 744, srambo 598 -> 607), kept side by side 1659 -> 1164 of the designers' 2844 (bar 1991), 3 bundle nets open on karabas. Our legalize removed ribbon wires only as dangling (s1 29/29, s2 10/10), never for…",
  "created": "2026-10-31T06:00:39",
  "by": "lead",
  "cycle": "20261031-055710-c1",
@@ -67,6 +67,13 @@
    "by": "lead",
    "cycle": "20261031-055710-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T06:26:49",
+   "by": "lead",
+   "cycle": "20261031-062420-c1",
+   "what": "stopped: Freerouting adopting our fixed ribbon is the part that fails, plus laying it on srambo. Aimed at the wide row (s2), class b spread fell only 1571 -> 1350 mm (-14%, stop line 30%; karabas 972 -> 744, srambo 598 -> 607), kept side by side 1659 -> 1164 of the designers' 2844 (bar 1991), 3 bun…"
   }
- ]
+ ],
+ "ended": "2026-10-31T06:26:49"
 }

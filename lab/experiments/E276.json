@@ -1,0 +1,47 @@
+{
+ "id": "E276",
+ "title": "Ribbon with a forced start: route each bus net only from its ribbon end to the wide row",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Freerouting ignored E274's ribbons because the narrow pad stayed a valid start (10/10 removed as dangling); if the ribbon end is the net's only start on the narrow side and the ribbon leaves a tight row at the legal pitch with staggered ends, Freerouting lays only the short fan and the unequal-pitch spread halves",
+ "change": "router/fr_keepout/ribbon_lay.py behind a new flag: (1) leave the narrow row at max(pin pitch, wire width + clearance), fanning out to that pitch within the first 2 mm; (2) end the wires on a staggered line before the wide row so each end can turn to its pad; (3) in the DSN given to Freerouting, drop the narrow pad from the net and put a one-pad stand-in at the ribbon end, restore the real pad on import",
+ "check": "Bundle-only boards karabas-nano, srambo, Control board, flag on vs off, same seed and budget as E274 s2: ribbons laid per board and why each unlaid one failed; ribbon wires surviving import / legalize / final; nets Freerouting routed from the ribbon end. GO: class b spread 1571 -> 785 mm or less, kept side by side at least 1991 of the designers' 2844 mm, 0 open bundle nets, DRC not above off. Stop: spread falls under 30% (above 1100 mm), or any bundle net open after 2 steps",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E274 laid fixed ribbon copper and let the narrow pad stay a start, so Freerouting routed from the pad and the ribbon dangled; this one removes that start (stand-in pad at the ribbon end) and fixes the two laying losses on srambo (legal exit pitch, staggered ends)",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T06:27:13",
+ "by": "lead",
+ "cycle": "20261031-062420-c1",
+ "similar": [
+  {
+   "id": "E274",
+   "score": 0.56
+  },
+  {
+   "id": "E135",
+   "score": 0.4
+  },
+  {
+   "id": "E258",
+   "score": 0.36
+  }
+ ],
+ "tasks": [],
+ "target": "FANOUT unequal pitch on karabas-nano, srambo: on the bundle-only board 1571 mm of bus wire spreads because the pin rows differ in pitch (karabas 972, srambo 598); E274's aimed ribbon 1350 mm, kept 1164 of the designers' 2844 mm, 3 open; srambo laid 2 of 12 ribbons (5 blocked, 5 pitch below wire + gap)",
+ "history": [
+  {
+   "when": "2026-10-31T06:27:13",
+   "by": "lead",
+   "cycle": "20261031-062420-c1",
+   "what": "created"
+  }
+ ]
+}
