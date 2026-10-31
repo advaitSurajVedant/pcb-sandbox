@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Split whole-net metric by bundle SPAN, not bundle nets (E278 s3 laid-group 346 mm, 309 on long legs vs 3.4 mm ribbon)](plan_split_whole_net_metric_by_bundle_span.md) — 10-31
 - [exp step counts a step: double log burned E275 + E278 (start+end note) → "LOG ONCE at END" as bead line 1; exp budget --add 1](plan_exp_step_note_burns_budget.md) — 10-31
 - [Weave = same-part neighbour bundles (E277 J5-RN5/RN4 305/601 mm), 3 mm at crossings → under-pass stopped at Part A; E278 laned ribbon](plan_weave_is_same_part_neighbours_not_crossings.md) — 10-31
 - [Stand-in start works (E276 66/66) but straight ribbons laid 6/33, pads block → search fixed copper around pads; E277 under-pass](plan_straight_ribbon_blocked_by_pads_standin_works.md) — 10-31

@@ -12,12 +12,20 @@ from eval import kicad_py
 from router.fr_keepout import powerfirst, staged
 
 ENABLED = False
+LANE = False  # E278 (--lane-ribbon): laned ribbons, stand-ins at both ends
+LANE = False  # E278 (--lane-ribbon): laned ribbons, stand-ins at both ends
 FORCED = False  # E276 (--forced-start): stand-in pad at each ribbon end replaces the narrow pad in the net
 PY = "/usr/bin/python3"
 
 
 def prepare(board, text: str, work: Path) -> tuple[str, dict]:
     """-> (DSN text with the ribbons as fixed wiring, info)."""
+    if LANE:
+        from router.fr_keepout import lane_ribbon
+        return lane_ribbon.prepare(board, text, work)
+    if LANE:
+        from router.fr_keepout import lane_ribbon
+        return lane_ribbon.prepare(board, text, work)
     rb = work / "ribbon.kicad_pcb"
     r = subprocess.run([PY, "-m", "router.fr_keepout.ribbon_lay", str(board), str(rb)] + (["forced"] if FORCED else []), capture_output=True, text=True, timeout=300)
     try:

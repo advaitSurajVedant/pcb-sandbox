@@ -29,6 +29,12 @@
    "cycle": "20261031-071347-c1",
    "by": "builder",
    "note": "Part A split: karabas laid-group weave 346 of 601 mm (>=150), J5 pair 309; Part B not built"
+  },
+  {
+   "when": "2026-10-31T07:23:02",
+   "cycle": "20261031-072014-c1",
+   "by": "builder",
+   "note": "build --lane-ribbon in fr_keepout, run on vs off"
   }
  ],
  "status": "running",

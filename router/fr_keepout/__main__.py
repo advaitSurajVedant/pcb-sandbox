@@ -828,6 +828,12 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
             info["ses_widened"] += info["ses_class_widened"]
         if info["ses_widened"]:
             ses.write_text(txt)
+        if ribbon.LANE and rb_info and rb_info.get("applied"):  # E278: stand-ins and split nets are not on the board
+            from router.fr_keepout import lane_ribbon
+            ses.write_text(lane_ribbon.fix_ses(ses.read_text(), lane_ribbon.real_tokens(work)))
+        if ribbon.LANE and rb_info and rb_info.get("applied"):  # E278: stand-ins and split nets are not on the board
+            from router.fr_keepout import lane_ribbon
+            ses.write_text(lane_ribbon.fix_ses(ses.read_text(), lane_ribbon.real_tokens(work)))
         if ribbon.FORCED and rb_info and rb_info.get("standins"):  # E276: stand-in pads are not on the board
             from router.fr_keepout import ribbon_standin
             ses.write_text(ribbon_standin.strip_ses(ses.read_text()))
@@ -1050,6 +1056,14 @@ if __name__ == "__main__":
     if "--bundle-finish" in a:  # E066
         a.remove("--bundle-finish")
         bundle_step.ENABLED = True
+    if "--lane-ribbon" in a:  # E278 (replaces --narrow-ribbon)
+        a.remove("--lane-ribbon")
+        ribbon.ENABLED = True
+        ribbon.LANE = True
+    if "--lane-ribbon" in a:  # E278 (instead of --narrow-ribbon)
+        a.remove("--lane-ribbon")
+        ribbon.ENABLED = True
+        ribbon.LANE = True
     if "--forced-start" in a:  # E276 (with --narrow-ribbon)
         a.remove("--forced-start")
         ribbon.FORCED = True

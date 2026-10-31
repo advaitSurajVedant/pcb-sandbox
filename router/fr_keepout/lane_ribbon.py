@@ -1,0 +1,165 @@
+"""E278 (--lane-ribbon, default off): laned ribbons (lane_ribbon_lay.py) with stand-in pads at BOTH ribbon ends.
+Per lane the DSN net is split in two halves: the real net keeps its near pad and gets a stand-in SA at the lane start; a new net
+RIBF_k holds the far pad and a stand-in SB at the lane end; the lane copper between them (a gap of one wire + clearance at each
+end) is a fixed wire of a dummy net RIBD_k with one stand-in of its own. Freerouting so routes only pad->SA and SB->pad. After
+the run the SES is rewritten (RIBF_k back to the real net, RIBD_k dropped, stand-in components removed) and the full lane copper
+goes back on the board (ribbon.merge_back)."""
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+from pathlib import Path
+
+from eval import kicad_py
+from router.fr_keepout import ribbon_standin
+
+PY = "/usr/bin/python3"
+TOKS: dict = {}  # lane index -> the DSN token of its real net
+
+
+def real_tokens(work=None) -> dict:
+    return TOKS
+
+
+def _um(v: float) -> str:
+    return "%.1f" % (v * 1000)
+
+
+def prepare(board, text: str, work: Path) -> tuple[str, dict]:
+    rb = work / "ribbon.kicad_pcb"
+    r = subprocess.run([PY, "-m", "router.fr_keepout.lane_ribbon_lay", str(board), str(rb)], capture_output=True, text=True, timeout=300)
+    try:
+        res = json.loads(r.stdout.strip().splitlines()[-1])
+    except Exception:
+        return text, {"applied": False, "error": (r.stderr or r.stdout)[-200:]}
+    info = {"applied": res["wires"] > 0, "laid_groups": res["laid"], "groups": len(res["groups"]), "wires": res["wires"]}
+    if not info["applied"]:
+        return text, info
+    (work / "ribbon_nets.json").write_text(json.dumps(res["nets"]))
+    (work / "lanes.json").write_text(json.dumps(res["lanes"]))
+    return apply(text, res["lanes"]), info
+
+
+def apply(text: str, lanes: list) -> str:
+    from router.fr_keepout import staged
+    toks = staged.net_tokens(text)
+    good, new_nets, wires = [], [], ""
+    for k, ln in enumerate(lanes):
+        tok = toks.get(ln["net"])
+        pts = ln["pts"]
+        eps = None
+        import math
+        if tok and sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:])) > 3 * (ln["w"] + ln["clr"] + 0.02):
+            eps = _trim(pts, ln["w"] + ln["clr"] + 0.02)
+        m = re.search(r'\(net ' + re.escape(tok) + r'\s*\(pins ([^)]*)\)', text) if tok else None
+        if not m or eps is None or ln["far"] not in m.group(1).split() or ln["near"] not in m.group(1).split():
+            ln["skip"] = True
+            continue
+        ln["eps"] = [pts[0], pts[-1], eps[0]]
+        ln["k"] = k
+        TOKS[str(k)] = tok
+        good.append(ln)
+    for ln in good:
+        k = ln["k"]
+        m = re.search(r'\(net ' + re.escape(toks[ln["net"]]) + r'\s*\(pins ([^)]*)\)', text)
+        pins = [p for p in m.group(1).split() if p != ln["far"]] + ["RS%dA-1" % k]
+        text = text[:m.start(1)] + " ".join(pins) + text[m.end(1):]
+        new_nets.append("RIBF_%d" % k); new_nets.append("RIBD_%d" % k)
+        add = "    (net RIBF_%d\n      (pins %s RS%dB-1)\n    )\n    (net RIBD_%d\n      (pins RS%dD-1)\n    )\n" % (k, ln["far"], k, k, k)
+        text = text.replace("    (class ", add + "    (class ", 1) if "    (class " in text else text
+        eps = ln["eps"]
+        dd = ln["w"] + ln["clr"] + 0.02
+        poly = _cut(_cut(ln["pts"], dd)[::-1], dd)[::-1]
+        wires += "    (wire (path %s %d  %s)(net RIBD_%d)(type fix))\n" % (
+            ln["layer"], int(ln["w"] * 1000), "  ".join("%s %s" % (_um(x), _um(-y)) for x, y in poly), k)
+    if not good:
+        return text
+    text = re.sub(r"(\(class\s+(?:\"[^\"]*\"|\S+)\s+)", lambda mo: mo.group(1) + " ".join(new_nets) + " ", text, count=1)
+    lib, plc = _pads_k(good)
+    text = text.replace("  (placement\n", "  (placement\n" + plc, 1)
+    text = text.replace("  (library\n", "  (library\n" + lib, 1)
+    return staged.with_wiring(text, wires)
+
+
+def _trim(pts: list, d: float):
+    """(point d along the polyline from its start, index) -> [point] ; one point list for a start trim."""
+    import math
+    left = d
+    for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+        L = math.hypot(x2 - x1, y2 - y1)
+        if L >= left:
+            f = left / L if L else 0
+            return [(x1 + (x2 - x1) * f, y1 + (y2 - y1) * f)]
+        left -= L
+    return None
+
+
+def _cut(pts: list, d: float) -> list:
+    """the polyline with its first d mm removed."""
+    import math
+    left = d
+    for n, ((x1, y1), (x2, y2)) in enumerate(zip(pts, pts[1:])):
+        L = math.hypot(x2 - x1, y2 - y1)
+        if L >= left:
+            f = left / L if L else 0
+            return [(x1 + (x2 - x1) * f, y1 + (y2 - y1) * f)] + [tuple(q) for q in pts[n + 1:]]
+        left -= L
+    return []
+
+
+def _pads_k(good: list):
+    lib, plc = "", ""
+    by_ps: dict[str, list] = {}
+    for ln in good:
+        k = ln["k"]
+        ps = "RibStand_%s_%d" % (ln["layer"][0], int(ln["w"] * 1000))
+        for tag, (x, y) in (("A", ln["eps"][0]), ("B", ln["eps"][1]), ("D", ln["eps"][2])):
+            by_ps.setdefault(ps, []).append(("RS%d%s" % (k, tag), x * 1000, -y * 1000))
+    for ps, items in by_ps.items():
+        w = int(ps.rsplit("_", 1)[1])
+        lay = "F.Cu" if ps.split("_")[1] == "F" else "B.Cu"
+        lib += "    (image %s\n      (pin %s 1 0 0)\n    )\n" % (ps, ps)
+        lib += "    (padstack %s\n      (shape (circle %s %d))\n      (attach off)\n    )\n" % (ps, lay, w)
+        plc += "    (component %s\n" % ps
+        for n, x, y in items:
+            plc += "      (place %s %.1f %.1f front 0)\n" % (n, x, y)
+        plc += "    )\n"
+    return lib, plc
+
+
+def fix_ses(ses_text: str, toks_by_k: dict) -> str:
+    """strip stand-in components; RIBD_k net blocks dropped; RIBF_k net blocks renamed to the real net."""
+    t = ribbon_standin.strip_ses(ses_text)
+    out, i = [], 0
+    n0 = t.find("(network_out")
+    if n0 < 0:
+        return t
+    head, body = t[:n0], t[n0:]
+    res, pos = "", 0
+    for m in re.finditer(r'\(net\s+"?(RIB[FD])_(\d+)"?', body):
+        pass
+    # walk net blocks by paren matching
+    out_body, pos = "", 0
+    for m in re.finditer(r'\(net\s+("?)(RIB[FD])_(\d+)\1', body):
+        if m.start() < pos:
+            continue
+        depth, j = 0, m.start()
+        while j < len(body):
+            if body[j] == "(":
+                depth += 1
+            elif body[j] == ")":
+                depth -= 1
+                if depth == 0:
+                    break
+            j += 1
+        blk = body[m.start():j + 1]
+        out_body += body[pos:m.start()]
+        if m.group(2) == "RIBF":
+            real = toks_by_k.get(m.group(3))
+            if real:
+                blk = "(net " + real + blk[m.end() - m.start():]
+                out_body += blk
+        pos = j + 1
+    out_body += body[pos:]
+    return head + out_body
