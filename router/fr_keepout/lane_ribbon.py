@@ -15,6 +15,8 @@ from eval import kicad_py
 from router.fr_keepout import ribbon_standin
 
 PY = "/usr/bin/python3"
+import os
+GAPX = float(os.environ.get("E278_GAPX", "0.02"))
 TOKS: dict = {}  # lane index -> the DSN token of its real net
 
 
@@ -50,8 +52,8 @@ def apply(text: str, lanes: list) -> str:
         pts = ln["pts"]
         eps = None
         import math
-        if tok and sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:])) > 3 * (ln["w"] + ln["clr"] + 0.02):
-            eps = _trim(pts, ln["w"] + ln["clr"] + 0.02)
+        if tok and sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:])) > 3 * (ln["w"] + ln["clr"] + GAPX):
+            eps = _trim(pts, ln["w"] + ln["clr"] + GAPX)
         m = re.search(r'\(net ' + re.escape(tok) + r'\s*\(pins ([^)]*)\)', text) if tok else None
         if not m or eps is None or ln["far"] not in m.group(1).split() or ln["near"] not in m.group(1).split():
             ln["skip"] = True
@@ -69,7 +71,7 @@ def apply(text: str, lanes: list) -> str:
         add = "    (net RIBF_%d\n      (pins %s RS%dB-1)\n    )\n    (net RIBD_%d\n      (pins RS%dD-1)\n    )\n" % (k, ln["far"], k, k, k)
         text = text.replace("    (class ", add + "    (class ", 1) if "    (class " in text else text
         eps = ln["eps"]
-        dd = ln["w"] + ln["clr"] + 0.02
+        dd = ln["w"] + ln["clr"] + GAPX
         poly = _cut(_cut(ln["pts"], dd)[::-1], dd)[::-1]
         wires += "    (wire (path %s %d  %s)(net RIBD_%d)(type fix))\n" % (
             ln["layer"], int(ln["w"] * 1000), "  ".join("%s %s" % (_um(x), _um(-y)) for x, y in poly), k)
@@ -79,6 +81,9 @@ def apply(text: str, lanes: list) -> str:
     lib, plc = _pads_k(good)
     text = text.replace("  (placement\n", "  (placement\n" + plc, 1)
     text = text.replace("  (library\n", "  (library\n" + lib, 1)
+    import os
+    if os.environ.get('E278_NOWIRES'):
+        return text
     return staged.with_wiring(text, wires)
 
 
