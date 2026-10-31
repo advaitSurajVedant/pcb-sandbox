@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E288 joined laned nets after the full pipeline, when the lanes were already gone (karabas 357 -> 2 mm by stage 04, srambo 0 kept), so its joins judged absent copper; now the lock (E291) keeps 1387 lane mm to stage 08, and this joins the lane ends there, before the cleanup, which E293 showed eats only unjoined chains",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T16:24:43",
+   "cycle": "20261031-162109-c1",
+   "by": "builder",
+   "note": "Part A: split srambo stage-08 unconnected by lane class"
+  },
+  {
+   "when": "2026-10-31T16:32:50",
+   "cycle": "20261031-162109-c1",
+   "by": "builder",
+   "note": "s1 result: 45 of 47 opens are laned nets (class 1); own finisher joins only 7 (47->40); replay gives lane 481 mm, unconnected 27: stop line hit"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
