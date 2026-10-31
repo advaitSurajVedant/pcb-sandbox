@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E192 lifted one top blocker (0 of 27); this lifts the whole named set in a window and only measures; E253 showed a named blocker is not the sole one, so the set is what to test.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T02:54:57",
+   "cycle": "20261031-025114-c1",
+   "by": "builder",
+   "note": "measure blockers of 51 wires opens, lift-all and re-lay"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
