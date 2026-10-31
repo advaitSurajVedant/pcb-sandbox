@@ -23,6 +23,18 @@
    "cycle": "20261030-184818-c1",
    "by": "builder",
    "note": "part B arm S: kept 1319->1321 (GO needs 1719); 1135 tries, 12 accepted; 1103 rejected for no own copper within 3mm; Control DRC 8->10 (new); opens 0"
+  },
+  {
+   "when": "2026-10-30T21:57:25",
+   "cycle": "20261030-215349-c1",
+   "by": "builder",
+   "note": "step 3: replace follower by lane + searched joins (arm S2)"
+  },
+  {
+   "when": "2026-10-30T22:00:58",
+   "cycle": "20261030-215349-c1",
+   "by": "builder",
+   "note": "step 3 arm S2: kept 1319->1266 (GO 1719); followers searched 65, 46 failed a hop (30 pin->run); accepted 2, opens +1 srambo; DRC drops 8"
   }
  ],
  "status": "running",
