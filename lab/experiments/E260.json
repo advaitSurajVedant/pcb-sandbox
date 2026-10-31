@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E068 joined pwm GND only with a fill on the bare starter, E231 used narrow tracks (track-width errors), v40's pour.py tries one whole-board zone per net on one layer; this lays local zones per open after the finisher, on each layer, solid or thermal, accept per open",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T03:27:08",
+   "cycle": "20261031-032245-c1",
+   "by": "builder",
+   "note": "local power fill measure"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
