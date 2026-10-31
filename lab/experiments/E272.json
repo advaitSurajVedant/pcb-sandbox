@@ -1,0 +1,47 @@
+{
+ "id": "E272",
+ "title": "Learn where a bundle leaves its pin row: predict the designer's exit side and layer at each bundle end from pads and ratsnest",
+ "directive": "D014",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "The designer's choice of exit side and layer at each bundle end follows from the pin row, the neighbouring pads and where the bundle goes; a small model learned from the designers' boards predicts it better than the plain geometric rule E271 uses (perpendicular, toward the other end, pad layer), so E271's stubs leave where the designer's do and part less at the pins.",
+ "change": "Offline only, no routing. Labels: for each bundle end (adjacent pads, bundle found from pads and ratsnest) on the designers' boards in the training corpus (about 379 boards with bundles, D009 data), the side the designer's wires leave the row (4 sides relative to the row) and whether the first 3 mm stays on the pad layer or goes through a via; weight = wires in the bundle. Features from pads, ratsnest and nearby pads/keep-outs only, never designer copper. Model: gradient-boosted trees (already in pyproject) or a small net; split by board.",
+ "check": "Held-out boards never trained on (dev-v2 bundle boards scored separately): agreement with the designer on side+layer, weighted by wires, model vs baseline (E271's geometric rule). GO: model >= baseline + 10 points AND >= 75% on held-out; then step 2 feeds its exits into E271 as an arm. If the baseline already reaches >= 85%, stop: the rule suffices and E271 keeps it. Model card required (lab.py exp card).",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E145 learned which nets hold one layer (whole-net layer call, used as a hard hold and lost opens); E224 learned who yields at a crossing. This predicts only the exit at each bundle end (side and first-3-mm layer), the part E270 named (FANOUT largest when the board holds only bundles), and is judged against the plain rule on held-out boards before any routing.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T05:36:07",
+ "by": "lead",
+ "cycle": "20261031-053308-c1",
+ "similar": [
+  {
+   "id": "E212",
+   "score": 0.47
+  },
+  {
+   "id": "E271",
+   "score": 0.46
+  },
+  {
+   "id": "E063",
+   "score": 0.41
+  }
+ ],
+ "tasks": [],
+ "target": "FANOUT on karabas-nano, srambo, Control board, Aleste: 3745 of 8433 diverged mm part within 3 mm of the pad with only bundles on the board (E270 ALONE), 2151 of 5833 on v40 e14-c2; fan-out vias next to pin rows ours 68 vs designers 32",
+ "history": [
+  {
+   "when": "2026-10-31T05:36:07",
+   "by": "lead",
+   "cycle": "20261031-053308-c1",
+   "what": "created"
+  }
+ ]
+}
