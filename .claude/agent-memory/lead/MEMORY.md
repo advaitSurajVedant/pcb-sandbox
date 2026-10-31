@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Stand-in start works (E276 66/66) but straight ribbons laid 6/33, pads block → search fixed copper around pads; E277 under-pass](plan_straight_ribbon_blocked_by_pads_standin_works.md) — 10-31
 - [FR ignores fixed partial ribbon while the pad stays a start (E274 s2 10/10 dangling, b -14%) → E276 stand-in pad at ribbon end](plan_fr_ignores_fixed_copper_start_at_pad.md) — 10-31
 - [Fixed ribbon stripped by our own legalize (E274 s1 28/63) + aimed along row normal → spec aim point + per-stage survival; re-test once](plan_fixed_copper_stripped_by_own_legalize.md) — 10-31
 - [Rank diagnose classes by ours minus designer (E273 s1 Aleste; d2 a3 bundle weave +650 > b +347, pads -651) → spec ours/designer/excess table](plan_rank_classes_by_gap_vs_designer.md) — 10-31

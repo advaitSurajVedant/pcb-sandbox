@@ -1,0 +1,47 @@
+{
+ "id": "E277",
+ "title": "Bundle under-pass: where two bundles must cross, one goes under as a group through a pair of via rows, laid before Freerouting",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Buses weave through each other because Freerouting crosses them one wire at a time on the same layer; if each forced crossing is planned before routing (one bundle drops to the other layer through a via row, runs under, comes back through a second row) and that under-pass is fixed copper Freerouting must connect to (E276's stand-in pads), the a3 excess on karabas-nano halves without new opens",
+ "change": "router/fr_keepout behind a new flag --underpass: (1) find bundle pairs whose pin-to-pin chords cross (same layer side); (2) pick the bundle that goes under (fewer wires; tie: shorter under-run); (3) lay two via rows at wire pitch on both sides of the crossing plus the under-run on the other layer, searched around pads, not straight; (4) in the DSN split each under-pass net in two halves with one-pad stand-ins at the via rows (reuse ribbon_standin.py), restore the real net on import",
+ "check": "Part A first (no code): on the plain bundle-only Freerouting result for karabas-nano, srambo, Control board, list each a3 stretch by bundle pair and whether the pair's chords cross; if under half of a3 mm is at crossing pairs, stop and report. Then flag on vs off, same seed and budget as E276: under-passes laid / surviving final; a3 mm per board (scripts/e273_d2.py); kept side by side vs the designers' 2844 mm; vias in rows; open bundle nets; DRC. GO: karabas-nano a3 601 -> 300 mm or less, kept not lower, 0 open bundle nets, DRC not above off. Stop: a3 falls under 25% or a bundle net opens after 2 steps",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E142/E080 held whole nets to one layer and left connections open; E221/E224 judged single wires crossing a bundle; E258/E261 pre-laid whole bundles and lost them. This lays only the short under-pass at a planned crossing, as a group with via rows, and makes it the nets' only start (E276's stand-in that survived 66/66)",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T06:52:28",
+ "by": "lead",
+ "cycle": "20261031-065030-c1",
+ "similar": [
+  {
+   "id": "E258",
+   "score": 0.38
+  },
+  {
+   "id": "E209",
+   "score": 0.36
+  },
+  {
+   "id": "E261",
+   "score": 0.36
+  }
+ ],
+ "tasks": [],
+ "target": "bundles (8.5) a3 on karabas-nano, srambo: on the bundle-only board another bundle's wire runs between a bundle's two wires for 890 mm vs the designers' 240 (karabas-nano 601 vs 149, srambo 30 vs 0); our vias in rows 171 of 1246 vs the designers' 394 of 1453",
+ "history": [
+  {
+   "when": "2026-10-31T06:52:28",
+   "by": "lead",
+   "cycle": "20261031-065030-c1",
+   "what": "created"
+  }
+ ]
+}
