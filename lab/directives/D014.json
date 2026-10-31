@@ -39,7 +39,8 @@
   "E254",
   "E255",
   "E256",
-  "E257"
+  "E257",
+  "E258"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -397,6 +398,12 @@
    "by": "lead",
    "cycle": "20261030-184111-c1",
    "what": "read: E256 laid the side-by-side groups first as wide ribbons: alone on 5 empty boards they kept only 110 mm of the designers' 2518 (our router keeps 1319), because the ribbon search drops a whole group when one wire has no path. Next (E257): lay each group as one legal path plus copies of it shift…"
+  },
+  {
+   "when": "2026-10-31T02:24:25",
+   "by": "lead",
+   "cycle": "20261031-022135-c1",
+   "what": "experiment E258: Wide stand-in per bundle: Freerouting routes one wide net per bundle with the whole board, then it is split into its wires and a row of vias"
   }
  ]
 }

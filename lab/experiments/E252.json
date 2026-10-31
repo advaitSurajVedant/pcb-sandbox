@@ -31,13 +31,13 @@
    "note": "own-finisher-v1 registered: hook _own_finish after v40 behind PCB_OWN_FINISHER; PSLab hook check 21->8 opens, clean board untouched; tests pass"
   }
  ],
- "status": "scoring",
+ "status": "done",
  "versions": [
   "own-finisher-v1"
  ],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "gain",
+ "result": "dev-v2-rs2 run 1 (own-finisher@v1-e14-c1): clean 46 vs v40 46/46, 0 lost 0 gained; T0/T1 0; mean T2 .9951 vs .9938/.9928; opens 280 -> 128 (free 62->21, via 136->43, wires 69->51, walled 13->13); finisher ran (own_finisher lines in 17 err logs); runtime 26756 s vs 27880 s. One run only: 2 confirm runs needed before any champion change.",
+ "lesson": "Own two-layer search finisher joins 152 of 280 opens (target 180 met), clean boards unchanged at 46, so its gain is in open connections not clean count; walled untouched at 13.",
  "created": "2026-10-30T16:37:55",
  "by": "lead",
  "cycle": "20261030-163611-c1",
@@ -69,6 +69,117 @@
    "by": "builder",
    "cycle": "20261030-172105-c1",
    "what": "version own-finisher-v1 registered"
+  },
+  {
+   "when": "2026-10-31T02:41:56",
+   "by": "referee",
+   "cycle": "20261031-022135-c1",
+   "what": "verdict gain: dev-v2-rs2 run 1 (own-finisher@v1-e14-c1): clean 46 vs v40 46/46, 0 lost 0 gained; T0/T1 0; mean T2 .9951 vs .9938/.9928; opens 280 -> 128 (free 62->21, via 136->43, wires 69->51, walled 13->13); finisher ran (own_finisher lines in 17 err logs); runtime 26756 s vs 27880 s. One run onl…"
   }
- ]
+ ],
+ "ended": "2026-10-31T02:41:56",
+ "diagnosis": {
+  "run": "own-finisher@v1-e14-c1",
+  "suite": "dev-v2-rs2",
+  "totals": {
+   "free": 21,
+   "via": 43,
+   "wires": 51,
+   "walled": 13
+  },
+  "opens": 128,
+  "unclean": 10,
+  "boards": {
+   "pcbench__Aleste-520EX_aleste": {
+    "opens": 32,
+    "classes": {
+     "free": 2,
+     "via": 24,
+     "wires": 6,
+     "walled": 0
+    }
+   },
+   "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield": {
+    "opens": 18,
+    "classes": {
+     "free": 7,
+     "via": 0,
+     "wires": 3,
+     "walled": 8
+    }
+   },
+   "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator": {
+    "opens": 21,
+    "classes": {
+     "free": 5,
+     "via": 0,
+     "wires": 16,
+     "walled": 0
+    }
+   },
+   "pcbench__karabas-nano_karabas-nano-revB": {
+    "opens": 10,
+    "classes": {
+     "free": 0,
+     "via": 1,
+     "wires": 9,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_120-channel-test-board": {
+    "opens": 15,
+    "classes": {
+     "free": 2,
+     "via": 10,
+     "wires": 3,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_BalthazarKeyboard3-keycaps": {
+    "opens": 5,
+    "classes": {
+     "free": 1,
+     "via": 3,
+     "wires": 0,
+     "walled": 1
+    }
+   },
+   "pcbench__kitspace_PSLab": {
+    "opens": 20,
+    "classes": {
+     "free": 4,
+     "via": 5,
+     "wires": 11,
+     "walled": 0
+    }
+   },
+   "pcbench__nunchuk_rf_hw_NunchukRF_V3": {
+    "opens": 2,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 2,
+     "walled": 0
+    }
+   },
+   "pcbench__ponchoeduciaaiot_ponchoeduciaaiot": {
+    "opens": 1,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 1,
+     "walled": 0
+    }
+   },
+   "pcbench__pwm-2420-lus_pwm-2420-lus": {
+    "opens": 4,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 0,
+     "walled": 4
+    }
+   }
+  }
+ }
 }
