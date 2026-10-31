@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Per-open fix matched opens by DRC position → 7/21 never tried (E260 s1 P8000/PSLab) → spec net + pad match, tried/untried count](plan_match_opens_by_net_pad_not_drc_position.md) — 10-31
 - [Coverage sets the ceiling: E258 stand-ins +49 mm on covered bundles but ~420/2518 designer mm covered → static coverage table + stop line first (E261)](plan_coverage_ceiling_before_bar.md) — 10-31
 - [Walled opens = power pins (12/13 after finisher; pwm/poncho GND only); blocker-set lift 0/51 (E259) → local zone per open (E260)](plan_walled_are_power_pins_local_zone.md) — 10-31
 - [Total kept-mm stop line hid changed bundles at 0.0 (E258 s1; pad-less nets dropped on save; fixed 284→409 of 422) → per-bundle split before stop](plan_stop_line_check_per_bundle_on_changed_bundles.md) — 10-31
