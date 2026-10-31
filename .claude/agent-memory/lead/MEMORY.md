@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [NO-GO on a simplified part (E257 s2 "searched join" built as straight ≤3 mm, 1319→1321) → don't stop; next step builds that part (pcb-x7xv)](plan_join_spec_simplified_check_impl_before_stop.md) — 10-30
 - [Own laying < v40 even ALONE on empty board (E256 110 vs 1319 mm; E213 19%) → copy one legal path at pitch + ceiling part A (E257)](plan_own_laying_loses_alone_copy_legal_path.md) — 10-30
 - [New counter: check totals + zero boards before its rule (E255 35808→9213 mm, P8000 0) → counter fix = part A of E256 s1; exp new --hypothesis](plan_new_counter_check_totals_before_rule.md) — 10-30
 - [Bundle score counts a bus once per chip pair (Aleste MA0-6 x15: 14537 vs 6023 mm once); E254 stopped 24/170 → count once, opens vs routed first](plan_bundle_score_counts_bus_per_chip_pair.md) — 10-30
