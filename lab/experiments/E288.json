@@ -1,0 +1,47 @@
+{
+ "id": "E288",
+ "title": "Lanes then finisher: join the laned nets left open after the full-board route and count whether their lane length comes back",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Laned bundles lose length because their nets are left open, not because the lanes sit apart: if the lane copper is still on the board, joining its ends to the pins with the own-search finisher brings the length back while the weave stays near 0",
+ "change": "scripts/ only, no new Freerouting run in step 1: run own-finisher v1 (the confirmed E252 stage) on the existing E284 routed boards runs/builder/e284/full/{karabas,srambo}/{off,all,gated}/; count kept mm with scripts/e284_sum_full.py (once per wire, same bundles, one denominator), unconnected, DRC, weave; for each open laned net, lane copper mm laid vs still present before the finisher",
+ "check": "Same stages both arms (off+finisher vs lanes+finisher). Step 1 stop line: the finisher joins fewer than half of the added laned open nets (karabas gated < 6 of 12, srambo all < 3 of 5), or less than half of the laid lane copper of those open nets is still on the board -> stop: lanes lose length beyond the opens. Else step 2: 2 more full runs of off and gated on karabas-nano (v40 spread 665-988 mm) and srambo, each + finisher; GO = gated+finisher kept mm >= off+finisher on both boards (karabas by mean of 3) with unconnected <= off+finisher and 0 new DRC; step 3 a version for the Referee",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E284 never ran the finisher on the lane arms (dropped on the guess that it cannot win back length); its split shows the loss sits in laned nets left open (+8/+12 on karabas-nano), so joining them may restore whole lane lengths. E252's finisher was only run on plain v40 boards",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T12:06:19",
+ "by": "lead",
+ "cycle": "20261031-120430-c1",
+ "similar": [
+  {
+   "id": "E284",
+   "score": 0.47
+  },
+  {
+   "id": "E279",
+   "score": 0.37
+  },
+  {
+   "id": "E238",
+   "score": 0.27
+  }
+ ],
+ "tasks": [],
+ "target": "bundles (8.5) a3 weave on karabas-nano, srambo: full-board lanes cut karabas-nano weave 45->0 but laned bundles lost 260-312 mm kept (1049->789 all, 671->359 gated) with +8/+12 laned nets open; srambo laned -80 mm (867->787) with +5 open; unlaned bundles -1..-40 mm",
+ "history": [
+  {
+   "when": "2026-10-31T12:06:19",
+   "by": "lead",
+   "cycle": "20261031-120430-c1",
+   "what": "created"
+  }
+ ]
+}

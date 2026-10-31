@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Dropped a finisher step as "can't win back length", split showed loss = open laned nets (E284→E288) → check how the metric counts the failure first](plan_check_what_counter_counts_before_dropping_step.md) — 10-31
 - [Proxy moved, target didn't (E284 full karabas weave 45->0, kept 1157->805) → judge kept mm + noise; "between" step names the part, not a finisher](plan_proxy_moved_target_did_not.md) — 10-31
 - [Own-run labels sparse (E285 4/296; E164 0-8/board; E287 s1 small boards 0) → density + validity on 6 boards IN THE FAILURE SIZE BAND](plan_own_run_labels_density_first.md) — 10-31
 - [Never run builder scripts for usage: e285_launch.py --help launched the 8-worker job; bd --notes replaces → --append-notes](plan_never_run_builder_scripts_for_help.md) — 10-31
