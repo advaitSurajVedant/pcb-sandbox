@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T05:54:56",
+   "cycle": "20261031-054944-c1",
+   "by": "builder",
+   "note": "measure spread classes"
+  },
+  {
+   "when": "2026-10-31T05:55:59",
+   "cycle": "20261031-054944-c1",
+   "by": "builder",
+   "note": "largest class (a) obstacle between wires: alone 6475/9641 mm, v40 4955/6435; (b) pitch 1571; not reconciled with 3008 (wider spread def)"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
