@@ -43,11 +43,11 @@
    "note": "s5: srambo A pass (unconn 1 vs 0, DRC 96=96, 14 shorts mostly FR own); B: span weave srambo 8->25, karabas 104->12; kept mm srambo 797->644, karabas 866->944; karabas unconn 3. GO not met. runs/builder/e279/s5.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The lanes work where Freerouting weaves a bus and hurt where it does not; the part that fails is laying every lane. Bundle-only boards, same seed, retry round on in both: karabas-nano weave inside the ribbon span 104 -> 12 mm (-88%), on the legs 497 -> 353 mm, kept side by side 866 -> 944 mm, 3 vs 0 unconnected (retry skipped for time); srambo, which Freerouting alone already keeps together (8 mm…",
  "created": "2026-10-31T07:58:42",
  "by": "lead",
  "cycle": "20261031-075752-c1",
@@ -79,6 +79,13 @@
    "by": "lead",
    "cycle": "20261031-082822-c1",
    "what": "budget +2: Step 2 was logged twice (start and end), so 3/3 counts 2 real steps. The gate passed (4 of 68 joins open) but the finished srambo board has 49 missing connections with lanes on vs 0 off (cleanup deleted 520 wire pieces); that must be found and fixed (step 3) before the on/off weave test…"
+  },
+  {
+   "when": "2026-10-31T10:25:32",
+   "by": "lead",
+   "cycle": "20261031-102353-c1",
+   "what": "stopped: The lanes work where Freerouting weaves a bus and hurt where it does not; the part that fails is laying every lane. Bundle-only boards, same seed, retry round on in both: karabas-nano weave inside the ribbon span 104 -> 12 mm (-88%), on the legs 497 -> 353 mm, kept side by side 866 -> 944…"
   }
- ]
+ ],
+ "ended": "2026-10-31T10:25:32"
 }
