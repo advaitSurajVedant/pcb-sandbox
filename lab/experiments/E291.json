@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E289 tested a lock that did not hold (0.4% kept); this carries only the fix of that lock, found by splitting legalize's violations first, with its own stop line",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T15:53:13",
+   "cycle": "20261031-154536-c1",
+   "by": "builder",
+   "note": "Part A: on srambo import, fr+lane clashes are 496 of 570 violations (already resolved against the Freerouting wire by the lock); lane copper is removed by track_dangling (54, 363 mm, not locked) and the pass 2-3 cascade, plus 30 lane-vs-pad. Part B: locked lanes are never deleted as dangling (legal…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

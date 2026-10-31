@@ -65,6 +65,8 @@ def offenders(report: dict, routed: set[str], order: dict[str, int] | None = Non
         hit = [it["uuid"] for it in v.get("items") or [] if it.get("uuid") in routed]
         if locked and v.get("type") not in ("track_dangling", "via_dangling"):
             hit = [u for u in hit if u not in locked] or hit  # E289: the lane wins; only lane-vs-lane/input removes lane
+        elif locked:  # E291: a locked lane is never deleted as dangling (its Freerouting stub may be gone)
+            hit = [u for u in hit if u not in locked]
         if seg and len(hit) > 1 and v.get("type") in ("clearance", "tracks_crossing", "hole_clearance"):
             hit = [max(hit, key=lambda u: order.get(u, -1))]
         out.update(hit)
