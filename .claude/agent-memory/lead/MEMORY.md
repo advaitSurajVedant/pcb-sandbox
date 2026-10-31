@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [New counter: check totals + zero boards before its rule (E255 35808→9213 mm, P8000 0) → counter fix = part A of E256 s1; exp new --hypothesis](plan_new_counter_check_totals_before_rule.md) — 10-30
 - [Bundle score counts a bus once per chip pair (Aleste MA0-6 x15: 14537 vs 6023 mm once); E254 stopped 24/170 → count once, opens vs routed first](plan_bundle_score_counts_bus_per_chip_pair.md) — 10-30
 - [Bundle gap 75% Aleste (13920/18518 mm), P8000 not top 12 → rank boards by mm lost before core exp; E254 ribbon finisher](plan_bundle_gap_one_board_aim_there.md) — 10-30
 - [Bundle score on arm's own input (graft copper in it) undercounts: E253 H 297 vs 2016 mm plain → input = plain unrouted board](plan_bundle_measure_plain_input.md) — 10-30
