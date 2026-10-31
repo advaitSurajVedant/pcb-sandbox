@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E291 locked lanes in our legalize after the import; this checks and fixes what Freerouting is given, so it never draws across them in the first place. No past experiment checked the lanes in the .dsn or a toy .dsn",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T16:39:17",
+   "cycle": "20261031-163403-c1",
+   "by": "builder",
+   "note": "Part A: check lanes in dsn per pass, ses crossings, toy"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
