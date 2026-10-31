@@ -17,6 +17,18 @@
    "cycle": "20261031-163403-c1",
    "by": "builder",
    "note": "Part A: check lanes in dsn per pass, ses crossings, toy"
+  },
+  {
+   "when": "2026-10-31T16:46:12",
+   "cycle": "20261031-164138-c1",
+   "by": "builder",
+   "note": "step 2: toy FR test, cap lane offset, srambo run"
+  },
+  {
+   "when": "2026-10-31T16:51:28",
+   "cycle": "20261031-164138-c1",
+   "by": "builder",
+   "note": "step2 result: toy: FR avoids fix+protect wires and joins at own wire's free end (4/4). 16 of 17 present-but-unconnected lanes are crossed by no other-net wire in any pass, so crossing is not the cause. Cap offset (E295_CAP) + test pass; srambo run NOT run (bg runs blocked, gpu slot held); router/e2…"
   }
  ],
  "status": "running",
