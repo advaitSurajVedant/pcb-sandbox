@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E120 learned which legal path to pick for one connection (picks rarely differed, 2%); E158 tested planner order before routing; E243/E247 measured ALONE vs SEQUENCE for our own bundle laying, not for the finisher. This learns the order of the finisher's tries across opens from our own finisher runs, labelled by alone-closure and crossings on the real board",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T10:03:54",
+   "cycle": "20261031-095207-c1",
+   "by": "builder",
+   "note": "ALONE vs SEQ: closed 61 vs 51 over 3 boards (gap 11, untried 0): passes stop line narrowly; 9 of 11 on 120-channel (parallel nets with mutual crossings), Aleste/PSLab gap 1 each. Informational; runs/builder/e282/s1.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
