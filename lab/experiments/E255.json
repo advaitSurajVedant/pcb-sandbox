@@ -1,0 +1,47 @@
+{
+ "id": "E255",
+ "title": "Why our routed bus wires don't stay together: per bundle wire, split the lost side-by-side length into other layer, same layer but apart, and open, counting ea…",
+ "directive": "D014",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Our routed bundle wires lose side-by-side length mostly because neighbouring wires of a bundle end up on different layers (a layer plan before the route would fix it), not because they take different paths on one layer (an order or corridor plan would) or stay open (a finisher would). Counting each wire once also changes which boards and bundles hold the loss.",
+ "change": "Measurement only, scripts/ (no router change): for v40 e14-c2 on all 56 dev-v2 boards, take the autopsy bundles (adjacent pins at both ends), count each wire once (in its longest bundle), and split every wire's designer side-by-side length that we do not keep into: L = we route it but its bundle neighbour runs on the other layer there; A = same layer but apart (another net's wire between them, or more than one pitch apart); O = the wire or its neighbour is open. Rank boards and bundles by the once-counted loss.",
+ "check": "Table per board and the top 15 bundles by once-counted loss, with L/A/O shares in mm, plus the once-counted bundle score against the current 0.483. Rule set now: L at least 50% of the once-counted loss -> next core experiment is a bundle layer plan before the route (each bundle's nets kept to one layer per stretch, no copper laid); A at least 50% -> a corridor/order plan; O at least 50% -> finisher; else the two largest name it.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E198 counted side-by-side groups on karabas rows only; none split the loss into layer, path and open, nor counted a daisy-chained bus once. E254 found Aleste's loss is in routed wires (24 of 170 opens in a bundle).",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-30T18:23:25",
+ "by": "lead",
+ "cycle": "20261030-182053-c1",
+ "similar": [
+  {
+   "id": "E212",
+   "score": 0.44
+  },
+  {
+   "id": "E209",
+   "score": 0.42
+  },
+  {
+   "id": "E211",
+   "score": 0.41
+  }
+ ],
+ "tasks": [],
+ "target": "bundles on Aleste, 120-channel, PSLab, karabas: bundle score 0.483 (we keep 17288 of the designers' 35808 mm); Aleste loss 14537 mm counted per bundle is 6023 mm once per net set (RAM bus MA0-6 sits in 15 bundles); vias in rows 171 vs designers' 394 (v40 e14-c2)",
+ "history": [
+  {
+   "when": "2026-10-30T18:23:25",
+   "by": "lead",
+   "cycle": "20261030-182053-c1",
+   "what": "created"
+  }
+ ]
+}
