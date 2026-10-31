@@ -37,11 +37,11 @@
    "note": "srambo --lane-keep (informational): STOP LINE HIT on srambo. Lane mm laid 1532 -> import 1428 -> legalize 35 -> reroute 5.9 -> final 5.9 (0.4%); unconnected 8 (>3), DRC 96, shorts 0 final (legalize pass1 330 shorts, 710 errors, 601 deleted). Legalize still removes it: 540 mm clash (GND, /RD5, /RAM_…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Our own legalize step is the part that fails, not the lanes or Freerouting: with lanes kept fixed (--lane-keep) on srambo, lane copper laid 1532 mm, 1428 after Freerouting's import, 35 after legalize, 5.9 on the final board (0.4%); unconnected 8 (limit 3), DRC 96. Legalize's first pass saw 330 shorts and deleted 601 items: 540 mm of lane copper for clashes (GND, /RD5, /RAM_A11) and 834 mm left da…",
  "created": "2026-10-31T12:15:33",
  "by": "lead",
  "cycle": "20261031-121245-c1",
@@ -73,6 +73,13 @@
    "by": "lead",
    "cycle": "20261031-121937-c1",
    "what": "budget +2: the start note used a step; part A showed the loss happens at three places (cut back before Freerouting: srambo 655 of 1532 mm; clash with other nets' wires; dangling after a clash), so part B needs a build+srambo step and a karabas read step before the GO runs"
+  },
+  {
+   "when": "2026-10-31T15:49:05",
+   "by": "lead",
+   "cycle": "20261031-154536-c1",
+   "what": "stopped: Our own legalize step is the part that fails, not the lanes or Freerouting: with lanes kept fixed (--lane-keep) on srambo, lane copper laid 1532 mm, 1428 after Freerouting's import, 35 after legalize, 5.9 on the final board (0.4%); unconnected 8 (limit 3), DRC 96. Legalize's first pass saw…"
   }
- ]
+ ],
+ "ended": "2026-10-31T15:49:05"
 }

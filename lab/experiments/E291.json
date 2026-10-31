@@ -1,0 +1,47 @@
+{
+ "id": "E291",
+ "title": "Lane lock that holds: find which items legalize's first pass names in its 330 shorts on srambo with lanes kept fixed, and fix the largest at its source so the…",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Lane copper is lost to a fault in our own legalize and overlay, not to the board: if legalize deletes the other item (never a locked lane) and only lanes Freerouting had fixed are put back, at least half of the laid lane copper reaches srambo's final board with no more opens",
+ "change": "Part A (scripts/, minutes, no routing): from runs/builder/e289/full/srambo/all (E289 step 3, --lane-keep) split legalize pass-1 violations by the two items each names: lane vs Freerouting wire, lane vs pad, lane vs lane, Freerouting wire vs wire; for each lane item, was it in Freerouting's input as a fixed wire or only overlaid after import; count and mm per class. Read router/fr_keepout legalize.offenders for the 'or hit' fallback. Part B (router/fr_keepout/, under --lane-keep): fix the largest class at its source: overlay only lanes Freerouting had fixed; a lane that clashes a pad or another lane is trimmed when laid, before Freerouting, and counted as lost; legalize never deletes a locked lane, it deletes the other item. Rerun srambo with the E289 step 3 command.",
+ "check": "Step 1 stop line (srambo): final lane mm < 766 (half of the 1532 mm laid in E289 step 3, one denominator; mm trimmed at lay time count as lost), or unconnected > 3, or shorts > 0 -> stop; the lesson names the class that still removes lanes. Step 2: karabas-nano gated lanes, same line (half of its laid lane mm, unconnected <= 22), and launch 2 more runs of off and lanes on both boards. GO (step 3) = lanes kept side-by-side mm (once per wire, scripts/e284_sum_full.py, same bundles, one denominator) >= off by mean of 3 on both boards, unconnected <= off, 0 new DRC, 0 shorts; step 4 a version for the Referee.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E289 tested a lock that did not hold (0.4% kept); this carries only the fix of that lock, found by splitting legalize's violations first, with its own stop line",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T15:49:24",
+ "by": "lead",
+ "cycle": "20261031-154536-c1",
+ "similar": [
+  {
+   "id": "E289",
+   "score": 0.54
+  },
+  {
+   "id": "E279",
+   "score": 0.52
+  },
+  {
+   "id": "E238",
+   "score": 0.44
+  }
+ ],
+ "tasks": [],
+ "target": "bundles (8.5) a3 weave on srambo, karabas-nano: with lanes kept fixed, srambo lane copper 1532 mm laid, 1428 after import, 35 after legalize, 5.9 final; legalize pass 1: 330 shorts, 601 items deleted (540 mm lane clash with GND, /RD5, /RAM_A11; 834 mm dangling); karabas-nano weave 45->0 with lanes, but 2 of 357 mm reach the final board",
+ "history": [
+  {
+   "when": "2026-10-31T15:49:24",
+   "by": "lead",
+   "cycle": "20261031-154536-c1",
+   "what": "created"
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "id": "E292",
+ "title": "Placement spread: does placement move the routed result enough to learn from? Route 16 different placements of 8 unclean place-v2 boards and measure the spread…",
+ "directive": "D006",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Before any placement model, the data must show room: if different legal placements of the same board end with clearly different open connections (best at least 3 fewer than the placement champion's on half the boards) and plain wire length or crowding does not already rank them, a learned routability score has a target; else placement learning is closed",
+ "change": "One committed job router/e292_launch.py under tools/gpu-run: on 8 place-v2 boards that joint-search-v5 (e12) leaves unclean, in the size band where Router v40 finishes in under 10 min, make 16 placements each with the champion's own placer (its settings x 4 seeds, plus 4 with stronger moves: part swaps and turns), and the designer's placement where the suite keeps it; for each: P0 legality, HPWL, a RUDY crowding estimate (peak and overflow), then Router v40 at its time plan: open connections, cause split (tools/autopsy.py), DRC, routed board stored. Step 2 reads it.",
+ "check": "Per board: spread = max minus min opens over legal placements, best vs e12's kept, clean count; median per-board Spearman of HPWL and of RUDY overflow with opens. Room to learn = on >= 4 of 8 boards the best placement has >= 3 fewer opens than e12's kept, and the best plain proxy's median Spearman < 0.6 -> next a learning experiment on these labels (scaled to all place-v2 boards). Room but proxy >= 0.6 -> next a placement experiment that screens many placements by the proxy (no model). Spread < 3 on >= 5 of 8 boards -> placement learning closed, lesson to D006.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E290 found the data missing (135 stored placements, no routed boards); this makes the data: many different placements per board, each routed and labelled with causes, no model",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T15:49:35",
+ "by": "lead",
+ "cycle": "20261031-154536-c1",
+ "similar": [
+  {
+   "id": "E290",
+   "score": 0.43
+  },
+  {
+   "id": "E027",
+   "score": 0.35
+  },
+  {
+   "id": "E072",
+   "score": 0.32
+  }
+ ],
+ "tasks": [],
+ "target": "wires, walled and via on place-v2: 16 of 35 boards not clean after joint-search-v5 (e12); it routes only 1 to 4 placements per board, so whether placement moves their open connections is unmeasured (E290)",
+ "history": [
+  {
+   "when": "2026-10-31T15:49:35",
+   "by": "lead",
+   "cycle": "20261031-154536-c1",
+   "what": "created"
+  }
+ ]
+}
