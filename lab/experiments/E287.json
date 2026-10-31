@@ -1,0 +1,60 @@
+{
+ "id": "E287",
+ "title": "Hard-set predictor from our own Freerouting runs on 200+ designers' boards: label which connections end blocked by other nets' wires, learn it before routing",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "Which connections end wire-blocked depends on pre-route geometry (crossing count, length, pin density, bundle membership, layer count); with own-run labels from 200+ boards a model ranks them better than the plain crossing count, which beat E141's model on 18 boards",
+ "change": "scripts/: (1) labeller: plain-board Freerouting run (v40 stage-1 settings, frozen) on designers' boards that are not dev-v2 or test (board list as scripts/e285_pick.py), then autopsy cause per open connection: wires = positive; (2) per-connection pre-route features; (3) plain baselines: crossing count, length; (4) small gradient-boosted model, board-fold held out. router/ use only if E286 shows headroom",
+ "check": "Step 1 (data, offline, informational): labeller on 6 designers' boards outside dev-v2: per board run time, connections, opens, wires-blocked opens. STOP if wires-blocked opens are under 1 per board on average or under 1 board in 3 has one (labels too sparse, as E285). Also label validity: on P8000, PSLab, karabas-nano, share of c3's wire-blocked connections that the FR-only run also marks wire-blocked; STOP if under 40%. Step 2: label job on >= 200 boards (gpu-run, after E286 ends), only if E286 says headroom (hard set first cuts opens >= 30% on 2 of 3); if E286 says no headroom, STOP. Step 3: train; GO if held-out (board folds) top-10-per-board recall of wire-blocked connections beats the crossing count by >= 10 points, else STOP with the card",
+ "budget": 4,
+ "why_budget": "3 steps plus the builder's start note",
+ "why_new": "E141 predicted blocker nets on 18 boards from a few runs each and lost to the crossing count; this predicts the victims (connections that end wire-blocked) from own Freerouting runs on 200+ boards, checks label density and validity before any training, and is gated on E286's oracle test that routing them first helps",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-31T11:37:32",
+   "cycle": "20261031-113402-c1",
+   "by": "builder",
+   "note": "build labeller, dry run on 6 boards"
+  },
+  {
+   "when": "2026-10-31T11:40:16",
+   "cycle": "20261031-113402-c1",
+   "by": "builder",
+   "note": "STOP (informational): 6 boards, 0 wires-blocked opens (opens: 0,1,0,2,0,19, all free); run 7-22s; c3 validity not checkable (no snapshots). Stop line met, labels too sparse."
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T11:35:50",
+ "by": "lead",
+ "cycle": "20261031-113402-c1",
+ "similar": [
+  {
+   "id": "E162",
+   "score": 0.48
+  },
+  {
+   "id": "E164",
+   "score": 0.47
+  },
+  {
+   "id": "E141",
+   "score": 0.46
+  }
+ ],
+ "tasks": [],
+ "target": "wires on P8000, PSLab, karabas-nano: 47 of 115 opens after own-finisher v1 are blocked by other nets' wires (P8000 15, PSLab 9, karabas-nano 9)",
+ "history": [
+  {
+   "when": "2026-10-31T11:35:50",
+   "by": "lead",
+   "cycle": "20261031-113402-c1",
+   "what": "created"
+  }
+ ]
+}
