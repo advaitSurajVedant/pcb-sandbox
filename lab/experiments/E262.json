@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T04:18:14",
+   "cycle": "20261031-041415-c1",
+   "by": "builder",
+   "note": "measure per-open outcome of own-finisher v1"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
