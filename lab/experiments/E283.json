@@ -1,0 +1,47 @@
+{
+ "id": "E283",
+ "title": "Bundle ranker for the laned-ribbon core: a keep model learned from designers' boards ranks which bundles the core lays as ribbons, against laying all and a len…",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "The ribbon core loses opens for each bundle it lays (E279: 6 vs 0 on srambo), so laying only the bundles designers really keep side by side should keep most of the bundle score at fewer lost opens; a keep model (E212's, retrained without dev boards) ranks them better than the plain rule (every finder bundle) and a length rule (length x wires)",
+ "change": "scripts/ + router/core/keepcalls.py: (1) retrain E212's keep model on the designers' boards with every dev-v2 board name excluded; per dev-v2 bundle predict the designer's kept share; (2) a ranked-ribbon flag in the core (off by default): lay as ribbons only the top-ranked bundles, the rest go to Freerouting as plain nets",
+ "check": "Step 1 (offline, informational): on dev-v2 boards with bundles (none in training), per bundle predicted vs the designer's actual kept share (autopsy.py bundles, counted once per wire): Spearman, and top-half coverage = designer side-by-side mm in the bundles ranked in the top half / all designer side-by-side mm (same 165-bundle denominator), for the model, the plain rule (finder order) and the length rule. STOP if the model's top-half coverage is not at least 0.10 above the better rule. Step 2: in use with the ribbon core on srambo, karabas-nano, P8000: arms ranked-top-half vs lay-all vs length-rule, same pipeline and rounds: GO if the ranked arm's bundle score (once-counted, same denominator) is at least the lay-all arm's minus 0.02 with at least 3 fewer opens, or 0.05 above it with no m…",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E212 learned the same keep share but used its calls inside the old rigid trunk core (E209), where it laid 54 of 87 wires vs 60 without; it never checked whether its ranking covers more designer length than a simple rule. This ranks bundles for the laned-ribbon core with stand-in starts (E278/E279), checks coverage against a length rule first on the dev boards' designer copper, and is the Direction's learning bet (rank the core's plans) rather than a via/layer or finisher-order model (E280-E282 found no headroom there)",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T10:08:13",
+ "by": "lead",
+ "cycle": "20261031-100505-c1",
+ "similar": [
+  {
+   "id": "E212",
+   "score": 0.38
+  },
+  {
+   "id": "E225",
+   "score": 0.36
+  },
+  {
+   "id": "E226",
+   "score": 0.36
+  }
+ ],
+ "tasks": [],
+ "target": "bundles (8.5) on karabas-nano, srambo, P8000: designers keep 35808 mm side by side, we keep 17288 mm (score 0.483; counted once 12483 vs 5291 mm, 42%); the ribbon core costs opens per bundle laid (E279 s4: 6 vs 0 on srambo)",
+ "history": [
+  {
+   "when": "2026-10-31T10:08:13",
+   "by": "lead",
+   "cycle": "20261031-100505-c1",
+   "what": "created"
+  }
+ ]
+}
