@@ -1,0 +1,47 @@
+{
+ "id": "E262",
+ "title": "Why the own-search finisher leaves 64 free-path and via opens: per-open outcome table",
+ "directive": "",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Most of the 64 free+via opens left after own-finisher v1 were never tried or hit one limit (time, grid, via room, DRC reject), and naming that limit tells which fix to build; some of the 128 may already be closed by zones in KiCad's DRC",
+ "change": "Measure only: rerun own-finisher v1 on the 6 boards with free/via opens, log per open net+pads: tried?, search result (path found / exhausted / time), via sites tried, reject reason (DRC rule), and whether KiCad DRC lists it unconnected",
+ "check": "Table per board and per cause: counts by outcome; the largest outcome class names the next fix experiment. Part B: of the 128 autopsy opens, how many KiCad DRC does not list as unconnected (zone-joined).",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T03:49:50",
+ "by": "lead",
+ "cycle": "20261031-034811-c1",
+ "similar": [
+  {
+   "id": "E259",
+   "score": 0.3
+  },
+  {
+   "id": "E101",
+   "score": 0.29
+  },
+  {
+   "id": "E123",
+   "score": 0.26
+  }
+ ],
+ "tasks": [],
+ "target": "free and via on Aleste, 120-channel, PSLab, OpenHardwareExG_Shield, P8000, Balthazar: after own-finisher v1, free 21 (OpenHW 7, P8000 5, PSLab 4, Aleste 2, 120ch 2, Balthazar 1) and via 43 (Aleste 24, 120ch 10, PSLab 5, Balthazar 3, OpenHW/karabas 1) of 128 opens; the finisher's own search had a path for these by the autopsy yet left them",
+ "history": [
+  {
+   "when": "2026-10-31T03:49:50",
+   "by": "lead",
+   "cycle": "20261031-034811-c1",
+   "what": "created"
+  }
+ ]
+}

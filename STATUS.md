@@ -1,13 +1,14 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet (plan the bus wires first), first step done: our own search found a pin link out of the pin row for buses holding 1355 mm of the designers' side-by-side length on 5 boards, three times the last test's 420 mm (35% of all buses there, 60% of buses of 3+ wires). That passes the stop line, so the next step routes the 5 boards with Freerouting (the outside router we use), each bus handed in as one wide wire, and drops the wide wires that cost missing connections. It first checks whether 18 buses were wrongly refused because their pin order is mirrored at the far end. No answer needed.
+- Main bet (plan the bus wires first): the builder's next step routes 5 boards with Freerouting (the outside router we use), each bus handed in as one wide wire where our own search found a way out of the pin row (buses holding 1355 mm of the designers' side-by-side length, 35% of all buses there), then drops the wide wires that cost missing connections. It first fixes the test that refused 18 buses whose pin order is mirrored at the far end. No answer needed.
 - New finishing stage (our own search after Router v40) passed its first Referee run: missing connections 280 to 128, same 46 clean boards, none lost. The Referee's two confirming runs are still going. No answer needed.
-- Power-pin side test, first step: a small copper fill of the pin's own net joined 8 of 21 power connections with no new errors (6 on the OpenHardware shield, 1 on pwm-2420, 1 on Aleste). Two boards with 7 more were never tried because of a matching slip. The next step tries them; at 12 or more it becomes a stage the Referee scores. It made no board fully clean: on pwm-2420 and poncho other nets' copper leaves no room. No answer needed.
+- Power-pin side test stopped: a small copper fill of the pin's own net joined 8 of 21 power connections with no new errors (bar was 12), and made no board clean; on pwm-2420 and poncho other nets' copper leaves no room. It also found that our diagnosis tool counts power pins joined by copper fills as missing (6 of 7 on two boards). The code is kept for a later finishing version. No answer needed.
+- New one-step measurement: for each of the 64 connections the finishing stage leaves although a path or a layer change exists, why it gave up (never tried, ran out of time, no room for a via, or its wire broke a rule). It also counts how many of the 128 are really joined by fills. The largest reason picks the next fix. No answer needed.
 - [human] The bundle score counts a bus once for every pair of chips it passes. I asked to count each wire once (option A); option B leaves it as it is. The same request fixes one designer board that names its copper layers "Front"/"Back" (read as 0 mm now). Counted once, we keep 42% (designers 12483 mm, ours 5291 mm). Until you answer, the builder's count is used, marked informational.
-- Learning bet: none open. A model would rank which buses get a wide wire, but 5 buses on 5 boards is too little to learn from. It reopens if the next test reaches many buses. No answer needed.
+- Learning bet: none open. A model would rank which buses get a wide wire, but 5 boards is too little to learn from. It reopens if the main bet's route test reaches many buses. No answer needed.
 - The diagnosis tool request (read each board's own clearance; count a half-finished connection as half): approved, but no option picked. Reply "A for both" on the dashboard to apply my picks; if you don't, I keep correcting the counts by hand.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today (10-31): $13 of $140.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today (10-31): $14 of $140.
 
 ## Results (referee)
 - Router v47 (v40 + a snapshot after each stage, nothing else; E079) under e12 on dev-v2, run 1 (Referee pcb-75bc, runs/referee/pcb-e079/summary.txt): 45 of 56 clean, the same as v40, gained none, lost none, T0/T1 0. Per stage: Aleste 660 open at Freerouting's import, 666 after legalize, unchanged after; the other 10 unclean boards 233 -> 288 (legalize) -> 250 (fallback) -> 241 (pour).
@@ -37,11 +38,11 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261031-034107-c1, 10-31; both exps continue, no 3rd exp)
-- E261 s1 (informational): searched stubs cover 1355 designer mm (of 3880 in 2+ wire bundles = 35%; 3+ wires 1178/1962 = 60%) vs E258 ~420. Stop line was 1007 mm -> met in mm; denominators were mixed, from now one denominator (3880). Losses: order twists 18, nets of 3+ pads 25, stub blocked 10. srambo E258 opens were 5 non-stand-in nets.
-- Builder now: pcb-l0eh (P0) = E260 s2: net+pad match on P8000/PSLab; >= 12 joined -> stage after own-finisher + version own-finisher@v2.
-- Then pcb-efeo (P1) = E261 s2: mirrored-order fix, build from searched stubs, 5 boards in one foreground call (v40 flags, 360 s, seed 0) vs control 1441.2 mm, one prune round.
-- Next PLAN: E260 s2 version -> referee screen task; < 12 -> stop E260 (lesson: boards with no room).
-- E261 s2 rule: best round >= control + 300 mm, 0 opens -> s3 seed-1 GO check; < control + 100 after prune or opens prune can't remove -> stop.
-- Referee: pcb-an75 = E252 confirm runs 2-3, job e14-own-finisher-v1-r23-20261031-025024 (live 03:42).
+## Next (PLAN c20261031-034811-c1, 10-31; E260 stopped, E262 diagnose opened)
+- E260 stopped: 8/21 joined (OpenHW 6, pwm 1, Aleste 1), 0 new DRC; < 12 bar. 6/7 P8000/PSLab power opens already closed in KiCad DRC.
+- Builder now: pcb-efeo (P1) = E261 s2: mirrored-order fix, route 5 boards in one foreground call (v40 flags, 360 s, seed 0) vs control 1441.2 mm, one prune round.
+- Then pcb-8ip7 (P2) = E262 diagnose (1 step): per-open outcome of own-finisher v1 on free 21 + via 43; part B autopsy-open vs KiCad-DRC-unconnected per board.
+- E261 s2 rule: best round >= control + 300 mm, 0 opens -> s3 seed-1 GO check; < control + 100 after prune -> stop.
+- E262 next PLAN: largest outcome class -> one fix exp (finish lever); part B >= 5 zone-joined -> RFC: autopsy reads zone joins.
+- Referee: pcb-an75 = E252 confirm runs 2-3, job e14-own-finisher-v1-r23-20261031-025024 (live 03:48).
 - RFC open, no owner answer: bundle score once per wire + Front/Back copper layers.

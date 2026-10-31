@@ -25,11 +25,11 @@
    "note": "match P8000/PSLab power opens by net+pad; run local fill"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The room around the pin is the part that fails: a small same-net copper fill at each power open joined 8 of 21 (OpenHW 6, pwm-2420 1, Aleste 1) with 0 new DRC, under the 12 bar; on pwm-2420 (3 GND) and poncho (1 GND) other nets' copper leaves no room, P8000 VCC pads are ~70 mm apart and none of 12 fill variants closes it legally; 6 of the 7 P8000/PSLab power opens were already closed by zones in…",
  "created": "2026-10-31T03:06:50",
  "by": "lead",
  "cycle": "20261031-030310-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261031-030310-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T03:49:41",
+   "by": "lead",
+   "cycle": "20261031-034811-c1",
+   "what": "stopped: The room around the pin is the part that fails: a small same-net copper fill at each power open joined 8 of 21 (OpenHW 6, pwm-2420 1, Aleste 1) with 0 new DRC, under the 12 bar; on pwm-2420 (3 GND) and poncho (1 GND) other nets' copper leaves no room, P8000 VCC pads are ~70 mm apart and no…"
   }
- ]
+ ],
+ "ended": "2026-10-31T03:49:41"
 }
