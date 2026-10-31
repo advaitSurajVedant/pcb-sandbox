@@ -23,6 +23,12 @@
    "cycle": "20261031-070835-c1",
    "by": "builder",
    "note": "Part A done: 18/25 groups laid but karabas J5-RN4/5 run only 3.4 mm; see runs/builder/e278/a.md"
+  },
+  {
+   "when": "2026-10-31T07:18:50",
+   "cycle": "20261031-071347-c1",
+   "by": "builder",
+   "note": "Part A split: karabas laid-group weave 346 of 601 mm (>=150), J5 pair 309; Part B not built"
   }
  ],
  "status": "running",
