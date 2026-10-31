@@ -4,8 +4,8 @@
  "when": "2026-10-29T12:48:00",
  "source": "to Claude, Oct 29 (pcb 8.5)",
  "status": "planned",
- "reading": "Plan bundles before routing: group wires whose pins already sit side by side, keep them together (layer changes allowed as a group), consider a learned or simpler bundling model, and judge it by a clear bundle score; C or C++ only where speed is the limit.",
- "plan": "Laying buses as wide wires failed both before the route (they crowd the other wires: 1441 to 1012 mm kept side by side) and after it (0 of 35 buses fit: no room, and where they fit they were no better than the router's own path). Half of the lost side-by-side length is on the same layer but apart. Next (E266): leave the router's own bus wires in place and slide their middle parts toward each other where the space between them is free, keeping a move only if it adds no rule error; first measure how much of that length has free space between, then try it on one board.",
+ "reading": "Two asks. Speed: should the slow parts move to C or C++, since big boards take up to 10,000 seconds. Bundling: take wires whose pins already sit next to each other and keep them together from end to end (as on karabas-nano, mirrored order too), decided by computation before routing about which wires form groups and which layer each group uses; a group may change layer together through a row of vias as often as it needs; try radical changes, a learned bundling model with a clear score or something simpler; do this as the plan-first core.",
+ "plan": "Sliding the router's own bus wires together after the route was safe but tiny (+12 mm on srambo): only 701 mm of the lost same-layer length has free space between the wires, while about 5833 mm is wires that took different ways. Next (E268, one step): find where each such pair parts and why (other nets sit in the bus's path, a via or pad of another net is in the way, they leave the pins in different directions, or they just wander), so the before-the-route plan attacks the real reason.",
  "question": "",
  "experiments": [
   "E209",
@@ -43,7 +43,8 @@
   "E258",
   "E261",
   "E264",
-  "E266"
+  "E266",
+  "E268"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -443,6 +444,18 @@
    "by": "lead",
    "cycle": "20261031-043540-c1",
    "what": "read: Laying buses as wide wires failed both before the route (they crowd the other wires: 1441 to 1012 mm kept side by side) and after it (0 of 35 buses fit: no room, and where they fit they were no better than the router's own path). Half of the lost side-by-side length is on the same layer but a…"
+  },
+  {
+   "when": "2026-10-31T05:00:05",
+   "by": "lead",
+   "cycle": "20261031-045708-c1",
+   "what": "experiment E268: Where and why Router v40's bus wires part: the parting point of each diverged pair and what lies there"
+  },
+  {
+   "when": "2026-10-31T05:00:30",
+   "by": "lead",
+   "cycle": "20261031-045708-c1",
+   "what": "read: Sliding the router's own bus wires together after the route was safe but tiny (+12 mm on srambo): only 701 mm of the lost same-layer length has free space between the wires, while about 5833 mm is wires that took different ways. Next (E268, one step): find where each such pair parts and why (…"
   }
  ]
 }

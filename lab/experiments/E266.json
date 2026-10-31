@@ -19,11 +19,11 @@
    "note": "Measure loose/interleaved/diverged split of same-layer-apart length on 4 boards"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The tighten move is the part that fails to matter: of the same-layer-apart bus length on srambo, karabas-nano, Aleste and Control, only 701 mm is loose (free space between the two wires), 693 mm interleaved (another net between), ~5833 mm diverged (over 3 pitches apart or no parallel neighbour). On srambo 10 segments slid toward their neighbour: planned +124 mm, measured kept (counted once) 473 -…",
  "created": "2026-10-31T04:38:18",
  "by": "lead",
  "cycle": "20261031-043540-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261031-043540-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T04:59:10",
+   "by": "lead",
+   "cycle": "20261031-045708-c1",
+   "what": "stopped: The tighten move is the part that fails to matter: of the same-layer-apart bus length on srambo, karabas-nano, Aleste and Control, only 701 mm is loose (free space between the two wires), 693 mm interleaved (another net between), ~5833 mm diverged (over 3 pitches apart or no parallel neigh…"
   }
- ]
+ ],
+ "ended": "2026-10-31T04:59:10"
 }
