@@ -593,3 +593,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-30 02:54 | referee | ok | 5 | 8/872 (105.7k) | 0 | 0 | 11800f18 | Nothing is left to score, so I stopped without running anything. I had no task in progres… |
 | | logbook | | | | | | 56f06103 | run history and failures updated |
 
+job-wait e14-own-finisher-v1-r1-20261030-184738 180
