@@ -30,3 +30,13 @@ expected effect: the score and the ranking of boards by lost length change; no e
 verify: on Aleste v40 e14-c2 the once-counted loss is about 6023 mm; the brief's bundles line shows both numbers.
 
 rollback: revert the change to tools/autopsy.py.
+
+addendum (lead, 2026-10-30 18:5x): a second small fix in the same tool. In short: one designer board (P8000) names
+its two copper layers "Front" and "Back" instead of the usual names, so the diagnosis tool reads none of the
+designer's copper there and that board's side-by-side length shows as 0. The builder's copy of the counter renames
+the layers; with it the whole score counted once is 0.424 (designers 12483 mm, ours 5291 mm). The question: may the
+same change also read "Front"/"Back" (and any layer the board's own layer table marks as copper) as copper? Yes adds
+P8000 to the score and changes nothing else; No keeps P8000 at 0 and the builder keeps correcting by hand. I would
+say yes. If you don't answer, the builder's corrected count is used, marked informational.
+change: tools/autopsy.py parse_board maps copper layers by the board's (layers ...) table type "signal"/"power", not
+by the names F.Cu/B.Cu/In*.Cu only. verify: P8000 v40 e14-c2 designer mm > 0 (builder: part of the 12483 total).

@@ -1,0 +1,54 @@
+{
+ "id": "E257",
+ "title": "Leader plus offset copies: lay each bundle as one legal leader path and its other wires as copies of it shifted by one wire pitch, after v40 (arm S) and alone…",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "E256 and E213 show our own search can't lay wires side by side even on an empty board (ribbon corridor drops whole bundles; per-wire lane cost leaves 81% apart), while v40's single paths are legal. If a bundle is laid as ONE path (the leader) plus geometric copies of it offset by one pitch (width + clearance) on the side the pin order gives, with only short searched joins from each copy to its own pins, the wires stay together pin to pin, as D014 asks. After v40 on a clean board (arm S) a copy is kept only where its lane is free, so the board stays clean and kept length can only rise; alone on the empty board (arm P) it shows whether the same laying can go before the route.",
+ "change": "A default-off step (script first, router/ stage only on GO): per bundle with A loss, pick the leader (the member v40 kept longest), offset its segment chain by pitch toward each follower in pin order, join each copy to the follower's pins (searched join at most ~3 mm, else splice into the follower's own v40 copper near the pin), check clearance against all other copper, accept per wire. Arm S on v40 e14-c2's boards; arm P on the empty board with the leader from our own two-layer search.",
+ "check": "Step 1 part A (ceiling): per board, mm of leader path whose offset lane is free of other nets' copper and pads; stop if the 5-board sum is under 400 mm. Part B arm S: once-counted kept mm (fixed counter), opens, new DRC vs v40's board. GO if kept rises by at least 400 (1319 -> 1719+) with 0 opens and 0 new DRC on all 5. Step 2 arm P alone: kept mm on the empty board vs E256's 110 and v40's 1319. NO-GO lesson names the part: lane not free (part A mm and blockers: other bundle member vs other net), joins fail (count), DRC rejects (count by rule).",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E223 ripped a whole bundle, laid a planned ribbon and had Freerouting re-route the 11-18 nets it crossed; E213 searched each wire with a lane cost; E256 searched a ribbon-wide corridor. This one searches nothing for the middle: it copies one legal path, moves no other net, keeps the follower's own v40 copper when a copy doesn't fit, and accepts per wire on boards already clean.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-30T18:45:40",
+   "cycle": "20261030-184111-c1",
+   "by": "builder",
+   "note": "part A ceiling: free-lane mm of leader offset copies on 5 boards"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-30T18:43:26",
+ "by": "lead",
+ "cycle": "20261030-184111-c1",
+ "similar": [
+  {
+   "id": "E225",
+   "score": 0.34
+  },
+  {
+   "id": "E213",
+   "score": 0.33
+  },
+  {
+   "id": "E214",
+   "score": 0.31
+  }
+ ],
+ "tasks": [],
+ "target": "bundles on srambo, Control board, tiny-8088, wavegen, thermal printer: same-layer-but-apart loss 1105 mm (srambo 662, Control 201, tiny 101, wavegen 90, thermal 51); v40 keeps 1319 of 2507 designer mm counted once; our ribbons alone kept 110 (E256: search cap and ribbon-width room dropped whole bundles)",
+ "history": [
+  {
+   "when": "2026-10-30T18:43:26",
+   "by": "lead",
+   "cycle": "20261030-184111-c1",
+   "what": "created"
+  }
+ ]
+}
