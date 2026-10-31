@@ -31,11 +31,11 @@
    "note": "NO HEADROOM. H vs B (KiCad unconnected, informational): P8000 16->14 (-12%), DRC 335; PSLab 11->10 (-9%), DRC 8. Neither reaches 30%; karabas cannot make 2 of 3, job stopped. Fixed hard-net copper survived all stages (P8000 mm: import 2357, legalize 1396, ..., last_pass 1520; PSLab 130, 95, ..., 14…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The order of routing is not the part that fails for wire-blocked opens: routing the hard (wire-blocked) nets first cut opens only P8000 16->14 (-12%) and PSLab 11->10 (-9%), under the 30% bar, while their fixed copper survived every stage (P8000 2357/1396/1520 mm at import/legalize/last pass), so the test ran as meant; karabas-nano was stopped as it could not change the 2-of-3 word. With E267 (no…",
  "created": "2026-10-31T11:00:44",
  "by": "lead",
  "cycle": "20261031-105741-c1",
@@ -67,6 +67,13 @@
    "by": "lead",
    "cycle": "20261031-111013-c1",
    "what": "budget +1: start note burned step 1 (build was the real step 1); step 3 = read arm H vs B after the e286 job launched in pcb-1gfn ends"
+  },
+  {
+   "when": "2026-10-31T12:40:25",
+   "by": "lead",
+   "cycle": "20261031-123714-c1",
+   "what": "stopped: The order of routing is not the part that fails for wire-blocked opens: routing the hard (wire-blocked) nets first cut opens only P8000 16->14 (-12%) and PSLab 11->10 (-9%), under the 30% bar, while their fixed copper survived every stage (P8000 2357/1396/1520 mm at import/legalize/last pa…"
   }
- ]
+ ],
+ "ended": "2026-10-31T12:40:25"
 }
