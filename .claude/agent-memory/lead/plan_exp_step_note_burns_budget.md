@@ -6,6 +6,8 @@ metadata:
 ---
 `lab.py exp step E<n> --note` counts a builder step; there is no separate note command the builder used correctly. E275 (10-31): step 1 done, the builder tried `exp note`, fell back to `exp step`, and the record showed 2/2 with the deciding check unrun; I had to extend the budget.
 
+Recurred E278 (10-31, next cycle): the builder logged a start note AND an end note in one step (2/3 after one step) although E275's spec said log once at the end, at the spec's tail. Extended with `lab.py exp budget E<n> --add 1 --why ...` (not a positional number).
+
 **Why:** a burned step makes an experiment look over budget and forces an extension that the REPEAT WATCH and the owner read as extra spend.
 
-**How to apply:** every bead spec ends with "Log once at the end: lab.py exp step E<n> --note '<numbers>' (not exp note)". At PLAN, if steps counted > handoffs written, check for a double log before judging budget. See [[plan-offline-go-followon-prelink-referee]].
+**How to apply:** put "LOG ONCE ... at the END" as the FIRST line of the bead description (tail placement failed); also every bead spec ends with "Log once at the end: lab.py exp step E<n> --note '<numbers>' (not exp note)". At PLAN, if steps counted > handoffs written, check for a double log before judging budget. See [[plan-offline-go-followon-prelink-referee]].
