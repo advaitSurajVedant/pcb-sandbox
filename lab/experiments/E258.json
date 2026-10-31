@@ -29,6 +29,12 @@
    "cycle": "20261031-024239-c1",
    "by": "builder",
    "note": "find why split bus wires count 0 mm"
+  },
+  {
+   "when": "2026-10-31T03:09:00",
+   "cycle": "20261031-030310-c1",
+   "by": "builder",
+   "note": "2-segment stubs + multi-pin legs, 5 boards vs v40 control"
   }
  ],
  "status": "running",

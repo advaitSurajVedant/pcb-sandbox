@@ -4,7 +4,7 @@ pins to k lanes at a mouth (lane pitch = wire + clearance), locked; the bundle's
 one stand-in net S<i> with a square pad at each mouth, class width = the k lanes' span. Writes
 runs/builder/e258/<tag>/{input.kicad_pcb,input.kicad_pro,plan.json}.
 usage: python3 scripts/e258_build.py <board dir name under dev-v2-rs2>"""
-import importlib.util, json, math, shutil, sys
+import importlib.util, json, math, os, shutil, sys
 from pathlib import Path
 import pcbnew
 
@@ -97,7 +97,7 @@ def main(name):
     plan, skipped = [], []
     placed_stubs, placed_pads = [], []
     for bidx, bd in enumerate(bundles):
-        nets = [n for n in bd["nets"] if n and len(pads_by_net.get(n, [])) == 2 and n not in owner]
+        nets = [n for n in bd["nets"] if n and (len(pads_by_net.get(n, [])) >= 2 if os.environ.get("E258_MULTI") else len(pads_by_net.get(n, [])) == 2) and n not in owner]
         k = len(nets)
         pl = max(pl0, min(bd["pitch_a"], bd["pitch_b"]))
         if k < 3:
@@ -161,9 +161,9 @@ def main(name):
                 pos = p.GetPosition()
                 return math.hypot(pcbnew.ToMM(pos.x) - e[0], pcbnew.ToMM(pos.y) - e[1])
             pA = min(ps, key=lambda p: dd(p, pa[j]))
-            pB = [p for p in ps if p is not pA][0]
+            pB = min([p for p in ps if p is not pA], key=lambda p: dd(p, pb[j]))
             pad_end[n] = (pA, pB)
-            own_pads.update(id(p) for p in ps)
+            own_pads.update((id(pA), id(pB)))
         layA = {pad_end[n][0].GetLayer() if not pad_end[n][0].HasHole() else 0 for n in nets}
         layB = {pad_end[n][1].GetLayer() if not pad_end[n][1].HasHole() else 0 for n in nets}
         if len(layA) > 1 or len(layB) > 1:
@@ -175,23 +175,58 @@ def main(name):
         idx = Chk(bi, ownnets, nl)
         bad = None
         stubs = []
-        for j, n in enumerate(nets):
-            for (pin, Q, L, side_) in ((pa[j], Qa[j], LA, "a"), (pb[j], Qb[j], LB, "b")):
-                if not idx.seg_ok(L if L < nl else 0, pin, Q, w / 2, clr):
-                    bad = "stub blocked"
-                for o in placed_stubs:
-                    if o[2] == L and seg_d(pin, Q, o[0], o[1]) < w + clr:
-                        bad = "stub vs stub"
-                stubs.append((n, pin, Q, L))
-        for (P, L) in ((Pa, LA), (Pb, LB)):
-            if not idx.ok(L, P[0], P[1], W / 2, clr):
-                bad = "S pad blocked"
-            for o in placed_pads:
-                if math.hypot(P[0] - o[0][0], P[1] - o[0][1]) < W / 2 + o[1] / 2 + clr:
-                    bad = "S pad vs S pad"
-            for o in placed_stubs:
-                if ap._pt_seg(P[0], P[1], (o[0][0], o[0][1], o[1][0], o[1][1])) < W / 2 + clr + w / 2 and o[2] == L:
-                    bad = "S pad vs stub"
+        gapS = W / 2 + clr + w / 2 + 0.05
+        ends_cfg = (("a", pa, ca, ua, na, LA), ("b", pb, cb, ub, nb, LB))
+        sol = {}
+        for (e, pins, c, u, nv, L) in ends_cfg:
+            LL = L if L < nl else 0
+            reason = "stub blocked"
+            for S0 in (0.0, 0.4, 0.9, 1.6, 2.5):
+                for F in (0.3, 0.6, 1.0, 1.6):
+                    S = (dA if e == "a" else dB) - 0.5 + S0 + 0.3
+                    dm = S + F
+                    Q = [(c[0] + u[0] * dm + nv[0] * off[i], c[1] + u[1] * dm + nv[1] * off[i]) for i in range(k)]
+                    R = [(pins[i][0] + u[0] * S, pins[i][1] + u[1] * S) for i in range(k)]
+                    P = (c[0] + u[0] * (dm + gapS), c[1] + u[1] * (dm + gapS))
+                    segs = []
+                    for j in range(k):
+                        segs.append((nets[j], pins[j], R[j], L))
+                        if math.hypot(Q[j][0] - R[j][0], Q[j][1] - R[j][1]) > 1e-3:
+                            segs.append((nets[j], R[j], Q[j], L))
+                    r = None
+                    for (n_, x, y, L_) in segs:
+                        if not idx.seg_ok(LL, x, y, w / 2, clr):
+                            r = "stub blocked"
+                            break
+                        if any(o[2] == L and seg_d(x, y, o[0], o[1]) < w + clr for o in placed_stubs):
+                            r = "stub vs stub"
+                            break
+                    if r is None:
+                        for i1 in range(len(segs)):
+                            for i2 in range(i1 + 1, len(segs)):
+                                if segs[i1][0] != segs[i2][0] and seg_d(segs[i1][1], segs[i1][2], segs[i2][1], segs[i2][2]) < w + clr - 1e-6:
+                                    r = "stub vs stub"
+                    if r is None:
+                        if not idx.ok(L, P[0], P[1], W / 2, clr):
+                            r = "S pad blocked"
+                        elif any(math.hypot(P[0] - o[0][0], P[1] - o[0][1]) < W / 2 + o[1] / 2 + clr for o in placed_pads):
+                            r = "S pad vs S pad"
+                        elif any(o[2] == L and ap._pt_seg(P[0], P[1], (o[0][0], o[0][1], o[1][0], o[1][1])) < W / 2 + clr + w / 2 for o in placed_stubs):
+                            r = "S pad vs stub"
+                        elif any(ap._pt_seg(P[0], P[1], (x[0], x[1], y[0], y[1])) < W / 2 + clr + w / 2 for (_, x, y, _) in segs if _ is not None and False):
+                            r = "S pad vs stub"
+                    if r is None:
+                        sol[e] = (Q, P, segs)
+                        break
+                    reason = r
+                if e in sol:
+                    break
+            if e not in sol:
+                bad = reason
+        if not bad:
+            Qa, Pa, sa_ = sol["a"]
+            Qb, Pb, sb2 = sol["b"]
+            stubs = sa_ + sb2
         if bad:
             skipped.append((bidx, bad))
             continue
@@ -238,8 +273,10 @@ def main(name):
             t.SetLocked(True)
             board.Add(t)
         for n in P["nets"]:
-            for p in pads_by_net[n]:
-                p.SetNetCode(0)
+            for rf, pn in P["pad_nets"][n]:
+                for p in pads_by_net[n]:
+                    if p.GetParentFootprint().GetReference() == rf and p.GetNumber() == pn:
+                        p.SetNetCode(0)
     pcbnew.SaveBoard(str(od / "input.kicad_pcb"), board)
     pro = json.loads((d / "input.kicad_pro").read_text())
     ns = pro["net_settings"]
