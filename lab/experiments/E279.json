@@ -35,6 +35,12 @@
    "cycle": "20261031-083404-c1",
    "by": "builder",
    "note": "s3 A: full-lane restore over 29 skipped lanes + halves caused 520 deletes; restore applied lanes between stand-ins only: unconnected 49->6 (off 0), DRC 96=96. STOPPED (6>5). runs/builder/e279/s3.md"
+  },
+  {
+   "when": "2026-10-31T10:22:40",
+   "cycle": "20261031-100505-c1",
+   "by": "builder",
+   "note": "s5: srambo A pass (unconn 1 vs 0, DRC 96=96, 14 shorts mostly FR own); B: span weave srambo 8->25, karabas 104->12; kept mm srambo 797->644, karabas 866->944; karabas unconn 3. GO not met. runs/builder/e279/s5.md"
   }
  ],
  "status": "running",
