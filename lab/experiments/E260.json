@@ -1,0 +1,47 @@
+{
+ "id": "E260",
+ "title": "Local power fill at walled power pins: a small zone of the pin's net around the open, kept only on 0 new DRC",
+ "directive": "",
+ "line": "",
+ "lever": "finish",
+ "hypothesis": "A zone's thermal spokes obey the zone rules, not the track-width rule that broke E231's narrow wires (84 errors), so a SMALL zone of the power net (a box a few mm around the open's two pads, on each copper layer in turn) can join walled power pins where v40's one whole-board pour per net is rejected or never fits",
+ "change": "router/: after own-finisher, for each power open: try a local zone of its net (box around both pads + margin 1/2/4 mm, each copper layer, thermal then solid pad connection), fill with pour_pcbnew.py, keep only if that open joins with 0 new DRC errors and 0 new shorts (batch DRC per board as pour.py does). ON only in the new version.",
+ "check": "Step 1 (informational, saved own-finisher@v1-e14-c1 boards): power opens 21 -> <= 9 with 0 new DRC/shorts, walled 13 -> <= 4, pwm-2420 or poncho fully joined -> step 2 version for the Referee (GO = clean >= 47 of 56, 0 lost). < 5 joined, or every join adds a DRC error -> stop; the lesson names which (spoke rule, clearance, no room on any layer).",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E068 joined pwm GND only with a fill on the bare starter, E231 used narrow tracks (track-width errors), v40's pour.py tries one whole-board zone per net on one layer; this lays local zones per open after the finisher, on each layer, solid or thermal, accept per open",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T03:06:50",
+ "by": "lead",
+ "cycle": "20261031-030310-c1",
+ "similar": [
+  {
+   "id": "E068",
+   "score": 0.4
+  },
+  {
+   "id": "E094",
+   "score": 0.34
+  },
+  {
+   "id": "E231",
+   "score": 0.3
+  }
+ ],
+ "tasks": [],
+ "target": "walled on OpenHardwareExG_Shield, pwm-2420 (+ power opens on poncho, P8000, PSLab, Aleste): after own-finisher v1, 12 of the 13 walled opens are power pins (OpenHW AGND 6, AVDD 1, +3.3VADC 1; pwm GND 4) and 21 of 128 opens are power; pwm-2420 (4 GND) and poncho (1 GND, 3.8 mm) are clean except these; walled stayed 13 -> 13 through v40's whole-board pour and the finisher",
+ "history": [
+  {
+   "when": "2026-10-31T03:06:50",
+   "by": "lead",
+   "cycle": "20261031-030310-c1",
+   "what": "created"
+  }
+ ]
+}
