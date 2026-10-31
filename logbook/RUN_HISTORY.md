@@ -594,3 +594,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-30 22:01 | referee | ok | 7 | 14/1.4k (192.2k) | 0 | 0 | 2632e51e | The scoring job for the own-finisher version (pcb-gqrf, E252) is still running, so there … |
 | | logbook | | | | | | a2867e08 | run history and failures updated |
 
+near-cap builder 62
