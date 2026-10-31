@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E135/E240 laid ribbons or spines from the pin row and failed in the pin zone; E276 laid straight ribbons from the pads (6/33, pads block); E258 one wide stand-in net per bundle; E277 under-pass at crossings (no weave there). New: E277's finding that the weave is between neighbouring bundles of one part, so those are merged into one laned group, and the ribbon is laid by search only where there is room, with stand-ins at both ends so the pin zone is left to Freerouting",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T07:10:40",
+   "cycle": "20261031-070835-c1",
+   "by": "builder",
+   "note": "group neighbouring same-part bundles, lay laned ribbons by search"
+  },
+  {
+   "when": "2026-10-31T07:12:36",
+   "cycle": "20261031-070835-c1",
+   "by": "builder",
+   "note": "Part A done: 18/25 groups laid but karabas J5-RN4/5 run only 3.4 mm; see runs/builder/e278/a.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
