@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "Not pre-laid or fixed copper (E216, E253 lost: fixed wires), not wide stand-ins (E261 lost: k-wire-wide nets crowded others and had to split), not our own laying (E086, E256 lost). The bus copper here is Freerouting's own, plain width, the same amount v40 lays anyway, and stays rippable; only the order changes, which E268 (TAKEN 53%) says is what decides the band.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T05:21:10",
+   "cycle": "20261031-051625-c1",
+   "by": "builder",
+   "note": "Part A: route bundle nets alone with Freerouting, measure kept mm vs v40"
+  },
+  {
+   "when": "2026-10-31T05:31:48",
+   "cycle": "20261031-051625-c1",
+   "by": "builder",
+   "note": "Part A ALONE (540 s budget, foreground; netless-pad bundle-only input). Kept mm: ALONE 4392 vs v40 3016 = 1.46x of designer 8436 mm (4 boards). All of it is Aleste (2733 vs 1153, but v40 left 42 bundle nets open vs ALONE 19, so more pairs counted). srambo 0.92, karabas 0.85, Control 0.90 (sum 1659…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
