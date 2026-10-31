@@ -1,0 +1,10 @@
+---
+name: plan_fr_ignores_fixed_copper_start_at_pad
+description: Freerouting ignores fixed partial ribbon copper because the pad stays a valid start (E274 s2 10/10 removed as dangling) → E276 forces the start at the ribbon end (stand-in pad)
+metadata:
+  type: project
+---
+E274 s2 (2026-10-31): fixed ribbon copper aimed at the wide row still dangled; our legalize removed it only as track_dangling (s1 29/29, s2 10/10), never for a clash. Freerouting routed from the narrow pad, so b spread fell only 1571 -> 1350 (-14%), kept 1164/2844, 3 opens. Stopped by its stop line.
+
+**Why:** any partial copper (E271 unfixed stubs ripped 35%; E274 fixed ribbons unused) loses as long as the original pad remains in the net's start set; FR picks its own path from the pad.
+**How to apply:** a pre-laid partial path must remove the alternative start (E276: narrow pad dropped from the DSN net, one-pad stand-in at the ribbon end, restored on import). If E276 also fails (b > 1100 or FR does not route from the stand-in), the partial-copper line is done; the core then lays bus nets whole, pin to pin. Related: [[plan_fixed_copper_stripped_by_own_legalize]], [[plan-prelaid-lost-fifth-time-bundle-after-route]].

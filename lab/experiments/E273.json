@@ -23,6 +23,18 @@
    "cycle": "20261031-054944-c1",
    "by": "builder",
    "note": "largest class (a) obstacle between wires: alone 6475/9641 mm, v40 4955/6435; (b) pitch 1571; not reconciled with 3008 (wider spread def)"
+  },
+  {
+   "when": "2026-10-31T06:29:06",
+   "cycle": "20261031-062420-c1",
+   "by": "builder",
+   "note": "split class a by kind on same-side set"
+  },
+  {
+   "when": "2026-10-31T06:30:23",
+   "cycle": "20261031-062420-c1",
+   "by": "builder",
+   "note": "d2 done: 3 boards alone 2196mm: b pitch 673, a3 other-bundle wire 633, a2 315, a4 281, a1 269; v40 a1 1066 (karabas). Excess vs designer karabas +629, srambo +283, Control +180"
   }
  ],
  "status": "running",

@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [FR ignores fixed partial ribbon while the pad stays a start (E274 s2 10/10 dangling, b -14%) → E276 stand-in pad at ribbon end](plan_fr_ignores_fixed_copper_start_at_pad.md) — 10-31
 - [Fixed ribbon stripped by our own legalize (E274 s1 28/63) + aimed along row normal → spec aim point + per-stage survival; re-test once](plan_fixed_copper_stripped_by_own_legalize.md) — 10-31
 - [Rank diagnose classes by ours minus designer per board (E273 a=6475 but 4339 Aleste where designer spreads more) → E274 on class b, split a](plan_rank_classes_by_gap_vs_designer.md) — 10-31
 - [Exit stubs worse (E271 FANOUT 2563→2844, 35% ripped ALONE); 80% FANOUT = same-side spread → E273 split by cause, E272 stopped unrun](plan_exit_stubs_worse_spread_is_same_side.md) — 10-31
