@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E214 laid every bundle's trunk from our own planner and rescued wires one by one; E271 laid unfixed 3-6 mm stubs at every pin row (35% ripped). This lays only the unequal-pitch bundles E273 found with nothing between their wires, as fixed copper along the straight run at the narrow pitch, and leaves only the wide-end fan to Freerouting.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T06:02:37",
+   "cycle": "20261031-055710-c1",
+   "by": "builder",
+   "note": "build fixed narrow ribbon flag for class-b bundles"
+  },
+  {
+   "when": "2026-10-31T06:11:54",
+   "cycle": "20261031-055710-c1",
+   "by": "builder",
+   "note": "result: NO-GO (informational): class b spread 1571->1576 mm, kept 1659->1333, 3 bundle nets opened; legalize removed 28 of 63 srambo ribbon segs. runs/builder/e274/s1.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
