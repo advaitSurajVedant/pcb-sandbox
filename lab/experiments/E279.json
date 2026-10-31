@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E278 stopped with its test never run: the lanes worked, the stand-in spacing did not. New here is only the stand-in placement (staggered along the lane, >= 1.5 mm clear) and running E278's on/off test",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T08:13:19",
+   "cycle": "20261031-080228-c1",
+   "by": "builder",
+   "note": "srambo 150s: stagger start stand-ins; unrouted halves (b) full 62/100 (E278 126), (a) no wires 13; STOP>20. far end 50/50 open, start 12/50; far end needs same stagger. runs/builder/e279/s1.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

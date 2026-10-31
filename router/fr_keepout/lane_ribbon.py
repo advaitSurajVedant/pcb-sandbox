@@ -17,6 +17,8 @@ from router.fr_keepout import ribbon_standin
 PY = "/usr/bin/python3"
 import os
 GAPX = float(os.environ.get("E278_GAPX", "0.02"))
+STEP = float(os.environ.get("E279_STEP", "1.5"))  # E279: start stand-in k of a group sits k*STEP mm along its lane
+CLR0 = float(os.environ.get("E279_CLR", "1.5"))  # E279: fixed lane copper starts this far past the start stand-in
 TOKS: dict = {}  # lane index -> the DSN token of its real net
 
 
@@ -47,18 +49,24 @@ def apply(text: str, lanes: list) -> str:
     from router.fr_keepout import staged
     toks = staged.net_tokens(text)
     good, new_nets, wires = [], [], ""
+    rank: dict = {}
     for k, ln in enumerate(lanes):
+        g = ln.get("group")
+        ln["a"] = rank.get(g, 0) * STEP
+        rank[g] = rank.get(g, 0) + 1
         tok = toks.get(ln["net"])
         pts = ln["pts"]
         eps = None
         import math
-        if tok and sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:])) > 3 * (ln["w"] + ln["clr"] + GAPX):
-            eps = _trim(pts, ln["w"] + ln["clr"] + GAPX)
+        d0 = ln["w"] + ln["clr"] + GAPX
+        ln["c"] = ln["a"] + max(CLR0, d0) if ln["a"] else d0
+        if tok and sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:])) > ln["c"] + 3 * d0:
+            eps = _trim(pts, ln["c"])
         m = re.search(r'\(net ' + re.escape(tok) + r'\s*\(pins ([^)]*)\)', text) if tok else None
         if not m or eps is None or ln["far"] not in m.group(1).split() or ln["near"] not in m.group(1).split():
             ln["skip"] = True
             continue
-        ln["eps"] = [pts[0], pts[-1], eps[0]]
+        ln["eps"] = [(_trim(pts, ln["a"])[0] if ln["a"] else pts[0]), pts[-1], eps[0]]
         ln["k"] = k
         TOKS[str(k)] = tok
         good.append(ln)
@@ -72,7 +80,7 @@ def apply(text: str, lanes: list) -> str:
         text = text.replace("    (class ", add + "    (class ", 1) if "    (class " in text else text
         eps = ln["eps"]
         dd = ln["w"] + ln["clr"] + GAPX
-        poly = _cut(_cut(ln["pts"], dd)[::-1], dd)[::-1]
+        poly = _cut(_cut(ln["pts"], ln["c"])[::-1], dd)[::-1]
         wires += "    (wire (path %s %d  %s)(net RIBD_%d)(type fix))\n" % (
             ln["layer"], int(ln["w"] * 1000), "  ".join("%s %s" % (_um(x), _um(-y)) for x, y in poly), k)
     if not good:
