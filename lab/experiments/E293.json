@@ -19,11 +19,11 @@
    "note": "keep lane copper in dangling cleanup; replay on srambo"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The cleanup is not where srambo's connections are lost; the lane ends are: KiCad already counts 47 unconnected at the stage-08 snapshot (off run 0; E291's 'opens 4 -> 40' does not match KiCad). The lane-safe cleaner (cut at the last joint, open-count guard) kept 566 of 1387 lane mm (old cleaner 244, line 766), unconnected 39 (old 41), 0 shorts, DRC 96 unchanged; 21 pieces cut at a joint. The rest…",
  "created": "2026-10-31T16:16:15",
  "by": "lead",
  "cycle": "20261031-161435-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261031-161435-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T16:23:03",
+   "by": "lead",
+   "cycle": "20261031-162109-c1",
+   "what": "stopped: The cleanup is not where srambo's connections are lost; the lane ends are: KiCad already counts 47 unconnected at the stage-08 snapshot (off run 0; E291's 'opens 4 -> 40' does not match KiCad). The lane-safe cleaner (cut at the last joint, open-count guard) kept 566 of 1387 lane mm (old cl…"
   }
- ]
+ ],
+ "ended": "2026-10-31T16:23:03"
 }

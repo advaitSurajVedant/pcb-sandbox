@@ -58,7 +58,8 @@
   "E288",
   "E289",
   "E291",
-  "E293"
+  "E293",
+  "E294"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -608,6 +609,12 @@
    "by": "lead",
    "cycle": "20261031-161435-c1",
    "what": "experiment E293: Lane-safe stub cleanup: the dangling cleanup never deletes lane copper that carries a connection; trim a named lane segment at its last joint instead"
+  },
+  {
+   "when": "2026-10-31T16:23:17",
+   "by": "lead",
+   "cycle": "20261031-162109-c1",
+   "what": "experiment E294: Lane-end join: connect each laid bus lane's free ends to its own net's copper before the dangling cleanup, so lanes become connections, not islands"
   }
  ]
 }
