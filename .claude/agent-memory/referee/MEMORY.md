@@ -89,3 +89,4 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [own-finisher screen](v_own_finisher_screen.md) — pcb-gqrf launched 10-30 18:47 (job e14-own-finisher-v1-r1-20261030-184738); NEXT first-board check, autopsy, verdict E252
 - [neck-walled screen](v_neck_walled_screen.md) — pcb-41i0 launched 10-30 11:06 (job e14-neck-walled-v1-r1-20261030-110557); NEXT poll, autopsy, verdict E231
 - [own-finisher confirm](own_finisher_confirm.md) — pcb-an75 launched 10-31 02:50 (job e14-own-finisher-v1-r23-20261031-025024); NEXT poll, autopsy, verdict
+- [own-finisher v2 screen](v_own_finisher_v2_screen.md) — pcb-hqkz job running 10-31 12:36, env verified; NEXT poll, autopsy, verdict E269

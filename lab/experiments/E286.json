@@ -23,6 +23,12 @@
    "cycle": "20261031-110505-c1",
    "by": "builder",
    "note": "scripts/e286_hardset.py, router/e286_launch.py, env hook E286_STAGE1_NETS_FILE (default off); dry run ok"
+  },
+  {
+   "when": "2026-10-31T12:35:06",
+   "cycle": "20261031-123102-c1",
+   "by": "builder",
+   "note": "NO HEADROOM. H vs B (KiCad unconnected, informational): P8000 16->14 (-12%), DRC 335; PSLab 11->10 (-9%), DRC 8. Neither reaches 30%; karabas cannot make 2 of 3, job stopped. Fixed hard-net copper survived all stages (P8000 mm: import 2357, legalize 1396, ..., last_pass 1520; PSLab 130, 95, ..., 14…"
   }
  ],
  "status": "running",
