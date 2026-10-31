@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Never run builder scripts for usage: e285_launch.py --help launched the 8-worker job; bd --notes replaces → --append-notes](plan_never_run_builder_scripts_for_help.md) — 10-31
 - [Model replacing a measured gate saves runtime only (E285 vs E284 off-run) → dry run reports off-run time share; big label launch gated on parent GO](plan_model_replacing_measurement_check_its_cost.md) — 10-31
 - [Ranker judged in another unit (E283 share-ranked vs mm coverage: model .662 < length .731) → rank in the check's unit + oracle ceiling first; ceiling .779 = +.048 → closed; 4 designer-copy learn checks empty → learn own router's measured behaviour (E285)](plan_ranker_objective_must_match_metric_unit.md) — 10-31
 - [Fix wins where failure exists, loses where it doesn't (E279 lanes karabas weave -88%, srambo kept -153 mm) → gate on off-run failure, full board (E284)](plan_fix_helps_only_where_failure_present_gate_it.md) — 10-31
