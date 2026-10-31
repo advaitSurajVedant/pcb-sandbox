@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 29 (pcb 8.5)",
  "status": "planned",
  "reading": "Plan bundles before routing: group wires whose pins already sit side by side, keep them together (layer changes allowed as a group), consider a learned or simpler bundling model, and judge it by a clear bundle score; C or C++ only where speed is the limit.",
- "plan": "E253 stopped: our legal bus wires laid before the route cost P8000 6 connections (24 vs 18) although they kept more bus length. Three quarters of the bundle length we lose is on one board, Aleste, which also has most missing connections. E254 plans Aleste's missing wires as bundles (which wires go together, which layer, one row of vias per layer change) and lays them as ribbons after the route, adding only, against laying them one by one. First step this cycle.",
+ "plan": "E254 stopped at its first count: only 24 of Aleste's 170 missing connections belong to a bundle, so Aleste's lost bundle length is in wires we DO route but don't keep together. The bundle score also counts a bus that runs through many chips once per chip pair (Aleste's memory bus 15 times: 14537 mm lost becomes 6023 once). E255 (one step, this cycle) counts each wire once on all 56 boards and splits the lost length into: neighbour on the other layer, same layer but apart, or open. The biggest share picks the next plan-first test: a layer plan per bundle before the route, a corridor/order plan, or a finisher.",
  "question": "",
  "experiments": [
   "E209",
@@ -36,7 +36,8 @@
   "E248",
   "E250",
   "E253",
-  "E254"
+  "E254",
+  "E255"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -358,6 +359,18 @@
    "by": "lead",
    "cycle": "20261030-181442-c1",
    "what": "read: E253 stopped: our legal bus wires laid before the route cost P8000 6 connections (24 vs 18) although they kept more bus length. Three quarters of the bundle length we lose is on one board, Aleste, which also has most missing connections. E254 plans Aleste's missing wires as bundles (which wir…"
+  },
+  {
+   "when": "2026-10-30T18:23:25",
+   "by": "lead",
+   "cycle": "20261030-182053-c1",
+   "what": "experiment E255: Why our routed bus wires don't stay together: per bundle wire, split the lost side-by-side length into other layer, same layer but apart, and open, counting ea…"
+  },
+  {
+   "when": "2026-10-30T18:23:32",
+   "by": "lead",
+   "cycle": "20261030-182053-c1",
+   "what": "read: E254 stopped at its first count: only 24 of Aleste's 170 missing connections belong to a bundle, so Aleste's lost bundle length is in wires we DO route but don't keep together. The bundle score also counts a bus that runs through many chips once per chip pair (Aleste's memory bus 15 times: 14…"
   }
  ]
 }

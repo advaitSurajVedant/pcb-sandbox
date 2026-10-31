@@ -19,11 +19,11 @@
    "note": "Part A: 24 of Aleste's 170 opens sit in a bundle (15 bundles; upper bound 61 by net). Under 40: stop line hit, no ribbon arm built."
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The ribbon finisher has too little to lay, so the part that fails is the premise, not the ribbon: only 24 of Aleste's 170 open connections sit in a bundle (15 bundles; 61 by net, upper bound), under the stop line of 40. Aleste's bundle loss is in wires that ARE routed but not kept together (RAM address bus: designer 575 mm side by side, ours 155). Also the bundle measure counts a daisy-chained bu…",
  "created": "2026-10-30T18:16:56",
  "by": "lead",
  "cycle": "20261030-181442-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261030-181442-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-30T18:23:13",
+   "by": "lead",
+   "cycle": "20261030-182053-c1",
+   "what": "stopped: The ribbon finisher has too little to lay, so the part that fails is the premise, not the ribbon: only 24 of Aleste's 170 open connections sit in a bundle (15 bundles; 61 by net, upper bound), under the stop line of 40. Aleste's bundle loss is in wires that ARE routed but not kept together…"
   }
- ]
+ ],
+ "ended": "2026-10-30T18:23:13"
 }
