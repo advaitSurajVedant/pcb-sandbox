@@ -11,8 +11,21 @@
  "why_budget": "3 steps plus the builder's start note",
  "why_new": "E141 predicted blocker nets on 18 boards from a few runs each and lost to the crossing count; this predicts the victims (connections that end wire-blocked) from own Freerouting runs on 200+ boards, checks label density and validity before any training, and is gated on E286's oracle test that routing them first helps",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T11:37:32",
+   "cycle": "20261031-113402-c1",
+   "by": "builder",
+   "note": "build labeller, dry run on 6 boards"
+  },
+  {
+   "when": "2026-10-31T11:40:16",
+   "cycle": "20261031-113402-c1",
+   "by": "builder",
+   "note": "STOP (informational): 6 boards, 0 wires-blocked opens (opens: 0,1,0,2,0,19, all free); run 7-22s; c3 validity not checkable (no snapshots). Stop line met, labels too sparse."
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
