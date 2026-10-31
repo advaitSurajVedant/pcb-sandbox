@@ -29,6 +29,12 @@
    "cycle": "20261030-173324-c1",
    "by": "builder",
    "note": "built graft survival + Freerouting pass-1 violation columns (scripts/e253_graft.py); input gives 26, FR pass1 violations 0; H still running"
+  },
+  {
+   "when": "2026-10-30T18:04:18",
+   "cycle": "20261030-180142-c1",
+   "by": "builder",
+   "note": "strip grafted bus copper from H out, re-autopsy"
   }
  ],
  "status": "running",
