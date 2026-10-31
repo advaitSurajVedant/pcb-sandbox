@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "Before training on the GPU, think hard about the data and the training method, and look at similar programs in the field (AlphaChip and others), so a model learns something that really helps routing",
- "plan": "Learning which connections end blocked by other wires is closed: routing them first barely helped (missing connections 16 to 14 and 11 to 10). Next we learn like AlphaChip does: our placement search already routes about 26 candidate layouts per board (923 stored). First step, this cycle: count how many have a routed result, how much their missing connections vary, and whether wire length or a plain crowding estimate already ranks them. Only if there is room, a small model learns from crowding maps to predict a layout's missing connections, so the search can try 10 times more layouts at the same routing time.",
+ "reading": "Before training on the GPU, think hard about the data, then the method, and look at similar programs (AlphaChip and others): is there enough data (a few hundred boards at least), how to format and feed it (whole board, parts or sections; what to add or remove), which training method, and how to score it and build the right environment, so a model learns something that really helps.",
+ "plan": "The placement model found no data to learn from: our placement search routes only 1 to 4 layouts per board and keeps none of the routed boards (E290 stopped). So we make the data first, as AlphaChip does before training: 16 different layouts of 8 boards that our placement leaves with missing connections, each routed and labelled with why each connection stays open, plus wire length and a crowding map (E292, first step next builder step). If layouts differ by 3 or more missing connections on half the boards and plain wire length or crowding does not rank them, a small model learns from crowding maps next; if they rank them, the search uses them directly; if layouts barely differ, placement learning closes and the learning bet goes back to ranking the bus plans.",
  "question": "",
  "experiments": [
   "E076",
@@ -63,7 +63,8 @@
   "E283",
   "E285",
   "E287",
-  "E290"
+  "E290",
+  "E292"
  ],
  "result": "",
  "owner_note": "",
@@ -631,6 +632,18 @@
    "by": "lead",
    "cycle": "20261031-123714-c1",
    "what": "read: Learning which connections end blocked by other wires is closed: routing them first barely helped (missing connections 16 to 14 and 11 to 10). Next we learn like AlphaChip does: our placement search already routes about 26 candidate layouts per board (923 stored). First step, this cycle: coun…"
+  },
+  {
+   "when": "2026-10-31T15:49:35",
+   "by": "lead",
+   "cycle": "20261031-154536-c1",
+   "what": "experiment E292: Placement spread: does placement move the routed result enough to learn from? Route 16 different placements of 8 unclean place-v2 boards and measure the spread…"
+  },
+  {
+   "when": "2026-10-31T15:49:55",
+   "by": "lead",
+   "cycle": "20261031-154536-c1",
+   "what": "read: The placement model found no data to learn from: our placement search routes only 1 to 4 layouts per board and keeps none of the routed boards (E290 stopped). So we make the data first, as AlphaChip does before training: 16 different layouts of 8 boards that our placement leaves with missing…"
   }
  ]
 }

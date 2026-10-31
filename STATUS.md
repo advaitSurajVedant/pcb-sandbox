@@ -1,14 +1,13 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet (keep bus wires together): the first real run of the change that keeps each bus lane whole (srambo board) started 12:35 and ends about 12:48; the builder reads it next and, if at least half the lane copper survives, starts karabas-nano (about an hour). No answer needed.
-- Order check closed: routing first the connections that other wires block barely helped (missing connections 16 to 14 and 11 to 10, under the 30% bar), while that copper survived every stage. These connections are walled in at the real wire gap, not lost to order. No answer needed.
-- Learning bet (your directive on data first, AlphaChip): the old bet closed with the order check. The new one learns from our placement search's own routed layouts (about 26 per board, 923 stored) which layouts route well, so the search can try 10 times more. Its first step, this cycle, only counts the data and checks whether simple wire length already ranks the layouts; no training without room. No answer needed.
-- Finishing: our own search after Router v40 is confirmed by the Referee (missing connections 280 to 128/126/115, the same 46 clean boards). Its finer second round is being scored now. No answer needed.
+- Main bet (keep bus wires together): locking the bus lanes did not hold. On srambo our own clean-up step after Freerouting still deleted them: 1532 mm of lane copper laid, 6 mm on the finished board, 8 connections missing. The next builder step finds which clashes make it delete them (another net's wire, a pad, another lane, or lanes Freerouting never had), fixes the largest and re-runs srambo. No answer needed.
+- Learning bet (your directive on data first, AlphaChip): the placement model has nothing to learn from yet. Our placement search routes only 1 to 4 layouts per board (not 26) and keeps none of the routed boards. So we make the data first: 16 different layouts of 8 boards it leaves unfinished, each routed and labelled with why each connection stays open. If the layouts differ by 3 or more missing connections on half the boards, a model has room; if plain wire length already ranks them, the search uses it directly. No answer needed.
+- Finishing: our own search after Router v40 is confirmed by the Referee (missing connections 280 to 128/126/115, the same 46 clean boards). Its finer second round is still being scored (since 10:55). No answer needed.
 - [human] On 10-28 you approved letting the diagnosis tool read each board's own wire gap; it is not applied yet, and only you can change that shared tool. At the gap it uses now, 29 of 30 paths it says exist break KiCad's rules. If you don't apply it, the builder re-checks at the real gap by hand.
 - [human] 16 of the 128 missing connections are already joined by a copper fill, by KiCad's own check. I asked that the diagnosis tool stop counting them (option A; B: the builder subtracts them by hand). If you don't answer, the builder subtracts them, marked informational.
 - [human] The bundle score counts a bus once for every pair of chips it passes. I asked to count each wire once (option A); option B leaves it as it is. Counted once, we keep 42% (designers 12483 mm, ours 5291 mm). Until you answer, the builder's count is used, marked informational.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today (10-31): $82 of $140.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today (10-31): $85 of $140.
 
 ## Results (referee)
 - Own-search finisher after Router v40 (E252, own-finisher v1) under e14 on dev-v2-rs2, 3 runs (Referee pcb-an75): gain on opens, not on clean boards: clean 46/46/46 = v40 46/46, 0 lost, 0 gained, T0/T1 0; opens 280 -> 128/126/115; mean T2 .9951/.9955/.9955 vs .9938/.9928; DRC sum 1/2/2 vs 2/2. Champion unchanged.
@@ -39,11 +38,11 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261031-123714-c1, 10-31; e289srambo running since 12:35, E269 scoring)
-- pcb-4r3v now (P0): E290 s1 offline audit of joint-search-v5 candidates (routed outcomes, spread, best vs kept, HPWL/RUDY Spearman held-out); step note with stop word.
-- Same step: pcb-lqnw if e289srambo ended: stop line (final lane < 50% of laid, or unconnected > 3) -> karabas launch bare.
-- E289 at 3/5: the karabas read is step 4; the 3-run GO needs an extension (one reason: part A + build used 3).
-- Every kept-mm line on karabas-nano needs 3 runs (spread 323 mm). Aleste (75% of the per-chip-pair gap) after E289.
-- Open: E289 core 3/5, E290 learn 0/4, E269 finish 2/3 scoring. E286, E287 stopped.
+## Next (PLAN c20261031-154536-c1, 10-31; E269 scoring since 10:55)
+- pcb-bvo7 now (P0): E291 s1 split legalize pass-1 clashes (lane/FR wire/pad/lane; fixed vs overlaid), fix largest under --lane-keep, rerun srambo; stop line final lane < 766 mm or unconnected > 3 or shorts > 0.
+- pcb-1qqq (P1, same step if time, else next): E292 s1 build router/e292_launch.py + 1-board dry run; launch at the start of the next step (needs commit), step note only after launch.
+- E289 stopped (legalize deletes locked lanes, 1532 -> 6 mm); E290 stopped (<=4 placements/board routed, 135 stored, spread unmeasurable).
+- Open: E291 core 0/4, E269 finish 2/3 scoring, E292 diagnose 0/2 (D006).
+- Every kept-mm line on karabas-nano needs 3 runs (spread 323 mm). Aleste (75% of the per-chip-pair gap) after E291.
 - Referee: pcb-hqkz (E269 own-finisher-v2 vs v1; job running since 10:55).
 - RFCs open, no owner answer: bundle score once per wire (+ P8000 Front/Back layers); autopsy drops zone-joined opens; board clearance approved 10-28, not applied.

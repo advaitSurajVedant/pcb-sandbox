@@ -14,8 +14,8 @@ def test_flag_off_deletes_both():
     assert legalize.offenders(REP, ROUTED, None, None) == {"lane", "foreign", "lane2"}
 
 
-def test_lane_wins_clash_dangling_still_goes():
-    assert legalize.offenders(REP, ROUTED, None, {"lane", "lane2"}) == {"foreign", "lane2"}
+def test_lane_wins_clash_and_dangling():
+    assert legalize.offenders(REP, ROUTED, None, {"lane", "lane2"}) == {"foreign"}
 
 
 def test_lane_vs_input_only_removes_lane():

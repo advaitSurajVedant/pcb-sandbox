@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Spread check empty by construction (E290: kept = best of 1-4 placements, 135 stored) → max-min over diverse candidates; make data first (E292)](plan_spread_check_empty_by_construction.md) — 10-31
 - [Learned search guide needs a stage that stops on its cap: own finisher Aleste 20 of 600 s, fails on no path → E290 learns placement routability instead](plan_finisher_fails_no_path_not_time.md) — 10-31
 - [2-of-3 bar decided on finished boards (E286 P8000 16→14, PSLab 11→10) while karabas held slot 4 cycles → read early, written --stop rule, launch next](plan_k_of_n_bar_decided_early_free_slot.md) — 10-31
 - [Builder slot held, 2 short launches queued (E289 srambo + E287 B+C behind E286) → prep step writes one router/ chain job, no step note](plan_slot_held_chain_two_jobs.md) — 10-31

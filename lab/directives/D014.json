@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 29 (pcb 8.5)",
  "status": "planned",
  "reading": "Two asks. Speed: should the slow parts move to C or C++, since big boards take up to 10,000 seconds. Bundling: take wires whose pins already sit next to each other and keep them together from end to end (as on karabas-nano, mirrored order too), decided by computation before routing about which wires form groups and which layer each group uses; a group may change layer together through a row of vias as often as it needs; try radical changes, a learned bundling model with a clear score or something simpler; do this as the plan-first core.",
- "plan": "Joining the lanes' missing connections afterwards did not help (E288): the lane copper is already gone by then. On karabas-nano 357 mm of lanes were laid and only 2 mm reached the finished board; our own clean-up steps after Freerouting removed the rest. E289 first measures why each lane piece is removed (it clashes with another wire, it hangs loose because its connection is open, or it is ripped up and re-laid), then stops the main reason and re-runs karabas-nano and srambo. If at least half the lane copper survives and connections stay within 3 of the plain router, it is repeated 3 times per board and goes to the Referee if the buses keep more length together than without lanes.",
+ "plan": "Speed, answered: no C or C++; our own code is at most 6.6% of a board's time, Freerouting 80 to 97%. Bundling: the lanes untangle karabas-nano's bus weave (45 crossings to 0), but our own clean-up step after Freerouting deletes almost all lane copper, even locked (srambo: 1532 mm laid, 6 mm kept; E289 stopped). E291 finds which clashes make it delete them (lane against another net's wire, a pad, or another lane; lanes Freerouting never had) and fixes the largest, then re-runs srambo (next builder step). If half the lane copper survives with at most 3 more missing connections, karabas-nano, then 3 runs per board against the plain router, then the Referee.",
  "question": "",
  "experiments": [
   "E209",
@@ -56,7 +56,8 @@
   "E279",
   "E284",
   "E288",
-  "E289"
+  "E289",
+  "E291"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -588,6 +589,18 @@
    "by": "lead",
    "cycle": "20261031-121245-c1",
    "what": "read: Joining the lanes' missing connections afterwards did not help (E288): the lane copper is already gone by then. On karabas-nano 357 mm of lanes were laid and only 2 mm reached the finished board; our own clean-up steps after Freerouting removed the rest. E289 first measures why each lane piec…"
+  },
+  {
+   "when": "2026-10-31T15:49:24",
+   "by": "lead",
+   "cycle": "20261031-154536-c1",
+   "what": "experiment E291: Lane lock that holds: find which items legalize's first pass names in its 330 shorts on srambo with lanes kept fixed, and fix the largest at its source so the…"
+  },
+  {
+   "when": "2026-10-31T15:49:55",
+   "by": "lead",
+   "cycle": "20261031-154536-c1",
+   "what": "read: Speed, answered: no C or C++; our own code is at most 6.6% of a board's time, Freerouting 80 to 97%. Bundling: the lanes untangle karabas-nano's bus weave (45 crossings to 0), but our own clean-up step after Freerouting deletes almost all lane copper, even locked (srambo: 1532 mm laid, 6 mm k…"
   }
  ]
 }
