@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 29 (pcb 8.5)",
  "status": "planned",
  "reading": "Two asks. Speed: should the slow parts move to C or C++, since big boards take up to 10,000 seconds. Bundling: take wires whose pins already sit next to each other and keep them together from end to end (as on karabas-nano, mirrored order too), decided by computation before routing about which wires form groups and which layer each group uses; a group may change layer together through a row of vias as often as it needs; try radical changes, a learned bundling model with a clear score or something simpler; do this as the plan-first core.",
- "plan": "Fixed lanes for tangled buses (E284) removed the tangling on karabas-nano (45 mm to 0), but the laned buses lost 260-312 mm of side-by-side length, with 8-12 more of their own connections left missing; buses without lanes lost almost nothing. So the lanes' own connections failing to finish is the part that fails. E288 now runs our confirmed finisher on those same boards to join them, first checking the lane copper is still there; if most of the length comes back, it is repeated 3 times per board (karabas-nano varies 665-988 mm run to run) and goes to the Referee.",
+ "plan": "Joining the lanes' missing connections afterwards did not help (E288): the lane copper is already gone by then. On karabas-nano 357 mm of lanes were laid and only 2 mm reached the finished board; our own clean-up steps after Freerouting removed the rest. E289 first measures why each lane piece is removed (it clashes with another wire, it hangs loose because its connection is open, or it is ripped up and re-laid), then stops the main reason and re-runs karabas-nano and srambo. If at least half the lane copper survives and connections stay within 3 of the plain router, it is repeated 3 times per board and goes to the Referee if the buses keep more length together than without lanes.",
  "question": "",
  "experiments": [
   "E209",
@@ -55,7 +55,8 @@
   "E278",
   "E279",
   "E284",
-  "E288"
+  "E288",
+  "E289"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -575,6 +576,18 @@
    "by": "lead",
    "cycle": "20261031-120430-c1",
    "what": "read: Fixed lanes for tangled buses (E284) removed the tangling on karabas-nano (45 mm to 0), but the laned buses lost 260-312 mm of side-by-side length, with 8-12 more of their own connections left missing; buses without lanes lost almost nothing. So the lanes' own connections failing to finish is…"
+  },
+  {
+   "when": "2026-10-31T12:15:33",
+   "by": "lead",
+   "cycle": "20261031-121245-c1",
+   "what": "experiment E289: Lanes that reach the final board: find why our legalize and reroute remove each lane piece on the full board, and stop that one cause"
+  },
+  {
+   "when": "2026-10-31T12:15:43",
+   "by": "lead",
+   "cycle": "20261031-121245-c1",
+   "what": "read: Joining the lanes' missing connections afterwards did not help (E288): the lane copper is already gone by then. On karabas-nano 357 mm of lanes were laid and only 2 mm reached the finished board; our own clean-up steps after Freerouting removed the rest. E289 first measures why each lane piec…"
   }
  ]
 }
