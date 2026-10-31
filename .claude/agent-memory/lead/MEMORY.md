@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Add-only finisher (0-new-DRC keep) vs absolute opens bar (E252 ≤180, ~201 after -79) → GO = opens fall + 0 lost, number as stretch](plan_add_only_stage_bar_absolute_count.md) — 10-30
 - [Region harness 15 exps, gain never board-tested (E250 26/44 near bar 28) → whole-board graft test before another region fix (E253)](plan_region_gain_never_board_tested.md) — 10-30
 - [Learn baseline arm beat model (E251 A* 27 vs M 21 vs FR 0, 0 DRC) → chain A+M vs A+A, then baseline = own finisher exp](plan_learn_baseline_arm_wins_promote_it.md) — 10-30
 - [Arm near bar (E250 s1 SEQ 23<28, 5/6 legal), 2nd arm unbuilt → loss table + 2nd arm on failures only + old search finishes rest](plan_arm_near_bar_measure_losses_add_fallback.md) — 10-30

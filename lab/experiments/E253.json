@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E216 fixed the old core's 72 karabas bundle wires from plans that were not legal (walls 104 of 104, P8000 32-34 vs 18); this hands over only the 26 region wires that are legal when drawn (0 new DRC, E250), leaves the other 18 region connections and the rest of the board to v40, and adds a soft arm Freerouting may move. No whole-board test of the region lay was ever run.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-30T17:18:23",
+   "cycle": "20261030-171449-c1",
+   "by": "builder",
+   "note": "graft P8000 region wires, run H/S/V"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
