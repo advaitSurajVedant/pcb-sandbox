@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E223 re-laid routed bundles after the route (no room on dense boards); E066 moved routed bundles to close opens; E253 and five before pre-laid copper before the route. This lays only the still-missing connections, grouped as ribbons, add-only on top of v40 (cannot end worse), on Aleste where 75% of the bundle gap and 61% of the opens are, with the own search that beat Freerouting there (E251 27 vs 0).",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-30T18:19:36",
+   "cycle": "20261030-181442-c1",
+   "by": "builder",
+   "note": "Part A: 24 of Aleste's 170 opens sit in a bundle (15 bundles; upper bound 61 by net). Under 40: stop line hit, no ribbon arm built."
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
