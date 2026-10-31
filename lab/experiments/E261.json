@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E258 covered 5 bundles with fixed-shape stubs and no pruning; this finds stubs by search (2-wire bundles too) and drops the stand-ins that cost opens, so the test is whether wide coverage holds the gain E258 showed on covered bundles (165->214 mm).",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T03:38:17",
+   "cycle": "20261031-033517-c1",
+   "by": "builder",
+   "note": "part A: stub search coverage for all bundles"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
