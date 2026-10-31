@@ -37,11 +37,11 @@
    "note": "d2 done: 3 boards alone 2196mm: b pitch 673, a3 other-bundle wire 633, a2 315, a4 281, a1 269; v40 a1 1066 (karabas). Excess vs designer karabas +629, srambo +283, Control +180"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "No single cause holds the spread, and ranked by our excess over the designer the order flips. On the same-side pair set of the bundle-only boards (2915 mm, 4 boards): another bundle's wire passing between a bundle's two wires (a3) 890 mm vs designer 240 (+650; karabas-nano +452), unequal pin pitch (b) 673 vs 326 (+347; karabas +203, srambo +144), same-bundle wire between (a2) 460 vs 141 (+319), p…",
  "created": "2026-10-31T05:53:22",
  "by": "lead",
  "cycle": "20261031-054944-c1",
@@ -73,6 +73,13 @@
    "by": "lead",
    "cycle": "20261031-055710-c1",
    "what": "budget +2: Class a (other copper between the wires, 6475 of 9641 mm) mixes pads/vias, same-layer wires and copper only on the other layer, and 4339 mm of it is Aleste where the designer spreads more than we do (8307 mm); the side-plan fix needs class a split by kind, restricted to E271's same-side…"
+  },
+  {
+   "when": "2026-10-31T06:32:37",
+   "by": "lead",
+   "cycle": "20261031-063137-c1",
+   "what": "stopped: No single cause holds the spread, and ranked by our excess over the designer the order flips. On the same-side pair set of the bundle-only boards (2915 mm, 4 boards): another bundle's wire passing between a bundle's two wires (a3) 890 mm vs designer 240 (+650; karabas-nano +452), unequal p…"
   }
- ]
+ ],
+ "ended": "2026-10-31T06:32:37"
 }
