@@ -13,7 +13,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [Learn lost to rule, bimodal labels found after training (E275 2.89 vs 3.11 mm; rule 1.75 on targets) → binned-majority headroom table first (E280)](plan_learning_headroom_before_training.md) — 10-31
 - [Budget ends, GO test never ran (E278 s4 FR 0/126) → extend once, bisect; no fix = stop + new exp w/ only the fix (E279)](plan_test_never_ran_plumbing_extend_bisect.md) — 10-31
 - [Split whole-net metric by bundle SPAN, not bundle nets (E278 s3 laid-group 346 mm, 309 on long legs vs 3.4 mm ribbon)](plan_split_whole_net_metric_by_bundle_span.md) — 10-31
-- [exp step counts a step: start note burned E275/E278/E283/E284/E286 (1st step of a new exp) → check steps at PLAN, exp budget --add 1; RFC step-per-cycle](plan_exp_step_note_burns_budget.md) — 10-31
+- [exp step counts a step: start note burned E275/E278/E283/E284/E286; E284 s5 logged while job ran → check steps at PLAN, exp budget --add 1; RFC step-per-cycle](plan_exp_step_note_burns_budget.md) — 10-31
 - [Weave = same-part neighbour bundles (E277 J5-RN5/RN4 305/601 mm), 3 mm at crossings → under-pass stopped at Part A; E278 laned ribbon](plan_weave_is_same_part_neighbours_not_crossings.md) — 10-31
 - [Stand-in start works (E276 66/66) but straight ribbons laid 6/33, pads block → search fixed copper around pads; E277 under-pass](plan_straight_ribbon_blocked_by_pads_standin_works.md) — 10-31
 - [FR ignores fixed partial ribbon while the pad stays a start (E274 s2 10/10 dangling, b -14%) → E276 stand-in pad at ribbon end](plan_fr_ignores_fixed_copper_start_at_pad.md) — 10-31
