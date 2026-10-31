@@ -1,0 +1,47 @@
+{
+ "id": "E267",
+ "title": "Negotiated window finisher: lift the open's net and every net in its way inside a small window, route them all together with our own two-layer search on a half…",
+ "directive": "D012",
+ "line": "",
+ "lever": "finish",
+ "hypothesis": "E259 laid the target in 17 of 51 wire-blocked opens once all blockers were lifted but lost a lifted net in 16, because it re-laid them one at a time in a fixed order. Routing them together with a rising price for shared cells (negotiated congestion, as in PathFinder) lets the nets trade room and layers, so the target and all lifted nets join; half pitch (E265: the only setting with legal paths) gives the room.",
+ "change": "Step 1 (measure, scripts/, informational): on own-finisher v1's boards of dev-v2-rs2, for the 51 wires and 43 via opens, a 10 mm window around the open's gap (E259 windows); lift the target and the blocker nets inside the window only (copper outside stays; window-border crossings become fixed ends); route all with our own two-layer search at half pitch, each net's own width and clearance, overlap price x1.5 per round plus a history price, up to 30 rounds; per open: rounds to no overlap, all joined yes/no, new KiCad DRC errors on the board with the window replaced. Part A PSLab and karabas-nano (20 wires opens), part B the rest. Step 2: the passing windows as a stage after own-finisher (own-finisher v2) on the 10 unclean boards plus the 46 clean ones. Step 3: register it for the Referee.",
+ "check": "Stop line in step 1: fewer than 8 of the 94 windows (or fewer than 2 of part A's 20 if the step ends there) end with the target and every lifted net joined and 0 new DRC errors -> stop; the lesson says whether rounds did not converge, nets were lost, or DRC failed. GO (step 2): opens on the 10 boards fall by at least 8 against own-finisher v1 (128), 0 connections lost, 0 new DRC errors, the 46 clean boards stay clean; then the Referee on dev-v2-rs2.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E259, E132, E134, E137 and E139 re-laid nets one at a time or handed them to Freerouting; this routes the target and all lifted nets together with a rising price for shared room until none overlap (negotiated congestion), on the half-pitch grid E265 found is the only one with legal paths.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T04:51:14",
+ "by": "lead",
+ "cycle": "20261031-044840-c1",
+ "similar": [
+  {
+   "id": "E259",
+   "score": 0.47
+  },
+  {
+   "id": "E134",
+   "score": 0.4
+  },
+  {
+   "id": "E139",
+   "score": 0.37
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on P8000, PSLab, karabas-nano, Aleste, 120-channel: after own-finisher v1 (128 opens), 51 wires opens (P8000 16, PSLab 11, karabas 9, Aleste 6) and 43 via opens (Aleste 24, 120-channel 10); lifting all blockers in a 10 mm window and re-laying one at a time laid the target in 17 of 51 but lost a lifted net in 16, 0 legal (E259)",
+ "history": [
+  {
+   "when": "2026-10-31T04:51:14",
+   "by": "lead",
+   "cycle": "20261031-044840-c1",
+   "what": "created"
+  }
+ ]
+}
