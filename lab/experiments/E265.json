@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T04:39:52",
+   "cycle": "20261031-043540-c1",
+   "by": "builder",
+   "note": "measure which finisher setting hides paths; DRC each reject"
+  },
+  {
+   "when": "2026-10-31T04:47:16",
+   "cycle": "20261031-043540-c1",
+   "by": "builder",
+   "note": "S1 totals: legal alone 6 of 45 no-path (E half-pitch 5 on Aleste, A 1 Balthazar); A finds 30 but all illegal; 0 of 18 rejects legal alone (clearance 18, hole_clearance 13, hole_to_hole 10, track_width 9). Stop line hit."
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
