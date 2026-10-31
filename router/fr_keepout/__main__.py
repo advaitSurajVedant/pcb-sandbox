@@ -753,6 +753,8 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
         from router.fr_keepout import bundles, staged
         data = bundles.compute_sub(inp)
         keep = staged.bundle_nets((data or {}).get("bundles", []))
+        if os.environ.get("E286_STAGE1_NETS_FILE"):  # E286 (default off): stage 1 routes these nets (oracle hard set) instead
+            keep = set(Path(os.environ["E286_STAGE1_NETS_FILE"]).read_text().split("\n")) - {""}
         info["staged"] = {"bundle_nets": len(keep)}
         left1, jt1 = base.plan(budget_s, time.monotonic() - t0)
         if keep and jt1 >= 15:

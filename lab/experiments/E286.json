@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E132, E192, E267 moved wires after the route and freed none; E141 tried to predict blocker nets and its model failed. This changes the order before routing with oracle labels and no model, to measure whether order can matter at all",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T11:07:58",
+   "cycle": "20261031-110505-c1",
+   "by": "builder",
+   "note": "build hard-set script and launcher"
+  },
+  {
+   "when": "2026-10-31T11:08:59",
+   "cycle": "20261031-110505-c1",
+   "by": "builder",
+   "note": "scripts/e286_hardset.py, router/e286_launch.py, env hook E286_STAGE1_NETS_FILE (default off); dry run ok"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
