@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E223 ripped a whole bundle, laid a planned ribbon and had Freerouting re-route the 11-18 nets it crossed; E213 searched each wire with a lane cost; E256 searched a ribbon-wide corridor. This one searches nothing for the middle: it copies one legal path, moves no other net, keeps the follower's own v40 copper when a copy doesn't fit, and accepts per wire on boards already clean.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-30T18:45:40",
+   "cycle": "20261030-184111-c1",
+   "by": "builder",
+   "note": "part A ceiling: free-lane mm of leader offset copies on 5 boards"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
