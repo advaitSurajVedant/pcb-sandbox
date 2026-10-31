@@ -12,11 +12,11 @@
  "why_new": "E145 learned which nets hold one layer (whole-net layer call, used as a hard hold and lost opens); E224 learned who yields at a crossing. This predicts only the exit at each bundle end (side and first-3-mm layer), the part E270 named (FANOUT largest when the board holds only bundles), and is judged against the plain rule on held-out boards before any routing.",
  "bugfix": "",
  "steps": [],
- "status": "planned",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Not run: its use is gone. It was to pick the exit side and layer for E271's stubs, but stubs on the right side and layer did not keep pairs together (E271: FANOUT 2563 -> 2844 mm), and side plus layer explain only 20% of FANOUT mm (739 of 3747); 80% is same-side spreading after the pins. A learning bet must target which bundles to lay as ribbons or their shape, not the exit.",
  "created": "2026-10-31T05:36:07",
  "by": "lead",
  "cycle": "20261031-053308-c1",
@@ -42,6 +42,13 @@
    "by": "lead",
    "cycle": "20261031-053308-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T05:52:08",
+   "by": "lead",
+   "cycle": "20261031-054944-c1",
+   "what": "stopped: Not run: its use is gone. It was to pick the exit side and layer for E271's stubs, but stubs on the right side and layer did not keep pairs together (E271: FANOUT 2563 -> 2844 mm), and side plus layer explain only 20% of FANOUT mm (739 of 3747); 80% is same-side spreading after the pins. A…"
   }
- ]
+ ],
+ "ended": "2026-10-31T05:52:08"
 }
