@@ -11,9 +11,24 @@
  "why_budget": "",
  "why_new": "E265 measured the setting offline (one open at a time, KiCad per path) and stopped; E267 tried negotiation. This puts E265's legal setting into the version as a keep-only-clean round and has it scored.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
- "versions": [],
+ "steps": [
+  {
+   "when": "2026-10-31T06:53:56",
+   "cycle": "20261031-065030-c1",
+   "by": "builder",
+   "note": "round 4 at board's own gap in maze_finisher, off by default"
+  },
+  {
+   "when": "2026-10-31T06:56:03",
+   "cycle": "20261031-065030-c1",
+   "by": "builder",
+   "note": "round 4 (quarter track pitch grid, keep-only-clean): Aleste 3/26, 120-channel 1/12, PSLab 0/9 closed, 0 new errors; total 4, stop line not hit. runs/builder/e269/s1.md"
+  }
+ ],
+ "status": "scoring",
+ "versions": [
+  "own-finisher-v2"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -42,6 +57,12 @@
    "by": "lead",
    "cycle": "20261031-051028-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T06:56:22",
+   "by": "builder",
+   "cycle": "20261031-065030-c1",
+   "what": "version own-finisher-v2 registered"
   }
  ]
 }

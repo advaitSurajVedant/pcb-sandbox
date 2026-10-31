@@ -3,7 +3,7 @@ Round 1: lay every open connection (shortest first) with the two-layer grid sear
 keep a wire only if a batch KiCad DRC shows no new shorts and no new errors. Round 2: retry the misses with a bigger search
 cap and margin. Round 3: misses found when searched alone on the original board are laid first, the kept wires re-laid after
 them; kept only if the count of kept wires rises. Width is the net's own width (never narrower: narrower is a width-rule error).
-finish(routed, inp, out_dir, rounds=1, budget_s=600) (E252 step 1: rounds 2+3 added 12 < 15, so round 1 only by default) -> dict with "final" (path), "kept" ([r1, r2, r3]), opens, DRC."""
+finish(routed, inp, out_dir, rounds=1, budget_s=600) (E269: r4=True adds round 4, the misses on a quarter-track-pitch grid, keep-only-clean; E252 step 1: rounds 2+3 added 12 < 15, so round 1 only by default) -> dict with "final" (path), "kept" ([r1, r2, r3]), opens, DRC."""
 from __future__ import annotations
 
 import os
@@ -22,11 +22,12 @@ def _key(o):
     return (o["net"], tuple(o["a"]), tuple(o["b"]))
 
 
-def _batch(routed, inp, order, out, bt0, before0, deadline, big=False):
+def _batch(routed, inp, order, out, bt0, before0, deadline, big=False, fine=False):
     """Lay `order` on `routed` in that order, then DRC-filter. Returns (cand, kept_opens, found)."""
     from router.fr_keepout import last_pass
     out.mkdir(parents=True, exist_ok=True)
-    old = (MF.MAX_EXPAND, MF.MARGINS)
+    old = (MF.MAX_EXPAND, MF.MARGINS, MF.FINE)
+    MF.FINE = fine
     if big:
         MF.MAX_EXPAND, MF.MARGINS = 3000000, (8.0, 20.0, 40.0)
     try:
@@ -47,7 +48,7 @@ def _batch(routed, inp, order, out, bt0, before0, deadline, big=False):
             ls, uu = MF.lines_for(F, ids, o["net"], res)
             laid.append({"o": o, "lines": ls, "uuids": uu})
     finally:
-        MF.MAX_EXPAND, MF.MARGINS = old
+        MF.MAX_EXPAND, MF.MARGINS, MF.FINE = old
     found, keep = len(laid), list(laid)
     cand = out / "cand.kicad_pcb"
     for _ in range(4):
@@ -71,7 +72,7 @@ def _opens(routed, inp):
     return m.autopsy(str(routed), str(inp))["list"]
 
 
-def finish(routed, inp, out_dir, rounds=1, budget_s=600.0, opens=None):
+def finish(routed, inp, out_dir, rounds=1, budget_s=600.0, opens=None, r4=False):
     from router.fr_keepout import last_pass
     t0 = time.time()
     deadline = t0 + budget_s
@@ -125,6 +126,12 @@ def finish(routed, inp, out_dir, rounds=1, budget_s=600.0, opens=None):
             if len(k3) > len(kept_ops):
                 kept[2] = len(k3) - len(kept_ops)
                 cur = cur3
+    kept.append(0)
+    if r4 and miss and time.time() < deadline:   # E269 round 4: misses again on a quarter-pitch grid, keep only clean
+        cur4, k4, _ = _batch(cur, inp, miss, out_dir / "r4", bt0, before0, deadline, big=True, fine=True)
+        kept[3] = len(k4)
+        if k4:
+            cur = cur4
     after, _, bt1 = last_pass._score(cur, inp)
     nt = sorted(t for t, n in bt1.items() if n > bt0.get(t, 0))
     info.update(final=str(cur), kept=kept, opens_after=after[1], new_shorts=max(0, after[0] - before0[0]),
