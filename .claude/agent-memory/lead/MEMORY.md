@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Fixed ribbon stripped by our own legalize (E274 s1 28/63) + aimed along row normal → spec aim point + per-stage survival; re-test once](plan_fixed_copper_stripped_by_own_legalize.md) — 10-31
 - [Rank diagnose classes by ours minus designer per board (E273 a=6475 but 4339 Aleste where designer spreads more) → E274 on class b, split a](plan_rank_classes_by_gap_vs_designer.md) — 10-31
 - [Exit stubs worse (E271 FANOUT 2563→2844, 35% ripped ALONE); 80% FANOUT = same-side spread → E273 split by cause, E272 stopped unrun](plan_exit_stubs_worse_spread_is_same_side.md) — 10-31
 - [Kept-mm ratio passed on paper by completion (E270 ALONE 1.46x = Aleste 19 vs 42 open; share flat/lower 4/4) → stop lines add kept share + w/o top board](plan_ratio_stop_line_confounded_by_completion.md) — 10-31
