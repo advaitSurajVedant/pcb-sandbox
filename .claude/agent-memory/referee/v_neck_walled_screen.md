@@ -17,3 +17,4 @@ gpu-run must be its own bare Bash call.
 - 10-30 17:35 poll: running, ~37 of 56 boards
 - 10-30 17:38 poll: running, still going
 - 10-30 17:41 poll: running, ~40+ of 56 boards
+- 10-30 17:45 poll: running, ~50 of 56 boards; pcb-gqrf (E252 own-finisher-v1, needs PCB_OWN_FINISHER=1) waits for this job to end
