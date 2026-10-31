@@ -43,11 +43,11 @@
    "note": "bisect: dummy wire next to stand-in blocks FR; 126->64 (no wires), ->25 (gap 1 mm); not fixed"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Where the stand-ins sit is the part that fails, not the lanes. Lanes lay and pass the clash check (srambo 9 of 9 groups, karabas-nano 10 of 16), but on srambo Freerouting left all 126 pad-to-stand-in halves open (ribbons off: 0). Bisect at 150 s, same seed: without the fixed lane wires 64 open, so the wire end and its pad 0.46 mm from each start stand-in (0.21 mm gap, rule 0.19) block Freerouting…",
  "created": "2026-10-31T07:04:02",
  "by": "lead",
  "cycle": "20261031-070153-c1",
@@ -85,6 +85,13 @@
    "by": "lead",
    "cycle": "20261031-074538-c1",
    "what": "budget +1: Steps 1-4 built and checked the lanes (srambo 9 of 9 groups, karabas 10 of 16, 0 lane clashes) but the on/off test never ran: with lanes in the board Freerouting routed 0 of 126 pad-to-stand-in halves from pass 1, while E276's stand-ins without lanes routed 66 of 66. That is a plumbing f…"
+  },
+  {
+   "when": "2026-10-31T07:58:24",
+   "by": "lead",
+   "cycle": "20261031-075752-c1",
+   "what": "stopped: Where the stand-ins sit is the part that fails, not the lanes. Lanes lay and pass the clash check (srambo 9 of 9 groups, karabas-nano 10 of 16), but on srambo Freerouting left all 126 pad-to-stand-in halves open (ribbons off: 0). Bisect at 150 s, same seed: without the fixed lane wires 64…"
   }
- ]
+ ],
+ "ended": "2026-10-31T07:58:24"
 }

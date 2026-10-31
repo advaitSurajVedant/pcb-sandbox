@@ -10,3 +10,5 @@ Rule: extend once (`lab.py exp budget E<n> --add 1 --why "..."`) when the idea i
 
 **Why:** stopping leaves a lesson "not tested", which the next experiment can't build on; a bisect that isolates the faulty part is a usable lesson either way.
 **How to apply:** only once per experiment and only when a prior experiment proved the other half works; otherwise stop. `exp budget` needs `--why`, not `--why-budget`. Related: [[plan-exp-step-note-burns-budget]].
+
+Outcome (10-31 08:00): E278 s5's bisect named the arm (wires 0.46 mm from packed stand-ins: 126 open -> 64 without wires, 25 with the gap +1.0 mm) but fixed nothing. Applied the rule: stopped E278 with a lesson that names the arm and its numbers, and opened E279 with ONLY the fix plus the test that never ran (budget 3, with the step-1 gate and the stop line on the same count: <= 5 / > 20 of 126). Never extend a third time.
