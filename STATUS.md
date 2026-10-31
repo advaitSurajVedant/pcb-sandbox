@@ -1,9 +1,9 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet (keep bus wires together): the change that keeps each bus lane whole is built and tested on a small case. Its first real run (srambo, about 13 minutes) starts this cycle if the order check below is already decided, else when its job ends about 13:05. Then karabas-nano (about an hour). Stop if less than half the lane copper survives. No answer needed.
-- Order check (route the connections that ended blocked by other wires first): 2 of its 3 boards are done and look short of the 30% bar (missing connections P8000 16 to 14, PSLab 11 to 10, informational). If the builder confirms, the third board cannot change the answer, so we stop its run to free the job place for the main bet. No answer needed.
-- Learning bet (your directive on thinking about the data first): its own rule says it trains only if the order check shows headroom. If the check says no, I close it next cycle and start a new learning bet on a different failure, with its first step the cycle after. No answer needed.
+- Main bet (keep bus wires together): the first real run of the change that keeps each bus lane whole (srambo board) started 12:35 and ends about 12:48; the builder reads it next and, if at least half the lane copper survives, starts karabas-nano (about an hour). No answer needed.
+- Order check closed: routing first the connections that other wires block barely helped (missing connections 16 to 14 and 11 to 10, under the 30% bar), while that copper survived every stage. These connections are walled in at the real wire gap, not lost to order. No answer needed.
+- Learning bet (your directive on data first, AlphaChip): the old bet closed with the order check. The new one learns from our placement search's own routed layouts (about 26 per board, 923 stored) which layouts route well, so the search can try 10 times more. Its first step, this cycle, only counts the data and checks whether simple wire length already ranks the layouts; no training without room. No answer needed.
 - Finishing: our own search after Router v40 is confirmed by the Referee (missing connections 280 to 128/126/115, the same 46 clean boards). Its finer second round is being scored now. No answer needed.
 - [human] On 10-28 you approved letting the diagnosis tool read each board's own wire gap; it is not applied yet, and only you can change that shared tool. At the gap it uses now, 29 of 30 paths it says exist break KiCad's rules. If you don't apply it, the builder re-checks at the real gap by hand.
 - [human] 16 of the 128 missing connections are already joined by a copper fill, by KiCad's own check. I asked that the diagnosis tool stop counting them (option A; B: the builder subtracts them by hand). If you don't answer, the builder subtracts them, marked informational.
@@ -39,12 +39,11 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261031-123102-c1, 10-31; E269 scoring, e286 karabas still routing)
-- pcb-k3j5 now (P0): E286 read on P8000 + PSLab vs c3 (opens, DRC, hard-net fixed copper per stage). Neither >= 30% -> gpu-run --stop e286, step note "no headroom" or "void: copper stripped at <stage>".
-- Same step: bare launch e289srambo (router/e289_launch.py srambo); no chain script, no e287_bc, no E289 note.
-- Next: srambo read vs stop (final lane < 50% of laid, or unconnected > off+finisher + 3) -> karabas launch; part B0 in that read.
-- Next PLAN: E286 "no headroom" -> stop E287 per its check, new D006 learning exp (different failure). "void" -> the E289 lock (legalize keeps fixed copper) is the fix to re-test order on.
+## Next (PLAN c20261031-123714-c1, 10-31; e289srambo running since 12:35, E269 scoring)
+- pcb-4r3v now (P0): E290 s1 offline audit of joint-search-v5 candidates (routed outcomes, spread, best vs kept, HPWL/RUDY Spearman held-out); step note with stop word.
+- Same step: pcb-lqnw if e289srambo ended: stop line (final lane < 50% of laid, or unconnected > 3) -> karabas launch bare.
+- E289 at 3/5: the karabas read is step 4; the 3-run GO needs an extension (one reason: part A + build used 3).
 - Every kept-mm line on karabas-nano needs 3 runs (spread 323 mm). Aleste (75% of the per-chip-pair gap) after E289.
-- Open: E289 core 3/5, E287 learn 2/4 (on hold), E269 finish 2/3 scoring, E286 diagnose 2/3.
+- Open: E289 core 3/5, E290 learn 0/4, E269 finish 2/3 scoring. E286, E287 stopped.
 - Referee: pcb-hqkz (E269 own-finisher-v2 vs v1; job running since 10:55).
 - RFCs open, no owner answer: bundle score once per wire (+ P8000 Front/Back layers); autopsy drops zone-joined opens; board clearance approved 10-28, not applied.

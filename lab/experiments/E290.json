@@ -1,0 +1,47 @@
+{
+ "id": "E290",
+ "title": "Learned routability score for candidate placements: predict a placement's routed opens from its pin and net density, so the placement search screens many more…",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "Routed opens of a placement depend on local pin and net crowding that a small model can read from density maps better than wire length or a plain congestion estimate; with it the search can screen 10x more placements at the same routing time and find ones that route clean on boards where today it finds none",
+ "change": "Step 1 (scripts/, offline, minutes, no new routing): data audit + headroom table on the stored joint-search-v5 runs (22 runs, place-v2): per board, candidates with a routed outcome, spread of routed opens across candidates, best candidate vs the kept one, and how well wire length (HPWL) and a plain congestion estimate (RUDY) rank them, board-held-out. Step 2: small model (per-layer pin/net density maps -> routed opens and cause counts) trained on the candidates of the runs, held-out boards, vs HPWL and RUDY. Step 3: model screens 10x candidates inside the search, routes the top ones at equal time. Step 4: version + model card.",
+ "check": "Step 1 STOP if fewer than 200 candidates have a stored routed outcome (labels missing), or if on the unclean boards the routed opens hardly vary (best candidate within 1 open of the kept one on 14 of 16), or if RUDY already ranks routed opens with Spearman >= 0.7 held-out (no room). Step 2 GO to step 3 only if the model beats the better of HPWL/RUDY by >= 0.15 Spearman on held-out boards and its top pick has fewer opens than the kept one on >= 4 boards. Step 3 GO: clean boards on place-v2 > 19 (same evaluator e12), 0 placement-legality fails, run time <= 1.2x.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "No learning experiment has used our own routed candidate placements as labels; E027 changed the packing, not the choice. This is the AlphaChip-style proxy the owner named: learn routability from routed results, then use it to search wider.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T12:40:39",
+ "by": "lead",
+ "cycle": "20261031-123714-c1",
+ "similar": [
+  {
+   "id": "E287",
+   "score": 0.27
+  },
+  {
+   "id": "E060",
+   "score": 0.26
+  },
+  {
+   "id": "E141",
+   "score": 0.26
+  }
+ ],
+ "tasks": [],
+ "target": "wires, walled and via on place-v2: 16 of 35 boards unclean after the placement champion joint-search-v5 (e12); it routes about 26 candidate placements per board (923 stored, 11-47 per board) and keeps one; step 1 gives the cause split per unclean board",
+ "history": [
+  {
+   "when": "2026-10-31T12:40:39",
+   "by": "lead",
+   "cycle": "20261031-123714-c1",
+   "what": "created"
+  }
+ ]
+}

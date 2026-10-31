@@ -25,11 +25,11 @@
    "note": "STOP (informational): 6 boards, 0 wires-blocked opens (opens: 0,1,0,2,0,19, all free); run 7-22s; c3 validity not checkable (no snapshots). Stop line met, labels too sparse."
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The labels are the part that fails, and the order check removed the reason to learn them: on 6 small designers' boards our Freerouting run left 0 wire-blocked opens (opens 0,1,0,2,0,19, all free), and E286 showed routing the wire-blocked set first cuts opens by only 9-12% (P8000 16->14, PSLab 11->10), so predicting that set cannot reach the bar. Stopped by its own check (step 2 runs only on headr…",
  "created": "2026-10-31T11:35:50",
  "by": "lead",
  "cycle": "20261031-113402-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261031-113402-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T12:40:25",
+   "by": "lead",
+   "cycle": "20261031-123714-c1",
+   "what": "stopped: The labels are the part that fails, and the order check removed the reason to learn them: on 6 small designers' boards our Freerouting run left 0 wire-blocked opens (opens 0,1,0,2,0,19, all free), and E286 showed routing the wire-blocked set first cuts opens by only 9-12% (P8000 16->14, PS…"
   }
- ]
+ ],
+ "ended": "2026-10-31T12:40:25"
 }

@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "Before training on the GPU, think hard about the data and the training method, and look at similar programs in the field, so a model learns something that really helps routing",
- "plan": "Data first, again. Learning which connections end blocked by other nets' wires (E287) found none on 6 small designers' boards (all routed nearly clean), but the check only sampled small boards; our blocked connections live on big boards. Next step: the same labels on 6 big boards (300+ connections), a count of how many big boards the pool has, and a check that the cheap labels match what our full router leaves blocked on 3 test boards. If the labels are still too few, or too few big boards exist, the learning bet stops here and moves to the cause the labels show is common (they now count all four causes). Training happens only if routing those connections first actually helps (order check, E286), and the model must beat a plain crossing count on boards it never saw.",
+ "reading": "Before training on the GPU, think hard about the data and the training method, and look at similar programs in the field (AlphaChip and others), so a model learns something that really helps routing",
+ "plan": "Learning which connections end blocked by other wires is closed: routing them first barely helped (missing connections 16 to 14 and 11 to 10). Next we learn like AlphaChip does: our placement search already routes about 26 candidate layouts per board (923 stored). First step, this cycle: count how many have a routed result, how much their missing connections vary, and whether wire length or a plain crowding estimate already ranks them. Only if there is room, a small model learns from crowding maps to predict a layout's missing connections, so the search can try 10 times more layouts at the same routing time.",
  "question": "",
  "experiments": [
   "E076",
@@ -62,7 +62,8 @@
   "E282",
   "E283",
   "E285",
-  "E287"
+  "E287",
+  "E290"
  ],
  "result": "",
  "owner_note": "",
@@ -618,6 +619,18 @@
    "by": "lead",
    "cycle": "20261031-114125-c1",
    "what": "read: Data first, again. Learning which connections end blocked by other nets' wires (E287) found none on 6 small designers' boards (all routed nearly clean), but the check only sampled small boards; our blocked connections live on big boards. Next step: the same labels on 6 big boards (300+ connec…"
+  },
+  {
+   "when": "2026-10-31T12:40:39",
+   "by": "lead",
+   "cycle": "20261031-123714-c1",
+   "what": "experiment E290: Learned routability score for candidate placements: predict a placement's routed opens from its pin and net density, so the placement search screens many more…"
+  },
+  {
+   "when": "2026-10-31T12:40:54",
+   "by": "lead",
+   "cycle": "20261031-123714-c1",
+   "what": "read: Learning which connections end blocked by other wires is closed: routing them first barely helped (missing connections 16 to 14 and 11 to 10). Next we learn like AlphaChip does: our placement search already routes about 26 candidate layouts per board (923 stored). First step, this cycle: coun…"
   }
  ]
 }
