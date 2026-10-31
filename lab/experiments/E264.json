@@ -1,0 +1,47 @@
+{
+ "id": "E264",
+ "title": "One bus at a time after the route: rip the bus and the wires in its way, Freerouting routes it as one wide stand-in with the rest locked, keep only if nothing…",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Stand-ins win on the buses they reach (E258 284->409 of 422 mm) but lose when they crowd the whole route; re-routing one bus at a time on v40's finished board, with only the bus and the wires in its corridor ripped and a rollback when opens, DRC or kept mm get worse, keeps the wins and cannot lose",
+ "change": "scripts/ only, default off: input = v40 seed-0 boards of the 5 boards (E261 control). For each bundle with a stand-in (E261 stubs, full clearance, not 0.8), largest designer mm first: rip the bundle's wires plus other nets' wires inside its corridor (hull of the two pin groups and the bundle's v40 wires, +1 mm; cap 15 nets), lock all other copper, Freerouting (frozen settings) routes the stand-in plus the ripped nets, split the stand-in (e261_split.py); accept if 0 opens, 0 new KiCad DRC errors and the board's kept mm rises; else restore. Per-bundle table: ripped nets, FR result (unrouted / broken / routed), split ok, ripped nets re-routed, delta mm, DRC, accepted.",
+ "check": "Kept side-by-side mm on the 5 boards (counted once, e261_count.py) >= 1591 (control 1441 + 150) with 0 opens and no new KiCad DRC errors against the control. Stop line after step 1 (srambo + Control): 0 bundles accepted or < +30 mm on the two -> stop, naming the part from the table (stand-in unrouted, split broken, ripped nets not re-routed, DRC).",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E258/E261 laid all stand-ins before the route (crowding); E223 re-laid our own ribbons after the route on dense boards with no rollback; E257 copied v40's leader path with no rip of other nets. New: post-route, one bus at a time, Freerouting routes the wide stand-in with a corridor of other nets ripped and re-routed in the same run, per-bus rollback, on the 5 small boards with room.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T04:16:34",
+ "by": "lead",
+ "cycle": "20261031-041415-c1",
+ "similar": [
+  {
+   "id": "E258",
+   "score": 0.54
+  },
+  {
+   "id": "E261",
+   "score": 0.49
+  },
+  {
+   "id": "E223",
+   "score": 0.33
+  }
+ ],
+ "tasks": [],
+ "target": "bundles on srambo, Control board, wavegen, thermal printer, tiny-8088: Router v40 (seed 0) keeps 1441 of the designers' 2518 mm counted once; E261's stand-ins laid before routing crowded other nets (36 stand-ins: 1012 mm, srambo 42 opens; only 4 of 36 split); pruned to 7 that split: 1484 mm (+43) with 2 opens and +286 DRC errors",
+ "history": [
+  {
+   "when": "2026-10-31T04:16:34",
+   "by": "lead",
+   "cycle": "20261031-041415-c1",
+   "what": "created"
+  }
+ ]
+}
