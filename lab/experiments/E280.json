@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "Not a model: measures, before any training, which choice has clean labels and room above the rule, the check E275 lacked (bimodal labels found only after training)",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T08:17:37",
+   "cycle": "20261031-081437-c1",
+   "by": "builder",
+   "note": "start: measure three via/layer labels"
+  },
+  {
+   "when": "2026-10-31T08:18:43",
+   "cycle": "20261031-081437-c1",
+   "by": "builder",
+   "note": "rows: via-near-pin 15462 labels cv rule .122 vs binned .131; layer 842 labels .333/.335; group 1658 labels .254/.270; none beats rule; DECISION none (informational)"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

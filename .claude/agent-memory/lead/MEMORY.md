@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Stop line hit on a half-built change (E257 s2 builder simplified; E279 s1 my spec staggered start only, far 50/50 open) → continue, same line](plan_join_spec_simplified_check_impl_before_stop.md) — 10-31
 - [Learn lost to rule, bimodal labels found after training (E275 2.89 vs 3.11 mm; rule 1.75 on targets) → binned-majority headroom table first (E280)](plan_learning_headroom_before_training.md) — 10-31
 - [Budget ends, GO test never ran (E278 s4 FR 0/126) → extend once, bisect; no fix = stop + new exp w/ only the fix (E279)](plan_test_never_ran_plumbing_extend_bisect.md) — 10-31
 - [Split whole-net metric by bundle SPAN, not bundle nets (E278 s3 laid-group 346 mm, 309 on long legs vs 3.4 mm ribbon)](plan_split_whole_net_metric_by_bundle_span.md) — 10-31
@@ -25,7 +26,6 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [Total kept-mm stop line hid changed bundles at 0.0 (E258 s1; pad-less nets dropped on save; fixed 284→409 of 422) → per-bundle split before stop](plan_stop_line_check_per_bundle_on_changed_bundles.md) — 10-31
 - [Copies into finished board fit 0 bundles even whole-group stripped (E257 s5 1319→1319) → reserve room during FR route: wide stand-in net (E258)](plan_copies_into_finished_board_reserve_room_during_route.md) — 10-31
 - [Join NO-GO (E257 s3 46/65 hops walled) but script stripped 1 follower at a time, siblings kept old copper → +2: blocker count, whole-bundle strip](plan_join_fail_check_siblings_stripped.md) — 10-31
-- [NO-GO on a simplified part (E257 s2 "searched join" built as straight ≤3 mm, 1319→1321) → don't stop; next step builds that part (pcb-x7xv)](plan_join_spec_simplified_check_impl_before_stop.md) — 10-30
 - [New counter: check totals + zero boards before its rule (E255 35808→9213 mm, P8000 0) → counter fix = part A of E256 s1; exp new --hypothesis](plan_new_counter_check_totals_before_rule.md) — 10-30
 - [Bundle score counts a bus once per chip pair (Aleste MA0-6 x15: 14537 vs 6023 mm once); E254 stopped 24/170 → count once, opens vs routed first](plan_bundle_score_counts_bus_per_chip_pair.md) — 10-30
 - [Bundle gap 75% Aleste (13920/18518 mm), P8000 not top 12 → rank boards by mm lost before core exp; E254 ribbon finisher](plan_bundle_gap_one_board_aim_there.md) — 10-30
