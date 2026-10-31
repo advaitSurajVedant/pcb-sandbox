@@ -25,11 +25,11 @@
    "note": "step1 srambo+Control: 0 of 35 bundles accepted, +0 mm (<+30). Fails: corridor >15 nets 12, no stand-in 12, split broken 8 on Control, DRC +100..230 when routed. runs/builder/e264/s1.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Re-routing one bus after the route as one wide wire is the part that fails, at every stage: on srambo + Control 0 of 35 buses kept (+0 mm; stop line +30). 12 skipped (corridor held more than 15 other nets); 12 had no wide stand-in at full clearance (no stub path from the pins); 8 of 9 routed stand-ins on Control did not split back into wires; of the 5 that routed and split, 4 kept the same or les…",
  "created": "2026-10-31T04:16:34",
  "by": "lead",
  "cycle": "20261031-041415-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261031-041415-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T04:38:07",
+   "by": "lead",
+   "cycle": "20261031-043540-c1",
+   "what": "stopped: Re-routing one bus after the route as one wide wire is the part that fails, at every stage: on srambo + Control 0 of 35 buses kept (+0 mm; stop line +30). 12 skipped (corridor held more than 15 other nets); 12 had no wide stand-in at full clearance (no stub path from the pins); 8 of 9 rout…"
   }
- ]
+ ],
+ "ended": "2026-10-31T04:38:07"
 }
