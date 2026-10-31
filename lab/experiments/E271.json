@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E197 laid FIXED straight stubs from ALL 239 long-row pins of karabas-nano, covering the via spots (opens 38 vs 22). Here only bundle pins, one exit side per bundle chosen toward its other end, wires left unfixed so Freerouting may rip them, and first an A/B on the bundle-only board where E270 showed the pins are where Freerouting parts the pairs. Not pre-laid whole buses (E216, E253, E261): only the first few mm at each end.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T05:38:03",
+   "cycle": "20261031-053308-c1",
+   "by": "builder",
+   "note": "A0 fanout split, then stub builder and ALONE A/B"
+  },
+  {
+   "when": "2026-10-31T05:48:36",
+   "cycle": "20261031-053308-c1",
+   "by": "builder",
+   "note": "Step 1: stop line missed (FANOUT 2563->2844, kept 1659->1774, open 0->3); stubs ripped 35pct and Freerouting turns at stub end; runs/builder/e271/s1.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
