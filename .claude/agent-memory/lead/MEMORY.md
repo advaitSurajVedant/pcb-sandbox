@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Missing-from-input fix: cross failures with presence first (E295 s1: 29/63 lanes dropped, but open = missing 18/29 vs present 17/34) → toy mechanism test can stop it](plan_presence_cross_before_export_fix.md) — 10-31
 - [Stage blamed for opens from router's log count (E291 "09 opens 4→40"); KiCad 47 at stage 08 already, lanes = unjoined islands (E293 wasted) → KiCad unconnected per snapshot in every stage table](plan_stage_blame_check_opens_at_prior_snapshot.md) — 10-31
 - [Late-stage NO-GO: off-by-default guard inert where failure absent is the fix once a change creates it (E291 s3 dangling.clean opens 4→40) → snapshot replay of that stage (E293)](plan_off_by_default_guard_replay_failing_stage.md) — 10-31
 - [Spread check empty by construction (E290: kept = best of 1-4 placements, 135 stored) → max-min over diverse candidates; make data first (E292)](plan_spread_check_empty_by_construction.md) — 10-31
@@ -43,49 +44,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [Total kept-mm stop line hid changed bundles at 0.0 (E258 s1; pad-less nets dropped on save; fixed 284→409 of 422) → per-bundle split before stop](plan_stop_line_check_per_bundle_on_changed_bundles.md) — 10-31
 - [Copies into finished board fit 0 bundles even whole-group stripped (E257 s5 1319→1319) → reserve room during FR route: wide stand-in net (E258)](plan_copies_into_finished_board_reserve_room_during_route.md) — 10-31
 - [Join NO-GO (E257 s3 46/65 hops walled) but script stripped 1 follower at a time, siblings kept old copper → +2: blocker count, whole-bundle strip](plan_join_fail_check_siblings_stripped.md) — 10-31
-- [New counter: check totals + zero boards before its rule (E255 35808→9213 mm, P8000 0) → counter fix = part A of E256 s1; exp new --hypothesis](plan_new_counter_check_totals_before_rule.md) — 10-30
-- [Bundle score counts a bus once per chip pair (Aleste MA0-6 x15: 14537 vs 6023 mm once); E254 stopped 24/170 → count once, opens vs routed first](plan_bundle_score_counts_bus_per_chip_pair.md) — 10-30
-- [Bundle gap 75% Aleste (13920/18518 mm), P8000 not top 12 → rank boards by mm lost before core exp; E254 ribbon finisher](plan_bundle_gap_one_board_aim_there.md) — 10-30
-- [Bundle score on arm's own input (graft copper in it) undercounts: E253 H 297 vs 2016 mm plain → input = plain unrouted board](plan_bundle_measure_plain_input.md) — 10-30
-- [bd defer --until +22m = 22 MONTHS (pcb-fid5 to 2028, E253); no minute unit → leave task open + poll, or +1h](plan_bd_defer_minutes_are_months.md) — 10-30
 - [Long arms one job/role; launcher must be router/ + committed (E253; E284 s3 lost: my spec said scripts/) → spec router/<exp>_launch.py](plan_multi_arm_long_runs_one_job_launcher.md) — 10-31
-- [Add-only finisher (0-new-DRC keep) vs absolute opens bar (E252 ≤180, ~201 after -79) → GO = opens fall + 0 lost, number as stretch](plan_add_only_stage_bar_absolute_count.md) — 10-30
-- [Region harness 15 exps, gain never board-tested (E250 26/44 near bar 28) → whole-board graft test before another region fix (E253)](plan_region_gain_never_board_tested.md) — 10-30
-- [Learn baseline arm beat model (E251 A* 27 vs M 21 vs FR 0, 0 DRC) → chain A+M vs A+A, then baseline = own finisher exp](plan_learn_baseline_arm_wins_promote_it.md) — 10-30
-- [Arm near bar (E250 s1 SEQ 23<28, 5/6 legal), 2nd arm unbuilt → loss table + 2nd arm on failures only + old search finishes rest](plan_arm_near_bar_measure_losses_add_fallback.md) — 10-30
-- [FR 1 pass 989 s joined 0/84 Aleste via nets even scoped (E249); 4th FR finisher on Aleste → own search E251; read finished job at PLAN](plan_fr_one_pass_fails_big_board_use_own_search.md) — 10-30
-- [Full check ~360 clashes in legs: B-end legs reused A-end order + planner kept plans its check rejected; ban loop no converge (E248 s1) → fix at generation](plan_planner_keeps_rejected_plan_fix_generation.md) — 10-30
-- ["Legal" plan skipped same-bus pairs+holes (E247 7/44); Aleste finisher gave FR 574 not 165 (E245 0 kept) → count what a check covers first](plan_check_skipped_same_group_pairs_and_scope_too_wide.md) — 10-30
-- [Legal plan (E246 152→0 clashes) still seq 15/44 vs alone 32 → laying search fails, not plan → lay plan geometry literally + blocker trace (E247)](plan_legal_plan_still_loses_lay_literally.md) — 10-30
-- [Keep-outs of unlaid buses lost 4 (E244 DE seq 15→11): plan not legal (7 tight bus pairs) → legs first + pairwise check + re-plan (E246)](plan_keepouts_worse_plan_not_legal.md) — 10-30
-- [Big board 0 under a 400 s cap < ~2 FR passes (E242 Aleste, 1st pass ~312 s) → not a NO-GO; gpu-run time arms (E245)](plan_board_zero_under_cap_shorter_than_fr_pass.md) — 10-30
-- [Near-even class split (E244 s1 WANDER 10/SHARE 8/CROSS 0) stalled "fix largest" → merge classes by shared cause (room not charged), spec that](plan_split_classes_share_cause_fix_the_cause.md) — 10-30
-- [Model spots 11 vs random 1 nets but whole-board DRC gate kept 0 (E242 s2 dangling stubs) → strip + per-net accept, GO on KEPT](plan_whole_board_gate_kept_zero_per_net_accept.md) — 10-30
-- [Stop line missed by 1 (E243 DE alone 34<35) but seq bar unreachable (seq 15, stub ≤10) → stop, blocker-class exp E244](plan_alone_vs_sequence_gap_names_part.md) — 10-30
-- [Via-cause opens have blockers [] → rip nothing; my 3 mm rip spec lost 40-280 opens (E242 s1) → lock-all + autopsy-path legality arm (s2)](plan_via_opens_have_no_blockers_rip_nothing.md) — 10-30
-- [Core blame moved 6 exps on P8000 PA (E236-E241), own spines never laid ALONE (DE 15/44) → E243 part A ALONE vs SEQUENCE first](plan_six_part_blame_chain_measure_alone_first.md) — 10-30
-- [Post-route full re-route can't fit frozen budget (E233 60/40: via 62→113) → local finisher w/ rip window + random/none arms (E242); E084 lock-all 7/207](plan_post_route_stage_budget_frozen_go_local.md) — 10-30
-- [Pin leg fails, not spine (E240 12/44, 89/119 violations below pin row) → split arm designer legs + own spine (E241 DE)](plan_pin_zone_fails_split_leg_vs_spine.md) — 10-30
-- [Designer-path arm passes, own plan fails (E238 39/44 vs 12/44: cell chain) → stop, new planner exp w/ S/K/D arms (E239)](plan_designer_arm_passes_own_plan_fails_new_planner_exp.md) — 10-30
-- [Builder skipped bar halves (E238 s2: arm K + DRC not run) → next bead part A = missing measurements on current best, then code](plan_bar_halves_skipped_measure_first.md) — 10-30
-- [Designer paths illegal at class rule (P8000 bus 0.5 pitch < 0.508; 0.15 clr = 85 DRC) → narrow width, keep clearance, 0-new-DRC bar (E238)](plan_designer_oracle_illegal_narrow_not_clearance.md) — 10-30
-- [Room fixed (E236 105→1/993) but layer laid 7/44 on designer's own paths ("pops" 20M) → stop per check, trace test ALONE/SEQUENCE (E237)](plan_layer_fails_designer_paths_trace_test.md) — 10-30
-- [Planner room model rejected designer's own copper (E235 105/993 overused, 6/24 laid) → step 1 = fit test + designer-path arm (E236 K/D)](plan_planner_fit_test_designer_copper_first.md) — 10-30
-- [Lay-only NO-GO void: plan.py Grid free map = pads+edge, blind to locked copper guided.py avoids (E235 7/24) → copper-aware flag + designer fit test](plan_laying_nogo_planner_blind_to_locked_copper.md) — 10-30
-- [exp new accepted a repeat at 0.29 (E234 movable = E202, lost 38.7 vs 22) → `exp similar` 2 phrasings, read lessons ≥0.25 first](plan_exp_similar_below_threshold_check_lessons.md) — 10-30
-- [Short side launch + main-bet read gated by one job end → both in ONE builder step; lead pre-reads summary.json into the read bead (E231/E229)](plan_fold_short_launch_into_main_bet_step.md) — 10-30
-- [Learn offline GO at full budget (E228 PSLab 27→12, 120ch 25→16) → stop, follow-on version exp (E233), referee bead dep-linked to build bead same PLAN](plan_offline_go_followon_prelink_referee.md) — 10-30
-- [One-board cause (P8000 PA self-crossings) not general (E232 1606 vs 1563, 9% vias near) → 1-step all-board count before a general fix](plan_one_board_anomaly_check_all_boards_first.md) — 10-30
-- [Job end gates launch + read → launch first (read deps on it, defer to ETA); idle slot step = 1-step diagnose for main bet (E232)](plan_launch_before_read_when_slot_frees.md) — 10-30
-- [Swap price confounded by dropped designer nets (E229 PA 19.5/25, 16 nets 2.9 m vs 24 vias) → hole + flattened arms, 3-way rule, 3 steps](plan_swap_price_confounded_add_hole_control.md) — 10-30
-- [Deferred beads idle: jobs end early 2x (e229d, e228use 1 h early) → gpu-run status each PLAN, bd undefer; offline hit rate ≠ route use (E228)](plan_deferred_reads_job_ended_early.md) — 10-30
-- [Builder NO-GO from 3-epoch flat retrain while step 1 had copper-zeroed 120ch 12/16 vs rule 0 (E228) → re-read check halves, extend, use test](plan_builder_nogo_ignores_step1_strong_arm.md) — 10-30
-- [Builder ran its handoff's gpu-run lines, ignored my bead notes (E228 s3 lost, exit 75, 18 s) → new bead, change in description line 1 + lead note in builder handoffs](plan_builder_follows_own_handoff_over_bead_notes.md) — 10-30
-- [Train step lost: gpu-run refused (uncommitted + slot held by E229 job, E228 s2) → spec foreground calls, epochs cut to <9 min](plan_train_step_slot_held_foreground_short_epochs.md) — 10-30
-- [Mixed-copper swaps clash (E229 11/13, S1 31 shorts) → drop hit designer nets in a scripts/ pre-pass, launch committed router/ job w/ --out](plan_mixed_copper_swap_clashes_drop_before_launch.md) — 10-30
-- [Ceiling split by board (E227 P8000 designer copper 8 < v40 18 < ours 32-34; karabas 34, via 22) → price our bundles by 1-bundle swaps (E229); guard refuses $VAR in Bash](plan_ceiling_split_by_board_price_bundles_by_swap.md) — 10-30
-- [Arm NO-GO void: job ran tool w/o its enabling flags (E225 A: no --room/--fr-s, opens_after_core==after 41/41) → rg cmd vs argv, spell flags in bead; env switches into referee bead (E231)](plan_arm_run_without_its_flags_void.md) — 10-30
-- [Named blocker ≠ sole blocker: E253 named 11/20, strip freed 6/20 → stop rules on blame = strip counts](plan_named_blocker_not_sole_blocker_strip.md) — 10-30
 - [Pre-laid bundles lost 7x, even FR-routed wide stand-ins (E261 1441→1012 mm, 4/36 split); E253 legal wires lost → post-route 1 bus + rollback (E264)](plan_prelaid_lost_fifth_time_bundle_after_route.md) — 10-31
 - [Older entries (32, moved 2026-10-31, E2xx ≤ E224 and 10-29 lessons)](index_older_2026-10-31.md) — rg there first
 - [Older entries (28, moved 2026-10-30, from 'PLAN: directive's p1 side exps ran 0 ste' on)](index_older_2026-10-30.md) — rg there first
@@ -105,3 +64,4 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [Full titles and hooks of every entry as of 2026-10-13 12:00](index_hooks_full_2026-10-13.md) — rg there when a line is too short; olde…
 - [Older entries (77, from 'PLAN: a version from a fixed consequence' on)](index_older_2026-10-14.md) — rg there first for older cases
 - [Planning rules](planning_rules.md) · [Env facts for planning](env_facts_for_planning.md)
+- [Older entries (42, moved 2026-10-31 b, the 10-30 lessons E225-E264)](index_older_2026-10-31b.md) — rg there first
