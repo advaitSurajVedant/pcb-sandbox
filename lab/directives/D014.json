@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 29 (pcb 8.5)",
  "status": "planned",
  "reading": "Two asks. Speed: should the slow parts move to C or C++, since big boards take up to 10,000 seconds. Bundling: take wires whose pins already sit next to each other and keep them together from end to end (as on karabas-nano, mirrored order too), decided by computation before routing about which wires form groups and which layer each group uses; a group may change layer together through a row of vias as often as it needs; try radical changes, a learned bundling model with a clear score or something simpler; do this as the plan-first core.",
- "plan": "Fixed lanes for a bus (laid by us, the outside router joins each pin to its lane) cut the tangling inside karabas-nano's buses by 88% and kept 9% more side-by-side length, but on srambo, whose buses the outside router already keeps together, they made things worse. Next (E284): lay lanes only for the buses the outside router tangles when it routes them alone, and test that on the full boards (karabas-nano, srambo, P8000) with the champion router, counting missing connections and side-by-side length against the designer's; if it holds, Aleste (the board with most of the gap) and a version for the Referee. The learning bet (E283) ranks the same buses from designers' boards. Speed: the slow part is the outside router's own passes, not our code, so a port would not shorten them; no port planned.",
+ "plan": "Fixed lanes for the tangled buses (E284) failed on the full boards: they removed the tangling on karabas-nano (45 mm to 0) but the wires kept side by side fell from 1157 to 805 mm and 4 more connections were left missing; srambo rose 4%. Next: one step finds which part lost that length (the laned buses or the others they pushed aside, and how much one run differs from the next), then a new main-bet experiment attacks that part; Aleste, which holds most of the gap, comes next. Speed: the slow part is the outside router's own passes, not our code, so a port would not shorten them; no port planned.",
  "question": "",
  "experiments": [
   "E209",
@@ -556,6 +556,12 @@
    "by": "lead",
    "cycle": "20261031-102353-c1",
    "what": "read: Fixed lanes for a bus (laid by us, the outside router joins each pin to its lane) cut the tangling inside karabas-nano's buses by 88% and kept 9% more side-by-side length, but on srambo, whose buses the outside router already keeps together, they made things worse. Next (E284): lay lanes only…"
+  },
+  {
+   "when": "2026-10-31T12:00:50",
+   "by": "lead",
+   "cycle": "20261031-115832-c1",
+   "what": "read: Fixed lanes for the tangled buses (E284) failed on the full boards: they removed the tangling on karabas-nano (45 mm to 0) but the wires kept side by side fell from 1157 to 805 mm and 4 more connections were left missing; srambo rose 4%. Next: one step finds which part lost that length (the l…"
   }
  ]
 }
