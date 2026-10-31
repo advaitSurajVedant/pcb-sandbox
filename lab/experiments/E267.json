@@ -25,11 +25,11 @@
    "note": "Part A totals: 0 of 26 windows pass (PSLab 0/16, karabas 0/10); 5 converged (via opens, 0 lifted) all with new DRC errors; wires: target has no path at half pitch even with blockers lifted, or 19-66 lifted opens. Table runs/builder/e267/s1.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The window re-route fails before any negotiation starts: of 26 windows on PSLab (16) and karabas-nano (10) after own-finisher v1, 0 ended with target and lifted nets joined and 0 new DRC errors. In 13 wire windows the target itself had no path at half pitch in round 1 even with every blocker lifted, so at the real rule these 'wires' opens are walled by pads and geometry, not by movable wires; 8 w…",
  "created": "2026-10-31T04:51:14",
  "by": "lead",
  "cycle": "20261031-044840-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261031-044840-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T05:12:26",
+   "by": "lead",
+   "cycle": "20261031-051028-c1",
+   "what": "stopped: The window re-route fails before any negotiation starts: of 26 windows on PSLab (16) and karabas-nano (10) after own-finisher v1, 0 ended with target and lifted nets joined and 0 new DRC errors. In 13 wire windows the target itself had no path at half pitch in round 1 even with every block…"
   }
- ]
+ ],
+ "ended": "2026-10-31T05:12:26"
 }
