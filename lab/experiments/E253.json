@@ -17,6 +17,12 @@
    "cycle": "20261030-171449-c1",
    "by": "builder",
    "note": "graft P8000 region wires, run H/S/V"
+  },
+  {
+   "when": "2026-10-30T17:32:10",
+   "cycle": "20261030-172828-c1",
+   "by": "builder",
+   "note": "V row done (scripts/e253_row.py): 18 opens (14 wires, 4 free), 0 shorts, 59 vias, bundle 1893 mm/8 vias in rows. H still running; S next."
   }
  ],
  "status": "running",
