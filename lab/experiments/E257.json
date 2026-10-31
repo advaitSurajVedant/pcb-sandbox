@@ -35,6 +35,18 @@
    "cycle": "20261030-215349-c1",
    "by": "builder",
    "note": "step 3 arm S2: kept 1319->1266 (GO 1719); followers searched 65, 46 failed a hop (30 pin->run); accepted 2, opens +1 srambo; DRC drops 8"
+  },
+  {
+   "when": "2026-10-31T01:06:15",
+   "cycle": "20261031-010222-c1",
+   "by": "builder",
+   "note": "step 5: count failures caused by group's own old wires; whole-bundle replace"
+  },
+  {
+   "when": "2026-10-31T01:10:53",
+   "cycle": "20261031-010222-c1",
+   "by": "builder",
+   "note": "step 5: part A own followers block 23 of 37 failing (>=15); part B whole-bundle replace kept 1319->1319, 0 bundles kept (srambo 4 dropped by DRC), opens 0; NO-GO under 1519"
   }
  ],
  "status": "running",
