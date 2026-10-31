@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E291 fixed legalize (lane clashes 540 -> 19 mm) and found a new stage that strips lanes: E054 and pcb-7ji9 tested the guard on boards with no lanes, where the opens came from upstream; here the cleanup itself opens 36 connections, and the change trims at the joint, not only undoes",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T16:18:06",
+   "cycle": "20261031-161435-c1",
+   "by": "builder",
+   "note": "keep lane copper in dangling cleanup; replay on srambo"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
