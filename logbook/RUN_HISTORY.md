@@ -592,3 +592,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-30 13:53 | referee | ok | 7 | 14/1.1k (206.4k) | 0 | 0 | 1c97d1e5 | The scoring run for neck-walled-v1 (task pcb-41i0) is still going, so I have no verdict y… |
 | | logbook | | | | | | b9bef1cb | run history and failures updated |
 
+near-cap builder 72
