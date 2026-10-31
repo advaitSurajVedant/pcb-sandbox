@@ -1,12 +1,12 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet (plan the bus wires first): the last test laid side-by-side wire groups as wide ribbons on 5 boards our router finishes cleanly. Alone on the empty boards they kept only 110 mm of the designers' 2518 mm side by side; our router keeps 1319. The ribbon search drops a whole group when one wire finds no path, so it stopped. The new test lays each group as one legal path plus copies of it shifted by one wire width, so the wires stay together from pin to pin. Step 1 tries this after our router, keeping a copy only where it fits; step 2 tries it first on the empty board. It needs 1719 mm kept, with no board losing a connection or gaining a rule error. No answer needed.
+- Main bet (plan the bus wires first): the new test lays each side-by-side wire group as one legal path plus copies of it shifted by one wire width, after our router, on 5 boards it finishes cleanly. First half done: along our router's own paths there is room for copies worth 809 to 1003 mm of extra side-by-side length (the test stops below 400). The second half lays the copies and keeps each only if it breaks no rule; it needs our router's 1319 mm to rise to 1719 with no connection lost. No answer needed.
 - [human] The bundle score counts a bus once for every pair of chips it passes. I asked to count each wire once (option A); option B leaves it. I added one more fix to that request: one designer board names its copper layers "Front"/"Back", so the tool reads 0 mm there. Counting once with that fix, we keep 42% (designers 12483 mm, ours 5291 mm). Until you answer, the builder's count is used, marked informational.
-- Walled-in fix (narrower power wires at close pads): the Referee says no gain. It joined all 15 walled-in connections, but the narrow wires break the minimum-width rule (84 errors on one board), so clean boards fell from 46 to 45. No answer needed.
-- Via request: our own search as a finishing stage after Router v40 is next for the Referee (on saved boards it joined 79 of 280 missing connections). Pass mark: at most 180 missing. No answer needed.
+- Via request: the Referee started scoring our own search as a finishing stage after Router v40 at 18:47 (on saved boards it joined 79 of 280 missing connections). Pass mark: at most 180 missing, no clean board lost. No answer needed.
+- Learning bet: none open. The main bet now copies one legal path instead of choosing among plans, so a model that ranks plans has nothing to rank yet; the last 49 learning tests gained nothing. It reopens when the bus plan has choices to rank. No answer needed.
 - The diagnosis tool request (read each board's own clearance; count a half-finished connection as half): approved, but no option picked, so nothing has changed. Reply "A for both" on the dashboard to apply my picks. If you don't, I keep correcting the counts by hand.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today: $95 of $140.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today: $97 of $140.
 
 ## Results (referee)
 - Router v47 (v40 + a snapshot after each stage, nothing else; E079) under e12 on dev-v2, run 1 (Referee pcb-75bc, runs/referee/pcb-e079/summary.txt): 45 of 56 clean, the same as v40, gained none, lost none, T0/T1 0. Per stage: Aleste 660 open at Freerouting's import, 666 after legalize, unchanged after; the other 10 unclean boards 233 -> 288 (legalize) -> 250 (fallback) -> 241 (pour).
@@ -36,9 +36,9 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261030-184111-c1, 10-30; E256 stopped, E257 opened)
-- E256 lesson: ribbons alone kept 110/2518 mm (srambo 6/58 laid, cap; Control 44/196, no room; whole-bundle drop).
-- Builder now: [E257] step 1 (P0): part A free-lane ceiling along v40's leader paths (stop < 400 mm), part B arm S copies after v40, accept per wire only if clearance passes and kept mm rises. Output runs/builder/e257/s1.md.
-- Next PLAN: s1 kept >= 1719, 0 opens, 0 new DRC -> s2 arm P (alone first) + router/ stage; ceiling < 400 -> stop, lesson = blockers split.
-- Referee: pcb-gqrf (E252 own-finisher-v1, PCB_OWN_FINISHER=1). After it: rerun scripts/e255_split.py on its boards to see how open bundle wires (O) moved.
+## Next (PLAN c20261030-184818-c1, 10-30; E257 part A passed)
+- E257 part A (builder, informational): A loss 1106 mm; free-lane cap 1003 (members ignored) / 809 strict; blockers: other members 1847, other nets 2013 mm.
+- Builder now: pcb-ablq part B = E257 step 2: copies after v40, srambo first, accept per wire (clearance incl. edge and both layers at joins, kept mm up). Output runs/builder/e257/s1.md.
+- Next PLAN: kept >= 1719, 0 opens, 0 new DRC on all 5 -> step 3 arm P (alone on empty board) + router/ stage; below -> stop, lesson = rejects by reason.
+- Referee: pcb-gqrf (E252 own-finisher-v1) job e14-own-finisher-v1-r1-20261030-184738 running. After it: rerun scripts/e255_split.py on its boards (open bundle wires O).
 - RFC open: bundle score once per wire + Front/Back copper layers (addendum 10-30).
