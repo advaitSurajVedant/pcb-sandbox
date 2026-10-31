@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Autopsy free/via path optimistic at real rule (E265 6/45 legal alone, 29/30 fail DRC) → upper bounds; sequential re-lay lost 6x → negotiated window E267](plan_autopsy_path_optimistic_real_rule_negotiate.md) — 10-31
 - [Wide re-route post-route 0/35, no better than v40's own path (E264) → no more stand-ins; tighten in place E266, measure loose first](plan_wide_reroute_no_better_than_own_path_tighten.md) — 10-31
 - [Finisher no-path vs autopsy path (E262 40/64): finisher gap = MAX of all class gaps + mask for every wire → per-setting test E265, not rip-up](plan_finisher_grid_stricter_than_autopsy.md) — 10-31
 - [exp new prints the similar list even when it created the record → check exp list before re-running (E262/E263 dup)](plan_exp_new_prints_similar_but_creates.md) — 10-31

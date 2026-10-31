@@ -4,11 +4,13 @@
 - Main bet (keep bus wires together): re-routing one bus at a time after the normal route, as one wide wire, kept 0 of 35 buses on 2 boards. Most had no room (too many other wires in the way, or no legal start at the pins); where one did fit, it kept no more side-by-side length than the router's own wires and added rule errors. Stopped. No answer needed.
 - Next main-bet test: half of the side-by-side length we lose is on the same layer as the designer's, just apart. We will leave the router's own bus wires in place and slide their middle parts toward each other where the space between is empty, keeping a move only if it adds no rule error. First we measure how much of that length has empty space between (needs 400 mm of 2095), then try it on one board. It cannot make a board worse. No answer needed.
 - New finishing stage (our own search after Router v40) passed its first Referee run: missing connections 280 to 128, same 46 clean boards, none lost. The Referee's two confirming runs are still going. No answer needed.
-- Why the finishing stage leaves 64 connections that have a path: its search likely keeps the widest gap any wire class needs around every wire. The next builder step re-searches them with one setting changed at a time and checks each wire on its own. No answer needed.
+- Why the finishing stage leaves 64 connections "with a path": at the board's real rules most have none. Re-searched one setting at a time and checked one by one by KiCad, 6 of 45 were legal (5 of them on Aleste with a finer grid). They need room made by moving other wires. Test stopped. No answer needed.
+- Next finishing test (for your via and layer directive): route each still-open connection together with every wire in its way inside a small window, letting them trade room and layers (shared room costs more each round until no two overlap), on the finer grid. Earlier tries moved them one at a time and lost a moved wire in 16 of 17 cases. It runs after the main bet's next step. No answer needed.
+- [human] On 10-28 you approved letting the diagnosis tool read each board's own wire gap; it is not applied yet, and only you can change that shared tool. New evidence: at the gap it uses now, 29 of 30 paths it says exist break KiCad's rules. If you don't apply it, the builder re-checks at the real gap by hand.
 - [human] 16 of the 128 missing connections are already joined by a copper fill, by KiCad's own check. I asked that the diagnosis tool stop counting them (option A; B: the builder subtracts them by hand). If you don't answer, the builder subtracts them, marked informational.
 - [human] The bundle score counts a bus once for every pair of chips it passes. I asked to count each wire once (option A); option B leaves it as it is. Counted once, we keep 42% (designers 12483 mm, ours 5291 mm). Until you answer, the builder's count is used, marked informational.
 - Learning bet: none open; it reopens if the tighten test shows which bus gaps can be closed, as labels to learn from. No answer needed.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today (10-31): $19 of $140.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today (10-31): $20 of $140.
 
 ## Results (referee)
 - Router v47 (v40 + a snapshot after each stage, nothing else; E079) under e12 on dev-v2, run 1 (Referee pcb-75bc, runs/referee/pcb-e079/summary.txt): 45 of 56 clean, the same as v40, gained none, lost none, T0/T1 0. Per stage: Aleste 660 open at Freerouting's import, 666 after legalize, unchanged after; the other 10 unclean boards 233 -> 288 (legalize) -> 250 (fallback) -> 241 (pour).
@@ -38,9 +40,9 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261031-043540-c1, 10-31; E264 stopped, E266 core opened)
-- E264 stopped (0/35 kept; corridor >15 nets 12, no stand-in 12, split broken 8, routed+split 5 lost mm/added DRC).
-- Builder next: pcb-az2o (P1) = E265 s1 finisher settings test (main bet had the last step). Rule: < 8/40 legal with any setting and < 5/18 legal alone -> stop.
-- Then pcb-7ubc (P1) = E266 s1: split same-layer-apart mm into loose/interleaved/diverged on 4 boards; tighten prototype on srambo. Rule: loose < 400 mm or srambo < +30 mm -> stop.
-- Referee: pcb-an75 = E252 confirm runs 2-3 (live).
-- RFCs open, no owner answer: bundle score once per wire + Front/Back; autopsy drops zone-joined opens.
+## Next (PLAN c20261031-044840-c1, 10-31; E265 stopped, E267 finish opened for D012)
+- E265 stopped: legal alone 6/45 no-path (half pitch 5 Aleste, autopsy gap 1 Balthazar); 0/18 rejects legal alone.
+- Builder next: pcb-7ubc (P1) = E266 s1 (main bet). Rule: loose < 400 mm of 2095 or srambo < +30 mm -> stop.
+- Then pcb-qlx3 (P2, deps on pcb-7ubc) = E267 s1 negotiated window on 51 wires + 43 via opens, part A PSLab/karabas. Rule: < 8/94 (or < 2/20 part A) all joined + 0 new DRC -> stop.
+- Referee: pcb-an75 = E252 confirm runs 2-3 (job e14-own-finisher-v1-r23 live since 02:50).
+- RFCs open, no owner answer: bundle score once per wire + Front/Back; autopsy drops zone-joined opens; board clearance approved 10-28, not applied (E265 evidence added).

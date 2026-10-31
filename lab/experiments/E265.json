@@ -25,11 +25,11 @@
    "note": "S1 totals: legal alone 6 of 45 no-path (E half-pitch 5 on Aleste, A 1 Balthazar); A finds 30 but all illegal; 0 of 18 rejects legal alone (clearance 18, hole_clearance 13, hole_to_hole 10, track_width 9). Stop line hit."
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The finisher's grid at the real rule is the part that fails, and the autopsy's 'a path existed' is optimistic: of 45 no-path opens re-searched one setting at a time and checked alone by KiCad DRC, 6 had a legal path (half pitch 5, all Aleste; autopsy gap 1, Balthazar). The autopsy's own gap found 30 paths but 29 add clearance (268) and solder-mask-bridge (189) errors; per-class gap 12 found/0 leg…",
  "created": "2026-10-31T04:23:14",
  "by": "lead",
  "cycle": "20261031-042144-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261031-042144-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T04:51:14",
+   "by": "lead",
+   "cycle": "20261031-044840-c1",
+   "what": "stopped: The finisher's grid at the real rule is the part that fails, and the autopsy's 'a path existed' is optimistic: of 45 no-path opens re-searched one setting at a time and checked alone by KiCad DRC, 6 had a legal path (half pitch 5, all Aleste; autopsy gap 1, Balthazar). The autopsy's own ga…"
   }
- ]
+ ],
+ "ended": "2026-10-31T04:51:14"
 }
