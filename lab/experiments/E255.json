@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E198 counted side-by-side groups on karabas rows only; none split the loss into layer, path and open, nor counted a daisy-chained bus once. E254 found Aleste's loss is in routed wires (24 of 170 opens in a bundle).",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-30T18:25:12",
+   "cycle": "20261030-182053-c1",
+   "by": "builder",
+   "note": "write e255_split.py: once-counted bundle score and L/A/O split"
+  },
+  {
+   "when": "2026-10-30T18:25:44",
+   "cycle": "20261030-182053-c1",
+   "by": "builder",
+   "note": "ran 27 boards with bundles (31 of 58 have none): once-counted score 0.457; lost 5000 mm: L 11%, A 49%, O 39%"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
