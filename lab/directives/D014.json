@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 29 (pcb 8.5)",
  "status": "planned",
  "reading": "Plan bundles before routing: group wires whose pins already sit side by side, keep them together (layer changes allowed as a group), consider a learned or simpler bundling model, and judge it by a clear bundle score; C or C++ only where speed is the limit.",
- "plan": "Wide stand-ins (each bus handed to Freerouting as one wide wire) win on the buses they reach but lose when laid all at once before the route: E261 put them on 36 buses and the board fell from 1441 to 1012 mm kept side by side with many missing connections; the 7 that worked gave only +43 mm. Next (E264): after the normal route, re-route one bus at a time as a wide wire, ripping only the wires in its way, and keep each only if no connection is lost and the side-by-side length rises; first step on 2 boards, after the finisher diagnosis step.",
+ "plan": "Laying buses as wide wires failed both before the route (they crowd the other wires: 1441 to 1012 mm kept side by side) and after it (0 of 35 buses fit: no room, and where they fit they were no better than the router's own path). Half of the lost side-by-side length is on the same layer but apart. Next (E266): leave the router's own bus wires in place and slide their middle parts toward each other where the space between them is free, keeping a move only if it adds no rule error; first measure how much of that length has free space between, then try it on one board.",
  "question": "",
  "experiments": [
   "E209",
@@ -42,7 +42,8 @@
   "E257",
   "E258",
   "E261",
-  "E264"
+  "E264",
+  "E266"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -430,6 +431,18 @@
    "by": "lead",
    "cycle": "20261031-041415-c1",
    "what": "read: Wide stand-ins (each bus handed to Freerouting as one wide wire) win on the buses they reach but lose when laid all at once before the route: E261 put them on 36 buses and the board fell from 1441 to 1012 mm kept side by side with many missing connections; the 7 that worked gave only +43 mm.…"
+  },
+  {
+   "when": "2026-10-31T04:38:18",
+   "by": "lead",
+   "cycle": "20261031-043540-c1",
+   "what": "experiment E266: Tighten pass after the route: slide each bus wire's middle segments toward its routed neighbour through free space on the same layer; no rip-up, pin ends stay"
+  },
+  {
+   "when": "2026-10-31T04:38:44",
+   "by": "lead",
+   "cycle": "20261031-043540-c1",
+   "what": "read: Laying buses as wide wires failed both before the route (they crowd the other wires: 1441 to 1012 mm kept side by side) and after it (0 of 35 buses fit: no room, and where they fit they were no better than the router's own path). Half of the lost side-by-side length is on the same layer but a…"
   }
  ]
 }

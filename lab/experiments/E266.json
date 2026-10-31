@@ -1,0 +1,47 @@
+{
+ "id": "E266",
+ "title": "Tighten pass after the route: slide each bus wire's middle segments toward its routed neighbour through free space on the same layer; no rip-up, pin ends stay",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Much of the same-layer-apart length is loose: two wires of one bus run the same way on the same layer with free space between them (no other copper). Moving the far wire's middle segments sideways into that free space (short jogs keep it joined to its own pin ends) adds side-by-side length with no rip-up, so it cannot lose a connection.",
+ "change": "Step 1 part A (measure): on the 4 boards, split each bus wire's same-layer-apart length into loose (only free space between it and its neighbour), interleaved (another net's wire between) and diverged (more than 3 pitches apart or around the other side of an obstacle). Part B: prototype tighten on srambo: for each loose stretch, shift the segment toward the neighbour to the board's own pitch (width + clearance), add jogs, keep it only if KiCad DRC adds 0 errors and 0 opens; measure kept mm counted once. Step 2: all 4 boards + the 46 clean boards stay clean. Step 3: register a version after Router v40 for the Referee.",
+ "check": "Stop line in step 1: loose under 400 mm of the 2095 mm on the 4 boards, or srambo gains under +30 mm -> stop (lesson names the split). GO (step 2): kept side-by-side mm counted once rises by at least +200 mm on the 4 boards, 0 new opens, 0 new DRC errors, 0 clean boards lost; then Referee on dev-v2-rs2 vs Router v40.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T04:38:18",
+ "by": "lead",
+ "cycle": "20261031-043540-c1",
+ "similar": [
+  {
+   "id": "E255",
+   "score": 0.36
+  },
+  {
+   "id": "E214",
+   "score": 0.32
+  },
+  {
+   "id": "E257",
+   "score": 0.27
+  }
+ ],
+ "tasks": [],
+ "target": "bundles on srambo, karabas-nano, Aleste, Control board: Router v40 (e14-c2) loses 2459 mm of the designers' side-by-side length on the SAME layer but apart (srambo 662, karabas 640, Aleste 592, Control 201 mm; E255), bundle score 0.457 counted once; pre-route stand-ins crowded other nets (E261 1441->1012 mm) and post-route wide re-routes kept 0 of 35 buses (E264)",
+ "history": [
+  {
+   "when": "2026-10-31T04:38:18",
+   "by": "lead",
+   "cycle": "20261031-043540-c1",
+   "what": "created"
+  }
+ ]
+}
