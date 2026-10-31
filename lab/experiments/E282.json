@@ -19,11 +19,11 @@
    "note": "ALONE vs SEQ: closed 61 vs 51 over 3 boards (gap 11, untried 0): passes stop line narrowly; 9 of 11 on 120-channel (parallel nets with mutual crossings), Aleste/PSLab gap 1 each. Informational; runs/builder/e282/s1.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The finisher's order is the part that fails only on 120-channel, and too little to learn: over Aleste, 120-channel and PSLab own-finisher v1 closes 51 opens in its order and 61 when each is tried alone (Aleste 24/24, PSLab 17/18, 120-channel 10/19), none left untried. The GO bar (20% over 51 = 62) is above that ceiling of 61, so no order could pass; 9 of the 11 are 120-channel's parallel capacito…",
  "created": "2026-10-31T08:36:03",
  "by": "lead",
  "cycle": "20261031-083404-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261031-083404-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T10:07:51",
+   "by": "lead",
+   "cycle": "20261031-100505-c1",
+   "what": "stopped: The finisher's order is the part that fails only on 120-channel, and too little to learn: over Aleste, 120-channel and PSLab own-finisher v1 closes 51 opens in its order and 61 when each is tried alone (Aleste 24/24, PSLab 17/18, 120-channel 10/19), none left untried. The GO bar (20% over…"
   }
- ]
+ ],
+ "ended": "2026-10-31T10:07:51"
 }

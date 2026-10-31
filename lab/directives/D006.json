@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "Think about the data and the training method before training any model, and look at how similar programs learn, so a model is trained on labels that can actually teach it something",
- "plan": "Two checks on 641 designers' boards (E280, E281) found the designers' via and layer choices next to bus pin rows no more predictable than a plain rule, even with what is in each bus's way (best gain 10%, gate 20%), so no model was trained there. Next (E282): labels from our own finisher runs. Step 1 measures, before any training, whether the order of the finisher's tries matters (opens closed one at a time on their own against in the finisher's sequence on Aleste, 120-channel, PSLab); only if that gap is 10 or more is a small order model trained and tested on boards it never saw",
+ "reading": "Before training on the GPU, think hard about the data and the training method, and look at similar programs in the field, so a model learns something that really helps routing",
+ "plan": "Three checks found no room for a model: designers' via and layer choices next to bus pin rows (E280, E281) and our finisher's order (E282: 61 closes alone vs 51 in order, 9 of the 10 on one board, too few to learn). Now E283 follows the plan's learning bet: a keep model learned from designers' boards ranks which bundles the main bet's ribbon core lays; first step checks offline, on our own boards' designer copper, that its ranking covers at least 10 points more of the designer's side-by-side length than a length rule, before any use",
  "question": "",
  "experiments": [
   "E076",
@@ -59,7 +59,8 @@
   "E275",
   "E280",
   "E281",
-  "E282"
+  "E282",
+  "E283"
  ],
  "result": "",
  "owner_note": "",
@@ -573,6 +574,18 @@
    "by": "lead",
    "cycle": "20261031-083404-c1",
    "what": "read: Two checks on 641 designers' boards (E280, E281) found the designers' via and layer choices next to bus pin rows no more predictable than a plain rule, even with what is in each bus's way (best gain 10%, gate 20%), so no model was trained there. Next (E282): labels from our own finisher runs.…"
+  },
+  {
+   "when": "2026-10-31T10:08:13",
+   "by": "lead",
+   "cycle": "20261031-100505-c1",
+   "what": "experiment E283: Bundle ranker for the laned-ribbon core: a keep model learned from designers' boards ranks which bundles the core lays as ribbons, against laying all and a len…"
+  },
+  {
+   "when": "2026-10-31T10:08:29",
+   "by": "lead",
+   "cycle": "20261031-100505-c1",
+   "what": "read: Three checks found no room for a model: designers' via and layer choices next to bus pin rows (E280, E281) and our finisher's order (E282: 61 closes alone vs 51 in order, 9 of the 10 on one board, too few to learn). Now E283 follows the plan's learning bet: a keep model learned from designers…"
   }
  ]
 }
