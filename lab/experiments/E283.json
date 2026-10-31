@@ -23,6 +23,12 @@
    "cycle": "20261031-102353-c1",
    "by": "builder",
    "note": "s1 offline: dev-v2 146 bundles/21 boards, 0 train overlap; top-half coverage model .662, plain .637, length .731 (denom 55977 mm); Spearman .27/.07/-.17. STOP (model < length+0.10)"
+  },
+  {
+   "when": "2026-10-31T10:54:20",
+   "cycle": "20261031-105016-c1",
+   "by": "builder",
+   "note": "Ceiling (rank by designer kept mm) 0.779 vs length 0.731: only +0.048; model-mm 0.725. STOP: no ranker can pass +0.10."
   }
  ],
  "status": "running",
