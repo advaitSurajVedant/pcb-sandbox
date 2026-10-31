@@ -1,0 +1,54 @@
+{
+ "id": "E293",
+ "title": "Lane-safe stub cleanup: the dangling cleanup never deletes lane copper that carries a connection; trim a named lane segment at its last joint instead",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "The lane copper lost at stage 09 carries connections (opens rose 4 -> 40), so the cleaner deletes whole segments that are only partly dangling: with the open-count guard on and named lane segments trimmed at the farthest point another item touches, at least half the laid lane mm reaches srambo's final board with no more opens and no more dangling errors than the off run",
+ "change": "Part A (scripts/, minutes): on the E291 s3 srambo stage-08 snapshot (runs/builder/e291), run the cleaner's first DRC; for each lane segment named track_dangling: does another track, via or pad touch its body (a T joint), how many mm lie beyond the farthest joint; does deleting it alone raise the open count. Count and mm per class. Part B (router/fr_keepout/dangling.py, only under --lane-keep): keep_connected on; a named lane segment with a joint on its body is cut there and only the free piece deleted; a lane segment whose deletion raises opens is never deleted. Rerun srambo with the E291 s3 command (router/ launcher, gpu-run).",
+ "check": "Step 1 stop line (srambo, one run): final lane mm < 766 (half of the 1532 mm laid, same denominator as E291), or unconnected > 3, or shorts > 0, or dangling errors above the off run -> stop; the lesson names the stage that still removes lane copper (lane mm per stage table, as runs/builder/e291/s3.md). Step 2: karabas-nano same line (half its laid lane mm, unconnected <= 22) and launch 2 more runs of off and lanes on both boards in one job. GO (step 3) = lanes kept side-by-side mm (once per wire, scripts/e284_sum_full.py, same bundles) >= off by mean of 3 on both boards, unconnected <= off, 0 new DRC, 0 shorts; step 4 a version for the Referee.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E291 fixed legalize (lane clashes 540 -> 19 mm) and found a new stage that strips lanes: E054 and pcb-7ji9 tested the guard on boards with no lanes, where the opens came from upstream; here the cleanup itself opens 36 connections, and the change trims at the joint, not only undoes",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-31T16:18:06",
+   "cycle": "20261031-161435-c1",
+   "by": "builder",
+   "note": "keep lane copper in dangling cleanup; replay on srambo"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T16:16:15",
+ "by": "lead",
+ "cycle": "20261031-161435-c1",
+ "similar": [
+  {
+   "id": "E291",
+   "score": 0.47
+  },
+  {
+   "id": "E289",
+   "score": 0.43
+  },
+  {
+   "id": "E279",
+   "score": 0.34
+  }
+ ],
+ "tasks": [],
+ "target": "bundles (8.5) a3 weave on srambo, karabas-nano: with the lane lock (E291) srambo keeps 1372 of 1532 lane mm through stage 08; the dangling cleanup (stage 09) deletes 1128 mm in 15 rounds and opens 4 -> 40 connections; final lane 245 mm; karabas-nano 2 of 357 mm reach the final board",
+ "history": [
+  {
+   "when": "2026-10-31T16:16:15",
+   "by": "lead",
+   "cycle": "20261031-161435-c1",
+   "what": "created"
+  }
+ ]
+}

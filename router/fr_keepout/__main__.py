@@ -44,6 +44,7 @@ STITCH = True  # v16 (pcb-kpn): same-net zone fills joined by through vias; `--n
 
 
 DANGLING_KEEP = False  # pcb-7ji9 (v42): `--dangling-keep-connected` undoes a stub-deletion round that raises the open count
+LANE_KEEP_CONNECTED = False  # E293 `--lane-keep-connected`: stub clean-up cuts lane copper at its last joint
 DANGLING_TRIM = False  # pcb-fvf0 (v45): `--dangling-trim-overhang` shortens a still-dangling track to its nearest interior contact (trim.py)
 DANGLING_CLEAN = False  # pcb-bcw0 step 6: `--dangling-clean` deletes the routed stubs the scorer's DRC names (dangling.py)
 DANGLING_RESERVE_S = 40.0  # kept from the pipeline for the stub cleaner when it runs without the finisher
@@ -603,7 +604,8 @@ def _post_retry0(info: dict, out, t0: float, budget_s: float) -> dict:
             try:
                 shutil.copyfile(pre, out)
                 fallback.fallback(out, rules, t0 + budget_s - FALLBACK_MARGIN_S)
-                dangling.clean(out, rules, rules, t0 + budget_s - 3.0, keep_connected=DANGLING_KEEP)
+                dangling.clean(out, rules, rules, t0 + budget_s - 3.0, keep_connected=DANGLING_KEEP or LANE_KEEP_CONNECTED,
+                               lane_keys=set(legalize.LOCKED) if LANE_KEEP_CONNECTED else None)
                 if DANGLING_TRIM:  # pcb-vmu9 (v46): the same overhang trim as the first try
                     from router.fr_keepout import trim
                     rec["trim"] = tr = trim.trim_overhang(out, rules, rules, t0 + budget_s - 3.0)
@@ -640,7 +642,8 @@ def _dangling(info: dict, inp, out, t0: float, budget_s: float) -> dict:
             from router.fr_keepout import dangling
             rules = Path(out).resolve().parent / "fr-work" / "input.kicad_pcb"
             info["dangling"] = dangling.clean(out, rules if rules.exists() else inp, inp, t0 + budget_s - 3.0,
-                                             keep_connected=DANGLING_KEEP)
+                                             keep_connected=DANGLING_KEEP or LANE_KEEP_CONNECTED,
+                                             lane_keys=set(legalize.LOCKED) if LANE_KEEP_CONNECTED else None)
             d = info["dangling"]
             print("dangling-clean: rounds=%d deleted=%d left=%s" % (d["rounds"], d["deleted"], d["left"]),
                   file=sys.stderr, flush=True)
@@ -1052,6 +1055,9 @@ if __name__ == "__main__":
     if "--dangling-keep-connected" in a:  # pcb-7ji9 (v42)
         a.remove("--dangling-keep-connected")
         globals()["DANGLING_KEEP"] = True
+    if "--lane-keep-connected" in a:  # E293
+        a.remove("--lane-keep-connected")
+        globals()["LANE_KEEP_CONNECTED"] = True
     if "--dangling-trim-overhang" in a:  # pcb-fvf0 (v45)
         a.remove("--dangling-trim-overhang")
         globals()["DANGLING_TRIM"] = True

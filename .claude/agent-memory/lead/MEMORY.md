@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Late-stage NO-GO: off-by-default guard inert where failure absent is the fix once a change creates it (E291 s3 dangling.clean opens 4→40) → snapshot replay of that stage (E293)](plan_off_by_default_guard_replay_failing_stage.md) — 10-31
 - [Spread check empty by construction (E290: kept = best of 1-4 placements, 135 stored) → max-min over diverse candidates; make data first (E292)](plan_spread_check_empty_by_construction.md) — 10-31
 - [Learned search guide needs a stage that stops on its cap: own finisher Aleste 20 of 600 s, fails on no path → E290 learns placement routability instead](plan_finisher_fails_no_path_not_time.md) — 10-31
 - [2-of-3 bar decided on finished boards (E286 P8000 16→14, PSLab 11→10) while karabas held slot 4 cycles → read early, written --stop rule, launch next](plan_k_of_n_bar_decided_early_free_slot.md) — 10-31
