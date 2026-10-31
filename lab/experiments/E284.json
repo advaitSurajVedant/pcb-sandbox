@@ -41,6 +41,12 @@
    "cycle": "20261031-114125-c1",
    "by": "builder",
    "note": "read full-board lanes run"
+  },
+  {
+   "when": "2026-10-31T11:56:40",
+   "cycle": "20261031-115255-c1",
+   "by": "builder",
+   "note": "NO-GO (GO fails; formal STOP not hit). Full boards, Router v40, seed 0, kept mm (one denominator) off/all/gated: karabas 1157/896/805, srambo 867/787/906; summed off 2024 vs gated 1711 = -15% (GO needs +10%). karabas gated span weave 45->0 (-100%) but legs 246->98; unconnected karabas 20/33/24, sra…"
   }
  ],
  "status": "running",
