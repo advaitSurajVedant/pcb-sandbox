@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Ranker judged in another unit (E283 share-ranked vs mm coverage: model .662 < length .731) → rank in the check's unit + oracle ceiling first](plan_ranker_objective_must_match_metric_unit.md) — 10-31
 - [Fix wins where failure exists, loses where it doesn't (E279 lanes karabas weave -88%, srambo kept -153 mm) → gate on off-run failure, full board (E284)](plan_fix_helps_only_where_failure_present_gate_it.md) — 10-31
 - [Stop line below the GO bar's need (E282 gap 11>=10 passed, GO 62 > ALONE ceiling 61) → stop line = bar x plain; check one board carries it](plan_stop_line_from_go_bar.md) — 10-31
 - [Stop line read on unequal arms (E279 s3 retry skipped ON only, 6 vs 0, line off+5) → continue once, same line, same stages both arms](plan_stop_line_unequal_pipelines.md) — 10-31
