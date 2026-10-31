@@ -23,10 +23,18 @@
    "cycle": "20261030-165843-c1",
    "by": "builder",
    "note": "r1 kept 79, r2 +8, r3 +4 of 280 opens (r2+3 <15 so round 1 only); 0 new shorts/DRC; width narrowing is a breach so 0 narrowed; stage in router/finish/own_finisher.py behind PCB_OWN_FINISHER (off)"
+  },
+  {
+   "when": "2026-10-30T17:27:08",
+   "cycle": "20261030-172105-c1",
+   "by": "builder",
+   "note": "own-finisher-v1 registered: hook _own_finish after v40 behind PCB_OWN_FINISHER; PSLab hook check 21->8 opens, clean board untouched; tests pass"
   }
  ],
- "status": "running",
- "versions": [],
+ "status": "scoring",
+ "versions": [
+  "own-finisher-v1"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -55,6 +63,12 @@
    "by": "lead",
    "cycle": "20261030-163611-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-30T17:27:00",
+   "by": "builder",
+   "cycle": "20261030-172105-c1",
+   "what": "version own-finisher-v1 registered"
   }
  ]
 }

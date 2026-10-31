@@ -83,13 +83,13 @@ def finish(routed, inp, out_dir, rounds=1, budget_s=600.0, opens=None):
     opens = sorted(opens, key=lambda o: o["length"])
     kept = []
     info = {"opens_before": before0[1], "n_opens": len(opens)}
-    cur, kept_ops, f1 = _batch(routed, inp, opens, out_dir / "r1", bt0, before0, deadline)
+    cur, kept_ops, _ = _batch(routed, inp, opens, out_dir / "r1", bt0, before0, deadline)
     kept.append(len(kept_ops))
     info["s1"] = round(time.time() - t0)
     kk = {_key(o) for o in kept_ops}
     miss = [o for o in opens if _key(o) not in kk]
     if rounds >= 2 and miss and time.time() < deadline:
-        cur2, k2, f2 = _batch(cur, inp, miss, out_dir / "r2", bt0, before0, deadline, big=True)
+        cur2, k2, _ = _batch(cur, inp, miss, out_dir / "r2", bt0, before0, deadline, big=True)
         kept.append(len(k2))
         if k2:
             cur = cur2
@@ -120,7 +120,7 @@ def finish(routed, inp, out_dir, rounds=1, budget_s=600.0, opens=None):
         if alone and time.time() < deadline:
             ak = {_key(o) for o in alone}
             rest = [o for o in opens if _key(o) not in ak]
-            cur3, k3, f3 = _batch(routed, inp, alone + rest, out_dir / "r3", bt0, before0, deadline, big=True)
+            cur3, k3, _ = _batch(routed, inp, alone + rest, out_dir / "r3", bt0, before0, deadline, big=True)
             info["r3_total_kept"] = len(k3)
             if len(k3) > len(kept_ops):
                 kept[2] = len(k3) - len(kept_ops)
