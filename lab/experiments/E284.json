@@ -29,6 +29,12 @@
    "cycle": "20261031-104550-c1",
    "by": "builder",
    "note": "launch full-board lane arms with Router v40, check flags"
+  },
+  {
+   "when": "2026-10-31T10:54:00",
+   "cycle": "20261031-105016-c1",
+   "by": "builder",
+   "note": "Launched the 9 full-board arms (job e284full-20261031-105242); checked flags: srambo all 63 lanes / gated 19, karabas all 41 / gated 24; P8000 expected 0 lanes (no bundles)."
   }
  ],
  "status": "running",
