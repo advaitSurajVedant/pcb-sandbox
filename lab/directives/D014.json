@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 29 (pcb 8.5)",
  "status": "planned",
  "reading": "Plan bundles before routing: group wires whose pins already sit side by side, keep them together (layer changes allowed as a group), consider a learned or simpler bundling model, and judge it by a clear bundle score; C or C++ only where speed is the limit.",
- "plan": "E256 laid the side-by-side groups first as wide ribbons: alone on 5 empty boards they kept only 110 mm of the designers' 2518 (our router keeps 1319), because the ribbon search drops a whole group when one wire has no path. Next (E257): lay each group as one legal path plus copies of it shifted by one wire width, so the wires stay together from pin to pin. Step 1 tries it after our router on those 5 boards, where a copy is kept only if it fits; step 2 lays it first on the empty board, the plan-first way.",
+ "plan": "E258 handed each bus to Freerouting as one wide wire and split it after: on the buses it covered it beat Router v40 (165 to 214 mm side by side), but it covered only 5 buses (about a sixth of the designers' length) and one extra bus left 5 connections open. Next (E261): find the pin links by our own search so most buses get a wide wire, then drop the ones that leave connections open, and check on a second seed.",
  "question": "",
  "experiments": [
   "E209",
@@ -40,7 +40,8 @@
   "E255",
   "E256",
   "E257",
-  "E258"
+  "E258",
+  "E261"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -404,6 +405,18 @@
    "by": "lead",
    "cycle": "20261031-022135-c1",
    "what": "experiment E258: Wide stand-in per bundle: Freerouting routes one wide net per bundle with the whole board, then it is split into its wires and a row of vias"
+  },
+  {
+   "when": "2026-10-31T03:25:34",
+   "by": "lead",
+   "cycle": "20261031-032245-c1",
+   "what": "experiment E261: Stand-ins for every bundle: pin stubs found by our own search (2+ wires), stand-ins pruned where they cost opens"
+  },
+  {
+   "when": "2026-10-31T03:25:59",
+   "by": "lead",
+   "cycle": "20261031-032245-c1",
+   "what": "read: E258 handed each bus to Freerouting as one wide wire and split it after: on the buses it covered it beat Router v40 (165 to 214 mm side by side), but it covered only 5 buses (about a sixth of the designers' length) and one extra bus left 5 connections open. Next (E261): find the pin links by…"
   }
  ]
 }

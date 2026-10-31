@@ -1,0 +1,43 @@
+{
+ "id": "E261",
+ "title": "Stand-ins for every bundle: pin stubs found by our own search (2+ wires), stand-ins pruned where they cost opens",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "If each bundle of 2 or more two-pin nets gets its pin stubs from our own two-layer search (pad to lane at a mouth past the pin row, any shape) instead of fixed straight/fan shapes, stand-ins cover at least 60% of the designers' side-by-side mm, and after pruning the stand-ins that leave opens, the 5 boards keep at least the same-seed Router v40 control + 300 mm on a second seed, with 0 opens and 0 new DRC.",
+ "change": "scripts/ only, on top of E258's scripts (e258_build.py, e258_split.py, e258_count.py): stub search per pin with router/search (own two-layer search) on the board with all pads, k>=2 allowed; a stand-in for every bundle whose stubs all fit; run the frozen Freerouting step (v40 flags, 360 s); split; if opens, drop the stand-ins whose nets are open or whose neighbour bundle lost most, rerun (at most 3 rounds); then the kept set on seed 1 vs a seed-1 v40 control.",
+ "check": "Step 1 part A (static, before routing): per bundle, designer mm and stand-in yes / why not; coverage = designer mm in bundles with a stand-in / 2518. Part B: srambo s4's 5 opens: stand-in nets left unconnected by the split, or other nets. GO: seed-1 kept >= seed-1 control + 300 mm, 0 opens, 0 new DRC. Stop: coverage < 40% (1007 mm) after step 1, or seed-1 gain < +100 mm.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E258 covered 5 bundles with fixed-shape stubs and no pruning; this finds stubs by search (2-wire bundles too) and drops the stand-ins that cost opens, so the test is whether wide coverage holds the gain E258 showed on covered bundles (165->214 mm).",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T03:25:34",
+ "by": "lead",
+ "cycle": "20261031-032245-c1",
+ "similar": [
+  {
+   "id": "E258",
+   "score": 0.54
+  },
+  {
+   "id": "E197",
+   "score": 0.22
+  }
+ ],
+ "tasks": [],
+ "target": "bundles on srambo, Control board, wavegen, thermal printer, tiny-8088: Router v40 (same seed) keeps 1441 of the designers' 2518 mm counted once; E258's stand-ins covered only 5 bundles (~420 designer mm): Control 0 (bundles under 3 wires), wavegen 0 (fixed-shape pin stubs blocked by pads); srambo's 3rd stand-in gave 5 opens",
+ "history": [
+  {
+   "when": "2026-10-31T03:25:34",
+   "by": "lead",
+   "cycle": "20261031-032245-c1",
+   "what": "created"
+  }
+ ]
+}
