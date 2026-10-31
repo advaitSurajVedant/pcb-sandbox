@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Rank diagnose classes by ours minus designer per board (E273 a=6475 but 4339 Aleste where designer spreads more) → E274 on class b, split a](plan_rank_classes_by_gap_vs_designer.md) — 10-31
 - [Exit stubs worse (E271 FANOUT 2563→2844, 35% ripped ALONE); 80% FANOUT = same-side spread → E273 split by cause, E272 stopped unrun](plan_exit_stubs_worse_spread_is_same_side.md) — 10-31
 - [Kept-mm ratio passed on paper by completion (E270 ALONE 1.46x = Aleste 19 vs 42 open; share flat/lower 4/4) → stop lines add kept share + w/o top board](plan_ratio_stop_line_confounded_by_completion.md) — 10-31
 - [Parting TAKEN 53%/FANOUT 37% (E268; TAKEN classed first, parts 0.1 mm from pad) → E270 bus-first FR, ALONE < 1.2x v40 = stop, go fan-out](plan_parting_taken_bus_first_alone_test.md) — 10-31

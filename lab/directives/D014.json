@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 29 (pcb 8.5)",
  "status": "planned",
  "reading": "Two asks. Speed: should the slow parts move to C or C++, since big boards take up to 10,000 seconds. Bundling: take wires whose pins already sit next to each other and keep them together from end to end (as on karabas-nano, mirrored order too), decided by computation before routing about which wires form groups and which layer each group uses; a group may change layer together through a row of vias as often as it needs; try radical changes, a learned bundling model with a clear score or something simpler; do this as the plan-first core.",
- "plan": "Short ribbons of wire laid out of each pin row before routing made things worse: the outside router tore a third of them up and split the wires right where the ribbons ended. Exit side and layer were not the problem (a fifth of the lost length); four fifths is neighbouring wires leaving the same way and drifting apart, even on a board with nothing else on it. Next, one measurement (E273) says why they drift: they pass some pad or wire on different sides, or the two pin rows have different spacing and the router fans them out along the whole way, or they are only just over the limit. The fix that follows is chosen from the biggest of the three: a plan of which side each bus passes, or a tight ribbon that fans out only at the wide end.",
+ "plan": "Why the outside router pulls bus wires apart on a board with nothing else on it was measured: where the two chips' pin rows have different spacing (karabas-nano, srambo: 1570 mm), it fans the wires out along the whole run; most of the rest has a pad or other copper between the two wires. First fix (E274): lay those unequal-spacing buses ourselves as a tight ribbon that the outside router cannot move, and let it fan only near the wide end; tested on the bus-only board, then the full board. In parallel, the other-copper share is split by kind (pads, wires of the same bus, other buses) to choose the next fix (E273), and a small model learns from designers' boards where they start the fan (E275).",
  "question": "",
  "experiments": [
   "E209",
@@ -48,7 +48,8 @@
   "E270",
   "E271",
   "E272",
-  "E273"
+  "E273",
+  "E274"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -502,6 +503,18 @@
    "by": "lead",
    "cycle": "20261031-054944-c1",
    "what": "read: Short ribbons of wire laid out of each pin row before routing made things worse: the outside router tore a third of them up and split the wires right where the ribbons ended. Exit side and layer were not the problem (a fifth of the lost length); four fifths is neighbouring wires leaving the s…"
+  },
+  {
+   "when": "2026-10-31T06:00:39",
+   "by": "lead",
+   "cycle": "20261031-055710-c1",
+   "what": "experiment E274: Narrow ribbon, fan at the wide end: unequal-pitch bundles laid at the narrow pitch as fixed copper before Freerouting"
+  },
+  {
+   "when": "2026-10-31T06:01:23",
+   "by": "lead",
+   "cycle": "20261031-055710-c1",
+   "what": "read: Why the outside router pulls bus wires apart on a board with nothing else on it was measured: where the two chips' pin rows have different spacing (karabas-nano, srambo: 1570 mm), it fans the wires out along the whole run; most of the rest has a pad or other copper between the two wires. Firs…"
   }
  ]
 }

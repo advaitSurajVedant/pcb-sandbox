@@ -7,7 +7,7 @@
  "hypothesis": "On the bundle-only board 80% of FANOUT mm (3008 of 3747) is neighbouring wires leaving on the same side and spreading apart. Three causes need three different fixes: (a) the two wires pass a pad, via or other wire on different sides (a plan of which side each bundle passes, before the route); (b) no obstacle between them but the two pin rows have unequal pitch and Freerouting fans them along the whole run (a ribbon at the narrow pitch that fans only near the wide end); (c) no obstacle, gap just over the side-by-side limit (a tighten, which E266 showed reaches only this share). This measures which one holds the mm; it fixes nothing.",
  "change": "No router change. A script measures, per neighbouring bundle pair whose wires spread (E271 A0 same-side class), the spread mm by class: (a) obstacle between them (a pad, via, other copper or keep-out inside the region between the two wires from the parting point to where they meet again or to their pads); (b) no obstacle, pin pitches at the two ends differ by 1.5x or more and the gap grows toward the wide end; (c) no obstacle, gap under 2x the side-by-side limit; (d) other. Same split on Router v40 e14-c2 full boards. For the designers' same pairs (measured, never used as router input): the share of their length that passes every obstacle on one side, and in (b) bundles how far from the wide end their wires part.",
  "check": "Done when: a table per board (karabas-nano, srambo, Control board; Aleste if its bundle-only board exists) with spread mm in (a)/(b)/(c)/(d) for the bundle-only board and for v40 e14-c2, totals against the 3008 mm, and the designers' one-side share; the class with the most mm named with its numbers. Informational. Next PLAN picks the core fix from the largest class: (a) side plan, (b) narrow ribbon with end fan, (c) neither (tighten failed in E266).",
- "budget": 1,
+ "budget": 3,
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
@@ -55,6 +55,12 @@
    "by": "lead",
    "cycle": "20261031-054944-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T06:00:30",
+   "by": "lead",
+   "cycle": "20261031-055710-c1",
+   "what": "budget +2: Class a (other copper between the wires, 6475 of 9641 mm) mixes pads/vias, same-layer wires and copper only on the other layer, and 4339 mm of it is Aleste where the designer spreads more than we do (8307 mm); the side-plan fix needs class a split by kind, restricted to E271's same-side…"
   }
  ]
 }
