@@ -1,0 +1,60 @@
+{
+ "id": "E285",
+ "title": "Learned weave gate: predict before routing which bundles Freerouting tangles when it routes them alone, so the core lays lanes only there without the extra Fre…",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "Which bundles Freerouting tangles depends on geometry known before routing (neighbour bundles on the same part, spans that cross, pitch, wire count, density), so a model trained on Freerouting's own bundle-only runs over many designers' boards can replace the off-run gate; a plain geometric rule may already do it, which the first step checks",
+ "change": "scripts/: (1) per-bundle labels = tangled or not by the E284 off-run gate's own rule, from E284's existing off-run outputs (karabas-nano, srambo) plus bundle-only Freerouting runs on further boards; (2) per-bundle pre-route features; (3) plain rules (same-part neighbour bundle, span crosses another bundle's span); (4) later a small gradient-boosted model; router/ flag to gate lanes by the model, off by default",
+ "check": "Step 1 (offline, informational): on karabas-nano and srambo off-run labels (plus any dev-v2 bundle boards labelled in under 10 min each), mm-weighted F1 of each plain rule against the off-run gate (weight = the designers' side-by-side mm of the bundle, once per wire, autopsy.py bundles --designer). STOP if the best plain rule reaches F1 >= 0.85: the rule replaces the off-run, no model needed (hand the rule to E284). Step 2: labels on >= 200 designers' boards (never dev-v2 or test boards) by bundle-only Freerouting runs under gpu-run. Step 3: train; on the dev-v2 bundle boards (none trained on) GO to step 4 if the model's mm-weighted F1 >= best rule + 0.10, else STOP. Step 4: in use on karabas-nano and srambo full board, model-gated vs off-run-gated arms, same pipeline: GO if bundle score…",
+ "budget": 5,
+ "why_budget": "4 steps plus the builder's start note, which counts as a step",
+ "why_new": "E283 ranked bundles by what designers keep (no room: ceiling +0.048 over length). This predicts our own router's behaviour (which bundles Freerouting tangles alone), labelled by measuring Freerouting runs on the board, to replace a measured gate that costs one extra Freerouting run; the first step checks whether a plain rule already suffices",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-31T11:02:59",
+   "cycle": "20261031-105741-c1",
+   "by": "builder",
+   "note": "test plain geometric rules vs measured weave gate"
+  },
+  {
+   "when": "2026-10-31T11:03:47",
+   "cycle": "20261031-105741-c1",
+   "by": "builder",
+   "note": "Step 1 result, informational: 29 labelled bundles, 12 marked, srambo and karabas. mm-weighted F1 pooled: R1 neighbour 0.498, R2 span-cross 0.591, R3 R1 or R2 0.546, best threshold span>=7.6 0.666 (fit on same rows, optimistic), mark-all baseline 0.625. Best rule 0.67 is under 0.85, so GO to step 2.…"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T11:00:32",
+ "by": "lead",
+ "cycle": "20261031-105741-c1",
+ "similar": [
+  {
+   "id": "E284",
+   "score": 0.37
+  },
+  {
+   "id": "E226",
+   "score": 0.3
+  },
+  {
+   "id": "E212",
+   "score": 0.29
+  }
+ ],
+ "tasks": [],
+ "target": "bundles (8.5) a3 weave on karabas-nano, srambo: lanes on every bundle cut karabas weave but lost 153 mm kept on srambo where Freerouting does not tangle; the off-run gate (one extra Freerouting run of the bundles alone) picks 24 of 41 karabas and 19 of 63 srambo bundles and on bundles alone took srambo kept 797->818 mm, weave 8->0 mm, karabas weave 104->37 mm (builder, informational)",
+ "history": [
+  {
+   "when": "2026-10-31T11:00:32",
+   "by": "lead",
+   "cycle": "20261031-105741-c1",
+   "what": "created"
+  }
+ ]
+}
