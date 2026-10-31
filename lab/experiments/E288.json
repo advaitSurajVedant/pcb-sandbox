@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E284 never ran the finisher on the lane arms (dropped on the guess that it cannot win back length); its split shows the loss sits in laned nets left open (+8/+12 on karabas-nano), so joining them may restore whole lane lengths. E252's finisher was only run on plain v40 boards",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T12:11:19",
+   "cycle": "20261031-120430-c1",
+   "by": "builder",
+   "note": "STOP: lane copper is 2 of 357 mm by the end (gone at reroute); finisher joins karabas gated 2/10, all 3/11, srambo all 2/5; open lane nets keep 0.3 of 241 mm. Table runs/builder/e288/s1.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
