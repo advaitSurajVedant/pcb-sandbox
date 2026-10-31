@@ -1,0 +1,47 @@
+{
+ "id": "E253",
+ "title": "Whole-board test of the bus plan: P8000's legally laid bus wires handed to Router v40, which routes the rest",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "The plan-first lay joins 26 of P8000's 44 bus-region connections legally (plain search 15). If those wires are given to Router v40 as pre-laid copper, v40 should leave fewer of P8000's 18 opens (14 are blocked by other nets' wires) and keep more of the designer's side-by-side length, because the crowded bus no longer wanders through the region.",
+ "change": "A hand-off under router/ that writes the E250 region lay (runs/builder/e250/DE_F, 26 laid connections, 0 new DRC) into P8000's start board as pre-routed wires, then runs Router v40 unchanged with its own time budget. Arms: H = the laid wires fixed; S = the same wires given to Freerouting as ordinary wires it may move or rip; V = v40 alone, same seeds. Default off; nothing else changes.",
+ "check": "Per arm on P8000, 2 seeds: opens by autopsy cause, shorts, DRC count, vias, P8000 bundle share (tools/autopsy.py bundles), and the Freerouting violations it reads on the handed-over copper at start (must be 0; E092 failed there with 351). GO if arm H or S leaves fewer opens than V on both seeds with 0 shorts, DRC not above V, and P8000 bundle share not below V. Stop (the main bet stops pre-laying and moves the plan inside Freerouting's cost instead) if both H and S leave more opens than V on both seeds and most wire-blocked opens have a laid bus wire in the way.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E216 fixed the old core's 72 karabas bundle wires from plans that were not legal (walls 104 of 104, P8000 32-34 vs 18); this hands over only the 26 region wires that are legal when drawn (0 new DRC, E250), leaves the other 18 region connections and the rest of the board to v40, and adds a soft arm Freerouting may move. No whole-board test of the region lay was ever run.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-30T17:00:15",
+ "by": "lead",
+ "cycle": "20261030-165843-c1",
+ "similar": [
+  {
+   "id": "E077",
+   "score": 0.37
+  },
+  {
+   "id": "E078",
+   "score": 0.37
+  },
+  {
+   "id": "E235",
+   "score": 0.34
+  }
+ ],
+ "tasks": [],
+ "target": "wires on P8000: 14 of 18 opens blocked by other nets' wires, vias 59 vs designer 27 (v40 e14-c2); bus region: the plan lay joins 26 of 44 legally in sequence vs plain search 15 (E250), never tested on the whole board; bundle score 0.483 on all boards",
+ "history": [
+  {
+   "when": "2026-10-30T17:00:15",
+   "by": "lead",
+   "cycle": "20261030-165843-c1",
+   "what": "created"
+  }
+ ]
+}

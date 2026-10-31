@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E132/E134/E137/E192 re-laid lifted windows with an engine whose checker rejected 12-16% of v40's own copper (7 of 45 windows put back). This lays only the open connections with E251's two-layer search, which already keeps 0-new-DRC copper on 6 boards (51 on Aleste), and adds the three fixes E251 measured on its 68 misses (order 31, cap 17, width 19).",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-30T17:02:17",
+   "cycle": "20261030-165843-c1",
+   "by": "builder",
+   "note": "start: finisher rounds on 10 unclean boards"
+  },
+  {
+   "when": "2026-10-30T17:13:34",
+   "cycle": "20261030-165843-c1",
+   "by": "builder",
+   "note": "r1 kept 79, r2 +8, r3 +4 of 280 opens (r2+3 <15 so round 1 only); 0 new shorts/DRC; width narrowing is a breach so 0 narrowed; stage in router/finish/own_finisher.py behind PCB_OWN_FINISHER (off)"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

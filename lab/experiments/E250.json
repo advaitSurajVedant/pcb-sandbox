@@ -37,11 +37,11 @@
    "note": "step 3 result: Z 4 of 9 stub searches ok, 5 of 6 buses legal, litseq 26 of 44, 0 new DRC: NOT GO (stub ends blocked)"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The stub search is the part that fails, not the fan-out or the lanes: staggered legs made 5 of 6 multi-wire buses legal when drawn (E248: 0 of 9), and laying the plan joined 26 of 44 in sequence with 0 new DRC (search alone 15), short of the 28 asked. The per-stub grid search (step 3) found stubs for 4 of 9 groups and never lowered a check count; in the other 5 the leg end or lane start already s…",
  "created": "2026-10-30T15:41:20",
  "by": "lead",
  "cycle": "20261030-153827-c1",
@@ -67,6 +67,13 @@
    "by": "lead",
    "cycle": "20261030-153827-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-30T17:00:06",
+   "by": "lead",
+   "cycle": "20261030-165843-c1",
+   "what": "stopped: The stub search is the part that fails, not the fan-out or the lanes: staggered legs made 5 of 6 multi-wire buses legal when drawn (E248: 0 of 9), and laying the plan joined 26 of 44 in sequence with 0 new DRC (search alone 15), short of the 28 asked. The per-stub grid search (step 3) foun…"
   }
- ]
+ ],
+ "ended": "2026-10-30T17:00:06"
 }
