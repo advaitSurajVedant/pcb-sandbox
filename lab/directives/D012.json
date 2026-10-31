@@ -33,7 +33,8 @@
   "E245",
   "E249",
   "E251",
-  "E252"
+  "E252",
+  "E259"
  ],
  "result": "",
  "owner_note": "pcb 8.4's via plan (program.md, How we work (8.4); docs/PCB_VIAS.md): the autopsy's order test says which connections between two parts can run side by side on one layer with no via (a bundle) and which must change layer; it counts how many we and the designer kept on one layer, our vias on nets one layer could carry against the designer's, and signal wire on the designer's plane layers. Freerouting's via cost, directions and signal layers are unfrozen. Three experiments start: our bundle and layer plan, planes and via cost, and which signals the designers bundle.",
@@ -235,6 +236,12 @@
    "by": "lead",
    "cycle": "20261030-163611-c1",
    "what": "read: E251 showed our own two-layer search beats both Freerouting and the learned layer-change spots on Aleste (27 of 100 connections that need a layer change joined, 0 new errors; the learned spots added 0). E252 makes that search a finishing stage after Router v40 on every unclean board, with a b…"
+  },
+  {
+   "when": "2026-10-31T02:45:23",
+   "by": "lead",
+   "cycle": "20261031-024239-c1",
+   "what": "experiment E259: What blocks the 51 'wires' opens left after the own-search finisher: blocker sets, and whether lifting the whole set lets both re-lay"
   }
  ]
 }
