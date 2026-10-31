@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Weave = same-part neighbour bundles (E277 J5-RN5/RN4 305/601 mm), 3 mm at crossings → under-pass stopped at Part A; E278 laned ribbon](plan_weave_is_same_part_neighbours_not_crossings.md) — 10-31
 - [Stand-in start works (E276 66/66) but straight ribbons laid 6/33, pads block → search fixed copper around pads; E277 under-pass](plan_straight_ribbon_blocked_by_pads_standin_works.md) — 10-31
 - [FR ignores fixed partial ribbon while the pad stays a start (E274 s2 10/10 dangling, b -14%) → E276 stand-in pad at ribbon end](plan_fr_ignores_fixed_copper_start_at_pad.md) — 10-31
 - [Fixed ribbon stripped by our own legalize (E274 s1 28/63) + aimed along row normal → spec aim point + per-stage survival; re-test once](plan_fixed_copper_stripped_by_own_legalize.md) — 10-31

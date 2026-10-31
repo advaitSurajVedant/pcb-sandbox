@@ -25,11 +25,11 @@
    "note": "Part A STOP: karabas-nano a3 601 mm, only 3 mm (0%) at bundle pairs whose chords cross; srambo 4 of 30; Control 0 of 2. Weaving is between side-by-side bundles from the same part (J5-RN5 vs J5-RN4: 305 mm), not forced crossings. Under 50% -> stop, no part B."
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The under-pass premise is the part that fails: bus weaving is not at forced crossings. On karabas-nano's bundle-only board only 3 of 601 mm of weave (another bundle's wire between two wires of one bundle) sits at bundle pairs whose pin-to-pin chords cross (srambo 4 of 30, Control board 0 of 2). 305 of the 601 mm is J5-RN5 against J5-RN4: two neighbouring bundles leaving the same connector row tha…",
  "created": "2026-10-31T06:52:28",
  "by": "lead",
  "cycle": "20261031-065030-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261031-065030-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T07:03:31",
+   "by": "lead",
+   "cycle": "20261031-070153-c1",
+   "what": "stopped: The under-pass premise is the part that fails: bus weaving is not at forced crossings. On karabas-nano's bundle-only board only 3 of 601 mm of weave (another bundle's wire between two wires of one bundle) sits at bundle pairs whose pin-to-pin chords cross (srambo 4 of 30, Control board 0 o…"
   }
- ]
+ ],
+ "ended": "2026-10-31T07:03:31"
 }
