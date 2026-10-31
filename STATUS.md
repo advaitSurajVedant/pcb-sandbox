@@ -1,12 +1,11 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet (plan the bundles first): Router v40 is routing the whole P8000 board with our 26 legally laid bus wires held fixed. At 17:48 it was in its last stage (copper pours) and should end near 17:52. The row to beat: v40 alone leaves 18 missing, no shorts, 59 vias. Next the builder starts the second run (the router may move our wires, about 30 minutes) and then reads the first. No answer needed.
-- Via request: our own search as a finishing stage after Router v40 is now a version waiting for the Referee (on v40's saved boards it joined 79 of 280 missing connections, PSLab 21 to 8, no new shorts or rule errors). Its pass mark is at most 180 missing; we expect about 200, so the Referee also reports how far it fell and whether any clean board was lost. No answer needed.
-- Small fix for the 13 "walled in" misses (narrower power wires at close pads): the Referee's scoring run is near its end (47 of 56 boards at 17:43; still running at 17:49). The finishing stage is scored right after it. No answer needed.
+- Main bet (plan the bundles first): the first whole-board run is in. With our 26 legally laid bus wires held fixed, Router v40 left 24 connections missing on the P8000 board against 18 when it routes alone; no shorts, same rule errors, fewer vias (52 vs 59). In 11 of the 20 that other wires block, one of our fixed bus nets is in the way. The second run, where the router may move our wires, ends near 18:13. If it also loses, this way of handing over the bus stops and the plan moves into the router's own costs instead. No answer needed.
+- Via request: our own search as a finishing stage after Router v40 waits for the Referee (on v40's saved boards it joined 79 of 280 missing connections, no new shorts or rule errors). Its pass mark is at most 180 missing; we expect about 200. No answer needed.
+- Small fix for the 13 "walled in" misses (narrower power wires at close pads): the Referee's scoring run is near its end; the finishing stage is scored right after it. No answer needed.
 - The diagnosis tool request (read each board's own clearance; count a half-finished connection as half): approved, no option picked, so nothing changed. Reply "A for both" on the dashboard to apply my picks. If you don't, I keep correcting the counts by hand.
-- Step count: the request to count an experiment's builder steps once per cycle was accepted but the record tool still counts each note (the finishing stage shows 2 of 4 after 1 step). No answer needed; I extend budgets by hand when it bites.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today: $84 of $140.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today: $85 of $140.
 
 ## Results (referee)
 - Router v47 (v40 + a snapshot after each stage, nothing else; E079) under e12 on dev-v2, run 1 (Referee pcb-75bc, runs/referee/pcb-e079/summary.txt): 45 of 56 clean, the same as v40, gained none, lost none, T0/T1 0. Per stage: Aleste 660 open at Freerouting's import, 666 after legalize, unchanged after; the other 10 unclean boards 233 -> 288 (legalize) -> 250 (fallback) -> 241 (pour).
@@ -36,11 +35,9 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261030-174152-c1, 10-30)
-- Known (informational): E253 V row: 18 opens (wires 14, free 4), 0 shorts, DRC 335, 59 vias, bundles 1893.5 mm. H: FR pass-1 0 violations, 23 unrouted; graft input 26 OK; stage 05-stitch at 17:40.
-- Last builder step (cycle 173751) made no progress: H still ran. pcb-fid5 line 1 still holds; note added (H near end, measure newest stage snapshot, not 02-legalize).
-- Builder now: pcb-fid5 (P0) E253 s4: --status H; ended -> launch e253-s bare + H row; running -> newest stage snapshot row, poll again. Never bd defer +Nm.
-- Builder next: s5 S row + first-seed table H/S/V + GO/STOP read; s6 second seed on the arm that beats V.
-- Referee: pcb-41i0 (E231) job at 47/56 boards at 17:43 (mppt-2420-hc running); then pcb-gqrf (E252, notes: flag, 'own_finisher:' in err.log, seconds vs budget, fall from 280).
-- Infra: gpu-run line 145 still one job per role (RFC 10-26 accepted, not built) and MAX_JOBS=2; load avg 2 of 32 cores.
-- Next PLAN: when E231 closes, a learning exp on a named cause (finisher closed 0 on 5 wires-cause boards: rip-and-relay model candidate).
+## Next (PLAN c20261030-175041-c1, 10-30)
+- Known (informational): E253 H 24 opens (wires 20, free 4) vs V 18; 0 shorts; DRC 335 = V; vias 52 vs 59; bundle 296.8 vs V 1893.5 mm; 26/26 grafted, FR pass-1 0 violations. Lead autopsy runs/lead/e253/h.json: 11/20 wire opens list a grafted net as blocker (PA0 7, PA1 6, PA2 3); 5 grafted nets open (PC3, PC6, D1-Pad6/7/8).
+- Builder now: pcb-fid5 (P0): --status S; strip test (remove grafted copper, re-autopsy: how many wire opens free up) + bundle check (graft alone vs H vs V); S row when ended (ETA ~18:13).
+- Then: S < 18 -> one launcher, seed 2 of S and V side by side. S >= 18 and grafted copper blocks most wire opens -> lead stops E253 with the numbers; next main-bet exp = the plan as soft Freerouting costs (preferred direction / via cost per bus), not pre-laid copper; must differ from E142/E145 (hard layer holds failed).
+- Referee: pcb-41i0 (E231) finishing; then pcb-gqrf (E252).
+- Next PLAN: S row; if E231 or E252 closes, a learning exp on a named cause (wires-cause boards: rip-and-relay candidate).

@@ -8,3 +8,5 @@ E216 (core, D014) laid the plan's bundles first: karabas 122-127 opens vs v40 22
 
 **Why:** pre-laid copper lost on E197/E200/E202/E216; accept-or-restore after a full route cannot end worse than v40, and the bundle score measures the win.
 **How to apply:** E223 step 1 builds under router/ (launch refused for scripts/ and same-step code, see [[plan-launch-spec-gpurun-scripts-dir-refused]]); step 2 launches. If E223 lays few ribbons in routed copper, the next idea must come from E221's crossing counts, not another pre-laid variant. Related: [[plan-prelaid-copper-shifts-cause-to-via]].
+
+6th loss 2026-10-30 (E253 H): even LEGAL region wires (E250, 26 laid, 0 new DRC, FR pass-1 0 violations) held fixed gave P8000 24 opens vs v40 18; 11/20 wire opens list a grafted net (PA0/PA1) as blocker; bundle mm fell 1893 → 297. Legality was not the problem. E253 stop rule points to "plan inside Freerouting cost": that is close to E142/E145 (hard layer holds failed) → run `exp similar` and make the new exp a SOFT cost (via cost / preferred direction per bus, 8.4), say so in --why-new.
