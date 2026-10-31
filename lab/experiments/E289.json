@@ -7,7 +7,7 @@
  "hypothesis": "Laned bundles lose length on the full board because our own pipeline strips the lane copper (karabas-nano 357 mm laid, 2 mm on the final board), not because lanes are the wrong shape; stop the main removal reason and most lane copper reaches the final board, and laned bundles keep at least the length they keep without lanes",
  "change": "Part A (scripts/, minutes, no Freerouting): from the saved stage snapshots of the E284 full-board runs (runs/builder/e284/full/karabas/gated/stages, runs/builder/e284/full/srambo/all/stages), for every lane segment lost between stages give its reason: (i) cut back for Freerouting and never restored, (ii) legalize: clearance clash with another net's wire (name the net), (iii) legalize: dangling (its net open), (iv) reroute: ripped with its net and re-laid; table of mm per reason per stage. Part B: stop the largest reason in router/fr_keepout/ behind a new flag (default off): clash -> keep the whole lane fixed during Freerouting with a stand-in pad at its end (E276 kept 66/66 segments so) instead of cutting it back; dangling or ripped -> legalize and reroute keep lane segments and the own-s…",
  "check": "Step 1 stop line: on the final board less than half of the laid lane copper survives on either board, or unconnected rises more than 3 over off+finisher (karabas-nano 19, srambo 0) -> stop; the lesson names the stage that still removes it. Else step 2: 2 more runs each of off and lanes on both boards (karabas-nano v40 spread 665-988 mm); GO = lanes kept side-by-side mm (once per wire, scripts/e284_sum_full.py, same bundles, one denominator) >= off by mean of 3 on both boards, unconnected <= off, 0 new DRC and 0 shorts; step 3 a version for the Referee",
- "budget": 3,
+ "budget": 5,
  "why_budget": "",
  "why_new": "E274-E288 laid lanes and measured the board, but none measured why our own legalize and reroute remove lane copper on the full board (E274 saw only dangling removals on bundle-only boards; E276's stand-in pad kept 66/66 segments, also bundle-only). This one names the removal reason per stage and fixes only that reason.",
  "bugfix": "",
@@ -23,6 +23,12 @@
    "cycle": "20261031-121245-c1",
    "by": "builder",
    "note": "part A done (runs/builder/e289/s1a.md, informational): karabas gated lanes 357mm: import keeps 262, legalize 119 (66 clash, 77 dangling), reroute 1 (49 clash, 56 dangling). srambo all 1532: 877/618/584. Main reason: legalize/reroute delete clashing lane pieces, the rest dangles and goes too. Dangli…"
+  },
+  {
+   "when": "2026-10-31T12:23:13",
+   "cycle": "20261031-121937-c1",
+   "by": "builder",
+   "note": "lane-keep flag: no cut-back, lane wins clashes"
   }
  ],
  "status": "running",
@@ -55,6 +61,12 @@
    "by": "lead",
    "cycle": "20261031-121245-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T12:21:31",
+   "by": "lead",
+   "cycle": "20261031-121937-c1",
+   "what": "budget +2: the start note used a step; part A showed the loss happens at three places (cut back before Freerouting: srambo 655 of 1532 mm; clash with other nets' wires; dangling after a clash), so part B needs a build+srambo step and a karabas read step before the GO runs"
   }
  ]
 }

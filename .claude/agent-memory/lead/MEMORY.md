@@ -11,7 +11,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [Stop line read on unequal arms (E279 s3 retry skipped ON only, 6 vs 0, line off+5) → continue once, same line, same stages both arms](plan_stop_line_unequal_pipelines.md) — 10-31
 - [Designer via/layer labels exhausted (E280 local, E281 +context: best 10% < 20%) → own-run finisher order, ALONE vs SEQ stop line first (E282)](plan_designer_labels_exhausted_own_run_order.md) — 10-31
 - [Headroom none on local inputs (E280 via-near-pin .131 vs rule .122) → add pre-route context per layer + learner (E281), fallback named](plan_headroom_none_add_context_not_retrain.md) — 10-31
-- [Stop line hit on a half-built change (E257 s2 builder simplified; E279 s1 my spec staggered start only, far 50/50 open) → continue, same line](plan_join_spec_simplified_check_impl_before_stop.md) — 10-31
+- [Stop line hit on a half-built change (E257 s2 builder simplified; E279 s1 start only; E289 s1 builder read it on the baseline) → continue, same line](plan_join_spec_simplified_check_impl_before_stop.md) — 10-31
 - [Learn lost to rule, bimodal labels found after training (E275 2.89 vs 3.11 mm; rule 1.75 on targets) → binned-majority headroom table first (E280)](plan_learning_headroom_before_training.md) — 10-31
 - [Budget ends, GO test never ran (E278 s4 FR 0/126) → extend once, bisect; no fix = stop + new exp w/ only the fix (E279)](plan_test_never_ran_plumbing_extend_bisect.md) — 10-31
 - [Split whole-net metric by bundle SPAN, not bundle nets (E278 s3 laid-group 346 mm, 309 on long legs vs 3.4 mm ribbon)](plan_split_whole_net_metric_by_bundle_span.md) — 10-31

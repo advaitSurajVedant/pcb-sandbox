@@ -844,9 +844,13 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
         if pw_info and pw_info.get("applied"):
             pw_info["merged"] = powerfirst.merge_back(out, work)
         if rb_info and rb_info.get("applied"):
-            if ribbon.LANE and os.environ.get("E279_FULL") != "1":  # E279 s3: applied lanes only, between stand-ins
+            from router.fr_keepout import lane_ribbon as _lk
+            if ribbon.LANE and os.environ.get("E279_FULL") != "1" and not _lk.KEEP:  # E279 s3: applied lanes only, between stand-ins
                 from router.fr_keepout import lane_ribbon as _lr
                 rb_info["trimmed_segments"] = _lr.trim_ribbon(work)
+            if ribbon.LANE and _lk.KEEP:  # E289: lane copper is locked in legalize/reroute
+                legalize.LOCKED.update(_lk.locked_keys(work))
+                rb_info["locked_segments"] = len(legalize.LOCKED)
             rb_info["merged"] = ribbon.merge_back(out, work)
         info["output"] = "routed"
         snaps.snap(out, "import")
@@ -1073,6 +1077,10 @@ if __name__ == "__main__":
         if mode == "gated":
             from router.fr_keepout import lane_ribbon as _lg
             _lg.GATED = True
+    if "--lane-keep" in a:  # E289: needs --lane-ribbon
+        a.remove("--lane-keep")
+        from router.fr_keepout import lane_ribbon as _lk0
+        _lk0.KEEP = True
     if "--lane-gate" in a:  # E284: gate json from scripts/e284_gate.py (marked nets); used with --lane-ribbon gated
         i = a.index("--lane-gate")
         from router.fr_keepout import lane_ribbon as _lg

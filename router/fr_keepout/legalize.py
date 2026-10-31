@@ -23,6 +23,26 @@ MASK_BRIDGE = True
 MASK_BOX = 1.5  # keepout half-size (mm) around each foreign mask-aperture item, on the track's copper layer
 
 
+LOCKED: set = set()  # E289 (--lane-keep): geometry keys of lane segments; they win clashes with foreign routed copper
+
+
+def seg_key(c):
+    """(layer, sorted rounded endpoints) of a segment node, else None."""
+    if sexpr.head(c) != "segment":
+        return None
+    a, b, ly = geom.xy(c, "start"), geom.xy(c, "end"), sexpr.find(c, "layer")
+    if a is None or b is None or ly is None:
+        return None
+    pa, pb = (round(a[0], 3), round(a[1], 3)), (round(b[0], 3), round(b[1], 3))
+    return (str(ly[1]), min(pa, pb), max(pa, pb))
+
+
+def locked_uuids(tree) -> set:
+    if not LOCKED:
+        return set()
+    return {u for c in tree if (k := seg_key(c)) in LOCKED and (u := geom.uuid_of(c))}
+
+
 def _uuids(tree) -> set[str]:
     return {u for c in geom.copper(tree) if (u := geom.uuid_of(c))}
 
@@ -32,7 +52,7 @@ def _segments_only() -> bool:
     return os.environ.get("PCB_LEGALIZE_SEGMENTS") == "1"
 
 
-def offenders(report: dict, routed: set[str], order: dict[str, int] | None = None) -> set[str]:
+def offenders(report: dict, routed: set[str], order: dict[str, int] | None = None, locked: set | None = None) -> set[str]:
     """Routed item uuids named by a conflict violation (excluded ones skipped).
 
     With PCB_LEGALIZE_SEGMENTS=1 and `order` (uuid -> position in the board file), a clearance-type violation
@@ -43,6 +63,8 @@ def offenders(report: dict, routed: set[str], order: dict[str, int] | None = Non
         if v.get("type") not in CONFLICT_TYPES or drc._is_excluded(v):
             continue
         hit = [it["uuid"] for it in v.get("items") or [] if it.get("uuid") in routed]
+        if locked and v.get("type") not in ("track_dangling", "via_dangling"):
+            hit = [u for u in hit if u not in locked] or hit  # E289: the lane wins; only lane-vs-lane/input removes lane
         if seg and len(hit) > 1 and v.get("type") in ("clearance", "tracks_crossing", "hole_clearance"):
             hit = [max(hit, key=lambda u: order.get(u, -1))]
         out.update(hit)
@@ -79,7 +101,7 @@ def legalize(board, input_board, passes: int = 3) -> dict:
         tree = sexpr.parse_file(board)
         routed = _uuids(tree) - base
         order = {u: i for i, c in enumerate(tree) if (u := geom.uuid_of(c))}
-        bad = offenders(r["report"], routed, order)
+        bad = offenders(r["report"], routed, order, locked_uuids(tree))
         if MASK_BRIDGE:
             spots += mask_offenders(r["report"], routed)[1]
         hist.append({"errors": r["errors"], "shorts": r["shorts"], "deleted": len(bad)})
