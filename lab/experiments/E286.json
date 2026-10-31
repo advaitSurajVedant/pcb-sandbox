@@ -7,7 +7,7 @@
  "hypothesis": "Wire-blocked opens are lost to the order Freerouting routes in, not to room: routed first, the same connections find paths and the rest still route; if not, the lever is room or layers, not order, and a hard-set predictor would not help",
  "change": "scripts/ only: per board, take the wires-cause open connections from runs/autopsy/own-finisher@v1-e14-c3; arm H routes their nets alone with Freerouting on the plain board, fixes that copper, then runs the v40 pipeline plus own finisher on everything else; arm B is the existing c3 result",
  "check": "Per board (P8000, PSLab, karabas-nano): total KiCad unconnected, the hard set's own opens, new opens elsewhere, DRC, and how many of the hard nets' fixed copper survives each stage. Headroom (a learning follow-up predicts the hard set) if arm H cuts total opens by >= 30% on 2 of 3 boards with no new DRC; else no headroom: order is not the lever for wire-blocked opens",
- "budget": 2,
+ "budget": 3,
  "why_budget": "",
  "why_new": "E132, E192, E267 moved wires after the route and freed none; E141 tried to predict blocker nets and its model failed. This changes the order before routing with oracle labels and no model, to measure whether order can matter at all",
  "bugfix": "",
@@ -55,6 +55,12 @@
    "by": "lead",
    "cycle": "20261031-105741-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T11:11:04",
+   "by": "lead",
+   "cycle": "20261031-111013-c1",
+   "what": "budget +1: start note burned step 1 (build was the real step 1); step 3 = read arm H vs B after the e286 job launched in pcb-1gfn ends"
   }
  ]
 }
