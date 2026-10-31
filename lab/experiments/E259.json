@@ -1,0 +1,47 @@
+{
+ "id": "E259",
+ "title": "What blocks the 51 'wires' opens left after the own-search finisher: blocker sets, and whether lifting the whole set lets both re-lay",
+ "directive": "D012",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Most of the 51 wires-cause opens left after own-finisher v1 are blocked by 1-3 nets that have another legal path; lifting the whole blocker set (not one net, E192) in a window lets our search lay the open and re-lay every lifted net on at least half of them.",
+ "change": "scripts/ only, measure no fix: per wires-cause open on the 10 saved own-finisher v1 boards, list the blocker nets (autopsy), then in a 10 mm window lift ALL of them, lay the open with the finisher's search, re-lay each lifted net; count opens laid, lifted nets re-laid, new DRC.",
+ "check": "Table per board: wires opens, blocker set size, laid with all re-laid and 0 new DRC. Rule: >=26 of 51 -> finisher v2 exp with whole-set lift; <10 -> the part that fails is named (set too big / blockers have no other path) and no rip-up exp.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E192 lifted one top blocker (0 of 27); this lifts the whole named set in a window and only measures; E253 showed a named blocker is not the sole one, so the set is what to test.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T02:45:23",
+ "by": "lead",
+ "cycle": "20261031-024239-c1",
+ "similar": [
+  {
+   "id": "E139",
+   "score": 0.57
+  },
+  {
+   "id": "E132",
+   "score": 0.44
+  },
+  {
+   "id": "E192",
+   "score": 0.44
+  }
+ ],
+ "tasks": [],
+ "target": "wires on P8000, PSLab, karabas, Aleste, nunchuk, ponchoeduciaaiot: 51 opens blocked by other nets' wires after own-finisher v1 (P8000 16, PSLab 11, karabas 9, Aleste 6, 120ch 3, OpenHW 3, nunchuk 2, poncho 1); clean 46 of 56, nunchuk and poncho are 2 and 1 open from clean",
+ "history": [
+  {
+   "when": "2026-10-31T02:45:23",
+   "by": "lead",
+   "cycle": "20261031-024239-c1",
+   "what": "created"
+  }
+ ]
+}

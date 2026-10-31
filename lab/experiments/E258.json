@@ -23,6 +23,12 @@
    "cycle": "20261031-022135-c1",
    "by": "builder",
    "note": "result: routed 4/4, opens 0, kept mm lower, coverage 16 wires"
+  },
+  {
+   "when": "2026-10-31T02:47:59",
+   "cycle": "20261031-024239-c1",
+   "by": "builder",
+   "note": "find why split bus wires count 0 mm"
   }
  ],
  "status": "running",
