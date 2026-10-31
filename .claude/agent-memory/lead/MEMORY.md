@@ -1,6 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
-- [Own-run labels sparse twice (E285 4/296 bundles, 2/200 boards; E164 0-8/board) → learn step 1 = density + validity stop line on 6 boards (E287)](plan_own_run_labels_density_first.md) — 10-31
+- [Own-run labels sparse (E285 4/296; E164 0-8/board; E287 s1 small boards 0) → density + validity on 6 boards IN THE FAILURE SIZE BAND](plan_own_run_labels_density_first.md) — 10-31
 - [Never run builder scripts for usage: e285_launch.py --help launched the 8-worker job; bd --notes replaces → --append-notes](plan_never_run_builder_scripts_for_help.md) — 10-31
 - [Model replacing a measured gate saves runtime only (E285 vs E284 off-run) → dry run reports off-run time share; big label launch gated on parent GO](plan_model_replacing_measurement_check_its_cost.md) — 10-31
 - [Ranker judged in another unit (E283 share-ranked vs mm coverage: model .662 < length .731) → rank in the check's unit + oracle ceiling first; ceiling .779 = +.048 → closed; 4 designer-copy learn checks empty → learn own router's measured behaviour (E285)](plan_ranker_objective_must_match_metric_unit.md) — 10-31
