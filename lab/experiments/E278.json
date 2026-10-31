@@ -7,7 +7,7 @@
  "hypothesis": "Freerouting interleaves neighbouring bundles from one part because each bundle is a separate group; if bundles that share a part and sit next to each other in its row, in an order that does not cross at the far ends, are merged into one group with fixed lanes, and the ribbon is laid by a search only in the open middle (starting 1-2 mm past the pin field, not at the pads), with stand-in pads at both ribbon ends so Freerouting routes only the short escapes, karabas-nano's weave halves and far more ribbons are laid than E276's 6 of 33",
  "change": "router/fr_keepout behind a new flag --lane-ribbon (default off; reuses ribbon_lay.py and ribbon_standin.py from E276): (1) merge bundles that share one end part, are adjacent in that part's row and keep a non-crossing order at their far ends into one laned group; (2) per group, search a centerline path on a grid with the whole ribbon (lanes at wire pitch) checked against pads, edge and already laid ribbons, from a start 1-2 mm past the shared row's pad field to an end before the far rows; (3) in the DSN split each net into two halves with one-pad stand-ins at both ribbon ends, restore the real nets on import",
  "check": "Part A first, no Freerouting run: on karabas-nano and srambo list the merged groups (count, wires), J5's pin order for RN4/RN5 (contiguous or alternating) and the designer's weave at that pair; ribbons laid by the search against E276's 6 of 33, each unlaid one with its reason. Stop if fewer than half the groups lay. Then flag on vs off on the bundle-only boards, same seed and budget as E276: weave (a3) mm per board with scripts/e273_d2.py, spread (b) mm, kept side by side against the designers' 2844 mm, ribbon copper surviving final, open bundle nets, DRC. GO: karabas-nano a3 601 -> 300 mm or less, kept not lower than off, 0 open bundle nets, DRC not above off. Stop: a3 falls under 25% after 2 steps, or a bundle net opens",
- "budget": 3,
+ "budget": 4,
  "why_budget": "",
  "why_new": "E135/E240 laid ribbons or spines from the pin row and failed in the pin zone; E276 laid straight ribbons from the pads (6/33, pads block); E258 one wide stand-in net per bundle; E277 under-pass at crossings (no weave there). New: E277's finding that the weave is between neighbouring bundles of one part, so those are merged into one laned group, and the ribbon is laid by search only where there is room, with stand-ins at both ends so the pin zone is left to Freerouting",
  "bugfix": "",
@@ -55,6 +55,12 @@
    "by": "lead",
    "cycle": "20261031-070153-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T07:15:15",
+   "by": "lead",
+   "cycle": "20261031-071347-c1",
+   "what": "budget +1: builder step 1 was logged twice (start and end note), so 2/3 showed after one real step; the added step is that lost step"
   }
  ]
 }
