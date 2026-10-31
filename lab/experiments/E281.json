@@ -19,11 +19,11 @@
    "note": "pre-route context + logistic/MLP on 641 boards: best gain over rule 5, 9, 10 percent; DECISION none; runs/builder/e281/s1.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The inputs are still the part that fails: adding what is in a bundle's way before routing (other bundles crossing it, other nets' pads per layer, planes, layer count) to E280's local inputs, on the same 641 designers' boards in 5 board folds, the best learner beat the plain rule by 5% on via-near-pin-row (15462 labels: rule 0.122, logistic 0.116, MLP 0.161), 9% on bundle-layer vs pad-layer (842:…",
  "created": "2026-10-31T08:22:06",
  "by": "lead",
  "cycle": "20261031-082019-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261031-082019-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T08:35:48",
+   "by": "lead",
+   "cycle": "20261031-083404-c1",
+   "what": "stopped: The inputs are still the part that fails: adding what is in a bundle's way before routing (other bundles crossing it, other nets' pads per layer, planes, layer count) to E280's local inputs, on the same 641 designers' boards in 5 board folds, the best learner beat the plain rule by 5% on v…"
   }
- ]
+ ],
+ "ended": "2026-10-31T08:35:48"
 }

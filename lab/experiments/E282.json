@@ -1,0 +1,47 @@
+{
+ "id": "E282",
+ "title": "Learned finisher order from our own runs: a value model scores each open connection by whether a finisher try closes it alone and how many other opens its new…",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "The finisher closes opens one at a time in a fixed order, so a path laid for one open can wall in the next; if many opens close ALONE but not in the finisher's SEQUENCE, a value model learned from our own finisher runs (label: closes alone, and how many other opens' alone-paths the new path crosses) picks an order that closes more than the plain order",
+ "change": "scripts/: (1) a harness that re-runs own-finisher v1's rounds on its stored input boards for Aleste, 120-channel and PSLab per open ALONE (fresh board, only that open) and records closed/not, time, and which other opens' alone-paths the new path crosses; (2) if the gap exists, labels from these and from E120-style stripped designer boards (connections removed, finisher re-lays them) feed a small learner (logistic, 2-layer MLP) next to two rules (plain order, fewest-crossings-first); (3) the finisher takes the learned order behind a flag, off by default",
+ "check": "Step 1 (informational): per board ALONE closes vs SEQUENCE closes (own-finisher v1 order) and opens never tried before the time cap. STOP if ALONE minus SEQUENCE plus untried is below 10 summed over the 3 boards (order is not the lever). Step 2: learned order vs plain order vs fewest-crossings rule on boards it never trained on (board folds): GO only if it closes at least 20% more opens than the plain order and not fewer than the rule, 0 new DRC errors. Step 3: register; Referee run against the finisher champion",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E120 learned which legal path to pick for one connection (picks rarely differed, 2%); E158 tested planner order before routing; E243/E247 measured ALONE vs SEQUENCE for our own bundle laying, not for the finisher. This learns the order of the finisher's tries across opens from our own finisher runs, labelled by alone-closure and crossings on the real board",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T08:36:03",
+ "by": "lead",
+ "cycle": "20261031-083404-c1",
+ "similar": [
+  {
+   "id": "E064",
+   "score": 0.41
+  },
+  {
+   "id": "E132",
+   "score": 0.38
+  },
+  {
+   "id": "E085",
+   "score": 0.36
+  }
+ ],
+ "tasks": [],
+ "target": "via and free on Aleste, 120-channel, PSLab: after own-finisher v1 (Referee run 1, 280 to 128 opens on dev-v2-rs2, 46 clean) these three keep 43 via + 21 free opens; Aleste alone 100 via + 37 free before the finisher",
+ "history": [
+  {
+   "when": "2026-10-31T08:36:03",
+   "by": "lead",
+   "cycle": "20261031-083404-c1",
+   "what": "created"
+  }
+ ]
+}

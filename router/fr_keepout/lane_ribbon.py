@@ -74,6 +74,7 @@ def apply(text: str, lanes: list) -> str:
         ln["k"] = k
         TOKS[str(k)] = tok
         good.append(ln)
+    APPLIED[:] = good
     for ln in good:
         k = ln["k"]
         m = re.search(r'\(net ' + re.escape(toks[ln["net"]]) + r'\s*\(pins ([^)]*)\)', text)
@@ -180,3 +181,30 @@ def fix_ses(ses_text: str, toks_by_k: dict) -> str:
         pos = j + 1
     out_body += body[pos:]
     return head + out_body
+
+
+APPLIED: list = []  # E279 s3: lanes that got stand-ins (only these are put back after Freerouting)
+
+
+def trim_ribbon(work: Path) -> int:
+    """E279 s3: before merge_back, rewrite ribbon.kicad_pcb so it holds only the applied lanes, each only between
+    its two stand-ins (Freerouting's halves already join the pins to the stand-ins; skipped lanes were routed freely
+    by Freerouting and must not be overlaid). -> segments written."""
+    import math
+    import uuid
+    p = work / "ribbon.kicad_pcb"
+    t = p.read_text()
+    ids = {name: int(n) for n, name in re.findall(r'\(net (\d+) "([^"]*)"\)', t)}
+    t = re.sub(r"\n\t\(segment\n.*?\n\t\)", "", t, flags=re.S)
+    add, n = "", 0
+    for ln in APPLIED:
+        poly = _cut(_cut(ln["pts"], ln["a"])[::-1], ln["a"])[::-1]
+        for (x1, y1), (x2, y2) in zip(poly, poly[1:]):
+            if math.hypot(x2 - x1, y2 - y1) < 1e-4:
+                continue
+            add += ('\n\t(segment\n\t\t(start %.6f %.6f)\n\t\t(end %.6f %.6f)\n\t\t(width %s)\n\t\t(layer "%s")\n'
+                    '\t\t(net %d)\n\t\t(uuid "%s")\n\t)' % (x1, y1, x2, y2, ln["w"], ln["layer"], ids[ln["net"]], uuid.uuid4()))
+            n += 1
+    k = t.rstrip().rfind(")")
+    p.write_text(t[:k] + add + "\n)\n")
+    return n

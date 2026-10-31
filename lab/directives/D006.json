@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "For the learning work, think hard about the data and how to train before training: how much data, what each example shows of the board, what to add or remove, which method, how to score it; look at similar programs and what they learn from",
- "plan": "The check on 641 designers' boards (E280) found that the bundle's own shape (pitch, wire count, pad layer, distance from the row edge) does not predict where designers change layer or put vias any better than a plain rule. What it lacked is what layer-assignment tools in chip design use first: what is in the way on each layer. Next step (E281, one builder step): add inputs known before routing (other bundles crossing this one's path, other nets' pads and planes per layer) and a small learner, and measure again. Only a choice where it beats the plain rule by 20% on unseen boards gets a trained model; if none does, the learning bet moves to a value net scored on our own runs' partial progress.",
+ "reading": "Think about the data and the training method before training any model, and look at how similar programs learn, so a model is trained on labels that can actually teach it something",
+ "plan": "Two checks on 641 designers' boards (E280, E281) found the designers' via and layer choices next to bus pin rows no more predictable than a plain rule, even with what is in each bus's way (best gain 10%, gate 20%), so no model was trained there. Next (E282): labels from our own finisher runs. Step 1 measures, before any training, whether the order of the finisher's tries matters (opens closed one at a time on their own against in the finisher's sequence on Aleste, 120-channel, PSLab); only if that gap is 10 or more is a small order model trained and tested on boards it never saw",
  "question": "",
  "experiments": [
   "E076",
@@ -58,7 +58,8 @@
   "E233",
   "E275",
   "E280",
-  "E281"
+  "E281",
+  "E282"
  ],
  "result": "",
  "owner_note": "",
@@ -560,6 +561,18 @@
    "by": "lead",
    "cycle": "20261031-082019-c1",
    "what": "read: The check on 641 designers' boards (E280) found that the bundle's own shape (pitch, wire count, pad layer, distance from the row edge) does not predict where designers change layer or put vias any better than a plain rule. What it lacked is what layer-assignment tools in chip design use first…"
+  },
+  {
+   "when": "2026-10-31T08:36:03",
+   "by": "lead",
+   "cycle": "20261031-083404-c1",
+   "what": "experiment E282: Learned finisher order from our own runs: a value model scores each open connection by whether a finisher try closes it alone and how many other opens its new…"
+  },
+  {
+   "when": "2026-10-31T08:36:21",
+   "by": "lead",
+   "cycle": "20261031-083404-c1",
+   "what": "read: Two checks on 641 designers' boards (E280, E281) found the designers' via and layer choices next to bus pin rows no more predictable than a plain rule, even with what is in each bus's way (best gain 10%, gate 20%), so no model was trained there. Next (E282): labels from our own finisher runs.…"
   }
  ]
 }
