@@ -49,11 +49,11 @@
    "note": "S arm: 28 opens (24 wires,4 free) vs V18/H24; 0 shorts; DRC 335; vias 36; bundle 1913.8mm. H 2016. Both lose opens -> STOP"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Pre-laid bus copper is the part that fails on the whole board, not its legality or its length: on P8000 our 26 legal bus wires held fixed left 24 opens and movable 28, against Router v40 alone 18 (0 shorts, rule errors 335 = v40). The plan did keep more side-by-side bus length (fixed 2016 mm, movable 1914, v40 1894; plain-board input) and fewer vias (movable 36 vs 59), but the router's other wire…",
  "created": "2026-10-30T17:00:15",
  "by": "lead",
  "cycle": "20261030-165843-c1",
@@ -91,6 +91,13 @@
    "by": "lead",
    "cycle": "20261030-173751-c1",
    "what": "budget +2: Only one job per role runs at a time, so arms H and S (about 30 min each on P8000) run one after the other: step 4 launches S and reads H, step 5 reads S and gives the first-seed table, step 6 runs the second seed the check asks for on the arm that beats Router v40 alone."
+  },
+  {
+   "when": "2026-10-30T18:16:43",
+   "by": "lead",
+   "cycle": "20261030-181442-c1",
+   "what": "stopped: Pre-laid bus copper is the part that fails on the whole board, not its legality or its length: on P8000 our 26 legal bus wires held fixed left 24 opens and movable 28, against Router v40 alone 18 (0 shorts, rule errors 335 = v40). The plan did keep more side-by-side bus length (fixed 2016…"
   }
- ]
+ ],
+ "ended": "2026-10-30T18:16:43"
 }

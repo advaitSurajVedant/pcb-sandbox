@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Bundle gap 75% Aleste (13920/18518 mm), P8000 not top 12 → rank boards by mm lost before core exp; E254 ribbon finisher](plan_bundle_gap_one_board_aim_there.md) — 10-30
 - [Bundle score on arm's own input (graft copper in it) undercounts: E253 H 297 vs 2016 mm plain → input = plain unrouted board](plan_bundle_measure_plain_input.md) — 10-30
 - [bd defer --until +22m = 22 MONTHS (pcb-fid5 to 2028, E253); no minute unit → leave task open + poll, or +1h](plan_bd_defer_minutes_are_months.md) — 10-30
 - [Long arms (E253 29 min) one job/role + launch needs router/=HEAD → +1 step per arm; spec one parallel launcher in step 1](plan_multi_arm_long_runs_one_job_launcher.md) — 10-30

@@ -1,0 +1,47 @@
+{
+ "id": "E254",
+ "title": "Ribbon finisher on Aleste: after Router v40, lay the missing connections that form a bundle as one ribbon (planned together, one layer each leg, layer change a…",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Planning the missing bundle wires of Aleste together (which wires form a ribbon, which layer, where the via row goes) and laying them as one ribbon with our own search joins more of the open connections and keeps more bundle length than laying them one by one, because one-by-one wires block their neighbours and the via room next to the pins is used once per ribbon, not once per wire.",
+ "change": "New add-only stage after v40 on Aleste: group the open connections by the autopsy's bundles (adjacent pins at both ends), plan each group's lanes and one via row per layer change, lay it with E251/E252's two-layer search (ribbon kept whole when legal, else wire by wire), keep each wire only with 0 new shorts and 0 new rule errors.",
+ "check": "On v40's saved Aleste board, ribbon arm R vs E252's one-by-one finisher W on the same input, one run each: R joins at least W's count plus 10 with 0 new shorts and 0 new rule errors, R keeps at least 1000 mm more bundle length than W (autopsy bundles on the plain input), and R has more vias in rows than W. Stop line in step 1: if fewer than 40 of Aleste's 170 opens belong to a bundle, stop (a ribbon cannot move enough).",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E223 re-laid routed bundles after the route (no room on dense boards); E066 moved routed bundles to close opens; E253 and five before pre-laid copper before the route. This lays only the still-missing connections, grouped as ribbons, add-only on top of v40 (cannot end worse), on Aleste where 75% of the bundle gap and 61% of the opens are, with the own search that beat Freerouting there (E251 27 vs 0).",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-30T18:16:56",
+ "by": "lead",
+ "cycle": "20261030-181442-c1",
+ "similar": [
+  {
+   "id": "E209",
+   "score": 0.53
+  },
+  {
+   "id": "E223",
+   "score": 0.43
+  },
+  {
+   "id": "E213",
+   "score": 0.39
+  }
+ ],
+ "tasks": [],
+ "target": "via on Aleste: 170 open (via 100, free 37, wires 33), vias 368 vs designer 1041, vias in rows 28 vs designer 92; bundles: Aleste keeps 13140 of the designer's 27060 mm side by side, 13920 of the 18518 mm lost on all 56 dev-v2 boards (v40 e14-c2)",
+ "history": [
+  {
+   "when": "2026-10-30T18:16:56",
+   "by": "lead",
+   "cycle": "20261030-181442-c1",
+   "what": "created"
+  }
+ ]
+}

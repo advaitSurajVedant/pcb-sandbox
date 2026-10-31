@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 29 (pcb 8.5)",
  "status": "planned",
  "reading": "Plan bundles before routing: group wires whose pins already sit side by side, keep them together (layer changes allowed as a group), consider a learned or simpler bundling model, and judge it by a clear bundle score; C or C++ only where speed is the limit.",
- "plan": "E250 made 5 of 6 planned buses on P8000's crowded region legal and joined 26 of 44 there (plain search 15). E253 now tests whether that carries to the whole board: hand those legally laid wires to Router v40 and compare P8000's open count and bundle share with v40 alone, fixed and movable. First step this cycle or next.",
+ "plan": "E253 stopped: our legal bus wires laid before the route cost P8000 6 connections (24 vs 18) although they kept more bus length. Three quarters of the bundle length we lose is on one board, Aleste, which also has most missing connections. E254 plans Aleste's missing wires as bundles (which wires go together, which layer, one row of vias per layer change) and lays them as ribbons after the route, adding only, against laying them one by one. First step this cycle.",
  "question": "",
  "experiments": [
   "E209",
@@ -35,7 +35,8 @@
   "E247",
   "E248",
   "E250",
-  "E253"
+  "E253",
+  "E254"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -345,6 +346,18 @@
    "by": "lead",
    "cycle": "20261030-165843-c1",
    "what": "read: E250 made 5 of 6 planned buses on P8000's crowded region legal and joined 26 of 44 there (plain search 15). E253 now tests whether that carries to the whole board: hand those legally laid wires to Router v40 and compare P8000's open count and bundle share with v40 alone, fixed and movable. Fi…"
+  },
+  {
+   "when": "2026-10-30T18:16:56",
+   "by": "lead",
+   "cycle": "20261030-181442-c1",
+   "what": "experiment E254: Ribbon finisher on Aleste: after Router v40, lay the missing connections that form a bundle as one ribbon (planned together, one layer each leg, layer change a…"
+  },
+  {
+   "when": "2026-10-30T18:17:28",
+   "by": "lead",
+   "cycle": "20261030-181442-c1",
+   "what": "read: E253 stopped: our legal bus wires laid before the route cost P8000 6 connections (24 vs 18) although they kept more bus length. Three quarters of the bundle length we lose is on one board, Aleste, which also has most missing connections. E254 plans Aleste's missing wires as bundles (which wir…"
   }
  ]
 }
