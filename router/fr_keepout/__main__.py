@@ -121,6 +121,9 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
         info["e161"] = e161.hybrid(inp, out, budget_s, seed, t0, info, _e161_plan)
     if bundle_step.ENABLED:
         info["bundle_finish"] = bundle_step.finish_after(out, inp, t0, budget_s)
+    if os.environ.get("PCB_OWN_FINISHER") == "1" and Path(out).exists():   # E252 (default off): last stage, round 1 of our two-layer search on the opens left; a wire stays only if batch DRC shows 0 new shorts and 0 new errors; clean boards untouched
+        info["own_finisher"] = _own_finish(out, inp, budget_s)
+        snaps.snap(out, "own_finisher")
     if os.environ.get("PCB_E190") == "1" and Path(out).exists():   # E190 (default off): last stage, free-path connections added back one at a time; kept only if shorts and errors do not rise and opens fall
         try:
             from . import last_pass
@@ -129,6 +132,28 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
             info["e190"] = {"error": f"{type(e).__name__}: {str(e)[:150]}"}
         snaps.snap(out, "last_pass")
     return info
+
+
+def _own_finish(out, inp, budget_s: float) -> dict:
+    """E252: the own-search finisher on a board that still has opens; extra time = PCB_OWN_FINISHER_SHARE (default 0.5) of the board's budget."""
+    try:
+        from router.finish import own_finisher as of
+        opens = of._opens(out, inp)
+        if not opens:
+            return {"skipped": "no opens"}
+        work = Path(out).resolve().parent / "own-finisher"
+        work.mkdir(parents=True, exist_ok=True)
+        res = of.finish(out, inp, work, rounds=1, budget_s=budget_s * float(os.environ.get("PCB_OWN_FINISHER_SHARE", "0.5")), opens=opens)
+        fin = Path(res.get("final", ""))
+        if res.get("new_shorts", 1) == 0 and res.get("new_drc", 1) == 0 and fin.is_file() and fin.resolve() != Path(out).resolve() \
+                and res.get("opens_after", 1 << 30) < res.get("opens_before", 0):
+            shutil.copyfile(fin, out)
+            res["applied"] = True
+        res.setdefault("applied", False)
+        print("own_finisher: " + json.dumps(res), file=sys.stderr, flush=True)
+        return res
+    except Exception as e:  # optional stage: never lose the routed board to it
+        return {"error": f"{type(e).__name__}: {str(e)[:150]}"}
 
 
 def _e161_plan(inp, pout, left_s: float, seed: int) -> dict:
