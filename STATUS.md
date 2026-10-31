@@ -1,14 +1,14 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet (keep bus wires together): the full-board test of fixed lanes (Router v40 on karabas-nano, srambo and P8000: no lanes, every lane, and lanes only for the buses the outside router, Freerouting, tangles when it routes them alone) ends about 11:55; the builder reads it in the next step and says go or stop. No answer needed.
+- Main bet (keep bus wires together): the full-board test of fixed lanes (Router v40 on karabas-nano, srambo and P8000: no lanes, every lane, and lanes only for the buses the outside router, Freerouting, tangles when it routes them alone) ends about 11:55. The last builder step was spent waiting for it, so I gave this test 2 more steps: one to read it and say go or stop, one (on go) to try the biggest board, Aleste, and hand a version to the Referee. No answer needed.
 - Learning bet (your directive on thinking about the data first): we want to learn which connections end up blocked by other nets' wires (47 of our 115 missing). The first data check found none on 6 small designers' boards, which all routed nearly clean, but it only looked at small boards and our blocked connections are on big ones. Next: the same check on 6 big boards, a count of how many big boards we have to learn from, and a test that these quick labels match what our full router leaves blocked. If labels are still too few, the bet moves to whichever failure the labels show is common. No training unless the order check below shows routing those connections first helps. No answer needed.
 - Order check: route the connections that ended blocked first, then the rest (P8000, PSLab, karabas-nano). Built; it runs about an hour right after the lanes test. If it cuts missing connections by 30% on 2 of 3 boards, the model above is worth training. No answer needed.
 - Finishing: our own search after Router v40 is confirmed by the Referee (missing connections 280 to 128/126/115, the same 46 clean boards). Its finer second round is being scored now. No answer needed.
 - [human] On 10-28 you approved letting the diagnosis tool read each board's own wire gap; it is not applied yet, and only you can change that shared tool. At the gap it uses now, 29 of 30 paths it says exist break KiCad's rules. If you don't apply it, the builder re-checks at the real gap by hand.
 - [human] 16 of the 128 missing connections are already joined by a copper fill, by KiCad's own check. I asked that the diagnosis tool stop counting them (option A; B: the builder subtracts them by hand). If you don't answer, the builder subtracts them, marked informational.
 - [human] The bundle score counts a bus once for every pair of chips it passes. I asked to count each wire once (option A); option B leaves it as it is. Counted once, we keep 42% (designers 12483 mm, ours 5291 mm). Until you answer, the builder's count is used, marked informational.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today (10-31): $71 of $140.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today (10-31): $72 of $140.
 
 ## Results (referee)
 - Own-search finisher after Router v40 (E252, own-finisher v1) under e14 on dev-v2-rs2, 3 runs (Referee pcb-an75): gain on opens, not on clean boards: clean 46/46/46 = v40 46/46, 0 lost, 0 gained, T0/T1 0; opens 280 -> 128/126/115; mean T2 .9951/.9955/.9955 vs .9938/.9928; DRC sum 1/2/2 vs 2/2. Champion unchanged.
@@ -39,10 +39,11 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261031-114125-c1, 10-31; E269 scoring, e284full ends ~11:55)
-- E287 s1 STOP line hit on the wrong sample (picker took 50-300-connection boards; 0 wires opens; validity skipped though c3 autopsy needs no snapshots) -> continue once, same lines: s3 = 6 boards 300-1500 conn + pool count + validity vs c3 autopsy, all 4 causes reported (pcb-1esw).
-- Open: E284 core 4/5, E287 learn 2/4, E269 finish 2/3 scoring, E286 diagnose 2/3.
-- Builder order: pcb-1gfn P0 (launch pcb-1esw runs B+C first, then read e284full, GO/STOP, launch e286) -> pcb-1esw (finish) -> pcb-k3j5 (after e286 ends).
-- Next PLAN: E284 verdict (GO -> Aleste + version, budget +1; STOP -> new core exp from its lesson). E287 s3 -> label job gated on E286, or move the learn bet to the dense cause.
-- Referee: pcb-hqkz (E269 own-finisher-v2 vs v1 128 opens).
+## Next (PLAN c20261031-114617-c1, 10-31; E269 scoring, e284full ends ~11:55)
+- E284 s5 burned on a step note while e284full ran -> budget 5->7 (s6 read GO/STOP, s7 on GO Aleste + version). Rule in pcb-1gfn: no E284 note while the job runs.
+- E287 kept running (builder asked to stop it; s1 zero was the small-board sample): s3 = pcb-1esw, 6 boards 300-1500 conn + pool count + validity vs c3.
+- Open: E284 core 5/7, E287 learn 2/4, E269 finish 2/3 scoring, E286 diagnose 2/3.
+- Builder order: pcb-1gfn P0 (launch pcb-1esw runs B+C first, read e284full when done, GO/STOP, launch e286) -> pcb-1esw -> pcb-k3j5 (after e286 ends).
+- Next PLAN: E284 verdict (GO -> s7 Aleste + version; STOP -> new core exp from its lesson). E287 s3 numbers.
+- Referee: pcb-hqkz (E269 own-finisher-v2 vs v1 128 opens; job running).
 - RFCs open, no owner answer: bundle score once per wire (+ P8000 Front/Back layers); autopsy drops zone-joined opens; board clearance approved 10-28, not applied.
