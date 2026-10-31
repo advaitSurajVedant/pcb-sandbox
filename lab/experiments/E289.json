@@ -23,6 +23,12 @@
    "cycle": "20261031-121245-c1",
    "by": "builder",
    "note": "part A done (runs/builder/e289/s1a.md, informational): karabas gated lanes 357mm: import keeps 262, legalize 119 (66 clash, 77 dangling), reroute 1 (49 clash, 56 dangling). srambo all 1532: 877/618/584. Main reason: legalize/reroute delete clashing lane pieces, the rest dangles and goes too. Dangli…"
+  },
+  {
+   "when": "2026-10-31T12:23:13",
+   "cycle": "20261031-121937-c1",
+   "by": "builder",
+   "note": "lane-keep flag: no cut-back, lane wins clashes"
   }
  ],
  "status": "running",

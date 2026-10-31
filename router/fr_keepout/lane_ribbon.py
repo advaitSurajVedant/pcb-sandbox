@@ -19,6 +19,7 @@ import os
 GAPX = float(os.environ.get("E278_GAPX", "0.02"))
 STEP = float(os.environ.get("E279_STEP", "1.5"))  # E279: start stand-in k of a group sits k*STEP mm along its lane
 CLR0 = float(os.environ.get("E279_CLR", "1.5"))  # E279: fixed lane copper starts this far past the start stand-in
+KEEP = False  # E289 (--lane-keep): whole lane goes back (no trim); lane wins clashes in legalize
 GATED = False  # E284: lay lanes only for nets marked in GATE_FILE
 GATE_FILE = ""
 SKIPPED: list = []  # E279 s2: lanes too short for both offsets
@@ -217,3 +218,14 @@ def trim_ribbon(work: Path) -> int:
     k = t.rstrip().rfind(")")
     p.write_text(t[:k] + add + "\n)\n")
     return n
+
+
+def locked_keys(work: Path) -> set:
+    """E289: geometry keys (legalize.seg_key) of the lane segments in work/ribbon.kicad_pcb (before merge_back)."""
+    t = (work / "ribbon.kicad_pcb").read_text()
+    out = set()
+    for m in re.finditer(r'\(segment\s+\(start ([-\d.]+) ([-\d.]+)\)\s+\(end ([-\d.]+) ([-\d.]+)\).*?\(layer "([^"]+)"\)', t, flags=re.S):
+        pa = (round(float(m.group(1)), 3), round(float(m.group(2)), 3))
+        pb = (round(float(m.group(3)), 3), round(float(m.group(4)), 3))
+        out.add((m.group(5), min(pa, pb), max(pa, pb)))
+    return out
