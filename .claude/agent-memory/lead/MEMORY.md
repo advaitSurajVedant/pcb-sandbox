@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [exp new prints the similar list even when it created the record → check exp list before re-running (E262/E263 dup)](plan_exp_new_prints_similar_but_creates.md) — 10-31
 - [Coverage stop line mixed bundle sets (E261 s1 1355/2518=54% vs 1355/3880=35%) → name numerator+denominator set in every line](plan_stop_line_one_denominator.md) — 10-31
 - [Per-open fix matched opens by DRC position → 7/21 never tried (E260 s1 P8000/PSLab) → spec net + pad match, tried/untried count](plan_match_opens_by_net_pad_not_drc_position.md) — 10-31
 - [Coverage sets the ceiling: E258 stand-ins +49 mm on covered bundles but ~420/2518 designer mm covered → static coverage table + stop line first (E261)](plan_coverage_ceiling_before_bar.md) — 10-31
