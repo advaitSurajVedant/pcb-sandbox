@@ -161,6 +161,13 @@ def main(tag):
         rep["vias_rows"] += len({round(v[0][0], 1) for v in lane_vi if True}) and 1
     # restore pad nets, drop the no-net stubs, add everything back with its net
     netinfo = board.GetNetInfo()
+    # nets whose pads all moved to the stand-in vanish on save: recreate them (fix for E258 step 3: wires were net-less)
+    for s in P:
+        for n in s["nets"]:
+            ni = netinfo.GetNetItem(n)
+            if ni is None or ni.GetNetCode() == 0 or ni.GetNetname() != n:
+                ni = pcbnew.NETINFO_ITEM(board, n)
+                board.Add(ni)
     for s in P:
         for n, ends in s["pad_nets"].items():
             ni = netinfo.GetNetItem(n)
