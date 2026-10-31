@@ -25,11 +25,11 @@
    "note": "s1 result: 45 of 47 opens are laned nets (class 1); own finisher joins only 7 (47->40); replay gives lane 481 mm, unconnected 27: stop line hit"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The far lane leg is the part that fails, not the join search alone: 45 of srambo's 47 stage-08 opens are laned nets with one end joined and the other 3-35 mm from own copper; our own finisher (2 rounds) kept 14 join paths, unconnected 47 -> 40, lane 1488 mm, 0 new shorts, DRC 96 same; the cleanup replay then left lane 481 mm (line 766) and 27 unconnected (line 3). The legs are lost before stage 0…",
  "created": "2026-10-31T16:23:17",
  "by": "lead",
  "cycle": "20261031-162109-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261031-162109-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T16:36:44",
+   "by": "lead",
+   "cycle": "20261031-163403-c1",
+   "what": "stopped: The far lane leg is the part that fails, not the join search alone: 45 of srambo's 47 stage-08 opens are laned nets with one end joined and the other 3-35 mm from own copper; our own finisher (2 rounds) kept 14 join paths, unconnected 47 -> 40, lane 1488 mm, 0 new shorts, DRC 96 same; the…"
   }
- ]
+ ],
+ "ended": "2026-10-31T16:36:44"
 }
