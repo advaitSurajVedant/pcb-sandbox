@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E274-E288 laid lanes and measured the board, but none measured why our own legalize and reroute remove lane copper on the full board (E274 saw only dangling removals on bundle-only boards; E276's stand-in pad kept 66/66 segments, also bundle-only). This one names the removal reason per stage and fixes only that reason.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T12:17:31",
+   "cycle": "20261031-121245-c1",
+   "by": "builder",
+   "note": "part A: per-stage lane copper loss reasons"
+  },
+  {
+   "when": "2026-10-31T12:18:18",
+   "cycle": "20261031-121245-c1",
+   "by": "builder",
+   "note": "part A done (runs/builder/e289/s1a.md, informational): karabas gated lanes 357mm: import keeps 262, legalize 119 (66 clash, 77 dangling), reroute 1 (49 clash, 56 dangling). srambo all 1532: 877/618/584. Main reason: legalize/reroute delete clashing lane pieces, the rest dangles and goes too. Dangli…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
