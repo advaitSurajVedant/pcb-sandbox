@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Builder slot held, 2 short launches queued (E289 srambo + E287 B+C behind E286) → prep step writes one router/ chain job, no step note](plan_slot_held_chain_two_jobs.md) — 10-31
 - [Dropped a finisher step as "can't win back length", split showed loss = open laned nets (E284→E288) → check how the metric counts the failure first](plan_check_what_counter_counts_before_dropping_step.md) — 10-31
 - [Proxy moved, target didn't (E284 full karabas weave 45->0, kept 1157->805) → judge kept mm + noise; "between" step names the part, not a finisher](plan_proxy_moved_target_did_not.md) — 10-31
 - [Own-run labels sparse (E285 4/296; E164 0-8/board; E287 s1 small boards 0) → density + validity on 6 boards IN THE FAILURE SIZE BAND](plan_own_run_labels_density_first.md) — 10-31
