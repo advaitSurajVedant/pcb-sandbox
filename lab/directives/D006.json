@@ -5,7 +5,7 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "Before training on the GPU, think hard about the data and the training method, and look at similar programs in the field, so a model learns something that really helps routing",
- "plan": "Learning which bundles Freerouting tangles (E285) stopped on the data: only 4 of 296 bundles on 200 designers' boards tangle, too few to learn. Next, E287 learns our own router's other big failure: which connections end blocked by other nets' wires (47 of 115 missing connections). Data first: its first step labels 6 designers' boards and checks there are enough blocked connections per board and that the cheap labels match what our full router does; it trains on 200+ boards only if the order test (E286, running next) shows routing those connections first helps, and must beat the plain count of crossings by 10 points on boards it never saw",
+ "plan": "Data first, again. Learning which connections end blocked by other nets' wires (E287) found none on 6 small designers' boards (all routed nearly clean), but the check only sampled small boards; our blocked connections live on big boards. Next step: the same labels on 6 big boards (300+ connections), a count of how many big boards the pool has, and a check that the cheap labels match what our full router leaves blocked on 3 test boards. If the labels are still too few, or too few big boards exist, the learning bet stops here and moves to the cause the labels show is common (they now count all four causes). Training happens only if routing those connections first actually helps (order check, E286), and the model must beat a plain crossing count on boards it never saw.",
  "question": "",
  "experiments": [
   "E076",
@@ -612,6 +612,12 @@
    "by": "lead",
    "cycle": "20261031-113402-c1",
    "what": "read: Learning which bundles Freerouting tangles (E285) stopped on the data: only 4 of 296 bundles on 200 designers' boards tangle, too few to learn. Next, E287 learns our own router's other big failure: which connections end blocked by other nets' wires (47 of 115 missing connections). Data first:…"
+  },
+  {
+   "when": "2026-10-31T11:43:50",
+   "by": "lead",
+   "cycle": "20261031-114125-c1",
+   "what": "read: Data first, again. Learning which connections end blocked by other nets' wires (E287) found none on 6 small designers' boards (all routed nearly clean), but the check only sampled small boards; our blocked connections live on big boards. Next step: the same labels on 6 big boards (300+ connec…"
   }
  ]
 }

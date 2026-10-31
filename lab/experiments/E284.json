@@ -35,6 +35,12 @@
    "cycle": "20261031-105016-c1",
    "by": "builder",
    "note": "Launched the 9 full-board arms (job e284full-20261031-105242); checked flags: srambo all 63 lanes / gated 19, karabas all 41 / gated 24; P8000 expected 0 lanes (no bundles)."
+  },
+  {
+   "when": "2026-10-31T11:44:58",
+   "cycle": "20261031-114125-c1",
+   "by": "builder",
+   "note": "read full-board lanes run"
   }
  ],
  "status": "running",
