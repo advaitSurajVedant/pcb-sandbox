@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Stage blamed for opens from router's log count (E291 "09 opens 4→40"); KiCad 47 at stage 08 already, lanes = unjoined islands (E293 wasted) → KiCad unconnected per snapshot in every stage table](plan_stage_blame_check_opens_at_prior_snapshot.md) — 10-31
 - [Late-stage NO-GO: off-by-default guard inert where failure absent is the fix once a change creates it (E291 s3 dangling.clean opens 4→40) → snapshot replay of that stage (E293)](plan_off_by_default_guard_replay_failing_stage.md) — 10-31
 - [Spread check empty by construction (E290: kept = best of 1-4 placements, 135 stored) → max-min over diverse candidates; make data first (E292)](plan_spread_check_empty_by_construction.md) — 10-31
 - [Learned search guide needs a stage that stops on its cap: own finisher Aleste 20 of 600 s, fails on no path → E290 learns placement routability instead](plan_finisher_fails_no_path_not_time.md) — 10-31

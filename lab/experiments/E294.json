@@ -1,0 +1,47 @@
+{
+ "id": "E294",
+ "title": "Lane-end join: connect each laid bus lane's free ends to its own net's copper before the dangling cleanup, so lanes become connections, not islands",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Most of srambo's 47 stage-08 unconnected are laned nets whose lane copper never touches their own pads or copper (islands); joining each free lane end to its own net's copper with our own search at the board's rule, before stage 09, turns the lanes into connections: unconnected falls to 3 or fewer and at least 766 lane mm survive the lane-safe cleaner",
+ "change": "Part A (scripts/, minutes, on the stage-08 snapshot scripts/e293_replay.py reads): split the 47 unconnected into (1) laned net whose lane copper is an island: per free lane end, mm to the nearest own-net pad or copper and on which layer; (2) laned net, other; (3) net with no lane (count lane segments its ratsnest line crosses). Part B, only if class 1 is at least half of the 47: join every free lane end to its own net's copper with the own finisher's search (router/finish, board clearance, lanes and all other copper fixed), save an 08j snapshot, replay stage 09 with --lane-keep-connected (scripts/e293_replay.py). If class 1 is under half: stop, the split is the lesson.",
+ "check": "Step 1 stop line (srambo, replay only): unconnected > 3 (off 0) or lane mm < 766 (half of the 1532 laid, same denominator as E291/E293) or shorts > 0 or DRC above stage 08's 96 -> stop; the lesson names the class that keeps the opens. Step 2: the join as a router/ stage after 08 under --lane-join; full srambo and karabas-nano runs in one gpu-run job (router/ launcher), same line on both (karabas: unconnected <= off + 3, half its laid lane mm). GO (step 3) = kept side-by-side mm (once per wire, scripts/e284_sum_full.py, same bundles) >= off by mean of 3 on both boards, unconnected <= off, 0 new DRC, 0 shorts; step 4 a version for the Referee.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E288 joined laned nets after the full pipeline, when the lanes were already gone (karabas 357 -> 2 mm by stage 04, srambo 0 kept), so its joins judged absent copper; now the lock (E291) keeps 1387 lane mm to stage 08, and this joins the lane ends there, before the cleanup, which E293 showed eats only unjoined chains",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T16:23:17",
+ "by": "lead",
+ "cycle": "20261031-162109-c1",
+ "similar": [
+  {
+   "id": "E291",
+   "score": 0.53
+  },
+  {
+   "id": "E279",
+   "score": 0.49
+  },
+  {
+   "id": "E288",
+   "score": 0.48
+  }
+ ],
+ "tasks": [],
+ "target": "bundles (8.5) a3 weave and opens on srambo, karabas-nano: with the lane lock srambo keeps 1387 of 1532 lane mm through stage 08 but KiCad counts 47 unconnected there (off run 0); the lane-safe cleaner then keeps 566 mm with 39 unconnected; lane chains with a free far end and no joint are eaten round by round; karabas-nano keeps 2 of 357 lane mm",
+ "history": [
+  {
+   "when": "2026-10-31T16:23:17",
+   "by": "lead",
+   "cycle": "20261031-162109-c1",
+   "what": "created"
+  }
+ ]
+}
