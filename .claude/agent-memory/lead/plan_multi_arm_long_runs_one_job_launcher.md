@@ -8,3 +8,4 @@ E253 s1 (10-30): builder built the graft + a one-arm script, then could not rout
 
 **Why:** each long arm costs a full builder step of wall time when arms launch one per step.
 **How to apply:** when a spec's arms are long (P8000/Aleste-size boards), step 1 writes ONE launcher under router/ that takes all arm dirs and runs them in parallel (subprocess per arm), committed at step end; step 2's FIRST bare call launches it, the rest of step 2 does the side task. Put "launch first, before any router/ edit" in description line 1. See [[plan-launch-before-read-when-slot-frees]].
+Checked 10-30 17:30: the owner ACCEPTED two builder jobs (RFC 2026-10-26-two-builder-jobs) but tools/gpu-run line 145 still refuses a 2nd per role, and MAX_JOBS=2 in all (a Referee scoring job + 1 builder job fill it) — don't plan on two builder jobs until both change; load was only 2 of 32 cores.
