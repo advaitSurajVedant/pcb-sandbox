@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E272 predicted exit side and layer for stubs whose use was gone; this predicts where an unequal-pitch bundle fans out, the one number E274's ribbon needs, and its labels also give E274 a measured fallback.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T07:05:42",
+   "cycle": "20261031-070153-c1",
+   "by": "builder",
+   "note": "count designer unequal-pitch bundles, fan-start label and 45-degree rule error"
+  },
+  {
+   "when": "2026-10-31T07:07:11",
+   "cycle": "20261031-070153-c1",
+   "by": "builder",
+   "note": "step1 informational: 576 unequal-pitch bundles from 210 boards (>=200/30 ok). label median 3.0 mm (q1 1.5, q3 5.75); 45-degree rule MAE 3.6 mm (8+ wires: 5.7). karabas-nano 13 bundles MAE 1.0; srambo 11 bundles MAE 2.65. runs/builder/e275/s1.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
