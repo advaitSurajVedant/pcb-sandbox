@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "Not our own search (E256), not copies cut into a finished board (E257), not a pre-laid bus (E253): Freerouting itself routes the wide stand-in with rip-up among all nets, so the room is negotiated during routing; only short pin stubs are pre-laid; a stand-in via becomes a row of vias as D014 asks.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T02:26:21",
+   "cycle": "20261031-022135-c1",
+   "by": "builder",
+   "note": "build stand-in pipeline script: stubs, wide net, Freerouting, split"
+  },
+  {
+   "when": "2026-10-31T02:40:07",
+   "cycle": "20261031-022135-c1",
+   "by": "builder",
+   "note": "result: routed 4/4, opens 0, kept mm lower, coverage 16 wires"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
