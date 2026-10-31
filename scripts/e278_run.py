@@ -18,7 +18,11 @@ env = {k: v for k, v in os.environ.items() if k != "DISPLAY"}
 env["PCB_STAGES"] = "1"
 t0 = time.time()
 cmd = ["uv", "run", "python", "-m", "router.fr_keepout", str(d / "alone_in.kicad_pcb"), str(d / "routed.kicad_pcb"), budget, "0"] + V40
-if tag == "on":
+if tag == "nowires":
+    env["E278_NOWIRES"] = "1"
+if tag == "gap":
+    env["E278_GAPX"] = "1.0"
+if tag in ("on", "nowires", "gap"):
     cmd.append("--lane-ribbon")
 r = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT, env=env)
 (d / "run.log").write_text(r.stdout[-6000:] + "\n" + r.stderr[-4000:])

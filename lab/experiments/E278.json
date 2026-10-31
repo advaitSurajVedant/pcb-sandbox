@@ -35,6 +35,12 @@
    "cycle": "20261031-072014-c1",
    "by": "builder",
    "note": "build --lane-ribbon in fr_keepout, run on vs off"
+  },
+  {
+   "when": "2026-10-31T07:56:30",
+   "cycle": "20261031-074538-c1",
+   "by": "builder",
+   "note": "bisect: dummy wire next to stand-in blocks FR; 126->64 (no wires), ->25 (gap 1 mm); not fixed"
   }
  ],
  "status": "running",
