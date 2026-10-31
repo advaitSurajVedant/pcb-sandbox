@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Kept-mm ratio passed on paper by completion (E270 ALONE 1.46x = Aleste 19 vs 42 open; share flat/lower 4/4) → stop lines add kept share + w/o top board](plan_ratio_stop_line_confounded_by_completion.md) — 10-31
 - [Parting TAKEN 53%/FANOUT 37% (E268; TAKEN classed first, parts 0.1 mm from pad) → E270 bus-first FR, ALONE < 1.2x v40 = stop, go fan-out](plan_parting_taken_bus_first_alone_test.md) — 10-31
 - [Wires opens walled at real rule: E267 window 0/26, target no path even with blockers lifted → stop post-route lift finishers; E269 folds E265's 6](plan_wires_opens_walled_at_real_rule.md) — 10-31
 - [Post-route slide reached loose share only (E266 701/~7227 mm, srambo +12 vs +124 planned) → diagnose parting point (E268)](plan_post_route_tighten_reaches_loose_share_only.md) — 10-31

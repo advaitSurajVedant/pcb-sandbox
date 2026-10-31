@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 29 (pcb 8.5)",
  "status": "planned",
  "reading": "Two asks. Speed: should the slow parts move to C or C++, since big boards take up to 10,000 seconds. Bundling: take wires whose pins already sit next to each other and keep them together from end to end (as on karabas-nano, mirrored order too), decided by computation before routing about which wires form groups and which layer each group uses; a group may change layer together through a row of vias as often as it needs; try radical changes, a learned bundling model with a clear score or something simpler; do this as the plan-first core.",
- "plan": "Where our bus wires part, measured on 4 boards: 53% of the lost length parts where other nets' wires (other buses, power) already fill the bus's path, 37% right at the pins. So the order matters: next (E270), the outside router lays only the bus wires first on the empty board, then routes everything else around them, free to move the bus wires if it must. Step 1 checks whether the bus wires stay together when they have the board to themselves; if not, the fix is at the pins instead.",
+ "plan": "Routing only the bus wires first, with the board to themselves, did not keep them together: the outside router still splits neighbouring wires right where they leave the chip's pins (the largest share of the lost length even on an otherwise empty board). So the plan now starts at the pins: before routing, each bus leaves both pin rows as one ribbon of short parallel wires on one side and one layer, and the outside router continues from there (E271, tested first on the bus-only board). Beside it, a small model learns from the designers' boards which side and layer they leave by, checked against the plain rule on boards it never saw (E272).",
  "question": "",
  "experiments": [
   "E209",
@@ -45,7 +45,9 @@
   "E264",
   "E266",
   "E268",
-  "E270"
+  "E270",
+  "E271",
+  "E272"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -469,6 +471,24 @@
    "by": "lead",
    "cycle": "20261031-051625-c1",
    "what": "read: Where our bus wires part, measured on 4 boards: 53% of the lost length parts where other nets' wires (other buses, power) already fill the bus's path, 37% right at the pins. So the order matters: next (E270), the outside router lays only the bus wires first on the empty board, then routes eve…"
+  },
+  {
+   "when": "2026-10-31T05:35:55",
+   "by": "lead",
+   "cycle": "20261031-053308-c1",
+   "what": "experiment E271: Bundle escape ribbon: plan each bundle's exit from both pin rows as parallel stubs on one side and layer, handed to Freerouting as unfixed wires"
+  },
+  {
+   "when": "2026-10-31T05:36:07",
+   "by": "lead",
+   "cycle": "20261031-053308-c1",
+   "what": "experiment E272: Learn where a bundle leaves its pin row: predict the designer's exit side and layer at each bundle end from pads and ratsnest"
+  },
+  {
+   "when": "2026-10-31T05:36:41",
+   "by": "lead",
+   "cycle": "20261031-053308-c1",
+   "what": "read: Routing only the bus wires first, with the board to themselves, did not keep them together: the outside router still splits neighbouring wires right where they leave the chip's pins (the largest share of the lost length even on an otherwise empty board). So the plan now starts at the pins: be…"
   }
  ]
 }

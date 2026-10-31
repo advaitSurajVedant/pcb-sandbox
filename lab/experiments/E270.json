@@ -25,11 +25,11 @@
    "note": "Part A ALONE (540 s budget, foreground; netless-pad bundle-only input). Kept mm: ALONE 4392 vs v40 3016 = 1.46x of designer 8436 mm (4 boards). All of it is Aleste (2733 vs 1153, but v40 left 42 bundle nets open vs ALONE 19, so more pairs counted). srambo 0.92, karabas 0.85, Control 0.90 (sum 1659…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Order is not the part that fails; Freerouting parts bus wires at the pins even with the board to itself. Bundle nets routed ALONE (other nets' pads as obstacles, v40 flags, 540 s) kept 4392 of 8436 designer mm vs v40 3016 (1.46x), but all of it is Aleste completing more bundle nets (open 19 vs 42; 2733 vs 1153 mm). Kept share of routed bundle length (kept/(kept+diverged)) is flat or lower everywh…",
  "created": "2026-10-31T05:18:58",
  "by": "lead",
  "cycle": "20261031-051625-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261031-051625-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T05:35:19",
+   "by": "lead",
+   "cycle": "20261031-053308-c1",
+   "what": "stopped: Order is not the part that fails; Freerouting parts bus wires at the pins even with the board to itself. Bundle nets routed ALONE (other nets' pads as obstacles, v40 flags, 540 s) kept 4392 of 8436 designer mm vs v40 3016 (1.46x), but all of it is Aleste completing more bundle nets (open 1…"
   }
- ]
+ ],
+ "ended": "2026-10-31T05:35:19"
 }

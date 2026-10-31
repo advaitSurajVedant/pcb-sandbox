@@ -1,0 +1,47 @@
+{
+ "id": "E271",
+ "title": "Bundle escape ribbon: plan each bundle's exit from both pin rows as parallel stubs on one side and layer, handed to Freerouting as unfixed wires",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Freerouting parts bus wires right at the pins even on a board with only the bundles (E270: FANOUT is the largest class ALONE, 3745 of 8433 diverged mm). If each bundle end leaves its pin row as one ribbon, parallel stubs at pad pitch on one side (facing the bundle's other end) and one layer, and Freerouting continues from the stub ends, the pair stays together past the pins and kept side-by-side length rises.",
+ "change": "Before Freerouting: for each bundle (adjacent pins to adjacent pins, from pads and ratsnest only, never designer copper) and each of its two ends, pick one exit side (perpendicular to the pin row, toward the bundle's other end) and one layer (the pad layer; top for through-hole), lay plain-width parallel stubs at pad pitch from each pad out to the part's courtyard edge plus 1 mm, legal against pads (KiCad DRC clean alone). Write them into the DSN as ordinary unfixed wires (type route, not protect or fix) so Freerouting may continue from them or rip them. Router v40 flags and time plan unchanged.",
+ "check": "Step 1 (A/B on the E270 bundle-only input, scripts/e270_alone.py): ALONE vs ALONE+stubs on karabas-nano, srambo, Control board (Aleste if it fits). Part A0 first, from E270 s1 boards: split FANOUT mm into (one wire changes layer within 3 mm / same layer, other exit side / same side, spreads). Stop line: on the 3 boards together, FANOUT mm ALONE+stubs <= 0.6x ALONE (2563 mm, so <= 1538) AND kept mm >= 1.2x ALONE (1659 of designer 2844 mm, so >= 1991) AND bundle nets open no more than ALONE; also report stub length still in the final copper. Under it, stop and name the part (stubs ripped / Freerouting turns at the stub end / via at the stub end). Step 2 (full board, all nets): GO = kept mm >= 1.2x v40 e14-c2 on the 4 boards (3016 of designer 8436 mm, so >= 3619) AND open connections no wors…",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E197 laid FIXED straight stubs from ALL 239 long-row pins of karabas-nano, covering the via spots (opens 38 vs 22). Here only bundle pins, one exit side per bundle chosen toward its other end, wires left unfixed so Freerouting may rip them, and first an A/B on the bundle-only board where E270 showed the pins are where Freerouting parts the pairs. Not pre-laid whole buses (E216, E253, E261): only the first few mm at each end.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T05:35:55",
+ "by": "lead",
+ "cycle": "20261031-053308-c1",
+ "similar": [
+  {
+   "id": "E209",
+   "score": 0.39
+  },
+  {
+   "id": "E270",
+   "score": 0.38
+  },
+  {
+   "id": "E118",
+   "score": 0.35
+  }
+ ],
+ "tasks": [],
+ "target": "FANOUT on karabas-nano, srambo, Control board, Aleste: with only the bundle nets on the board (E270 ALONE) 3745 of 8433 diverged mm part within 3 mm of the pad (karabas 1720, Aleste 1182, srambo 473, Control 370); on v40 e14-c2 2151 of 5833 mm (37%); kept share of routed bundle length 19-47% on the 3 small boards; fan-out vias next to pin rows ours 68 vs designers 32",
+ "history": [
+  {
+   "when": "2026-10-31T05:35:55",
+   "by": "lead",
+   "cycle": "20261031-053308-c1",
+   "what": "created"
+  }
+ ]
+}
