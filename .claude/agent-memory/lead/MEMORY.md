@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Headroom none on local inputs (E280 via-near-pin .131 vs rule .122) → add pre-route context per layer + learner (E281), fallback named](plan_headroom_none_add_context_not_retrain.md) — 10-31
 - [Stop line hit on a half-built change (E257 s2 builder simplified; E279 s1 my spec staggered start only, far 50/50 open) → continue, same line](plan_join_spec_simplified_check_impl_before_stop.md) — 10-31
 - [Learn lost to rule, bimodal labels found after training (E275 2.89 vs 3.11 mm; rule 1.75 on targets) → binned-majority headroom table first (E280)](plan_learning_headroom_before_training.md) — 10-31
 - [Budget ends, GO test never ran (E278 s4 FR 0/126) → extend once, bisect; no fix = stop + new exp w/ only the fix (E279)](plan_test_never_ran_plumbing_extend_bisect.md) — 10-31

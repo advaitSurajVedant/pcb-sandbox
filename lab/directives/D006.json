@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "For the learning work, think hard about the data and how to train before training; look at similar programs and what they learn from",
- "plan": "The fan-start model (E275) lost to the 45-degree rule because its labels split in two groups its inputs cannot tell apart, found only after training. So before the next model, one measuring step (E280) checks three via and layer choices on the designers' boards for clean labels and room above a plain rule; the next model goes only where that room is at least 20%.",
+ "reading": "For the learning work, think hard about the data and how to train before training: how much data, what each example shows of the board, what to add or remove, which method, how to score it; look at similar programs and what they learn from",
+ "plan": "The check on 641 designers' boards (E280) found that the bundle's own shape (pitch, wire count, pad layer, distance from the row edge) does not predict where designers change layer or put vias any better than a plain rule. What it lacked is what layer-assignment tools in chip design use first: what is in the way on each layer. Next step (E281, one builder step): add inputs known before routing (other bundles crossing this one's path, other nets' pads and planes per layer) and a small learner, and measure again. Only a choice where it beats the plain rule by 20% on unseen boards gets a trained model; if none does, the learning bet moves to a value net scored on our own runs' partial progress.",
  "question": "",
  "experiments": [
   "E076",
@@ -57,7 +57,8 @@
   "E228",
   "E233",
   "E275",
-  "E280"
+  "E280",
+  "E281"
  ],
  "result": "",
  "owner_note": "",
@@ -547,6 +548,18 @@
    "by": "lead",
    "cycle": "20261031-080228-c1",
    "what": "read: The fan-start model (E275) lost to the 45-degree rule because its labels split in two groups its inputs cannot tell apart, found only after training. So before the next model, one measuring step (E280) checks three via and layer choices on the designers' boards for clean labels and room above…"
+  },
+  {
+   "when": "2026-10-31T08:22:06",
+   "by": "lead",
+   "cycle": "20261031-082019-c1",
+   "what": "experiment E281: Learning headroom with what crosses the bundle: do pre-route context inputs (other bundles crossing, other nets' pads and planes per layer) let a small learner…"
+  },
+  {
+   "when": "2026-10-31T08:22:16",
+   "by": "lead",
+   "cycle": "20261031-082019-c1",
+   "what": "read: The check on 641 designers' boards (E280) found that the bundle's own shape (pitch, wire count, pad layer, distance from the row edge) does not predict where designers change layer or put vias any better than a plain rule. What it lacked is what layer-assignment tools in chip design use first…"
   }
  ]
 }
