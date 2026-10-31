@@ -7,3 +7,4 @@ metadata:
 
 pcb-hqkz: spec argv has PCB_OWN_FINISHER=1 and PCB_FINISHER_R4=1 (checked 10-31 12:36). Job running (started ~11:18; 11:19-11:29 overlap with lead's stray E285 labels job: say so if a board looks time-limited).
 NEXT: poll `tools/gpu-run --status <job>`, autopsy the run (name own-finisher@v2-e14-c1), compare with v1 (opens 128, clean 46, per-board DRC), verdict E269.
+16:20 10-31: run dir is runs/wt/e14-own-finisher-v2-r1/runs/eval/own-finisher@v2-e14-c1/dev-v2-rs2 (30 of 56 boards, load 14); job out.log stays empty, normal. NEXT poll the same.
