@@ -31,11 +31,11 @@
    "note": "read srambo rerun: lock holds to stage 08 (1372 mm), dangling-clean (stage 09) deletes 1128 mm, unconnected 40; s3.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Our dangling-stub cleanup (stage 09) is the part that fails now, not the lock: with the lock, legalize's lane clashes fell 540 -> 19 mm and srambo kept 1372 of 1532 lane mm through stage 08; then the cleanup deleted 319 items in 15 rounds, 1128 mm of lane, and raised srambo's open connections 4 -> 40 (final lane 245 mm, line 766). KiCad names a lane segment dangling and the cleaner deletes the wh…",
  "created": "2026-10-31T15:49:24",
  "by": "lead",
  "cycle": "20261031-154536-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261031-154536-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T16:16:02",
+   "by": "lead",
+   "cycle": "20261031-161435-c1",
+   "what": "stopped: Our dangling-stub cleanup (stage 09) is the part that fails now, not the lock: with the lock, legalize's lane clashes fell 540 -> 19 mm and srambo kept 1372 of 1532 lane mm through stage 08; then the cleanup deleted 319 items in 15 rounds, 1128 mm of lane, and raised srambo's open connecti…"
   }
- ]
+ ],
+ "ended": "2026-10-31T16:16:02"
 }
