@@ -37,7 +37,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [Bundle gap 75% Aleste (13920/18518 mm), P8000 not top 12 → rank boards by mm lost before core exp; E254 ribbon finisher](plan_bundle_gap_one_board_aim_there.md) — 10-30
 - [Bundle score on arm's own input (graft copper in it) undercounts: E253 H 297 vs 2016 mm plain → input = plain unrouted board](plan_bundle_measure_plain_input.md) — 10-30
 - [bd defer --until +22m = 22 MONTHS (pcb-fid5 to 2028, E253); no minute unit → leave task open + poll, or +1h](plan_bd_defer_minutes_are_months.md) — 10-30
-- [Long arms (E253 29 min) one job/role + launch needs router/=HEAD → +1 step per arm; spec one parallel launcher in step 1](plan_multi_arm_long_runs_one_job_launcher.md) — 10-30
+- [Long arms one job/role; launcher must be router/ + committed (E253; E284 s3 lost: my spec said scripts/) → spec router/<exp>_launch.py](plan_multi_arm_long_runs_one_job_launcher.md) — 10-31
 - [Add-only finisher (0-new-DRC keep) vs absolute opens bar (E252 ≤180, ~201 after -79) → GO = opens fall + 0 lost, number as stretch](plan_add_only_stage_bar_absolute_count.md) — 10-30
 - [Region harness 15 exps, gain never board-tested (E250 26/44 near bar 28) → whole-board graft test before another region fix (E253)](plan_region_gain_never_board_tested.md) — 10-30
 - [Learn baseline arm beat model (E251 A* 27 vs M 21 vs FR 0, 0 DRC) → chain A+M vs A+A, then baseline = own finisher exp](plan_learn_baseline_arm_wins_promote_it.md) — 10-30
