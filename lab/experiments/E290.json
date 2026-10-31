@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "No learning experiment has used our own routed candidate placements as labels; E027 changed the packing, not the choice. This is the AlphaChip-style proxy the owner named: learn routability from routed results, then use it to search wider.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T12:42:31",
+   "cycle": "20261031-123714-c1",
+   "by": "builder",
+   "note": "audit stored candidate placements"
+  },
+  {
+   "when": "2026-10-31T12:43:19",
+   "cycle": "20261031-123714-c1",
+   "by": "builder",
+   "note": "Step 1 audit: only <=4 routed candidates/board (e12 120 trials/34 boards), 206 unique board+placement over 20 runs, 135 with stored board (<200); best within 1 open of kept on 18/18 unclean boards. stop: both line 1 (labels<200) and line 2 (no spread). Details runs/builder/e290/s1.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

@@ -29,6 +29,12 @@
    "cycle": "20261031-121937-c1",
    "by": "builder",
    "note": "lane-keep flag: no cut-back, lane wins clashes"
+  },
+  {
+   "when": "2026-10-31T12:44:06",
+   "cycle": "20261031-123714-c1",
+   "by": "builder",
+   "note": "srambo --lane-keep (informational): STOP LINE HIT on srambo. Lane mm laid 1532 -> import 1428 -> legalize 35 -> reroute 5.9 -> final 5.9 (0.4%); unconnected 8 (>3), DRC 96, shorts 0 final (legalize pass1 330 shorts, 710 errors, 601 deleted). Legalize still removes it: 540 mm clash (GND, /RD5, /RAM_…"
   }
  ],
  "status": "running",
