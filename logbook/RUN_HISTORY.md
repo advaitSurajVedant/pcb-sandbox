@@ -593,3 +593,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-30 18:53 | referee | ok | 3 | 6/530 (65.8k) | 0 | 0 | 1b3b11e5 | Running, launched 6 minutes ago. Nothing to do this step. The own-finisher screen (pcb-gq… |
 | | logbook | | | | | | 50eb763c | run history and failures updated |
 
+job-wait e14-own-finisher-v2-r1-20261031-1056-20261031-105509 180
