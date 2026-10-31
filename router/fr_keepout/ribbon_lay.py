@@ -94,11 +94,13 @@ for bd in bundles:
     cx, cy = sum(e[0] for e in na) / len(na), sum(e[1] for e in na) / len(na)
     wx, wy = sum(e[0] for e in nb) / len(nb), sum(e[1] for e in nb) / len(nb)
     D = math.hypot(wx - cx, wy - cy)
-    ax_, ay_ = ap._axis(na)                      # the narrow row's own direction; the ribbon leaves along its normal
-    ux, uy = -ay_, ax_
-    if (wx - cx) * ux + (wy - cy) * uy < 0:
-        ux, uy = -ux, -uy
-    D = (wx - cx) * ux + (wy - cy) * uy          # distance to the wide row along the normal
+    # E274 s2: the ribbon points straight from the narrow row's centre at the wide row's centre (s1 left along the narrow row's
+    # normal, so Freerouting still fanned each wire across the run); the fan stretch is the last (wide span - narrow span)/2
+    D = math.hypot(wx - cx, wy - cy)
+    if D < 1e-6:
+        drop("run_short")
+        continue
+    ux, uy = (wx - cx) / D, (wy - cy) / D
     if D < 3.0:
         drop("run_short")
         continue
