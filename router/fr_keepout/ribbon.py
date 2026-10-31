@@ -12,18 +12,19 @@ from eval import kicad_py
 from router.fr_keepout import powerfirst, staged
 
 ENABLED = False
+FORCED = False  # E276 (--forced-start): stand-in pad at each ribbon end replaces the narrow pad in the net
 PY = "/usr/bin/python3"
 
 
 def prepare(board, text: str, work: Path) -> tuple[str, dict]:
     """-> (DSN text with the ribbons as fixed wiring, info)."""
     rb = work / "ribbon.kicad_pcb"
-    r = subprocess.run([PY, "-m", "router.fr_keepout.ribbon_lay", str(board), str(rb)], capture_output=True, text=True, timeout=300)
+    r = subprocess.run([PY, "-m", "router.fr_keepout.ribbon_lay", str(board), str(rb)] + (["forced"] if FORCED else []), capture_output=True, text=True, timeout=300)
     try:
         res = json.loads(r.stdout.strip().splitlines()[-1])
     except Exception:
         return text, {"applied": False, "error": (r.stderr or r.stdout)[-200:]}
-    info = {k: v for k, v in res.items() if k not in ("nets", "dbg")}
+    info = {k: v for k, v in res.items() if k not in ("nets", "dbg", "standins")}
     info["applied"] = res["wires"] > 0
     if not info["applied"]:
         return text, info
@@ -33,7 +34,11 @@ def prepare(board, text: str, work: Path) -> tuple[str, dict]:
     rt = rdsn.read_text()
     w = rt[rt.find("(wiring"):]
     wires = re.sub(r"\(type (route|protect)\)", "(type fix)", powerfirst._wires_only(w[len("(wiring"):]))
-    return staged.with_wiring(text, wires), info
+    text = staged.with_wiring(text, wires)
+    if FORCED and res.get("standins"):
+        from router.fr_keepout import ribbon_standin
+        text, info["standins"] = ribbon_standin.apply(text, res["standins"])
+    return text, info
 
 
 def merge_back(out, work: Path) -> dict:

@@ -13,6 +13,8 @@ spec = importlib.util.spec_from_file_location("autopsy", ROOT / "tools/autopsy.p
 ap = importlib.util.module_from_spec(spec); sys.modules["autopsy"] = ap; spec.loader.exec_module(ap)
 mm, tomm = pcbnew.FromMM, pcbnew.ToMM
 src, dst = sys.argv[1], sys.argv[2]
+FORCED = len(sys.argv) > 3 and sys.argv[3] == "forced"  # E276: legal exit pitch, staggered ends, stand-in pad list
+EXIT_L = 2.0
 board = pcbnew.LoadBoard(src)
 pads = list(board.GetPads())
 bi = ap.parse_board(Path(src))
@@ -57,7 +59,7 @@ def blocked(wire, layer, tracks_now):
             if p.GetNetCode() == net or not p.IsOnLayer(layer):
                 continue
             if rect_dist(p, x, y) < w / 2 + clr - 1e-6:
-                DBG.append(("pad", round(q / n, 2), round(L, 1)))
+                DBG.append(("pad", round(q / n, 2), round(L, 1), p.GetParentFootprint().GetReference() + "-" + p.GetNumber(), p.GetNetname(), round(rect_dist(p, x, y), 3), round(w, 3), round(clr, 3)))
                 return True
         for t in tracks_now:
             if t.GetNetCode() == net or t.GetLayer() != layer or t.Type() == pcbnew.PCB_VIA_T:
@@ -124,7 +126,8 @@ for bd in bundles:
         nc = ns.GetEffectiveNetClass(p.GetNetname())
         w = tomm(nc.GetTrackWidth()) if nc else 0.25
         clr = tomm(nc.GetClearance()) if nc else 0.2
-        w = min(w, gap - clr - 0.02)
+        if not FORCED:
+            w = min(w, gap - clr - 0.02)
         if w < 0.1:
             ok = False
             break
@@ -134,6 +137,71 @@ for bd in bundles:
         wires0.append((x, y, w, clr, p.GetNetCode(), lay, p.GetNet()))
     if not ok:
         drop("pitch_too_tight")
+        continue
+    if FORCED:
+        wmax = max(w_[2] for w_ in wires0)
+        pe = max(gap, wmax + max(w_[3] for w_ in wires0) + 0.02)    # exit pitch: legal wire + clearance
+        sc = pe / gap
+        eoff = [o * sc for o in off]
+        fanf = max(0.0, (span_w - (max(eoff) - min(eoff))) / 2)
+        # stagger: on each side of the centre the outermost wire ends first, each next one a pitch further
+        order = {}
+        for sgn in (1, -1):
+            side = sorted([i for i, o in enumerate(eoff) if (o >= 0) == (sgn > 0)], key=lambda i: -abs(eoff[i]))
+            for r, i in enumerate(side):
+                order[i] = r
+        extra = max(order.values()) * pe
+        run0 = D - fanf - extra
+        if run0 < EXIT_L + 1.0:
+            run0 = D - extra - 0.5
+        if run0 < EXIT_L + 1.0:
+            drop("run_short")
+            continue
+        tracks_now = list(board.GetTracks()) + [t for t, _ in new]
+        placed = None
+        for ws, fr, k in [(ws_, fr_, k_) for ws_ in (1.0, 0.8, 0.6) for fr_ in (1.0, 0.8, 0.6, 0.4) for k_ in [0] + [s_ * j for j in range(1, int(span_n / 0.1) + 1) for s_ in (1, -1)]]:
+            cand, bad = [], False
+            for i, (x, y, w0_, clr, nc_, lay, net) in enumerate(wires0):
+                w = w0_ * ws
+                if w < 0.12 or run0 * fr < EXIT_L + 1.0:
+                    bad = True
+                    break
+                bb = P[i].GetBoundingBox()   # straight stub out of the pad first, the sideways spread starts beyond its end
+                ext = max(abs((tomm(cx_) - x) * ux + (tomm(cy_) - y) * uy) for cx_ in (bb.GetLeft(), bb.GetRight()) for cy_ in (bb.GetTop(), bb.GetBottom()))
+                sx_, sy_ = x + ux * (ext + 0.1), y + uy * (ext + 0.1)
+                dv = eoff[i] - off[i] + k * 0.1
+                ax, ay = sx_ + ux * EXIT_L + vx * dv, sy_ + uy * EXIT_L + vy * dv
+                L = (run0 + order[i] * pe) * fr + ext
+                bx, by = x + ux * L + vx * dv, y + uy * L + vy * dv
+                segs = [(x, y, sx_, sy_, w, clr, nc_), (sx_, sy_, ax, ay, w, clr, nc_), (ax, ay, bx, by, w, clr, nc_)]
+                if any(blocked(sg, lay, tracks_now) for sg in segs):
+                    bad = True
+                    break
+                cand.append((segs, lay, net, (bx, by, w, i)))
+            if not bad:
+                placed = cand
+                break
+        if not placed:
+            drop("blocked")
+            stats.setdefault("dbg", []).append(DBG[-1:])
+            continue
+        for (segs, lay, net, (bx, by, w, i)) in placed:
+            for wire in segs:
+                t = pcbnew.PCB_TRACK(board)
+                t.SetStart(pcbnew.VECTOR2I(mm(wire[0]), mm(wire[1])))
+                t.SetEnd(pcbnew.VECTOR2I(mm(wire[2]), mm(wire[3])))
+                t.SetWidth(mm(wire[4]))
+                t.SetLayer(lay)
+                t.SetNet(net)
+                board.Add(t)
+                new.append((t, net))
+            fp = P[i].GetParentFootprint()
+            stats.setdefault("standins", []).append(dict(net=P[i].GetNetname(), pin=fp.GetReference() + "-" + P[i].GetNumber(),
+                                                         x=bx, y=by, w=w, layer="F.Cu" if lay == pcbnew.F_Cu else "B.Cu"))
+        stats["laid"] += 1
+        stats["wires"] += len(placed)
+        stats["ribbon_mm"] += sum(run0 + order[i] * pe for i in range(len(placed)))
+        stats.setdefault("nets", []).extend(nets)
         continue
     # lay at the narrow pitch: wires keep their sideways offsets (= the narrow row's own pitch)
     tracks_now = list(board.GetTracks()) + [t for t, _ in new]
@@ -158,7 +226,7 @@ for bd in bundles:
             break
     if not placed:
         drop("blocked")
-        stats.setdefault("dbg", []).append(DBG[:1])
+        stats.setdefault("dbg", []).append(DBG[-1:])
         continue
     for (wire, lay, net) in placed:
         t = pcbnew.PCB_TRACK(board)
