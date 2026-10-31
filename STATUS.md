@@ -4,11 +4,12 @@
 - Main bet (plan the bus wires first): handing every bus to Freerouting (the outside router we use) as one wide wire before the route failed. On 5 boards the wide wires crowded the other connections: side-by-side length kept fell from 1441 to 1012 mm with many connections missing; the 7 wide wires that worked gave only +43 mm (bar +100) and new rule errors. Stopped. No answer needed.
 - Next main-bet test: after the normal route, re-route one bus at a time as a wide wire, ripping only the wires in its way, and keep it only if no connection is lost, no rule error is added and the side-by-side length rises. So it cannot make a board worse; the question is how many buses fit. First on 2 boards. No answer needed.
 - New finishing stage (our own search after Router v40) passed its first Referee run: missing connections 280 to 128, same 46 clean boards, none lost. The Referee's two confirming runs are still going. No answer needed.
-- The builder's next step is a one-step measurement: for each of the 64 connections the finishing stage leaves although a path or a layer change exists, why it gave up (never tried, ran out of time, no room for a via, or its wire broke a rule), and how many of the 128 copper fills already join. The largest reason picks the next fix. No answer needed.
+- Why the finishing stage leaves 64 connections that have a path: for 40 its own search finds no path at all, though the diagnosis tool found one; 18 it finds, but its rule check threw all 18 out. Its likely cause: it keeps the widest gap any wire class on the board needs around every wire. Next test: use each pair of nets' own gap and check each wire on its own, then rerun on the 6 boards. No answer needed.
+- [human] 16 of the 128 missing connections are already joined by a copper fill, by KiCad's own check. I asked that the diagnosis tool stop counting them (option A; B: the builder subtracts them by hand). If you don't answer, the builder subtracts them, marked informational.
 - [human] The bundle score counts a bus once for every pair of chips it passes. I asked to count each wire once (option A); option B leaves it as it is. The same request fixes one designer board that names its copper layers "Front"/"Back" (read as 0 mm now). Counted once, we keep 42% (designers 12483 mm, ours 5291 mm). Until you answer, the builder's count is used, marked informational.
 - Learning bet: none open. A model would rank which buses get a wide wire, but 5 boards is too little to learn from. It reopens if the main bet's route test reaches many buses. No answer needed.
 - The diagnosis tool request (read each board's own clearance; count a half-finished connection as half): approved, but no option picked. Reply "A for both" on the dashboard to apply my picks; if you don't, I keep correcting the counts by hand.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today (10-31): $15 of $140.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today (10-31): $17 of $140.
 
 ## Results (referee)
 - Router v47 (v40 + a snapshot after each stage, nothing else; E079) under e12 on dev-v2, run 1 (Referee pcb-75bc, runs/referee/pcb-e079/summary.txt): 45 of 56 clean, the same as v40, gained none, lost none, T0/T1 0. Per stage: Aleste 660 open at Freerouting's import, 666 after legalize, unchanged after; the other 10 unclean boards 233 -> 288 (legalize) -> 250 (fallback) -> 241 (pour).
@@ -38,11 +39,11 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261031-041415-c1, 10-31; E261 stopped, E264 core opened)
-- E261 stopped (s2: 36 stand-ins 1441 -> 1012 mm, srambo 42 opens, 4/36 split; pruned 7: 1484 = +43 < +100, Control 2 opens, DRC srambo 354 vs 96).
-- Builder now: pcb-8ip7 (P1) = E262 diagnose (1 step): per-open outcome of own-finisher v1 on free 21 + via 43; part B autopsy-open vs KiCad-DRC-unconnected.
-- Then pcb-lx1u (P2, bump to P1 next PLAN) = E264 s1: post-route one-bus-at-a-time stand-in, corridor rip <= 15 nets, rollback; srambo + Control.
-- E264 s1 rule: 0 accepted or < +30 mm on srambo+Control -> stop naming the part; else s2 = 3 other boards, bar 1591 mm, 0 opens, 0 new DRC.
-- E262 next PLAN: largest outcome class -> one fix exp (finish lever); part B >= 5 zone-joined -> RFC: autopsy reads zone joins.
-- Referee: pcb-an75 = E252 confirm runs 2-3, job e14-own-finisher-v1-r23-20261031-025024 (live 04:15).
-- RFC open, no owner answer: bundle score once per wire + Front/Back copper layers.
+## Next (PLAN c20261031-042144-c1, 10-31; E262 stopped, E265 finish opened)
+- E262 stopped: 64 free+via opens = 40 no path on finisher grid (via 29, Aleste 21; free 11), 18 found alone but batch DRC kept 0, 5 big cap only; 16/128 zone-joined (OpenHW 7, P8000 5, PSLab 4) -> RFC autopsy-zone-joined-opens.
+- Builder now: pcb-lx1u (P1) = E264 s1 main bet: post-route one bus at a time, corridor rip <= 15 nets, rollback; srambo + Control.
+- Then pcb-az2o (P2, bump to P1 after E264 s1) = E265 s1: 40 no-path opens re-searched with one setting changed (A autopsy gap, B per-pair class gap, C rule via, D any pad cell, E half pitch), each path DRC'd alone; 18 rejects by rule.
+- E264 s1 rule: 0 accepted or < +30 mm on srambo+Control -> stop naming the part; else s2 = 3 other boards, bar 1591 mm.
+- E265 s1 rule: < 8/40 legal with any setting and < 5/18 legal alone -> stop (autopsy optimistic at real rule); else s2 = v2 on 6 boards, GO >= +20 joined, 0 new DRC.
+- Referee: pcb-an75 = E252 confirm runs 2-3, job e14-own-finisher-v1-r23-20261031-025024 (live).
+- RFCs open, no owner answer: bundle score once per wire + Front/Back; autopsy drops zone-joined opens.

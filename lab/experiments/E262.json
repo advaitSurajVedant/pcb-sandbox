@@ -19,11 +19,11 @@
    "note": "measure per-open outcome of own-finisher v1"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The finisher's grid search is the part that fails: of 64 free+via opens left by own-finisher v1, 40 have no path on its grid even with 3M expansions and 40 mm margins (via 29, of them Aleste 21; free 11) where the autopsy's grid found one; 18 were found alone but the batch DRC filter kept 0 of 18 (reject rule not logged); 5 need a bigger cap. Part B: 16 of 128 opens are already joined by copper f…",
  "created": "2026-10-31T03:49:50",
  "by": "lead",
  "cycle": "20261031-034811-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261031-034811-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T04:22:43",
+   "by": "lead",
+   "cycle": "20261031-042144-c1",
+   "what": "stopped: The finisher's grid search is the part that fails: of 64 free+via opens left by own-finisher v1, 40 have no path on its grid even with 3M expansions and 40 mm margins (via 29, of them Aleste 21; free 11) where the autopsy's grid found one; 18 were found alone but the batch DRC filter kept…"
   }
- ]
+ ],
+ "ended": "2026-10-31T04:22:43"
 }
