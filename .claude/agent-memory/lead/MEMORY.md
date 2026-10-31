@@ -62,7 +62,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [Re-lay after route: no ribbon room (E223 s1 0/3) + FR clean-up shorts → spec harness-alone check, rip soft-path blockers, foreground](plan_relay_after_route_no_room_rip_soft_path.md) — 10-29
 - [Diagnose no rule (E221 crossings 61%<90%) → learn exp same PLAN (E224); torch only in pyproject, no sklearn → spec torch logistic+MLP](plan_diagnose_no_rule_learn_spec_torch_only.md) — 10-29
 - [Named blocker ≠ sole blocker: E253 named 11/20, strip freed 6/20 → stop rules on blame = strip counts](plan_named_blocker_not_sole_blocker_strip.md) — 10-30
-- [Pre-laid bundles lost 6x, even LEGAL wires (E253 H 24 vs 18, 11/20 blocked by graft); layer holds failed (E142/E145) → soft FR costs only](plan_prelaid_lost_fifth_time_bundle_after_route.md) — 10-30
+- [Pre-laid bundles lost 7x, even FR-routed wide stand-ins (E261 1441→1012 mm, 4/36 split); E253 legal wires lost → post-route 1 bus + rollback (E264)](plan_prelaid_lost_fifth_time_bundle_after_route.md) — 10-31
 - [3 designer oracles fail (E215/E219/E220 53<60) + bundle-first lost 5x (E216) → stop learn, diagnose crossings of other nets (E221)](plan_three_oracles_fail_diagnose_crossings.md) — 10-29
 - [Builder step note refused + lead can't `exp step` (E210 s7) → numbers into exp stop lesson or next bead notes](plan_builder_step_note_refused_lead_cannot_log.md) — 10-29
 - [2 partial designer oracles fail in bundle plan (E215 layer, E219 via rows 58<60) → full designer-corridor ceiling next (E220), NO-GO = leave the plan](plan_partial_oracles_fail_test_full_path_ceiling.md) — 10-29
