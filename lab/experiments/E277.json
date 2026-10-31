@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E142/E080 held whole nets to one layer and left connections open; E221/E224 judged single wires crossing a bundle; E258/E261 pre-laid whole bundles and lost them. This lays only the short under-pass at a planned crossing, as a group with via rows, and makes it the nets' only start (E276's stand-in that survived 66/66)",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T06:59:32",
+   "cycle": "20261031-065747-c1",
+   "by": "builder",
+   "note": "Part A: measure a3 weaving at crossing pairs"
+  },
+  {
+   "when": "2026-10-31T07:00:09",
+   "cycle": "20261031-065747-c1",
+   "by": "builder",
+   "note": "Part A STOP: karabas-nano a3 601 mm, only 3 mm (0%) at bundle pairs whose chords cross; srambo 4 of 30; Control 0 of 2. Weaving is between side-by-side bundles from the same part (J5-RN5 vs J5-RN4: 305 mm), not forced crossings. Under 50% -> stop, no part B."
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
