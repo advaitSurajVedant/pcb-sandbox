@@ -1,0 +1,47 @@
+{
+ "id": "E279",
+ "title": "Staggered stand-ins for laned ribbons: spread each lane's start stand-in along its lane, at least 1.5 mm from any fixed copper, so Freerouting can enter, then…",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "E278's lanes lay cleanly; Freerouting skipped the pin-to-ribbon halves only because the start stand-ins sit in one column at 0.5 mm pitch with the fixed lane wire 0.46 mm away. Spread out, the halves route as in E276 (66 of 66), and the lanes cut the weave inside the bundle span",
+ "change": "router/fr_keepout/lane_ribbon.py: place lane k's start stand-in k*pitch further along its lane (staggered), keep >= 1.5 mm from the fixed lane wire and from other stand-ins; cut the fixed lane copper back to that point during Freerouting and restore the full lane after (as now). Flag --lane-ribbon, default off",
+ "check": "srambo and karabas-nano, bundle-only board, same seed and time, --lane-ribbon on vs off. Step 1 gate: srambo stand-in halves Freerouting leaves unrouted <= 5 of 126 (E278: 126; no wires 64). GO: unrouted not above off; weave a3 counted inside the ribbon span and on legs separately, ribbon-span weave down >= 50% on both boards; kept side-by-side mm (each wire once) up; 0 new DRC errors. STOP: after the stagger, srambo still > 20 halves unrouted",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E278 stopped with its test never run: the lanes worked, the stand-in spacing did not. New here is only the stand-in placement (staggered along the lane, >= 1.5 mm clear) and running E278's on/off test",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T07:58:42",
+ "by": "lead",
+ "cycle": "20261031-075752-c1",
+ "similar": [
+  {
+   "id": "E278",
+   "score": 0.45
+  },
+  {
+   "id": "E238",
+   "score": 0.42
+  },
+  {
+   "id": "E261",
+   "score": 0.39
+  }
+ ],
+ "tasks": [],
+ "target": "bundles (8.5) a3 weave on srambo, karabas-nano: on the bundle-only board another bundle's wire runs between two wires of one bundle for 601 mm on karabas-nano (designer 149; 309 of E278's 346 mm laid-group weave on long legs, not the ribbon span) and 30 mm on srambo (designer 0); with E278's lanes Freerouting left 126 of 126 stand-in halves open on srambo (64 without lane wires, 25 with the gap widened 1.0 mm)",
+ "history": [
+  {
+   "when": "2026-10-31T07:58:42",
+   "by": "lead",
+   "cycle": "20261031-075752-c1",
+   "what": "created"
+  }
+ ]
+}
