@@ -25,11 +25,11 @@
    "note": "Step 1: stop line missed (FANOUT 2563->2844, kept 1659->1774, open 0->3); stubs ripped 35pct and Freerouting turns at stub end; runs/builder/e271/s1.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Freerouting's laying after the stub end is the part that fails. On the bundle-only board (karabas-nano, srambo, Control board), 3-6 mm unfixed exit stubs on the right side and layer made it worse: FANOUT mm 2563 -> 2844 (needed <= 1538), kept 1659 -> 1774 of designer 2844 (needed >= 1991), open bundle nets 0 -> 3. Freerouting ripped 289 of 827 stub mm (35%) with nothing else on the board, and whe…",
  "created": "2026-10-31T05:35:55",
  "by": "lead",
  "cycle": "20261031-053308-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261031-053308-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T05:52:08",
+   "by": "lead",
+   "cycle": "20261031-054944-c1",
+   "what": "stopped: Freerouting's laying after the stub end is the part that fails. On the bundle-only board (karabas-nano, srambo, Control board), 3-6 mm unfixed exit stubs on the right side and layer made it worse: FANOUT mm 2563 -> 2844 (needed <= 1538), kept 1659 -> 1774 of designer 2844 (needed >= 1991),…"
   }
- ]
+ ],
+ "ended": "2026-10-31T05:52:08"
 }

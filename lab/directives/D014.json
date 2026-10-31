@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 29 (pcb 8.5)",
  "status": "planned",
  "reading": "Two asks. Speed: should the slow parts move to C or C++, since big boards take up to 10,000 seconds. Bundling: take wires whose pins already sit next to each other and keep them together from end to end (as on karabas-nano, mirrored order too), decided by computation before routing about which wires form groups and which layer each group uses; a group may change layer together through a row of vias as often as it needs; try radical changes, a learned bundling model with a clear score or something simpler; do this as the plan-first core.",
- "plan": "Routing only the bus wires first, with the board to themselves, did not keep them together: the outside router still splits neighbouring wires right where they leave the chip's pins (the largest share of the lost length even on an otherwise empty board). So the plan now starts at the pins: before routing, each bus leaves both pin rows as one ribbon of short parallel wires on one side and one layer, and the outside router continues from there (E271, tested first on the bus-only board). Beside it, a small model learns from the designers' boards which side and layer they leave by, checked against the plain rule on boards it never saw (E272).",
+ "plan": "Short ribbons of wire laid out of each pin row before routing made things worse: the outside router tore a third of them up and split the wires right where the ribbons ended. Exit side and layer were not the problem (a fifth of the lost length); four fifths is neighbouring wires leaving the same way and drifting apart, even on a board with nothing else on it. Next, one measurement (E273) says why they drift: they pass some pad or wire on different sides, or the two pin rows have different spacing and the router fans them out along the whole way, or they are only just over the limit. The fix that follows is chosen from the biggest of the three: a plan of which side each bus passes, or a tight ribbon that fans out only at the wide end.",
  "question": "",
  "experiments": [
   "E209",
@@ -47,7 +47,8 @@
   "E268",
   "E270",
   "E271",
-  "E272"
+  "E272",
+  "E273"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -489,6 +490,18 @@
    "by": "lead",
    "cycle": "20261031-053308-c1",
    "what": "read: Routing only the bus wires first, with the board to themselves, did not keep them together: the outside router still splits neighbouring wires right where they leave the chip's pins (the largest share of the lost length even on an otherwise empty board). So the plan now starts at the pins: be…"
+  },
+  {
+   "when": "2026-10-31T05:53:22",
+   "by": "lead",
+   "cycle": "20261031-054944-c1",
+   "what": "experiment E273: Why Freerouting spreads bus wires on an empty board: obstacle side, unequal pin pitch, or just over the limit"
+  },
+  {
+   "when": "2026-10-31T05:53:46",
+   "by": "lead",
+   "cycle": "20261031-054944-c1",
+   "what": "read: Short ribbons of wire laid out of each pin row before routing made things worse: the outside router tore a third of them up and split the wires right where the ribbons ended. Exit side and layer were not the problem (a fifth of the lost length); four fifths is neighbouring wires leaving the s…"
   }
  ]
 }
