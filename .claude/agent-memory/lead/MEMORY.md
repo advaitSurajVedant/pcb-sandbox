@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Role slot held → spec the no-routing split first, the run after the job ends (E295 s2: run blocked, budget burned 3/3 → +2)](plan_slot_held_no_routing_step_first.md) — 10-31
 - [Missing-from-input fix: cross failures with presence first (E295 s1: 29/63 lanes dropped, but open = missing 18/29 vs present 17/34) → toy mechanism test can stop it](plan_presence_cross_before_export_fix.md) — 10-31
 - [Stage blamed for opens from router's log count (E291 "09 opens 4→40"); KiCad 47 at stage 08 already, lanes = unjoined islands (E293 wasted) → KiCad unconnected per snapshot in every stage table](plan_stage_blame_check_opens_at_prior_snapshot.md) — 10-31
 - [Late-stage NO-GO: off-by-default guard inert where failure absent is the fix once a change creates it (E291 s3 dangling.clean opens 4→40) → snapshot replay of that stage (E293)](plan_off_by_default_guard_replay_failing_stage.md) — 10-31

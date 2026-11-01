@@ -27,7 +27,7 @@ for ext in (".kicad_pcb", ".kicad_pro", ".kicad_dru"):
     s = FR / bid / ("input" + ext)
     if s.exists():
         shutil.copy(s, d / ("input" + ext))
-env = dict(os.environ, E295_CAP="1", PCB_STAGES="1", PCB_WITH_RULES="1", PCB_E190="1")
+env = dict(os.environ, E295_CAP="1", E295_TIGHT="1", PCB_STAGES="1", PCB_WITH_RULES="1", PCB_E190="1")
 t0 = time.time()
 with open(d / "log.json", "w") as lo, open(d / "err.log", "w") as er:
     p = subprocess.run(cmd, cwd=ROOT, env=env, stdout=lo, stderr=er)
