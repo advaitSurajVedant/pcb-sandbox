@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T22:16:02",
+   "cycle": "20261031-221133-c1",
+   "by": "builder",
+   "note": "split 68 clashes by in-dsn vs not"
+  },
+  {
+   "when": "2026-10-31T22:16:48",
+   "cycle": "20261031-221133-c1",
+   "by": "builder",
+   "note": "karabas 68 FR-lane clashes: absent from board.dsn 63, present 5, raw ses crossing of present 0/5 (min dist>=0.25), toy not run. Absent = 18 lane nets with 389 mm of lane copper; none of them has a fix wire in the dsn (24 fix wires cover 24 other nets); 6 are in lanes.json, 12 are not. Table runs/bu…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
