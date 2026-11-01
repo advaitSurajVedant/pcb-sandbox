@@ -11,9 +11,18 @@
  "why_budget": "1 step: fix the writer + P0 self-check on 35 boards + register; 1 spare if the self-check finds another leak.",
  "why_new": "Bug fix only: same model and pick as E297; E297's verdict is broken because the output carried trial copper, so the pick was never scored.",
  "bugfix": "E297",
- "steps": [],
- "status": "planned",
- "versions": [],
+ "steps": [
+  {
+   "when": "2026-10-31T20:35:39",
+   "cycle": "20261031-203202-c1",
+   "by": "builder",
+   "note": "make learned_pick write only placement; check copper unchanged on 35 boards"
+  }
+ ],
+ "status": "scoring",
+ "versions": [
+  "joint-search-v9"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -42,6 +51,30 @@
    "by": "lead",
    "cycle": "20261031-201909-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T20:36:29",
+   "by": "builder",
+   "cycle": "20261031-203202-c1",
+   "what": "version joint-search-v9 registered"
+  },
+  {
+   "when": "2026-10-31T20:36:29",
+   "by": "builder",
+   "cycle": "20261031-203202-c1",
+   "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
   }
- ]
+ ],
+ "card": {
+  "task": "ranks candidate placements of a board by how few connections stay open after routing (same model as E297)",
+  "inputs": "12 placement-only numbers: wire length, congestion estimate, wire crossings, pin density, edge pads",
+  "label": "routed open connections of each placement (E292: 128 routes, 8 boards)",
+  "data": "E292 rows on 8 boards; train all 8 for the version, held-out leave-one-board-out; 48 re-routes for noise",
+  "metric": "summed routed opens of the pick over 8 boards",
+  "baseline_name": "shortest-wire pick",
+  "why_failed": "only 8 boards; within-board rank correlation with opens near 0; worse than wire length on 2 boards; pick never scored on place-v2 because v8 output carried copper",
+  "baseline": 50.0,
+  "train": 17.5,
+  "heldout": 17.5
+ }
 }

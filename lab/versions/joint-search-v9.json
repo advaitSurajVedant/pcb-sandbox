@@ -1,0 +1,80 @@
+{
+ "id": "joint-search-v9",
+ "line": "joint-search",
+ "v": 9,
+ "parent": "joint-search-v8",
+ "experiment": "E300",
+ "summary": "joint-search-v8's pick, but the output is the picked placement alone (input tracks, vias, zones as given); v8 wrote the routed trial board and failed P0 on 18/35",
+ "stages": [
+  {
+   "id": "input",
+   "label": "Board and fixed parts",
+   "kind": "input",
+   "does": "Read the starter board and the fixed-part list."
+  },
+  {
+   "id": "pool",
+   "label": "Placement pool",
+   "kind": "plan",
+   "does": "Run the placer with 16 settings (E292 recipe) in parallel, drop duplicates and illegal ones (P0).",
+   "params": {
+    "settings": 16,
+    "placer_s": 120
+   }
+  },
+  {
+   "id": "rank",
+   "label": "Learned ranking",
+   "kind": "learn",
+   "does": "Score each placement with a pairwise model on placement-only features; keep the top 3.",
+   "params": {
+    "k": 3,
+    "train_boards": 8,
+    "label": "routed opens"
+   }
+  },
+  {
+   "id": "route",
+   "label": "Route the top 3",
+   "kind": "route",
+   "does": "Route the 3 picks at once with the e12 inner router (Router v40 flags), time share from the board budget.",
+   "params": {
+    "router": "e182_both pin 40"
+   }
+  },
+  {
+   "id": "pick",
+   "label": "Keep the best",
+   "kind": "check",
+   "does": "Keep the board with the best (shorts, required joins open, errors)."
+  },
+  {
+   "id": "finish",
+   "label": "Write the picked placement",
+   "kind": "finish",
+   "does": "Write the starter board with only the picked layout's part positions; tracks, vias and zones exactly as given (the routed trial boards are never written)."
+  }
+ ],
+ "commit": "",
+ "registered": "2026-10-31T20:36:29",
+ "mapped": "2026-10-31T20:36:29",
+ "by": "builder",
+ "cycle": "20261031-203202-c1",
+ "backfilled": false,
+ "diff": {
+  "added": [],
+  "removed": [],
+  "changed": {
+   "finish": {
+    "label": [
+     "Output",
+     "Write the picked placement"
+    ],
+    "does": [
+     "Write the best routed board.",
+     "Write the starter board with only the picked layout's part positions; tracks, vias and zones exactly as given (the routed trial boards are never written)."
+    ]
+   }
+  }
+ }
+}

@@ -46,4 +46,4 @@ def test_search_toy(tmp_path, monkeypatch):
     log = lp.search(inp, fixed, tmp_path / "out.kicad_pcb", 200, 3, tmp_path / "w", place_fn=place, route_fn=route,
                     value_fn=value, p0_fn=lambda p: True, feat_fn=lambda p: [len(p.read_text())] * 12)
     assert sum(1 for e in log["pool"] if e.get("picked")) == 3
-    assert (tmp_path / "out.kicad_pcb").read_text().startswith("routed")
+    assert (tmp_path / "out.kicad_pcb").read_text().startswith("placed")
