@@ -3,7 +3,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [Noise re-route test must include the oracle-best layout (E297 s2: model/wl/p0 → model/wl/best; best-of-N biased low)](plan_noise_test_reroutes_oracle_best.md) — 10-31
 - [Handoff job ETA off (E292 "18:15", wc -l 116/128 at 17:12 → 17:30) → count rows + rate before stop/queue; chain gated launch into other bead's end](plan_count_rows_before_trusting_job_eta.md) — 10-31
 - [Diagnose bar met on finished rows (E292 87/128: room 5/8, 4 clean) → jq the rows at PLAN, read early, don't gate on job end](plan_partial_rows_decide_diagnose_early.md) — 10-31
-- [Role slot held → spec the no-routing split first, the run after the job ends (E295 s2: run blocked, budget burned 3/3 → +2)](plan_slot_held_no_routing_step_first.md) — 10-31
+- [Role slot held → no-routing split first; builder quits in 3 turns on an in_progress bead waiting on a job → no-routing bead in_progress, waiting bead open (E297 A skipped 2x)](plan_slot_held_no_routing_step_first.md) — 10-31
 - [Missing-from-input fix: cross failures with presence first (E295 s1: 29/63 lanes dropped, but open = missing 18/29 vs present 17/34) → toy mechanism test can stop it](plan_presence_cross_before_export_fix.md) — 10-31
 - [Stage blamed for opens from router's log count (E291 "09 opens 4→40"); KiCad 47 at stage 08 already, lanes = unjoined islands (E293 wasted) → KiCad unconnected per snapshot in every stage table](plan_stage_blame_check_opens_at_prior_snapshot.md) — 10-31
 - [Late-stage NO-GO: off-by-default guard inert where failure absent is the fix once a change creates it (E291 s3 dangling.clean opens 4→40) → snapshot replay of that stage (E293)](plan_off_by_default_guard_replay_failing_stage.md) — 10-31

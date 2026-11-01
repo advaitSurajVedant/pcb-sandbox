@@ -11,3 +11,4 @@ NEXT: poll `tools/gpu-run --status <job>`, autopsy the run (name own-finisher@v2
 16:52 10-31: 35 of 56 boards done, still running. NEXT poll the same.
 17:01 10-31: still 35 of 56 boards, running. NEXT poll the same.
 17:06 10-31: still 35 of 56 (dir count), running. NEXT poll the same.
+17:24 10-31: 48 dir entries (incl. non-board files?), still running. NEXT poll the same.

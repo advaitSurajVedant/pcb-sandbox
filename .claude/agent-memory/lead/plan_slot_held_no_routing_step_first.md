@@ -1,6 +1,6 @@
 ---
 name: plan-slot-held-no-routing-step-first
-description: When a spec bundles a no-routing check with a routing run while the role's gpu-run slot is held, the run never happens (E295 s2) - order the no-routing split first, the run in the step after the slot frees
+description: Builder quits on an in_progress bead that waits on a job (3 turns) - make the no-routing bead in_progress, waiting bead open. When a spec bundles a no-routing check with a routing run while the role's gpu-run slot is held, the run never happens (E295 s2) - order the no-routing split first, the run in the step after the slot frees
 metadata:
   type: feedback
 ---
@@ -9,4 +9,4 @@ E295 s2 spec bundled a toy test + fix + one srambo run while E292's builder job 
 
 **Why:** gpu-run allows one job per role; a second exits 75; nothing queues. A run planned "in background" is not possible.
 
-**How to apply:** at PLAN, check `tools/gpu-run --status <id>` for the role's job. If held, spec a no-routing step (split where the failure happens, fix behind a flag, launcher prepped) and put the run in the step after the job's end time. Extend the budget once by the steps the slot costs. A no-routing part written on a SECOND bead is skipped (E297 Part A, 10-31 17:17: the builder resumed only in_progress pcb-mcgx, launched, stopped) → write the ordered list (1 no-routing, 2 poll/read, 3 launch) in the in_progress bead's notes. Related: [[plan-slot-held-chain-two-jobs]], [[plan-exp-step-note-burns-budget]].
+**How to apply:** at PLAN, check `tools/gpu-run --status <id>` for the role's job. If held, spec a no-routing step (split where the failure happens, fix behind a flag, launcher prepped) and put the run in the step after the job's end time. Extend the budget once by the steps the slot costs. A no-routing part written on a SECOND bead is skipped (E297 Part A, 10-31 17:17: the builder resumed only in_progress pcb-mcgx, launched, stopped) → an ordered list in the waiting bead's notes failed too (17:20: builder saw its in_progress bead's job running, quit in 3 turns, 11 s). Fix (17:25): set the job-waiting bead back to open and put the no-routing bead in_progress (P0) with the ordered list (1 no-routing, 2 poll/read the other bead, 3 launch). Check the last builder step's turns in registry/tokens.jsonl: 3 turns = it quit on a wait. Related: [[plan-slot-held-chain-two-jobs]], [[plan-exp-step-note-burns-budget]].
