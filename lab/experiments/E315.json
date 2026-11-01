@@ -1,0 +1,47 @@
+{
+ "id": "E315",
+ "title": "Aleste bus ceiling at today's time plan, then bus lanes that change layer through via rows",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Aleste's bus wires stay open because we change their layer one wire at a time with no room left; the designer moves them as a group through rows of vias. If the designer's own bus copper (its 95 bus nets with their via rows) fixed on the board lets Freerouting and Router v40's later stages finish more of Aleste than v40 alone, our lanes that change layer as a group through a via row can win there too.",
+ "change": "Step 1 (ceiling, no new router code): fix the designer's copper and vias on Aleste's 95 bus nets (E227's designer-copper arm), route the rest with Router v40's stages and Aleste's full time budget, PCB_STAGES=1, in the same job as E313's lanes arm and E311. Steps 2-3 only if it passes: our lane plan lays each Aleste bundle with a via row where it must change layer, same pipeline.",
+ "check": "Step 1, builder numbers, informational: KiCad unconnected on the final board vs Router v40's 170 (same time budget), bus opens (via+wires, 49 now) and bus vias in rows. Stop line: ceiling opens >= 160 or bus opens >= 40: then via-row lanes on Aleste stop (E077 at a 590 s cap had 499 vs 441). Steps 2-3: Referee, opens <= v40 and bus kept >= 1.2x v40.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E077 kept 406 old-definition bus nets on Aleste under a 590 s cap (499 opens vs 441); this keeps only the 95 bundle-report bus nets with their via rows, at today's time plan where v40 leaves 170, and is the first via-row lane plan for the main bet.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-01T01:10:19",
+ "by": "lead",
+ "cycle": "20261101-010821-c1",
+ "similar": [
+  {
+   "id": "E313",
+   "score": 0.43
+  },
+  {
+   "id": "E314",
+   "score": 0.43
+  },
+  {
+   "id": "E077",
+   "score": 0.37
+  }
+ ],
+ "tasks": [],
+ "target": "via on Aleste: 170 opens, 100 need a via (37 of them bus wires) and 12 more bus wires are blocked by other wires; we use 368 vias where the designer used 1041; bus vias in rows ours 28 of 673, designer 92 of 931; bus kept side by side 13140 of 27060 mm",
+ "history": [
+  {
+   "when": "2026-11-01T01:10:19",
+   "by": "lead",
+   "cycle": "20261101-010821-c1",
+   "what": "created"
+  }
+ ]
+}

@@ -25,11 +25,11 @@
    "note": "Table runs/builder/e314/{table,designer}.json. Bus-wire via+wires opens: Aleste 49 (of 170; via 37, wires 12, +11 free), P8000 8, karabas 3, nunchuk 1, other 6 boards 0. Pick: Aleste (only board >=10). Aleste bus mm kept 13140 of designer 27060 (ours 13235); vias in rows ours 28/673 vs designer 92/…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Bus wires are a minority of what stays open: on the 10 unclean Router v40 boards 61 of the 205 via and wire opens are bus wires (8.5 bundles). Aleste holds 49 of them (via 37, wires 12, plus 11 free bus), P8000 8, karabas 3, Nunchuk 1, six boards 0, so Aleste is the only board where bus lanes with via rows can move the count. On Aleste we keep 13140 of the designer's 27060 bus mm side by side and…",
  "created": "2026-11-01T01:05:25",
  "by": "lead",
  "cycle": "20261101-010345-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261101-010345-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-01T01:10:08",
+   "by": "lead",
+   "cycle": "20261101-010821-c1",
+   "what": "stopped: Bus wires are a minority of what stays open: on the 10 unclean Router v40 boards 61 of the 205 via and wire opens are bus wires (8.5 bundles). Aleste holds 49 of them (via 37, wires 12, plus 11 free bus), P8000 8, karabas 3, Nunchuk 1, six boards 0, so Aleste is the only board where bus la…"
   }
- ]
+ ],
+ "ended": "2026-11-01T01:10:08"
 }
