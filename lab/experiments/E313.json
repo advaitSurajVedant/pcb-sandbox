@@ -7,7 +7,7 @@
  "hypothesis": "On P8000 fixed bundle copper helps (E227 ceiling 8 vs 18); our old core lost there because its lane copper did not reach Freerouting intact. With the hand-off fixed (E308: missing lane copper 389 -> 0 mm), the current lane plan's fixed lanes bring P8000's opens to Router v40's or below while keeping more bus side by side.",
  "change": "No new router code: run the current lanes pipeline (E308 run B: lane plan, fixed lanes, hand-off fix, Freerouting, v40's later stages, PCB_STAGES=1) on P8000, plus a Router v40 control with the same stages and time, in one job beside E311's runs.",
  "check": "Builder numbers, informational, then Referee: P8000 final KiCad unconnected lanes <= v40 control (same job), wire-blocked opens 14 -> <= 7, bus kept side by side >= 1.2x the control's. Stop line: lanes final opens >= control + 4, or less than half of the laid lane mm left on the final board, or the lane plan finds fewer than 5 bundles on P8000 (dry run): then fixed lanes stop.",
- "budget": 3,
+ "budget": 4,
  "why_budget": "",
  "why_new": "E216 fixed the old core's trunks before the lane hand-off was fixed (E308: 389 mm of lane copper was missing from Freerouting's input, now 0); E227 showed fixed bundle copper cuts P8000's wire-blocked opens 14 -> 1. This is the first run of the fixed hand-off on P8000, not karabas, with a same-job v40 control.",
  "bugfix": "",
@@ -55,6 +55,12 @@
    "by": "lead",
    "cycle": "20261101-004014-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-01T01:59:23",
+   "by": "lead",
+   "cycle": "20261101-015540-c1",
+   "what": "budget +1: Both P8000 runs (lanes and the plain-router control) were lost to machine overload, not to the idea: the combined job ran 30 layout workers beside them (load 46 on 32 cores, 57 of 61 GB used); Freerouting died with no output at 160 s on the control and the lane step hit its 300 s limit.…"
   }
  ]
 }
