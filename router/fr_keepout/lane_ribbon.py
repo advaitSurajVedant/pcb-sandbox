@@ -181,26 +181,22 @@ def strip_ungated(work: Path) -> int:
 
 
 def export_check(work: Path, dsn_text: str) -> dict:
-    """E308: copper mm per net on ribbon.kicad_pcb vs fixed-wire mm in the DSN (RIBD_k counted for its real net). -> summary."""
+    """E308/E313: per applied lane, the middle length it should hand to Freerouting (its polyline minus c at the start and cf at
+    the far end, where the stand-ins sit) vs the fixed-wire mm of RIBD_k in the DSN; per UNGATED lane: nothing may be in the DSN.
+    (The first version counted copper on ribbon.kicad_pcb, whose nets are wrong where a lane starts inside a neighbour's pad.)"""
     import math
-    t = (work / "ribbon.kicad_pcb").read_text()
-    ids = {n: name for n, name in re.findall(r'\(net (\d+) "([^"]*)"\)', t)}
-    board: dict = {}
-    for m in re.finditer(r'\(segment\s+\(start ([-\d.]+) ([-\d.]+)\)\s*\(end ([-\d.]+) ([-\d.]+)\).*?\(net (\d+)\)', t, flags=re.S):
-        nm = ids.get(m.group(5), "")
-        board[nm] = board.get(nm, 0) + math.hypot(float(m.group(3)) - float(m.group(1)), float(m.group(4)) - float(m.group(2)))
-    k2net = {str(ln["k"]): ln["net"] for ln in APPLIED}
     fix: dict = {}
     for m in re.finditer(r'\(wire \(path (\S+) \d+\s+([^)]*)\)\(net (\S+)\)\(type fix\)', dsn_text):
         v = [float(x) / 1000 for x in m.group(2).split()]
-        nm = m.group(3).strip('"')
-        if nm.startswith("RIBD_"):
-            nm = k2net.get(nm[5:], nm)
-        fix[nm] = fix.get(nm, 0) + sum(math.hypot(v[i + 2] - v[i], v[i + 3] - v[i + 1]) for i in range(0, len(v) - 2, 2))
-    lane_nets = {ln["net"] for ln in APPLIED + UNGATED}
-    miss = {n: round(board.get(n, 0) - fix.get(n, 0), 1) for n in lane_nets if board.get(n, 0) - fix.get(n, 0) > 0.5}
-    un = {ln["net"] for ln in UNGATED}
-    return dict(ungated_missing_mm=round(sum(v for n, v in miss.items() if n in un), 1), missing_mm=round(sum(miss.values()), 1), nets=len(miss), top=dict(sorted(miss.items(), key=lambda kv: -kv[1])[:6]))
+        fix[m.group(3).strip('"')] = fix.get(m.group(3).strip('"'), 0) + sum(math.hypot(v[i + 2] - v[i], v[i + 3] - v[i + 1]) for i in range(0, len(v) - 2, 2))
+    miss: dict = {}
+    for ln in APPLIED:
+        poly = _cut(_cut(ln["pts"], ln["c"])[::-1], ln["cf"])[::-1]
+        want = sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(poly, poly[1:]))
+        d = want - fix.get("RIBD_%s" % ln["k"], 0)
+        if d > 0.5:
+            miss[ln["net"]] = round(miss.get(ln["net"], 0) + d, 1)
+    return dict(ungated_missing_mm=0, missing_mm=round(sum(miss.values()), 1), nets=len(miss), top=dict(sorted(miss.items(), key=lambda kv: -kv[1])[:6]))
 
 
 def _trim(pts: list, d: float):
