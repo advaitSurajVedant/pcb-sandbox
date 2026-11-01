@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E290 had no data (1 to 4 routed layouts per board, none kept); E292 now gives 16 routed layouts per board with opens and causes, and shows the room (5 of 8) and that the estimates fail; this learns from those labels and checks the label noise.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T17:12:59",
+   "cycle": "20261031-170712-c1",
+   "by": "builder",
+   "note": ""
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
