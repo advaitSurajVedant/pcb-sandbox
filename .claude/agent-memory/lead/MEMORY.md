@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [2nd board new to pipeline fails upstream of the new round (E299 karabas 84 vs 10 before round 3; srambo 6->1) → stage table first, judge round by own delta](plan_second_board_fails_upstream_of_new_round.md) — 10-31
 - [Middle core result with metric up (E298 srambo unc 27→6, bundle .30>.232) → extend +2 with local widening, same lines; ls builder-claimed files](plan_middle_core_result_extend_local_widen.md) — 10-31
 - [Spec'd launcher change skipped, job launched anyway (E297 kinds p0 not best, 2 PLANs) → rg launcher line + head rows at PLAN; stop, resume, chain main bet first](plan_check_launcher_line_before_job_trust.md) — 10-31
 - [Stage column blind (E296 02/03 = 000 for all 63 lanes, joined too; cause was in fr column) → check control rows differ before blaming a stage](plan_stage_column_blind_check_control_rows.md) — 10-31

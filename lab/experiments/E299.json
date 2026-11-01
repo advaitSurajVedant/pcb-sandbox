@@ -23,6 +23,18 @@
    "cycle": "20261031-184258-c1",
    "by": "builder",
    "note": "launch srambo+karabas job; baseline and read script"
+  },
+  {
+   "when": "2026-10-31T20:16:31",
+   "cycle": "20261031-201339-c1",
+   "by": "builder",
+   "note": "step 3: read finished boards, no routing"
+  },
+  {
+   "when": "2026-10-31T20:17:15",
+   "cycle": "20261031-201339-c1",
+   "by": "builder",
+   "note": "table: srambo unc1 /A13 via-class bundle .587 DRC96; karabas unc84 bundle .204; FR time same (~2460 vs 2498s) but 52 vs 26 unrouted + legalize deleted 211"
   }
  ],
  "status": "running",
