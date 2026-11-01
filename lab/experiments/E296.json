@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E295 found the cause (legalize deletes lane halves that Freerouting laid in the gap between lanes) and built the fix but never routed it; this experiment is only that run and its read.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T17:17:27",
+   "cycle": "20261031-171415-c1",
+   "by": "builder",
+   "note": "launch srambo run with capped tight bus lanes"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
