@@ -1,5 +1,7 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [bd create --deps blocks:X = new bead BLOCKS X (launch bead went first, 11-01) → bd dep add <launch> <prep>, check bd ready](plan_bd_deps_blocks_direction.md) — 11-01
+- [Fixed bundle copper: check the designer-copper ceiling per board before picking one (E227: P8000 8 vs v40 18; karabas fails at layer changes; E312 6/38 lanes on karabas) → E313 P8000](plan_fixed_bundle_ceiling_per_board.md) — 11-01
 - [Launch line in scripts/ refused + ONE gpu-run job per role (E311 handoff; I wrote "2 jobs ok") → rg gpu-run at PLAN; 2 exps' runs = 1 combined router/ job](plan_launcher_in_scripts_refused_one_job_per_role.md) — 11-01
 - [Autopsy blockers filled only on wires opens (E310 B 02: 16/49; via/free none) → blame-by-blocker spec covers wires only; add open nets (E312)](plan_autopsy_blockers_only_on_wires_opens.md) — 11-01
 - [Learned pick vs same-evaluator baseline + training band (E309: 237 vs v8 251, not vs v5 414; 190/237 on 5 big boards never trained on)](plan_learned_pick_same_evaluator_baseline_and_training_band.md) — 11-01

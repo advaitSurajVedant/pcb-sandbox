@@ -1,15 +1,11 @@
 ---
 name: plan-bd-deps-blocks-direction
-description: bd create --deps blocks:<X> makes the NEW task block X (reverse of intent); for "new waits on X" use bd dep add <new> <X>
+description: bd create --deps blocks:X makes the NEW bead block X (not wait on it); for "launch after prep" use bd dep add <new> <prep> and check bd ready
 metadata:
   type: feedback
 ---
+`bd create ... --deps blocks:pcb-sc0t` made the new launch bead (pcb-btp4g) block the prep bead sc0t, the reverse of what I meant (11-01 PLAN c20261101-004014-c1). Fixed with `bd dep remove pcb-sc0t pcb-btp4g; bd dep add pcb-btp4g pcb-sc0t` (btp4g depends on sc0t).
 
-`bd create ... --deps blocks:pcb-r9d5` made the new read task (pcb-hryt) BLOCK the launch task, so the read became
-ready and the launch blocked (E125, 2026-10-25). Fixed with `bd dep remove pcb-r9d5 pcb-hryt` then
-`bd dep add pcb-hryt pcb-r9d5` (= hryt depends on r9d5).
+**Why:** the wrong direction would have put the launch bead first in the builder's ready queue, before the job script it launches existed.
 
-**Why:** a read task ready before its job exists wastes a builder step; the launch blocked stalls the experiment.
-**How to apply:** for a read/score task that waits on a launch, create it without --deps, then `bd dep add <read> <launch>`,
-and confirm with `bd ready -l role:builder` that only the launch is ready. Also: a builder may log 2 `exp step` calls for
-one task (E125 s1 counted 2/5), so check steps vs budget when planning the remaining steps.
+**How to apply:** for a chain "prep then launch", create the launch bead without --deps, then `bd dep add <launch> <prep>`, and confirm with `bd ready -l role:builder` that only the prep is ready. Related: [[plan-multi-arm-long-runs-one-job-launcher]].
