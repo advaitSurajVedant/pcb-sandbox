@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-01T00:21:04",
+   "cycle": "20261101-001731-c1",
+   "by": "builder",
+   "note": "diagnose karabas lanes vs v40 per stage"
+  },
+  {
+   "when": "2026-11-01T00:22:27",
+   "cycle": "20261101-001731-c1",
+   "by": "builder",
+   "note": "Rule result: Freerouting with lanes fails. Right after Freerouting (import) lanes board has 49 open vs v40 26 (+23 >= +20); v40 stays 26 through all stages, lanes board gains 49->54 net (legalize/rollback add, reroute recovers). Autopsy at import: 26 via, 16 wires (all 16 blocked by lane nets), 7 f…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
