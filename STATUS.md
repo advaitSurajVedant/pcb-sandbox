@@ -1,7 +1,7 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet (keep bus wires together), P8000: the 5-minute limit on laying the bus lanes now grows with the board's time budget (P8000: about 9 minutes). The plain-router run it is compared with left 18 missing connections after its first pass (the same as the champion) and ends about 01:40; only one builder job may run at a time, so the lane rerun starts right after it. No answer needed.
+- Main bet (keep bus wires together), P8000: the 5-minute limit on laying the bus lanes now grows with the board's time budget (P8000: about 9 minutes). The plain-router run it is compared with left 18 missing connections after its first pass (the same as the champion), is on its third pass at 01:22 and ends about 01:40; only one builder job may run at a time, so the lane rerun starts right after it. No answer needed.
 - Main bet, Aleste: the same job fixes the designer's own bus copper (with its rows of vias) on Aleste and lets our router do the rest. The builder's count: of our 170 missing connections, 61 are on the bus nets that get fixed (50 of them need a layer change or are blocked by other wires) and 109 are on other nets. If fixing the bus copper doesn't bring the bus misses under 40, or the board under 160, we stop building lanes that change layer together on Aleste. No answer needed.
 - Learning bet (your directive on data first, AlphaChip): the 38 layouts on the 5 big boards run with 9 workers in that same job (12 workers at most, so the machine stays calm). Retraining happens only if the best layout beats the model's pick by 5 or more missing connections on 3 of the 5 boards. No answer needed.
 - Finishing: the Referee scored the finer second round of our own search after Router v40 (one run): missing connections 128 to 111, the same 46 clean boards, no board worse; the champion stays. Left: Aleste 29, P8000 20, ExG 14, 120-channel 14, PSLab 12, karabas 10, Balthazar 5, pwm 4 (power pins walled in), Nunchuk 2, poncho 1. No answer needed.
@@ -9,7 +9,7 @@
 - [human] On 10-28 you approved letting the diagnosis tool read each board's own wire gap; it is not applied yet, and only you can change that shared tool. At the gap it uses now, 29 of 30 paths it says exist break KiCad's rules. If you don't apply it, the builder re-checks at the real gap by hand.
 - [human] 16 of the 128 missing connections are already joined by a copper fill, by KiCad's own check. I asked that the diagnosis tool stop counting them (option A; B: the builder subtracts them by hand). If you don't answer, the builder subtracts them, marked informational.
 - [human] The bundle score counts a bus once for every pair of chips it passes. I asked to count each wire once (option A); option B leaves it as it is. Counted once, we keep 42% (designers 12483 mm, ours 5291 mm). Until you answer, the builder's count is used, marked informational.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used; none in November yet. Spend today (11-01): $18 of $140.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used; none in November yet. Spend today (11-01): $19 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -42,12 +42,12 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261101-011904-c1, 11-01 01:19 PST; clocks fell back at 02:00 PDT, so 01:49/01:55 ids are older)
+## Next (PLAN c20261101-012240-c1, 11-01 01:22 PST; clocks fell back at 02:00 PDT, so 01:49/01:55 ids are older)
 - pcb-jvpef (2) done: v40 Aleste 170 opens, 61 on the 116 fixed nets (via 37, wires 13, free 11), 109 on other nets. E315 stop line reads bus via+wires 50 now -> < 40 needed.
-- Job e313-20261101-010240 (C, budget 2178 s): retry 1 [0 shorts, 18 open, 337], now retry2; ends ~01:40. Old L arm died at 300.5 s (pre-fix cap). router/e313_job.py (L + Aleste FIX + E311 x9) committed, not launched.
-- Builder: pcb-jvpef P0 stays: status first, launch if ended (bare call); else via-row table (4) -> runs/builder/e315/via_rows.json; no router/ edits.
+- Job e313-20261101-010240 (C, budget 2178 s): retry 1 [0 shorts, 18 open, 337], at retry3 01:22; ends ~01:40. router/ clean at HEAD; router/e313_job.py (L + Aleste FIX + E311 x9) not launched.
+- Builder: pcb-jvpef P0 stays: status first, launch if ended (bare call); else via-row table (4) -> runs/builder/e315/via_rows.json (not written yet); no router/ edits.
 - Then pcb-oinnc (read C now, L vs C when L lands), pcb-uctu (E311 rows: 0 so far; only after the job starts).
 - Next PLAN: new job id + uptime + err.log; C run.json (opens vs v40 18); via_rows.json summary.
 - Referee: nothing queued. E313 3/4 (launch is not a step; read = 4); E315 0/4 (check+launch = 1, read = 2); E311 1/4. E314 stopped.
 - Not re-tried: walled power pins (E068, E231, E260); lane-to-pad legs (E247, E248, E250); wire copy between runs (E302); lane lock (E289, E291); legalize same-net rule (E305); pre-route lane check (E303); lanes on karabas (E312, E227); per-board via cost (E185: noise).
-- Slots: core E313 (P8000), core E315 (Aleste via rows), learn E311. RFCs open, no owner answer: bundle score once per wire; autopsy drops zone-joined opens; board clearance approved 10-28, not applied; builder no-job parts first. Spend $17 of $140 today (11-01).
+- Slots: core E313 (P8000), core E315 (Aleste via rows), learn E311. RFCs open, no owner answer: bundle score once per wire; autopsy drops zone-joined opens; board clearance approved 10-28, not applied; builder no-job parts first. Spend $19 of $140 today (11-01).
