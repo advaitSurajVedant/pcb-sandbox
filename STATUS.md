@@ -1,7 +1,7 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet (keep bus wires together): our own clean-up step deletes Freerouting's wire pieces on 15 of the 17 bus lanes that end open, because they sit in the gap between our lanes. The fix (lanes one wire plus clearance apart, all 63 lanes sent to Freerouting) is routing on srambo now (started 17:17, about 12 minutes); the builder reads where the lane connections end in its next step. If the clean-up still deletes 8 or more pieces, the gap is not the cause and this fix stops. No answer needed.
+- Main bet (keep bus wires together): our own clean-up step deletes Freerouting's wire pieces on 15 of the 17 bus lanes that end open, because they sit in the gap between our lanes. The fix (lanes one wire plus clearance apart, all 63 lanes sent to Freerouting) is routing on srambo now (started 17:17, about 12 minutes); the builder reads where the lane connections end in its next step (the last step quit early while waiting; fixed). If the clean-up still deletes 8 or more pieces, the gap is not the cause and this fix stops. No answer needed.
 - Learning bet (your directive on data first, AlphaChip): a small model trained on 16 routed layouts per board won on only 4 of 8 boards it did not train on (5 needed), and its ranking does not follow the real counts, so it may be luck. Next builder step: redo that check on all 128 routed layouts (it used 123), then, once srambo's run ends, route the model's pick, the shortest-wire pick and the best layout three times each (about 45 minutes). If the best layout does not stay best when routed again, placement cannot be learned from these labels and I stop this line. No answer needed.
 - Finishing: our own search after Router v40 is confirmed by the Referee (missing connections 280 to 128/126/115, the same 46 clean boards). Its finer second round is being scored: 33 boards done, ending about 18:30. No answer needed.
 - [human] On 10-28 you approved letting the diagnosis tool read each board's own wire gap; it is not applied yet, and only you can change that shared tool. At the gap it uses now, 29 of 30 paths it says exist break KiCad's rules. If you don't apply it, the builder re-checks at the real gap by hand.
@@ -38,10 +38,10 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261031-171846-c1, 10-31; E269 scoring since 10:55; e296-srambo-20261031-171727 running, ends ~17:30)
-- E297 s1 (informational, 123 rows): NOT GO, not on stop line. opens: model beats wl and random 4/8 (needs 5), <= random 3/8 (stop 4+); sums model 23, wl 48, random 37.8, best 7; rho ~0. Part A (128 rows) not done in E296 s1.
-- Next builder step, in order: (1) pcb-5v6n Part A (no routing; noise kinds model/wl/best, dry-run 72); (2) poll srambo; finished -> pcb-mcgx s2 read (halves on open lanes <= 4 of 15, stage-08 <= 10 of 47, final <= 3, lane >= 766 mm; >= 8 halves = stop); (3) slot free -> pcb-5v6n Part B launch. Still running after (1) -> stop there.
-- pcb-5v6n Part C (after the ~45 min job): spread vs gap; STOP if best's re-routed mean not below the E292 board mean on 5+/8 (label noise).
-- Open: E296 core 1/2, E297 learn 1/4, E269 finish 2/3 scoring.
-- Referee: pcb-hqkz (E269 own-finisher-v2 vs v1; job running since 10:55, ends ~18:30).
-- RFCs open, no owner answer: bundle score once per wire (+ P8000 Front/Back layers); autopsy drops zone-joined opens; board clearance approved 10-28, not applied.
+## Next (PLAN c20261031-172158-c1, 10-31; E269 scoring since 10:55; e296-srambo-20261031-171727 running, ends ~17:30)
+- Last builder step quit in 3 turns: its in_progress task (pcb-mcgx) waited on the job, so Part A was skipped twice. Fixed: pcb-5v6n is now in_progress (P0), pcb-mcgx back to open.
+- Next builder step, all in one step: (1) pcb-5v6n Part A (128 rows; noise kinds model/wl/best; dry-run 72); (2) srambo finished -> pcb-mcgx s2 read (halves on open lanes <= 4 of 15, stage-08 <= 10 of 47, final <= 3, lane >= 766 mm; >= 8 halves = stop); (3) slot free -> pcb-5v6n Part B launch.
+- E297 s1 (informational, 77 dedup layouts): model beats wl and random 4/8 (needs 5), <= random 3/8 (stop 4+); rho ~0.
+- pcb-5v6n Part C (after the ~45 min job): STOP if best's re-routed mean not below the E292 board mean on 5+/8 (label noise).
+- Open: E296 core 1/2, E297 learn 1/4, E269 finish 2/3 scoring. Referee: pcb-hqkz (ends ~18:30).
+- RFCs open, no owner answer: bundle score once per wire; autopsy drops zone-joined opens; board clearance approved 10-28, not applied.
