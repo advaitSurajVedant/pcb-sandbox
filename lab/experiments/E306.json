@@ -1,0 +1,60 @@
+{
+ "id": "E306",
+ "title": "Where Freerouting lays other nets on our lanes: split karabas's 68 lane clashes by whether that lane copper was in Freerouting's input",
+ "directive": "D014",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Most of the 68 clashes sit on lane copper that is in 02-import but not in board.dsn (stubs to pads, trimmed ends, gaps), so Freerouting saw free space there; if instead they sit on the 24 fix wires, Freerouting (or our .ses import) does not honour our fix wires as obstacles",
+ "change": "No routing. From runs/builder/e299b/karabas: for each of the 68 FR-lane other-net violations in 02-import, find the lane segment hit and say if its geometry lies on a board.dsn fix wire path (within 0.05 mm) or not (stub, trim, gap; give its length). For clashes on in-dsn parts: does the raw board.ses wire of that other net cross the fix wire (Freerouting broke it) or only our import moved it. If on-dsn crossings are found, one toy .dsn (2-pad net, one fix wire of another net across its straight path) run through tools/freerouting settles whether Freerouting avoids fix wires",
+ "check": "Table: clashes on lane copper absent from board.dsn vs present; for present, raw .ses crossing yes/no; toy result if run. Decides next: >= 2/3 absent -> core exp writes every lane piece to the dsn as fix; >= 2/3 present with raw crossings -> fix how we write fix wires (toy shows the form Freerouting honours); else split by layer and net class",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-31T22:16:02",
+   "cycle": "20261031-221133-c1",
+   "by": "builder",
+   "note": "split 68 clashes by in-dsn vs not"
+  },
+  {
+   "when": "2026-10-31T22:16:48",
+   "cycle": "20261031-221133-c1",
+   "by": "builder",
+   "note": "karabas 68 FR-lane clashes: absent from board.dsn 63, present 5, raw ses crossing of present 0/5 (min dist>=0.25), toy not run. Absent = 18 lane nets with 389 mm of lane copper; none of them has a fix wire in the dsn (24 fix wires cover 24 other nets); 6 are in lanes.json, 12 are not. Table runs/bu…"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T22:14:03",
+ "by": "lead",
+ "cycle": "20261031-221133-c1",
+ "similar": [
+  {
+   "id": "E295",
+   "score": 0.44
+  },
+  {
+   "id": "E305",
+   "score": 0.41
+  },
+  {
+   "id": "E150",
+   "score": 0.39
+  }
+ ],
+ "tasks": [],
+ "target": "wires and bundles (8.5) on karabas-nano: lanes on 98 unconnected vs v40 10; round-0 legalize 126 shorts, all Freerouting wires of other nets on lane copper (68 violations), 24 of 24 lanes in board.dsn as fix wires, E295 tight gap on",
+ "history": [
+  {
+   "when": "2026-10-31T22:14:03",
+   "by": "lead",
+   "cycle": "20261031-221133-c1",
+   "what": "created"
+  }
+ ]
+}

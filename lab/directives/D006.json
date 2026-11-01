@@ -66,7 +66,8 @@
   "E290",
   "E292",
   "E297",
-  "E300"
+  "E300",
+  "E307"
  ],
  "result": "",
  "owner_note": "",
@@ -658,6 +659,12 @@
    "by": "lead",
    "cycle": "20261031-201909-c1",
    "what": "experiment E300: Learned placement pick, output fixed: write the picked layout without the trial copper"
+  },
+  {
+   "when": "2026-10-31T22:14:16",
+   "by": "lead",
+   "cycle": "20261031-221133-c1",
+   "what": "experiment E307: What keeps 15 placed boards unclean: split place-v2's unclean boards under the learned pick by the rule that fails, and why it lost 2 boards"
   }
  ]
 }

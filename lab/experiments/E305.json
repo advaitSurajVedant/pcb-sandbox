@@ -19,11 +19,11 @@
    "note": "INFORMATIONAL, no routing. karabas e299b 02-import, legalize DRC round 0 (449 errors, 126 shorts). Lane pieces carry their REAL net in 02-import (/D1, /A0...). Shorts by pair: FR-FR 0, FR-lane same net 0, FR-lane other net 68 violations (=126 shorts), lane-lane 0. All conflict violations: shorting…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Our lane plan's hand-off to Freerouting is the part that fails, not legalize's same-net rule: on karabas round 0, legalize flags 0 same-net lane overlaps; all 126 shorts are Freerouting wires of OTHER nets on lane copper (68 violations; plus 58 crossings, 54 clearance, 20 hole), and the 36 same-net deletions are dangling clean-up after those go. Ran with the E295 tight-gap fix on and all 24 lanes…",
  "created": "2026-10-31T22:07:27",
  "by": "lead",
  "cycle": "20261031-220548-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261031-220548-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T22:13:54",
+   "by": "lead",
+   "cycle": "20261031-221133-c1",
+   "what": "stopped: Our lane plan's hand-off to Freerouting is the part that fails, not legalize's same-net rule: on karabas round 0, legalize flags 0 same-net lane overlaps; all 126 shorts are Freerouting wires of OTHER nets on lane copper (68 violations; plus 58 crossings, 54 clearance, 20 hole), and the 36…"
   }
- ]
+ ],
+ "ended": "2026-10-31T22:13:54"
 }
