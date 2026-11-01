@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Judge a variant vs the CHAMPION on each axis, not its parent (E308 lanes 570 mm "kept" vs e299 489; v40 988 mm, 10 opens vs 54)](plan_judge_variant_against_champion_not_parent.md) — 11-01
 - [Sum rows' unconnected_legal before claiming "no opens" (11-01: STATUS said 1 of 15; really 237 on all 15; place-v2 autopsy blind, 0)](plan_check_rows_opens_before_status_claim.md) — 11-01
 - [Long job (>30 min, E308 karabas 3674 s) → launch bead closes at step end; read = own bead blocked on it; filler no-routing bead at P0 (E307)](plan_long_job_split_read_into_own_bead.md) — 10-31
 - [Split a stage's round-0 VIOLATIONS by pair, not its deletions (E305: 36/53 same-net deletions = dangling followers; 126 shorts all FR other-net on lanes)](plan_split_violations_not_deletions.md) — 10-31
