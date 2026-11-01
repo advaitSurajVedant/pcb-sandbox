@@ -23,6 +23,12 @@
    "cycle": "20261031-174928-c1",
    "by": "builder",
    "note": "launched chain job: srambo rollback route then noise re-route"
+  },
+  {
+   "when": "2026-10-31T18:00:05",
+   "cycle": "20261031-175756-c1",
+   "by": "builder",
+   "note": "read rollback run: unc 6, joined 57/63, bundle 0.30"
   }
  ],
  "status": "running",
