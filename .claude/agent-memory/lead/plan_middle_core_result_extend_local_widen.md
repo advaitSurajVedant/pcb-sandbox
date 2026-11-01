@@ -13,3 +13,4 @@ experiment would reset context for no reason.
 **How to apply:** at PLAN, if budget is used and the result is MIDDLE with the target metric up, `exp budget --add 2`
 with the numbers in --why; spec the read file path and require "check it exists" (E298's read.md was claimed in the
 handoff but never written). Related: [[plan-stop-line-unequal-pipelines]], [[plan-join-spec-simplified-check-impl-before-stop]].
+Outcome 10-31 18:37: the widening round went 6->4 (still MIDDLE, line 3) at budget 5/5, already extended once -> stopped with the lesson naming the blockers (joined lanes of the same buses + GND) and opened E299: next escalation (whole bus + blocker nets out, keep-if-better) AND a second board in the same job, so a GO also tests generality.
