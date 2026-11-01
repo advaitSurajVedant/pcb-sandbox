@@ -2,7 +2,7 @@
 joint-search-v9 (ROUTER of router/e292_launch.py = Router v40 flags, seed 0), budget = the board's route share in
 the v9 scorer run (870-2298 s), then label: unconnected_legal (evaluator e14 tiers), autopsy causes, E297 features.
 
-usage: scripts/e311_launch.py [--dry] [--jobs N] [--out DIR] [--budget-s S]
+usage: router/e311_launch.py [--dry] [--jobs N] [--out DIR] [--budget-s S]
   --dry: one layout (k=0) of the smallest board (newer-motor-controllers), alone; prints the wall time.
 Rows -> <out>/rows.jsonl (board, k, variant, flags of the layout, unconnected_legal, route_s, features, classes, shorts,
 drc_errors, status); each routed board kept at <out>/layouts/<board>/<k>/routed.kicad_pcb (autopsy-ready)."""
