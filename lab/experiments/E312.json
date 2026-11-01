@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E303 dropped lanes by a geometric check before any route and could not see the wall Freerouting builds at a net's end; here the drop set comes from Freerouting's own measured pass (blockers per open at stage 02), not from a prediction.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-01T00:36:28",
+   "cycle": "20261101-003213-c1",
+   "by": "builder",
+   "note": "build blame-dropped lane set, karabas launcher, combined job"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
