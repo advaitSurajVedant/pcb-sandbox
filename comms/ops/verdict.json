@@ -1,1 +1,1 @@
-{"cycle": "20261031-155439-c1", "action": "continue", "retry_step": "", "reason": "builder ended at 62/60 with success and a clean handoff (two jobs in one step); claim live, router/ now committed so E292 can launch next step", "human": ""}
+{"cycle": "20261031-182124-c1", "action": "retry", "retry_step": "builder", "reason": "builder waited on its chain job, which exited 0 at 18:25:02, one minute after the builder step; e298-r2 can launch now. Referee job E269 is healthy (8 h like v1).", "human": ""}
