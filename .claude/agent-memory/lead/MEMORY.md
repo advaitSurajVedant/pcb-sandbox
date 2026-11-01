@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Launch line in scripts/ refused + ONE gpu-run job per role (E311 handoff; I wrote "2 jobs ok") → rg gpu-run at PLAN; 2 exps' runs = 1 combined router/ job](plan_launcher_in_scripts_refused_one_job_per_role.md) — 11-01
 - [Autopsy blockers filled only on wires opens (E310 B 02: 16/49; via/free none) → blame-by-blocker spec covers wires only; add open nets (E312)](plan_autopsy_blockers_only_on_wires_opens.md) — 11-01
 - [Learned pick vs same-evaluator baseline + training band (E309: 237 vs v8 251, not vs v5 414; 190/237 on 5 big boards never trained on)](plan_learned_pick_same_evaluator_baseline_and_training_band.md) — 11-01
 - [Judge a variant vs the CHAMPION on each axis, not its parent (E308 lanes 570 mm "kept" vs e299 489; v40 988 mm, 10 opens vs 54)](plan_judge_variant_against_champion_not_parent.md) — 11-01
