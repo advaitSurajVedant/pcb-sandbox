@@ -66,7 +66,8 @@
   "E299",
   "E301",
   "E302",
-  "E303"
+  "E303",
+  "E304"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -664,6 +665,12 @@
    "by": "lead",
    "cycle": "20261031-204953-c1",
    "what": "experiment E303: Lanes that leave room: before laying the fixed bus lanes, drop any lane whose copper walls in a neighbouring pin of another net; one Freerouting pass on srambo"
+  },
+  {
+   "when": "2026-10-31T21:05:01",
+   "by": "lead",
+   "cycle": "20261031-205717-c1",
+   "what": "experiment E304: Sandwiched pins join the ribbon: a net whose pin sits between two lane pins of a bus pin row is laned with its neighbours, so the ribbon never boxes in a pin o…"
   }
  ]
 }
