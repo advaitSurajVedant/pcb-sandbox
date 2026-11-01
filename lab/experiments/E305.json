@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E289/E291 locked the lane copper itself; here legalize deletes Freerouting's own wires of the lane's net laid over the lane, a same-net overlap that should not be a short. Step 1 finds which net the lane pieces carry and replays legalize from the saved snapshot, no new routing",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T22:09:35",
+   "cycle": "20261031-220548-c1",
+   "by": "builder",
+   "note": "INFORMATIONAL, no routing. karabas e299b 02-import, legalize DRC round 0 (449 errors, 126 shorts). Lane pieces carry their REAL net in 02-import (/D1, /A0...). Shorts by pair: FR-FR 0, FR-lane same net 0, FR-lane other net 68 violations (=126 shorts), lane-lane 0. All conflict violations: shorting…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
