@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "Not a fix: past core experiments picked boards (karabas, srambo, P8000) without counting how many of each board's opens are bus wires; this counts it on all 10 unclean boards at once, from scored runs, with no routing.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-01T01:06:50",
+   "cycle": "20261101-010345-c1",
+   "by": "builder",
+   "note": "count bus-wire opens on 10 unclean boards"
+  },
+  {
+   "when": "2026-11-01T01:07:08",
+   "cycle": "20261101-010345-c1",
+   "by": "builder",
+   "note": "Table runs/builder/e314/{table,designer}.json. Bus-wire via+wires opens: Aleste 49 (of 170; via 37, wires 12, +11 free), P8000 8, karabas 3, nunchuk 1, other 6 boards 0. Pick: Aleste (only board >=10). Aleste bus mm kept 13140 of designer 27060 (ours 13235); vias in rows ours 28/673 vs designer 92/…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
