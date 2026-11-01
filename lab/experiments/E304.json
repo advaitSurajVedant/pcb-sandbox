@@ -19,11 +19,11 @@
    "note": "Step 1 no routing: sandwiched-pin table (scripts/e304_sandwich.py) srambo 11 pads, only 1 signal (U1-16, 1-pin net), rest power; karabas 11, 10 signal. /A13 (U1-49,P11-3) NOT listed: P11-3 sits at the row end beside one lane (A14 at P11-4), U1-49 is 7 pins from the nearest lane pin U1-42. Stop rule…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The bundle-row test is the part that fails to explain /A13, not the lane planner: non-lane pins within 1.5 pin pitch of 2 lane pins of one part are 11 pads on srambo (10 power, 1 one-pin signal U1-16) and 11 on karabas; /A13 is not among them: P11-3 is a row-end pin beside one lane (A14 at P11-4) and U1-49 sits 7 pins from the nearest lane pin U1-42. No lane switch or launcher written; 1 of 3 ste…",
  "created": "2026-10-31T21:05:01",
  "by": "lead",
  "cycle": "20261031-205717-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261031-205717-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T21:10:07",
+   "by": "lead",
+   "cycle": "20261031-210816-c1",
+   "what": "stopped: The bundle-row test is the part that fails to explain /A13, not the lane planner: non-lane pins within 1.5 pin pitch of 2 lane pins of one part are 11 pads on srambo (10 power, 1 one-pin signal U1-16) and 11 on karabas; /A13 is not among them: P11-3 is a row-end pin beside one lane (A14 at…"
   }
- ]
+ ],
+ "ended": "2026-10-31T21:10:07"
 }
