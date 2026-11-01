@@ -68,7 +68,8 @@
   "E297",
   "E300",
   "E307",
-  "E309"
+  "E309",
+  "E311"
  ],
  "result": "",
  "owner_note": "",
@@ -672,6 +673,12 @@
    "by": "lead",
    "cycle": "20261101-000504-c1",
    "what": "experiment E309: Why placed boards miss connections: give each of the 237 opens on place-v2 a cause, and check the learned pick's drop (414 to 237) under one evaluator"
+  },
+  {
+   "when": "2026-11-01T00:19:07",
+   "by": "lead",
+   "cycle": "20261101-001731-c1",
+   "what": "experiment E311: Placement labels on the big boards: route 8 diverse layouts each of bobc, newer-motor, 120-channel, TMC261 and ExG, then retrain the opens-rank model with them"
   }
  ]
 }

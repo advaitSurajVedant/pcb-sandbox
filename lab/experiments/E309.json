@@ -25,11 +25,11 @@
    "note": "table.json: v9 237 opens causes free95 via87 wires50 walled50 (autopsy 282); v5 414 free191 via117 wires81 walled54; drop sits on 4 boards (TMC, ExG, bobc, 120ch); same-board e12/e14 recount not done"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The learned placement pick is the part that barely helps on the boards that matter: on the same 15 unclean place-v2 boards under one evaluator (e14) it misses 237 connections against 251 for the wire-length pick (joint-search-v8), -14; the 414->237 drop is v5(e12)->v8(e14), not the model. 190 of the 237 sit on 5 big boards the model never trained on (E292's 8 small boards only): bobc 45 (via 27,…",
  "created": "2026-11-01T00:06:54",
  "by": "lead",
  "cycle": "20261101-000504-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261101-000504-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-01T00:19:07",
+   "by": "lead",
+   "cycle": "20261101-001731-c1",
+   "what": "stopped: The learned placement pick is the part that barely helps on the boards that matter: on the same 15 unclean place-v2 boards under one evaluator (e14) it misses 237 connections against 251 for the wire-length pick (joint-search-v8), -14; the 414->237 drop is v5(e12)->v8(e14), not the model.…"
   }
- ]
+ ],
+ "ended": "2026-11-01T00:19:07"
 }

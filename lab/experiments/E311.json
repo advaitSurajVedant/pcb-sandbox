@@ -1,0 +1,47 @@
+{
+ "id": "E311",
+ "title": "Placement labels on the big boards: route 8 diverse layouts each of bobc, newer-motor, 120-channel, TMC261 and ExG, then retrain the opens-rank model with them",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "On the big boards placement moves opens as much as on the small ones (E292: best layout 3+ fewer on 5 of 8), so labels from 8 layouts per big board let the opens-rank model pick layouts with clearly fewer opens there",
+ "change": "Step 1 (data, long job): with E292's candidate generator (scripts/e292_*.py), make 8 diverse legal layouts (P0 clean) for each of the 5 boards, route each with the place-v2 router and evaluator e14, record unconnected_legal and the autopsy causes per layout; launch through tools/gpu-run, read in the next step. Step 2: headroom table (per board min/max/median opens, v9's pick, wire-length pick, oracle best). Step 3 if headroom: retrain the E297 opens-rank model on E292 rows + these rows, leave-one-board-out, and report its pick per held-out board",
+ "check": "Step 2 stop line: oracle best >= 5 fewer opens than v9's pick on >= 3 of 5 boards, else stop (placement pick has no room on big boards; lesson to D006: change layout generation, not the pick). Step 3 GO: held-out pick sum over the 5 boards <= wire-length pick minus 20 and better than wire-length on >= 3 of 5; then register a version for the Referee on place-v2 (P0 0/35 self-check). Model card filled",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E292/E297 used 8 small boards only; the 5 big boards hold 190 of 237 opens and have no labels",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-01T00:19:07",
+ "by": "lead",
+ "cycle": "20261101-001731-c1",
+ "similar": [
+  {
+   "id": "E297",
+   "score": 0.58
+  },
+  {
+   "id": "E300",
+   "score": 0.33
+  },
+  {
+   "id": "E290",
+   "score": 0.26
+  }
+ ],
+ "tasks": [],
+ "target": "via and free on bobc, TMC261, 120-channel, ExG, newer-motor (placed, place-v2): 190 of joint-search-v9's 237 opens (45/33/40/31/41); the learned pick gains 14 over the wire-length pick (251) because it trained on 8 small boards only",
+ "history": [
+  {
+   "when": "2026-11-01T00:19:07",
+   "by": "lead",
+   "cycle": "20261101-001731-c1",
+   "what": "created"
+  }
+ ]
+}
