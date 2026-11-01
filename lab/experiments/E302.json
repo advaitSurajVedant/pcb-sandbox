@@ -19,11 +19,11 @@
    "note": "srambo transplant of A13,RD4,A14 from lanes-off board: 5 shorts, 16 crossings, 1 unconnected (TDO). After one widening (A15,TCK,TDI,TMS,REN,EMMU_11,RD5): 15 shorts, 17 crossings, still 1 unconnected. STOP. Informational. runs/builder/e302/srambo/info.json"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Copying wires between two Freerouting runs is the part that fails: moving /A13, RD4 and A14 from the clean lanes-off srambo board into the lane board made 5 shorts and 16 crossings and opened /TDO; one widening (7 more nets) made 15 shorts, still 1 open. The two runs route U1's area differently, so one board's wires sit on the other's copper. Root cause stays upstream: /A13 (P11-3, not a lane) is…",
  "created": "2026-10-31T20:46:04",
  "by": "lead",
  "cycle": "20261031-204346-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261031-204346-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T20:51:57",
+   "by": "lead",
+   "cycle": "20261031-204953-c1",
+   "what": "stopped: Copying wires between two Freerouting runs is the part that fails: moving /A13, RD4 and A14 from the clean lanes-off srambo board into the lane board made 5 shorts and 16 crossings and opened /TDO; one widening (7 more nets) made 15 shorts, still 1 open. The two runs route U1's area differ…"
   }
- ]
+ ],
+ "ended": "2026-10-31T20:51:57"
 }

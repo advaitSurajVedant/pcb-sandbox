@@ -1,0 +1,60 @@
+{
+ "id": "E303",
+ "title": "Lanes that leave room: before laying the fixed bus lanes, drop any lane whose copper walls in a neighbouring pin of another net; one Freerouting pass on srambo",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "srambo's last open is made by the lane plan itself: fixed lanes are laid before routing without checking that the pins next to them can still get out. If the planner tests each non-lane signal pad near a lane (a via spot or free side within 1.2 mm, clear of lane copper plus clearance) and leaves out of the fixed set the few lanes that wall one in, a single Freerouting pass routes those nets as it does on the clean lanes-off board, and srambo ends clean while keeping most of its bundle score.",
+ "change": "In the lane planner used by E299 (router/), a check before lanes are fixed: for each signal pad of a net that is not a lane, within 1.2 mm of planned lane copper, test for a via spot or free escape side clear of lane copper + clearance (the test E299/E301 used for /A13). If none, drop the lane(s) whose copper blocks it from the fixed set (Freerouting routes that net whole). Report walled pads and dropped lanes. One Freerouting pass, no rollback rounds, no second pass.",
+ "check": "Step 1 (no routing): walled pads and dropped lanes on srambo and karabas-nano planned lanes; srambo must list /A13's pad; stop if more than 8 of srambo's 63 lanes are dropped (too broad). Step 2: one srambo route (informational): KiCad unconnected (GO 0, stop if 1 or more), 0 shorts, DRC not above 96, bundle score (tools/autopsy.py bundles) above .232 (line: at least .45). If GO, step 3: karabas-nano route vs v40's 10 open, then a version for the Referee.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E298/E299 took lanes out after Freerouting and re-routed with a second pass (the part that fails); E301 searched with lanes fixed (no via spot); E302 copied wires from another run (collide). This decides the lane set before any routing, so there is one Freerouting pass on a lane set that walls no pin.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-31T20:53:56",
+   "cycle": "20261031-204953-c1",
+   "by": "builder",
+   "note": "walled-pad check on planned lanes, launcher"
+  },
+  {
+   "when": "2026-10-31T20:56:02",
+   "cycle": "20261031-204953-c1",
+   "by": "builder",
+   "note": "STEP1 (no routing, informational). Walled-pad check router/fr_keepout/lane_room.py (E303_ROOM=1 in lane_ribbon.prepare), launcher router/e303_launch.py (not run). Table, planned lanes+straight stubs to pad centres: srambo walled 7 pads (U1-50 /A12, U1-51 +3V3, U1-52 /A11, C2-1, C2-2, C3-2, C8-2), l…"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T20:52:10",
+ "by": "lead",
+ "cycle": "20261031-204953-c1",
+ "similar": [
+  {
+   "id": "E302",
+   "score": 0.67
+  },
+  {
+   "id": "E299",
+   "score": 0.63
+  },
+  {
+   "id": "E291",
+   "score": 0.62
+  }
+ ],
+ "tasks": [],
+ "target": "walled and bundles (8.5) on srambo: lane board (E299 job e299b) 1 unconnected, /A13 (pads P11-3, U1-49; not a lane) walled in by fixed lanes A14 (P11-4) and RD4 within 1.2 mm, no via spot; own finisher closed 0 of 1 (E301), wire copy 5 shorts (E302); bundle score .587 vs lanes-off .232; karabas lane board 84 open vs v40 10",
+ "history": [
+  {
+   "when": "2026-10-31T20:52:10",
+   "by": "lead",
+   "cycle": "20261031-204953-c1",
+   "what": "created"
+  }
+ ]
+}

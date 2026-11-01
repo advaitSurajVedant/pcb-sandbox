@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Wire copy between FR runs collides (E302 srambo 5 shorts, widened 15; E301/E298/E299 post-route fail too) → fix the lane set pre-route (E303)](plan_copy_wires_between_runs_collide_fix_plan.md) — 10-31
 - [Lane variant 1 open short, gained finisher never chained (E299 srambo 1; E301 own-finisher v2 on saved board) → rg launcher for champion post-stages first](plan_lane_board_never_finished_chain_finisher.md) — 10-31
 - [Placement version wrote trial copper as output (E297 P0 18/35, pick never judged) → P0 self-check 0/N in spec before register; --bugfix exp budget 2 (E300)](plan_placement_version_p0_selfcheck_before_register.md) — 10-31
 - [2nd board new to pipeline fails upstream of the new round (E299 karabas 84 vs 10 before round 3; srambo 6->1) → stage table first, judge round by own delta](plan_second_board_fails_upstream_of_new_round.md) — 10-31
