@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E216 fixed the old core's trunks before the lane hand-off was fixed (E308: 389 mm of lane copper was missing from Freerouting's input, now 0); E227 showed fixed bundle copper cuts P8000's wire-blocked opens 14 -> 1. This is the first run of the fixed hand-off on P8000, not karabas, with a same-job v40 control.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-01T00:45:40",
+   "cycle": "20261101-004014-c1",
+   "by": "builder",
+   "note": "write P8000 launcher and combined job, dry run"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
