@@ -12,3 +12,6 @@ E292 (10-31): the builder's handoff said the spread job ends ~18:15; wc -l showe
 **How to apply:** `wc -l` the job's rows file (path in the reading script) and compare with the last count; then chain
 the gated main-bet launch into the other bead's step end ("if --status says finished, launch"), see
 [[plan-slot-held-chain-two-jobs]].
+Second case, E298 r2 (10-31 18:30): STATUS said "about 35 minutes"; the launcher (40 lines) is ONE srambo run and
+round 1's run.json had route_s 430.5, so it ends ~18:40. For a single-run job: rg the launcher for loops/arms and
+read the previous run's route_s; put the real ETA in the read bead so the builder reads it in the same step.

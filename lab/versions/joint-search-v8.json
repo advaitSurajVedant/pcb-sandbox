@@ -1,0 +1,65 @@
+{
+ "id": "joint-search-v8",
+ "line": "joint-search",
+ "v": 8,
+ "parent": "joint-search-v5",
+ "experiment": "E297",
+ "summary": "ranks E292's 16 placements with a learned model and routes the top 3, keeping the best legal board",
+ "stages": [
+  {
+   "id": "input",
+   "label": "Board and fixed parts",
+   "kind": "input",
+   "does": "Read the starter board and the fixed-part list."
+  },
+  {
+   "id": "pool",
+   "label": "Placement pool",
+   "kind": "plan",
+   "does": "Run the placer with 16 settings (E292 recipe) in parallel, drop duplicates and illegal ones (P0).",
+   "params": {
+    "settings": 16,
+    "placer_s": 120
+   }
+  },
+  {
+   "id": "rank",
+   "label": "Learned ranking",
+   "kind": "learn",
+   "does": "Score each placement with a pairwise model on placement-only features; keep the top 3.",
+   "params": {
+    "k": 3,
+    "train_boards": 8,
+    "label": "routed opens"
+   }
+  },
+  {
+   "id": "route",
+   "label": "Route the top 3",
+   "kind": "route",
+   "does": "Route the 3 picks at once with the e12 inner router (Router v40 flags), time share from the board budget.",
+   "params": {
+    "router": "e182_both pin 40"
+   }
+  },
+  {
+   "id": "pick",
+   "label": "Keep the best",
+   "kind": "check",
+   "does": "Keep the board with the best (shorts, required joins open, errors)."
+  },
+  {
+   "id": "finish",
+   "label": "Output",
+   "kind": "finish",
+   "does": "Write the best routed board."
+  }
+ ],
+ "commit": "",
+ "registered": "2026-10-31T18:35:33",
+ "mapped": "2026-10-31T18:35:33",
+ "by": "builder",
+ "cycle": "20261031-182619-c1",
+ "backfilled": false,
+ "diff": null
+}

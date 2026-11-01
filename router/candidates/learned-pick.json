@@ -1,0 +1,9 @@
+{
+ "id": "learned-pick",
+ "command": ["uv", "run", "python", "-m", "router.search.learned_pick", "{input}", "{fixed}", "{output}",
+             "--budget-s", "{budget_s}", "--k", "3"],
+ "seeds": [0],
+ "cwd": ".",
+ "deterministic": "placer has no seed; routes of the 3 picks run at once, so load can change which finishes",
+ "note": "joint-search-v8 (pcb-60mr, E297): E292's pool of 16 placer settings, ranked by a pairwise model (router/search/e297_weights.json, 8 boards, label routed opens), the top 3 routed at once with the e12 inner router (e182_both flags), best legal board by (shorts, required joins open, errors). Model rank correlation with opens is near 0 within a board (-0.2..0.21), so top 3, not top 1. Builder informational: toy test tests/test_learned_pick.py; no routed run yet."
+}
