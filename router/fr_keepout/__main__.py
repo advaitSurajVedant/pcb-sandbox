@@ -929,7 +929,13 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
                 # E299 round 3 (default off): buses with a lane still open go out whole with the nets in their corridor
                 try:
                     shutil.copyfile(out, work / "pre_round3.kicad_pcb")
-                    r3 = lane_rollback.run(out, work, whole_bus=True)
+                    sites = None
+                    if os.environ.get("E299_SITE") == "1":  # step 5: lane nets around each open connection's pads go out too
+                        from eval import drc as _drc
+                        rep = _drc.run(out, rules_from=work / "input.kicad_pcb", return_report=True)["report"]
+                        sites = [[[it["pos"]["x"], it["pos"]["y"]] for it in u["items"][:2]]
+                                 for u in rep.get("unconnected_items") or [] if len(u.get("items") or []) >= 2]
+                    r3 = lane_rollback.run(out, work, whole_bus=True, sites=sites)
                     info["round3"] = r3
                     if r3.get("rolled_n") and r3.get("open_n"):
                         info["round3"]["reroute"] = reroute.reroute(

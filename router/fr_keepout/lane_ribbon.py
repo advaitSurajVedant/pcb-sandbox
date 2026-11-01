@@ -25,6 +25,7 @@ KEEP = False  # E289 (--lane-keep): whole lane goes back (no trim); lane wins cl
 GATED = False  # E284: lay lanes only for nets marked in GATE_FILE
 GATE_FILE = ""
 SKIPPED: list = []  # E279 s2: lanes too short for both offsets
+FIXED_WHOLE: list = []  # E299 step 5: nets of lanes exported whole as fixed wire
 TOKS: dict = {}  # lane index -> the DSN token of its real net
 
 
@@ -92,6 +93,15 @@ def apply(text: str, lanes: list) -> str:
         TOKS[str(k)] = tok
         good.append(ln)
     APPLIED[:] = good
+    if os.environ.get("E299_FIXALL") == "1":  # step 5: a lane with no stand-ins goes in whole as fixed wire of its real net,
+        # so Freerouting cannot route through copper that is put back after it (those clashes cost legalize 112 wires)
+        for ln in lanes:
+            tok = toks.get(ln["net"])
+            if ln in good or not tok or len(ln["pts"]) < 2:
+                continue
+            wires += "    (wire (path %s %d  %s)(net %s)(type fix))\n" % (
+                ln["layer"], int(ln["w"] * 1000), "  ".join("%s %s" % (_um(x), _um(-y)) for x, y in ln["pts"]), tok)
+            FIXED_WHOLE.append(ln["net"])
     for ln in good:
         k = ln["k"]
         m = re.search(r'\(net ' + re.escape(toks[ln["net"]]) + r'\s*\(pins ([^)]*)\)', text)
@@ -111,7 +121,6 @@ def apply(text: str, lanes: list) -> str:
     lib, plc = _pads_k(good)
     text = text.replace("  (placement\n", "  (placement\n" + plc, 1)
     text = text.replace("  (library\n", "  (library\n" + lib, 1)
-    import os
     if os.environ.get('E278_NOWIRES'):
         return text
     return staged.with_wiring(text, wires)
