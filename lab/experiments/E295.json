@@ -29,6 +29,18 @@
    "cycle": "20261031-164138-c1",
    "by": "builder",
    "note": "step2 result: toy: FR avoids fix+protect wires and joins at own wire's free end (4/4). 16 of 17 present-but-unconnected lanes are crossed by no other-net wire in any pass, so crossing is not the cause. Cap offset (E295_CAP) + test pass; srambo run NOT run (bg runs blocked, gpu slot held); router/e2…"
+  },
+  {
+   "when": "2026-10-31T16:56:17",
+   "cycle": "20261031-165246-c1",
+   "by": "builder",
+   "note": "step3: split where kept lanes lose far leg (no routing)"
+  },
+  {
+   "when": "2026-10-31T17:00:05",
+   "cycle": "20261031-165246-c1",
+   "by": "builder",
+   "note": "step3 done: legalize drops halves of 15/17 open lanes (clash with other lanes copper in the a..c gap); E295_TIGHT flag + test; cap 63/63; launcher sets CAP+TIGHT, not launched"
   }
  ],
  "status": "running",
