@@ -14,4 +14,6 @@ Recurred E283 + E284 (10-31): a "start"/"started" note on the FIRST step of a ne
 
 **How to apply:** put "LOG ONCE ... at the END" as the FIRST line of the bead description (tail placement failed); also every bead spec ends with "Log once at the end: lab.py exp step E<n> --note '<numbers>' (not exp note)". At PLAN, if steps counted > handoffs written, check for a double log before judging budget. See [[plan-offline-go-followon-prelink-referee]].
 
+E299 (10-31 20:26): brief showed 6/6 after 4 builder steps (start + result note in cycles 201339 and 201909). Fixed with `exp budget --add 2 --why` as bookkeeping, the reason naming both counts. At PLAN count distinct cycles in the steps list, not notes.
+
 Waiting case (E284 s5, 10-31 11:44): the builder logged "read full-board run" while the job still ran (no read) and burned the last step; my bead said "if it still runs, leave untouched" but sat mid-description. → For a read bead gated on a job, line 1: "If <job> still runs: log NO step on E<n>; do <other bead> first." Extend once (+1 read, +1 GO follow-up).
