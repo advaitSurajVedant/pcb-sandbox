@@ -67,11 +67,11 @@
    "note": "INFORMATIONAL. karabas (e299 run), 53 overlaps of FR wires deleted by legalize vs lane: same-net 36 (a fixed-in-dsn 29, b trimmed 7), other-net 17 (a 4, b 13). Only 4 other-net overlaps hit wires that were fixed in the dsn: /SPECIAL over /MAGIC F.Cu -0.19mm; /KB7 over /KB5 B.Cu -0.19; /AY_OUT_R ove…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The legalize step after Freerouting is the part that fails on karabas, before the rollback can act: with lanes fixed, karabas ends 98 unconnected vs v40 10 (legalize deletes 204, 126 shorts in round 0; dangling clean 100 more). Of 53 Freerouting wires deleted next to a lane, 36 are the lane's own net (29 on lane parts fixed in the dsn), 17 another net (4 fixed, 13 on trimmed parts Freerouting nev…",
  "created": "2026-10-31T18:38:37",
  "by": "lead",
  "cycle": "20261031-183658-c1",
@@ -109,6 +109,13 @@
    "by": "lead",
    "cycle": "20261031-202655-c1",
    "what": "budget +2: Bookkeeping, not new work: 6 step notes = 4 builder steps (cycles 201339 and 201909 each logged a start note and a result). Of the +2 given at 20:20 (read, then one run of the fix on both boards), the read is done (karabas legalize 211 = lane 1, FR wire near a lane 112, other 98; srambo…"
+  },
+  {
+   "when": "2026-10-31T22:07:01",
+   "by": "lead",
+   "cycle": "20261031-220548-c1",
+   "what": "stopped: The legalize step after Freerouting is the part that fails on karabas, before the rollback can act: with lanes fixed, karabas ends 98 unconnected vs v40 10 (legalize deletes 204, 126 shorts in round 0; dangling clean 100 more). Of 53 Freerouting wires deleted next to a lane, 36 are the lan…"
   }
- ]
+ ],
+ "ended": "2026-10-31T22:07:01"
 }
