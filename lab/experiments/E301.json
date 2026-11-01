@@ -1,0 +1,60 @@
+{
+ "id": "E301",
+ "title": "Lanes then our finisher, keep the better board: pass the lane board through own-finisher v2's rounds, then per board keep lanes or lanes-off",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "srambo's lane board misses one connection (/A13 needs a via next to lanes RD4 and A14) and has never been through our own finisher rounds (E269: closed 17 of 128 opens on v40 boards, many via). If the finisher closes it, srambo is the first board clean with the lanes and a bundle score far above lanes-off (.587 vs .232), and a per-board pick of the better legal board can go to the Referee.",
+ "change": "router/: run own-finisher v2's rounds (E269, unchanged) after the lane route; a pick that routes each board with lanes (gated arm, E284 gate file; boards without one skip it) and without, finishes both, keeps the one with fewer unconnected, then fewer DRC errors, then the higher bundle score. Freerouting settings unchanged.",
+ "check": "Step 1 (informational, no new route): own-finisher v2 rounds on runs/builder/e299b/srambo/routed.kicad_pcb; stop if srambo still has 1 or more unconnected or gains DRC errors. Step 2: register the pick version; GO = Referee on dev-v2-rs2: clean boards not below 46, opens not above 111 (own-finisher v2), bundle score above own-finisher v2's, 0 boards lost.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E294/E298/E299 changed the lane route itself; this keeps the lane route as it is and adds the finisher that already gained on v40 (E269) plus a per-board pick, so a lane board counts only where it ends legal.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-31T20:41:54",
+   "cycle": "20261031-203835-c1",
+   "by": "builder",
+   "note": "run own-finisher v2 rounds on srambo lane board"
+  },
+  {
+   "when": "2026-10-31T20:42:27",
+   "cycle": "20261031-203835-c1",
+   "by": "builder",
+   "note": "STOP (informational): finisher rounds 1-4 on srambo lane board: opens 1 -> 1, DRC new 0, kept [0,0,0,0], r3 alone-lay found 0 paths for /A13 at 0.254 width on grids 0.056/0.114. Part that failed: all rounds, no path/via spot fits between lanes RD4 and A14, so lanes fixed in place block it. Bundle s…"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T20:40:11",
+ "by": "lead",
+ "cycle": "20261031-203835-c1",
+ "similar": [
+  {
+   "id": "E299",
+   "score": 0.51
+  },
+  {
+   "id": "E294",
+   "score": 0.5
+  },
+  {
+   "id": "E291",
+   "score": 0.49
+  }
+ ],
+ "tasks": [],
+ "target": "wires and bundles (8.5) on srambo, karabas-nano: srambo lane board (E299 job e299b) 1 unconnected (/A13, via class, pads U1-49/P11-3 next to lanes RD4/A14), DRC 96, lanes joined 59 of 63, bundle .587 at E299 step 3 vs lanes-off .232 with 0 unconnected; karabas lanes 84 unconnected vs 10 lanes-off; no lane board has been through our finisher rounds",
+ "history": [
+  {
+   "when": "2026-10-31T20:40:11",
+   "by": "lead",
+   "cycle": "20261031-203835-c1",
+   "what": "created"
+  }
+ ]
+}

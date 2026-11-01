@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Lane variant 1 open short, gained finisher never chained (E299 srambo 1; E301 own-finisher v2 on saved board) → rg launcher for champion post-stages first](plan_lane_board_never_finished_chain_finisher.md) — 10-31
 - [Placement version wrote trial copper as output (E297 P0 18/35, pick never judged) → P0 self-check 0/N in spec before register; --bugfix exp budget 2 (E300)](plan_placement_version_p0_selfcheck_before_register.md) — 10-31
 - [2nd board new to pipeline fails upstream of the new round (E299 karabas 84 vs 10 before round 3; srambo 6->1) → stage table first, judge round by own delta](plan_second_board_fails_upstream_of_new_round.md) — 10-31
 - [Middle core result with metric up (E298 srambo unc 27→6, bundle .30>.232) → extend +2 with local widening, same lines; ls builder-claimed files](plan_middle_core_result_extend_local_widen.md) — 10-31
