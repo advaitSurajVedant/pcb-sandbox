@@ -43,13 +43,13 @@
    "note": "built joint-search-v8: pool, learned rank, route top 3 (router/search/learned_pick.py, toy test passes), registered with card"
   }
  ],
- "status": "scoring",
+ "status": "done",
  "versions": [
   "joint-search-v8"
  ],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "broken",
+ "result": "Clean 2/35 vs joint-search-v5 19/35 (same suite, pin40). P0 fails 18/35 vs 0: 17 boards add tracks/vias to the placed board, 1 changes a zone; T1 above 0 on 1 board; mean T2 .4437. The model's pick is not judged: output illegal. Autopsy found no opens (nothing routed to diagnose).",
+ "lesson": "learned_pick writes its routed trial boards (copper) as the placed output; P0 fails 18/35. Fix: emit the placement with input tracks and zones intact, then re-score.",
  "created": "2026-10-31T17:09:08",
  "by": "lead",
  "cycle": "20261031-170712-c1",
@@ -93,6 +93,12 @@
    "by": "builder",
    "cycle": "20261031-182619-c1",
    "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
+  },
+  {
+   "when": "2026-10-31T20:18:27",
+   "by": "referee",
+   "cycle": "20261031-201339-c1",
+   "what": "verdict broken: Clean 2/35 vs joint-search-v5 19/35 (same suite, pin40). P0 fails 18/35 vs 0: 17 boards add tracks/vias to the placed board, 1 changes a zone; T1 above 0 on 1 board; mean T2 .4437. The model's pick is not judged: output illegal. Autopsy found no opens (nothing routed to diagnose)."
   }
  ],
  "card": {
@@ -106,5 +112,19 @@
   "baseline": 50.0,
   "train": 17.5,
   "heldout": 17.5
+ },
+ "ended": "2026-10-31T20:18:27",
+ "diagnosis": {
+  "run": "joint-search-v8-place-v2-rs2-e14-pin40-r1",
+  "suite": "place-v2-rs2",
+  "totals": {
+   "free": 0,
+   "via": 0,
+   "wires": 0,
+   "walled": 0
+  },
+  "opens": 0,
+  "unclean": 0,
+  "boards": {}
  }
 }
