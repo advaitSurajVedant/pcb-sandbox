@@ -19,11 +19,11 @@
    "note": "build blame-dropped lane set, karabas launcher, combined job"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The lane set itself is the part that fails on karabas: right after Freerouting 32 of 38 lane nets are in the way or left open (22 block 50 opens in all, 23 lane nets are open themselves: 13 both, 10 only open), so only 6 lanes (97 of 483 mm) block nothing; stop line (< 8 kept) hit, no run. With E227 (even the designer's own bundle copper fixed fails on karabas at layer changes) karabas is the wro…",
  "created": "2026-11-01T00:24:48",
  "by": "lead",
  "cycle": "20261101-002332-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261101-002332-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-01T00:43:03",
+   "by": "lead",
+   "cycle": "20261101-004014-c1",
+   "what": "stopped: The lane set itself is the part that fails on karabas: right after Freerouting 32 of 38 lane nets are in the way or left open (22 block 50 opens in all, 23 lane nets are open themselves: 13 both, 10 only open), so only 6 lanes (97 of 483 mm) block nothing; stop line (< 8 kept) hit, no run.…"
   }
- ]
+ ],
+ "ended": "2026-11-01T00:43:03"
 }
