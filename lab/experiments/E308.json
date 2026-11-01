@@ -31,11 +31,11 @@
    "note": "table runs/builder/e308/table.json (informational). karabas A/B: unconnected 63/54 (e299b 82, v40 10, target 20: miss); round-0 clashes 19/25 (was 68, target 7: miss); ungated missing mm 0 (gated 84.8 on 19 nets, e306 389); bundle mm 585/570 (e299b 489: kept). First jump: stage 04 (A 81->139, B 63-…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The hand-off fix worked (board copper missing from Freerouting's input 389 -> 0 mm; round-0 clashes 68 -> 19/25) but the lane plan itself is the part that fails on karabas: right after Freerouting (stage 02) 64/49 connections are open, legalize adds 17/18, and the run ends at 63/54 against Router v40's 10; it also keeps less bus length side by side than v40 (570-585 mm vs 988 mm, vias in rows 47-…",
  "created": "2026-10-31T22:19:14",
  "by": "lead",
  "cycle": "20261031-221804-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261031-221804-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-01T00:11:59",
+   "by": "lead",
+   "cycle": "20261101-001050-c1",
+   "what": "stopped: The hand-off fix worked (board copper missing from Freerouting's input 389 -> 0 mm; round-0 clashes 68 -> 19/25) but the lane plan itself is the part that fails on karabas: right after Freerouting (stage 02) 64/49 connections are open, legalize adds 17/18, and the run ends at 63/54 against…"
   }
- ]
+ ],
+ "ended": "2026-11-01T00:11:59"
 }

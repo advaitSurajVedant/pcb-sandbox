@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-01T00:14:28",
+   "cycle": "20261101-001050-c1",
+   "by": "builder",
+   "note": "cause for opens on placed boards v9 vs v5; evaluator share"
+  },
+  {
+   "when": "2026-11-01T00:15:51",
+   "cycle": "20261101-001050-c1",
+   "by": "builder",
+   "note": "table.json: v9 237 opens causes free95 via87 wires50 walled50 (autopsy 282); v5 414 free191 via117 wires81 walled54; drop sits on 4 boards (TMC, ExG, bobc, 120ch); same-board e12/e14 recount not done"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
