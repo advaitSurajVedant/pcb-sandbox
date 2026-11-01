@@ -17,6 +17,12 @@
    "cycle": "20261031-155439-c1",
    "by": "builder",
    "note": "Built router/e292_launch.py (16 placements x 8 boards, v40 route, proxies + autopsy labels); dry run LiPoSensor x2 fills every field; launch next step"
+  },
+  {
+   "when": "2026-10-31T17:05:47",
+   "cycle": "20261031-170129-c1",
+   "by": "builder",
+   "note": "101/128 rows: room met on 5/8 boards; median Spearman hpwl -0.41, rudy -0.26, peak -0.22 (<0.6) -> room to learn"
   }
  ],
  "status": "running",
