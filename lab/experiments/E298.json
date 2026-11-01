@@ -17,6 +17,12 @@
    "cycle": "20261031-173308-c1",
    "by": "builder",
    "note": "step 1: build per-lane rollback stage in e295_launch"
+  },
+  {
+   "when": "2026-10-31T17:52:08",
+   "cycle": "20261031-174928-c1",
+   "by": "builder",
+   "note": "launched chain job: srambo rollback route then noise re-route"
   }
  ],
  "status": "running",
