@@ -51,7 +51,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [Total kept-mm stop line hid changed bundles at 0.0 (E258 s1; pad-less nets dropped on save; fixed 284→409 of 422) → per-bundle split before stop](plan_stop_line_check_per_bundle_on_changed_bundles.md) — 10-31
 - [Copies into finished board fit 0 bundles even whole-group stripped (E257 s5 1319→1319) → reserve room during FR route: wide stand-in net (E258)](plan_copies_into_finished_board_reserve_room_during_route.md) — 10-31
 - [Join NO-GO (E257 s3 46/65 hops walled) but script stripped 1 follower at a time, siblings kept old copper → +2: blocker count, whole-bundle strip](plan_join_fail_check_siblings_stripped.md) — 10-31
-- [Long arms one job/role; launcher must be router/ + committed (E253; E284 s3 lost: my spec said scripts/) → spec router/<exp>_launch.py](plan_multi_arm_long_runs_one_job_launcher.md) — 10-31
+- [Build step can NEVER launch (commit at step end; 4x: E253, E292, E297 chain, E298 r2) → launch = first call of next step, no exp step; launcher router/ + committed](plan_multi_arm_long_runs_one_job_launcher.md) — 10-31
 - [Pre-laid bundles lost 7x, even FR-routed wide stand-ins (E261 1441→1012 mm, 4/36 split); E253 legal wires lost → post-route 1 bus + rollback (E264)](plan_prelaid_lost_fifth_time_bundle_after_route.md) — 10-31
 - [Older entries (32, moved 2026-10-31, E2xx ≤ E224 and 10-29 lessons)](index_older_2026-10-31.md) — rg there first
 - [Older entries (28, moved 2026-10-30, from 'PLAN: directive's p1 side exps ran 0 ste' on)](index_older_2026-10-30.md) — rg there first
