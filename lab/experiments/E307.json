@@ -19,11 +19,11 @@
    "note": "table: v9 15 unclean: 0 placement kinds (courtyard/pad 0); 14 have T2<1 (open/illegal conns), 3 have DRC (route-caused); hypothesis refuted"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Placement does not cause the rule failures: 0 courtyard or pad kinds on all 15 unclean boards. The failing part is routing completion: all 15 have legal opens (v9 237 total: bobc 45, newer-motor 41, 120-channel 40, TMC261 33, ExG 31; v5 e12 414 on 16, e10 329, e11 397). STATUS's '1 of 15 misses a connection' was wrong. The place-v2 autopsy classed 0 of the 237 (summary empty), so their cause is u…",
  "created": "2026-10-31T22:14:16",
  "by": "lead",
  "cycle": "20261031-221133-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261031-221133-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-01T00:06:43",
+   "by": "lead",
+   "cycle": "20261101-000504-c1",
+   "what": "stopped: Placement does not cause the rule failures: 0 courtyard or pad kinds on all 15 unclean boards. The failing part is routing completion: all 15 have legal opens (v9 237 total: bobc 45, newer-motor 41, 120-channel 40, TMC261 33, ExG 31; v5 e12 414 on 16, e10 329, e11 397). STATUS's '1 of 15 m…"
   }
- ]
+ ],
+ "ended": "2026-11-01T00:06:43"
 }

@@ -1,0 +1,47 @@
+{
+ "id": "E309",
+ "title": "Why placed boards miss connections: give each of the 237 opens on place-v2 a cause, and check the learned pick's drop (414 to 237) under one evaluator",
+ "directive": "D006",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Most opens on placed boards are via or wires opens around the few dense parts (as on dev-v2), and the learned pick's drop to 237 is partly the evaluator change e12->e14, so the next learning model should predict opens per layout (partial score), not clean or not",
+ "change": "No routing. 1) Find why tools/autopsy.py summary for joint-search-v9-place-v2-rs2-e14-pin40-r1 lists 0 opens (rows.jsonl unconnected_legal sums to 237): run it on one board (FlashProgrammer, 14 opens) and read what it skips; if the tool needs a change, write an RFC (tools/ is the owner's). 2) Cause table per board for v9 and v5 e12 (free/via/wires/walled), by the autopsy if it runs, else by KiCad unconnected pairs and their pads. 3) Per board opens v9 vs v5 e12 vs v8 e14: which boards move, and whether e14 counts opens differently from e12 (same routed board, both evaluators' counts, on 2 boards)",
+ "check": "Table runs/builder/e309/table.json: causes of the 237 (and 414) opens by board; share of the v5->v9 drop that is evaluator vs layout. Decides the learning bet: one cause holds >= half the opens -> the next learning exp predicts opens per layout from the layout (labels = unconnected_legal per tried layout, baseline = wire-length pick, check on held-out boards); else measure opens per layout first",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-01T00:06:54",
+ "by": "lead",
+ "cycle": "20261101-000504-c1",
+ "similar": [
+  {
+   "id": "E307",
+   "score": 0.44
+  },
+  {
+   "id": "E292",
+   "score": 0.27
+  },
+  {
+   "id": "E072",
+   "score": 0.24
+  }
+ ],
+ "tasks": [],
+ "target": "opens on place-v2 (placed boards): joint-search-v9 237 legal opens on 15 boards (bobc 45, newer-motor 41, 120-channel 40, TMC261 33, ExG 31); joint-search-v5 414 at e12 (329 e10, 397 e11); the place-v2 autopsy classes 0 of them",
+ "history": [
+  {
+   "when": "2026-11-01T00:06:54",
+   "by": "lead",
+   "cycle": "20261101-000504-c1",
+   "what": "created"
+  }
+ ]
+}
