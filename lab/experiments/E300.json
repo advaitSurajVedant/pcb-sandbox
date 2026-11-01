@@ -19,13 +19,13 @@
    "note": "make learned_pick write only placement; check copper unchanged on 35 boards"
   }
  ],
- "status": "scoring",
+ "status": "done",
  "versions": [
   "joint-search-v9"
  ],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "inconclusive",
+ "result": "P0 fails 0/35 (E297: 18). Clean 20 vs joint-search-v5 19 (one run); gained bypass_crossmix, iCE40-IO_Rev_A, kitspace_Driverino-Shield; lost WeatherSpot, fan_controller; GO needs no board lost, so not a gain. T1>0 on 1 board, mean T2 .9611. Autopsy shows no opens on the place suite (target cause not measurable).",
+ "lesson": "Output fix worked (P0 0/35) but the learned pick is the part that does not beat the wire-length pick: +1 clean board, 3 gained / 2 lost, within noise",
  "created": "2026-10-31T20:20:30",
  "by": "lead",
  "cycle": "20261031-201909-c1",
@@ -63,6 +63,18 @@
    "by": "builder",
    "cycle": "20261031-203202-c1",
    "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
+  },
+  {
+   "when": "2026-10-31T22:10:46",
+   "by": "referee",
+   "cycle": "20261031-220548-c1",
+   "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
+  },
+  {
+   "when": "2026-10-31T22:10:52",
+   "by": "referee",
+   "cycle": "20261031-220548-c1",
+   "what": "verdict inconclusive: P0 fails 0/35 (E297: 18). Clean 20 vs joint-search-v5 19 (one run); gained bypass_crossmix, iCE40-IO_Rev_A, kitspace_Driverino-Shield; lost WeatherSpot, fan_controller; GO needs no board lost, so not a gain. T1>0 on 1 board, mean T2 .9611. Autopsy shows no opens on the place s…"
   }
  ],
  "card": {
@@ -71,10 +83,24 @@
   "label": "routed open connections of each placement (E292: 128 routes, 8 boards)",
   "data": "E292 rows on 8 boards; train all 8 for the version, held-out leave-one-board-out; 48 re-routes for noise",
   "metric": "summed routed opens of the pick over 8 boards",
-  "baseline_name": "shortest-wire pick",
-  "why_failed": "only 8 boards; within-board rank correlation with opens near 0; worse than wire length on 2 boards; pick never scored on place-v2 because v8 output carried copper",
-  "baseline": 50.0,
-  "train": 17.5,
-  "heldout": 17.5
+  "baseline_name": "wire-length pick (joint-search-v5)",
+  "why_failed": "gained 3 boards, lost 2; no clear gain over wire-length pick",
+  "baseline": 19.0,
+  "train": 0.0,
+  "heldout": 20.0
+ },
+ "ended": "2026-10-31T22:10:52",
+ "diagnosis": {
+  "run": "joint-search-v9-place-v2-rs2-e14-pin40-r1",
+  "suite": "place-v2-rs2",
+  "totals": {
+   "free": 0,
+   "via": 0,
+   "wires": 0,
+   "walled": 0
+  },
+  "opens": 0,
+  "unclean": 0,
+  "boards": {}
  }
 }

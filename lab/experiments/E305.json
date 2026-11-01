@@ -1,0 +1,54 @@
+{
+ "id": "E305",
+ "title": "Lane net kept through legalize: find why legalize deletes Freerouting's wires of a lane's own net laid on that lane, fix it, replay on karabas",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "On karabas the lane board ends 98 unconnected vs 10 plain because legalize treats a net's own wire on its lane as bad (36 of 53 deletions next to a lane are the same net); if the lane copper carries the right net and same-net overlap is kept, most of the 98 come back",
+ "change": "Step 1, no routing: on the saved e299b karabas snapshot before legalize, list the 126 round-0 shorts by pair (FR-FR, FR-lane same net, FR-lane other net, lane-lane) and the net KiCad gives each lane piece; fix the cause (lane net code, or legalize's same-net rule) and replay legalize + dangling clean from that snapshot. Step 2 if the replay passes: one full karabas + srambo run with the fix",
+ "check": "Replay: KiCad unconnected on karabas after legalize+dangling with the fix, vs 98 now and v40's 10. Stop if it stays above 50. GO for a version: full run karabas <= 10 and srambo 0 unconnected, 0 shorts, bundle score on both above lanes-off",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E289/E291 locked the lane copper itself; here legalize deletes Freerouting's own wires of the lane's net laid over the lane, a same-net overlap that should not be a short. Step 1 finds which net the lane pieces carry and replays legalize from the saved snapshot, no new routing",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-31T22:09:35",
+   "cycle": "20261031-220548-c1",
+   "by": "builder",
+   "note": "INFORMATIONAL, no routing. karabas e299b 02-import, legalize DRC round 0 (449 errors, 126 shorts). Lane pieces carry their REAL net in 02-import (/D1, /A0...). Shorts by pair: FR-FR 0, FR-lane same net 0, FR-lane other net 68 violations (=126 shorts), lane-lane 0. All conflict violations: shorting…"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T22:07:27",
+ "by": "lead",
+ "cycle": "20261031-220548-c1",
+ "similar": [
+  {
+   "id": "E291",
+   "score": 0.64
+  },
+  {
+   "id": "E294",
+   "score": 0.62
+  },
+  {
+   "id": "E303",
+   "score": 0.6
+  }
+ ],
+ "tasks": [],
+ "target": "wires and bundles (8.5) on karabas-nano: lanes on 98 unconnected vs v40 10; legalize deletes 204 (126 shorts round 0), 53 are Freerouting wires on a lane, 36 of them the lane's own net (29 on dsn-fixed lane parts)",
+ "history": [
+  {
+   "when": "2026-10-31T22:07:27",
+   "by": "lead",
+   "cycle": "20261031-220548-c1",
+   "what": "created"
+  }
+ ]
+}
