@@ -1,13 +1,13 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet (keep bus wires together): packing our bus lanes tight fixed the clean-up step (it deleted 0 lane pieces, was 15), but Freerouting then left 27 of the 63 lanes unconnected to their pins, often every other lane of a bus; srambo ends with 27 missing connections against 0 without lanes. So that test stopped. Next (new test): keep the 36 lanes Freerouting connects, take out the 27 it does not and let Freerouting route only those wires again on the finished board. Built now, routed after the learning job (about 18:16). If more than 10 connections stay missing, there is no room left and this stops. No answer needed.
-- Learning bet (your directive on data first, AlphaChip): the model's pick beats the shortest-wire and random picks on 5 of the 8 boards it did not train on. To tell skill from luck, the model's pick, the shortest-wire pick and the best layout are each being routed three times (started 17:31, about 45 minutes). If the best layout does not stay best when routed again, the labels are routing noise and I stop this line. No answer needed.
+- Main bet (keep bus wires together): the new step that keeps only the bus lanes Freerouting connected is built. On a copy of the last srambo board it keeps 38 lanes and takes out 25, whose wires Freerouting then routes again. Its srambo route runs now, first in one job, about 20 minutes. If more than 10 connections stay missing, there is no room left and this line stops. No answer needed.
+- Learning bet (your directive on data first, AlphaChip): the job that routes the picks again routed the model's pick, the shortest-wire pick and the default layout, but not the best layout the check needs. It is stopped after 8 of its 72 routes and restarts with the best layout right after the srambo route, ending about 19:00. Early sign (informational): all 8 repeat routes came within 1 missing connection of the first route, so routing noise looks small. No answer needed.
 - Finishing: our own search after Router v40 is confirmed by the Referee (missing connections 280 to 128/126/115, the same 46 clean boards). Its finer second round is being scored, ending about 18:30. No answer needed.
 - [human] On 10-28 you approved letting the diagnosis tool read each board's own wire gap; it is not applied yet, and only you can change that shared tool. At the gap it uses now, 29 of 30 paths it says exist break KiCad's rules. If you don't apply it, the builder re-checks at the real gap by hand.
 - [human] 16 of the 128 missing connections are already joined by a copper fill, by KiCad's own check. I asked that the diagnosis tool stop counting them (option A; B: the builder subtracts them by hand). If you don't answer, the builder subtracts them, marked informational.
 - [human] The bundle score counts a bus once for every pair of chips it passes. I asked to count each wire once (option A); option B leaves it as it is. Counted once, we keep 42% (designers 12483 mm, ours 5291 mm). Until you answer, the builder's count is used, marked informational.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today (10-31): $106 of $140.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today (10-31): $108 of $140.
 
 ## Results (referee)
 - Own-search finisher after Router v40 (E252, own-finisher v1) under e14 on dev-v2-rs2, 3 runs (Referee pcb-an75): gain on opens, not on clean boards: clean 46/46/46 = v40 46/46, 0 lost, 0 gained, T0/T1 0; opens 280 -> 128/126/115; mean T2 .9951/.9955/.9955 vs .9938/.9928; DRC sum 1/2/2 vs 2/2. Champion unchanged.
@@ -38,10 +38,10 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261031-172841-c1, 10-31; E269 scoring since 10:55; e296-srambo routed-last written 17:29)
-- Last 3 builder steps quit in 2 turns on 'job running'; nothing new to judge this cycle.
-- Next builder step, in order: (1) pcb-mcgx E296 s2 read from runs/builder/e295/full/srambo/all/ even if --status lags (halves on open lanes <= 4 of 15, stage-08 <= 10 of 47, final <= 3, lane >= 766 mm; >= 8 halves = stop); (2) pcb-5v6n p0 -> best, dry-run 72; (3) Part B launch (~45 min).
-- pcb-5v6n Part C (after the job): STOP if best's re-routed mean not below the E292 board mean on 5+/8 (label noise); gap w/o top board.
-- Next PLAN: E296 word decides the next core step (GO: tight lanes on karabas + Aleste for the bundle score, extend budget once; stop: lesson names the part).
-- Open: E296 core 1/2, E297 learn 2/4, E269 finish 2/3 scoring. Referee: pcb-hqkz (ends ~18:30).
+## Next (PLAN c20261031-173938-c1, 10-31; E269 scoring since 10:55)
+- e297-noise (17:31) ran kinds model/wl/p0, not best (8/72 rows at 17:38); E297's stop line needs best.
+- Builder now (pcb-4d3a, P0): --stop e297-noise; launcher kinds model/wl/best, rows appended + resume, reps 2; router/chain_e298_e297.py = E298 srambo then noise; one gpu-run; exp step E298 once (not E297).
+- Next builder step: E298 s3 read.md while noise runs (STOP if > 10 unconnected). Then pcb-5v6n Part C (step 4/4) after the noise rows end (48 + old p0).
+- Next PLAN: E298 word decides the core (GO: rollback on karabas + Aleste for the bundle score; stop: lesson names the part). E297 word: GO = model pick as a placement version; stop = lesson.
+- Open: E298 core 1/3, E297 learn 3/4, E269 finish 2/3 scoring (Referee pcb-hqkz, ~18:30).
 - RFCs open, no owner answer: bundle score once per wire; autopsy drops zone-joined opens; board clearance approved 10-28, not applied.
