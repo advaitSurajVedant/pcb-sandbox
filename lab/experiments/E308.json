@@ -1,0 +1,47 @@
+{
+ "id": "E308",
+ "title": "Freerouting sees every lane: before export, each piece of lane copper on the board is a fix wire in board.dsn or is taken off the board",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Freerouting avoids lane copper it is given (E306: 0 crossings on the 5 present). If the board and board.dsn hold the same copper, the 63 clashes on missing copper go, legalize stops deleting, and karabas's lanes run gets near v40's 10 unconnected while keeping more bus length side by side.",
+ "change": "1) No routing: find which stage lays the 18 missing nets' copper and why the export skips it (E295 cap/TIGHT drop, or a bundle group not in lanes.json); add an export check: board copper per net vs dsn fix wires, mm missing. 2) Option A: write every lane piece as a fix wire; option B: take every piece the export does not write off the board before Freerouting. Replay karabas (and srambo as control) from the snapshot before export, PCB_STAGES=1.",
+ "check": "Builder numbers, informational, then Referee: mm of board copper missing from board.dsn 389 -> 0; round-0 legalize Freerouting-on-lane clashes 68 -> <= 7; karabas KiCad unconnected 98 -> <= 20 (v40 10); karabas bundle kept mm not below the lanes run; srambo unconnected not worse than its last lanes run. Stop line: missing mm 0 and clashes still >= 34 -> the hand-off is not the cause, stop.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E295 put the 24 capped lanes in the dsn; E306 shows 18 other lane nets (12 not in lanes.json) stay on the board unexported. This writes or strips ALL board copper, checked in mm per net, not just lanes.json.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T22:19:14",
+ "by": "lead",
+ "cycle": "20261031-221804-c1",
+ "similar": [
+  {
+   "id": "E305",
+   "score": 0.48
+  },
+  {
+   "id": "E302",
+   "score": 0.45
+  },
+  {
+   "id": "E295",
+   "score": 0.43
+  }
+ ],
+ "tasks": [],
+ "target": "wires and bundles (8.5) on karabas-nano: lanes run 98 unconnected vs v40 10; 63 of 68 Freerouting-on-lane clashes sit on 389 mm of lane copper (18 nets, SD bus 308 mm) missing from board.dsn; 5 on copper in the dsn = 0 raw crossings",
+ "history": [
+  {
+   "when": "2026-10-31T22:19:14",
+   "by": "lead",
+   "cycle": "20261031-221804-c1",
+   "what": "created"
+  }
+ ]
+}

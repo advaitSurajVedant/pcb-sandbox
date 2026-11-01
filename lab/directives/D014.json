@@ -69,7 +69,8 @@
   "E303",
   "E304",
   "E305",
-  "E306"
+  "E306",
+  "E308"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -685,6 +686,12 @@
    "by": "lead",
    "cycle": "20261031-221133-c1",
    "what": "experiment E306: Where Freerouting lays other nets on our lanes: split karabas's 68 lane clashes by whether that lane copper was in Freerouting's input"
+  },
+  {
+   "when": "2026-10-31T22:19:14",
+   "by": "lead",
+   "cycle": "20261031-221804-c1",
+   "what": "experiment E308: Freerouting sees every lane: before export, each piece of lane copper on the board is a fix wire in board.dsn or is taken off the board"
   }
  ]
 }

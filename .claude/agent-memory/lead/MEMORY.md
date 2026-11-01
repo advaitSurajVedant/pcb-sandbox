@@ -40,7 +40,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [exp step counts a step: start note burned E275/E278/E283/E284/E286; E284 s5 logged while job ran → check steps at PLAN, exp budget --add 1; RFC step-per-cycle](plan_exp_step_note_burns_budget.md) — 10-31
 - [Weave = same-part neighbour bundles (E277 J5-RN5/RN4 305/601 mm), 3 mm at crossings → under-pass stopped at Part A; E278 laned ribbon](plan_weave_is_same_part_neighbours_not_crossings.md) — 10-31
 - [Stand-in start works (E276 66/66) but straight ribbons laid 6/33, pads block → search fixed copper around pads; E277 under-pass](plan_straight_ribbon_blocked_by_pads_standin_works.md) — 10-31
-- [FR ignores fixed copper: own net starts at pad (E274); FR crosses fixed lanes (E291 496/570); E293/E294 planned w/o input check, board.dsn 34 fix wires vs 63 lanes → rg input at PLAN](plan_fr_ignores_fixed_copper_start_at_pad.md) — 10-31
+- [FR honours fix copper it is given (E306: 63/68 lane clashes on copper missing from dsn, 0/5 crossings on present) → check board vs dsn mm PER NET at PLAN, not lanes.json count](plan_fr_ignores_fixed_copper_start_at_pad.md) — 10-31
 - [Pre-laid copper stripped by own legalize (E274 28/63; E279 final 49 vs 0; E288 lanes 357→2 mm, E284+E288 judged gone copper) → lane mm per stage = part A line 1](plan_fixed_copper_stripped_by_own_legalize.md) — 10-31
 - [Rank diagnose classes by ours minus designer (E273 s1 Aleste; d2 a3 bundle weave +650 > b +347, pads -651) → spec ours/designer/excess table](plan_rank_classes_by_gap_vs_designer.md) — 10-31
 - [Exit stubs worse (E271 FANOUT 2563→2844, 35% ripped ALONE); 80% FANOUT = same-side spread → E273 split by cause, E272 stopped unrun](plan_exit_stubs_worse_spread_is_same_side.md) — 10-31
