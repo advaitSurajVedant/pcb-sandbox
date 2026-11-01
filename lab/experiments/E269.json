@@ -25,13 +25,13 @@
    "note": "round 4 (quarter track pitch grid, keep-only-clean): Aleste 3/26, 120-channel 1/12, PSLab 0/9 closed, 0 new errors; total 4, stop line not hit. runs/builder/e269/s1.md"
   }
  ],
- "status": "scoring",
+ "status": "done",
  "versions": [
   "own-finisher-v2"
  ],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "gain",
+ "result": "dev-v2-rs2 one run (e14): clean 46 = v1 46 = v40 46; 0 boards lost or gained vs v1; T0/T1 0; mean T2 .9957 vs v1 .9951; opens 111 vs v1 128 (v1 c3 115); DRC sum 1 vs 1, no board worse. Run overlapped lead's stray E285 job 11:19-11:29; no error rows.",
+ "lesson": "Round 4 (own gap, quarter-pitch grid, keep-only-clean) closed 17 more opens (128 to 111) with no clean board lost; clean count unmoved, so no champion change; single run, opens gain not repeated",
  "created": "2026-10-31T05:12:42",
  "by": "lead",
  "cycle": "20261031-051028-c1",
@@ -63,6 +63,117 @@
    "by": "builder",
    "cycle": "20261031-065030-c1",
    "what": "version own-finisher-v2 registered"
+  },
+  {
+   "when": "2026-10-31T18:42:16",
+   "by": "referee",
+   "cycle": "20261031-183658-c1",
+   "what": "verdict gain: dev-v2-rs2 one run (e14): clean 46 = v1 46 = v40 46; 0 boards lost or gained vs v1; T0/T1 0; mean T2 .9957 vs v1 .9951; opens 111 vs v1 128 (v1 c3 115); DRC sum 1 vs 1, no board worse. Run overlapped lead's stray E285 job 11:19-11:29; no error rows."
   }
- ]
+ ],
+ "ended": "2026-10-31T18:42:16",
+ "diagnosis": {
+  "run": "own-finisher@v2-e14-c1",
+  "suite": "dev-v2-rs2",
+  "totals": {
+   "free": 20,
+   "via": 34,
+   "wires": 43,
+   "walled": 14
+  },
+  "opens": 111,
+  "unclean": 10,
+  "boards": {
+   "pcbench__Aleste-520EX_aleste": {
+    "opens": 29,
+    "classes": {
+     "free": 2,
+     "via": 21,
+     "wires": 6,
+     "walled": 0
+    }
+   },
+   "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield": {
+    "opens": 14,
+    "classes": {
+     "free": 5,
+     "via": 0,
+     "wires": 0,
+     "walled": 9
+    }
+   },
+   "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator": {
+    "opens": 20,
+    "classes": {
+     "free": 7,
+     "via": 0,
+     "wires": 13,
+     "walled": 0
+    }
+   },
+   "pcbench__karabas-nano_karabas-nano-revB": {
+    "opens": 10,
+    "classes": {
+     "free": 0,
+     "via": 1,
+     "wires": 9,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_120-channel-test-board": {
+    "opens": 14,
+    "classes": {
+     "free": 2,
+     "via": 9,
+     "wires": 3,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_BalthazarKeyboard3-keycaps": {
+    "opens": 5,
+    "classes": {
+     "free": 1,
+     "via": 3,
+     "wires": 0,
+     "walled": 1
+    }
+   },
+   "pcbench__kitspace_PSLab": {
+    "opens": 12,
+    "classes": {
+     "free": 3,
+     "via": 0,
+     "wires": 9,
+     "walled": 0
+    }
+   },
+   "pcbench__nunchuk_rf_hw_NunchukRF_V3": {
+    "opens": 2,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 2,
+     "walled": 0
+    }
+   },
+   "pcbench__ponchoeduciaaiot_ponchoeduciaaiot": {
+    "opens": 1,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 1,
+     "walled": 0
+    }
+   },
+   "pcbench__pwm-2420-lus_pwm-2420-lus": {
+    "opens": 4,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 0,
+     "walled": 4
+    }
+   }
+  }
+ }
 }
