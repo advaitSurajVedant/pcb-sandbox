@@ -598,3 +598,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-31 07:13 | referee | ok | 3 | 6/434 (85.4k) | 0 | 0 | 9e97ff32 | The confirm job for own-finisher@v1 (pcb-an75, runs 2 and 3) is still running, so I stopp… |
 | | logbook | | | | | | 3c802dda | run history and failures updated |
 
+job-wait e14-own-finisher-v2-r1-20261031-1056-20261031-105509 1
