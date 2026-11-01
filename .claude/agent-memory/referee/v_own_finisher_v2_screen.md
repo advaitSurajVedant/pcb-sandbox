@@ -13,3 +13,4 @@ NEXT: poll `tools/gpu-run --status <job>`, autopsy the run (name own-finisher@v2
 17:06 10-31: still 35 of 56 (dir count), running. NEXT poll the same.
 17:24 10-31: 48 dir entries (incl. non-board files?), still running. NEXT poll the same.
 17:39 10-31: results.jsonl rows counted next line of memory; still running. NEXT poll the same.
+17:52 10-31: 48 of 56 results rows, running. NEXT poll the same.
