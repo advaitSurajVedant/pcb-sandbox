@@ -17,6 +17,12 @@
    "cycle": "20261031-171415-c1",
    "by": "builder",
    "note": "launch srambo run with capped tight bus lanes"
+  },
+  {
+   "when": "2026-10-31T17:31:24",
+   "cycle": "20261031-172841-c1",
+   "by": "builder",
+   "note": "read lane ends: legalize deletes 0 (was 15), but 27 lanes open: FR never joins halves at import"
   }
  ],
  "status": "running",
