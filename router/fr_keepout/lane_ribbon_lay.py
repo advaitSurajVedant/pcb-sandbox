@@ -359,7 +359,7 @@ def main():
                     continue
                 t = pcbnew.PCB_TRACK(board)
                 t.SetStart(pcbnew.VECTOR2I(mm(x1), mm(y1))); t.SetEnd(pcbnew.VECTOR2I(mm(x2), mm(y2)))
-                t.SetWidth(mm(w)); t.SetLayer(lay); t.SetNet(p.GetNet())
+                t.SetWidth(mm(w)); t.SetLayer(lay); t.SetNetCode(p.GetNetCode())
                 board.Add(t)
         rec.update(laid=True, layer="F" if lay == pcbnew.F_Cu else "B", length_mm=round(len(path) * G, 1), start_mm=0)
         groups_out.append(rec)
