@@ -1,0 +1,47 @@
+{
+ "id": "E297",
+ "title": "Learned placement pick: rank candidate placements by their predicted routed open connections",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "A small ranker trained on the routed outcome of each layout (its open connections, their autopsy causes, its partial score) picks layouts with fewer opens than wire length, crowding or a random pick on boards it did not train on, because placement moves the opens a lot (E292) and the cheap estimates miss what blocks the router.",
+ "change": "Step 1 (no routing, now): features per layout from the placement alone (per-layer crowding maps, ratsnest crossings, pin density next to chips and connectors, pads near the edge, length per net class); a pairwise ranker within each board (logistic or boosted trees on feature differences); leave-one-board-out over E292's 8 boards on all its finished rows. Step 2 (routing, after E296 frees the slot): route the model's pick, the wire-length pick and placement 0 three times each on the 8 boards, to measure how much the same layout's opens vary. Step 3 if GO: placement version joint-search-v6 that makes a larger pool, routes the model's top few and keeps the best legal board, for the Referee on place-v2.",
+ "check": "Leave-one-board-out on E292's 8 boards: the model's top pick's routed opens vs the wire-length pick, the crowding pick and a random pick (the board's mean opens). GO: the model's pick has fewer opens than both the wire-length pick and random on 5+ of 8 held-out boards, its summed opens are 20%+ below the best estimate's, and step 2 shows that gap is larger than the same layout's spread. Stop line: the model is no better than random on 4+ of 8 boards; then the card says which part failed (features, labels or pool).",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E290 had no data (1 to 4 routed layouts per board, none kept); E292 now gives 16 routed layouts per board with opens and causes, and shows the room (5 of 8) and that the estimates fail; this learns from those labels and checks the label noise.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T17:09:08",
+ "by": "lead",
+ "cycle": "20261031-170712-c1",
+ "similar": [
+  {
+   "id": "E290",
+   "score": 0.44
+  },
+  {
+   "id": "E292",
+   "score": 0.44
+  },
+  {
+   "id": "E162",
+   "score": 0.3
+  }
+ ],
+ "tasks": [],
+ "target": "wires, walled and via on place-v2: 16 of 35 boards not clean after joint-search-v5 (e12); on 8 of them the best of 16 routed layouts has 3+ fewer opens on 5 boards and is clean on 3, but wire length and crowding rank layouts badly (median Spearman HPWL -0.41, RUDY -0.26) (E292)",
+ "history": [
+  {
+   "when": "2026-10-31T17:09:08",
+   "by": "lead",
+   "cycle": "20261031-170712-c1",
+   "what": "created"
+  }
+ ]
+}
