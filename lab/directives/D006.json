@@ -67,7 +67,8 @@
   "E292",
   "E297",
   "E300",
-  "E307"
+  "E307",
+  "E309"
  ],
  "result": "",
  "owner_note": "",
@@ -665,6 +666,12 @@
    "by": "lead",
    "cycle": "20261031-221133-c1",
    "what": "experiment E307: What keeps 15 placed boards unclean: split place-v2's unclean boards under the learned pick by the rule that fails, and why it lost 2 boards"
+  },
+  {
+   "when": "2026-11-01T00:06:54",
+   "by": "lead",
+   "cycle": "20261101-000504-c1",
+   "what": "experiment E309: Why placed boards miss connections: give each of the 237 opens on place-v2 a cause, and check the learned pick's drop (414 to 237) under one evaluator"
   }
  ]
 }
