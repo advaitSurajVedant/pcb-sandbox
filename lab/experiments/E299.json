@@ -53,6 +53,18 @@
    "cycle": "20261031-202655-c1",
    "by": "builder",
    "note": "karabas split of near-lane deletions: 42 fixed-in-dsn (33 overlap), 27 trimmed (20 overlap), 0 absent; FIXALL cannot fix; job e299b-20261031-202956 launched"
+  },
+  {
+   "when": "2026-10-31T21:11:51",
+   "cycle": "20261031-210816-c1",
+   "by": "builder",
+   "note": "start"
+  },
+  {
+   "when": "2026-10-31T21:12:24",
+   "cycle": "20261031-210816-c1",
+   "by": "builder",
+   "note": "INFORMATIONAL. karabas (e299 run), 53 overlaps of FR wires deleted by legalize vs lane: same-net 36 (a fixed-in-dsn 29, b trimmed 7), other-net 17 (a 4, b 13). Only 4 other-net overlaps hit wires that were fixed in the dsn: /SPECIAL over /MAGIC F.Cu -0.19mm; /KB7 over /KB5 B.Cu -0.19; /AY_OUT_R ove…"
   }
  ],
  "status": "running",
