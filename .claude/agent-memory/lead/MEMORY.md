@@ -1,6 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
-- [Hand-off fix per board: E308 karabas 0 mm, P8000 129 mm on APPLIED lanes (ungated 0) → read total missing_mm on each new board; 1 capped fix step](plan_handoff_fix_per_board_export_check.md) — 11-01
+- [Lane hand-off check per board before launch; P8000 129 mm alarm was the check's bug (DA2 saved as DA0 + trims) → fix step checks the check first](plan_handoff_fix_per_board_export_check.md) — 11-01
 - [bd create --deps blocks:X = new bead BLOCKS X (launch bead went first, 11-01) → bd dep add <launch> <prep>, check bd ready](plan_bd_deps_blocks_direction.md) — 11-01
 - [Fixed bundle copper: check the designer-copper ceiling per board before picking one (E227: P8000 8 vs v40 18; karabas fails at layer changes; E312 6/38 lanes on karabas) → E313 P8000](plan_fixed_bundle_ceiling_per_board.md) — 11-01
 - [Launch line in scripts/ refused + ONE gpu-run job per role (E311 handoff; I wrote "2 jobs ok") → rg gpu-run at PLAN; 2 exps' runs = 1 combined router/ job](plan_launcher_in_scripts_refused_one_job_per_role.md) — 11-01
