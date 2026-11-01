@@ -746,6 +746,8 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
             snaps.snap(out, "power_trunks")
     rb_info = None
     if ribbon.ENABLED:  # E274: unequal-pitch bundles laid as fixed narrow ribbons, Freerouting fans the ends
+        from router.fr_keepout import lane_ribbon
+        lane_ribbon.LAY_S = max(300.0, lane_ribbon.LAY_SHARE * budget_s)  # E313: lay limit is a share of the board budget
         text, rb_info = ribbon.prepare(board, text, work)
         info["narrow_ribbon"] = rb_info
         if rb_info.get("applied"):

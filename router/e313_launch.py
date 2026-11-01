@@ -25,7 +25,8 @@ def cmd(arm):
 
 
 def main():
-    cs = {a: cmd(a) for a in ("L", "C")}
+    arms = [x for x in sys.argv[1:] if x in ("L", "C")] or ["L", "C"]
+    cs = {a: cmd(a) for a in arms}
     if "--dry" in sys.argv:
         for a, (c, _) in cs.items():
             print(a, ("E308_ARM=B " if a == "L" else "") + " ".join(c[4:]))

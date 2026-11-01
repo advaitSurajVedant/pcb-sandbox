@@ -9,6 +9,8 @@ from __future__ import annotations
 import json
 import re
 import subprocess
+import sys
+import time
 from pathlib import Path
 
 from eval import kicad_py
@@ -28,6 +30,8 @@ SKIPPED: list = []  # E279 s2: lanes too short for both offsets
 FIXED_WHOLE: list = []  # E299 step 5: nets of lanes exported whole as fixed wire
 UNGATED: list = []  # E308: lanes laid on ribbon.kicad_pcb but left out of the export (gate or room drop)
 ARM = os.environ.get("E308_ARM", "")  # E308: "A" exports UNGATED lanes whole as fixed wire; "B" takes their copper off the board
+LAY_S = 300.0  # E313: limit on laying the lanes; __main__ sets it to a share of the board budget (time plan 8.2)
+LAY_SHARE = 0.25
 TOKS: dict = {}  # lane index -> the DSN token of its real net
 
 
@@ -41,7 +45,9 @@ def _um(v: float) -> str:
 
 def prepare(board, text: str, work: Path) -> tuple[str, dict]:
     rb = work / "ribbon.kicad_pcb"
-    r = subprocess.run([PY, "-m", "router.fr_keepout.lane_ribbon_lay", str(board), str(rb)], capture_output=True, text=True, timeout=300)
+    t0 = time.time()
+    r = subprocess.run([PY, "-m", "router.fr_keepout.lane_ribbon_lay", str(board), str(rb)], capture_output=True, text=True, timeout=LAY_S)
+    print("lane lay: %.1f s (limit %.0f s)" % (time.time() - t0, LAY_S), file=sys.stderr, flush=True)
     try:
         res = json.loads(r.stdout.strip().splitlines()[-1])
     except Exception:

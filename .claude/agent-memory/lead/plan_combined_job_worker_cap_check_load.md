@@ -1,11 +1,11 @@
 ---
 name: plan-combined-job-worker-cap-check-load
-description: Combined gpu-run job with nproc-2 layout workers beside 2 arms overloaded the box (E313+E311, 11-01) and killed both arms; cap total Freerouting workers ~12 and check uptime/free at PLAN
+description: Combined job 30 workers + 2 arms overloaded the box (E313+E311, 11-01) and killed the control arm; but the lane arm's death was a FIXED 300 s lay timeout, which recurred alone at load ~3-10 → read err.log before blaming load; cap ~12 FR workers
 metadata:
   type: feedback
 ---
-A combined job (router/e313_e311_job.py) ran E311 at --jobs nproc-2 = 30 beside E313's 2 arms: load 46 on 32 cores, 57 of 61 GB used. Within 5 min the control arm's Freerouting died ("no session" at 160 s, log stopped after 3 s) and the lane arm's lane_ribbon_lay hit its 300 s subprocess timeout; E311 had 0 rows after 8 min.
+A combined job (router/e313_e311_job.py) ran E311 at --jobs nproc-2 = 30 beside E313's 2 arms: load 46 on 32 cores, 57 of 61 GB used. The control arm's Freerouting died ("no session" at 160 s). The lane arm died at lane_ribbon.py prepare()'s fixed `timeout=300` on lane_ribbon_lay. I blamed both on overload and extended E313 +1 for a rerun "alone"; the rerun (e313-20261101-010240, load ~3-10) lost the lane arm at 300.5 s again: the lay with `--lane-ribbon all` on P8000 just takes over 300 s.
 
-**Why:** each Freerouting JVM takes ~2 GB, and wall-clock budgets/timeouts lose work under CPU contention, so results from an overloaded job are lost or biased, not just slow.
+**Why:** two failures at once looked like one cause; the err.log traceback named a hard clock cap (against the time plan 8.2), costing one more ~30 min run.
 
-**How to apply:** when a spec launches several routing runs, cap the total at ~12 Freerouting processes (E311 --jobs 10 + 2 arms). At PLAN after any launch, run `uptime; free -g` and jq the first run.json exits before trusting the ETA. A lost pair from overload is plumbing: extend the budget once (+1) and rerun alone with committed code (no edit, so it can launch the same step). See [[plan-slot-held-chain-two-jobs]], [[plan-launcher-in-scripts-refused-one-job-per-role]].
+**How to apply:** cap total Freerouting processes ~12. When an arm dies, read its err.log tail at PLAN before naming a cause; an exit at a round number of seconds (300.x) is a fixed timeout, not load. Spec the cap to grow with the board budget before rerunning. At PLAN after any launch, `uptime; free -g` and jq the first run.json exits. See [[plan-slot-held-chain-two-jobs]], [[plan-launcher-in-scripts-refused-one-job-per-role]].

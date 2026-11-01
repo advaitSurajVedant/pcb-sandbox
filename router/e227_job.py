@@ -16,7 +16,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 NAMES = {"tiny": "tiny-8088_Computer", "k": "karabas-nano_karabas-nano-revB",
-         "p": "P8000_WDC_Emulator_P8000_WDC_Emulator"}
+         "p": "P8000_WDC_Emulator_P8000_WDC_Emulator",
+         "a": "Aleste-520EX_aleste"}
 FLAGS = ["--grid-net-width", "--reroute-net-width", "--mask-clearance", "--grid-rules", "--fr-ripup", "--grid-legal",
          "--dangling-clean", "--power-pour-after", "--retry-left"]
 V40_E216 = {"k": 22, "p": 18}
