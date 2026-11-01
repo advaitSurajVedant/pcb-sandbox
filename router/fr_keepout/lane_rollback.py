@@ -106,7 +106,25 @@ def _segx(p1, p2, q1, q2) -> bool:
     return o(p1, p2, q1) * o(p1, p2, q2) < 0 and o(q1, q2, p1) * o(q1, q2, p2) < 0
 
 
-def rollback(board_path, lanes_path, report_path=None, neighbours=False, whole_bus=False) -> dict:
+def site_nets(lanes, nets_done, tr, sites, r=1.5, margin=0.3) -> list:
+    """E299 step 5: lane nets with copper within `r` of an open connection's pad, or within `margin` of the straight line
+    between its two pads (sites = [[(x, y), (x, y)]]), that are not out yet. These lanes may be what walls a via in."""
+    lane_nets = {ln["net"] for ln in lanes}
+    out = []
+    for net in sorted(lane_nets):
+        if net in nets_done or net in out:
+            continue
+        for t in tr.get(net, []):
+            w = t[3] / 2
+            if any(_sd(a, t[0], t[1]) - w <= r or _sd(b, t[0], t[1]) - w <= r
+                   or _sd(t[0], a, b) - w <= margin or _sd(t[1], a, b) - w <= margin or _segx(t[0], t[1], a, b)
+                   for a, b in sites):
+                out.append(net)
+                break
+    return out
+
+
+def rollback(board_path, lanes_path, report_path=None, neighbours=False, whole_bus=False, sites_path=None) -> dict:
     import pcbnew
     b = pcbnew.LoadBoard(str(board_path))
     lanes = json.load(open(lanes_path))
@@ -132,6 +150,11 @@ def rollback(board_path, lanes_path, report_path=None, neighbours=False, whole_b
         res = escalate(lanes, res, pads, tr)
     elif neighbours:
         res = widen(lanes, res)
+    if sites_path and whole_bus:
+        sites = [[tuple(a), tuple(c)] for a, c in json.load(open(sites_path))]
+        extra = site_nets(lanes, set(res["nets"]), tr, sites)
+        res["site_nets"] = extra
+        res["nets"] = list(res["nets"]) + extra
     removed = 0
     for net in res["nets"]:
         for o in objs.get(net, []):
@@ -145,12 +168,14 @@ def rollback(board_path, lanes_path, report_path=None, neighbours=False, whole_b
     return res
 
 
-def run(board, work, neighbours=False, whole_bus=False) -> dict:
+def run(board, work, neighbours=False, whole_bus=False, sites=None) -> dict:
     """Called from the router (any python): does the rollback in KiCad's python; returns the report."""
     work = Path(work)
     root = Path(__file__).resolve().parents[2]
     rep = work / "rollback.json"
-    r = subprocess.run(["/usr/bin/python3", "-m", "router.fr_keepout.lane_rollback", str(board), str(work / "lanes.json"), str(rep)] + (["--neighbours"] if neighbours else []) + (["--whole-bus"] if whole_bus else []),
+    if sites:
+        (work / "sites.json").write_text(json.dumps(sites))
+    r = subprocess.run(["/usr/bin/python3", "-m", "router.fr_keepout.lane_rollback", str(board), str(work / "lanes.json"), str(rep)] + (["--neighbours"] if neighbours else []) + (["--whole-bus"] if whole_bus else []) + (["--sites", str(work / "sites.json")] if sites else []),
                        cwd=root, capture_output=True, text=True, timeout=600)
     try:
         d = json.loads(rep.read_text())
@@ -163,7 +188,8 @@ def run(board, work, neighbours=False, whole_bus=False) -> dict:
 
 if __name__ == "__main__":
     import os
-    out = rollback(sys.argv[1], sys.argv[2], sys.argv[3], "--neighbours" in sys.argv, "--whole-bus" in sys.argv)
+    out = rollback(sys.argv[1], sys.argv[2], sys.argv[3], "--neighbours" in sys.argv, "--whole-bus" in sys.argv,
+                   sys.argv[sys.argv.index("--sites") + 1] if "--sites" in sys.argv else None)
     sys.stdout.write("\n" + json.dumps({k: v for k, v in out.items() if k in ("lanes", "joined_n", "rolled_n", "removed_items")}) + "\n")
     sys.stdout.flush()
     os._exit(0)

@@ -7,7 +7,7 @@
  "hypothesis": "The last opens after lane rollback are blocked by joined lanes of their own buses. Taking out every lane of each bus that still has an open lane, plus the nets found in its way, and re-routing that set in one Freerouting pass with the rest fixed closes them (the lanes-off run is clean) while the other buses keep their ribbons: srambo ends clean with a bundle score above lanes-off.",
  "change": "router/e295_launch.py rollback stage, round 3 under env E299_ESCALATE=1 (after E298_ROUND2): for nets still not joined pad to pad, take out the copper of every lane in their bundle and of the nets crossing their straight pad-to-pad corridor, export those nets to one more Freerouting pass with everything else fixed, import; keep round 3 only if KiCad unconnected goes down, else keep round 2. New launcher router/e299_launch.py runs srambo (arm all) and karabas (arm gated) in parallel in one job, PCB_STAGES=1. Toy test in tests/.",
  "check": "srambo final board: KiCad unconnected (GO 0 = lanes-off; stop if above 4 = round 2), bundle score vs lanes-off 0.232 (line: higher), DRC not above 96, lanes joined pad to pad. karabas-nano final board: KiCad unconnected vs v40's 10 (line: not above), bundle score vs v40's board (line: not below), lanes joined. GO = srambo 0 with bundle above 0.232 and karabas no worse; then the pipeline becomes a version for the Referee.",
- "budget": 4,
+ "budget": 6,
  "why_budget": "build (1), launch first beside other work (2), read (3), one spare for a fix",
  "why_new": "E298 took out only the unjoined lanes (round 1) and then their direct neighbours (round 2) and left 4 open, blocked by joined lanes of the same buses and GND. Here the whole bus and the blocking nets go out together, round 3 is kept only if it lowers unconnected, and the pipeline runs on a second board (karabas-nano) for the first time.",
  "bugfix": "",
@@ -35,6 +35,18 @@
    "cycle": "20261031-201339-c1",
    "by": "builder",
    "note": "table: srambo unc1 /A13 via-class bundle .587 DRC96; karabas unc84 bundle .204; FR time same (~2460 vs 2498s) but 52 vs 26 unrouted + legalize deleted 211"
+  },
+  {
+   "when": "2026-10-31T20:22:17",
+   "cycle": "20261031-201909-c1",
+   "by": "builder",
+   "note": "read legalize deletions on karabas, srambo A13 blockers, build fix + launcher"
+  },
+  {
+   "when": "2026-10-31T20:25:30",
+   "cycle": "20261031-201909-c1",
+   "by": "builder",
+   "note": "karabas: legalize deleted 211 = lane 1, FR near lane 112, other 98; srambo A13 pads U1-49/P11-3, lanes RD4 and A14 within 1.2mm; built E299_SITE and E299_FIXALL, launcher e299b_launch.py (not run)"
   }
  ],
  "status": "running",
@@ -67,6 +79,12 @@
    "by": "lead",
    "cycle": "20261031-183658-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T20:20:23",
+   "by": "lead",
+   "cycle": "20261031-201909-c1",
+   "what": "budget +2: Step 3 table split the two boards: srambo's own round took it 6->1 (GO needs 0, bundle .587 vs .232), karabas fails upstream (buses fixed: FR 52 vs 26 unrouted, our legalize deletes 211 vs 0). Two steps: read what legalize deletes on karabas and what walls srambo's /A13 via, then one sra…"
   }
  ]
 }
