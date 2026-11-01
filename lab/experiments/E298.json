@@ -35,6 +35,12 @@
    "cycle": "20261031-180133-c1",
    "by": "builder",
    "note": "build round 2 rollback with ribbon neighbours"
+  },
+  {
+   "when": "2026-10-31T18:34:03",
+   "cycle": "20261031-182619-c1",
+   "by": "builder",
+   "note": "round 2: unc 4, joined 60/63, bundle 0.291, DRC 96 = MIDDLE"
   }
  ],
  "status": "running",

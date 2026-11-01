@@ -29,10 +29,24 @@
    "cycle": "20261031-172841-c1",
    "by": "builder",
    "note": "launched noise job e297-noise-20261031-173127 (72 jobs)"
+  },
+  {
+   "when": "2026-10-31T18:33:44",
+   "cycle": "20261031-182619-c1",
+   "by": "builder",
+   "note": "noise read GO: model 17.5 vs wl 50 opens, spread 0.6 < gap 4.1"
+  },
+  {
+   "when": "2026-10-31T18:35:37",
+   "cycle": "20261031-182619-c1",
+   "by": "builder",
+   "note": "built joint-search-v8: pool, learned rank, route top 3 (router/search/learned_pick.py, toy test passes), registered with card"
   }
  ],
- "status": "running",
- "versions": [],
+ "status": "scoring",
+ "versions": [
+  "joint-search-v8"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -67,6 +81,30 @@
    "by": "lead",
    "cycle": "20261031-181725-c1",
    "what": "budget +2: Lead count on 42 of 48 noise rows (informational): the model's pick has fewer opens than the wire-length pick on 7 of 8 boards (about 16 vs 51 summed), and the same layout routed twice moves by 0 to 2; step 3 (the placement version for the Referee) needs 1 build step and 1 for its card o…"
+  },
+  {
+   "when": "2026-10-31T18:35:33",
+   "by": "builder",
+   "cycle": "20261031-182619-c1",
+   "what": "version joint-search-v8 registered"
+  },
+  {
+   "when": "2026-10-31T18:35:37",
+   "by": "builder",
+   "cycle": "20261031-182619-c1",
+   "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
   }
- ]
+ ],
+ "card": {
+  "task": "ranks candidate placements of a board by how few connections stay open after routing",
+  "inputs": "12 placement-only numbers: wire length, congestion estimate, wire crossings, pin density, edge pads",
+  "label": "routed open connections of each placement (E292: 128 routes, 8 boards)",
+  "data": "E292 rows on 8 boards (train: all 8 for the version; held-out: leave-one-board-out); noise check: 48 re-routes",
+  "metric": "summed routed opens of the pick over 8 boards",
+  "baseline_name": "shortest-wire pick",
+  "why_failed": "within-board rank correlation with opens is near 0 (-0.2 to 0.21); only 8 boards; worse than wire length on clock_cb2 and LiPoSensor; so the version routes the top 3",
+  "baseline": 50.0,
+  "train": 17.5,
+  "heldout": 17.5
+ }
 }
