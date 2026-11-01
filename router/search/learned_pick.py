@@ -208,8 +208,8 @@ def search(inp, fixed, out, budget_s: float, k: int = 3, work=None, place_fn=Non
         log["pool"][i]["value"] = v
     best = pick_best({"%d" % i: v for i, v in res.items()})
     if best is not None:
-        b = wd / best / "routed.kicad_pcb"
-        ps._copy(b, out)
+        # E300: write the picked PLACEMENT (input copper as given), never the routed trial board
+        ps._copy(dict(pool)[int(best)], out)
         log["returned"] = int(best)
     else:   # nothing routed: the first legal placement stays as the answer
         log["returned"] = None
