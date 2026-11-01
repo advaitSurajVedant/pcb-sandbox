@@ -11,8 +11,15 @@
  "why_budget": "build (1), launch first beside other work (2), read (3), one spare for a fix",
  "why_new": "E298 took out only the unjoined lanes (round 1) and then their direct neighbours (round 2) and left 4 open, blocked by joined lanes of the same buses and GND. Here the whole bus and the blocking nets go out together, round 3 is kept only if it lowers unconnected, and the pipeline runs on a second board (karabas-nano) for the first time.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T18:41:03",
+   "cycle": "20261031-183658-c1",
+   "by": "builder",
+   "note": "Built round 3 (lane_rollback.escalate, E299_ESCALATE hook in fr_keepout) + router/e299_launch.py (srambo+karabas parallel); toy test passes; not launched"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
