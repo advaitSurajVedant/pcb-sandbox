@@ -924,6 +924,28 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
                     if (work / "pre_round2.kicad_pcb").exists():
                         shutil.copyfile(work / "pre_round2.kicad_pcb", out)
                 snaps.snap(out, "round2")
+            if (os.environ.get("E299_ESCALATE") == "1" and os.environ.get("E298_ROLLBACK") == "1" and rolled
+                    and (work / "lanes.json").exists()):
+                # E299 round 3 (default off): buses with a lane still open go out whole with the nets in their corridor
+                try:
+                    shutil.copyfile(out, work / "pre_round3.kicad_pcb")
+                    r3 = lane_rollback.run(out, work, whole_bus=True)
+                    info["round3"] = r3
+                    if r3.get("rolled_n") and r3.get("open_n"):
+                        info["round3"]["reroute"] = reroute.reroute(
+                            out, board, work / "input.kicad_pcb", inp, work, [],
+                            budget_s - (time.monotonic() - t0) - REROUTE_MARGIN_S, NO_FANOUT, clr_floor=clr_floor)
+                    pre = reroute._score(work / "pre_round3.kicad_pcb", work / "input.kicad_pcb", work)
+                    post = reroute._score(out, work / "input.kicad_pcb", work)
+                    info["round3"]["score_pre"], info["round3"]["score_post"] = pre, post
+                    if post >= pre or not r3.get("open_n"):  # kept only if strictly better
+                        shutil.copyfile(work / "pre_round3.kicad_pcb", out)
+                        info["round3"]["reverted"] = True
+                except Exception as e:  # noqa: BLE001
+                    info["round3"] = {"error": str(e)[:120]}
+                    if (work / "pre_round3.kicad_pcb").exists():
+                        shutil.copyfile(work / "pre_round3.kicad_pcb", out)
+                snaps.snap(out, "round3")
             if budget_s - (time.monotonic() - t0) >= STUB_MIN_S:
                 info["stub"] = stub.stub_starved(out, work / "input.kicad_pcb", minima["min_track_width"],
                                                  t0 + budget_s - STUB_MARGIN_S)

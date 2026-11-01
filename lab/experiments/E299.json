@@ -1,0 +1,54 @@
+{
+ "id": "E299",
+ "title": "Escalating rollback: after the per-lane rounds, take out each whole bus that still has an open lane plus the nets in its way, re-route them together; srambo an…",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "The last opens after lane rollback are blocked by joined lanes of their own buses. Taking out every lane of each bus that still has an open lane, plus the nets found in its way, and re-routing that set in one Freerouting pass with the rest fixed closes them (the lanes-off run is clean) while the other buses keep their ribbons: srambo ends clean with a bundle score above lanes-off.",
+ "change": "router/e295_launch.py rollback stage, round 3 under env E299_ESCALATE=1 (after E298_ROUND2): for nets still not joined pad to pad, take out the copper of every lane in their bundle and of the nets crossing their straight pad-to-pad corridor, export those nets to one more Freerouting pass with everything else fixed, import; keep round 3 only if KiCad unconnected goes down, else keep round 2. New launcher router/e299_launch.py runs srambo (arm all) and karabas (arm gated) in parallel in one job, PCB_STAGES=1. Toy test in tests/.",
+ "check": "srambo final board: KiCad unconnected (GO 0 = lanes-off; stop if above 4 = round 2), bundle score vs lanes-off 0.232 (line: higher), DRC not above 96, lanes joined pad to pad. karabas-nano final board: KiCad unconnected vs v40's 10 (line: not above), bundle score vs v40's board (line: not below), lanes joined. GO = srambo 0 with bundle above 0.232 and karabas no worse; then the pipeline becomes a version for the Referee.",
+ "budget": 4,
+ "why_budget": "build (1), launch first beside other work (2), read (3), one spare for a fix",
+ "why_new": "E298 took out only the unjoined lanes (round 1) and then their direct neighbours (round 2) and left 4 open, blocked by joined lanes of the same buses and GND. Here the whole bus and the blocking nets go out together, round 3 is kept only if it lowers unconnected, and the pipeline runs on a second board (karabas-nano) for the first time.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-31T18:41:03",
+   "cycle": "20261031-183658-c1",
+   "by": "builder",
+   "note": "Built round 3 (lane_rollback.escalate, E299_ESCALATE hook in fr_keepout) + router/e299_launch.py (srambo+karabas parallel); toy test passes; not launched"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T18:38:37",
+ "by": "lead",
+ "cycle": "20261031-183658-c1",
+ "similar": [
+  {
+   "id": "E298",
+   "score": 0.67
+  },
+  {
+   "id": "E291",
+   "score": 0.44
+  },
+  {
+   "id": "E294",
+   "score": 0.43
+  }
+ ],
+ "tasks": [],
+ "target": "wires and bundles (8.5) on srambo, karabas-nano: srambo after E298 round 2 has 4 unconnected (3 wires blocked by joined lanes /A11 /~{S4} /~{BE} and GND, 1 via), lanes joined 60 of 63, bundle score 0.291 vs lanes-off 0.232 (0 unconnected); karabas-nano 10 open on v40 (wires 9, via 1), lane rollback never run there",
+ "history": [
+  {
+   "when": "2026-10-31T18:38:37",
+   "by": "lead",
+   "cycle": "20261031-183658-c1",
+   "what": "created"
+  }
+ ]
+}

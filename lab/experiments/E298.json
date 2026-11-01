@@ -43,11 +43,11 @@
    "note": "round 2: unc 4, joined 60/63, bundle 0.291, DRC 96 = MIDDLE"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The second Freerouting pass on the finished board is the part that fails at the end, not the rollback: taking out the unjoined lanes closed srambo 27 to 6 unconnected (round 1), adding their bus neighbours 6 to 4 (round 2, lanes joined 60 of 63, bundle score 0.291 vs lanes-off 0.232, DRC 96 = baseline). The 4 left (/A12 needs a via; /~{BASIC} /~{S5} /~{REF} at x 155-160 y 67) are blocked by joine…",
  "created": "2026-10-31T17:34:56",
  "by": "lead",
  "cycle": "20261031-173308-c1",
@@ -79,6 +79,13 @@
    "by": "lead",
    "cycle": "20261031-180133-c1",
    "what": "budget +2: Round 1 closed 21 of the 27 unjoined lanes (KiCad unconnected 27 to 6, lanes joined 57 of 63, bundle score 0.30 vs 0.232 lanes-off, DRC 96 = baseline 96): the best core result in 60 tries, between the go line (<=3) and the stop line (>10). One more round that also takes out each open lan…"
+  },
+  {
+   "when": "2026-10-31T18:38:25",
+   "by": "lead",
+   "cycle": "20261031-183658-c1",
+   "what": "stopped: The second Freerouting pass on the finished board is the part that fails at the end, not the rollback: taking out the unjoined lanes closed srambo 27 to 6 unconnected (round 1), adding their bus neighbours 6 to 4 (round 2, lanes joined 60 of 63, bundle score 0.291 vs lanes-off 0.232, DRC 9…"
   }
- ]
+ ],
+ "ended": "2026-10-31T18:38:25"
 }
