@@ -598,3 +598,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-31 07:45 | referee | ok | 4 | 8/564 (113.6k) | 0 | 0 | 994121f6 | I scored nothing this step. The pcb-an75 confirm job (runs 2 and 3 of own-finisher@v1 on … |
 | | logbook | | | | | | 3bded62d | run history and failures updated |
 
+job-wait e14-js8-r1-20261031-184741 85
