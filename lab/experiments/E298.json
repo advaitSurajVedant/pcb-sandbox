@@ -1,0 +1,47 @@
+{
+ "id": "E298",
+ "title": "Per-lane rollback on srambo: after Freerouting, take out each tight bus lane it left unjoined to its pads and re-route only those nets in a second Freerouting…",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "With tight lanes, 36 of 63 lanes end joined pad to pad and keep their ribbon; the 27 Freerouting leaves unjoined block only themselves. Removing those 27 lanes' copper and re-routing just their nets on the finished board closes them (the lanes-off run is clean), so the board ends near clean and keeps the 36 joined ribbons.",
+ "change": "New stage after the Freerouting import in router/e295_launch.py (env E298_ROLLBACK=1, off by default): find lanes whose net is not joined pad to pad (same test as scripts/e296_split.py), delete that lane's fixed copper and the net's loose pieces, export only those nets to a second Freerouting pass with everything else fixed, import; then the usual legalize and cleanup. Toy test in tests/. Run srambo with E295_CAP=1 E295_TIGHT=1 E298_ROLLBACK=1, PCB_STAGES=1.",
+ "check": "srambo, rollback run vs E296 run (27 unconnected final) and the lanes-off run (0): KiCad unconnected on the final board (line <= 3), lanes joined pad to pad on the final board (E296 36 of 63; line >= 30), their side-by-side mm on the final board, and srambo's bundle score with the designer's board as reference vs the lanes-off run (line: higher). Stop if the second pass leaves more than 10 unconnected: the finished board has no room for the rolled-back nets.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E288 joined open laned nets with our own finisher while their lane copper stayed in the way (and legalize then stripped lanes); here the failed lane's copper is removed and Freerouting re-routes the net from scratch, on the tight-gap pipeline where legalize no longer deletes lane pieces (E296).",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T17:34:56",
+ "by": "lead",
+ "cycle": "20261031-173308-c1",
+ "similar": [
+  {
+   "id": "E296",
+   "score": 0.62
+  },
+  {
+   "id": "E294",
+   "score": 0.47
+  },
+  {
+   "id": "E291",
+   "score": 0.46
+  }
+ ],
+ "tasks": [],
+ "target": "wires and bundles (8.5) on srambo: Freerouting leaves 27 of 63 tight lanes unjoined to their pads (often every other lane of a ribbon); KiCad 27 unconnected final vs 0 lanes-off; lanes joined 36 of 63; lane mm on the final board never measured",
+ "history": [
+  {
+   "when": "2026-10-31T17:34:56",
+   "by": "lead",
+   "cycle": "20261031-173308-c1",
+   "what": "created"
+  }
+ ]
+}

@@ -25,11 +25,11 @@
    "note": "read lane ends: legalize deletes 0 (was 15), but 27 lanes open: FR never joins halves at import"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Freerouting is the part that fails now, not legalize: with lanes one wire plus clearance apart, legalize deleted 0 lane pieces on open lanes (was 15 of 17), but Freerouting's own output leaves 27 of 63 lanes unjoined to their pads (16 both ends, 8 far end), often every other lane in a ribbon; KiCad unconnected 38 at stage 08 (line <=10) and 27 final (line <=3, lanes-off run 0). The 02/03 snapshot…",
  "created": "2026-10-31T17:03:30",
  "by": "lead",
  "cycle": "20261031-170129-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261031-170129-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T17:34:37",
+   "by": "lead",
+   "cycle": "20261031-173308-c1",
+   "what": "stopped: Freerouting is the part that fails now, not legalize: with lanes one wire plus clearance apart, legalize deleted 0 lane pieces on open lanes (was 15 of 17), but Freerouting's own output leaves 27 of 63 lanes unjoined to their pads (16 both ends, 8 far end), often every other lane in a ribb…"
   }
- ]
+ ],
+ "ended": "2026-10-31T17:34:37"
 }

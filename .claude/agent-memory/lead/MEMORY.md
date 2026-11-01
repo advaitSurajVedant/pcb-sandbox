@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Stage column blind (E296 02/03 = 000 for all 63 lanes, joined too; cause was in fr column) → check control rows differ before blaming a stage](plan_stage_column_blind_check_control_rows.md) — 10-31
 - [Noise re-route test must include the oracle-best layout (E297 s2: model/wl/p0 → model/wl/best; best-of-N biased low)](plan_noise_test_reroutes_oracle_best.md) — 10-31
 - [Handoff job ETA off (E292 "18:15", wc -l 116/128 at 17:12 → 17:30) → count rows + rate before stop/queue; chain gated launch into other bead's end](plan_count_rows_before_trusting_job_eta.md) — 10-31
 - [Diagnose bar met on finished rows (E292 87/128: room 5/8, 4 clean) → jq the rows at PLAN, read early, don't gate on job end](plan_partial_rows_decide_diagnose_early.md) — 10-31
