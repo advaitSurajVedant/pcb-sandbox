@@ -870,11 +870,18 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
             if info["starved"]["deleted"]:  # drop the stubs the deletion left dangling
                 info["legalize2"] = legalize.legalize(out, work / "input.kicad_pcb")
             snaps.snap(out, "legalize")
+            rolled = False
+            if os.environ.get("E298_ROLLBACK") == "1" and rb_info and rb_info.get("applied") and (work / "lanes.json").exists():
+                from router.fr_keepout import lane_rollback  # E298 (default off): lanes not joined pad to pad go; their nets re-route
+                shutil.copyfile(out, work / "pre_rollback.kicad_pcb")
+                info["rollback"] = lane_rollback.run(out, work)
+                rolled = bool(info["rollback"].get("rolled_n"))
+                snaps.snap(out, "rollback")
             nothing = (info.get("fr_final", {}).get("unrouted", 1) == 0 and not info["legalize"]["deleted"]
-                       and not st["deleted"] and not spots)
+                       and not st["deleted"] and not spots and not rolled)
             if REROUTE and nothing:
                 info["reroute"] = {"skipped": "nothing to reroute"}
-            elif REROUTE and e105.skip_reroute(budget_s):
+            elif REROUTE and e105.skip_reroute(budget_s) and not rolled:
                 info["reroute"] = {"skipped": "E108: budget above 600 s"}
             elif (REROUTE and not spots and budget_s - (time.monotonic() - t0) - REROUTE_MARGIN_S < REROUTE_NOSPOT_MIN_S):
                 # v18: bms-c1 v17: 0 spots, 3 s Freerouting job, 21 s spent, score unchanged
@@ -884,6 +891,16 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
                 info["reroute"] = reroute.reroute(out, board, work / "input.kicad_pcb", inp, work, spots,
                                                   budget_s - (time.monotonic() - t0) - REROUTE_MARGIN_S, NO_FANOUT,
                                                   clr_floor=clr_floor)
+            if rolled and (work / "pre_rollback.kicad_pcb").exists():  # E298: keep the rollback only if it ends no worse
+                try:
+                    pre = reroute._score(work / "pre_rollback.kicad_pcb", work / "input.kicad_pcb", work)
+                    post = reroute._score(out, work / "input.kicad_pcb", work)
+                    info["rollback"]["score_pre"], info["rollback"]["score_post"] = pre, post
+                    if post > pre:
+                        shutil.copyfile(work / "pre_rollback.kicad_pcb", out)
+                        info["rollback"]["reverted"] = True
+                except Exception as e:  # noqa: BLE001
+                    info["rollback"]["score_error"] = str(e)[:100]
             snaps.snap(out, "reroute")
             if budget_s - (time.monotonic() - t0) >= STUB_MIN_S:
                 info["stub"] = stub.stub_starved(out, work / "input.kicad_pcb", minima["min_track_width"],

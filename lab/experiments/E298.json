@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E288 joined open laned nets with our own finisher while their lane copper stayed in the way (and legalize then stripped lanes); here the failed lane's copper is removed and Freerouting re-routes the net from scratch, on the tight-gap pipeline where legalize no longer deletes lane pieces (E296).",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T17:36:36",
+   "cycle": "20261031-173308-c1",
+   "by": "builder",
+   "note": "step 1: build per-lane rollback stage in e295_launch"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

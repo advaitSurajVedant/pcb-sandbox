@@ -14,7 +14,7 @@ FLAGS = ["--grid-net-width", "--reroute-net-width", "--mask-clearance", "--grid-
          "--dangling-clean", "--power-pour-after", "--retry-left"]
 b = sys.argv[1]
 bid, arm, bud = B[b]
-d = ROOT / "runs/builder/e295/full" / b / arm
+d = ROOT / ("runs/builder/e298" if os.environ.get("E298_ROLLBACK") == "1" else "runs/builder/e295/full") / b / arm
 cmd = ["uv", "run", "python", "-m", "router.fr_keepout", str(d / "input.kicad_pcb"), str(d / "routed.kicad_pcb"), str(bud), "0"] + FLAGS
 cmd += ["--lane-ribbon", arm, "--lane-keep"]
 if arm == "gated":
