@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Split a stage's round-0 VIOLATIONS by pair, not its deletions (E305: 36/53 same-net deletions = dangling followers; 126 shorts all FR other-net on lanes)](plan_split_violations_not_deletions.md) — 10-31
 - [karabas lane loss = legalize round 0 (126 shorts, 204 del; only 53 by a lane, 36 same net) → class ALL shorts by pair, replay from 02-import (E305)](plan_lane_loss_in_legalize_round0_split_by_pair.md) — 10-31
 - [6 core exps on srambo's 1 open (E298-E304, /A13 → /TDO) → after 2 tries move to biggest loss: karabas lanes 84 vs 10, split overlaps first](plan_stop_chasing_one_open_go_to_biggest_loss.md) — 10-31
 - [Pre-route lane check can't see FR's end-stretch wall (E303: 24/63 dropped, /A13 not found, lanes end 20 mm short) → ask lane vs FR copper first; legs failed 3x](plan_prelaunch_check_misses_wall_made_by_fr_end_stretch.md) — 10-31

@@ -1,0 +1,47 @@
+{
+ "id": "E307",
+ "title": "What keeps 15 placed boards unclean: split place-v2's unclean boards under the learned pick by the rule that fails, and why it lost 2 boards",
+ "directive": "D006",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The 14 unclean boards with no opens fail on a few DRC kinds that the placement (courtyard, pad spacing, edge) causes, not on routing, so a placement model should learn to predict those rule errors, not wire length",
+ "change": "No routing. From runs/eval/joint-search-v9-place-v2-rs2-e14-pin40-r1/place-v2-rs2/rows.jsonl (and joint-search-v5's e12 run rows): per unclean board, the tier that fails and its t1_kinds/t3_kinds counts; which kinds are the same under v5 (placement-independent) vs new; for WeatherSpot and fan_controller, the picked layout vs the wire-length pick: predicted score, wire length, what failed",
+ "check": "Table: unclean boards by failing kind, v9 vs v5; share of kinds that move with placement. Decides the learning bet: >= half of unclean boards fail on placement-caused kinds -> next learning exp predicts those kinds from the layout (labels = DRC kinds per layout, baseline = wire-length pick); else the placement learning bet stops on place-v2 and moves to a routing failure",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T22:14:16",
+ "by": "lead",
+ "cycle": "20261031-221133-c1",
+ "similar": [
+  {
+   "id": "E292",
+   "score": 0.39
+  },
+  {
+   "id": "E072",
+   "score": 0.35
+  },
+  {
+   "id": "E297",
+   "score": 0.33
+  }
+ ],
+ "tasks": [],
+ "target": "placement on place-v2: joint-search-v9 (learned pick, P0 0/35) clean 20/35 vs joint-search-v5 19; only 1 board has open connections, so 14 unclean boards fail on something else; lost WeatherSpot, fan_controller",
+ "history": [
+  {
+   "when": "2026-10-31T22:14:16",
+   "by": "lead",
+   "cycle": "20261031-221133-c1",
+   "what": "created"
+  }
+ ]
+}
