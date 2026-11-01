@@ -23,6 +23,12 @@
    "cycle": "20261031-222339-c1",
    "by": "builder",
    "note": "launch arms A and B (karabas+srambo), write per-arm table script"
+  },
+  {
+   "when": "2026-11-01T00:09:28",
+   "cycle": "20261101-000504-c1",
+   "by": "builder",
+   "note": "table runs/builder/e308/table.json (informational). karabas A/B: unconnected 63/54 (e299b 82, v40 10, target 20: miss); round-0 clashes 19/25 (was 68, target 7: miss); ungated missing mm 0 (gated 84.8 on 19 nets, e306 389); bundle mm 585/570 (e299b 489: kept). First jump: stage 04 (A 81->139, B 63-…"
   }
  ],
  "status": "running",
