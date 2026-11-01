@@ -25,11 +25,11 @@
    "note": "Rule result: Freerouting with lanes fails. Right after Freerouting (import) lanes board has 49 open vs v40 26 (+23 >= +20); v40 stays 26 through all stages, lanes board gains 49->54 net (legalize/rollback add, reroute recovers). Autopsy at import: 26 via, 16 wires (all 16 blocked by lane nets), 7 f…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Freerouting with our pre-laid lanes is the part that fails on karabas, not the later repair steps: right after Freerouting the lanes board has 49 open vs Router v40's 26 (+23; fastloop v40 run); 16 of the 49 are blocked by wires of nets that carry lane copper, 26 need a via, 7 free. Legalize then adds 18 (67), the run ends at 54 vs v40's 26 there. v40's bus kept 780 mm vs lanes 570; 205 of the 21…",
  "created": "2026-11-01T00:13:01",
  "by": "lead",
  "cycle": "20261101-001050-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261101-001050-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-01T00:24:24",
+   "by": "lead",
+   "cycle": "20261101-002332-c1",
+   "what": "stopped: Freerouting with our pre-laid lanes is the part that fails on karabas, not the later repair steps: right after Freerouting the lanes board has 49 open vs Router v40's 26 (+23; fastloop v40 run); 16 of the 49 are blocked by wires of nets that carry lane copper, 26 need a via, 7 free. Legali…"
   }
- ]
+ ],
+ "ended": "2026-11-01T00:24:24"
 }
