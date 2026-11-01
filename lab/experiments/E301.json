@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E294/E298/E299 changed the lane route itself; this keeps the lane route as it is and adds the finisher that already gained on v40 (E269) plus a per-board pick, so a lane board counts only where it ends legal.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T20:41:54",
+   "cycle": "20261031-203835-c1",
+   "by": "builder",
+   "note": "run own-finisher v2 rounds on srambo lane board"
+  },
+  {
+   "when": "2026-10-31T20:42:27",
+   "cycle": "20261031-203835-c1",
+   "by": "builder",
+   "note": "STOP (informational): finisher rounds 1-4 on srambo lane board: opens 1 -> 1, DRC new 0, kept [0,0,0,0], r3 alone-lay found 0 paths for /A13 at 0.254 width on grids 0.056/0.114. Part that failed: all rounds, no path/via spot fits between lanes RD4 and A14, so lanes fixed in place block it. Bundle s…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
