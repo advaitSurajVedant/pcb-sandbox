@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E298/E299 took lanes out after Freerouting and re-routed with a second pass (the part that fails); E301 searched with lanes fixed (no via spot); E302 copied wires from another run (collide). This decides the lane set before any routing, so there is one Freerouting pass on a lane set that walls no pin.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T20:53:56",
+   "cycle": "20261031-204953-c1",
+   "by": "builder",
+   "note": "walled-pad check on planned lanes, launcher"
+  },
+  {
+   "when": "2026-10-31T20:56:02",
+   "cycle": "20261031-204953-c1",
+   "by": "builder",
+   "note": "STEP1 (no routing, informational). Walled-pad check router/fr_keepout/lane_room.py (E303_ROOM=1 in lane_ribbon.prepare), launcher router/e303_launch.py (not run). Table, planned lanes+straight stubs to pad centres: srambo walled 7 pads (U1-50 /A12, U1-51 +3V3, U1-52 /A11, C2-1, C2-2, C3-2, C8-2), l…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

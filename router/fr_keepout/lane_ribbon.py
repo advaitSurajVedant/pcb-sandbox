@@ -51,7 +51,20 @@ def prepare(board, text: str, work: Path) -> tuple[str, dict]:
         marked = {n for v in gj.values() if v.get("marked") for n in v["nets"]}
         res["lanes"] = [l for l in res["lanes"] if l["net"] in marked]
         res["wires"] = len(res["lanes"])
-    info = {"applied": res["wires"] > 0, "laid_groups": res["laid"], "groups": len(res["groups"]), "wires": res["wires"]}
+    if os.environ.get("E303_ROOM") == "1" and res["lanes"]:  # E303: leave out lanes that wall in a neighbouring pad
+        lp = work / "lanes_all.json"
+        lp.write_text(json.dumps(res["lanes"]))
+        rr = subprocess.run([PY, "-m", "router.fr_keepout.lane_room", str(board), str(lp), str(work / "walled_pads.json")],
+                            capture_output=True, text=True, timeout=300)
+        try:
+            rep = json.loads((work / "walled_pads.json").read_text())
+            drop = set(rep["dropped"])
+            res["lanes"] = [l for i, l in enumerate(res["lanes"]) if i not in drop]
+            res["wires"] = len(res["lanes"])
+            res["room"] = dict(walled=len(rep["walled"]), dropped=len(drop))
+        except Exception:
+            res["room"] = {"error": (rr.stderr or rr.stdout)[-200:]}
+    info = {"applied": res["wires"] > 0, "room": res.get("room"), "laid_groups": res["laid"], "groups": len(res["groups"]), "wires": res["wires"]}
     if not info["applied"]:
         return text, info
     (work / "ribbon_nets.json").write_text(json.dumps(res["nets"]))
