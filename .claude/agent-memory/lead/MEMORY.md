@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [6 core exps on srambo's 1 open (E298-E304, /A13 → /TDO) → after 2 tries move to biggest loss: karabas lanes 84 vs 10, split overlaps first](plan_stop_chasing_one_open_go_to_biggest_loss.md) — 10-31
 - [Pre-route lane check can't see FR's end-stretch wall (E303: 24/63 dropped, /A13 not found, lanes end 20 mm short) → ask lane vs FR copper first; legs failed 3x](plan_prelaunch_check_misses_wall_made_by_fr_end_stretch.md) — 10-31
 - [Wire copy between FR runs collides (E302 srambo 5 shorts, widened 15; E301/E298/E299 post-route fail too) → fix the lane set pre-route (E303)](plan_copy_wires_between_runs_collide_fix_plan.md) — 10-31
 - [Lane variant 1 open short, gained finisher never chained (E299 srambo 1; E301 own-finisher v2 on saved board) → rg launcher for champion post-stages first](plan_lane_board_never_finished_chain_finisher.md) — 10-31
