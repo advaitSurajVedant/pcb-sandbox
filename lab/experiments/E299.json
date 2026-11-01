@@ -17,6 +17,12 @@
    "cycle": "20261031-183658-c1",
    "by": "builder",
    "note": "Built round 3 (lane_rollback.escalate, E299_ESCALATE hook in fr_keepout) + router/e299_launch.py (srambo+karabas parallel); toy test passes; not launched"
+  },
+  {
+   "when": "2026-10-31T18:45:27",
+   "cycle": "20261031-184258-c1",
+   "by": "builder",
+   "note": "launch srambo+karabas job; baseline and read script"
   }
  ],
  "status": "running",
