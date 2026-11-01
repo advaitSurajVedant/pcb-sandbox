@@ -10,3 +10,4 @@ NEXT: poll `tools/gpu-run --status <job>`, autopsy the run (name own-finisher@v2
 16:20 10-31: run dir is runs/wt/e14-own-finisher-v2-r1/runs/eval/own-finisher@v2-e14-c1/dev-v2-rs2 (30 of 56 boards, load 14); job out.log stays empty, normal. NEXT poll the same.
 16:52 10-31: 35 of 56 boards done, still running. NEXT poll the same.
 17:01 10-31: still 35 of 56 boards, running. NEXT poll the same.
+17:06 10-31: still 35 of 56 (dir count), running. NEXT poll the same.
