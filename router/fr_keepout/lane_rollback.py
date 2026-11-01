@@ -1,0 +1,123 @@
+"""E298 (E298_ROLLBACK=1, off by default): per-lane rollback after the Freerouting import and legalize.
+A lane (tight bus ribbon wire, work/lanes.json) is JOINED when same-net copper connects its near pad to its far pad.
+For each lane that is not joined, every track and via of its net is deleted from the board; the second Freerouting
+pass (reroute.reroute, existing wires protected) then routes only those nets.
+`joined` / `plan` are pure Python (toy-tested); `rollback` runs in KiCad's python (pcbnew): /usr/bin/python3 -m
+router.fr_keepout.lane_rollback <board> <lanes.json> <report.json>."""
+from __future__ import annotations
+
+import json
+import math
+import subprocess
+import sys
+from pathlib import Path
+
+TOL = 0.02
+
+
+def _sd(p, a, b):
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    L = dx * dx + dy * dy
+    t = 0.0 if L == 0 else max(0.0, min(1.0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L))
+    return math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy)
+
+
+def joined(tracks, vias, pad_a, pad_b) -> bool:
+    """tracks: [((x1,y1),(x2,y2),layer,width)]; vias: [(x,y)]; pad_*: (x, y, radius). Same-net copper only."""
+    n = len(tracks)
+    par = list(range(n))
+
+    def f(x):
+        while par[x] != x:
+            par[x] = par[par[x]]
+            x = par[x]
+        return x
+    for i in range(n):
+        a1, a2, la, _ = tracks[i]
+        for j in range(i + 1, n):
+            b1, b2, lb, _ = tracks[j]
+            if la != lb:
+                continue
+            if min(math.dist(p, q) for p in (a1, a2) for q in (b1, b2)) <= TOL:
+                par[f(i)] = f(j)
+    for v in vias:
+        on = [i for i in range(n) if min(math.dist(v, tracks[i][0]), math.dist(v, tracks[i][1])) <= TOL]
+        for i in on[1:]:
+            par[f(i)] = f(on[0])
+
+    def touching(pad):
+        return {f(i) for i in range(n) if _sd(pad[:2], tracks[i][0], tracks[i][1]) <= pad[2] + tracks[i][3] / 2 + 1e-6}
+    return bool(touching(pad_a) & touching(pad_b))
+
+
+def plan(lanes, tracks_by_net, vias_by_net, pads) -> dict:
+    """lanes: lanes.json list; pads[k] = (pad_a, pad_b). -> {"joined": [k], "rolled": [k], "nets": [net names]}"""
+    ok, bad, nets = [], [], []
+    for k, ln in enumerate(lanes):
+        t, v = tracks_by_net.get(ln["net"], []), vias_by_net.get(ln["net"], [])
+        pa, pb = pads[k]
+        if joined(t, v, pa, pb):
+            ok.append(k)
+        else:
+            bad.append(k)
+            if ln["net"] not in nets:
+                nets.append(ln["net"])
+    return {"joined": ok, "rolled": bad, "nets": nets}
+
+
+def rollback(board_path, lanes_path, report_path=None) -> dict:
+    import pcbnew
+    b = pcbnew.LoadBoard(str(board_path))
+    lanes = json.load(open(lanes_path))
+    tr, vi, objs = {}, {}, {}
+    for t in b.GetTracks():
+        name = t.GetNetname()
+        objs.setdefault(name, []).append(t)
+        if t.GetClass() == "PCB_VIA":
+            p = t.GetPosition()
+            vi.setdefault(name, []).append((p.x / 1e6, p.y / 1e6))
+        else:
+            s, e = t.GetStart(), t.GetEnd()
+            tr.setdefault(name, []).append(((s.x / 1e6, s.y / 1e6), (e.x / 1e6, e.y / 1e6), t.GetLayerName(), t.GetWidth() / 1e6))
+
+    def pad(ref):
+        r, n = ref.rsplit("-", 1)
+        p = b.FindFootprintByReference(r).FindPadByNumber(n)
+        c, sz = p.GetPosition(), p.GetSize()
+        return (c.x / 1e6, c.y / 1e6, min(sz.x, sz.y) / 2e6)
+    pads = [(pad(ln["near"]), pad(ln["far"])) for ln in lanes]
+    res = plan(lanes, tr, vi, pads)
+    removed = 0
+    for net in res["nets"]:
+        for o in objs.get(net, []):
+            b.Remove(o)
+            removed += 1
+    if removed:
+        b.Save(str(board_path))
+    res.update(lanes=len(lanes), joined_n=len(res["joined"]), rolled_n=len(res["rolled"]), removed_items=removed)
+    if report_path:
+        Path(report_path).write_text(json.dumps(res))
+    return res
+
+
+def run(board, work) -> dict:
+    """Called from the router (any python): does the rollback in KiCad's python; returns the report."""
+    work = Path(work)
+    root = Path(__file__).resolve().parents[2]
+    rep = work / "rollback.json"
+    r = subprocess.run(["/usr/bin/python3", "-m", "router.fr_keepout.lane_rollback", str(board), str(work / "lanes.json"), str(rep)],
+                       cwd=root, capture_output=True, text=True, timeout=600)
+    try:
+        d = json.loads(rep.read_text())
+        d.pop("joined", None)
+        return d
+    except Exception:  # noqa: BLE001
+        return {"error": (r.stderr or r.stdout)[-200:]}
+
+
+if __name__ == "__main__":
+    import os
+    out = rollback(sys.argv[1], sys.argv[2], sys.argv[3])
+    sys.stdout.write("\n" + json.dumps({k: v for k, v in out.items() if k in ("lanes", "joined_n", "rolled_n", "removed_items")}) + "\n")
+    sys.stdout.flush()
+    os._exit(0)
