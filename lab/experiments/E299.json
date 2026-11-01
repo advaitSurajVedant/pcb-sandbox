@@ -47,6 +47,12 @@
    "cycle": "20261031-201909-c1",
    "by": "builder",
    "note": "karabas: legalize deleted 211 = lane 1, FR near lane 112, other 98; srambo A13 pads U1-49/P11-3, lanes RD4 and A14 within 1.2mm; built E299_SITE and E299_FIXALL, launcher e299b_launch.py (not run)"
+  },
+  {
+   "when": "2026-10-31T20:30:31",
+   "cycle": "20261031-202655-c1",
+   "by": "builder",
+   "note": "karabas split of near-lane deletions: 42 fixed-in-dsn (33 overlap), 27 trimmed (20 overlap), 0 absent; FIXALL cannot fix; job e299b-20261031-202956 launched"
   }
  ],
  "status": "running",
