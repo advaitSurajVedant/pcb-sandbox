@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [3 h learn job (E311 10 workers) holds builder's one job slot → main bet can't route; chain the next run into it before launch](plan_long_learn_job_holds_builder_slot.md) — 11-01
 - [Combined job 30 workers + 2 arms overloaded box (load 46/32, 57/61 GB): both E313 arms died → cap ~12 FR, uptime/free at PLAN](plan_combined_job_worker_cap_check_load.md) — 11-01
 - [Lane hand-off check per board before launch; P8000 129 mm alarm was the check's bug (DA2 saved as DA0 + trims) → fix step checks the check first](plan_handoff_fix_per_board_export_check.md) — 11-01
 - [bd create --deps blocks:X = new bead BLOCKS X (launch bead went first, 11-01) → bd dep add <launch> <prep>, check bd ready](plan_bd_deps_blocks_direction.md) — 11-01

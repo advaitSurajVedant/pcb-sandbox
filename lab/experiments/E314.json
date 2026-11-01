@@ -1,0 +1,60 @@
+{
+ "id": "E314",
+ "title": "Which unclean board needs bus lanes with via rows: split each board's via and wire-blocked opens by bus wires",
+ "directive": "D014",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Most of Aleste's 100 via opens and P8000/karabas wire opens are bus wires (adjacent pins at both ends), so lanes that change layer as a group through a via row would reach them; if they are mostly single nets, the main bet's next board is elsewhere.",
+ "change": "No router change. From the scored Router v40 run (fr-keepout@v40-e14-c2, dev-v2-rs2) and its autopsy: tag each open on the 10 unclean boards as bus wire or not (tools/autopsy.py bundles membership), per cause; add per board the designer's vs our bus mm kept side by side and vias in rows.",
+ "check": "A table of the 10 unclean boards: opens by cause split bus / not bus; designer vs our bus mm kept; vias in rows ours vs designer. Decides the next lane board: the board with the most bus-wire opens (via + wires) wins, if it has 10 or more.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "Not a fix: past core experiments picked boards (karabas, srambo, P8000) without counting how many of each board's opens are bus wires; this counts it on all 10 unclean boards at once, from scored runs, with no routing.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-01T01:06:50",
+   "cycle": "20261101-010345-c1",
+   "by": "builder",
+   "note": "count bus-wire opens on 10 unclean boards"
+  },
+  {
+   "when": "2026-11-01T01:07:08",
+   "cycle": "20261101-010345-c1",
+   "by": "builder",
+   "note": "Table runs/builder/e314/{table,designer}.json. Bus-wire via+wires opens: Aleste 49 (of 170; via 37, wires 12, +11 free), P8000 8, karabas 3, nunchuk 1, other 6 boards 0. Pick: Aleste (only board >=10). Aleste bus mm kept 13140 of designer 27060 (ours 13235); vias in rows ours 28/673 vs designer 92/…"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-01T01:05:25",
+ "by": "lead",
+ "cycle": "20261101-010345-c1",
+ "similar": [
+  {
+   "id": "E310",
+   "score": 0.41
+  },
+  {
+   "id": "E255",
+   "score": 0.4
+  },
+  {
+   "id": "E198",
+   "score": 0.39
+  }
+ ],
+ "tasks": [],
+ "target": "via on Aleste, PSLab, 120-channel: 136 opens need a via (Aleste 100; we use 368 vias where the designer used 1041); wires on P8000, karabas: 23",
+ "history": [
+  {
+   "when": "2026-11-01T01:05:25",
+   "by": "lead",
+   "cycle": "20261101-010345-c1",
+   "what": "created"
+  }
+ ]
+}
