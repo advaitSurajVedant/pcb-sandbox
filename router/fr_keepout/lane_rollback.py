@@ -65,7 +65,21 @@ def plan(lanes, tracks_by_net, vias_by_net, pads) -> dict:
     return {"joined": ok, "rolled": bad, "nets": nets}
 
 
-def rollback(board_path, lanes_path, report_path=None) -> dict:
+def widen(lanes, res) -> dict:
+    """E298 round 2: add, for each lane not joined, its ribbon neighbours (one each side, same group, list order)."""
+    take = set(res["rolled"])
+    for k in res["rolled"]:
+        for j in (k - 1, k + 1):
+            if 0 <= j < len(lanes) and lanes[j].get("group") == lanes[k].get("group"):
+                take.add(j)
+    nets = []
+    for k in sorted(take):
+        if lanes[k]["net"] not in nets:
+            nets.append(lanes[k]["net"])
+    return dict(res, rolled=sorted(take), nets=nets, open_n=len(res["rolled"]))
+
+
+def rollback(board_path, lanes_path, report_path=None, neighbours=False) -> dict:
     import pcbnew
     b = pcbnew.LoadBoard(str(board_path))
     lanes = json.load(open(lanes_path))
@@ -87,6 +101,8 @@ def rollback(board_path, lanes_path, report_path=None) -> dict:
         return (c.x / 1e6, c.y / 1e6, min(sz.x, sz.y) / 2e6)
     pads = [(pad(ln["near"]), pad(ln["far"])) for ln in lanes]
     res = plan(lanes, tr, vi, pads)
+    if neighbours:
+        res = widen(lanes, res)
     removed = 0
     for net in res["nets"]:
         for o in objs.get(net, []):
@@ -100,12 +116,12 @@ def rollback(board_path, lanes_path, report_path=None) -> dict:
     return res
 
 
-def run(board, work) -> dict:
+def run(board, work, neighbours=False) -> dict:
     """Called from the router (any python): does the rollback in KiCad's python; returns the report."""
     work = Path(work)
     root = Path(__file__).resolve().parents[2]
     rep = work / "rollback.json"
-    r = subprocess.run(["/usr/bin/python3", "-m", "router.fr_keepout.lane_rollback", str(board), str(work / "lanes.json"), str(rep)],
+    r = subprocess.run(["/usr/bin/python3", "-m", "router.fr_keepout.lane_rollback", str(board), str(work / "lanes.json"), str(rep)] + (["--neighbours"] if neighbours else []),
                        cwd=root, capture_output=True, text=True, timeout=600)
     try:
         d = json.loads(rep.read_text())
@@ -117,7 +133,7 @@ def run(board, work) -> dict:
 
 if __name__ == "__main__":
     import os
-    out = rollback(sys.argv[1], sys.argv[2], sys.argv[3])
+    out = rollback(sys.argv[1], sys.argv[2], sys.argv[3], "--neighbours" in sys.argv)
     sys.stdout.write("\n" + json.dumps({k: v for k, v in out.items() if k in ("lanes", "joined_n", "rolled_n", "removed_items")}) + "\n")
     sys.stdout.flush()
     os._exit(0)

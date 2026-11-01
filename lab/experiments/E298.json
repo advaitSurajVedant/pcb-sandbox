@@ -29,6 +29,12 @@
    "cycle": "20261031-175756-c1",
    "by": "builder",
    "note": "read rollback run: unc 6, joined 57/63, bundle 0.30"
+  },
+  {
+   "when": "2026-10-31T18:04:19",
+   "cycle": "20261031-180133-c1",
+   "by": "builder",
+   "note": "build round 2 rollback with ribbon neighbours"
   }
  ],
  "status": "running",

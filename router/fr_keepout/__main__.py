@@ -902,6 +902,28 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
                 except Exception as e:  # noqa: BLE001
                     info["rollback"]["score_error"] = str(e)[:100]
             snaps.snap(out, "reroute")
+            if (os.environ.get("E298_ROUND2") == "1" and os.environ.get("E298_ROLLBACK") == "1" and rolled
+                    and (work / "lanes.json").exists()):
+                # E298 round 2 (default off): lanes still open take their ribbon neighbours out too; one more pass
+                try:
+                    shutil.copyfile(out, work / "pre_round2.kicad_pcb")
+                    r2 = lane_rollback.run(out, work, neighbours=True)
+                    info["round2"] = r2
+                    if r2.get("rolled_n") and r2.get("open_n"):
+                        info["round2"]["reroute"] = reroute.reroute(
+                            out, board, work / "input.kicad_pcb", inp, work, [],
+                            budget_s - (time.monotonic() - t0) - REROUTE_MARGIN_S, NO_FANOUT, clr_floor=clr_floor)
+                    pre = reroute._score(work / "pre_round2.kicad_pcb", work / "input.kicad_pcb", work)
+                    post = reroute._score(out, work / "input.kicad_pcb", work)
+                    info["round2"]["score_pre"], info["round2"]["score_post"] = pre, post
+                    if post > pre or not r2.get("open_n"):
+                        shutil.copyfile(work / "pre_round2.kicad_pcb", out)
+                        info["round2"]["reverted"] = True
+                except Exception as e:  # noqa: BLE001
+                    info["round2"] = {"error": str(e)[:120]}
+                    if (work / "pre_round2.kicad_pcb").exists():
+                        shutil.copyfile(work / "pre_round2.kicad_pcb", out)
+                snaps.snap(out, "round2")
             if budget_s - (time.monotonic() - t0) >= STUB_MIN_S:
                 info["stub"] = stub.stub_starved(out, work / "input.kicad_pcb", minima["min_track_width"],
                                                  t0 + budget_s - STUB_MARGIN_S)
