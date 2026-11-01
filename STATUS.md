@@ -1,13 +1,13 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet (keep bus wires together): the srambo route that keeps the bus lanes Freerouting connected and routes the others again started at 17:52 (about 20 minutes). Meanwhile the builder writes the script that reads it and checks it on the two earlier srambo runs (27 and 0 missing connections), so the result is read as soon as the route ends. More than 10 missing connections means no room is left and this line stops. No answer needed.
-- Learning bet (your directive on data first, AlphaChip): the re-route of the model's pick, the shortest-wire pick and the best layout runs right after the srambo route in the same job and ends about 18:45; then the builder reads whether the model's pick beats the shortest-wire pick by more than routing noise. No answer needed.
+- Main bet (keep bus wires together): the srambo route that keeps the bus lanes Freerouting connected and routes the others again has run since 17:52 and ends about 18:12. The script that reads it is written and checked on the two earlier srambo runs (27 and 0 missing connections; bus score 0.08 and 0.23 against the designer). More than 10 missing connections means no room is left and this line stops. No answer needed.
+- Learning bet (your directive on data first, AlphaChip): the re-route of the model's pick, the shortest-wire pick and the best layout runs right after, in the same job, ending about 18:45. While srambo routes, the builder writes the script that reads it, so the answer (does the model's pick beat the shortest-wire pick by more than routing noise) comes as soon as the job ends. No answer needed.
 - Finishing: our own search after Router v40 is confirmed by the Referee (missing connections 280 to 128/126/115, the same 46 clean boards). Its finer second round is still being scored, ending about 18:30. No answer needed.
 - [human] On 10-28 you approved letting the diagnosis tool read each board's own wire gap; it is not applied yet, and only you can change that shared tool. At the gap it uses now, 29 of 30 paths it says exist break KiCad's rules. If you don't apply it, the builder re-checks at the real gap by hand.
 - [human] 16 of the 128 missing connections are already joined by a copper fill, by KiCad's own check. I asked that the diagnosis tool stop counting them (option A; B: the builder subtracts them by hand). If you don't answer, the builder subtracts them, marked informational.
 - [human] The bundle score counts a bus once for every pair of chips it passes. I asked to count each wire once (option A); option B leaves it as it is. Counted once, we keep 42% (designers 12483 mm, ours 5291 mm). Until you answer, the builder's count is used, marked informational.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today (10-31): $111 of $140.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs in October: 4 of 4 used. Spend today (10-31): $112 of $140.
 
 ## Results (referee)
 - Own-search finisher after Router v40 (E252, own-finisher v1) under e14 on dev-v2-rs2, 3 runs (Referee pcb-an75): gain on opens, not on clean boards: clean 46/46/46 = v40 46/46, 0 lost, 0 gained, T0/T1 0; opens 280 -> 128/126/115; mean T2 .9951/.9955/.9955 vs .9938/.9928; DRC sum 1/2/2 vs 2/2. Champion unchanged.
@@ -38,9 +38,10 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261031-175326-c1, 10-31; E269 scoring since 10:55)
-- Builder c174928 (pcb-loln closed): chain job chain-e298-e297-20261031-175206 running (part 1 srambo rollback -> runs/builder/e298/srambo/all; part 2 E297 noise, 36 routes, ~18:45). E298 2/3.
-- Builder now (pcb-4d3a, P0, respecced "no waiting"): Part A scripts/e298_read.py on E296 run (27, 36/63) + lanes-off (0), bundle score vs DESIGNER's srambo; Part B when out.log says "part 1 e298 srambo exit": read.md table + word, exp step E298 once. Part A alone is not a step.
-- Then pcb-5v6n Part C (E297 4/4) after the whole job ends; E269 verdict (Referee pcb-hqkz, ~18:30).
-- Next PLAN: E298 word decides the core (GO: rollback on karabas + Aleste for the bundle score; STOP > 10: lesson names where the rolled-back nets fail). E297 word: GO = model pick as a placement version; stop = lesson.
+## Next (PLAN c20261031-175756-c1, 10-31; E269 scoring since 10:55)
+- Chain job chain-e298-e297-20261031-175206 running: part 1 srambo rollback (-> runs/builder/e298/srambo/all, ~18:12), part 2 E297 noise (~18:45). out.log empty at 17:58.
+- Builder (pcb-4d3a, P0, in progress): Part A done (scripts/e298_read.py; E296 27 unc, 38/63 joined, score .078; lanes-off 0, .232). Part B when out.log says "part 1 e298 srambo exit": read.md + word, exp step E298 once. Before that line: do pcb-5v6n's prep, no exp step.
+- pcb-5v6n prep (no routing): scripts/e297_noise_read.py on rows.jsonl, kinds model/wl/best only (drop old p0 rows). Part C proper after the job ends: noise.md + word, exp step E297 (4/4).
+- E269 verdict: Referee pcb-hqkz, ~18:30.
+- Next PLAN: E298 word (GO <=3 unc, >=30 joined, score > .232 -> rollback on karabas + Aleste; STOP >10 -> lesson names where the rolled-back nets fail; opens a slot for the next core experiment). E297 word: GO = model pick as a placement version; stop = lesson + model card.
 - RFCs open, no owner answer: bundle score once per wire; autopsy drops zone-joined opens; board clearance approved 10-28, not applied.
