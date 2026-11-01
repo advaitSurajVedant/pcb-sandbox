@@ -64,7 +64,8 @@
   "E285",
   "E287",
   "E290",
-  "E292"
+  "E292",
+  "E297"
  ],
  "result": "",
  "owner_note": "",
@@ -644,6 +645,12 @@
    "by": "lead",
    "cycle": "20261031-154536-c1",
    "what": "read: The placement model found no data to learn from: our placement search routes only 1 to 4 layouts per board and keeps none of the routed boards (E290 stopped). So we make the data first, as AlphaChip does before training: 16 different layouts of 8 boards that our placement leaves with missing…"
+  },
+  {
+   "when": "2026-10-31T17:09:08",
+   "by": "lead",
+   "cycle": "20261031-170712-c1",
+   "what": "experiment E297: Learned placement pick: rank candidate placements by their predicted routed open connections"
   }
  ]
 }

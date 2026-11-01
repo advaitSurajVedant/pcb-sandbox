@@ -25,11 +25,11 @@
    "note": "101/128 rows: room met on 5/8 boards; median Spearman hpwl -0.41, rudy -0.26, peak -0.22 (<0.6) -> room to learn"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Placement moves the routed result enough to learn from, and the cheap estimates cannot pick it: on 101 of 128 routed layouts of 8 unclean place-v2 boards, the best layout has 3 or more fewer open connections than joint-search-v5's kept one on 5 of 8 (LiPoSensor 2 vs 5, NavigationThing 2 vs 5, VariableGainAmplifier 2 vs 13, WeatherSpot 0 vs 4, Driverino 0 vs 7) and is clean on WeatherSpot, iCE40-I…",
  "created": "2026-10-31T15:49:35",
  "by": "lead",
  "cycle": "20261031-154536-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261031-160926-c1",
    "what": "budget +1: Step 1 built and dry-ran the job but could not launch it (the job runner needs committed code); step 2 launches, step 3 reads the spread table and gives the word"
+  },
+  {
+   "when": "2026-10-31T17:08:45",
+   "by": "lead",
+   "cycle": "20261031-170712-c1",
+   "what": "stopped: Placement moves the routed result enough to learn from, and the cheap estimates cannot pick it: on 101 of 128 routed layouts of 8 unclean place-v2 boards, the best layout has 3 or more fewer open connections than joint-search-v5's kept one on 5 of 8 (LiPoSensor 2 vs 5, NavigationThing 2 vs…"
   }
- ]
+ ],
+ "ended": "2026-10-31T17:08:45"
 }

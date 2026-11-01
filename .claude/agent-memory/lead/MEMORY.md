@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Handoff job ETA off (E292 "18:15", wc -l 116/128 at 17:12 → 17:30) → count rows + rate before stop/queue; chain gated launch into other bead's end](plan_count_rows_before_trusting_job_eta.md) — 10-31
 - [Diagnose bar met on finished rows (E292 87/128: room 5/8, 4 clean) → jq the rows at PLAN, read early, don't gate on job end](plan_partial_rows_decide_diagnose_early.md) — 10-31
 - [Role slot held → spec the no-routing split first, the run after the job ends (E295 s2: run blocked, budget burned 3/3 → +2)](plan_slot_held_no_routing_step_first.md) — 10-31
 - [Missing-from-input fix: cross failures with presence first (E295 s1: 29/63 lanes dropped, but open = missing 18/29 vs present 17/34) → toy mechanism test can stop it](plan_presence_cross_before_export_fix.md) — 10-31
