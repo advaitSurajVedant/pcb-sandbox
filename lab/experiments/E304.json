@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T21:07:00",
+   "cycle": "20261031-205717-c1",
+   "by": "builder",
+   "note": "Step 1 no routing: sandwiched-pin table (scripts/e304_sandwich.py) srambo 11 pads, only 1 signal (U1-16, 1-pin net), rest power; karabas 11, 10 signal. /A13 (U1-49,P11-3) NOT listed: P11-3 sits at the row end beside one lane (A14 at P11-4), U1-49 is 7 pins from the nearest lane pin U1-42. Stop rule…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
