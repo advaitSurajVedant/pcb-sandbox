@@ -25,11 +25,11 @@
    "note": "STOP (informational): finisher rounds 1-4 on srambo lane board: opens 1 -> 1, DRC new 0, kept [0,0,0,0], r3 alone-lay found 0 paths for /A13 at 0.254 width on grids 0.056/0.114. Part that failed: all rounds, no path/via spot fits between lanes RD4 and A14, so lanes fixed in place block it. Bundle s…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Own-finisher v2 rounds 1-4 closed 0 of 1 opens on srambo's lane board (kept 0,0,0,0; no new DRC; 8 s): round 3 found no path for /A13 even laid alone at 0.254 mm on grids 0.056/0.114. The part that fails is the fixed lanes RD4 and A14 within 1.2 mm of /A13's pads U1-49/P11-3: no via spot fits between them, so any finisher that keeps lanes fixed cannot close it; step 2 (per-board pick) had no clea…",
  "created": "2026-10-31T20:40:11",
  "by": "lead",
  "cycle": "20261031-203835-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261031-203835-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T20:45:40",
+   "by": "lead",
+   "cycle": "20261031-204346-c1",
+   "what": "stopped: Own-finisher v2 rounds 1-4 closed 0 of 1 opens on srambo's lane board (kept 0,0,0,0; no new DRC; 8 s): round 3 found no path for /A13 even laid alone at 0.254 mm on grids 0.056/0.114. The part that fails is the fixed lanes RD4 and A14 within 1.2 mm of /A13's pads U1-49/P11-3: no via spot f…"
   }
- ]
+ ],
+ "ended": "2026-10-31T20:45:40"
 }

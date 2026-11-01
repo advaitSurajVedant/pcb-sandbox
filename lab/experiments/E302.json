@@ -1,0 +1,54 @@
+{
+ "id": "E302",
+ "title": "Transplant the plain board's wires: in srambo's lane board, replace the copper of the open net and the two lanes beside it with the lanes-off board's legal wir…",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "The lanes-off srambo board is clean, so it holds a legal route for /A13, RD4 and A14 together. Copying those three nets' wires and vias from it into the lane board (after removing their lane-board copper) closes /A13 if the rest of the lane board does not sit where those wires go; srambo is then clean with every other lane kept, bundle score still far above .232.",
+ "change": "scripts/ or router/: a transplant step: for each unconnected net on the lane board, take it and the nets whose lane copper lies within 1.2 mm of its pads; delete their copper on the lane board; copy their tracks and vias from the lanes-off board; DRC; if the copy clashes, add the clashing nets to the set once and repeat. No Freerouting, no finisher.",
+ "check": "Step 1 (informational, srambo only): KiCad unconnected on the transplanted board (GO 0; stop if 1 or more after the one widening), DRC not above 96 and 0 shorts, bundle score (tools/autopsy.py bundles) above .232, nets transplanted (count). Step 2 only if GO: same step on karabas-nano's lane board (84 open) as a size check, then the next PLAN decides a per-board pick version for the Referee.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E298/E299 re-routed the lanes in the way with a second Freerouting pass (the part that fails), E301 searched with the lanes fixed (no via spot); this does no search: it copies wires already proven legal on the clean lanes-off board, so it only fails where the two boards' other copper collide.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-10-31T20:48:37",
+   "cycle": "20261031-204346-c1",
+   "by": "builder",
+   "note": "srambo transplant of A13,RD4,A14 from lanes-off board: 5 shorts, 16 crossings, 1 unconnected (TDO). After one widening (A15,TCK,TDI,TMS,REN,EMMU_11,RD5): 15 shorts, 17 crossings, still 1 unconnected. STOP. Informational. runs/builder/e302/srambo/info.json"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T20:46:04",
+ "by": "lead",
+ "cycle": "20261031-204346-c1",
+ "similar": [
+  {
+   "id": "E301",
+   "score": 0.66
+  },
+  {
+   "id": "E291",
+   "score": 0.56
+  },
+  {
+   "id": "E294",
+   "score": 0.55
+  }
+ ],
+ "tasks": [],
+ "target": "wires and bundles (8.5) on srambo: lane board (E299 job e299b) 1 unconnected (/A13, no via spot between fixed lanes RD4 and A14 within 1.2 mm of pads U1-49/P11-3; own finisher 0 of 1, E301); bundle score .587 vs lanes-off .232; DRC 96",
+ "history": [
+  {
+   "when": "2026-10-31T20:46:04",
+   "by": "lead",
+   "cycle": "20261031-204346-c1",
+   "what": "created"
+  }
+ ]
+}
