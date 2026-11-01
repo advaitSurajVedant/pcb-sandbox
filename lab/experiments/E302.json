@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E298/E299 re-routed the lanes in the way with a second Freerouting pass (the part that fails), E301 searched with the lanes fixed (no via spot); this does no search: it copies wires already proven legal on the clean lanes-off board, so it only fails where the two boards' other copper collide.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T20:48:37",
+   "cycle": "20261031-204346-c1",
+   "by": "builder",
+   "note": "srambo transplant of A13,RD4,A14 from lanes-off board: 5 shorts, 16 crossings, 1 unconnected (TDO). After one widening (A15,TCK,TDI,TMS,REN,EMMU_11,RD5): 15 shorts, 17 crossings, still 1 unconnected. STOP. Informational. runs/builder/e302/srambo/info.json"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
