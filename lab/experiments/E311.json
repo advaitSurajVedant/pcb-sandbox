@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E292/E297 used 8 small boards only; the 5 big boards hold 190 of 237 opens and have no labels",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-01T00:26:20",
+   "cycle": "20261101-002332-c1",
+   "by": "builder",
+   "note": "write big-board layout maker and launcher, check 40 layouts legal"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
