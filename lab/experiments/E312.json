@@ -1,0 +1,47 @@
+{
+ "id": "E312",
+ "title": "Lanes Freerouting blames are dropped: keep only the bus lanes that block nothing in a measured Freerouting pass on karabas",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "The lanes board loses 23 connections inside Freerouting because some lanes sit where other nets must pass. Dropping the lanes that Freerouting's own pass shows in the way (and the lanes of nets it left open) keeps most bus copper and brings the opens back to Router v40's level.",
+ "change": "1) No routing: from E308 run B's stage-02 snapshot (runs/builder/e310/B_02-import.json and the lanes list), drop set = lane bundles whose nets are blockers of any open there, plus lane bundles with a net open there; report lanes kept of 38 nets and their mm. 2) One karabas run with only the kept lanes, same pipeline as E308 B, PCB_STAGES=1.",
+ "check": "Builder numbers, informational, then Referee: karabas opens right after Freerouting 49 -> <= 30 (v40 fastloop 26); final KiCad unconnected 54 -> <= 15 (v40 scored 10); bus kept side by side >= 780 mm (v40 fastloop; scored v40 988). Stop line: stage-02 opens still >= 40, or fewer than 8 of 38 lane nets kept (then it is v40 again): the lanes line stops.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E303 dropped lanes by a geometric check before any route and could not see the wall Freerouting builds at a net's end; here the drop set comes from Freerouting's own measured pass (blockers per open at stage 02), not from a prediction.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-01T00:24:48",
+ "by": "lead",
+ "cycle": "20261101-002332-c1",
+ "similar": [
+  {
+   "id": "E303",
+   "score": 0.66
+  },
+  {
+   "id": "E310",
+   "score": 0.63
+  },
+  {
+   "id": "E305",
+   "score": 0.6
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on karabas-nano: lanes board 49 open right after Freerouting vs Router v40 26 (16 blocked by wires of lane nets, 26 via, 7 free); ends 54 vs v40 10; bus kept 570 mm vs v40 988",
+ "history": [
+  {
+   "when": "2026-11-01T00:24:48",
+   "by": "lead",
+   "cycle": "20261101-002332-c1",
+   "what": "created"
+  }
+ ]
+}
