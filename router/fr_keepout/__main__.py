@@ -797,6 +797,12 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
         from router.fr_keepout import staged as _st201
         text = _st201.only_nets(text, set(Path(os.environ["E201_NETS_FILE"]).read_text().split("\n")) - {""})
     dsn.write_text(text)
+    if rb_info and rb_info.get("applied") and ribbon.LANE and os.environ.get("E308_ARM"):  # E308: copper on the board vs copper in the DSN
+        from router.fr_keepout import lane_ribbon as _l308
+        if _l308.ARM == "B":
+            rb_info["stripped_ungated"] = _l308.strip_ungated(work)
+        rb_info["export_check"] = _l308.export_check(work, text)
+        print("E308 export check", rb_info["export_check"], flush=True)
     info["minima"] = minima
     info["keepouts"] = len(items)
     left, job_timeout = ((lambda b, e: e105.plan_floor(b, e, base.plan)) if e105.enabled() else base.plan)(

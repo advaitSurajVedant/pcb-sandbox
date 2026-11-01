@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E295 put the 24 capped lanes in the dsn; E306 shows 18 other lane nets (12 not in lanes.json) stay on the board unexported. This writes or strips ALL board copper, checked in mm per net, not just lanes.json.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-10-31T22:20:47",
+   "cycle": "20261031-221804-c1",
+   "by": "builder",
+   "note": "find why 18 lane nets miss dsn; add export check"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
