@@ -16,15 +16,37 @@ SRC = L.ROOT / "runs/builder/e292/full"
 OUT = L.ROOT / "runs/builder/e297/noise"
 
 
+def add_best(picks):
+    """best = fewest opens among E292's rows of the board (status ok, P0 legal), ties lowest i."""
+    for b, p in picks.items():
+        c = []
+        for f in (SRC / b).glob("*/row.json"):
+            r = json.load(open(f))
+            if r.get("status") == "ok" and r.get("opens") is not None and r.get("P0", True):
+                c.append((r["opens"], int(f.parent.name)))
+        if c:
+            p["best"] = min(c)[1]
+    return picks
+
+
+def done_keys():
+    out = set()
+    f = OUT / "rows.jsonl"
+    if f.is_file():
+        for line in open(f):
+            r = json.loads(line)
+            if r.get("status") == "ok":
+                out.add((r["board"], r["kind"], r["i"], r["rep"]))
+    return out
+
+
 def jobs(picks, reps):
-    seen, out = set(), []
+    out = []
     for k in range(reps):
         for b, p in picks.items():
-            for kind in ("model", "wl", "p0"):
-                i = p[kind]
-                out.append((b, kind, i, k))
-    for j in out:
-        seen.add((j[0], j[2]))
+            for kind in ("model", "wl", "best"):
+                if kind in p:
+                    out.append((b, kind, p[kind], k))
     return out
 
 
@@ -60,16 +82,19 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--jobs", type=int, default=8)
-    ap.add_argument("--reps", type=int, default=3)
+    ap.add_argument("--reps", type=int, default=2)
     a = ap.parse_args()
-    picks = json.load(open(L.ROOT / "runs/builder/e297/picks.json"))
-    js = jobs(picks, a.reps)
+    pf = L.ROOT / "runs/builder/e297/picks.json"
+    picks = add_best(json.load(open(pf)))
+    pf.write_text(json.dumps(picks))
+    dk = done_keys()
+    js = [j for j in jobs(picks, a.reps) if j not in dk]
     if a.dry_run:
         miss = [j for j in js if not (SRC / j[0] / str(j[2]) / "placed.kicad_pcb").is_file()]
         print(json.dumps({"jobs": len(js), "missing_placed": len(miss), "first": js[:3]}))
         return
     OUT.mkdir(parents=True, exist_ok=True)
-    with ThreadPoolExecutor(max_workers=a.jobs) as ex, open(OUT / "rows.jsonl", "w") as f:
+    with ThreadPoolExecutor(max_workers=a.jobs) as ex, open(OUT / "rows.jsonl", "a") as f:
         for r in ex.map(one, js):
             f.write(json.dumps(r) + "\n")
             f.flush()
