@@ -1,0 +1,47 @@
+{
+ "id": "E300",
+ "title": "Learned placement pick, output fixed: write the picked layout without the trial copper",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "E297's ranker (beat wire length and random on 5 of 8 held-out boards) gives more clean boards than joint-search-v5 once its output is the picked placement alone: footprint positions moved, the input board's tracks, vias and zones byte-for-byte as given.",
+ "change": "learned_pick: after choosing the layout, write the starter board with only the footprint positions/orientations of the pick (no tracks, vias or zone fills from the trial routes); a P0 self-check on all 35 place-v2 boards before registering (0 boards with copper added, zones unchanged); register as a new version for the Referee.",
+ "check": "Referee on place-v2 (pin40, e14): P0 fails 0/35 (gate); GO: clean boards above joint-search-v5's 19/35 with no board lost; model card filled (train/held-out numbers from E297, baseline wire-length pick).",
+ "budget": 2,
+ "why_budget": "1 step: fix the writer + P0 self-check on 35 boards + register; 1 spare if the self-check finds another leak.",
+ "why_new": "Bug fix only: same model and pick as E297; E297's verdict is broken because the output carried trial copper, so the pick was never scored.",
+ "bugfix": "E297",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T20:20:30",
+ "by": "lead",
+ "cycle": "20261031-201909-c1",
+ "similar": [
+  {
+   "id": "E297",
+   "score": 0.41
+  },
+  {
+   "id": "E045",
+   "score": 0.23
+  },
+  {
+   "id": "E127",
+   "score": 0.22
+  }
+ ],
+ "tasks": [],
+ "target": "wires, walled and via on place-v2: 16 of 35 boards not clean after joint-search-v5 (e12); E297's pick was never judged: its output kept the routed trial copper, P0 failed 18/35 (17 boards with added tracks or vias, 1 changed zone)",
+ "history": [
+  {
+   "when": "2026-10-31T20:20:30",
+   "by": "lead",
+   "cycle": "20261031-201909-c1",
+   "what": "created"
+  }
+ ]
+}

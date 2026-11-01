@@ -65,7 +65,8 @@
   "E287",
   "E290",
   "E292",
-  "E297"
+  "E297",
+  "E300"
  ],
  "result": "",
  "owner_note": "",
@@ -651,6 +652,12 @@
    "by": "lead",
    "cycle": "20261031-170712-c1",
    "what": "experiment E297: Learned placement pick: rank candidate placements by their predicted routed open connections"
+  },
+  {
+   "when": "2026-10-31T20:20:30",
+   "by": "lead",
+   "cycle": "20261031-201909-c1",
+   "what": "experiment E300: Learned placement pick, output fixed: write the picked layout without the trial copper"
   }
  ]
 }
