@@ -7,7 +7,7 @@
  "hypothesis": "A small ranker trained on the routed outcome of each layout (its open connections, their autopsy causes, its partial score) picks layouts with fewer opens than wire length, crowding or a random pick on boards it did not train on, because placement moves the opens a lot (E292) and the cheap estimates miss what blocks the router.",
  "change": "Step 1 (no routing, now): features per layout from the placement alone (per-layer crowding maps, ratsnest crossings, pin density next to chips and connectors, pads near the edge, length per net class); a pairwise ranker within each board (logistic or boosted trees on feature differences); leave-one-board-out over E292's 8 boards on all its finished rows. Step 2 (routing, after E296 frees the slot): route the model's pick, the wire-length pick and placement 0 three times each on the 8 boards, to measure how much the same layout's opens vary. Step 3 if GO: placement version joint-search-v6 that makes a larger pool, routes the model's top few and keeps the best legal board, for the Referee on place-v2.",
  "check": "Leave-one-board-out on E292's 8 boards: the model's top pick's routed opens vs the wire-length pick, the crowding pick and a random pick (the board's mean opens). GO: the model's pick has fewer opens than both the wire-length pick and random on 5+ of 8 held-out boards, its summed opens are 20%+ below the best estimate's, and step 2 shows that gap is larger than the same layout's spread. Stop line: the model is no better than random on 4+ of 8 boards; then the card says which part failed (features, labels or pool).",
- "budget": 4,
+ "budget": 6,
  "why_budget": "",
  "why_new": "E290 had no data (1 to 4 routed layouts per board, none kept); E292 now gives 16 routed layouts per board with opens and causes, and shows the room (5 of 8) and that the estimates fail; this learns from those labels and checks the label noise.",
  "bugfix": "",
@@ -61,6 +61,12 @@
    "by": "lead",
    "cycle": "20261031-170712-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T18:18:54",
+   "by": "lead",
+   "cycle": "20261031-181725-c1",
+   "what": "budget +2: Lead count on 42 of 48 noise rows (informational): the model's pick has fewer opens than the wire-length pick on 7 of 8 boards (about 16 vs 51 summed), and the same layout routed twice moves by 0 to 2; step 3 (the placement version for the Referee) needs 1 build step and 1 for its card o…"
   }
  ]
 }
