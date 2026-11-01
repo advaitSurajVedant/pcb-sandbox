@@ -25,11 +25,11 @@
    "note": "STEP1 (no routing, informational). Walled-pad check router/fr_keepout/lane_room.py (E303_ROOM=1 in lane_ribbon.prepare), launcher router/e303_launch.py (not run). Table, planned lanes+straight stubs to pad centres: srambo walled 7 pads (U1-50 /A12, U1-51 +3V3, U1-52 /A11, C2-1, C2-2, C3-2, C8-2), l…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The pre-route lane check is the part that fails: on planned lanes with straight stubs to pad centres it walls 7 srambo pads (U1-50 /A12, U1-51 +3V3, U1-52 /A11, C2, C3, C8) and drops 24 of 63 lanes (stop line 8; karabas 17 of 24), and never lists /A13; on the real lane copper 0 pads are walled. Planned lanes end about 20 mm short of P11, so /A13's wall is made later, by Freerouting's end stretche…",
  "created": "2026-10-31T20:52:10",
  "by": "lead",
  "cycle": "20261031-204953-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261031-204953-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T21:04:49",
+   "by": "lead",
+   "cycle": "20261031-205717-c1",
+   "what": "stopped: The pre-route lane check is the part that fails: on planned lanes with straight stubs to pad centres it walls 7 srambo pads (U1-50 /A12, U1-51 +3V3, U1-52 /A11, C2, C3, C8) and drops 24 of 63 lanes (stop line 8; karabas 17 of 24), and never lists /A13; on the real lane copper 0 pads are wa…"
   }
- ]
+ ],
+ "ended": "2026-10-31T21:04:49"
 }
