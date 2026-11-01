@@ -1,0 +1,47 @@
+{
+ "id": "E296",
+ "title": "Tight lane gap on srambo: lay each fixed bus lane one wire plus clearance from its neighbour (not 1.5 mm), all 63 lanes exported, so legalize keeps Freerouting…",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Freerouting lays the near and far halves of a lane's net inside the 1.5 mm gap it sees as free between lanes; our lane copper put back later fills that gap and legalize deletes the halves. With the gap at one wire plus clearance there is no free strip to route into, so the halves stay and the lanes end joined.",
+ "change": "No new code: router/e295_launch.py srambo with E295_CAP=1 and E295_TIGHT=1 (built and tested in E295 step 3, tests/test_e295_tight.py), under tools/gpu-run; then scripts/e295_split.py on the new run.",
+ "check": "srambo, lanes on vs E291/E293 runs: Freerouting halves legalize deletes at stage 03 on lanes that end open (15 of 17 now; line <= 4), KiCad unconnected at stage 08 (47; line <= 10) and on the final board (line <= 3), lane mm on the final board (line >= 766), srambo bundle score vs the lanes-off run. Stop if legalize still deletes 8 or more halves: the gap is not the cause.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E295 found the cause (legalize deletes lane halves that Freerouting laid in the gap between lanes) and built the fix but never routed it; this experiment is only that run and its read.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-10-31T17:03:30",
+ "by": "lead",
+ "cycle": "20261031-170129-c1",
+ "similar": [
+  {
+   "id": "E291",
+   "score": 0.41
+  },
+  {
+   "id": "E295",
+   "score": 0.4
+  },
+  {
+   "id": "E279",
+   "score": 0.39
+  }
+ ],
+ "tasks": [],
+ "target": "bundles (8.5) and wires on srambo: legalize deletes Freerouting's halves of 15 of 17 kept lanes that end open (clash with other lanes' locked copper in the 1.5 mm gap); KiCad 47 unconnected at stage 08 (lanes-off run 0); best final lane 566 mm (line 766)",
+ "history": [
+  {
+   "when": "2026-10-31T17:03:30",
+   "by": "lead",
+   "cycle": "20261031-170129-c1",
+   "what": "created"
+  }
+ ]
+}

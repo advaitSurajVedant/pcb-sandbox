@@ -43,11 +43,11 @@
    "note": "step3 done: legalize drops halves of 15/17 open lanes (clash with other lanes copper in the a..c gap); E295_TIGHT flag + test; cap 63/63; launcher sets CAP+TIGHT, not launched"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Our legalize step (stage 03) is the part that fails, not Freerouting or the export once capped: at import 33 of 34 present lanes are joined pad to pad, then legalize deletes Freerouting's halves of 15 of the 17 kept lanes that end open, because they clash with other lanes' locked copper (274 of 434 clashes within 1.2 mm of the 1.5 mm gap Freerouting saw as free). The export dropped 29 of 63 lanes…",
  "created": "2026-10-31T16:37:01",
  "by": "lead",
  "cycle": "20261031-163403-c1",
@@ -79,6 +79,13 @@
    "by": "lead",
    "cycle": "20261031-165246-c1",
    "what": "budget +2: Step 2's result note counted as a step (3/3), and the srambo run never ran: the builder's one job slot is held by E292 until ~18:15. Step 3 splits where the 17 kept lanes lose their far leg and fixes it (no routing); step 4 runs srambo once with the cap and the fix; then the verdict."
+  },
+  {
+   "when": "2026-10-31T17:03:23",
+   "by": "lead",
+   "cycle": "20261031-170129-c1",
+   "what": "stopped: Our legalize step (stage 03) is the part that fails, not Freerouting or the export once capped: at import 33 of 34 present lanes are joined pad to pad, then legalize deletes Freerouting's halves of 15 of the 17 kept lanes that end open, because they clash with other lanes' locked copper (2…"
   }
- ]
+ ],
+ "ended": "2026-10-31T17:03:23"
 }
