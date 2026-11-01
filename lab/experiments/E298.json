@@ -7,7 +7,7 @@
  "hypothesis": "With tight lanes, 36 of 63 lanes end joined pad to pad and keep their ribbon; the 27 Freerouting leaves unjoined block only themselves. Removing those 27 lanes' copper and re-routing just their nets on the finished board closes them (the lanes-off run is clean), so the board ends near clean and keeps the 36 joined ribbons.",
  "change": "New stage after the Freerouting import in router/e295_launch.py (env E298_ROLLBACK=1, off by default): find lanes whose net is not joined pad to pad (same test as scripts/e296_split.py), delete that lane's fixed copper and the net's loose pieces, export only those nets to a second Freerouting pass with everything else fixed, import; then the usual legalize and cleanup. Toy test in tests/. Run srambo with E295_CAP=1 E295_TIGHT=1 E298_ROLLBACK=1, PCB_STAGES=1.",
  "check": "srambo, rollback run vs E296 run (27 unconnected final) and the lanes-off run (0): KiCad unconnected on the final board (line <= 3), lanes joined pad to pad on the final board (E296 36 of 63; line >= 30), their side-by-side mm on the final board, and srambo's bundle score with the designer's board as reference vs the lanes-off run (line: higher). Stop if the second pass leaves more than 10 unconnected: the finished board has no room for the rolled-back nets.",
- "budget": 3,
+ "budget": 5,
  "why_budget": "",
  "why_new": "E288 joined open laned nets with our own finisher while their lane copper stayed in the way (and legalize then stripped lanes); here the failed lane's copper is removed and Freerouting re-routes the net from scratch, on the tight-gap pipeline where legalize no longer deletes lane pieces (E296).",
  "bugfix": "",
@@ -61,6 +61,12 @@
    "by": "lead",
    "cycle": "20261031-173308-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-10-31T18:02:45",
+   "by": "lead",
+   "cycle": "20261031-180133-c1",
+   "what": "budget +2: Round 1 closed 21 of the 27 unjoined lanes (KiCad unconnected 27 to 6, lanes joined 57 of 63, bundle score 0.30 vs 0.232 lanes-off, DRC 96 = baseline 96): the best core result in 60 tries, between the go line (<=3) and the stop line (>10). One more round that also takes out each open lan…"
   }
  ]
 }
