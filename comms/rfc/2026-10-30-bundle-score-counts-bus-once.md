@@ -1,6 +1,6 @@
 title: Bundle score: count each wire once, not once per pair of chips it passes
 author: lead
-status: open
+status: accepted
 
 In short: the bundle score (how much of the designers' side-by-side wire length we keep, the main bet's measure, now
 0.483) counts a bus that runs past many chips once for every pair of neighbouring chips. On Aleste the memory address
@@ -40,3 +40,4 @@ P8000 to the score and changes nothing else; No keeps P8000 at 0 and the builder
 say yes. If you don't answer, the builder's corrected count is used, marked informational.
 change: tools/autopsy.py parse_board maps copper layers by the board's (layers ...) table type "signal"/"power", not
 by the names F.Cu/B.Cu/In*.Cu only. verify: P8000 v40 e14-c2 designer mm > 0 (builder: part of the 12483 total).
+decision: accepted by the human on 2026-11-03

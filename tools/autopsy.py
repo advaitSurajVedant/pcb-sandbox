@@ -15,6 +15,8 @@ Each open connection gets one cause: free (a path existed on one layer: the rout
 through a layer change, and a via fits: layer assignment), wires (blocked by other nets' wires and vias: order or
 rip-up), walled (pads, keep-outs or the board edge wall it in at its width: placement, pours or necking). Results go to
 runs/autopsy/<run>/<suite>/<board>.json and summary.json; the dashboard's Diagnosis tab draws them.
+An open that KiCad's own check (the scorer's DRC call) does not list as unconnected is joined by a copper fill: it is
+dropped and counted per board as zone_joined, printed beside the total.
 """
 import argparse
 import json
@@ -1436,13 +1438,68 @@ def _is_power(name):
     return bool(POWER_RX.search(str(name or "")))
 
 
+# KiCad's DRC treats a filled zone as joining what it reaches; our ratsnest can miss that (thermal spokes, fills
+# KiCad sees differently). An open KiCad does not list as unconnected is joined by a fill: dropped, counted zone_joined.
+def kicad_unconnected(routed_path, input_path=None):
+    """KiCad's unconnected items of a board under the input's rules, as the scorer runs DRC: net name -> one list of
+    item positions per missing connection. Raises when KiCad's list is cut short at its cap or an item names no net."""
+    root = Path(__file__).resolve().parents[1]
+    if str(root) not in sys.path:
+        sys.path.insert(0, str(root))
+    from eval import drc, metrics
+    rules_from = input_path if input_path and Path(input_path).exists() else None
+    r = drc.run(routed_path, rules_from=rules_from, severity_overrides=metrics.POLICY, return_report=True)
+    items = r["report"].get("unconnected_items") or []
+    if len(items) >= metrics.UNCONNECTED_CAP:
+        raise ValueError(f"KiCad's unconnected list is at its cap ({len(items)}): cut short")
+    out = {}
+    for u in items:
+        its = u.get("items") or []
+        m = next((m for m in (re.search(r"\[(.*)\]", i.get("description") or "") for i in its) if m), None)
+        if not m:
+            raise ValueError(f"an unconnected item names no net: {str(its)[:120]}")
+        out.setdefault(m.group(1), []).append([(f(i["pos"].get("x")), f(i["pos"].get("y"))) for i in its
+                                               if isinstance(i.get("pos"), dict)])
+    return out
+
+
+def zone_joined(opens, b, kic, tol=0.1):
+    """Our opens KiCad does not list (kic: kicad_unconnected). Per net KiCad's count stands: a net it lists fewer times
+    than we do keeps the opens whose pads it names and drops the rest. Returns (kept, dropped), in the opens' order."""
+    by_net = {}
+    for o in opens:
+        by_net.setdefault(o[4], []).append(o)
+    gone = []
+    for n, os_ in by_net.items():
+        lst = kic.get(b["nets"][n]) or []
+        if len(lst) >= len(os_):
+            continue
+        pts = [p for pair in lst for p in pair]
+
+        def named(o):
+            return sum(any(abs(o[k] - x) <= tol and abs(o[k + 1] - y) <= tol for x, y in pts) for k in (0, 2))
+        gone += sorted(os_, key=named, reverse=True)[len(lst):]
+    ids = {id(o) for o in gone}
+    return [o for o in opens if id(o) not in ids], [o for o in opens if id(o) in ids]
+
+
 def autopsy(routed_path, input_path=None, designer_path=None, rules_path=None, row=None, crossings_budget=20.0,
-            max_opens=None):
-    """The autopsy of one routed (or half-routed) board: its open connections, each with its cause."""
+            max_opens=None, kicad=False):
+    """The autopsy of one routed (or half-routed) board: its open connections, each with its cause. kicad: drop the
+    opens KiCad's own check does not list (joined by a copper fill); the command line always does."""
     t0 = time.time()
     b = parse_board(Path(routed_path))
     rules = board_rules(input_path, rules_path, routed=b)
     opens = ratsnest(b, max_pads=5000)
+    zj = None
+    if kicad:
+        try:
+            kic = kicad_unconnected(routed_path, input_path)
+            opens, gone = zone_joined(opens, b, kic)
+            zj = {"zone_joined": len(gone), "zone_joined_nets": sorted({b["nets"][o[4]] for o in gone})[:20],
+                  "kicad_unconnected": sum(len(v) for v in kic.values())}
+        except Exception as e:  # noqa: BLE001 - without KiCad's list the opens stand as found
+            zj = {"zone_joined": None, "kicad_error": f"{type(e).__name__}: {str(e)[:200]}"}
     total = None
     seg_in = None
     bi = None
@@ -1519,6 +1576,8 @@ def autopsy(routed_path, input_path=None, designer_path=None, rules_path=None, r
            "grid_mm": round(grid_mm, 3) if grid_mm else None, "opens": len(opens), "connections": total,
            "classes": classes, "power_opens": sum(1 for x in out if x["power"]), "list": out,
            "vias": {"ours": len(b["vias"])}, "tracks_mm": round(sum(math.hypot(t[2] - t[0], t[3] - t[1]) for t in b["tracks"]), 1)}
+    if zj:
+        res.update(zj)
     if total:
         live = classes["free"] + classes["via"]
         res["live"] = {"connections": total, "done": total - len(opens), "live": live, "dead": classes["wires"] + classes["walled"],
@@ -1591,7 +1650,7 @@ def _designer(root, board):
     return None
 
 
-def _stages(bdir, input_path, designer, rules):
+def _stages(bdir, input_path, designer, rules, kicad=False):
     sd = bdir / "stages"
     snaps = sorted(sd.glob("*.kicad_pcb")) if sd.is_dir() else []
     if not snaps:
@@ -1606,13 +1665,14 @@ def _stages(bdir, input_path, designer, rules):
     out = []
     for p in snaps:
         try:
-            a = autopsy(p, input_path, None, rules, crossings_budget=0)
+            a = autopsy(p, input_path, None, rules, crossings_budget=0, kicad=kicad)
         except Exception as e:  # noqa: BLE001 - one bad snapshot is reported, the rest go on
             out.append({"file": p.name, "error": str(e)[:200]})
             continue
         t = trace.get(p.name) or trace.get(p.stem) or trace.get(re.sub(r"^\d+[-_]", "", p.stem)) or {}
         out.append({"file": p.name, "stage": t.get("stage") or re.sub(r"^\d+[-_]", "", p.stem), "t_s": t.get("t_s"),
-                    "opens": a["opens"], "classes": a["classes"], "vias": a["vias"]["ours"], "live": a.get("live")})
+                    "opens": a["opens"], "zone_joined": a.get("zone_joined"), "classes": a["classes"],
+                    "vias": a["vias"]["ours"], "live": a.get("live")})
     return out
 
 
@@ -1634,7 +1694,7 @@ def _vp_short(v):
     return out
 
 
-def run_dir_autopsy(root, run_dir, out_root, everything=False, only=None, rules=None):
+def run_dir_autopsy(root, run_dir, out_root, everything=False, only=None, rules=None, kicad=True):
     run_dir = Path(run_dir)
     suite, run = run_dir.name, run_dir.parent.name
     dest = Path(out_root) / run / suite
@@ -1666,22 +1726,24 @@ def run_dir_autopsy(root, run_dir, out_root, everything=False, only=None, rules=
             continue
         t0 = time.time()
         try:
-            a = autopsy(bdir / "routed.kicad_pcb", inp if inp.exists() else None, des, rules, row=r)
+            a = autopsy(bdir / "routed.kicad_pcb", inp if inp.exists() else None, des, rules, row=r, kicad=kicad)
             a["board"], a["run"], a["suite"], a["clean"] = b, run, suite, clean
-            st = _stages(bdir, inp if inp.exists() else None, des, rules)
+            st = _stages(bdir, inp if inp.exists() else None, des, rules, kicad=kicad)
             if st:
                 a["stages"] = st
             (dest / f"{b}.json").write_text(json.dumps(a, separators=(",", ":")))
-            boards.append({"board": b, "clean": clean, "opens": a["opens"], "classes": a["classes"],
+            boards.append({"board": b, "clean": clean, "opens": a["opens"], "zone_joined": a.get("zone_joined"),
+                           "kicad_error": a.get("kicad_error"), "classes": a["classes"],
                            "power_opens": a["power_opens"], "vias": a["vias"], "crossings": a.get("crossings"),
                            "live": a.get("live"), "runtime_s": a.get("runtime_s"), "rules": a["rules"]["source"],
-                           "stages": [{k: s.get(k) for k in ("stage", "opens", "classes", "vias", "t_s")} for s in st] if st else None,
+                           "stages": [{k: s.get(k) for k in ("stage", "opens", "zone_joined", "classes", "vias", "t_s")} for s in st] if st else None,
                            "via_plan": _vp_short(a.get("via_plan")),
                            "seconds": round(time.time() - t0, 1)})
         except Exception as e:  # noqa: BLE001
             boards.append({"board": b, "clean": clean, "error": f"{type(e).__name__}: {str(e)[:200]}"})
-        print(f"  {b}: " + (f"{boards[-1].get('opens')} open " + json.dumps(boards[-1].get('classes')) if "opens" in boards[-1]
-                             else boards[-1].get("error", "clean")), flush=True)
+        x = boards[-1]
+        print(f"  {b}: " + (f"{x.get('opens')} open" + (f" (+{x['zone_joined']} joined by a fill)" if x.get("zone_joined") else "")
+                             + " " + json.dumps(x.get('classes')) if "opens" in x else x.get("error", "clean")), flush=True)
     vp = [x["via_plan"] for x in boards if x.get("via_plan")]
     vtot = {"boards": len(vp), "needless_vias": sum(v.get("needless_vias") or 0 for v in vp),
             "designer_needless_vias": sum(v.get("designer_needless_vias") or 0 for v in vp),
@@ -1702,7 +1764,8 @@ def run_dir_autopsy(root, run_dir, out_root, everything=False, only=None, rules=
     bad = [x for x in boards if not x.get("clean")]   # a board the scorer calls clean counts for nothing (its "opens"
     tot = {c: sum((x.get("classes") or {}).get(c, 0) for x in bad) for c in CLASSES}   # are ones the designer left open)
     summary = {"run": run, "suite": suite, "made": time.strftime("%Y-%m-%dT%H:%M:%S"), "boards": boards, "totals": tot,
-               "opens": sum(x.get("opens") or 0 for x in bad), "unclean": len(bad), "via_plan": vtot}
+               "opens": sum(x.get("opens") or 0 for x in bad), "zone_joined": sum(x.get("zone_joined") or 0 for x in bad),
+               "unclean": len(bad), "via_plan": vtot}
     (dest / "summary.json").write_text(json.dumps(summary, indent=1))
     write_index(out_root)
     return summary
@@ -1717,7 +1780,8 @@ def write_index(out_root):
         except ValueError:
             continue
         idx.append({"run": s.get("run"), "suite": s.get("suite"), "made": s.get("made"), "totals": s.get("totals"),
-                    "opens": s.get("opens"), "unclean": s.get("unclean"), "boards": len(s.get("boards") or []),
+                    "opens": s.get("opens"), "zone_joined": s.get("zone_joined"), "unclean": s.get("unclean"),
+                    "boards": len(s.get("boards") or []),
                     "path": str(p.relative_to(out_root))})
     (out_root / "index.json").write_text(json.dumps(idx, indent=1))
 
@@ -1753,10 +1817,11 @@ def main(argv=None):
     a = ap.parse_args(argv)
     root = Path(os.environ.get("PCB_ROOT") or Path(__file__).resolve().parents[1])
     if a.cmd == "board":
-        res = autopsy(a.routed, a.input, a.designer, a.rules)
+        res = autopsy(a.routed, a.input, a.designer, a.rules, kicad=True)
         if a.json:
             Path(a.json).write_text(json.dumps(res, indent=1))
-        print(json.dumps({k: res.get(k) for k in ("opens", "classes", "power_opens", "vias", "live", "crossings", "rules", "seconds")}, indent=1))
+        print(json.dumps({k: res.get(k) for k in ("opens", "zone_joined", "kicad_unconnected", "kicad_error", "classes", "power_opens",
+                                                  "vias", "live", "crossings", "rules", "seconds") if k in res}, indent=1))
         for o in res["list"][:40]:
             print(f"  {o['class']:7} {o['net'][:28]:28} {o['length']:6.1f} mm  at {o['a']}" + (f"  crossed by {', '.join(o['blockers'][:3])}" if o["blockers"] else ""))
         return 0
@@ -1778,13 +1843,14 @@ def main(argv=None):
             print(line)
         return 0
     if a.cmd == "partial":
-        res = autopsy(a.board, a.input, None, a.rules, crossings_budget=0)
+        res = autopsy(a.board, a.input, None, a.rules, crossings_budget=0, kicad=True)
         print(json.dumps(res.get("live") or {"error": "no connections counted"}))
         return 0
     if a.cmd == "run":
         only = set(a.boards.split(",")) if a.boards else None
         s = run_dir_autopsy(root, a.run_dir, a.out if Path(a.out).is_absolute() else root / a.out, a.all, only, a.rules)
-        print(json.dumps({"run": s["run"], "suite": s["suite"], "unclean": s["unclean"], "opens": s["opens"], "totals": s["totals"]}))
+        print(json.dumps({"run": s["run"], "suite": s["suite"], "unclean": s["unclean"], "opens": s["opens"],
+                          "zone_joined": s["zone_joined"], "totals": s["totals"]}))
         return 0
     if a.cmd == "summary":
         out = Path(a.out) if Path(a.out).is_absolute() else root / a.out
@@ -1799,7 +1865,8 @@ def main(argv=None):
             return 1
         x = max(cand, key=lambda x: x.get("made") or "")
         s = json.loads((out / x["path"]).read_text())
-        print(f"autopsy of {s['run']} on {s['suite']} ({s['made'][:16]}): {s['opens']} open connections on {s['unclean']} unclean boards")
+        print(f"autopsy of {s['run']} on {s['suite']} ({s['made'][:16]}): {s['opens']} open connections on {s['unclean']} unclean boards"
+              + (f" (not counted: {s['zone_joined']} that a copper fill joins, by KiCad's check)" if s.get("zone_joined") else ""))
         print("  causes: " + ", ".join(f"{k} {v}" for k, v in s["totals"].items()))
         vt = s.get("via_plan") or {}
         if vt.get("boards"):
@@ -1813,7 +1880,8 @@ def main(argv=None):
                   f"ours {bt['ours_vias']} ({bt['ours_vias_grouped']} in rows), the designers' {bt['designer_vias']} ({bt['designer_vias_grouped']} in rows)")
         for bb in sorted([y for y in s["boards"] if y.get("opens")], key=lambda y: -y["opens"])[:12]:
             v = bb.get("vias") or {}
-            print(f"  {bb['board'][:40]:40} {bb['opens']:4} open  " + " ".join(f"{k} {n}" for k, n in bb["classes"].items() if n)
+            print(f"  {bb['board'][:40]:40} {bb['opens']:4} open" + (f" (+{bb['zone_joined']} fill-joined)" if bb.get("zone_joined") else "")
+                  + "  " + " ".join(f"{k} {n}" for k, n in bb["classes"].items() if n)
                   + f"  | vias {v.get('ours')} (designer {v.get('designer', '?')})"
                   + (f" | crossings left after a 2-layer split {bb['crossings'].get('left_after_split')}" if bb.get("crossings") and bb["crossings"].get("left_after_split") is not None else ""))
         return 0
