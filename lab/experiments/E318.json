@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E315 measured the ceiling and found its lay skips 43 of 57 groups and fails every via row on a straight-path rule; this one changes the lay (short groups kept, ramped staggered rows) and gates the route on coverage.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-03T12:21:51",
+   "cycle": "20261103-121859-c1",
+   "by": "builder",
+   "note": "step 1: extend lane lay (short groups, ramped rows)"
+  },
+  {
+   "when": "2026-11-03T12:30:44",
+   "cycle": "20261103-121859-c1",
+   "by": "builder",
+   "note": "step 1 numbers (informational): bus nets laid 48 of 116 (E315: 42), 77 lane wires, 19 of 57 groups; via rows placed 0 of 11 (D30-X1 ribbon, 16 wires, now has no legal path); lanes board DRC 0 new errors (only the starter's 20 courtyard overlaps). Flag E318_SHORT=1 (default off): short groups laid d…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
