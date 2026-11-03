@@ -1,0 +1,47 @@
+{
+ "id": "E319",
+ "title": "Use our own via-open predictor in the router: oracle first, then the model, on PSLab and 120-channel",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "Connections our router leaves open for want of a layer change are open because the board fills before they are tried; routing them first, as their own first Freerouting pass, gives them room for their vias. E167's predictor, trained on autopsies of our own Router v40 runs on 167 training boards, finds them on these two held-out boards (AUC .83/.80, top-50 recall .40/.35 vs crossing count .31/.00), so it can pick them before routing.",
+ "change": "s1 (build, no routing): a Router v40 variant that takes a list of connections and routes them first in their own Freerouting pass, then the rest as usual (all else as v40, time plan as scored); a job script for 3 arms x 2 boards: C = plain v40, O = oracle (the via-cause opens from v40's own autopsy on that board, runs/autopsy newest fr-keepout@v40-e14-c2), M = E167's model top-K (K = the oracle's count on that board) from runs/builder/e167; dry-check that each arm's first-pass list is non-empty and the variant parses. s2: launch as the first call (one router/ job, after e313c ends), autopsy every arm. s3: read + model card.",
+ "check": "Oracle gate (s2 read): arm O cuts via-cause opens by at least 25% against arm C on at least 1 of 2 boards with no rise in total unconnected, else stop (order cannot help via opens, so no model can). Model check: arm M keeps at least half of O's cut in via-cause opens and has total unconnected <= C on both boards; the baseline is arm C (plain v40, same job). Informational, then Referee if M wins.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E167 trained the predictor and never used it; E286 tested order only for wire-blocked opens (9-12%); this tests order for via-cause opens with an oracle gate before the model is used.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-03T12:20:11",
+ "by": "lead",
+ "cycle": "20261103-121859-c1",
+ "similar": [
+  {
+   "id": "E167",
+   "score": 0.46
+  },
+  {
+   "id": "E177",
+   "score": 0.43
+  },
+  {
+   "id": "E184",
+   "score": 0.41
+  }
+ ],
+ "tasks": [],
+ "target": "via on PSLab, 120-channel: 41 of 52 opens on the two boards need a layer change or are blocked (PSLab 27 open: via 14, wires 7, free 6; 120-channel 25 open: via 16, wires 3, free 6); vias ours 78/200 vs designer 174/285",
+ "history": [
+  {
+   "when": "2026-11-03T12:20:11",
+   "by": "lead",
+   "cycle": "20261103-121859-c1",
+   "what": "created"
+  }
+ ]
+}

@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "Before training any network, think about the data first (what the labels are, how many, whether they measure the board), how to feed it in (whole board, sections, which information to add or remove), and the method and score, looking at similar programs such as AlphaChip; let the data decide what to train.",
- "plan": "The via-row model stopped: from a few hand features a fair model barely beats a plain rule (0.369 vs 0.355), so we could not tell whether the signal is missing or our input was too thin. Next, E317 feeds a picture of the board around each crossing (the way AlphaChip-style programs feed the layout) to a small network on the GPU and measures a learning curve over 100, 200 and all designers' boards; first step builds and counts the data, no training.",
+ "reading": "Before more GPU training, think harder about the data and how it is fed in (whole board, sections, which information), look at similar programs, and check whether more data helps.",
+ "plan": "Copying designers' layer changes is closed: hand numbers and a board-picture network both stay near a coin toss and more boards did not help (E317). We now learn from our own router's failures: a predictor already trained on 167 boards of our own runs finds the connections that end open for want of a layer change on two held-out boards. E319 first tests with the true answers whether routing those connections first helps at all; only then does it use the model. First step: build the three-way run (plain, true answers, model) on PSLab and 120-channel.",
  "question": "",
  "experiments": [
   "E076",
@@ -71,7 +71,8 @@
   "E309",
   "E311",
   "E316",
-  "E317"
+  "E317",
+  "E319"
  ],
  "result": "",
  "owner_note": "",
@@ -705,6 +706,18 @@
    "by": "lead",
    "cycle": "20261103-085517-c1",
    "what": "read: The via-row model stopped: from a few hand features a fair model barely beats a plain rule (0.369 vs 0.355), so we could not tell whether the signal is missing or our input was too thin. Next, E317 feeds a picture of the board around each crossing (the way AlphaChip-style programs feed the la…"
+  },
+  {
+   "when": "2026-11-03T12:20:11",
+   "by": "lead",
+   "cycle": "20261103-121859-c1",
+   "what": "experiment E319: Use our own via-open predictor in the router: oracle first, then the model, on PSLab and 120-channel"
+  },
+  {
+   "when": "2026-11-03T12:20:46",
+   "by": "lead",
+   "cycle": "20261103-121859-c1",
+   "what": "read: Copying designers' layer changes is closed: hand numbers and a board-picture network both stay near a coin toss and more boards did not help (E317). We now learn from our own router's failures: a predictor already trained on 167 boards of our own runs finds the connections that end open for w…"
   }
  ]
 }
