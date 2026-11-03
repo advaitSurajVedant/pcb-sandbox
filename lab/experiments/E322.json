@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E321 laid nets one at a time in a fixed axis order, no reorder or rip-up (6 of 15 D-chain nets) and left 27 shorts; E267 negotiated a window re-route on a finished board and failed before negotiating (windows never clean). This negotiates the pad gaps among all of a chain's nets on the bare board, before Freerouting, and fixes the lay's shorts first.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-03T14:04:05",
+   "cycle": "20261103-135818-c1",
+   "by": "builder",
+   "note": "fix lanes-only DRC errors in trunk lay, then negotiated congestion"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

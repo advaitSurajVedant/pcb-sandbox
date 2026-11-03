@@ -1,0 +1,47 @@
+{
+ "id": "E323",
+ "title": "Same router, same time, different opens: machine load or run noise, and are our own-run labels stable enough to learn from",
+ "directive": "D006",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The scored suite runs many boards at once, so each board gets fewer CPU seconds in the same wall time and stops with more opens; and the set of connections left open changes a lot from run to run, so labels from one run are too noisy to train a model on.",
+ "change": "s1 (offline, no routing): for every run of Router v40 we keep with autopsies on PSLab, 120-channel, Aleste, P8000, OpenHardwareExG, karabas (fr-keepout@v40-e14-c1, v40-e14-c2, the E319 C arms, any other v40 runs in runs/autopsy and runs/builder): per board and run, opens by cause, wall seconds, CPU seconds the router and Freerouting got (cpu.json in runs/eval/<run>/<suite>/<board>/s0, the job's own logs for builder runs), Freerouting passes reached; and between each pair of runs of a board, the overlap of the open connection sets (shared / union). Table in runs/builder/e323/table.md, script in scripts/e323_table.py.",
+ "check": "Decides two things. Load: if on at least 2 boards the run with fewer opens got at least 1.5x the CPU seconds, the time plan is starved by suite load (next: a time experiment that budgets CPU seconds or caps parallel boards, via RFC if it touches the evaluator); else not. Labels: if the open sets of two runs of a board share under half their union on most boards, own-run labels need several runs per board (a connection counts as open only if it is open in most runs) before any model; else one run is enough.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-03T14:02:20",
+ "by": "lead",
+ "cycle": "20261103-135818-c1",
+ "similar": [
+  {
+   "id": "E319",
+   "score": 0.28
+  },
+  {
+   "id": "E186",
+   "score": 0.26
+  },
+  {
+   "id": "E191",
+   "score": 0.26
+  }
+ ],
+ "tasks": [],
+ "target": "free and via on PSLab, 120-channel: Router v40 at the same ~1990 s wall budget left 27 and 25 open in the scored suite (v40-e14-c2) but 10 and 12 in the E319 builder job (via 14->1, 16->7)",
+ "history": [
+  {
+   "when": "2026-11-03T14:02:20",
+   "by": "lead",
+   "cycle": "20261103-135818-c1",
+   "what": "created"
+  }
+ ]
+}

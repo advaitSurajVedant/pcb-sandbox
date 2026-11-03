@@ -25,11 +25,11 @@
    "note": "s3: read finished job, oracle gate, card"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Route-first order is the part that fails: routing the via-cause connections first in their own Freerouting pass left via opens unchanged even with the true answers (PSLab 1->1, 120-channel 7->7; on 120-channel all three arms gave identical counts and 236 vias), so no predictor can help through order. The model also missed (3 of 14, 0 of 16 on the oracle lists). Side finding: the plain arm left 10…",
  "created": "2026-11-03T12:20:11",
  "by": "lead",
  "cycle": "20261103-121859-c1",
@@ -61,6 +61,12 @@
    "by": "builder",
    "cycle": "20261103-135307-c1",
    "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
+  },
+  {
+   "when": "2026-11-03T14:02:09",
+   "by": "lead",
+   "cycle": "20261103-135818-c1",
+   "what": "stopped: Route-first order is the part that fails: routing the via-cause connections first in their own Freerouting pass left via opens unchanged even with the true answers (PSLab 1->1, 120-channel 7->7; on 120-channel all three arms gave identical counts and 236 vias), so no predictor can help thr…"
   }
  ],
  "card": {
@@ -74,5 +80,6 @@
   "baseline": 0.15,
   "train": 0.5,
   "heldout": 0.1
- }
+ },
+ "ended": "2026-11-03T14:02:09"
 }

@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Oracle list from an older scored run names nets the control already routes (E319: C 10/12 open vs scored 27/25, same wall) → oracle from control arm; E323](plan_oracle_list_from_other_run.md) — 11-03
 - [One-track pad gaps: fixed-order lay takes them (E321 D chain 6/15, +27 shorts) → E322: DRC fix first, then negotiated congestion](plan_one_track_pad_gaps_negotiate.md) — 11-03
 - [Diagnose bar met only on a loose reading (E320 trunk: connected 170/177, straight 0) → name the exact test; gate follow-up offline (E321)](plan_loose_vs_strict_trunk_reading.md) — 11-03
 - [Stage table needs seconds per stage: E313 lanes lost at legalize AND retry quit at 0.7 s vs 1545 s (1222 of 2178 s used)](plan_stage_table_needs_seconds_per_stage.md) — 11-03
