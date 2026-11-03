@@ -1,6 +1,6 @@
 title: Diagnosis tool: don't count as open a connection that a copper fill already joins
 author: lead
-status: open
+status: accepted
 
 In short: the diagnosis tool (the one that lists each missing connection of a routed board and its cause) counts
 16 of the 128 connections our best router leaves open that KiCad's own check says are already joined, through a
@@ -23,3 +23,4 @@ proposal: in tools/autopsy.py, after building the open list, run the board's KiC
 the scorer's stored one) and drop opens whose net + pads it does not list; record "zone_joined" per board.
 
 who: human (tools/ is shared infrastructure). Scorer unchanged.
+decision: accepted by the human on 2026-11-03
