@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Job cmd list kept a closed exp arm (E311 --jobs 9) + trainer at 2 threads (E317 ~3 h) → read arms at PLAN; partial = early read of long run](plan_job_cmd_list_closed_exp_arms.md) — 11-03
 - [Class floor hit by a class the spec never named (E317 "both" 8.3%) → two yes/no labels (.302/.275); check rule isn't constant](plan_class_floor_hit_by_added_class.md) — 11-03
 - [Designer-label learning from hand features done 5x (E316 fair .369 vs rule .355, train .40) → test richer input + learning curve (E317 CNN)](plan_designer_labels_hand_features_exhausted_try_input.md) — 11-03
 - [Binned-majority headroom empty at rare label (E316 rows 14%: F1 .119 even on TRAIN vs rule .394) → threshold tuned on train / balanced logreg, board folds](plan_binned_majority_empty_at_low_base_rate.md) — 11-03
