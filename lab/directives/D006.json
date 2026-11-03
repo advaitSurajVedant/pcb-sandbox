@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "Before training any network, think about the data first (what the labels are, how many, whether they measure the board) and then the method, looking at similar programs; let the data decide what to train.",
- "plan": "E311 (placement pick on big boards) stopped: the learned pick is already the best routed layout on 3 of 4 boards, so placement is not where the opens come from. Next learning bet E316: where the designers change layer as a whole bundle (via rows). Step 1 counts the labels on the designers' boards and fills a headroom table against a plain rule before any training; training only if the Aleste test with the designers' bus copper shows that copper helps.",
+ "reading": "Before training any network, think about the data first (what the labels are, how many, whether they measure the board), how to feed it in (whole board, sections, which information to add or remove), and the method and score, looking at similar programs such as AlphaChip; let the data decide what to train.",
+ "plan": "The via-row model stopped: from a few hand features a fair model barely beats a plain rule (0.369 vs 0.355), so we could not tell whether the signal is missing or our input was too thin. Next, E317 feeds a picture of the board around each crossing (the way AlphaChip-style programs feed the layout) to a small network on the GPU and measures a learning curve over 100, 200 and all designers' boards; first step builds and counts the data, no training.",
  "question": "",
  "experiments": [
   "E076",
@@ -70,7 +70,8 @@
   "E307",
   "E309",
   "E311",
-  "E316"
+  "E316",
+  "E317"
  ],
  "result": "",
  "owner_note": "",
@@ -692,6 +693,18 @@
    "by": "lead",
    "cycle": "20261103-083923-c1",
    "what": "read: E311 (placement pick on big boards) stopped: the learned pick is already the best routed layout on 3 of 4 boards, so placement is not where the opens come from. Next learning bet E316: where the designers change layer as a whole bundle (via rows). Step 1 counts the labels on the designers' bo…"
+  },
+  {
+   "when": "2026-11-03T08:57:48",
+   "by": "lead",
+   "cycle": "20261103-085517-c1",
+   "what": "experiment E317: Rich input for who changes layer at a crossing: a board picture and a small GPU net, with a learning curve"
+  },
+  {
+   "when": "2026-11-03T08:57:58",
+   "by": "lead",
+   "cycle": "20261103-085517-c1",
+   "what": "read: The via-row model stopped: from a few hand features a fair model barely beats a plain rule (0.369 vs 0.355), so we could not tell whether the signal is missing or our input was too thin. Next, E317 feeds a picture of the board around each crossing (the way AlphaChip-style programs feed the la…"
   }
  ]
 }

@@ -1,0 +1,47 @@
+{
+ "id": "E317",
+ "title": "Rich input for who changes layer at a crossing: a board picture and a small GPU net, with a learning curve",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "The hand features were too coarse, not the designers' boards: a picture of the board around each crossing (pads, keep-outs, other nets' pin lines, per layer) tells a small conv net which side changes layer, and more boards help",
+ "change": "Dataset of every crossing between a bundle's pin line and another net on the designers' boards (label: bundle changes layer, the other does, or neither), a 64x64 per-layer picture per crossing, a small CNN on the GPU; 5 folds grouped by board; learning curve at 100, 200 and all boards",
+ "check": "Held balanced accuracy: CNN at least 10 pts over the narrower-dives rule and over a hand-feature logistic model in 4 of 5 folds, and the curve still rising from 200 to all boards; step 1 stops it if under 2000 labelled crossings or a class under 10%",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "Input is a board picture with a conv net and a learning curve over board count; E224, E280, E316 used a handful of hand features and one data size, so they could not tell missing signal from missing input",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-03T08:57:48",
+ "by": "lead",
+ "cycle": "20261103-085517-c1",
+ "similar": [
+  {
+   "id": "E224",
+   "score": 0.42
+  },
+  {
+   "id": "E145",
+   "score": 0.36
+  },
+  {
+   "id": "E162",
+   "score": 0.36
+  }
+ ],
+ "tasks": [],
+ "target": "via on Aleste, PSLab, 120-channel: 130 of 222 opens need a layer change (Aleste 100); designer-label models from hand features never beat the plain rule (E316 +1.4 pts, E224, E280)",
+ "history": [
+  {
+   "when": "2026-11-03T08:57:48",
+   "by": "lead",
+   "cycle": "20261103-085517-c1",
+   "what": "created"
+  }
+ ]
+}
