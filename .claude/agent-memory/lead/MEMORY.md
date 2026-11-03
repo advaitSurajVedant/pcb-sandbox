@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Load ruled out but same-router gap stays (E323 PSLab 27 vs 10) → today's code vs scored launcher, 2 reps each (E324); arms keep cpu.json + open list](plan_unexplained_gap_after_load_ruled_out.md) — 11-03
 - [Lay step read as no-gain while it also dropped a layer (E322 B.Cu-only 62 vs E321 B+F 67) → match layer set to baseline first](plan_lay_arm_layer_set_vs_baseline.md) — 11-03
 - [Oracle list from an older scored run names nets the control already routes (E319: C 10/12 open vs scored 27/25, same wall) → oracle from control arm; E323](plan_oracle_list_from_other_run.md) — 11-03
 - [One-track pad gaps: fixed-order lay takes them (E321 D chain 6/15, +27 shorts) → E322: DRC fix first, then negotiated congestion](plan_one_track_pad_gaps_negotiate.md) — 11-03
