@@ -617,3 +617,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 10-31 20:43 | referee | ok | 4 | 8/648 (98.3k) | 0 | 0 | e2ae03f1 | The joint-search-v9 run (job e14-js9-r1-20261031-203754) is still going, so nothing is sc… |
 | | logbook | | | | | | 4754fb19 | run history and failures updated |
 
+near-cap builder 71
