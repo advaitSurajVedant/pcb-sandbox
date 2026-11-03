@@ -1,10 +1,10 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet (keep bus wires together), Aleste: the run with the designer's own bus copper kept is still going (started 07:05; at 09:13 it was in step 6 of 13). A half-finished look at step 5 (informational) had 88 of 1077 connections missing, against the 160 line that decides whether we go on (the plain router misses 170). The plan for our own bus lanes with via rows is done without routing: 11 bundles must change layer and all 11 rows of vias fit. Next, the builder lays those lanes as fixed copper, still without routing, so their run can start as soon as the routing slot frees. No answer needed.
-- Main bet, P8000: the faster bus-lane step (500 s down to 204 s) waits for the same routing slot; it is judged against the plain router's 12 missing connections. No answer needed.
-- Learning bet (your directive on data first): the picture model's full training (about 50 minutes, now on 8 threads) runs in the same next job as P8000. It is judged against the simple model (0.57 on boards it never saw). No answer needed.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs: none in November yet. Spend today (11-03): $19 of $140.
+- Main bet (keep bus wires together), Aleste: the upper-limit test is in (builder numbers, informational). With the designer's own bus copper kept fixed and everything else routed by us in the same time, Aleste misses 61 connections instead of the plain router's 170. None of the 61 are bus wires, and the other wires' misses halve (121 to 61). So laying the bus well is worth a lot on this board. Our own bus layout is what falls short: it lays 42 of the 116 bus wires and none of the 11 rows of vias, so that experiment ended and a new one starts. It lays the short bus groups it now skips and lets a row of vias step sideways instead of needing a straight run. It does that without routing first, and routes only if it covers at least 90 bus wires and 6 via rows. No answer needed.
+- Main bet, P8000: the bus-lane run starts now (the routing slot is free). It is judged against the plain router's 12 missing connections. No answer needed.
+- Learning bet (your directive on data first): the picture model's full training (about 50 minutes on 8 threads) runs in the same job as P8000. It is judged against the simple model (0.57 on boards it never saw). No answer needed.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs: none in November yet. Spend today (11-03): $21 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -37,10 +37,10 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261103-091705-c1, 11-03 09:25 PST)
-- Job e313-lanes-20261103-070529 still runs Aleste a_FIX: stages 01-05 by 09:07, gridfb step writing at 09:13; no run.json yet (lead, informational).
-- Builder order: pcb-nxs6a P0 (first call: if a_FIX run.json > 07:05:29, launch e313b per pcb-kwblg; then E315 s3 prep: lay Aleste bus lanes with via rows from viarows.json as fixed copper, real corridors, DRC 0 on lane copper, board-vs-dsn mm per net, launcher e315_lanes_job.py --dry only; stop < 58/116 wires or < 6/11 rows) -> pcb-kwblg P1 (launch e313b once a_FIX is in) -> pcb-i1wqw P1 (a_FIX: opens vs 160, bus vs 40) -> pcb-pq0cs P1 (E317 read after e313b).
-- Next routing after e313b: E315 lanes run on Aleste (chain it into e313b if the lanes board is ready before launch).
-- Referee: nothing queued. Budgets: E313 5/6 (read L), E315 2/5 (+1: start note burned; lanes prep, ceiling read, lanes read), E317 3/4 (read).
+## Next (PLAN c20261103-120240-c1, 11-03 12:05 PST)
+- E315 stopped: a_FIX 61 unconnected (v40 170; 0 on 116 bus nets; wires 33->0, free 37->3, via 100->58; vias 750 vs designer 1041). Own lay 42/116 nets, 0/11 rows (run_short skips 43 of 57 groups; D30-X1 row no_straight).
+- Builder order: pcb-kwblg P0 (first call: tools/gpu-run e313b ...; job e313-lanes finished, nothing to stop; close at step end) -> pcb-orvc5 P0 (E318 s1, no routing: lay short groups + ramped/staggered rows; gate >= 90/116 nets, >= 6/11 rows, DRC 0 on lanes, dsn mm per net; e318_job.py --dry only) -> pcb-n9xxq P1 (E313 read L vs C, blocked on kwblg) -> pcb-pq0cs P1 (E317 read, blocked on kwblg).
+- Next routing after e313b: E318 Aleste lanes run (9912 s), only if its coverage gate passes.
+- Referee: nothing queued. Budgets: E313 5/6 (read), E317 3/4 (read), E318 0/4.
 - Not re-tried: walled power pins (E068, E231, E260); lane-to-pad legs (E247, E248, E250); wire copy between runs (E302); lane lock (E289, E291); legalize same-net rule (E305); pre-route lane check (E303); lanes on karabas (E312, E227); per-board via cost (E185: noise).
 - RFCs: none open. No new directive. Spend $19 of $140 today.

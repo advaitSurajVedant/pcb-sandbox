@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Ceiling passes (E315 Aleste 170→61, non-bus halved) but own lay 42/116 nets, 0/11 rows → stop, new exp fixes lay, gate route on coverage (E318)](plan_ceiling_passes_own_lay_fails_gate_coverage.md) — 11-03
 - [Job cmd list kept a closed exp arm (E311 --jobs 9) + trainer at 2 threads (E317 ~3 h) → read arms at PLAN; partial = early read of long run](plan_job_cmd_list_closed_exp_arms.md) — 11-03
 - [Class floor hit by a class the spec never named (E317 "both" 8.3%) → two yes/no labels (.302/.275); check rule isn't constant](plan_class_floor_hit_by_added_class.md) — 11-03
 - [Designer-label learning from hand features done 5x (E316 fair .369 vs rule .355, train .40) → test richer input + learning curve (E317 CNN)](plan_designer_labels_hand_features_exhausted_try_input.md) — 11-03
