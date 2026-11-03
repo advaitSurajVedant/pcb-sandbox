@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Binned-majority headroom empty at rare label (E316 rows 14%: F1 .119 even on TRAIN vs rule .394) → threshold tuned on train / balanced logreg, board folds](plan_binned_majority_empty_at_low_base_rate.md) — 11-03
 - [Learn: pick = best on 3/4 boards (E311) or oracle no gain (E219) → stop; gate designer-copy training on an oracle run (E316 on E315)](plan_learn_pick_already_best_oracle_gate.md) — 11-03
 - [Multi-hour run holds slot → P0 no-job check that its input is valid (E315 a_FIX via pre-E308 handoff: copper in dsn + fixed?) → pcb-nb6xn](plan_validate_long_run_input_while_it_routes.md) — 11-03
 - [All rows "route timeout" = launcher killed at b+300 while v40 runs 2 arms in series; boards finished on disk (E311 12/31) → open 1 dir, relabel](plan_launcher_kill_shorter_than_router_two_arms.md) — 11-03
