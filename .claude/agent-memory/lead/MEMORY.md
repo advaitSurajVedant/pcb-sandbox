@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Rerun into same dir keeps dead run's run.json (E313 L 01:07 vs rerun 07:05) → read spec gates on mtime > launch](plan_rerun_same_dir_stale_run_json.md) — 11-03
 - [3 h learn job (E311 10 workers) holds builder's one job slot → main bet can't route; chain the next run into it before launch](plan_long_learn_job_holds_builder_slot.md) — 11-01
 - [Arm died at 300.x s = fixed lane-lay timeout, not overload (E313 L twice, 2nd at load 3-10); 30-worker job did kill C → err.log first, cap ~12 FR](plan_combined_job_worker_cap_check_load.md) — 11-01
 - [Lane hand-off check per board before launch; P8000 129 mm alarm was the check's bug (DA2 saved as DA0 + trims) → fix step checks the check first](plan_handoff_fix_per_board_export_check.md) — 11-01
