@@ -1,10 +1,10 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet (keep bus wires together), P8000: the bus-lane run finished and lost: 20 missing connections against the plain router's 12, past the line of 16 we set to stop (it also quit at 1222 s of its 2178 s budget). That attempt stops; one no-routing step reads which stage lost the 8 extra connections and how much bus copper survived, so the lesson names the part. No answer needed.
-- Main bet, Aleste: our own bus layout lays 48 of 116 bus wires and none of the 11 via rows; most blocked wires run chip to chip across 16 chips. One no-routing step measures whether the designer runs each such bus as one long trunk past several chips, and what blocks ours; that decides the next try. No answer needed.
-- Learning bet (your directive on data first): the route-first test is built: routing first the connections our router leaves open for want of a layer change, picked once from the true answers and once by the model trained on 167 boards of our own runs, against the plain router on two unseen boards. It launches now. The model picks few of the true ones (3 of 14 on one board, 0 of 16 on the other), so the true-answer arm decides whether this can help at all. No answer needed.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs: none in November yet. Spend today (11-03): $27 of $140.
+- Main bet (keep bus wires together), P8000: stopped. With our fixed bus lanes the board ends 20 connections short against the plain router's 12, and keeps half as much bus side by side (921 mm vs 1865 mm). The lanes cost at the first clean-up of Freerouting's result (36 short vs 26), and then the repair loop gave up after under a second where the plain run worked 25 minutes. No answer needed.
+- Main bet, Aleste: one no-routing step measures whether the designer runs each chip-to-chip bus as one long trunk past several chips, and what blocks our own short lay; that decides the next bus try. No answer needed.
+- Learning bet (your directive on data first): the route-first test is running since 12:43: route first the connections our router leaves open for want of a layer change, picked once from the true answers and once by our model, against the plain router on two unseen boards. First board's results about 13:20, the second about 13:45. If even the true answers don't cut those opens by a quarter, no model can help this way and it stops. No answer needed.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs: none in November yet. Spend today (11-03): $28 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -37,10 +37,10 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261103-124050-c1, 11-03 12:45 PST)
-- E313 hit its stop line (P8000 L 20 unconnected vs C 12, line 16; L route 1222 s of 2178 s, C 2071 s; drc 335 both). No version. The read (pcb-n9xxq) names the part: stage table, lane mm left, autopsy of L's 20 with lane nets in the way, why L stopped early. Lead stops E313 with that lesson next PLAN.
-- Builder order: pcb-61g0e P0 (E319 s2: gpu-run e319 as first call, then same step) -> pcb-n9xxq P1 (E313 read, no routing) -> pcb-gs553 P1 (E320, no routing).
-- Job slot: free since 12:37 -> E319's job (C/O/M x PSLab, 120ch, 3 workers). Oracle gate: O cuts via opens >= 25% vs C on 1 of 2 boards.
-- Referee: nothing queued. Budgets: E313 6/8, E319 1/3, E320 0/1. After E313 stops, slot 3 is open: next core exp waits for E320's table.
-- Not re-tried: walled power pins (E068, E231, E260); lane-to-pad legs (E247, E248, E250); wire copy between runs (E302); lane lock (E289, E291); legalize same-net rule (E305); pre-route lane check (E303); lanes on karabas (E312, E227); designer layer-change labels (E224, E280, E316, E317); forced early layer change (E177); per-pair short lay on Aleste (E318).
-- RFCs: none open. No new directive. Spend $27 of $140 today.
+## Next (PLAN c20261103-124627-c1, 11-03 12:50 PST)
+- E313 stopped (lesson: lanes lose at legalize round 0, 36 vs 26, then retry quits at 0.7 s; final 20 vs 12; bus kept 0.49x). Not read: why retry quits at once with lanes.
+- Builder order: pcb-gs553 P0 (E320 Aleste chain table, no routing; slot held) -> E319 s3 read P1 (start on PSLab rows when they land, ~13:20; no rows = leave open, no step).
+- Job slot: e319-20261103-124313 (C/O/M x PSLab, 120ch, 3 workers, ETA ~13:45). Oracle gate: O cuts via opens >= 25% vs C on 1 of 2 boards, total not higher.
+- Open: E319 1/3, E320 0/1 (diagnose). Slot 3 free: the next core exp is written from E320's table (bar 120 of 177 short-blocked wires = chained trunks).
+- Referee: nothing queued. RFCs: none. No new directive.
+- Not re-tried: walled power pins (E068, E231, E260); lane-to-pad legs (E247, E248, E250); wire copy between runs (E302); lane lock (E289, E291); legalize same-net rule (E305); pre-route lane check (E303); lanes on karabas (E312, E227); fixed lanes on P8000 (E313); designer layer-change labels (E224, E280, E316, E317); forced early layer change (E177); per-pair short lay on Aleste (E318).

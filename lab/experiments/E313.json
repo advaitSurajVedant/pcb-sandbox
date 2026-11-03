@@ -61,11 +61,11 @@
    "note": "P8000 read: L loses at legalize (+10) and retry (0.7 s vs C 1545 s, 22 vs 15); bus kept 0.49x C; 1 of 20 opens has a lane net in the way; lanes not the blocker"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Our fixed bus lanes on P8000 are the part that fails, at legalize and then retry: with the lanes, legalize round 0 left 36 unconnected against the plain router's 26, and the retry loop gave up after 0.7 s at 22 open (plain spent 1545 s, 18 to 15), so the run used 1222 of its 2178 s. Final 20 open vs plain 12 (stop line 16), all 20 blocked by other nets' wires, only 1 with a lane net in the way; b…",
  "created": "2026-11-01T00:43:16",
  "by": "lead",
  "cycle": "20261101-004014-c1",
@@ -109,6 +109,13 @@
    "by": "lead",
    "cycle": "20261103-120832-c1",
    "what": "budget +2: Step 5's P8000 lanes run never ran: Freerouting could not read the board (stand-in pads written on layer F.Cu, P8000's routing file names its layers Front/Back; job e313b, 26 s, 369 unconnected). +1 fixes the layer names, +1 relaunches L; the read is at PLAN."
+  },
+  {
+   "when": "2026-11-03T12:47:35",
+   "by": "lead",
+   "cycle": "20261103-124627-c1",
+   "what": "stopped: Our fixed bus lanes on P8000 are the part that fails, at legalize and then retry: with the lanes, legalize round 0 left 36 unconnected against the plain router's 26, and the retry loop gave up after 0.7 s at 22 open (plain spent 1545 s, 18 to 15), so the run used 1222 of its 2178 s. Final…"
   }
- ]
+ ],
+ "ended": "2026-11-03T12:47:35"
 }
