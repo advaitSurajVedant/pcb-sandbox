@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Diagnose bar met only on a loose reading (E320 trunk: connected 170/177, straight 0) → name the exact test; gate follow-up offline (E321)](plan_loose_vs_strict_trunk_reading.md) — 11-03
 - [Stage table needs seconds per stage: E313 lanes lost at legalize AND retry quit at 0.7 s vs 1545 s (1222 of 2178 s used)](plan_stage_table_needs_seconds_per_stage.md) — 11-03
 - [Per-pair lay fails on chip-to-chip chained buses (E318 Aleste 177 wires short-blocked, run -1.6 mm) → E320 chains-as-trunk diagnose](plan_chained_chip_groups_one_trunk.md) — 11-03
 - [Reusing a trained model: find its past USE attempts (E177 forced layer change, free opens 6->30) before speccing E319-like use; oracle arm first](plan_learn_use_check_past_use_attempts.md) — 11-03

@@ -1,0 +1,47 @@
+{
+ "id": "E321",
+ "title": "Aleste's chained bus as one trunk per chain that threads between pads, with taps to each chip",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Our lay fails on Aleste because it splits one bus chained across 16 chips into 26 neighbour pairs and lays each pair straight, into other nets' pads. Laying each chain as one ribbon on one layer, path-searched between pads (other nets' pads and holes as walls), with a short tap to each chip's pin, lays most of those wires legally, and fixing it before Freerouting moves Aleste toward the 61 the designer's bus gives.",
+ "change": "s1 (build, no routing): in router/fr_keepout (beside lane_ribbon_lay.py), merge E318's bus groups that share nets into chains (E320's table: runs/builder/e320, scripts/e320_table.py); per chain, order the chips along the chain, then lay its nets one by one on one layer with a grid path search: walls = other nets' pads and holes on that layer inflated by half the track width plus clearance, plus copper already laid; a cost bonus for running beside the previous net of the ribbon; each net visits its pins in chain order (trunk + short tap per pin). Try the back and the front layer per chain, keep the one that lays more. No designer copper as input. Measure offline: wires laid of the 177 short-blocked and 61 no-path; bus nets fully laid of 116; a lanes-only board through kicad-cli DRC with 0…",
+ "check": "Gate (s1, offline): at least 120 of the 177 short-blocked wires laid with 0 shorts and 0 clearance errors in the lanes-only DRC, else stop and name what blocks the rest. Route (s2): Aleste unconnected below Router v40's 170 at the same time plan with 0 new shorts, and the bundle score on Aleste above v40's; informational, then Referee if it wins.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E318 laid neighbour pairs straight or in an L and hit pads; E217/E218 narrowed ribbons past pads but per bundle pair, on P8000 and karabas. New: whole chains (16 chips) as one trunk, path-searched between pads on one layer, from E320's finding that the designer lays 170 of 177 so.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-03T12:54:57",
+ "by": "lead",
+ "cycle": "20261103-125319-c1",
+ "similar": [
+  {
+   "id": "E320",
+   "score": 0.58
+  },
+  {
+   "id": "E318",
+   "score": 0.32
+  },
+  {
+   "id": "E218",
+   "score": 0.31
+  }
+ ],
+ "tasks": [],
+ "target": "via on Aleste: 170 unconnected (via 100, wires 33, free 37); our legal lay 48 of 116 bus wires; 177 short-blocked bus wires, 171 on one chain of 16 chips (D1..D16), first obstacle another net's pad for 145; with the designer's bus fixed the board ends at 61",
+ "history": [
+  {
+   "when": "2026-11-03T12:54:57",
+   "by": "lead",
+   "cycle": "20261103-125319-c1",
+   "what": "created"
+  }
+ ]
+}
