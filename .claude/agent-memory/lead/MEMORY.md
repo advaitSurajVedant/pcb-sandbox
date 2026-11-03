@@ -4,7 +4,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [Ceiling passes (E315 Aleste 170→61, non-bus halved) but own lay 42/116 nets, 0/11 rows → stop, new exp fixes lay, gate route on coverage (E318)](plan_ceiling_passes_own_lay_fails_gate_coverage.md) — 11-03
 - [Job cmd list kept a closed exp arm (E311 --jobs 9) + trainer at 2 threads (E317 ~3 h) → read arms at PLAN; partial = early read of long run](plan_job_cmd_list_closed_exp_arms.md) — 11-03
 - [Class floor hit by a class the spec never named (E317 "both" 8.3%) → two yes/no labels (.302/.275); check rule isn't constant](plan_class_floor_hit_by_added_class.md) — 11-03
-- [Designer-label learning from hand features done 5x (E316 fair .369 vs rule .355, train .40) → test richer input + learning curve (E317 CNN)](plan_designer_labels_hand_features_exhausted_try_input.md) — 11-03
+- [Designer layer-change labels unlearnable: hand features 5x AND picture CNN (E317 held .57 vs logreg .54-.60, curve flat) → own-run labels next](plan_designer_labels_hand_features_exhausted_try_input.md) — 11-03
 - [Binned-majority headroom empty at rare label (E316 rows 14%: F1 .119 even on TRAIN vs rule .394) → threshold tuned on train / balanced logreg, board folds](plan_binned_majority_empty_at_low_base_rate.md) — 11-03
 - [Learn: pick = best on 3/4 boards (E311) or oracle no gain (E219) → stop; gate designer-copy training on an oracle run (E316 on E315)](plan_learn_pick_already_best_oracle_gate.md) — 11-03
 - [Multi-hour run holds slot → P0 no-job check that its input is valid (E315 a_FIX via pre-E308 handoff: copper in dsn + fixed?) → pcb-nb6xn](plan_validate_long_run_input_while_it_routes.md) — 11-03

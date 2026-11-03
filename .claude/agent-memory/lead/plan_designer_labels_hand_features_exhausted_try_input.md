@@ -1,6 +1,6 @@
 ---
 name: plan-designer-labels-hand-features-exhausted-try-input
-description: Designer-label learn exps all used a few hand features and one data size (E224, E280, E283, E316 fair .369 vs rule .355) -> next learn tests input richness + learning curve (E317), not a new label
+description: Designer layer-change labels unlearnable: hand features (E224/E280/E316 .369 vs rule .355) AND pictures+CNN (E317 held .57 vs logreg .54-.60, flat curve) -> own-run labels next
 metadata:
   type: feedback
 ---
@@ -15,3 +15,8 @@ sections, which info) and whether more boards help, which no check measured.
 GPU) and a learning curve over board count (100/200/all) against the rule AND the hand-feature model (E317). If the
 picture model also ties the rule, the designer-label route for layer changes is done: say so in D006's result.
 Related: [[plan-binned-majority-empty-at-low-base-rate]], [[plan-designer-labels-exhausted-own-run-order]].
+
+**Outcome 11-03 (E317):** the picture CNN also tied: held balanced acc .573/.555 vs logreg .535/.596 (0.5 = chance),
++.10 over logreg in 1 of 10 folds, curve 50->100->all flat, CNN train up to .87 (overfit), logreg train ~.60. So the
+crossing label itself is barely predictable from local context. Never plan another designer layer-change label;
+the next learn bet uses own-run labels (open + autopsy cause per connection; E167 worked 2/3 boards, never used).
