@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E191 measured repeat-run spread with fixed code on 6 training boards (max 14 opens); this compares today's code and the scored launcher on PSLab and 120-channel, where the gap (17 and 13) is as big as E191's largest spread and may be a code change worth re-scoring.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-03T15:53:29",
+   "cycle": "20261103-154844-c1",
+   "by": "builder",
+   "note": "s1: job written, launch blocked by uncommitted code"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
