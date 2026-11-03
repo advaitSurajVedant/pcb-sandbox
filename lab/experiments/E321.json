@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E318 laid neighbour pairs straight or in an L and hit pads; E217/E218 narrowed ribbons past pads but per bundle pair, on P8000 and karabas. New: whole chains (16 chips) as one trunk, path-searched between pads on one layer, from E320's finding that the designer lays 170 of 177 so.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-03T12:56:26",
+   "cycle": "20261103-125319-c1",
+   "by": "builder",
+   "note": "Pad-threading trunk per chain, grid A*, offline lanes-only DRC"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
