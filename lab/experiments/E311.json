@@ -23,6 +23,18 @@
    "cycle": "20261103-081212-c1",
    "by": "builder",
    "note": "relabel finished layouts, fix launcher kill time"
+  },
+  {
+   "when": "2026-11-03T08:22:50",
+   "cycle": "20261103-081925-c1",
+   "by": "builder",
+   "note": "headroom table from labelled rows"
+  },
+  {
+   "when": "2026-11-03T08:23:14",
+   "cycle": "20261103-081925-c1",
+   "by": "builder",
+   "note": "headroom (informational): 1 of 5 pass (bobc pick 58 vs best 47), 0 fail, 4 open; 21 rows ok, none of the boards fully routed"
   }
  ],
  "status": "running",

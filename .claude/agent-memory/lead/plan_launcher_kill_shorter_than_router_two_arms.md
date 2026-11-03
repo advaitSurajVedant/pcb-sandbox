@@ -15,5 +15,7 @@ row's route_s.
 
 **How to apply:** at PLAN, when a label job's rows are all timeouts/failures, open one layout dir: compare router.log
 elapsed vs row route_s and check for routed.kicad_pcb before calling it a routing failure. Specs for launchers of the
-v40 pipeline: timeout >= 2 x budget + margin, kill the process group, label any routed board that appears. Related:
+v40 pipeline: timeout >= 2 x budget + margin, kill the process group, label any routed board that appears. A launcher
+fix does NOT reach a job already running it (E311's part of e313-lanes kept the old b+300 kill after pcb-ocs3y): plan a
+--relabel after that job ends, or the relaunch with the fixed launcher. Related:
 [[plan-count-rows-before-trusting-job-eta]], [[plan-check-launcher-line-before-job-trust]].
