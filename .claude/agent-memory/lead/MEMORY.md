@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Learn: pick = best on 3/4 boards (E311) or oracle no gain (E219) → stop; gate designer-copy training on an oracle run (E316 on E315)](plan_learn_pick_already_best_oracle_gate.md) — 11-03
 - [Multi-hour run holds slot → P0 no-job check that its input is valid (E315 a_FIX via pre-E308 handoff: copper in dsn + fixed?) → pcb-nb6xn](plan_validate_long_run_input_while_it_routes.md) — 11-03
 - [All rows "route timeout" = launcher killed at b+300 while v40 runs 2 arms in series; boards finished on disk (E311 12/31) → open 1 dir, relabel](plan_launcher_kill_shorter_than_router_two_arms.md) — 11-03
 - [Rerun into same dir keeps dead run's run.json (E313 L 01:07 vs rerun 07:05) → read spec gates on mtime > launch](plan_rerun_same_dir_stale_run_json.md) — 11-03

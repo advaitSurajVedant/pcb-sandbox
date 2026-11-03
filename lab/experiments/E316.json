@@ -1,0 +1,60 @@
+{
+ "id": "E316",
+ "title": "Where designers change layer as a bundle: learn via rows from their boards, data first",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "On the designers' boards a bundle that must cross other routes changes layer as a group through a row of vias at a spot set by the bundles it crosses; a model over pin geometry and the bundles in the way predicts whether a bundle has a via row and where along it, better than a plain rule, and so can rank the core's lane plans on Aleste.",
+ "change": "Step 1 (no job, data first, D006): for each designer bundle (tools/autopsy.py bundles definition: adjacent pins to adjacent pins) on the designers' boards, label has-via-row (3+ of its wires change layer within one bundle pitch-row) and the row's position as a fraction of the bundle length, plus the layer pair; count labels per board, split train/held-out BY BOARD, and fill a binned-majority headroom table against the plain rule before any training. Step 2 trains a small model only if the headroom bar holds. Step 3 card + ranks E315's Aleste lane plans.",
+ "check": "Held-out boards: has-via-row F1 and row position error (fraction of length) of the model vs the plain rule 'a bundle changes layer at its first crossing with another bundle's straight line, else no row'. Step 1 stop line: fewer than 300 labelled via rows on 100+ boards, or binned-majority beats the plain rule by under 10 F1 points -> stop with the counts. GO: model beats the rule by 10+ F1 points and halves position error on held-out boards.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E103 put a via at every bus pad (a fixed rule, no learning, our router); E221 asked who changes layer where ONE wire crosses a bundle. This learns where a whole BUNDLE changes layer (row position, layer pair) from the designers' boards, with a headroom table before training, as Direction's learning bet asks.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-03T08:43:59",
+   "cycle": "20261103-083923-c1",
+   "by": "builder",
+   "note": "count designer via-row labels per bundle, headroom table vs first-crossing rule"
+  },
+  {
+   "when": "2026-11-03T08:46:12",
+   "cycle": "20261103-083923-c1",
+   "by": "builder",
+   "note": "result: 312 rows/96 boards; held F1 rule 0.394 vs binned 0.118; stop line hit, no training"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-03T08:41:41",
+ "by": "lead",
+ "cycle": "20261103-083923-c1",
+ "similar": [
+  {
+   "id": "E212",
+   "score": 0.53
+  },
+  {
+   "id": "E219",
+   "score": 0.53
+  },
+  {
+   "id": "E221",
+   "score": 0.48
+  }
+ ],
+ "tasks": [],
+ "target": "via on Aleste: 100 of 170 opens need a layer change (37 of them bus wires); designers keep 394 of 1453 vias in rows, we 171 of 1246 (bundle score 0.483)",
+ "history": [
+  {
+   "when": "2026-11-03T08:41:41",
+   "by": "lead",
+   "cycle": "20261103-083923-c1",
+   "what": "created"
+  }
+ ]
+}

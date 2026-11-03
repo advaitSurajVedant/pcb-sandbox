@@ -43,11 +43,11 @@
    "note": "headroom read (informational): 1 pass (bobc 58 vs 47), 0 fail, undecided. newer-motor 4/8 routed gap 0 (spread 2); 120-channel 3/6 gap 0 (spread 20); TMC261 2/8 gap 0; ExG 0/8. Still lacking: 4,3,6,8 layouts."
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The learned placement pick is not the part that fails on the big placed boards: with 13 of 38 extra layouts scored, joint-search-v9's pick already is the best routed layout on 120-channel (18; others 28, 38), TMC261 (34 vs 40) and newer-motor (39; all four 39-41, spread 2). Only bobc has room (pick 58, best 47 of 4). So the 190 opens on these 5 boards come from routing each layout, not from choos…",
  "created": "2026-11-01T00:19:07",
  "by": "lead",
  "cycle": "20261101-001731-c1",
@@ -79,6 +79,13 @@
    "by": "lead",
    "cycle": "20261103-082451-c1",
    "what": "budget +1: The headroom read is not done: 25 of 38 layouts still route in the shared job (bobc already passes, pick 58 vs best 47; 3 boards have pick = best so far; ExG none). One more step reads the full table and decides at 3 pass or 3 fail."
+  },
+  {
+   "when": "2026-11-03T08:41:22",
+   "by": "lead",
+   "cycle": "20261103-083923-c1",
+   "what": "stopped: The learned placement pick is not the part that fails on the big placed boards: with 13 of 38 extra layouts scored, joint-search-v9's pick already is the best routed layout on 120-channel (18; others 28, 38), TMC261 (34 vs 40) and newer-motor (39; all four 39-41, spread 2). Only bobc has r…"
   }
- ]
+ ],
+ "ended": "2026-11-03T08:41:22"
 }
