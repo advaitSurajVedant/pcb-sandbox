@@ -25,11 +25,11 @@
    "note": "E320 table in runs/builder/e320: 171/177 short-blocked wires are chained nets (26 groups, one chain of 16 chips); 170/177 have designer copper as one same-layer piece without via touching pads on 3+ chips, mostly B.Cu (bar 120 met; metric loose, connected copper not straight). First obstacle of str…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The per-pair lay is the part that fails on Aleste's bus, because the bus is one chain: 171 of the 177 short-blocked wires are nets chained across the 16 chips D1..D16 (26 pair groups), and the designer lays 170 of 177 as one connected same-layer piece without vias touching pads on 3 or more chips, mostly on the back layer, zigzagging between pads (a straight-trunk test finds 0). On the straight p…",
  "created": "2026-11-03T12:33:29",
  "by": "lead",
  "cycle": "20261103-123209-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261103-123209-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-03T12:54:43",
+   "by": "lead",
+   "cycle": "20261103-125319-c1",
+   "what": "stopped: The per-pair lay is the part that fails on Aleste's bus, because the bus is one chain: 171 of the 177 short-blocked wires are nets chained across the 16 chips D1..D16 (26 pair groups), and the designer lays 170 of 177 as one connected same-layer piece without vias touching pads on 3 or mor…"
   }
- ]
+ ],
+ "ended": "2026-11-03T12:54:43"
 }
