@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Lay step read as no-gain while it also dropped a layer (E322 B.Cu-only 62 vs E321 B+F 67) → match layer set to baseline first](plan_lay_arm_layer_set_vs_baseline.md) — 11-03
 - [Oracle list from an older scored run names nets the control already routes (E319: C 10/12 open vs scored 27/25, same wall) → oracle from control arm; E323](plan_oracle_list_from_other_run.md) — 11-03
 - [One-track pad gaps: fixed-order lay takes them (E321 D chain 6/15, +27 shorts) → E322: DRC fix first, then negotiated congestion](plan_one_track_pad_gaps_negotiate.md) — 11-03
 - [Diagnose bar met only on a loose reading (E320 trunk: connected 170/177, straight 0) → name the exact test; gate follow-up offline (E321)](plan_loose_vs_strict_trunk_reading.md) — 11-03
