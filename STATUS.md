@@ -2,11 +2,10 @@
 
 ## Now
 - Main bet (keep bus wires together), P8000: the slow part of laying the bus lanes is fixed (over 500 s, now 204 s by itself, same lanes as the 11-01 test). The test restarts as soon as the Aleste run below ends, since both share the one job. It is judged against the plain router's 12 missing connections. No answer needed.
-- Main bet, Aleste: running since 07:05 (the designer's own bus copper kept, our router does the rest). Under 160 missing (170 now) and under 40 bus misses (49 now) means we go on to build our own bus lanes that change layer together through a row of vias; otherwise that stops on Aleste. No answer needed.
-- Learning bet (your directive on data first): a bug, found this morning. All 14 layouts done so far were marked "timed out" with no score: the launcher stops waiting at the time budget plus 5 minutes, but the router runs two passes one after the other (about twice the budget). The router kept going and finished anyway, so 12 routed boards are on disk. The builder now scores those without routing again and fixes the wait; only the counting was lost. The decision rule is unchanged (retrain only if the best layout beats the model's pick by 5 or more missing connections on 3 of the 5 big boards). No answer needed.
-- Your four answers of 07:31 (builder does the no-job parts first; the diagnosis tool uses each board's own gap and skips connections a copper fill already joins; the bundle score counts each wire once) are in use from now on. No answer needed.
+- Main bet, Aleste: running since 07:05 (the designer's own bus copper kept, our router does the rest). At 08:07 the outside router's second pass still had 219 pieces unrouted (its own count, not the final score). Under 160 missing (170 now) and under 40 bus misses (49 now) means we go on to build our own bus lanes that change layer together through a row of vias; otherwise that stops on Aleste. No answer needed.
+- Learning bet (your directive on data first): the wait bug is fixed (the launcher now waits twice the budget plus 10 minutes, then stops the whole router), and 13 routed layouts are scored without routing again. So far (builder's numbers): on one big board the best layout misses 47 connections against the model's pick at 58, which clears the bar of 5; on three boards the model's pick is already the best; the fifth board has none yet. Retraining needs 3 of the 5 boards to clear the bar. The builder writes that table next. No answer needed.
 - Finishing: our own search after Router v40 (Referee, one run): missing connections 128 to 111, the same 46 clean boards, no board worse; the champion stays. No answer needed.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs: none in November yet. Spend today (11-03): $5 of $140.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs: none in November yet. Spend today (11-03): $8 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -39,12 +38,12 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261103-081212-c1, 11-03 08:12 PST)
-- Job e313-lanes-20261103-070529 runs Aleste a_FIX + E311 --jobs 9. E311 rows 14/14 "route timeout": e311_launch kills at b+300, e182_both runs plan+v40 arms in series (bobc k0: killed 1410 s, routed.kicad_pcb at 07:41, elapsed 2147 s); child survives the kill (orphans, ~2x workers). 12 of 31 layout dirs have routed boards.
-- Builder order: pcb-ocs3y P0 (no routing: --relabel finished dirs, timeout 2b+600, kill process group, resume on ok row) -> pcb-kwblg P1 (blocked by ocs3y; once a_FIX run.json mtime > 07:05:29: stop job, no orphans, launch e313b; read L vs C 12, stop >= 16) -> pcb-i1wqw P1 (a_FIX: opens vs 160, bus vs 40) -> pcb-uctu P2 (E311 headroom table, after relabel).
-- E311: relabel = step 2 of 4; read the stop line on labelled boards as soon as 3 of 5 decide (memory: k-of-n decided early).
+## Next (PLAN c20261103-081925-c1, 11-03 08:20 PST)
+- Job e313-lanes-20261103-070529 runs Aleste a_FIX + E311 --jobs 9 (heartbeat ok 08:20). Aleste FR pass 1 1659 s (315 unrouted), pass 2 2023 s (219 unrouted, 201 violations, 08:07). The E311 part of this job still runs the OLD launcher (b+300 labels); --relabel after, e313b uses the fixed one.
+- pcb-ocs3y closed: e311_launch kill 2b+600, process-group kill, label after timeout, resume skips ok rows, --relabel. 13 ok, 3 dirs not ok. v9 pick/best: bobc 58/47 (n=4, passes), TMC261 34/34 (n=2), 120-ch 18/18 (n=3), newer-motor 39/39 (n=4), ExG none.
+- Builder order: pcb-uctu P0 (headroom table from the 13 rows; 3 pass or 3 fail decides early) -> pcb-kwblg P1 (once a_FIX run.json mtime > 07:05:29: stop job, launch e313b; read L vs C 12, stop >= 16) -> pcb-i1wqw P1 (a_FIX: opens vs 160, bus vs 40).
 - Via rows on Aleste: builder 28/315 vs autopsy 92/931; settle in the E315 step 2 spec, only if a_FIX passes.
-- Next PLAN: relabel numbers per board (v9 pick vs best layout); a_FIX landed?; if L ran, referee task if it passes.
-- Referee: nothing queued. Budgets: E313 5/6 (last: launch + read), E315 0/4, E311 1/4.
+- Next PLAN: uctu table and stop line; a_FIX landed?; if L ran and passes, referee task.
+- Referee: nothing queued. Budgets: E313 5/6 (last: launch + read), E315 0/4, E311 2/4 (uctu = step 3).
 - Not re-tried: walled power pins (E068, E231, E260); lane-to-pad legs (E247, E248, E250); wire copy between runs (E302); lane lock (E289, E291); legalize same-net rule (E305); pre-route lane check (E303); lanes on karabas (E312, E227); per-board via cost (E185: noise).
-- RFCs: none open. Spend $5 of $140 today.
+- RFCs: none open. Spend $8 of $140 today.
