@@ -17,6 +17,18 @@
    "cycle": "20261103-135818-c1",
    "by": "builder",
    "note": "fix lanes-only DRC errors in trunk lay, then negotiated congestion"
+  },
+  {
+   "when": "2026-11-03T15:33:13",
+   "cycle": "20261103-153012-c1",
+   "by": "builder",
+   "note": "map shared cells; per-wire layer choice in negotiation"
+  },
+  {
+   "when": "2026-11-03T15:39:43",
+   "cycle": "20261103-153012-c1",
+   "by": "builder",
+   "note": "s2 done"
   }
  ],
  "status": "running",
