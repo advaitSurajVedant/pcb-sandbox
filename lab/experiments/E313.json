@@ -29,6 +29,18 @@
    "cycle": "20261101-010821-c1",
    "by": "builder",
    "note": "lift 300s lane cap, write one job launcher"
+  },
+  {
+   "when": "2026-11-03T07:21:21",
+   "cycle": "20261103-071626-c1",
+   "by": "builder",
+   "note": "profile P8000 lane lay, fix slow part, write e313b_job.py"
+  },
+  {
+   "when": "2026-11-03T08:03:48",
+   "cycle": "20261103-071626-c1",
+   "by": "builder",
+   "note": "P8000 lane lay: >500 s -> 204 s standalone (A* + reachability prune + pop cap + per-layer free masks); lanes identical to dry2 (9 nets, 609.2 mm). Slow part: pure-Python Dijkstra flooding the grid; group 2 still 190 s of capped failed floods"
   }
  ],
  "status": "running",
