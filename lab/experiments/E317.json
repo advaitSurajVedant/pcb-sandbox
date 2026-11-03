@@ -37,11 +37,11 @@
    "note": "read: check fails. CNN .573/.555 held vs logreg .535/.596; >=+.10 in 1 of 5 folds (A), 0 (B); curve flat; overfits"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Designer layer-change choice at a crossing is the part that fails to be learned, whatever the input: the board picture model (64x64, 8 layers, CNN on 21,688 crossings from 263 boards, folds by board) holds at balanced accuracy .573/.555 against the hand-feature logistic model's .535/.596 (0.5 = coin toss), beats it by 10 points in 1 of 10 folds, does not improve from 50 to 100 to all boards (.558…",
  "created": "2026-11-03T08:57:48",
  "by": "lead",
  "cycle": "20261103-085517-c1",
@@ -79,6 +79,12 @@
    "by": "builder",
    "cycle": "20261103-121438-c1",
    "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
+  },
+  {
+   "when": "2026-11-03T12:20:01",
+   "by": "lead",
+   "cycle": "20261103-121859-c1",
+   "what": "stopped: Designer layer-change choice at a crossing is the part that fails to be learned, whatever the input: the board picture model (64x64, 8 layers, CNN on 21,688 crossings from 263 boards, folds by board) holds at balanced accuracy .573/.555 against the hand-feature logistic model's .535/.596 (…"
   }
  ],
  "card": {
@@ -92,5 +98,6 @@
   "baseline": 0.596,
   "train": 0.87,
   "heldout": 0.573
- }
+ },
+ "ended": "2026-11-03T12:20:01"
 }

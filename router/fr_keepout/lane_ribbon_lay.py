@@ -20,8 +20,10 @@ G = 0.25
 tomm, mm = pcbnew.ToMM, pcbnew.FromMM
 DIRS = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
 MIN_RUN = 2.0
+SHORT = __import__("os").environ.get("E318_SHORT", "") == "1"   # E318: short groups are laid as direct pin-to-pin lanes
 MAX_POPS = 400000
 DBG = []
+CUR_OWN = []   # E318: net codes of the polys being validated (per lane), [] = old behaviour
 MAX_START_SHIFT = 3.0
 
 
@@ -223,6 +225,7 @@ def offset_pts(P, off):
 
 ROWS_FILE = __import__("os").environ.get("E315_ROWS", "")   # E315: viarows.json; a group that matches a row changes layer through a via row
 ROWS_INFO = []
+E318 = SHORT   # ramped rows: 45-degree ramps, smaller margins
 
 
 def row_split(polys, P_, n, pe, w, clr, vd, allpads, skip, valid_fn, lay, other, accepted):
@@ -243,18 +246,19 @@ def row_split(polys, P_, n, pe, w, clr, vd, allpads, skip, valid_fn, lay, other,
     for s in range(len(P_) - 1):
         A0, B0 = P_[s], P_[s + 1]
         L0 = math.hypot(B0[0] - A0[0], B0[1] - A0[1])
-        if L0 < 1.5:
+        if L0 < (0.8 if E318 else 1.5):
             continue
         d0 = ((B0[0] - A0[0]) / L0, (B0[1] - A0[1]) / L0); n0 = (-d0[1], d0[0])
         lat = [(pl[s][0] - A0[0]) * n0[0] + (pl[s][1] - A0[1]) * n0[1] for pl in polys]
         shift = [(f - 1) * l_ for l_ in lat]
-        ramp = max(abs(x) for x in shift) / 0.35 + 0.1
+        ramp = max(abs(x) for x in shift) / (0.5 if E318 else 0.35) + 0.1
         h = ramp + (m - 1) * dl / 2 + vd / 2 + 0.15
         us = max((pl[s][0] - A0[0]) * d0[0] + (pl[s][1] - A0[1]) * d0[1] for pl in polys)   # common frame: A0 + d0*u + n0*lateral
         ue = min((pl[s + 1][0] - A0[0]) * d0[0] + (pl[s + 1][1] - A0[1]) * d0[1] for pl in polys)
-        if ue - us < 2 * h + 0.8:
+        if ue - us < 2 * h + (0.2 if E318 else 0.8):
             continue
-        lo, hi = us + h + 0.4, ue - h - 0.4
+        mg = 0.1 if E318 else 0.4
+        lo, hi = us + h + mg, ue - h - mg
         lo_p = max(lo, 1.5 - tot[s] + h)
         hi_p = min(hi, tot[-1] - 1.5 - tot[s] - h)
         if lo_p > hi_p:
@@ -348,6 +352,18 @@ def main():
                 DBG.append('acc'); return False
         allp = np.vstack(S)
         m_ = w / 2 + clr - 0.03
+        if SHORT and len(CUR_OWN) == len(S) and len(S) > 1:
+            for pd in allpads:
+                if not pd.IsOnLayer(layer):
+                    continue
+                bb = pd.GetBoundingBox()
+                l_, r_, t_, b2 = tomm(bb.GetLeft()) - m_, tomm(bb.GetRight()) + m_, tomm(bb.GetTop()) - m_, tomm(bb.GetBottom()) + m_
+                for k_, Sk in enumerate(S):
+                    if pd.GetNetCode() == CUR_OWN[k_]:
+                        continue
+                    if ((Sk[:, 0] > l_) & (Sk[:, 0] < r_) & (Sk[:, 1] > t_) & (Sk[:, 1] < b2)).any():
+                        DBG.append('pad2 ' + pd.GetParentFootprint().GetReference() + pd.GetNumber()); return False
+            return True
         for pd in allpads:
             if not pd.IsOnLayer(layer) or pd.GetNetCode() in skip:
                 continue
@@ -355,6 +371,15 @@ def main():
             l_, r_, t_, b2 = tomm(bb.GetLeft()) - m_, tomm(bb.GetRight()) + m_, tomm(bb.GetTop()) - m_, tomm(bb.GetBottom()) + m_
             if ((allp[:, 0] > l_) & (allp[:, 0] < r_) & (allp[:, 1] > t_) & (allp[:, 1] < b2)).any():
                 DBG.append('pad ' + pd.GetParentFootprint().GetReference() + pd.GetNumber()); return False
+        return True
+    def edge_ok(pl):
+        D_ = _dense(pl)
+        for x, y in D_:
+            if min(math.hypot(x - pl[0][0], y - pl[0][1]), math.hypot(x - pl[-1][0], y - pl[-1][1])) < 1.5:
+                continue
+            i, j = ridx(x, y)
+            if not (0 <= i < H and 0 <= j < W) or edge[i, j]:
+                return False
         return True
     new = []
     for g in order:
@@ -386,8 +411,11 @@ def main():
         near = [u[0] for u in uw]; far = [u[1] for u in uw]
         cn, cf = centroid(near), centroid(far)
         D = math.hypot(cf[0] - cn[0], cf[1] - cn[1])
+        direct = False
         if D < 1e-6:
-            rec.update(laid=False, why="run_short"); groups_out.append(rec); continue
+            if not SHORT:
+                rec.update(laid=False, why="run_short"); groups_out.append(rec); continue
+            direct = True; ux = uy = 0.0
         ux, uy = (cf[0] - cn[0]) / D, (cf[1] - cn[1]) / D
 
         def box(parts):
@@ -406,9 +434,58 @@ def main():
         t_e -= 1.5
         rec.update(run_mm=round(t_e - t_s, 1), width_mm=round(Wr, 2), parts=sorted({S} | fparts))
         if t_e - t_s < MIN_RUN:
-            rec.update(laid=False, why="run_short"); groups_out.append(rec); continue
+            if not SHORT:
+                rec.update(laid=False, why="run_short"); groups_out.append(rec); continue
+            direct = True
         skip = {u[2].GetNetCode() for u in uw}
         path = lay = None
+        if direct:
+            CUR_OWN[:] = []
+            dpa = [[tuple(u[0]), tuple(u[1])] for u in uw]
+            if False:
+                pass
+            else:   # the whole group does not fit on one layer: wire by wire, first layer that fits
+                plan = []
+                acc2 = {k_: list(v_) for k_, v_ in accepted.items()}
+                for k in range(len(uw)):
+                    a_, b_ = dpa[k][0], dpa[k][-1]
+                    mx, my = (a_[0] + b_[0]) / 2, (a_[1] + b_[1]) / 2
+                    ln = math.hypot(b_[0] - a_[0], b_[1] - a_[1]) or 1e-9
+                    nx_, ny_ = -(b_[1] - a_[1]) / ln, (b_[0] - a_[0]) / ln
+                    cands = [[a_, b_], [a_, (a_[0], b_[1]), b_], [a_, (b_[0], a_[1]), b_]]
+                    for off in (0.8, 1.6, 2.4, 3.2, 4.8):
+                        for sg in (1, -1):
+                            cands.append([a_, (mx + sg * off * nx_, my + sg * off * ny_), b_])
+                    done_ = False
+                    for cand in cands:
+                        for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+                            if valid([cand], layer, {uw[k][2].GetNetCode()}, w, clr, acc2) and edge_ok(cand):
+                                dpa[k] = cand; plan.append((k, layer)); acc2.setdefault(layer, []).append(cand); done_ = True; break
+                        if done_:
+                            break
+                if not plan:
+                    rec.update(laid=False, why="short_blocked"); groups_out.append(rec); continue
+            for k, layer in plan:
+                accepted.setdefault(layer, []).append(dpa[k])
+            lay = plan[0][1]
+            dp = [dpa[k] for k, _ in plan]
+            for (k, ly) in plan:
+                ne, fe, p, q = uw[k]
+                pts = dpa[k]
+                lanes_out.append(dict(net=p.GetNetname(), near=p.GetParentFootprint().GetReference() + "-" + p.GetNumber(),
+                    far=q.GetParentFootprint().GetReference() + "-" + q.GetNumber(), w=w, clr=clr,
+                    layer="F.Cu" if ly == pcbnew.F_Cu else "B.Cu", pts=[[round(x, 3), round(y, 3)] for x, y in pts], group=len(groups_out)))
+                for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+                    t = pcbnew.PCB_TRACK(board)
+                    t.SetStart(pcbnew.VECTOR2I(mm(x1), mm(y1))); t.SetEnd(pcbnew.VECTOR2I(mm(x2), mm(y2)))
+                    t.SetWidth(mm(w)); t.SetLayer(ly); t.SetNetCode(p.GetNetCode()); board.Add(t)
+                    n_ = max(2, int(math.hypot(x2 - x1, y2 - y1) / G))
+                    for q_ in range(n_ + 1):
+                        ii, jj = ridx(x1 + (x2 - x1) * q_ / n_, y1 + (y2 - y1) * q_ / n_)
+                        paint(laid_masks[ly], ii, jj, 0, w + 2 * clr)
+            rec.update(laid=True, layer="F" if lay == pcbnew.F_Cu else "B", direct=True, laid_wires=len(plan),
+                       length_mm=round(sum(math.hypot(b2_[0] - a2_[0], b2_[1] - a2_[1]) for d_ in dp for a2_, b2_ in zip(d_, d_[1:])), 1))
+            groups_out.append(rec); continue
         for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
             obst = pad_mask(layer, skip, clr) | edge | laid_masks[layer]
             free_ = [~binary_dilation(obst, structure=line_elem(d, Wr)) for d in range(8)]   # once per layer, not per search
@@ -428,6 +505,7 @@ def main():
                     ax0, ay0 = P_[0]
                     uw2 = sorted(uw, key=lambda u: (u[0][0] - ax0) * nx + (u[0][1] - ay0) * ny)
                     polys = [offset_pts(P_, (k - (n - 1) / 2) * pe) for k in range(n)]
+                    CUR_OWN[:] = [u[2].GetNetCode() for u in uw2]
                     if valid(polys, layer, skip, w, clr, accepted):
                         path, lay, ds, uw = cand, layer, ds_, uw2
                         break
