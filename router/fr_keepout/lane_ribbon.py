@@ -136,7 +136,7 @@ def apply(text: str, lanes: list) -> str:
             if ln in good or not tok or len(ln["pts"]) < 2:
                 continue
             wires += "    (wire (path %s %d  %s)(net %s)(type fix))\n" % (
-                ln["layer"], int(ln["w"] * 1000), "  ".join("%s %s" % (_um(x), _um(-y)) for x, y in ln["pts"]), tok)
+                ribbon_standin.dsn_layer(text, ln["layer"]), int(ln["w"] * 1000), "  ".join("%s %s" % (_um(x), _um(-y)) for x, y in ln["pts"]), tok)
             FIXED_WHOLE.append(ln["net"])
             if ln.get("pts2"):  # E315: second half on the other layer + the via
                 wires += "    (wire (path %s %d  %s)(net %s)(type fix))\n" % (
@@ -154,11 +154,11 @@ def apply(text: str, lanes: list) -> str:
         dd = ln["w"] + ln["clr"] + GAPX
         poly = _cut(_cut(ln["pts"], ln["c"])[::-1], ln["cf"])[::-1]
         wires += "    (wire (path %s %d  %s)(net RIBD_%d)(type fix))\n" % (
-            ln["layer"], int(ln["w"] * 1000), "  ".join("%s %s" % (_um(x), _um(-y)) for x, y in poly), k)
+            ribbon_standin.dsn_layer(text, ln["layer"]), int(ln["w"] * 1000), "  ".join("%s %s" % (_um(x), _um(-y)) for x, y in poly), k)
     if not good:
         return text
     text = re.sub(r"(\(class\s+(?:\"[^\"]*\"|\S+)\s+)", lambda mo: mo.group(1) + " ".join(new_nets) + " ", text, count=1)
-    lib, plc = _pads_k(good)
+    lib, plc = _pads_k(good, text)
     text = text.replace("  (placement\n", "  (placement\n" + plc, 1)
     text = text.replace("  (library\n", "  (library\n" + lib, 1)
     if os.environ.get('E278_NOWIRES'):
@@ -248,7 +248,8 @@ def _cut(pts: list, d: float) -> list:
     return []
 
 
-def _pads_k(good: list):
+def _pads_k(good: list, text: str):
+    front, back = ribbon_standin.dsn_layers(text)
     lib, plc = "", ""
     by_ps: dict[str, list] = {}
     for ln in good:
@@ -258,7 +259,7 @@ def _pads_k(good: list):
             by_ps.setdefault(ps, []).append(("RS%d%s" % (k, tag), x * 1000, -y * 1000))
     for ps, items in by_ps.items():
         w = int(ps.rsplit("_", 1)[1])
-        lay = "F.Cu" if ps.split("_")[1] == "F" else "B.Cu"
+        lay = front if ps.split("_")[1] == "F" else back
         lib += "    (image %s\n      (pin %s 1 0 0)\n    )\n" % (ps, ps)
         lib += "    (padstack %s\n      (shape (circle %s %d))\n      (attach off)\n    )\n" % (ps, lay, w)
         plc += "    (component %s\n" % ps
