@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [All rows "route timeout" = launcher killed at b+300 while v40 runs 2 arms in series; boards finished on disk (E311 12/31) → open 1 dir, relabel](plan_launcher_kill_shorter_than_router_two_arms.md) — 11-03
 - [Rerun into same dir keeps dead run's run.json (E313 L 01:07 vs rerun 07:05) → read spec gates on mtime > launch](plan_rerun_same_dir_stale_run_json.md) — 11-03
 - [3 h learn job (E311 10 workers) holds builder's one job slot → main bet can't route; chain the next run into it before launch](plan_long_learn_job_holds_builder_slot.md) — 11-01
 - [Arm died at 300 s twice, then 534 s = lane-lay clock cap, not load (E313 L 3x); a bigger cap failed → time the stage alone and fix it; cap ~12 FR](plan_combined_job_worker_cap_check_load.md) — 11-01
