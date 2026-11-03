@@ -17,6 +17,18 @@
    "cycle": "20261103-085517-c1",
    "by": "builder",
    "note": "build crossing data, pictures, baselines"
+  },
+  {
+   "when": "2026-11-03T09:07:12",
+   "cycle": "20261103-090322-c1",
+   "by": "builder",
+   "note": "train CNN on A/B labels with learning curve"
+  },
+  {
+   "when": "2026-11-03T09:08:30",
+   "cycle": "20261103-090322-c1",
+   "by": "builder",
+   "note": "trainer router/e317_train.py committed-ready; CPU smoke 1 fold all boards 2 epochs = 31 s (8 threads); full est ~50 min CPU > 8, so wired into e313b_job.py (threads 2, sizes 50,100,all since only ~190 train boards per fold). smoke 2 epochs held A cnn .44 vs lr .49 (untrained, no read)"
   }
  ],
  "status": "running",
