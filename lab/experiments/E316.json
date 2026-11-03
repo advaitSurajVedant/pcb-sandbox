@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E103 put a via at every bus pad (a fixed rule, no learning, our router); E221 asked who changes layer where ONE wire crosses a bundle. This learns where a whole BUNDLE changes layer (row position, layer pair) from the designers' boards, with a headroom table before training, as Direction's learning bet asks.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-03T08:43:59",
+   "cycle": "20261103-083923-c1",
+   "by": "builder",
+   "note": "count designer via-row labels per bundle, headroom table vs first-crossing rule"
+  },
+  {
+   "when": "2026-11-03T08:46:12",
+   "cycle": "20261103-083923-c1",
+   "by": "builder",
+   "note": "result: 312 rows/96 boards; held F1 rule 0.394 vs binned 0.118; stop line hit, no training"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
