@@ -29,6 +29,12 @@
    "cycle": "20261103-153012-c1",
    "by": "builder",
    "note": "s2 done"
+  },
+  {
+   "when": "2026-11-03T15:44:28",
+   "cycle": "20261103-154058-c1",
+   "by": "builder",
+   "note": "s3: export per-wire trunk lay as fixed copper, check hand-off"
   }
  ],
  "status": "running",
