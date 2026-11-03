@@ -5,10 +5,11 @@ a non-crossing far order. Per group: a centreline path (8 headings, 0.25 mm grid
 other nets, the board edge band and ribbons already laid) from 1.5 mm past the shared row's pad field to 1.5 mm before the far
 pads; lanes at wire pitch offset from it. Output: the lane copper on ribbon.kicad_pcb and, per lane, its net, pins, ends and
 the polyline (lane_ribbon.py turns that into DSN stand-ins)."""
-import heapq, importlib.util, json, math, sys
+import heapq, importlib.util, json, math, sys, time
+T0 = time.time()
 from pathlib import Path
 import numpy as np
-from scipy.ndimage import binary_dilation
+from scipy.ndimage import binary_dilation, label
 from scipy.spatial import cKDTree
 import pcbnew
 
@@ -19,6 +20,7 @@ G = 0.25
 tomm, mm = pcbnew.ToMM, pcbnew.FromMM
 DIRS = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
 MIN_RUN = 2.0
+MAX_POPS = 400000
 DBG = []
 MAX_START_SHIFT = 3.0
 
@@ -106,17 +108,31 @@ def line_elem(d, width):
     return e
 
 
-def search(obst, Wr, s, e, turn=0.5):
-    free = [~binary_dilation(obst, structure=line_elem(d, Wr)) for d in range(8)]
+def search(obst, Wr, s, e, turn=0.5, free=None, lab=None):
+    if free is None:
+        free = [~binary_dilation(obst, structure=line_elem(d, Wr)) for d in range(8)]
     H, W = obst.shape
     if not (0 <= s[0] < H and 0 <= s[1] < W and 0 <= e[0] < H and 0 <= e[1] < W):
         return None
     if not any(free[d][s] for d in range(8)) or not any(free[d][e] for d in range(8)):
         return None
-    pq = [(0.0, s, -1)]; dist = {(s, -1): 0.0}; prev = {}
+    if lab is not None:   # exact prune: a path needs start and goal in one connected piece of the cells any direction can use
+        r = int(0.3 / G) + 1
+        win = lab[max(e[0] - r, 0):e[0] + r + 1, max(e[1] - r, 0):e[1] + r + 1]
+        if lab[s] == 0 or not (win == lab[s]).any():
+            return None
+    rg = 0.3 / G
+    def hh(i, j):   # admissible A* bound: octile distance to the goal disc (step costs 1 / 1.414)
+        a, b = abs(i - e[0]), abs(j - e[1])
+        return max(0.0, (max(a, b) + 0.414 * min(a, b)) - 1.5 * rg)
+    pq = [(hh(*s), 0.0, s, -1)]; dist = {(s, -1): 0.0}; prev = {}
     goal = None
+    pops = 0
     while pq:
-        c, cell, d0 = heapq.heappop(pq)
+        _f, c, cell, d0 = heapq.heappop(pq)
+        pops += 1
+        if pops > MAX_POPS:   # a search that floods the board without reaching the goal is a failure; stop it
+            return None
         if dist.get((cell, d0), 1e18) < c:
             continue
         if math.hypot(cell[0] - e[0], cell[1] - e[1]) * G <= 0.3:
@@ -128,7 +144,7 @@ def search(obst, Wr, s, e, turn=0.5):
             nc = c + (1.414 if dx and dy else 1.0) + (turn if d0 >= 0 and d != d0 else 0.0)
             if nc < dist.get(((ni, nj), d), 1e18):
                 dist[((ni, nj), d)] = nc; prev[((ni, nj), d)] = (cell, d0)
-                heapq.heappush(pq, (nc, (ni, nj), d))
+                heapq.heappush(pq, (nc + hh(ni, nj), nc, (ni, nj), d))
     if goal is None:
         return None
     path = []; k = goal
@@ -270,6 +286,7 @@ def main():
         return True
     new = []
     for g in order:
+        print('group start %.1f s' % (time.time() - T0), file=sys.stderr, flush=True)
         bs = [bundles[i] for i in g]
         wires = []   # (near_end, far_end)
         cnt = {}
@@ -322,11 +339,15 @@ def main():
         path = lay = None
         for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
             obst = pad_mask(layer, skip, clr) | edge | laid_masks[layer]
+            free_ = [~binary_dilation(obst, structure=line_elem(d, Wr)) for d in range(8)]   # once per layer, not per search
+            lab_ = label(np.any(free_, axis=0), structure=np.ones((3, 3), int))[0]
             ts = t_s
             while ts <= t_s + MAX_START_SHIFT and ts < t_e - MIN_RUN and not path:   # start further out when the pin field blocks it
                 for tp in (8.0, 0.5):      # first a heavy turn cost (long straight runs), then the cheap one
-                    cand = search(obst, Wr, ridx(cn[0] + ux * ts, cn[1] + uy * ts), ridx(cn[0] + ux * t_e, cn[1] + uy * t_e), tp)
-                    if not cand or len(cand) * G < MIN_RUN:
+                    cand = search(obst, Wr, ridx(cn[0] + ux * ts, cn[1] + uy * ts), ridx(cn[0] + ux * t_e, cn[1] + uy * t_e), tp, free_, lab_)
+                    if not cand:
+                        break   # no route at all: the other turn cost explores the same states and fails too
+                    if len(cand) * G < MIN_RUN:
                         continue
                     ds_ = path_dirs(cand)
                     P_ = simplify([(X0 + c[1] * G, Y0 + c[0] * G) for c in cand], 0.3)

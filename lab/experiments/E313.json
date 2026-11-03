@@ -7,7 +7,7 @@
  "hypothesis": "On P8000 fixed bundle copper helps (E227 ceiling 8 vs 18); our old core lost there because its lane copper did not reach Freerouting intact. With the hand-off fixed (E308: missing lane copper 389 -> 0 mm), the current lane plan's fixed lanes bring P8000's opens to Router v40's or below while keeping more bus side by side.",
  "change": "No new router code: run the current lanes pipeline (E308 run B: lane plan, fixed lanes, hand-off fix, Freerouting, v40's later stages, PCB_STAGES=1) on P8000, plus a Router v40 control with the same stages and time, in one job beside E311's runs.",
  "check": "Builder numbers, informational, then Referee: P8000 final KiCad unconnected lanes <= v40 control (same job), wire-blocked opens 14 -> <= 7, bus kept side by side >= 1.2x the control's. Stop line: lanes final opens >= control + 4, or less than half of the laid lane mm left on the final board, or the lane plan finds fewer than 5 bundles on P8000 (dry run): then fixed lanes stop.",
- "budget": 4,
+ "budget": 6,
  "why_budget": "",
  "why_new": "E216 fixed the old core's trunks before the lane hand-off was fixed (E308: 389 mm of lane copper was missing from Freerouting's input, now 0); E227 showed fixed bundle copper cuts P8000's wire-blocked opens 14 -> 1. This is the first run of the fixed hand-off on P8000, not karabas, with a same-job v40 control.",
  "bugfix": "",
@@ -29,6 +29,18 @@
    "cycle": "20261101-010821-c1",
    "by": "builder",
    "note": "lift 300s lane cap, write one job launcher"
+  },
+  {
+   "when": "2026-11-03T07:21:21",
+   "cycle": "20261103-071626-c1",
+   "by": "builder",
+   "note": "profile P8000 lane lay, fix slow part, write e313b_job.py"
+  },
+  {
+   "when": "2026-11-03T08:03:48",
+   "cycle": "20261103-071626-c1",
+   "by": "builder",
+   "note": "P8000 lane lay: >500 s -> 204 s standalone (A* + reachability prune + pop cap + per-layer free masks); lanes identical to dry2 (9 nets, 609.2 mm). Slow part: pure-Python Dijkstra flooding the grid; group 2 still 190 s of capped failed floods"
   }
  ],
  "status": "running",
@@ -67,6 +79,12 @@
    "by": "lead",
    "cycle": "20261101-015540-c1",
    "what": "budget +1: Both P8000 runs (lanes and the plain-router control) were lost to machine overload, not to the idea: the combined job ran 30 layout workers beside them (load 46 on 32 cores, 57 of 61 GB used); Freerouting died with no output at 160 s on the control and the lane step hit its 300 s limit.…"
+  },
+  {
+   "when": "2026-11-03T07:18:38",
+   "by": "lead",
+   "cycle": "20261103-071626-c1",
+   "what": "budget +2: The check never ran: arm L made no board 3 times because laying the lanes on P8000 ran past its time limit (300 s twice, 534 s on 11-03; about 290 s in the 11-01 dry run on the same input). +1 step to make the lay finish (profile, fix the slow part or stop it on no progress instead of th…"
   }
  ]
 }
