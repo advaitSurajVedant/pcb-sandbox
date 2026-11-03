@@ -41,6 +41,12 @@
    "cycle": "20261103-071626-c1",
    "by": "builder",
    "note": "P8000 lane lay: >500 s -> 204 s standalone (A* + reachability prune + pop cap + per-layer free masks); lanes identical to dry2 (9 nets, 609.2 mm). Slow part: pure-Python Dijkstra flooding the grid; group 2 still 190 s of capped failed floods"
+  },
+  {
+   "when": "2026-11-03T12:11:59",
+   "cycle": "20261103-120832-c1",
+   "by": "builder",
+   "note": "Fix stand-in pad layer names from DSN structure, test, write L-arm launcher"
   }
  ],
  "status": "running",

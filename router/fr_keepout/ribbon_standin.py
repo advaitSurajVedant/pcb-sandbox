@@ -5,6 +5,18 @@ from __future__ import annotations
 import re
 
 
+def dsn_layers(text: str) -> tuple[str, str]:
+    """(front, back) layer names as the DSN's structure declares them (first, last); never the KiCad names."""
+    names = re.findall(r'\(structure\b.*?(?=\(plane|\(boundary|\(via|\(rule|\Z)', text, re.S)
+    ls = re.findall(r'\(layer\s+("[^"]+"|[^\s()]+)', names[0] if names else text)
+    return (ls[0], ls[-1]) if ls else ("F.Cu", "B.Cu")
+
+
+def dsn_layer(text: str, kicad_layer: str) -> str:
+    f, b = dsn_layers(text)
+    return f if kicad_layer == "F.Cu" else b if kicad_layer == "B.Cu" else kicad_layer
+
+
 def apply(text: str, sts: list) -> tuple[str, int]:
     by_net: dict[str, list] = {}
     by_ps: dict[str, list] = {}
@@ -26,9 +38,10 @@ def apply(text: str, sts: list) -> tuple[str, int]:
             cnt += 1
         text = text[:m.start(1)] + " ".join(pins) + text[m.end(1):]
     lib, plc = "", ""
+    front, back = dsn_layers(text)
     for ps, items in by_ps.items():
         w = int(ps.rsplit("_", 1)[1])
-        lay = "F.Cu" if ps.split("_")[1] == "F" else "B.Cu"
+        lay = front if ps.split("_")[1] == "F" else back
         lib += "    (image %s\n      (pin %s 1 0 0)\n    )\n" % (ps, ps)
         lib += "    (padstack %s\n      (shape (circle %s %d))\n      (attach off)\n    )\n" % (ps, lay, w)
         plc += "    (component %s\n" % ps
