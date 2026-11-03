@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-03T15:27:50",
+   "cycle": "20261103-152451-c1",
+   "by": "builder",
+   "note": "offline table: CPU per board and open-set overlap across v40 runs"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
