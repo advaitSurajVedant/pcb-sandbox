@@ -37,11 +37,11 @@
    "note": "fair headroom: rule F1 0.355, rate-thr 0.304, logreg 0.369 (5 folds); line missed (+1.4 pts, 1 of 5 folds), stop"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The label is the part that failed: only 14% of designer bundles (312 rows on 96 of 345 boards) change layer as a row, and from coarse bundle features (width, length, crossings) a fair class-balanced model scores held has-row F1 0.369 vs the first-crossing rule 0.355 (+1.4 pts, ahead in 1 of 5 board folds; train 0.40, so no hidden signal); row position error 0.31 for every arm. Bundle-level row pr…",
  "created": "2026-11-03T08:41:41",
  "by": "lead",
  "cycle": "20261103-083923-c1",
@@ -73,6 +73,12 @@
    "by": "builder",
    "cycle": "20261103-084753-c1",
    "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
+  },
+  {
+   "when": "2026-11-03T08:57:12",
+   "by": "lead",
+   "cycle": "20261103-085517-c1",
+   "what": "stopped: The label is the part that failed: only 14% of designer bundles (312 rows on 96 of 345 boards) change layer as a row, and from coarse bundle features (width, length, crossings) a fair class-balanced model scores held has-row F1 0.369 vs the first-crossing rule 0.355 (+1.4 pts, ahead in 1 o…"
   }
  ],
  "card": {
@@ -86,5 +92,6 @@
   "baseline": 0.355,
   "train": 0.4,
   "heldout": 0.369
- }
+ },
+ "ended": "2026-11-03T08:57:12"
 }
