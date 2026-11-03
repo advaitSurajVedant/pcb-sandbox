@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E077 kept 406 old-definition bus nets on Aleste under a 590 s cap (499 opens vs 441); this keeps only the 95 bundle-report bus nets with their via rows, at today's time plan where v40 leaves 170, and is the first via-row lane plan for the main bet.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-03T09:14:06",
+   "cycle": "20261103-090951-c1",
+   "by": "builder",
+   "note": "step 2A: via-row plan for Aleste bus bundles, no routing"
+  },
+  {
+   "when": "2026-11-03T09:15:34",
+   "cycle": "20261103-090951-c1",
+   "by": "builder",
+   "note": "2A done: via-row plan Aleste: 26 bundles/116 bus nets, 11 need row, 11 fit (60 wires), 28 of 28 open-via bus nets covered (autopsy's 37 uses wider bus set); designer rows 28 vias in 4 bundles. Row check ignores wire stretches. runs/builder/e315/viarows.json"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
