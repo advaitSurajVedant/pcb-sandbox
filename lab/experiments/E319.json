@@ -17,6 +17,12 @@
    "cycle": "20261103-123209-c1",
    "by": "builder",
    "note": "s1: build route-first v40 variant and 3-arm job, dry check only"
+  },
+  {
+   "when": "2026-11-03T13:56:30",
+   "cycle": "20261103-135307-c1",
+   "by": "builder",
+   "note": "s3: read finished job, oracle gate, card"
   }
  ],
  "status": "running",
@@ -49,6 +55,24 @@
    "by": "lead",
    "cycle": "20261103-121859-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-03T13:56:54",
+   "by": "builder",
+   "cycle": "20261103-135307-c1",
+   "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
   }
- ]
+ ],
+ "card": {
+  "task": "predicts which connections Router v40 leaves open for want of a layer change",
+  "inputs": "E167 connection features (crossings, geometry)",
+  "label": "via-cause opens from v40 autopsies",
+  "data": "167 training boards v40 autopsies; held-out PSLab and 120-channel",
+  "metric": "top-K hit rate",
+  "baseline_name": "crossing count",
+  "why_failed": "route-first did not cut via opens even with true answers (oracle 1->1, 7->7); hits 3/14 and 0/16",
+  "baseline": 0.15,
+  "train": 0.5,
+  "heldout": 0.1
+ }
 }
