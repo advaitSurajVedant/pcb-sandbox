@@ -19,11 +19,11 @@
    "note": "Pad-threading trunk per chain, grid A*, offline lanes-only DRC"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The chain-trunk lay is the part that fails on Aleste: it laid 67 of 177 short-blocked bus wires (bar 120), 41 of 61 no-path, 48 of 66 chain nets whole, and on the D chain only 6 of 15 nets, because each 0.94 mm pad gap takes exactly one 0.4 mm track and the nets laid first, in a fixed axis order with no rip-up, take the gaps the other 9 need (search queue empty, not the pop cap). The lay is also…",
  "created": "2026-11-03T12:54:57",
  "by": "lead",
  "cycle": "20261103-125319-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261103-125319-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-03T13:54:30",
+   "by": "lead",
+   "cycle": "20261103-135307-c1",
+   "what": "stopped: The chain-trunk lay is the part that fails on Aleste: it laid 67 of 177 short-blocked bus wires (bar 120), 41 of 61 no-path, 48 of 66 chain nets whole, and on the D chain only 6 of 15 nets, because each 0.94 mm pad gap takes exactly one 0.4 mm track and the nets laid first, in a fixed axis…"
   }
- ]
+ ],
+ "ended": "2026-11-03T13:54:30"
 }
