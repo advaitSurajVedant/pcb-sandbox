@@ -25,11 +25,11 @@
    "note": "step 1 numbers (informational): bus nets laid 48 of 116 (E315: 42), 77 lane wires, 19 of 57 groups; via rows placed 0 of 11 (D30-X1 ribbon, 16 wires, now has no legal path); lanes board DRC 0 new errors (only the starter's 20 courtyard overlaps). Flag E318_SHORT=1 (default off): short groups laid d…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Our own lane lay is the part that fails on Aleste, not the routing: with the pad check made legal (a lane may no longer cross pads of other nets in its own group) it lays 48 of 116 bus wires and 0 of 11 via rows, against the 90 and 6 the route needed. 26 groups (177 wires) between neighbouring chips (D1-D2 ... D15-D16, pin rows overlapping, run -1.6 mm) are blocked for a short straight or L lay;…",
  "created": "2026-11-03T12:04:53",
  "by": "lead",
  "cycle": "20261103-120240-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261103-120240-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-03T12:33:22",
+   "by": "lead",
+   "cycle": "20261103-123209-c1",
+   "what": "stopped: Our own lane lay is the part that fails on Aleste, not the routing: with the pad check made legal (a lane may no longer cross pads of other nets in its own group) it lays 48 of 116 bus wires and 0 of 11 via rows, against the 90 and 6 the route needed. 26 groups (177 wires) between neighbou…"
   }
- ]
+ ],
+ "ended": "2026-11-03T12:33:22"
 }

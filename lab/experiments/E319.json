@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E167 trained the predictor and never used it; E286 tested order only for wire-blocked opens (9-12%); this tests order for via-cause opens with an oracle gate before the model is used.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-03T12:35:22",
+   "cycle": "20261103-123209-c1",
+   "by": "builder",
+   "note": "s1: build route-first v40 variant and 3-arm job, dry check only"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
