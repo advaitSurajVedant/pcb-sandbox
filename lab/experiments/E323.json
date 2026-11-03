@@ -19,11 +19,11 @@
    "note": "offline table: CPU per board and open-set overlap across v40 runs"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Machine load is not why the same router left different opens: in the ~1990 s scored runs no run with fewer opens got 1.5x the CPU of its partner (max ratio 1.31; the PSLab 27-open run had more CPU, 2180 s, than the 28-open one, 1871 s). Open lists are fairly stable between scored runs: overlap (shared/union) PSLab .62, 120-channel 1.0, P8000 .57, ExG .52, karabas 1.0, Aleste .22, so one run gives…",
  "created": "2026-11-03T14:02:20",
  "by": "lead",
  "cycle": "20261103-135818-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261103-135818-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-03T15:31:27",
+   "by": "lead",
+   "cycle": "20261103-153012-c1",
+   "what": "stopped: Machine load is not why the same router left different opens: in the ~1990 s scored runs no run with fewer opens got 1.5x the CPU of its partner (max ratio 1.31; the PSLab 27-open run had more CPU, 2180 s, than the 28-open one, 1871 s). Open lists are fairly stable between scored runs: ove…"
   }
- ]
+ ],
+ "ended": "2026-11-03T15:31:27"
 }

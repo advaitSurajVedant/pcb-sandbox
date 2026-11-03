@@ -1,0 +1,47 @@
+{
+ "id": "E324",
+ "title": "PSLab 27 vs 10 open with the same router: today's code or chance",
+ "directive": "D006",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Router v40 as run today (the E319 control path) leaves far fewer opens on PSLab and 120-channel than the scored run did (10 and 12 against 27 and 25), because the code or the launcher changed since that run, not because of chance.",
+ "change": "s1 launch, s2 read. No router change. One gpu-run job, today's code, Router v40 with each board's e14 time, on PSLab and 120-channel: arm A = the exact command the E319 control arm used, twice; arm B = the exact command the scored suite used (from the scored run's run.json / referee launcher, fr-keepout@v40-e14-c2), twice. All 8 board runs in parallel, PCB_STAGES=1, keep cpu.json and autopsy with open lists. s2: per run opens by cause, wall and CPU seconds, Freerouting passes; overlap of open lists; and git log of router/ since the scored run's commit.",
+ "check": "If arm A and arm B both leave <=15 open on both boards: the code changed since the scoring (name the commit; the Referee re-scores Router v40 from today's code). If A <=15 and B >=20: the launcher differs (name the setting). If runs of one arm spread over 10 opens on a board: chance (E191's noise), so own-run labels need a majority over 3 runs and one-run verdicts on these boards need repeats.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E191 measured repeat-run spread with fixed code on 6 training boards (max 14 opens); this compares today's code and the scored launcher on PSLab and 120-channel, where the gap (17 and 13) is as big as E191's largest spread and may be a code change worth re-scoring.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-03T15:31:36",
+ "by": "lead",
+ "cycle": "20261103-153012-c1",
+ "similar": [
+  {
+   "id": "E323",
+   "score": 0.45
+  },
+  {
+   "id": "E319",
+   "score": 0.27
+  },
+  {
+   "id": "E191",
+   "score": 0.26
+  }
+ ],
+ "tasks": [],
+ "target": "free and via on PSLab, 120-channel: scored v40-e14 left 27 and 25 open (via 14, 16), the E319 control run 10 and 12 (via 1, 7) at the same ~1990 s wall; E323 ruled out machine load (CPU ratio <=1.31)",
+ "history": [
+  {
+   "when": "2026-11-03T15:31:36",
+   "by": "lead",
+   "cycle": "20261103-153012-c1",
+   "what": "created"
+  }
+ ]
+}
