@@ -1,0 +1,47 @@
+{
+ "id": "E320",
+ "title": "Why Aleste's bus lay is blocked: chained chip groups and the designer's plan for each",
+ "directive": "D014",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Most of the 177 blocked wires belong to one bus chained chip to chip (D1-D2, D2-D3 ... D15-D16: the same nets in consecutive groups); the designer runs each chain as one trunk past the pin rows with taps, often on the other layer, which a per-pair short lay can never find.",
+ "change": "No router change. A table per blocked or no-path group of E318 (runs/builder/e318): chain membership (nets shared with other groups, chain length in chips), the designer's copper for those nets (layers, vias, side-by-side mm, whether one ribbon passes several chips), our first obstacle per wire (own-group pad, other-net pad, other lane, edge), and which of the 11 designer via rows the group touches.",
+ "check": "Decides the next core step: if at least 120 of the 177 short-blocked wires are chained nets the designer routes as one trunk past 3 or more chips, the next core experiment lays chains as one trunk with taps; else the table names the obstacle that blocks most wires and that is the target.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-03T12:33:29",
+ "by": "lead",
+ "cycle": "20261103-123209-c1",
+ "similar": [
+  {
+   "id": "E198",
+   "score": 0.29
+  },
+  {
+   "id": "E314",
+   "score": 0.25
+  },
+  {
+   "id": "E207",
+   "score": 0.24
+  }
+ ],
+ "tasks": [],
+ "target": "via on Aleste: 170 unconnected (via 100, wires 33, free 37); our legal lay 48 of 116 bus wires, 0 of 11 via rows; 26 short-blocked groups (177 wires) and 12 no-path groups (61 wires)",
+ "history": [
+  {
+   "when": "2026-11-03T12:33:29",
+   "by": "lead",
+   "cycle": "20261103-123209-c1",
+   "what": "created"
+  }
+ ]
+}

@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Per-pair lay fails on chip-to-chip chained buses (E318 Aleste 177 wires short-blocked, run -1.6 mm) → E320 chains-as-trunk diagnose](plan_chained_chip_groups_one_trunk.md) — 11-03
 - [Reusing a trained model: find its past USE attempts (E177 forced layer change, free opens 6->30) before speccing E319-like use; oracle arm first](plan_learn_use_check_past_use_attempts.md) — 11-03
 - [First run reaching FR on a new board died in DSN parse (E313 P8000 26 s: stand-in pads F.Cu, layers Front/Back) → prep done-when = FR parses DSN; exit!=0 <1 min = plumbing, +2](plan_first_run_on_new_board_fr_parse_check.md) — 11-03
 - [Ceiling passes (E315 Aleste 170→61, non-bus halved) but own lay 42/116 nets, 0/11 rows → stop, new exp fixes lay, gate route on coverage (E318)](plan_ceiling_passes_own_lay_fails_gate_coverage.md) — 11-03
