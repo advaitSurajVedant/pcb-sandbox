@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-03T12:49:25",
+   "cycle": "20261103-124627-c1",
+   "by": "builder",
+   "note": "diagnose: table why blocked Aleste bus groups fail"
+  },
+  {
+   "when": "2026-11-03T12:51:35",
+   "cycle": "20261103-124627-c1",
+   "by": "builder",
+   "note": "E320 table in runs/builder/e320: 171/177 short-blocked wires are chained nets (26 groups, one chain of 16 chips); 170/177 have designer copper as one same-layer piece without via touching pads on 3+ chips, mostly B.Cu (bar 120 met; metric loose, connected copper not straight). First obstacle of str…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
