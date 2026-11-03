@@ -35,6 +35,12 @@
    "cycle": "20261103-081925-c1",
    "by": "builder",
    "note": "headroom (informational): 1 of 5 pass (bobc pick 58 vs best 47), 0 fail, 4 open; 21 rows ok, none of the boards fully routed"
+  },
+  {
+   "when": "2026-11-03T08:37:48",
+   "cycle": "20261103-083303-c1",
+   "by": "builder",
+   "note": "headroom read (informational): 1 pass (bobc 58 vs 47), 0 fail, undecided. newer-motor 4/8 routed gap 0 (spread 2); 120-channel 3/6 gap 0 (spread 20); TMC261 2/8 gap 0; ExG 0/8. Still lacking: 4,3,6,8 layouts."
   }
  ],
  "status": "running",
