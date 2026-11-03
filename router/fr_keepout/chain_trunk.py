@@ -15,6 +15,12 @@ from router.fr_keepout import lane_ribbon_lay as L
 ap, tomm, mm = L.ap, L.tomm, L.mm
 DIRS = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
 MAX_POPS = 600000
+import os
+PF0 = float(os.environ.get('PF0', '0.6')); PFG = float(os.environ.get('PFG', '1.5'))   # present-use cost: start, growth per pass
+CROP = int(os.environ.get('CROP', '160'))   # search window margin in cells around pin and nearest tree cell
+NPASS = int(os.environ.get('NPASS', '30'))
+LAYERS = os.environ.get('LAYERS', 'B.Cu,F.Cu').split(',')
+PLACED = {pcbnew.B_Cu: [], pcbnew.F_Cu: []}   # centres of copper kept so far, per layer
 T0 = time.time()
 
 
@@ -78,7 +84,7 @@ _lib.astar_grid.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_int, ctypes.
 _P = np.ctypeslib.ndpointer
 
 
-def astar(cost, sources, goal, G, MAXP=20_000_000):
+def astar(cost, sources, goal, G, MAXP=int(os.environ.get("POPS", "1500000"))):
     """C++ version (same contract as astar_py): cost HxW float32, inf = wall; returns (cell path, status)."""
     H, W = cost.shape
     c = np.ascontiguousarray(cost, dtype=np.float32)
@@ -200,11 +206,11 @@ def main():
         if wy1 >= Y1 - 1e-6: edge[-e:, :] = True
         if wx1 >= X1 - 1e-6: edge[:, -e:] = True
         res = {}
-        for lname, lid in (("B.Cu", pcbnew.B_Cu), ("F.Cu", pcbnew.F_Cu)):
+        for lname, lid in [x for x in (("B.Cu", pcbnew.B_Cu), ("F.Cu", pcbnew.F_Cu)) if x[0] in LAYERS]:
             cover = np.zeros((H, W), np.int16)
             padcov = {}
             for p in pads:
-                if not p.IsOnLayer(lid) or p.GetNetCode() == 0:
+                if not p.IsOnLayer(lid):
                     continue
                 bb = p.GetBoundingBox()
                 # cells whose centre lies strictly inside the inflated pad box
@@ -221,72 +227,118 @@ def main():
                     i0, j0 = cell(bx[0], bx[1]); i1, j1 = cell(bx[2], bx[3])
                     rule[max(i0, 0):max(i1 + 1, 0), max(j0, 0):max(j1 + 1, 0)] = True
             laid = np.zeros((H, W), bool)     # inflated copper of nets laid before
-            laid_now = []
-            prev_band = None
-            got = 0; wires_ok = set(); nets_full = 0
-            tracks = []
-            fails = collections.Counter()
+            if PLACED[lid]:   # copper of earlier chains on this layer (E322: was missing, chains overlapped)
+                pp = np.array(PLACED[lid])
+                ii = np.rint((pp[:, 1] - wy0) / G).astype(int); jj = np.rint((pp[:, 0] - wx0) / G).astype(int)
+                ok_ = (ii >= -20) & (ii < H + 20) & (jj >= -20) & (jj < W + 20)
+                pm = np.zeros((H + 40, W + 40), bool)
+                pm[ii[ok_] + 20, jj[ok_] + 20] = True
+                laid |= binary_dilation(pm, structure=disk(mtrk + 1.0))[20:H + 20, 20:W + 20]
+            # E322: negotiated congestion (PathFinder). Every pass re-lays every net of the chain; a cell inside another net's
+            # inflated copper costs pf*count more (pf grows each pass) plus a history cost for cells that stayed shared.
             ordn = sorted(nets, key=lambda n_: float(np.mean([(tomm(p.GetPosition().x) - c0[0]) * nrm[0] + (tomm(p.GetPosition().y) - c0[1]) * nrm[1] for p in nets[n_].values()])))
-            reached_pins = {}
-            for n_ in ordn[:NMAX]:
-                pl = list(nets[n_].values())
+            nets_ord = ordn[:NMAX]
+            blk = {}
+            for n_ in nets_ord:
                 own = np.zeros((H, W), np.int16)
                 for (i0, j0, i1, j1) in padcov.get(n_, []):
                     own[i0:i1 + 1, j0:j1 + 1] += 1
-                blocked = ((cover - own) > 0) | edge | rule | laid
-                cost = np.where(blocked, np.inf, 1.0).astype(np.float32)
-                if prev_band is not None:
-                    cost[(~blocked) & prev_band] = 0.7
-                if NMAX == 1 and lname == "B.Cu":   # debug picture of the walls (white = free), pins red
-                    from PIL import Image
-                    im = np.where(np.isfinite(cost), 255, 0).astype(np.uint8)
-                    im = np.stack([im, im, im], -1)
-                    from scipy.ndimage import label as _lab
-                    lb, _nl = _lab(np.isfinite(cost), structure=np.ones((3, 3), int))
-                    p0 = cell(tomm(pl[0].GetPosition().x), tomm(pl[0].GetPosition().y))
-                    print("DBG pin0 cell", p0, "label", lb[p0], "comp size", int((lb == lb[p0]).sum()), "free", int(np.isfinite(cost).sum()), file=sys.stderr)
-                    if lb[p0] > 0:
-                        im[lb == lb[p0]] = (0, 200, 0)
-                    for p in pl:
-                        ci, cj = cell(tomm(p.GetPosition().x), tomm(p.GetPosition().y))
-                        if 0 <= ci < H and 0 <= cj < W:
-                            im[max(ci - 3, 0):ci + 4, max(cj - 3, 0):cj + 4] = (255, 0, 0)
-                    Image.fromarray(im).save("runs/builder/e321/walls_%s_%s.png" % (ck, n_))
+                blk[n_] = ((cover - own) > 0) | edge | rule | laid
+            infl = {n_: np.zeros((H, W), bool) for n_ in nets_ord}
+            cnt = np.zeros((H, W), np.int16)
+            hist = np.zeros((H, W), np.float32)
+            dsk = disk(mtrk)
+
+            def lay_net(n_, pf):
+                pl = list(nets[n_].values())
+                cost = (1.0 + pf * cnt + hist).astype(np.float32)   # cnt already has this net's own footprint removed
+                cost[blk[n_]] = np.inf
                 on_layer = [p for p in pl if p.IsOnLayer(lid)]
-                off = len(pl) - len(on_layer)
                 on_layer.sort(key=lambda p: (tomm(p.GetPosition().x) - c0[0]) * ax[0] + (tomm(p.GetPosition().y) - c0[1]) * ax[1])
-                tree = []
-                mask = np.zeros((H, W), bool)
-                segs = []
-                done = []
+                tree = []; mask = np.zeros((H, W), bool); segs = []; done = []; fl = collections.Counter()
                 for p in on_layer:
                     pc = cell(tomm(p.GetPosition().x), tomm(p.GetPosition().y))
                     if not (0 <= pc[0] < H and 0 <= pc[1] < W):
-                        fails["outside"] += 1; continue
+                        fl["outside"] += 1; continue
                     if not tree:
                         if np.isfinite(cost[pc]):
                             tree = [pc]; mask[pc] = True; done.append(p)
                         else:
-                            fails["pin_blocked"] += 1
+                            fl["pin_blocked"] += 1
                         continue
-                    path, st = astar(cost, tree, pc, G)
+                    ta = np.array(tree)
+                    near = ta[np.argmin(np.maximum(abs(ta[:, 0] - pc[0]), abs(ta[:, 1] - pc[1])))]
+                    Mg = CROP
+                    ci0, ci1 = max(min(near[0], pc[0]) - Mg, 0), min(max(near[0], pc[0]) + Mg + 1, H)
+                    cj0, cj1 = max(min(near[1], pc[1]) - Mg, 0), min(max(near[1], pc[1]) + Mg + 1, W)
+                    sub = cost[ci0:ci1, cj0:cj1]
+                    srcs = [(a - ci0, b - cj0) for a, b in tree if ci0 <= a < ci1 and cj0 <= b < cj1]
+                    path, st = astar(sub, srcs, (pc[0] - ci0, pc[1] - cj0), G)
                     if path is None:
-                        fails[st] += 1; continue
+                        fl[st.split(":")[0]] += 1; continue
+                    path = [(a + ci0, b + cj0) for a, b in path]
                     for c in path:
                         mask[c] = True
                     tree = list(set(tree) | set(path))
                     segs.append(path); done.append(p)
-                    # make the new copper walls for this net's own later searches? own copper is free: nothing to do
-                reached_pins[n_] = done
-                print("  net %s pins %d/%d t=%.0fs H,W=%d,%d" % (n_, len(done), len(pl), time.time() - T0, H, W), file=sys.stderr, flush=True)
-                if len(done) > 1 or segs:
-                    infl = binary_dilation(mask, structure=disk(mtrk))
-                    laid |= infl
-                    band = binary_dilation(mask, structure=disk(mtrk + 0.35 / G))
-                    prev_band = band & ~infl
-                    tracks.append((n_, segs, [tuple(ctr(*p_)) for p_ in []]))
-                if len(done) == len(pl):
-                    nets_full += 1
+                return done, segs, mask, fl
+
+            def score_of(reached):
+                s = 0
+                for g in gis:
+                    for p, q in recs[g][2]:
+                        dn = {id(x) for x in reached.get(p.GetNetCode(), [])}
+                        if id(p) in dn and id(q) in dn and len(dn) > 1:
+                            s += 1
+                return s
+
+            best = None; stale = 0; npass = 0; hist_log = []
+            for ps in range(NPASS):
+                npass = ps + 1
+                pf = min(PF0 * PFG ** ps, 200.0)
+                got = {}
+                for n_ in nets_ord:
+                    cnt -= infl[n_].astype(np.int16)
+                    done, segs, mask, fl = lay_net(n_, pf)
+                    infl[n_] = binary_dilation(mask, structure=dsk) if mask.any() else np.zeros((H, W), bool)
+                    cnt += infl[n_].astype(np.int16)
+                    got[n_] = (done, segs, mask, fl)
+                confl = {n_: got[n_][2] & ((cnt - infl[n_]) > 0) for n_ in nets_ord}
+                nconf = int(sum(c.sum() for c in confl.values()))
+                for c in confl.values():
+                    if c.any():
+                        hist[binary_dilation(c, structure=np.ones((3, 3), bool))] += 1.0
+                # legal repair: drop the net with most conflict cells until none (dropped wires stay open)
+                live = [n_ for n_ in nets_ord if got[n_][2].any()]
+                while True:
+                    tot_l = np.zeros((H, W), np.int16)
+                    for n_ in live:
+                        tot_l += infl[n_].astype(np.int16)
+                    cn = {n_: int((got[n_][2] & ((tot_l - infl[n_]) > 0)).sum()) for n_ in live}
+                    worst = max(cn, key=cn.get) if cn else None
+                    if worst is None or cn[worst] == 0:
+                        break
+                    live.remove(worst)
+                reached = {n_: got[n_][0] for n_ in live}
+                sc = score_of(reached)
+                hist_log.append((ps, nconf, len(live), sc))
+                fl_all = collections.Counter()
+                for n_ in nets_ord:
+                    fl_all.update(got[n_][3])
+                print("  pass %d pf=%.1f shared_cells=%d nets kept %d/%d wires %d fails %s t=%.0fs" % (ps, pf, nconf, len(live), len(nets_ord), sc, dict(fl_all), time.time() - T0), file=sys.stderr, flush=True)
+                if best is None or sc > best[0]:
+                    best = (sc, ps, nconf, {n_: got[n_] for n_ in live}, reached); stale = 0
+                else:
+                    stale += 1
+                if nconf == 0 or stale >= 3:
+                    break
+            fails = collections.Counter()
+            for n_, g_ in best[3].items():
+                fails.update(g_[3])
+            reached_pins = best[4]
+            tracks = [(n_, g_[1], []) for n_, g_ in best[3].items() if len(g_[0]) > 1 or g_[1]]
+            nets_full = sum(1 for n_, g_ in best[3].items() if len(g_[0]) == len(nets[n_]))
+            passes_info = dict(passes=npass, best_pass=best[1], log=hist_log)
             # wires: pair (p,q) laid when both reached
             wl = collections.Counter(); wt = collections.Counter()
             for g in gis:
@@ -296,7 +348,7 @@ def main():
                     if id(p) in dn and id(q) in dn and len(dn) > 1:
                         wl[recs[g][1]["why"]] += 1
             res[lname] = dict(wires_laid=dict(wl), wires=dict(wt), nets_full=nets_full, nets=len(nets), fails=dict(fails),
-                              lid=lid, tracks=tracks, reached=reached_pins)
+                              lid=lid, tracks=tracks, reached=reached_pins, **passes_info)
             print("chain %s %s laid %s of %s full %d/%d fails %s t=%.0fs" % (ck, lname, dict(wl), dict(wt), nets_full, len(nets), dict(fails), time.time() - T0), file=sys.stderr, flush=True)
         best = max(res, key=lambda k_: sum(res[k_]["wires_laid"].values()))
         r = res[best]
@@ -304,6 +356,9 @@ def main():
         for n_, segs, _ in r["tracks"]:
             for path in segs:
                 pts = [ctr(*c) for c in path]
+                for a_, b_ in zip(pts, pts[1:]):
+                    PLACED[r["lid"]] += [a_, ((a_[0] + b_[0]) / 2, (a_[1] + b_[1]) / 2)]
+                PLACED[r["lid"]].append(pts[-1])
                 # collapse collinear
                 keep = [pts[0]]
                 dirs = [(path[k + 1][0] - path[k][0], path[k + 1][1] - path[k][1]) for k in range(len(path) - 1)]
@@ -323,7 +378,7 @@ def main():
                     t = pcbnew.PCB_TRACK(board)
                     t.SetStart(pcbnew.VECTOR2I(mm(a_[0]), mm(a_[1]))); t.SetEnd(pcbnew.VECTOR2I(mm(b_[0]), mm(b_[1])))
                     t.SetWidth(mm(w)); t.SetLayer(r["lid"]); t.SetNetCode(n_); board.Add(t)
-        for k_ in ("B.Cu", "F.Cu"):
+        for k_ in res:
             for kk in ("tracks", "reached", "lid"):
                 res[k_].pop(kk, None)
         out["chains"].append(dict(chain=ck, groups=gis, nets=len(nets), kept=best, per_layer=res))
