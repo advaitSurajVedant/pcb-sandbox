@@ -31,11 +31,11 @@
    "note": "step 3 prep: stop line hit: 42/116 bus wires laid, 0/11 rows placed (only D30-X1 group laid, no straight for its row); E315 ends at ceiling read"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The bus is worth laying, and our lane lay is the part that fails. Ceiling: with the designer's bus copper fixed (116 bus nets, 3521 tracks, 358 vias) Aleste ends with 61 unconnected vs Router v40's 170 at the same 9912 s budget; 0 of the 61 on bus nets, and the other nets' opens halve (121 -> 61; wire-blocked 33 -> 0, free 37 -> 3, via 100 -> 58). Our own lay (lane_ribbon_lay with rows) lays 42 o…",
  "created": "2026-11-01T01:10:19",
  "by": "lead",
  "cycle": "20261101-010821-c1",
@@ -67,6 +67,13 @@
    "by": "lead",
    "cycle": "20261103-091705-c1",
    "what": "budget +1: the start note of step 2A counted as a step (2 notes, 1 step of work); steps left: lane copper with via rows (no routing), ceiling read, lanes run read"
+  },
+  {
+   "when": "2026-11-03T12:04:41",
+   "by": "lead",
+   "cycle": "20261103-120240-c1",
+   "what": "stopped: The bus is worth laying, and our lane lay is the part that fails. Ceiling: with the designer's bus copper fixed (116 bus nets, 3521 tracks, 358 vias) Aleste ends with 61 unconnected vs Router v40's 170 at the same 9912 s budget; 0 of the 61 on bus nets, and the other nets' opens halve (121…"
   }
- ]
+ ],
+ "ended": "2026-11-03T12:04:41"
 }
