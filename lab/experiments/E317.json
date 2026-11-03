@@ -29,6 +29,12 @@
    "cycle": "20261103-090322-c1",
    "by": "builder",
    "note": "trainer router/e317_train.py committed-ready; CPU smoke 1 fold all boards 2 epochs = 31 s (8 threads); full est ~50 min CPU > 8, so wired into e313b_job.py (threads 2, sizes 50,100,all since only ~190 train boards per fold). smoke 2 epochs held A cnn .44 vs lr .49 (untrained, no read)"
+  },
+  {
+   "when": "2026-11-03T12:17:44",
+   "cycle": "20261103-121438-c1",
+   "by": "builder",
+   "note": "read: check fails. CNN .573/.555 held vs logreg .535/.596; >=+.10 in 1 of 5 folds (A), 0 (B); curve flat; overfits"
   }
  ],
  "status": "running",
@@ -67,6 +73,24 @@
    "by": "lead",
    "cycle": "20261103-090951-c1",
    "what": "budget +1: Step 2 built and wired the trainer, but the full run (5 folds x 3 sizes, ~50 min) cannot run in a step and waits for the routing job slot (Aleste ceiling run). One more step reads train.json, writes the model card and the verdict against the plain model (.569)."
+  },
+  {
+   "when": "2026-11-03T12:17:44",
+   "by": "builder",
+   "cycle": "20261103-121438-c1",
+   "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
   }
- ]
+ ],
+ "card": {
+  "task": "Predict which side (the bundle, the single wire, both, neither) changes layer at a crossing",
+  "inputs": "64x64 8-layer picture around each crossing (pads, keep-outs, other nets) for the CNN; 11 hand numbers for the logistic model",
+  "label": "Which side the designer changed layer on, from 263 designers' boards",
+  "data": "21,688 crossings, 263 boards; 5 folds grouped by board; curve at 50, 100, all boards",
+  "metric": "held balanced accuracy (0.5 = coin toss)",
+  "baseline_name": "hand-feature logistic model",
+  "why_failed": "Check fails: CNN beat logreg by 10 pts in 1 of 5 folds (A) and 0 (B); curve not rising (A .558/.503/.573). CNN overfits (train up to .87, held ~.5); logreg train only ~.60, so the label is barely predictable from the board around the crossing: designer choice is mostly noise to these inputs",
+  "baseline": 0.596,
+  "train": 0.87,
+  "heldout": 0.573
+ }
 }
