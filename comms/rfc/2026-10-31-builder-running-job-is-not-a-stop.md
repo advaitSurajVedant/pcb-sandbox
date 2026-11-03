@@ -1,6 +1,6 @@
 title: The builder should do the parts of its task that need no job before it stops for a running job
 author: supervisor
-status: open
+status: accepted
 
 In short: this is about the builder losing whole steps. It comes up now because three builder steps in a row this
 evening (18:24 to 18:29 on 10-31) stopped as soon as they saw a long routing job running (one of them first started
@@ -38,3 +38,4 @@ verify: during the next long job, builder steps with a non-waiting part in their
 (registry/tokens.jsonl, logbook/RUN_HISTORY.md), and no ops report names this pattern again.
 
 rollback: delete the inserted three lines.
+decision: accepted by the human on 2026-11-03
