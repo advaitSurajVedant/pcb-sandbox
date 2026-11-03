@@ -5,7 +5,7 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "Before more GPU training, think harder about the data and how it is fed in (whole board, sections, which information), look at similar programs, and check whether more data helps.",
- "plan": "Copying designers' layer changes is closed: hand numbers and a board-picture network both stay near a coin toss and more boards did not help (E317). We now learn from our own router's failures: a predictor already trained on 167 boards of our own runs finds the connections that end open for want of a layer change on two held-out boards. E319 first tests with the true answers whether routing those connections first helps at all; only then does it use the model. First step: build the three-way run (plain, true answers, model) on PSLab and 120-channel.",
+ "plan": "Routing first the connections that need a layer change did not help even with the true answers (E319), so that use of a model is closed. Before the next model we check the data itself: the same router with the same time left 27 open on one board in the scored run and 10 in ours, so we measure whether that comes from a busy machine or from chance, and how much the list of open connections changes between runs (E323, one step, no routing). If it changes a lot, a model must learn from several runs per board, not one.",
  "question": "",
  "experiments": [
   "E076",
@@ -72,7 +72,8 @@
   "E311",
   "E316",
   "E317",
-  "E319"
+  "E319",
+  "E323"
  ],
  "result": "",
  "owner_note": "",
@@ -718,6 +719,18 @@
    "by": "lead",
    "cycle": "20261103-121859-c1",
    "what": "read: Copying designers' layer changes is closed: hand numbers and a board-picture network both stay near a coin toss and more boards did not help (E317). We now learn from our own router's failures: a predictor already trained on 167 boards of our own runs finds the connections that end open for w…"
+  },
+  {
+   "when": "2026-11-03T14:02:20",
+   "by": "lead",
+   "cycle": "20261103-135818-c1",
+   "what": "experiment E323: Same router, same time, different opens: machine load or run noise, and are our own-run labels stable enough to learn from"
+  },
+  {
+   "when": "2026-11-03T14:02:37",
+   "by": "lead",
+   "cycle": "20261103-135818-c1",
+   "what": "read: Routing first the connections that need a layer change did not help even with the true answers (E319), so that use of a model is closed. Before the next model we check the data itself: the same router with the same time left 27 open on one board in the scored run and 10 in ours, so we measure…"
   }
  ]
 }
