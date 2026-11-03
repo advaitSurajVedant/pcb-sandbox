@@ -7,7 +7,7 @@
  "hypothesis": "Aleste's bus wires stay open because we change their layer one wire at a time with no room left; the designer moves them as a group through rows of vias. If the designer's own bus copper (its 95 bus nets with their via rows) fixed on the board lets Freerouting and Router v40's later stages finish more of Aleste than v40 alone, our lanes that change layer as a group through a via row can win there too.",
  "change": "Step 1 (ceiling, no new router code): fix the designer's copper and vias on Aleste's 95 bus nets (E227's designer-copper arm), route the rest with Router v40's stages and Aleste's full time budget, PCB_STAGES=1, in the same job as E313's lanes arm and E311. Steps 2-3 only if it passes: our lane plan lays each Aleste bundle with a via row where it must change layer, same pipeline.",
  "check": "Step 1, builder numbers, informational: KiCad unconnected on the final board vs Router v40's 170 (same time budget), bus opens (via+wires, 49 now) and bus vias in rows. Stop line: ceiling opens >= 160 or bus opens >= 40: then via-row lanes on Aleste stop (E077 at a 590 s cap had 499 vs 441). Steps 2-3: Referee, opens <= v40 and bus kept >= 1.2x v40.",
- "budget": 4,
+ "budget": 5,
  "why_budget": "",
  "why_new": "E077 kept 406 old-definition bus nets on Aleste under a 590 s cap (499 opens vs 441); this keeps only the 95 bundle-report bus nets with their via rows, at today's time plan where v40 leaves 170, and is the first via-row lane plan for the main bet.",
  "bugfix": "",
@@ -23,6 +23,12 @@
    "cycle": "20261103-090951-c1",
    "by": "builder",
    "note": "2A done: via-row plan Aleste: 26 bundles/116 bus nets, 11 need row, 11 fit (60 wires), 28 of 28 open-via bus nets covered (autopsy's 37 uses wider bus set); designer rows 28 vias in 4 bundles. Row check ignores wire stretches. runs/builder/e315/viarows.json"
+  },
+  {
+   "when": "2026-11-03T09:30:30",
+   "cycle": "20261103-091705-c1",
+   "by": "builder",
+   "note": "step 3 prep: stop line hit: 42/116 bus wires laid, 0/11 rows placed (only D30-X1 group laid, no straight for its row); E315 ends at ceiling read"
   }
  ],
  "status": "running",
@@ -55,6 +61,12 @@
    "by": "lead",
    "cycle": "20261101-010821-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-03T09:18:56",
+   "by": "lead",
+   "cycle": "20261103-091705-c1",
+   "what": "budget +1: the start note of step 2A counted as a step (2 notes, 1 step of work); steps left: lane copper with via rows (no routing), ceiling read, lanes run read"
   }
  ]
 }
