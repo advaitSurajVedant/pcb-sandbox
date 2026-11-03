@@ -1,1 +1,1 @@
-{"cycle": "20261031-182619-c1", "action": "retry", "retry_step": "builder", "reason": "builder stopped on 'e298-r2 running' but its task pcb-5v6n has no-job work: run bd show pcb-5v6n in full, then (1) write runs/builder/e297/noise.md (GO) and exp step E297 once, (3) claim and build pcb-60mr (no launch), and only then poll e298-r2 for pcb-3vi6", "human": ""}
+{"cycle": "20261103-135818-c1", "action": "continue", "retry_step": "", "reason": "transient ENOTFOUND network outage hit only the referee, which had no task to score; outage cleared, nothing lost", "human": ""}
