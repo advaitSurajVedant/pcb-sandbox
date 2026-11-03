@@ -1,0 +1,116 @@
+"""E322 s3: hand per-wire trunk copper (chain_trunk lay) to the route run as fixed copper.
+ /usr/bin/python3 -m router.fr_keepout.trunk_fix extract <laid.kicad_pcb> <kept.json> <kept.kicad_pcb>   (needs pcbnew)
+   keeps only copper components that join >= 2 pads of their net on the layer they lie on (no stubs, no end on an SMD pad of the
+   other layer); writes kept.json and a board with only those tracks.
+ apply(dsn_text, kept) -> DSN with every kept segment as (wire ... (type fix));  merge: /usr/bin/python3 -m router.fr_keepout.trunk_fix merge <routed.kicad_pcb> <kept.json>
+ The route run reads env E322_TRUNKS=<kept.json> (default off)."""
+import json
+import math
+import sys
+
+
+def extract(laid, kept_json, kept_board):
+    import pcbnew
+    b = pcbnew.LoadBoard(str(laid))
+    tomm = pcbnew.ToMM
+    tr = [t for t in b.GetTracks() if t.GetClass() == "PCB_TRACK"]
+    pads = list(b.GetPads())
+    padnet = [p.GetNetname() for p in pads]
+    by = {}
+    for t in tr:
+        by.setdefault((t.GetNetname(), t.GetLayer()), []).append(t)
+    keep = []
+    st = dict(segments=len(tr), components=0, kept_components=0, dropped_stub=0, dropped_pad_layer=0)
+
+    def pd(p, q, r):
+        dx, dy = r[0] - q[0], r[1] - q[1]
+        ll = dx * dx + dy * dy
+        u = 0 if ll == 0 else max(0, min(1, ((p[0] - q[0]) * dx + (p[1] - q[1]) * dy) / ll))
+        return math.hypot(p[0] - q[0] - u * dx, p[1] - q[1] - u * dy)
+
+    for (net, lay), ts in by.items():
+        n = len(ts)
+        par = list(range(n))
+
+        def f(i):
+            while par[i] != i:
+                par[i] = par[par[i]]
+                i = par[i]
+            return i
+        S = [((tomm(t.GetStart().x), tomm(t.GetStart().y)), (tomm(t.GetEnd().x), tomm(t.GetEnd().y)), tomm(t.GetWidth())) for t in ts]
+        for i in range(n):
+            for j in range(i + 1, n):
+                if any(pd(p, S[j][0], S[j][1]) < 0.002 for p in S[i][:2]) or any(pd(p, S[i][0], S[i][1]) < 0.002 for p in S[j][:2]):
+                    par[f(i)] = f(j)
+        comps = {}
+        for i in range(n):
+            comps.setdefault(f(i), []).append(i)
+        for ids in comps.values():
+            st["components"] += 1
+            touch, other = set(), set()
+            for i in ids:
+                for p in S[i][:2]:
+                    v = pcbnew.VECTOR2I(int(round(p[0] * 1e6)), int(round(p[1] * 1e6)))
+                    for k, pad in enumerate(pads):
+                        if padnet[k] == net and pad.HitTest(v):
+                            (touch if pad.IsOnLayer(lay) else other).add(k)
+            if len(touch) >= 2:
+                st["kept_components"] += 1
+                for i in ids:
+                    keep.append(dict(net=net, layer=b.GetLayerName(lay), w=S[i][2], a=S[i][0], b=S[i][1]))
+            elif other:
+                st["dropped_pad_layer"] += 1
+            else:
+                st["dropped_stub"] += 1
+    st.update(kept_segments=len(keep), kept_nets=len({e["net"] for e in keep}))
+    json.dump(dict(stats=st, segments=keep), open(kept_json, "w"))
+    kset = {(e["net"], e["layer"], tuple(round(x, 4) for x in e["a"]), tuple(round(x, 4) for x in e["b"])) for e in keep}
+    for t in tr:
+        key = (t.GetNetname(), b.GetLayerName(t.GetLayer()), (round(tomm(t.GetStart().x), 4), round(tomm(t.GetStart().y), 4)),
+               (round(tomm(t.GetEnd().x), 4), round(tomm(t.GetEnd().y), 4)))
+        if key not in kset:
+            b.Remove(t)
+    pcbnew.SaveBoard(str(kept_board), b)
+    print(json.dumps(st))
+
+
+def apply(text, kept):
+    """DSN text + kept segments -> (DSN with fixed wires, info). um, y flipped (as lane_ribbon)."""
+    from router.fr_keepout import staged, ribbon_standin
+    toks = staged.net_tokens(text)
+    um = lambda v: str(int(round(v * 1000)))
+    out, miss = [], 0
+    for e in kept["segments"]:
+        tok = toks.get(e["net"])
+        if not tok:
+            miss += 1
+            continue
+        out.append("    (wire (path %s %d  %s %s  %s %s)(net %s)(type fix))" % (
+            ribbon_standin.dsn_layer(text, e["layer"]), int(round(e["w"] * 1000)), um(e["a"][0]), um(-e["a"][1]),
+            um(e["b"][0]), um(-e["b"][1]), tok))
+    return staged.with_wiring(text, "\n".join(out) + "\n"), dict(wires=len(out), no_net_token=miss)
+
+
+def merge(routed, kept_json):
+    import pcbnew
+    b = pcbnew.LoadBoard(str(routed))
+    k = json.load(open(kept_json))
+    n = 0
+    for e in k["segments"]:
+        net = b.FindNet(e["net"])
+        if net is None:
+            continue
+        t = pcbnew.PCB_TRACK(b)
+        t.SetStart(pcbnew.VECTOR2I(int(round(e["a"][0] * 1e6)), int(round(e["a"][1] * 1e6))))
+        t.SetEnd(pcbnew.VECTOR2I(int(round(e["b"][0] * 1e6)), int(round(e["b"][1] * 1e6))))
+        t.SetWidth(int(round(e["w"] * 1e6)))
+        t.SetLayer(b.GetLayerID(e["layer"]))
+        t.SetNet(net)
+        b.Add(t)
+        n += 1
+    pcbnew.SaveBoard(str(routed), b)
+    print(json.dumps(dict(merged=n)))
+
+
+if __name__ == "__main__":
+    {"extract": lambda a: extract(*a), "merge": lambda a: merge(*a)}[sys.argv[1]](sys.argv[2:])

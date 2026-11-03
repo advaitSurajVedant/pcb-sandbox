@@ -795,6 +795,9 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
                 wiring = staged.fixed_wiring(ses1_text, to_dsn=True, tokens=staged.net_tokens(text))
                 info["regions"]["fixed_items"] = len(wiring.splitlines())
                 text = staged.with_wiring(text, wiring)
+    if os.environ.get("E322_TRUNKS"):  # E322 s3 (default off): per-wire trunk copper goes in the DSN as fixed wire, back on the board after import
+        from router.fr_keepout import trunk_fix
+        text, info["trunks"] = trunk_fix.apply(text, json.loads(Path(os.environ["E322_TRUNKS"]).read_text()))
     if os.environ.get("E201_NETS_FILE"):  # E201 (default off): only the nets listed in this file stay in the network; the rest are plain obstacles
         from router.fr_keepout import staged as _st201
         text = _st201.only_nets(text, set(Path(os.environ["E201_NETS_FILE"]).read_text().split("\n")) - {""})
@@ -863,6 +866,10 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
                 legalize.LOCKED.update(_lk.locked_keys(work))
                 rb_info["locked_segments"] = len(legalize.LOCKED)
             rb_info["merged"] = ribbon.merge_back(out, work)
+        if os.environ.get("E322_TRUNKS"):
+            _r = subprocess.run([ribbon.PY, "-m", "router.fr_keepout.trunk_fix", "merge", str(out), os.environ["E322_TRUNKS"]],
+                                capture_output=True, text=True, timeout=120)
+            info["trunks_merged"] = _r.stdout.strip()[-80:]
         info["output"] = "routed"
         snaps.snap(out, "import")
         if budget_s - (time.monotonic() - t0) >= LEGALIZE_MIN_S:
