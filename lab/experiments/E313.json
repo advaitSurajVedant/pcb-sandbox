@@ -47,6 +47,18 @@
    "cycle": "20261103-120832-c1",
    "by": "builder",
    "note": "Fix stand-in pad layer names from DSN structure, test, write L-arm launcher"
+  },
+  {
+   "when": "2026-11-03T12:43:20",
+   "cycle": "20261103-124050-c1",
+   "by": "builder",
+   "note": "read P8000 L vs C: stage table, lane mm, autopsy, stop reason"
+  },
+  {
+   "when": "2026-11-03T12:45:05",
+   "cycle": "20261103-124050-c1",
+   "by": "builder",
+   "note": "P8000 read: L loses at legalize (+10) and retry (0.7 s vs C 1545 s, 22 vs 15); bus kept 0.49x C; 1 of 20 opens has a lane net in the way; lanes not the blocker"
   }
  ],
  "status": "running",
