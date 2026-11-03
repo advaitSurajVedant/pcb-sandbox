@@ -7,7 +7,7 @@
  "hypothesis": "E321's trunk lay fails because nets are laid one at a time in a fixed order: the first take the single-track pad gaps the later ones need. Laying all nets of a chain together with negotiated congestion (every pass re-lays every net; a grid cell used by more than one net costs more now and more in later passes, so nets move to other gaps) shares the gaps out so most nets get through on one layer, as the designer's lay does (170 of 177), and once the lay is legal it moves Aleste toward the 61 open that the designer's bus gives.",
  "change": "s1 (no routing, offline): (a) find and fix the cause of E321's lanes-only DRC errors (27 shorts, 11 clearance, 9 hole-clearance, 9 crossings in runs/builder/e321/drc_sum.txt): locate each by coordinate on runs/builder/e321/lanes_only.kicad_pcb, name the cause (pad-centre stubs, diagonal moves past inflated corners, or other), fix it in router/fr_keepout/chain_trunk.py; (b) informational, from the designer's Aleste board: track width on the D-chain nets and how many tracks pass through one pad gap; (c) add a negotiated-congestion loop to chain_trunk.py (PathFinder style: per grid cell a present-use cost and a history cost; each pass re-lays every net of a chain; stop when no cell is shared, or no gain in 3 passes, or 30 passes; keep the best legal pass). Same grid (0.0635 mm aligned to pad…",
  "check": "Gate (offline, s1 or s2): at least 120 of the 177 short-blocked wires laid with 0 new shorts, 0 clearance, 0 hole-clearance and 0 crossings in the lanes-only DRC, else stop and name what blocks the rest. Route: Aleste unconnected below Router v40's 170 at the same time plan with 0 new shorts, and the bundle score on Aleste above v40's; informational, then Referee if it wins.",
- "budget": 5,
+ "budget": 6,
  "why_budget": "",
  "why_new": "E321 laid nets one at a time in a fixed axis order, no reorder or rip-up (6 of 15 D-chain nets) and left 27 shorts; E267 negotiated a window re-route on a finished board and failed before negotiating (windows never clean). This negotiates the pad gaps among all of a chain's nets on the bare board, before Freerouting, and fixes the lay's shorts first.",
  "bugfix": "",
@@ -73,6 +73,12 @@
    "by": "lead",
    "cycle": "20261103-154058-c1",
    "what": "budget +2: Offline gate passed in s2 (148 of 177 short-blocked wires, 0 new DRC; the counter was bumped twice in s2). The check's second half, the Aleste route run with the trunks fixed, needs s3 (export as fixed copper + hand-off checks, no routing), s4 (launch, one job with a v40 control arm and…"
+  },
+  {
+   "when": "2026-11-03T15:55:45",
+   "by": "lead",
+   "cycle": "20261103-155445-c1",
+   "what": "budget +1: Step 5 launches the 3 h Aleste run (trunks fixed vs plain v40) in the combined job; step 6 reads it: opens by cause, new shorts and the bundle score of each arm against v40's 170 open."
   }
  ]
 }

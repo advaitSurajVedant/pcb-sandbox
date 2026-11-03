@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Bead with new code + gpu-run launch loses a step: gpu-run takes committed code only (E324 a3vrd exit 65, 11-03) → split or "launch next step"](plan_referee_slot_booked_use_builder_slot_launch_task.md) — 11-03
 - [One-layer lay fails on capacity (E322 62/177) → per-wire layer choice 148/177; jam in pad gaps/open field; prep bead → combined launch](plan_per_wire_layer_before_stopping_lay.md) — 11-03
 - [Load ruled out but same-router gap stays (E323 PSLab 27 vs 10) → today's code vs scored launcher, 2 reps each (E324); arms keep cpu.json + open list](plan_unexplained_gap_after_load_ruled_out.md) — 11-03
 - [Lay step read as no-gain while it also dropped a layer (E322 B.Cu-only 62 vs E321 B+F 67) → match layer set to baseline first](plan_lay_arm_layer_set_vs_baseline.md) — 11-03
