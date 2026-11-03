@@ -23,6 +23,18 @@
    "cycle": "20261103-083923-c1",
    "by": "builder",
    "note": "result: 312 rows/96 boards; held F1 rule 0.394 vs binned 0.118; stop line hit, no training"
+  },
+  {
+   "when": "2026-11-03T08:52:08",
+   "cycle": "20261103-084753-c1",
+   "by": "builder",
+   "note": "fair headroom test: rate-threshold, logreg, rule on 5 board-grouped folds"
+  },
+  {
+   "when": "2026-11-03T08:53:21",
+   "cycle": "20261103-084753-c1",
+   "by": "builder",
+   "note": "fair headroom: rule F1 0.355, rate-thr 0.304, logreg 0.369 (5 folds); line missed (+1.4 pts, 1 of 5 folds), stop"
   }
  ],
  "status": "running",
@@ -55,6 +67,24 @@
    "by": "lead",
    "cycle": "20261103-083923-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-03T08:53:22",
+   "by": "builder",
+   "cycle": "20261103-084753-c1",
+   "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
   }
- ]
+ ],
+ "card": {
+  "task": "Predicts whether a designer bundle changes layer as a group through a via row, and where along its length",
+  "inputs": "Bundle pin geometry: width bin, length bin, number of crossings with other bundles (capped at 3)",
+  "label": "Via-row presence and position found on the designers' boards (312 rows, 96 of 345 boards)",
+  "data": "345 designer boards, 1616 bundles, 5 folds grouped by board; Aleste excluded",
+  "metric": "held-out has-row F1 (mean of 5 folds)",
+  "baseline_name": "first crossing with another bundle's line, else no row",
+  "why_failed": "Only 14% of bundles have a row and 96 boards carry them; coarse features hold little signal; best model gains 1.4 pts over the rule, in 1 of 5 folds; position error about 0.31 for all arms",
+  "baseline": 0.355,
+  "train": 0.4,
+  "heldout": 0.369
+ }
 }
