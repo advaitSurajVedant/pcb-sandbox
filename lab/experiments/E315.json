@@ -23,6 +23,12 @@
    "cycle": "20261103-090951-c1",
    "by": "builder",
    "note": "2A done: via-row plan Aleste: 26 bundles/116 bus nets, 11 need row, 11 fit (60 wires), 28 of 28 open-via bus nets covered (autopsy's 37 uses wider bus set); designer rows 28 vias in 4 bundles. Row check ignores wire stretches. runs/builder/e315/viarows.json"
+  },
+  {
+   "when": "2026-11-03T09:30:30",
+   "cycle": "20261103-091705-c1",
+   "by": "builder",
+   "note": "step 3 prep: stop line hit: 42/116 bus wires laid, 0/11 rows placed (only D30-X1 group laid, no straight for its row); E315 ends at ceiling read"
   }
  ],
  "status": "running",

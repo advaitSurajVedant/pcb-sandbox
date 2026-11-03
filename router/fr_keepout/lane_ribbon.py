@@ -82,6 +82,16 @@ def prepare(board, text: str, work: Path) -> tuple[str, dict]:
     return apply(text, res["lanes"]), info
 
 
+def _via_name(text: str, vd: float) -> str:
+    """E315: the DSN padstack name of the via of diameter vd (mm); else the first via padstack the DSN lists."""
+    names = re.findall(r'\(via\s+("[^"]+"|\S+)', text)
+    for nm in names:
+        mo = re.search(r"_(\d+):(\d+)_um", nm)
+        if mo and abs(int(mo.group(1)) - vd * 1000) < 2:
+            return nm
+    return names[0] if names else '"Via[0-1]_%d:300_um"' % round(vd * 1000)
+
+
 def apply(text: str, lanes: list) -> str:
     from router.fr_keepout import staged
     toks = staged.net_tokens(text)
@@ -92,6 +102,9 @@ def apply(text: str, lanes: list) -> str:
         ln["a"] = (rank.get(g, 0) + 1) * STEP  # E279 s2: offset at both ends, rank 0 included
         rank[g] = rank.get(g, 0) + 1
         tok = toks.get(ln["net"])
+        if ln.get("pts2"):  # E315: lane through a via row: whole fixed wire + via, no stand-ins
+            ln["skip"] = True
+            continue
         pts = ln["pts"]
         eps = None
         import math
@@ -125,6 +138,10 @@ def apply(text: str, lanes: list) -> str:
             wires += "    (wire (path %s %d  %s)(net %s)(type fix))\n" % (
                 ln["layer"], int(ln["w"] * 1000), "  ".join("%s %s" % (_um(x), _um(-y)) for x, y in ln["pts"]), tok)
             FIXED_WHOLE.append(ln["net"])
+            if ln.get("pts2"):  # E315: second half on the other layer + the via
+                wires += "    (wire (path %s %d  %s)(net %s)(type fix))\n" % (
+                    ln["layer2"], int(ln["w"] * 1000), "  ".join("%s %s" % (_um(x), _um(-y)) for x, y in ln["pts2"]), tok)
+                wires += "    (via %s %s %s (net %s)(type fix))\n" % (_via_name(text, ln["vd"]), _um(ln["via"][0]), _um(-ln["via"][1]), tok)
     for ln in good:
         k = ln["k"]
         m = re.search(r'\(net ' + re.escape(toks[ln["net"]]) + r'\s*\(pins ([^)]*)\)', text)
