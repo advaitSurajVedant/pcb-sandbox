@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "Before training on the GPU, think hard about the data, then the method, and look at similar programs (AlphaChip and others): is there enough data (a few hundred boards at least), how to format and feed it (whole board, parts or sections; what to add or remove), which training method, and how to score it and build the right environment, so a model learns something that really helps.",
- "plan": "The placement model found no data to learn from: our placement search routes only 1 to 4 layouts per board and keeps none of the routed boards (E290 stopped). So we make the data first, as AlphaChip does before training: 16 different layouts of 8 boards that our placement leaves with missing connections, each routed and labelled with why each connection stays open, plus wire length and a crowding map (E292, first step next builder step). If layouts differ by 3 or more missing connections on half the boards and plain wire length or crowding does not rank them, a small model learns from crowding maps next; if they rank them, the search uses them directly; if layouts barely differ, placement learning closes and the learning bet goes back to ranking the bus plans.",
+ "reading": "Before training any network, think about the data first (what the labels are, how many, whether they measure the board) and then the method, looking at similar programs; let the data decide what to train.",
+ "plan": "E311 (placement pick on big boards) stopped: the learned pick is already the best routed layout on 3 of 4 boards, so placement is not where the opens come from. Next learning bet E316: where the designers change layer as a whole bundle (via rows). Step 1 counts the labels on the designers' boards and fills a headroom table against a plain rule before any training; training only if the Aleste test with the designers' bus copper shows that copper helps.",
  "question": "",
  "experiments": [
   "E076",
@@ -69,7 +69,8 @@
   "E300",
   "E307",
   "E309",
-  "E311"
+  "E311",
+  "E316"
  ],
  "result": "",
  "owner_note": "",
@@ -679,6 +680,18 @@
    "by": "lead",
    "cycle": "20261101-001731-c1",
    "what": "experiment E311: Placement labels on the big boards: route 8 diverse layouts each of bobc, newer-motor, 120-channel, TMC261 and ExG, then retrain the opens-rank model with them"
+  },
+  {
+   "when": "2026-11-03T08:41:41",
+   "by": "lead",
+   "cycle": "20261103-083923-c1",
+   "what": "experiment E316: Where designers change layer as a bundle: learn via rows from their boards, data first"
+  },
+  {
+   "when": "2026-11-03T08:42:00",
+   "by": "lead",
+   "cycle": "20261103-083923-c1",
+   "what": "read: E311 (placement pick on big boards) stopped: the learned pick is already the best routed layout on 3 of 4 boards, so placement is not where the opens come from. Next learning bet E316: where the designers change layer as a whole bundle (via rows). Step 1 counts the labels on the designers' bo…"
   }
  ]
 }
