@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "Input is a board picture with a conv net and a learning curve over board count; E224, E280, E316 used a handful of hand features and one data size, so they could not tell missing signal from missing input",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-03T08:59:52",
+   "cycle": "20261103-085517-c1",
+   "by": "builder",
+   "note": "build crossing data, pictures, baselines"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
