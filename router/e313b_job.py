@@ -13,6 +13,7 @@ rj = ROOT / "runs/builder/e315/a_FIX/run.json"
 cut = datetime.datetime(2026, 11, 3, 7, 5, 29).timestamp()
 if not rj.exists() or rj.stat().st_mtime < cut:
     cmds.append(["uv", "run", "python", "router/e227_job.py", "--boards", "a", "--arms", "FIX", "--jobs", "1", "--out", "runs/builder/e315"])
+cmds.append(["uv", "run", "python", "router/e317_train.py", "--threads", "2", "--sizes", "50,100,all"])  # E317: ~190 train boards per fold, so 200 = all
 if "--dry" in sys.argv:
     for c in cmds:
         print(" ".join(c))
