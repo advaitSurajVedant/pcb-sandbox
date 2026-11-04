@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Fixed-copper arm input = control board; trunks only in fr-work/board.dsn (E322 T 1968 "(type fix)") → cmp DSNs at first PLAN; idle slot → offline gate (E326)](plan_check_fixed_arm_input_in_dsn.md) — 11-03
 - [Long run launched with untested put-back (E322 T: merge no doubles check, legalize unlocked) → 1-step offline diagnose while slot held (E325)](plan_untested_return_path_check_while_long_run.md) — 11-03
 - [Bead with new code + gpu-run launch loses a step: gpu-run takes committed code only (E324 a3vrd exit 65, 11-03) → split or "launch next step"](plan_referee_slot_booked_use_builder_slot_launch_task.md) — 11-03
 - [One-layer lay fails on capacity (E322 62/177) → per-wire layer choice 148/177; jam in pad gaps/open field; prep bead → combined launch](plan_per_wire_layer_before_stopping_lay.md) — 11-03

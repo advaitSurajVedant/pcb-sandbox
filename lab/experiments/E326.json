@@ -1,0 +1,47 @@
+{
+ "id": "E326",
+ "title": "Does E322's shared-gap trunk lay lay the buses of the other unclean boards, and are their opens on bus nets?",
+ "directive": "D014",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The negotiated per-wire trunk lay in router/fr_keepout/chain_trunk.py is not Aleste-specific: on each of the 5 other unclean boards it lays at least 80% of the bundle wires with 0 shorts, and most of each board's via and wires opens sit on bundle nets, so those boards can join the fixed-trunk run the moment Aleste's T arm wins.",
+ "change": "None to the router, no gpu-run job (the slot is held until ~19:00). Offline, one process at a time under nice: run the E322 s2/s3 lay (chain_trunk.py, per-wire layer choice, negotiation) on each board's input, export lanes-only boards, DRC them; per board count bundle wires (tools/autopsy.py bundles), wires laid, shorts/clearance/crossings, lay minutes, and how many of the board's open connections in the scored v40-e14 autopsy are on bundle nets.",
+ "check": "Per board: pass = at least 80% of its bundle wires laid with 0 shorts, 0 clearance and 0 crossings in the lanes-only DRC; otherwise name what blocks the rest (pad gaps, chain finder finds no chain, plane layers, time). Also the share of its via+wires opens on bundle nets. The read lists the boards that go into the next fixed-trunk run if T wins on Aleste; a board with few opens on bundle nets stays out.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E216/E217 tested the older core lay (no negotiation, one layer) on karabas and P8000 and failed as fixed copper; E322's negotiated per-wire lay is new and has only run on Aleste. This measures the new lay's coverage elsewhere, offline, and whether those boards' opens are on bus nets at all.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-03T16:14:16",
+ "by": "lead",
+ "cycle": "20261103-161150-c1",
+ "similar": [
+  {
+   "id": "E217",
+   "score": 0.45
+  },
+  {
+   "id": "E325",
+   "score": 0.4
+  },
+  {
+   "id": "E322",
+   "score": 0.37
+  }
+ ],
+ "tasks": [],
+ "target": "via and wires on PSLab, 120-channel, karabas-nano, P8000, ExG: 27/25/10/18/17 open (via 14/16/1/0/1, wires 7/3/9/14/0); bundle score 0.483 over all boards; E216's older lay laid 72 of 87 on karabas/P8000 and failed as fixed copper; E322's negotiated per-wire lay (148 of 177 on Aleste) has run on Aleste only",
+ "history": [
+  {
+   "when": "2026-11-03T16:14:16",
+   "by": "lead",
+   "cycle": "20261103-161150-c1",
+   "what": "created"
+  }
+ ]
+}
