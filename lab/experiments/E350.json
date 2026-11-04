@@ -19,11 +19,11 @@
    "note": "make bus search see pads as the check does"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The pad model was part of the search's loss, not most of it: giving the search the check's exact pad test (E350_FIX=1, margin .04) lifted our kept bus length .073 -> .127 pooled on 32 boards (mean .154 -> .215), check rejections 10821 -> 3082 mm, DRC Aleste +1, time x0.86; the .20 gate is now held by the bundle's own earlier legs walling in its later legs (7970 mm, biggest: poncho 1830, srambo_1…",
  "created": "2026-11-04T09:39:58",
  "by": "lead",
  "cycle": "20261104-093717-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261104-093717-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-04T10:14:40",
+   "by": "lead",
+   "cycle": "20261104-101241-c1",
+   "what": "stopped: The pad model was part of the search's loss, not most of it: giving the search the check's exact pad test (E350_FIX=1, margin .04) lifted our kept bus length .073 -> .127 pooled on 32 boards (mean .154 -> .215), check rejections 10821 -> 3082 mm, DRC Aleste +1, time x0.86; the .20 gate is…"
   }
- ]
+ ],
+ "ended": "2026-11-04T10:14:40"
 }
