@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Quarter-time run ranks routers only when gap >~4 opens (E328: PSLab, 120ch ok; karabas wrong) → screen only there](plan_quarter_run_screen_gap_rule.md) — 11-03
 - [Builder skipped a no-job read twice even with DO NOT SKIP (E328 11-03) → bd in_progress + "(this needs no job)" in title; check launch lines vs gpu-run router/ rule](plan_builder_skips_slot_held_branch.md) — 11-03
 - [Wires blockers straight, not detours (E330: P8000 92%, karabas 72% ≤1.1x designer) → lane/layer per net, not shortening](plan_wires_blockers_straight_not_detours_e330.md) — 11-03
 - [Fixed trunks before FR relearned (E216→E322: Aleste 125 vs 46, import 158 vs 73) → 5-min import check first; E329 movable trunks](plan_fixed_copper_lesson_repeated_e216_e322.md) — 11-03
