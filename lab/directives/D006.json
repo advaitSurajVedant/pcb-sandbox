@@ -5,7 +5,7 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "Before more GPU training, think harder about the data and how it is fed in (whole board, sections, which information), look at similar programs such as AlphaChip, check whether more data helps, and build a scoring environment that rewards partial progress well.",
- "plan": "We now know why the same router gave different results (the scored runs had the end-of-run repair pass off; with it on, repeats agree within 1 open), so labels and scores from runs with that pass on can be trusted. Next, as AlphaChip does, we need a cheap reward before training anything: E328 checks whether a run cut to a quarter of its time ranks two routers the same way their full runs do. First step this cycle: the builder writes that job; it runs once the machine is free (~19:00). If the short run is faithful, the search over the bus plans trains on it.",
+ "plan": "The cheap reward is found: a run cut to a quarter of its time ranks two routers as their full runs do on 5 of 6 boards, but only where they differ by more than about 4 open connections (PSLab, 120-channel, Aleste). First use, E331: quarter runs at 4 via prices on PSLab and 120-channel pick one per board, then full runs check the pick. Each run is saved with its open connections by cause and its partial score: the first labels we can trust (repair pass on), for a model that picks the via plan per board. Its job starts next builder step, together with the main bet's run.",
  "question": "",
  "experiments": [
   "E076",
@@ -75,7 +75,8 @@
   "E319",
   "E323",
   "E324",
-  "E328"
+  "E328",
+  "E331"
  ],
  "result": "",
  "owner_note": "",
@@ -757,6 +758,18 @@
    "by": "lead",
    "cycle": "20261103-171339-c1",
    "what": "read: We now know why the same router gave different results (the scored runs had the end-of-run repair pass off; with it on, repeats agree within 1 open), so labels and scores from runs with that pass on can be trusted. Next, as AlphaChip does, we need a cheap reward before training anything: E328…"
+  },
+  {
+   "when": "2026-11-03T23:16:50",
+   "by": "lead",
+   "cycle": "20261103-231350-c1",
+   "what": "experiment E331: Pick Freerouting's via cost per board with the quarter-run reward, on PSLab and 120-channel"
+  },
+  {
+   "when": "2026-11-03T23:17:56",
+   "by": "lead",
+   "cycle": "20261103-231350-c1",
+   "what": "read: The cheap reward is found: a run cut to a quarter of its time ranks two routers as their full runs do on 5 of 6 boards, but only where they differ by more than about 4 open connections (PSLab, 120-channel, Aleste). First use, E331: quarter runs at 4 via prices on PSLab and 120-channel pick on…"
   }
  ]
 }
