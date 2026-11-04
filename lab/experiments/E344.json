@@ -49,11 +49,11 @@
    "note": "step 6: check arm P (Pdesigner/Psearch) on Control, then lay 34 boards with models"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The learned exit model is no better than a plain exit rule, and the fan-out is not where the lay loses length: on 34 held-out lay boards the model's exits keep coverage .308 vs our search .278 (14 boards won, 7 lost, sign test p=.19, bar p<.1), the same as a plain exit rule (.310); even the designer's own fan-outs keep only .338, while the designer's whole replayed path keeps .557 (E346 arm P). S…",
  "created": "2026-11-04T06:44:07",
  "by": "lead",
  "cycle": "20261104-064213-c1",
@@ -91,6 +91,12 @@
    "by": "builder",
    "cycle": "20261104-072219-c1",
    "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
+  },
+  {
+   "when": "2026-11-04T08:36:45",
+   "by": "lead",
+   "cycle": "20261104-083333-c1",
+   "what": "stopped: The learned exit model is no better than a plain exit rule, and the fan-out is not where the lay loses length: on 34 held-out lay boards the model's exits keep coverage .308 vs our search .278 (14 boards won, 7 lost, sign test p=.19, bar p<.1), the same as a plain exit rule (.310); even th…"
   }
  ],
  "card": {
@@ -104,5 +110,6 @@
   "baseline": 0.375,
   "train": 0.399,
   "heldout": 0.44
- }
+ },
+ "ended": "2026-11-04T08:36:45"
 }

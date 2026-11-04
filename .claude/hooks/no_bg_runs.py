@@ -11,9 +11,9 @@ ti = d.get("tool_input") or {}
 cmd = ti.get("command") or ""
 if "tools/gpu-run" in cmd:
     sys.exit(0)
-runs_script = re.search(r"\b(uv run|python3?|tools/freerouting|java -jar)\b", cmd)
-bg = bool(ti.get("run_in_background")) or re.search(r"(^|[^&>|])&(\s|$|;)", cmd) or re.search(r"\b(nohup|setsid|disown)\b", cmd)
-if runs_script and bg:
+runs_script = re.search(r"\b(uv run|python3?|tools/freerouting|java -jar|bash|sh|make)\b|\.sh\b|(^|[\s;&|(])(\./)?scripts/", cmd)
+shell_bg = re.search(r"(^|[^&>|])&(\s|$|;)", cmd) or re.search(r"\b(nohup|setsid|disown)\b", cmd)
+if ti.get("run_in_background") or (runs_script and shell_bg):
     print("Blocked: a run started in the background inside a step dies when the step ends (lost 5 times since 10-07). "
           "Under ~10 min: run it in the foreground. Longer: tools/gpu-run <name> <cmd>, end the step, read it next step "
           "(tools/gpu-run --status <id>).", file=sys.stderr)
