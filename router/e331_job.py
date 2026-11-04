@@ -22,6 +22,8 @@ OUT = ROOT / "runs/builder/e331"
 ap = argparse.ArgumentParser()
 ap.add_argument("--check", nargs=3, metavar=("BOARD", "COST", "BUDGET"))
 ap.add_argument("--no-e329", action="store_true")
+ap.add_argument("--pass-on", action="store_true", help="set PCB_E190=1 instead of popping it")
+ap.add_argument("--full-only", help="PSLab:default,100,25;120ch:default,12,25 -> only these cells, full budget x 2 reps, runs/builder/e331/pass/")
 ap.add_argument("-j", type=int, default=11)
 args = ap.parse_args()
 
@@ -39,7 +41,10 @@ def one(t):
     if c != "default":
         cmd += ["--fr-via-cost", c]
     env = dict(os.environ, PCB_STAGES="1")
-    env.pop("PCB_E190", None)
+    if args.pass_on:
+        env["PCB_E190"] = "1"
+    else:
+        env.pop("PCB_E190", None)
     env.pop("PCB_WITH_RULES", None)
     d.mkdir(parents=True, exist_ok=True)
     for ext in (".kicad_pcb", ".kicad_pro", ".kicad_dru"):
@@ -76,6 +81,19 @@ if args.check:
     b, c, bud = args.check
     r = one(dict(tag="check", board=b, cost=c, rep=1, budget_s=int(bud)))
     print(json.dumps(r)[:1500])
+    sys.exit(0)
+
+if args.full_only:
+    full = {b: e14(BOARDS[b]) for b in BOARDS}
+    ft = []
+    for part in args.full_only.split(";"):
+        b, cs = part.split(":")
+        ft += [dict(tag="pass", board=b, cost=c, rep=r, budget_s=full[b]) for c in cs.split(",") for r in (1, 2)]
+    with ThreadPoolExecutor(args.j) as ex:
+        fres = list(ex.map(one, ft))
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "pass.json").write_text(json.dumps(fres, indent=1))
+    print("done", flush=True)
     sys.exit(0)
 
 e329 = None

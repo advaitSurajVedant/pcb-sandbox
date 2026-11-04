@@ -23,6 +23,12 @@
    "cycle": "20261103-232243-c1",
    "by": "builder",
    "note": "job e331-20261103-232709 running: grid 16 runs, E329 arm U alive"
+  },
+  {
+   "when": "2026-11-04T00:42:03",
+   "cycle": "20261104-003548-c1",
+   "by": "builder",
+   "note": "read.md: grid pass-off; PSLab cost100 quarter pick (72 vs 77.5, spread 4) did not hold at full: 23,23 vs default 31,19 (pass on default 10,10); quarter runs unfinished fanout (72-85 open, 9-13 vias). Added --pass-on and --full-only to e331_job.py; 120 s check on 120ch cost 12 has e190 block"
   }
  ],
  "status": "running",
