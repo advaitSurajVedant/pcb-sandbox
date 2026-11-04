@@ -93,7 +93,8 @@
   "E346",
   "E348",
   "E350",
-  "E352"
+  "E352",
+  "E356"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -865,6 +866,12 @@
    "by": "lead",
    "cycle": "20261104-101241-c1",
    "what": "experiment E352: Lay each bundle as one ribbon: one leader path at the bundle's full width, the other wires as offsets at pitch, so its earlier wires don't wall in its later on…"
+  },
+  {
+   "when": "2026-11-04T13:07:14",
+   "by": "lead",
+   "cycle": "20261104-130524-c1",
+   "what": "experiment E356: Bus ribbon lay: find why our search calls legs walled in by pads where the designer's own path fits, and fix that part of the search"
   }
  ]
 }

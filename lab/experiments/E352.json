@@ -31,11 +31,11 @@
    "note": "taper ribbon ends to pin pitch; profile lay time"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The ribbon helps where it applies but applies too little: tapered ends lifted ribbon offsets from 20% to 33% of 1254 candidate wires, yet pooled side-by-side on the 34 lay boards rose only to .150 (SF .149; gate .20; designer replay .453). Failed wires fall back to per-wire search, and the biggest loss is now legs walled in by pads or the edge (624 legs, 7923 mm; 8162 mm side-by-side lost), then…",
  "created": "2026-11-04T10:14:53",
  "by": "lead",
  "cycle": "20261104-101241-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261104-101241-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-04T13:06:59",
+   "by": "lead",
+   "cycle": "20261104-130524-c1",
+   "what": "stopped: The ribbon helps where it applies but applies too little: tapered ends lifted ribbon offsets from 20% to 33% of 1254 candidate wires, yet pooled side-by-side on the 34 lay boards rose only to .150 (SF .149; gate .20; designer replay .453). Failed wires fall back to per-wire search, and the…"
   }
- ]
+ ],
+ "ended": "2026-11-04T13:06:59"
 }

@@ -1,0 +1,47 @@
+{
+ "id": "E356",
+ "title": "Bus ribbon lay: find why our search calls legs walled in by pads where the designer's own path fits, and fix that part of the search",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Since E343/E350 the designer's own paths pass our exact pad check, yet our search still calls 624 legs walled. So the loss is a part of the search (grid step against pad gaps, window, move set, cost cap) or legs called walled that are really blocked by copper laid earlier, not the pads. Splitting the walled legs by what the designer's path for the same leg does names the part; fixing it should return most of the 8162 mm.",
+ "change": "Base: E352 arm SR (taper, strict check, pad-map cache). Step 1 (measure, in router/, no Freerouting): for every walled_pads_edge leg in SR on the 34 boards, test the designer's path for that leg against the lay's exact check (a) on the empty board and (b) with the copper laid before that leg; group: search fault (a and b pass), copper blocks (a passes, b fails), rule mismatch (a fails: width or clearance at the pins). Per board mm table, plus for search-fault legs the grid step vs the narrowest pad gap on the designer path and whether it left the window. Step 2-3: fix the biggest group on the boards where it sits (e.g. finer grid or exact gap moves by pin rows, wider window; or re-label copper blocks and order them) as arm SW.",
+ "check": "Offline, router/e346_run.py arm SW vs SR on the same 34 boards: pooled side-by-side >= .20 (SR .150), walled_pads_edge legs <= 4000 mm (SR 7923), 0 new KiCad clearance errors on Aleste, karabas-nano, Control_20Board, srambo_1, lay time <= 3x SF (SR 3.0x). Step 1 table: groups sum to the 7923 mm within 2% per board; read per-board rows before naming the biggest.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E343 fixed the pad check and E350 gave the search exact pads; neither split the remaining walled legs by whether the designer's path for the same leg fits at the moment it is laid. E352's class table now names walled_pads_edge as the top class after the ribbon; this attacks that class on the ribbon base.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-04T13:07:14",
+ "by": "lead",
+ "cycle": "20261104-130524-c1",
+ "similar": [
+  {
+   "id": "E350",
+   "score": 0.41
+  },
+  {
+   "id": "E250",
+   "score": 0.34
+  },
+  {
+   "id": "E243",
+   "score": 0.33
+  }
+ ],
+ "tasks": [],
+ "target": "walled on the 34 lay boards (Aleste, karabas-nano, srambo_1, Control_20Board and 30 more): after E352's ribbon (arm SR) 624 legs, 7923 mm fail as walled by pads or edge, 8162 mm of the designer's side-by-side length lost (biggest class); pooled side-by-side .150 vs designer replay .453",
+ "history": [
+  {
+   "when": "2026-11-04T13:07:14",
+   "by": "lead",
+   "cycle": "20261104-130524-c1",
+   "what": "created"
+  }
+ ]
+}

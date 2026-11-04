@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Builder turn cap after complete result (E352 s3, 3 lay re-runs) → lead stops/closes at PLAN; specs: one full re-run max](plan_builder_turn_cap_close_out_at_plan.md) — 11-04
 - [5th learn oracle hidden by lay (E353 rows on 2 of 40 bundles) → no oracles on the lay; diagnose designers' data (E355) until core passes](plan_learn_bet_blocked_by_lay_measure_data_first.md) — 11-04
 - [Oracle gate "OR rows share" met by construction by both arms (E353) → gate on coverage only; scope oracle to items the lay handles, min set 20](plan_oracle_gate_rows_share_by_construction.md) — 11-04
 - [Ribbon cut its class (18952->4065 mm) but pooled fell: 83% fell back to per-wire, 8x time (E352) → fix why it doesn't apply + cap fallback](plan_mechanism_works_but_fallback_doubles_time.md) — 11-04
