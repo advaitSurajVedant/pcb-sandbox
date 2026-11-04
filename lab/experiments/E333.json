@@ -17,6 +17,18 @@
    "cycle": "20261104-025702-c1",
    "by": "builder",
    "note": "Step 1: stub-keeping extract option, plan counts per board"
+  },
+  {
+   "when": "2026-11-04T03:05:04",
+   "cycle": "20261104-030239-c1",
+   "by": "builder",
+   "note": "Step 2: 6 sessions of 5 min, plain vs whole movable bus wires"
+  },
+  {
+   "when": "2026-11-04T03:10:22",
+   "cycle": "20261104-030239-c1",
+   "by": "builder",
+   "note": "Table (side-by-side mm planned/plain/whole; opens plain->whole): Control_20Board 828/996/856, 0->0; srambo_1 852/928/897, 0->0; karabas-nano 606/458/566, 108->102 (via 44->62, wires 35->19). Whole wires survive 94-105% of planned on all 3, but plain already keeps more than the plan on Control and s…"
   }
  ],
  "status": "running",
