@@ -189,10 +189,19 @@ def lay_group(C, DT, arm):
         r = int(12.0 / G)
         i0, i1 = max(min(ia[0], ib[0]) - r, 0), min(max(ia[0], ib[0]) + r + 1, H)
         j0, j1 = max(min(ia[1], ib[1]) - r, 0), min(max(ia[1], ib[1]) + r + 1, W)
-        ob = (C.pad_mask(L, skip, clr) | C.edge | C.laid_masks[L] | Mg[L])[i0:i1, j0:j1].copy()
-        for (ci, cj) in (ia, ib):
-            ob[max(ci - i0 - 3, 0):max(ci - i0 + 4, 0), max(cj - j0 - 3, 0):max(cj - j0 + 4, 0)] = False
-        fr = [~binary_dilation(ob, structure=C.line_elem(d, Ww)) for d in range(8)]
+        if C.E350:   # E350: pads as the exact distance (one clearance), the rest (edge, copper laid) as before
+            ob = (C.edge | C.laid_masks[L] | Mg[L])[i0:i1, j0:j1].copy()
+            for (ci, cj) in (ia, ib):
+                ob[max(ci - i0 - 3, 0):max(ci - i0 + 4, 0), max(cj - j0 - 3, 0):max(cj - j0 + 4, 0)] = False
+            pf = C.pad_free(L, skip, 0.0, w / 2 + clr - 0.03 + float(_os.environ.get("E350_MARG", "0")), (i0, i1, j0, j1))[0]
+            for (ci, cj) in (ia, ib):
+                pf[max(ci - i0 - 1, 0):max(ci - i0 + 2, 0), max(cj - j0 - 1, 0):max(cj - j0 + 2, 0)] = True
+            fr = [pf & ~binary_dilation(ob, structure=C.line_elem(d, Ww)) for d in range(8)]
+        else:
+            ob = (C.pad_mask(L, skip, clr) | C.edge | C.laid_masks[L] | Mg[L])[i0:i1, j0:j1].copy()
+            for (ci, cj) in (ia, ib):
+                ob[max(ci - i0 - 3, 0):max(ci - i0 + 4, 0), max(cj - j0 - 3, 0):max(cj - j0 + 4, 0)] = False
+            fr = [~binary_dilation(ob, structure=C.line_elem(d, Ww)) for d in range(8)]
         lab = label(np.any(fr, axis=0), structure=np.ones((3, 3), int))[0]
         gm = None
         if gpts:
