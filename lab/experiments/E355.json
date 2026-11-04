@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E316 learned where rows are (label 14% of bundles, F1 low); nobody measured where a row sits relative to the pins and its shape. E353's informal read: the designer's row sits at 0.9-1.0 of the leader, by the pins, which our ribbon never leaves room for.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-04T13:08:37",
+   "cycle": "20261104-130524-c1",
+   "by": "builder",
+   "note": "measure designers' via-row sites per bundle"
+  },
+  {
+   "when": "2026-11-04T13:10:14",
+   "cycle": "20261104-130524-c1",
+   "by": "builder",
+   "note": "result: 37% of rows within 3 mm of pins pooled (34% lay), shapes spread -> MODEL; runs/builder/e355/step1.txt"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
