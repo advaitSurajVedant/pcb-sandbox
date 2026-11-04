@@ -23,6 +23,26 @@ MIN_RUN = 2.0
 EXACT = __import__("os").environ.get("E338_EXACT", "") == "1"   # E338: grid only proposes cells; the exact check decides (no doubled clearance)
 SHORT = __import__("os").environ.get("E318_SHORT", "") == "1"   # E318: short groups are laid as direct pin-to-pin lanes
 MAX_POPS = 400000
+E340_ARM = __import__("os").environ.get("E340_ARM", "")   # E340: "" = as before | R = designer wires as proposals | F = designer within 3 mm of the pins
+E340_LOG = E340_ARM != "" or __import__("os").environ.get("E340_LOG", "") == "1"   # log every failed exact check: kind, pad overlap depth, distance to the pin rows
+STOPS = []
+GRP = [None]
+DIRECT = [False]   # E340: stops of short pin-to-pin groups are not counted (all arms lay them the same way)
+
+
+def _stop(kind, pts=None, box=None):
+    if not E340_LOG or DIRECT[0]:
+        return
+    d = dict(kind=kind)
+    if box is not None:
+        l_, r_, t_, b_ = box
+        q = pts[(pts[:, 0] > l_) & (pts[:, 0] < r_) & (pts[:, 1] > t_) & (pts[:, 1] < b_)]
+        if len(q):
+            dep = np.minimum.reduce([q[:, 0] - l_, r_ - q[:, 0], q[:, 1] - t_, b_ - q[:, 1]])
+            kk = int(dep.argmax()); d["depth"] = float(dep[kk])
+            if GRP[0] is not None and len(GRP[0]):
+                d["dist"] = float(np.hypot(GRP[0][:, 0] - q[kk, 0], GRP[0][:, 1] - q[kk, 1]).min())
+    STOPS.append(d)
 DBG = []
 CUR_OWN = []   # E318: net codes of the polys being validated (per lane), [] = old behaviour
 MAX_START_SHIFT = 3.0
@@ -359,11 +379,11 @@ def main():
         for a_ in range(len(S)):
             for b_ in range(a_ + 1, len(S)):
                 if cKDTree(S[a_]).query(S[b_], k=1)[0].min() < need:
-                    DBG.append('lane-lane'); return False
+                    DBG.append('lane-lane'); _stop('lane'); return False
         for other in acc.get(layer, []):
             tr = cKDTree(_dense(other))
             if any(tr.query(sp, k=1)[0].min() < need for sp in S):
-                DBG.append('acc'); return False
+                DBG.append('acc'); _stop('acc'); return False
         allp = np.vstack(S)
         m_ = w / 2 + clr - 0.03
         if SHORT and len(CUR_OWN) == len(S) and len(S) > 1:
@@ -376,7 +396,7 @@ def main():
                     if pd.GetNetCode() == CUR_OWN[k_]:
                         continue
                     if ((Sk[:, 0] > l_) & (Sk[:, 0] < r_) & (Sk[:, 1] > t_) & (Sk[:, 1] < b2)).any():
-                        DBG.append('pad2 ' + pd.GetParentFootprint().GetReference() + pd.GetNumber()); return False
+                        DBG.append('pad2 ' + pd.GetParentFootprint().GetReference() + pd.GetNumber()); _stop('pad', Sk, (l_, r_, t_, b2)); return False
             return True
         for pd in allpads:
             if not pd.IsOnLayer(layer) or pd.GetNetCode() in skip:
@@ -384,7 +404,7 @@ def main():
             bb = pd.GetBoundingBox()
             l_, r_, t_, b2 = tomm(bb.GetLeft()) - m_, tomm(bb.GetRight()) + m_, tomm(bb.GetTop()) - m_, tomm(bb.GetBottom()) + m_
             if ((allp[:, 0] > l_) & (allp[:, 0] < r_) & (allp[:, 1] > t_) & (allp[:, 1] < b2)).any():
-                DBG.append('pad ' + pd.GetParentFootprint().GetReference() + pd.GetNumber()); return False
+                DBG.append('pad ' + pd.GetParentFootprint().GetReference() + pd.GetNumber()); _stop('pad', allp, (l_, r_, t_, b2)); return False
         return True
     def edge_ok(pl):
         D_ = _dense(pl)
@@ -398,7 +418,7 @@ def main():
     new = []
     ORA = _E.get("E337_ORACLE", "")   # E337: "" = default | O = designer corridor + layers + via cut | L = designer layers + via cut only
     DT = {}
-    if ORA or _E.get("E338_REPLAY", ""):
+    if ORA or _E.get("E338_REPLAY", "") or E340_ARM:
         db_ = pcbnew.LoadBoard(_E["E337_DES"])
         for t_ in db_.GetTracks():
             nm_ = t_.GetNetname()
@@ -460,6 +480,7 @@ def main():
             ps = [p for p in allpads if p.GetParentFootprint().GetReference() in parts]
             return [tomm(p.GetPosition().x) for p in ps], [tomm(p.GetPosition().y) for p in ps]
         fparts = {pad_at(*e).GetParentFootprint().GetReference() for e in far}
+        GRP[0] = np.array([[tomm(p_.GetPosition().x), tomm(p_.GetPosition().y)] for p_ in allpads if p_.GetParentFootprint().GetReference() in ({S} | fparts)])
         sx_, sy_ = box({S})
         t_s = 0.0
         while t_s < D and min(sx_) - 0.5 <= cn[0] + ux * t_s <= max(sx_) + 0.5 and min(sy_) - 0.5 <= cn[1] + uy * t_s <= max(sy_) + 0.5:
@@ -481,6 +502,7 @@ def main():
             direct = True
         skip = {u[2].GetNetCode() for u in uw}
         path = lay = None
+        DIRECT[0] = direct
         if direct:
             CUR_OWN[:] = []
             dpa = [[tuple(u[0]), tuple(u[1])] for u in uw]
@@ -528,7 +550,7 @@ def main():
             rec.update(laid=True, layer="F" if lay == pcbnew.F_Cu else "B", direct=True, laid_wires=len(plan),
                        length_mm=round(sum(math.hypot(b2_[0] - a2_[0], b2_[1] - a2_[1]) for d_ in dp for a2_, b2_ in zip(d_, d_[1:])), 1))
             groups_out.append(rec); continue
-        if _E.get("E338_LAY", "") == "W":   # E338: wire by wire, each wire follows its neighbour
+        if _E.get("E338_LAY", "") == "W" or E340_ARM:   # E338: wire by wire, each wire follows its neighbour
             from types import SimpleNamespace as _NS
             from router.fr_keepout import wire_lay as _wl
             if time.time() - T0 > 240:
@@ -573,7 +595,11 @@ def main():
                      edge=edge, laid_masks=laid_masks, line_elem=line_elem, cm=cm_w, search=search, simplify=simplify,
                      offset_pts=offset_pts, valid=valid, accepted=accepted, CUR_OWN=CUR_OWN, dense=_dense, tries=tries_w,
                      deadline=T0 + 270)
-            res = _wl.lay_group(CW)
+            if E340_ARM:
+                from router.fr_keepout import e340_replay_lay as _e340
+                res = _e340.lay_group(CW, DT, E340_ARM)
+            else:
+                res = _wl.lay_group(CW)
             if not res["wires"]:
                 rec.update(laid=False, why="w_none", w_fails=res["allfails"]); groups_out.append(rec); continue
             hq = int(math.ceil((w / 2 + (0 if EXACT else clr)) / G))
@@ -806,7 +832,13 @@ def main():
     pcbnew.SaveBoard(dst, board)
     import collections as _c
     cnt_ = _c.Counter((x.split(' ')[0] if not x.startswith('rowdbg') else 'rowdbg') for x in DBG)
-    print(json.dumps(dict(dbg_counts=dict(cnt_), rows=ROWS_INFO, dbg=DBG[:60], groups=groups_out, lanes=lanes_out, wires=len(lanes_out), laid=sum(1 for r in groups_out if r.get("laid")),
+    e340 = None
+    if E340_LOG:
+        pads_ = [x for x in STOPS if x["kind"] == "pad"]
+        e340 = dict(stops=len(STOPS), by_kind=dict(_c.Counter(x["kind"] for x in STOPS)), pad=len(pads_),
+                    pad_near=sum(1 for x in pads_ if x.get("dist", 1e9) <= 3.0), pad_shallow=sum(1 for x in pads_ if x.get("depth", 1e9) < G),
+                    pad_both=sum(1 for x in pads_ if x.get("dist", 1e9) <= 3.0 and x.get("depth", 1e9) < G))
+    print(json.dumps(dict(e340=e340, dbg_counts=dict(cnt_), rows=ROWS_INFO, dbg=DBG[:60], groups=groups_out, lanes=lanes_out, wires=len(lanes_out), laid=sum(1 for r in groups_out if r.get("laid")),
                           nets=[l["net"] for l in lanes_out])))
 
 

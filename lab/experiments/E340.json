@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-04T06:08:23",
+   "cycle": "20261104-060345-c1",
+   "by": "builder",
+   "note": "build E340 arms S/R/F env switch in e338 lay, run 34 boards"
+  },
+  {
+   "when": "2026-11-04T06:16:09",
+   "cycle": "20261104-060345-c1",
+   "by": "builder",
+   "note": "numbers: mean cov S .265 R .387 F .304; between bars; table runs/builder/e340/table.txt"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
