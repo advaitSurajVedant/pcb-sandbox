@@ -1,0 +1,47 @@
+{
+ "id": "E329",
+ "title": "Aleste's bus trunks handed to Freerouting as movable copper (unfixed, or shove-only) instead of fixed",
+ "directive": "D014",
+ "line": "fr-keepout",
+ "lever": "core",
+ "hypothesis": "E322's shared-gap lay keeps more of Aleste's buses side by side (18307 vs 15957 mm) but, fixed, the trunks wall off layer changes (158 vs 73 open at Freerouting's import). Given as movable copper, Freerouting moves or rips only the trunk pieces that block a layer change, so Aleste ends near the plain router's opens while keeping more bus side by side.",
+ "change": "Same E322 trunk lay, same end pass (PCB_E190=1), same 9900 s. Only the trunks' wire type in board.dsn changes: arm U = normal wires (no fix), arm S = shove_fix if a toy DSN shows Freerouting reads it (else U only). s1: the switch, toy DSN check, 5-min Aleste session counting trunk segments kept/moved/ripped per arm. s2: launch U (and S) as one job, PCB_STAGES=1. s3: read opens by cause at import and final, side-by-side length, trunk share kept.",
+ "check": "Gain if an arm ends Aleste with opens <= 46 (E322 control, same code and pass), shorts 0, and side-by-side bus length >= 17000 mm (control 15957, fixed 18307); then it runs on the other unclean boards. Fail if opens > 55 (scored v57 run 1) or side-by-side <= 15957 mm (Freerouting ripped the trunks; name the share kept).",
+ "budget": 3,
+ "why_budget": "s1 switch and toy check, s2 launch of a 2.75 h run, s3 read",
+ "why_new": "E271 handed Freerouting partial unfixed stubs with the pad still a start and lost 35%; E274-E322 fixed the copper. Here whole pin-to-pin trunks from E322's lay (all 1968 segments survived when fixed) go in movable; only the fixed flag changes, judged against E322's T and C on the same board and pass.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-03T22:29:42",
+ "by": "lead",
+ "cycle": "20261103-222802-c1",
+ "similar": [
+  {
+   "id": "E325",
+   "score": 0.46
+  },
+  {
+   "id": "E326",
+   "score": 0.43
+  },
+  {
+   "id": "E216",
+   "score": 0.4
+  }
+ ],
+ "tasks": [],
+ "target": "via on Aleste: trunks fixed (E322 T) 125 open (via 103) vs plain v40 (C) 46 (via 36), same PCB_E190 pass; at Freerouting import 158 vs 73 (via 112 vs 31); side by side 18307 vs 15957 mm",
+ "history": [
+  {
+   "when": "2026-11-03T22:29:42",
+   "by": "lead",
+   "cycle": "20261103-222802-c1",
+   "what": "created"
+  }
+ ]
+}

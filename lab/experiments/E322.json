@@ -49,11 +49,11 @@
    "note": "s6: Aleste T 125 open vs C 46 vs v57 55: fail; loss at Freerouting import (via class 112 vs 31); runs/builder/e322/s6.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Fixing our bus trunks before Freerouting is the part that fails on Aleste: all 1968 trunk segments survived intact, but they wall off layer changes, so at Freerouting's import the trunk arm had 158 open (112 needing a via) against 73 (31) for the plain router; it ended 125 open vs 46 (via 103 vs 36), same end pass, 0 shorts in both. It kept more bus length side by side (18307 vs 15957 mm), so the…",
  "created": "2026-11-03T13:54:42",
  "by": "lead",
  "cycle": "20261103-135307-c1",
@@ -91,6 +91,13 @@
    "by": "lead",
    "cycle": "20261103-155445-c1",
    "what": "budget +1: Step 5 launches the 3 h Aleste run (trunks fixed vs plain v40) in the combined job; step 6 reads it: opens by cause, new shorts and the bundle score of each arm against v40's 170 open."
+  },
+  {
+   "when": "2026-11-03T22:29:22",
+   "by": "lead",
+   "cycle": "20261103-222802-c1",
+   "what": "stopped: Fixing our bus trunks before Freerouting is the part that fails on Aleste: all 1968 trunk segments survived intact, but they wall off layer changes, so at Freerouting's import the trunk arm had 158 open (112 needing a via) against 73 (31) for the plain router; it ended 125 open vs 46 (via…"
   }
- ]
+ ],
+ "ended": "2026-11-03T22:29:22"
 }
