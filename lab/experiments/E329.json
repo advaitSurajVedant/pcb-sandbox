@@ -17,6 +17,12 @@
    "cycle": "20261103-222802-c1",
    "by": "builder",
    "note": "switch, toy DSN, 5-min Aleste U arm"
+  },
+  {
+   "when": "2026-11-03T23:12:30",
+   "cycle": "20261103-230907-c1",
+   "by": "builder",
+   "note": "launcher moved to router/, checked"
   }
  ],
  "status": "running",
