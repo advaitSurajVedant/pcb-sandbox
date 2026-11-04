@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Ribbon cut its class (18952->4065 mm) but pooled fell: 83% fell back to per-wire, 8x time (E352) → fix why it doesn't apply + cap fallback](plan_mechanism_works_but_fallback_doubles_time.md) — 11-04
 - [Partial fix shifts top class (E350 pads .073->.127; own legs 7970 mm) → stop, fixed arm = base for all arms, open new exp (E352)](plan_partial_fix_shifts_class_stop_open_new.md) — 11-04
 - [Choice oracles near 0 on a lay broken by its mechanics (E347, E349; E351 re-gate +.024/+.019) → learn the next mechanic's new choice (E353)](plan_choice_oracles_hidden_by_lay_mechanics.md) — 11-04
 - [Class table matched pooled gap but 3833 of 6870 "walled" mm sat on a zero-gap board (E348) → read per-board rows before "biggest"](plan_class_table_pooled_sum_hides_per_board.md) — 11-04

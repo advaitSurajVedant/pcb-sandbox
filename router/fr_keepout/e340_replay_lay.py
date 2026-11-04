@@ -279,6 +279,7 @@ def lay_group(C, DT, arm):
             t -= 1
         return h, t
 
+    RIB_BAD = [0, 0]
     RIB = {}   # E352: wire index -> (offset path, layer)
     RS = dict(n_wires=len(uw), cand=0, leader_ok=0, leader_fail=0, offset=0, fallback=0, join_fail=0, check_fail=0)
 
@@ -290,14 +291,32 @@ def lay_group(C, DT, arm):
         j0, j1 = max(min(ia[1], ib[1]) - r, 0), min(max(ia[1], ib[1]) + r + 1, W)
         Wl = Ww + 2 * hs
         ob = (C.edge | C.laid_masks[L])[i0:i1, j0:j1] | Mg[L][i0:i1, j0:j1]
+        import time as _t4
+        _q0 = _t4.time()
         pf = C.pad_free(L, skip, hs, w / 2 + clr - 0.03 + float(_os.environ.get("E350_MARG", "0")), (i0, i1, j0, j1))[0]
+        RS['t_ldr_padfree'] = RS.get('t_ldr_padfree', 0) + _t4.time() - _q0
         rc = int((hs + 1.0) / G)
         for (ci, cj) in (ia, ib):
             ob[max(ci - i0 - rc, 0):max(ci - i0 + rc + 1, 0), max(cj - j0 - rc, 0):max(cj - j0 + rc + 1, 0)] = False
             pf[max(ci - i0 - rc, 0):max(ci - i0 + rc + 1, 0), max(cj - j0 - rc, 0):max(cj - j0 + rc + 1, 0)] = True
-        fr = [pf & ~binary_dilation(ob, structure=C.line_elem(d, Wl)) for d in range(8)]
+        if _os.environ.get("E352_SQ", "1") == "1":   # step 2: one separable square dilation (superset of every direction's), not 8 line dilations
+            kk = max(1, int(round(Wl / G)))
+            blk = binary_dilation(binary_dilation(ob, structure=np.ones((1, kk), bool)), structure=np.ones((kk, 1), bool))
+            fr = [pf * (~blk)] * 8
+        else:
+            fr = [pf & ~binary_dilation(ob, structure=C.line_elem(d, Wl)) for d in range(8)]
         lab = label(np.any(fr, axis=0), structure=np.ones((3, 3), int))[0]
-        cand = C.search(ob, Wl, (ia[0] - i0, ia[1] - j0), (ib[0] - i0, ib[1] - j0), 0.5, fr, lab, None)
+        RS['t_ldr_prep'] = RS.get('t_ldr_prep', 0) + _t4.time() - _q0
+        _q1 = _t4.time()
+        import sys as _sy
+        _lm = _sy.modules[C.search.__module__]
+        _mp = _lm.MAX_POPS
+        _lm.MAX_POPS = int(_os.environ.get("E352_LEADER_POPS", "40000"))   # step 2: a leader costs at most ~a tenth of a full search
+        try:
+            cand = C.search(ob, Wl, (ia[0] - i0, ia[1] - j0), (ib[0] - i0, ib[1] - j0), 0.5, fr, lab, None)
+        finally:
+            _lm.MAX_POPS = _mp
+            RS['t_ldr_search'] = RS.get('t_ldr_search', 0) + _t4.time() - _q1
         if not cand:
             return None
         pts = [(C.X0 + (c[1] + j0) * G, C.Y0 + (c[0] + i0) * G) for c in cand]
@@ -330,7 +349,10 @@ def lay_group(C, DT, arm):
                 b = (sum(info[k][1][0] for k in ks) / len(ks), sum(info[k][1][1] for k in ks) / len(ks))
                 pe_ = C.pe
                 hs = (len(ks) - 1) * pe_ / 2
+                import time as _t3
+                _t0 = _t3.time()
                 lead = search_ribbon(a, b, L, {info[k][3] for k in ks}, hs)
+                RS['t_leader'] = RS.get('t_leader', 0) + _t3.time() - _t0
                 if lead is None or len(lead) < 2:
                     RS["leader_fail"] = 1
                 else:
@@ -357,23 +379,62 @@ def lay_group(C, DT, arm):
         if _os.environ.get("E349_PLAIN") == "1":   # E349: plain layer rule instead of the designer's layers and via spots
             pieces, vs = _plain(C, uw, p, q, P, Q, pieces, arm)
         rib_done = False
-        if k in RIB:   # E352: this wire as an offset of the bundle's leader; only the pin-end joins are searched
+        if k in RIB:   # E352 step 2: this wire as an offset of the bundle's leader; pin-row fan built geometrically, search only if the fan fails
+            import time as _tm
             off, Lr = RIB[k]
             skip_r = {p.GetNetCode()}
-            j1 = [P, off[0]] if math.hypot(P[0] - off[0][0], P[1] - off[0][1]) <= 2 * G else search_leg(P, off[0], Lr, skip_r)
-            j2 = [off[-1], Q] if math.hypot(Q[0] - off[-1][0], Q[1] - off[-1][1]) <= 2 * G else search_leg(off[-1], Q, Lr, skip_r)
+            acc_r = lambda: {Lr: list(C.accepted.get(Lr, [])) + gp[Lr]}
+            def _ok(pp):
+                C.CUR_OWN[:] = []
+                return len(pp) < 2 or (C.valid([pp], Lr, skip_r, w, clr, acc_r()) and edge_ok(pp))
+            def _fan(A, B):
+                if math.hypot(A[0] - B[0], A[1] - B[1]) <= 2 * G:
+                    return [A, B]
+                dx, dy = B[0] - A[0], B[1] - A[1]
+                m_ = min(abs(dx), abs(dy))
+                cs = [[A, B], [A, (B[0], A[1]), B], [A, (A[0], B[1]), B],
+                      [A, (A[0] + math.copysign(m_, dx), A[1] + math.copysign(m_, dy)), B]]
+                for c_ in cs:
+                    if _ok(c_):
+                        return c_
+                return None
+            t0 = _tm.time()
+            j1 = _fan(P, off[0]); j2 = _fan(off[-1], Q)
+            RS["t_fan"] = RS.get("t_fan", 0) + _tm.time() - t0
+            t0 = _tm.time()
+            if j1 is None and RIB_BAD[0] < 3:
+                j1 = search_leg(P, off[0], Lr, skip_r)
+            if j2 is None and RIB_BAD[0] < 3:
+                j2 = search_leg(off[-1], Q, Lr, skip_r)
+            RS["t_join"] = RS.get("t_join", 0) + _tm.time() - t0
             if j1 is None or j2 is None:
                 RS["join_fail"] += 1
+                RS["jf_head" if j1 is None else "jf_tail"] = RS.get("jf_head" if j1 is None else "jf_tail", 0) + 1
             else:
                 rpts = j1 + off[1:] + j2[1:]
-                C.CUR_OWN[:] = []
-                if C.valid([rpts], Lr, skip_r, w, clr, {Lr: list(C.accepted.get(Lr, [])) + gp[Lr]}) and edge_ok(rpts):
+                t0 = _tm.time()
+                good_r = _ok(rpts)
+                RS["t_check"] = RS.get("t_check", 0) + _tm.time() - t0
+                if good_r:
                     pieces, vs, rib_done = [(rpts, Lr)], [], True
                     RS["offset"] += 1
+                    RIB_BAD[1] += 1
                 else:
                     RS["check_fail"] += 1
+                    n1 = len(j1)
+                    if not edge_ok(rpts):
+                        pl = "edge"
+                    else:
+                        pl = "head" if not _ok(j1) else ("tail" if not _ok(j2) else "middle")
+                        C.CUR_OWN[:] = []
+                        pad_only = C.valid([off], Lr, skip_r, w, clr, {Lr: []})
+                        pl += "_copper" if pad_only else "_pad"
+                    RS["cf_" + pl] = RS.get("cf_" + pl, 0) + 1
             if not rib_done:
                 RS["fallback"] += 1
+                RIB_BAD[0] += 1
+                if RIB_BAD[0] >= 3 and RIB_BAD[1] == 0:
+                    RIB.clear()   # cap: a ribbon that fails 3 times with no success stops costing time
         if not rib_done and len(pieces) > 2 and _os.environ.get("E346_MULTIVIA") != "1":
             fail("multivia"); continue
         skip = {p.GetNetCode()}

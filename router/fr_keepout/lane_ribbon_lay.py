@@ -425,11 +425,11 @@ def main():
     _FOOT = {}
     _PB = {}
 
-    def _pad_blocks(layer, hs, m):
+    def _pad_blocks(layer, hs, m, wbox=None):
         """E350: per pad on the layer: (net, first coarse row, first coarse col, 4 blocked maps by orientation). A ribbon centreline cell
         is blocked when the segment of half length hs through it (perpendicular to DIRS[o]) comes within m of the pad's true polygon
         (the test valid() makes); evaluated on a grid of G/5."""
-        key = (layer, round(hs, 3), round(m, 3))
+        key = (layer, round(hs, 3), round(m, 3), wbox)
         if key in _PB:
             return _PB[key]
         f_ = G / 5.0
@@ -439,6 +439,8 @@ def main():
             if not p.IsOnLayer(layer):
                 continue
             bb = p.GetBoundingBox()
+            if wbox is not None and (tomm(bb.GetRight()) + R < wbox[0] or tomm(bb.GetLeft()) - R > wbox[1] or tomm(bb.GetBottom()) + R < wbox[2] or tomm(bb.GetTop()) - R > wbox[3]):
+                continue
             fx0 = max(int(math.floor((tomm(bb.GetLeft()) - R - X0) / f_)), 0); fx1 = min(int(math.ceil((tomm(bb.GetRight()) + R - X0) / f_)), (W - 1) * 5)
             fy0 = max(int(math.floor((tomm(bb.GetTop()) - R - Y0) / f_)), 0); fy1 = min(int(math.ceil((tomm(bb.GetBottom()) + R - Y0) / f_)), (H - 1) * 5)
             if fx1 < fx0 or fy1 < fy0:
@@ -470,7 +472,10 @@ def main():
         """4 bool maps (free = not blocked by a foreign pad) over the board or over win = (i0, i1, j0, j1)."""
         i0, i1, j0, j1 = win if win else (0, H, 0, W)
         F = [np.ones((i1 - i0, j1 - j0), bool) for _ in range(4)]
-        for nc_, ci0, cj0, bls in _pad_blocks(layer, hs, m):
+        wbox = (X0 + j0 * G, X0 + j1 * G, Y0 + i0 * G, Y0 + i1 * G) if (win and hs > 0 and __import__('os').environ.get('E352_WBOX', '1') == '1') else None
+        if wbox is not None:
+            wbox = tuple(round(v, 1) for v in wbox)
+        for nc_, ci0, cj0, bls in _pad_blocks(layer, hs, m, wbox):
             if nc_ in skip:
                 continue
             h_, w_ = bls[0].shape
