@@ -1,0 +1,47 @@
+{
+ "id": "E352",
+ "title": "Lay each bundle as one ribbon: one leader path at the bundle's full width, the other wires as offsets at pitch, so its earlier wires don't wall in its later on…",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Wires of one bundle are laid one by one, each taking the best path for itself, so the first ones fill the corridor the later ones need. A ribbon searched once at the width of all its wires, with each wire an offset of it, keeps room for every wire by construction.",
+ "change": "In the bus lay (lane_ribbon_lay.py / e340_replay_lay.py, base E350_FIX=1): per bundle, search one leader path at width n*pitch with the exact pad test; place each wire at its offset from the leader; search only each wire's pin-end join with the same test; wires whose offset fails fall back to today's per-wire search. Also make the class probe use the exact pad test, and split own_earlier_legs into same net / same bundle / other bundles laid this stage (same-net copper blocking its own net is a bug: let it pass). No change to the plan, window, Freerouting.",
+ "check": "Offline, router/e346_run.py arm SR vs SF on the same 32 boards: pooled side-by-side >= .20 (now .127), own_earlier_legs <= 3985 mm (now 7970), 0 new KiCad clearance errors on Aleste, karabas-nano, Control_20Board, srambo_1, lay time <= 3x. Only if it passes: one real run vs v57.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E257 copied Freerouting's (v40) leader path and cut it into lanes on the routed board; its joins failed. Here the leader is our own search at the bundle's full width on E350's exact pad model, joins use the same exact test, and the measure is the class table on the 32 lay boards.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-04T10:14:53",
+ "by": "lead",
+ "cycle": "20261104-101241-c1",
+ "similar": [
+  {
+   "id": "E257",
+   "score": 0.48
+  },
+  {
+   "id": "E254",
+   "score": 0.35
+  },
+  {
+   "id": "E338",
+   "score": 0.33
+  }
+ ],
+ "tasks": [],
+ "target": "wires on the 32 lay boards (poncho_fpga, srambo_1, karabas-nano, headstage-adapter, timecircuits, XassetteAsterisk and 26 more): with E350's exact pads our own search keeps .127 of the designer's side-by-side bus length pooled vs .453 for the designer's paths; the biggest loss, 7970 mm, is legs blocked by our own earlier legs (poncho 1830, srambo_1 1110, karabas 786, headstage 686, timecircuits 564, Xassette 473)",
+ "history": [
+  {
+   "when": "2026-11-04T10:14:53",
+   "by": "lead",
+   "cycle": "20261104-101241-c1",
+   "what": "created"
+  }
+ ]
+}

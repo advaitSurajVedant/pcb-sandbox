@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E347 and E349 ran their gates on the grid-and-dilation search that E348 measured loses 13705 of 17259 mm to pad mismatch; this re-gates both choices on E350's true-shape search, in one step with existing arms, and trains only what passes.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-04T10:16:59",
+   "cycle": "20261104-101241-c1",
+   "by": "builder",
+   "note": "re-gate path guide and plain layers on the fixed search: arms SF, CF, SNF"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
