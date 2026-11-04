@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Ratio time gate on a 17-65 s base blocked a fine grid worth minutes (E356 SW1) → gate time in absolute s/board](plan_ratio_time_gate_on_tiny_base.md) — 11-04
 - [Learn bet moved off the lay: hold only autopsy blocker nets to designer layer via PCB_LAYER_PLAN_FILE (E358 after E357 .23)](plan_learn_target_autopsy_blockers_not_whole_board.md) — 11-04
 - [Ranking step: oracle of the candidate set first, widen to >= .80 (E357 s1 straight axis .54 vs rules .19)](plan_candidate_set_oracle_cap.md) — 11-04
 - [Diagnose says MODEL → learn step 1 scores plain rules on board folds; model only if it beats them by .10 (E357)](plan_learn_rules_first_after_template_fails.md) — 11-04
