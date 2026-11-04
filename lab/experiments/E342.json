@@ -12,11 +12,11 @@
  "why_new": "Past learned models ranked plans, via spots or layer choices (E317, E126, E337, E339) where the oracle showed no headroom. This one learns the path a bus wire takes out of its pin row, the place E340 tests as the lay's loss, and is gated on E340's fan-out replay showing headroom before any training.",
  "bugfix": "",
  "steps": [],
- "status": "planned",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Gate not met: fan-out replay F .304 vs our search S .265 on 34 boards (+.04 < .05), no training run. But F's own stops are the pad check (97% within 3 mm of a pin row, 84% under one 0.25 mm grid cell deep): the check blocked the fan-out, it was not shown useless. Reopen fan-out learning only if F-S >= .05 once the check passes the designer's paths (E343 re-measures).",
  "created": "2026-11-04T06:06:39",
  "by": "lead",
  "cycle": "20261104-060345-c1",
@@ -42,6 +42,13 @@
    "by": "lead",
    "cycle": "20261104-060345-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-04T06:20:12",
+   "by": "lead",
+   "cycle": "20261104-061720-c1",
+   "what": "stopped: Gate not met: fan-out replay F .304 vs our search S .265 on 34 boards (+.04 < .05), no training run. But F's own stops are the pad check (97% within 3 mm of a pin row, 84% under one 0.25 mm grid cell deep): the check blocked the fan-out, it was not shown useless. Reopen fan-out learning on…"
   }
- ]
+ ],
+ "ended": "2026-11-04T06:20:12"
 }
