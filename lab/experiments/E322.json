@@ -41,6 +41,12 @@
    "cycle": "20261103-155445-c1",
    "by": "builder",
    "note": "s5: launched e324 job (Aleste arms T/C included)"
+  },
+  {
+   "when": "2026-11-03T19:25:29",
+   "cycle": "20261103-185650-c1",
+   "by": "builder",
+   "note": "s6: Aleste T 125 open vs C 46 vs v57 55: fail; loss at Freerouting import (via class 112 vs 31); runs/builder/e322/s6.md"
   }
  ],
  "status": "running",
