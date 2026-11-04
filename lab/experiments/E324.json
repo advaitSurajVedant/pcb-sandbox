@@ -25,11 +25,11 @@
    "note": "s2: read. Gap = PCB_E190 end-of-run pass (A ran it: 10-11 open; B did not: 19-31, equal to the count before the pass). WITH_RULES inert in router. B spread 12 on PSLab ~ E191 noise."
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The scoring launch is the part that differs, not the code or chance: the scored Router v40 runs ran without the end-of-run free-path pass (PCB_E190 unset). With the pass, PSLab left 10,10 and 120-channel 10,11 open; with the scored launch 31,19 and 23,29, equal to the count just before the pass (the pass fixes 10-14 per board). Without the pass repeats spread 12 (PSLab) and 6 (120ch), like E191's…",
  "created": "2026-11-03T15:31:36",
  "by": "lead",
  "cycle": "20261103-153012-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261103-153012-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-03T17:14:21",
+   "by": "lead",
+   "cycle": "20261103-171339-c1",
+   "what": "stopped: The scoring launch is the part that differs, not the code or chance: the scored Router v40 runs ran without the end-of-run free-path pass (PCB_E190 unset). With the pass, PSLab left 10,10 and 120-channel 10,11 open; with the scored launch 31,19 and 23,29, equal to the count just before the…"
   }
- ]
+ ],
+ "ended": "2026-11-03T17:14:21"
 }

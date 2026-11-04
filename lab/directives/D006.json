@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "Before more GPU training, think harder about the data and how it is fed in (whole board, sections, which information), look at similar programs, and check whether more data helps.",
- "plan": "Machine load is ruled out (E323): the open lists of two scored runs mostly agree (5 of 6 boards share over half), so one run gives usable labels except on Aleste. Next we find out why today's router left 10 open on one board where the scored run left 27: if today's code is better, the Referee re-scores it; if it is chance, labels and verdicts on those boards need repeat runs (E324, launch then read). The designer-trained ranking of bundle plans follows once the main bet lays bundles.",
+ "reading": "Before more GPU training, think harder about the data and how it is fed in (whole board, sections, which information), look at similar programs such as AlphaChip, check whether more data helps, and build a scoring environment that rewards partial progress well.",
+ "plan": "We now know why the same router gave different results (the scored runs had the end-of-run repair pass off; with it on, repeats agree within 1 open), so labels and scores from runs with that pass on can be trusted. Next, as AlphaChip does, we need a cheap reward before training anything: E328 checks whether a run cut to a quarter of its time ranks two routers the same way their full runs do. First step this cycle: the builder writes that job; it runs once the machine is free (~19:00). If the short run is faithful, the search over the bus plans trains on it.",
  "question": "",
  "experiments": [
   "E076",
@@ -74,7 +74,8 @@
   "E317",
   "E319",
   "E323",
-  "E324"
+  "E324",
+  "E328"
  ],
  "result": "",
  "owner_note": "",
@@ -744,6 +745,18 @@
    "by": "lead",
    "cycle": "20261103-153012-c1",
    "what": "read: Machine load is ruled out (E323): the open lists of two scored runs mostly agree (5 of 6 boards share over half), so one run gives usable labels except on Aleste. Next we find out why today's router left 10 open on one board where the scored run left 27: if today's code is better, the Referee…"
+  },
+  {
+   "when": "2026-11-03T17:15:43",
+   "by": "lead",
+   "cycle": "20261103-171339-c1",
+   "what": "experiment E328: A reward for searching the core's plans: does a short run's partial score rank two routers as the full runs do"
+  },
+  {
+   "when": "2026-11-03T17:15:54",
+   "by": "lead",
+   "cycle": "20261103-171339-c1",
+   "what": "read: We now know why the same router gave different results (the scored runs had the end-of-run repair pass off; with it on, repeats agree within 1 open), so labels and scores from runs with that pass on can be trusted. Next, as AlphaChip does, we need a cheap reward before training anything: E328…"
   }
  ]
 }
