@@ -1,0 +1,47 @@
+{
+ "id": "E351",
+ "title": "Re-gate what a learned path guide and learned layers are worth once the bus search sees pads as its check does (E350)",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "E347 and E349 measured the worth of a path choice and a layer choice on a search that loses ~80% of its length to its own pad model (E348). Once E350's search keeps more, steering it along the designer's path or giving it the designer's layers may be worth .10 or more; only then is a model worth training.",
+ "change": "Step 1 (no training): on E350's search, run arms SP (own search, designer layers), CP (SP steered along the designer's path, E347_GUIDE=designer) and SN (SP with the plain layer rule, E349_PLAIN=1) on the same 32 boards; table per arm. Step 2 only for a choice that passes: train its model on 250+ designers' boards (never the 34 lay boards): input a per-layer picture of the board around each bundle stretch (pads, keep-outs, other bundles' plan), answer the designer's path cells or layer; test held-out on the lay boards against SP/SN; model card.",
+ "check": "Step 1 gate per choice: CP - SP >= .10 mean coverage (path) and SP - SN >= .10 (layers), twice a .05 final bar, on the same 32 boards; 0 new KiCad clearance errors on Aleste, karabas, Control, srambo_1. Step 2: the model's arm beats SP (or SN) by >= .05 mean coverage on boards it never trained on, sign test p<.1.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E347 and E349 ran their gates on the grid-and-dilation search that E348 measured loses 13705 of 17259 mm to pad mismatch; this re-gates both choices on E350's true-shape search, in one step with existing arms, and trains only what passes.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-04T09:54:30",
+ "by": "lead",
+ "cycle": "20261104-095144-c1",
+ "similar": [
+  {
+   "id": "E347",
+   "score": 0.54
+  },
+  {
+   "id": "E349",
+   "score": 0.54
+  },
+  {
+   "id": "E348",
+   "score": 0.34
+  }
+ ],
+ "tasks": [],
+ "target": "walled and via on the 32 lay boards (Aleste, karabas-nano, Control_20Board, srambo_1 and 28 more): own search on plan P2 keeps mean coverage .290 (pooled .073) vs designer-path replay .590; on that search the designer-path guide added +.018 (E347) and the designer's layers +.015 (E349), both hidden by the search's pad mismatch",
+ "history": [
+  {
+   "when": "2026-11-04T09:54:30",
+   "by": "lead",
+   "cycle": "20261104-095144-c1",
+   "what": "created"
+  }
+ ]
+}

@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E343 fixed only the check (true pad shape); the search kept its grid-and-dilation obstacles. E348 measured that this mismatch is most of the search's loss; this changes the search, not the check.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-04T09:56:28",
+   "cycle": "20261104-095144-c1",
+   "by": "builder",
+   "note": "make bus search see pads as the check does"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

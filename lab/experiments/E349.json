@@ -19,11 +19,11 @@
    "note": "add SN and RN plain-layer arms, run, gate"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The layer choice is not what the bus lay lacks now: with the designer's paths replayed (32 boards), the designer's layers keep mean coverage .590 vs a plain layer rule .499 (+.091, gate .10; pooled side-by-side .420 vs .332), with 551 vias vs 28 and 0 KiCad clearance errors either way; with our own search the gap is +.015 (SP .292 vs SN .277) because the search's pad mismatch (E348) loses the len…",
  "created": "2026-11-04T09:05:57",
  "by": "lead",
  "cycle": "20261104-090327-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261104-090327-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-04T09:54:20",
+   "by": "lead",
+   "cycle": "20261104-095144-c1",
+   "what": "stopped: The layer choice is not what the bus lay lacks now: with the designer's paths replayed (32 boards), the designer's layers keep mean coverage .590 vs a plain layer rule .499 (+.091, gate .10; pooled side-by-side .420 vs .332), with 551 vias vs 28 and 0 KiCad clearance errors either way; wit…"
   }
- ]
+ ],
+ "ended": "2026-11-04T09:54:20"
 }

@@ -16,7 +16,8 @@ import pcbnew
 ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location("autopsy", ROOT / "tools/autopsy.py")
 ap = importlib.util.module_from_spec(spec); sys.modules["autopsy"] = ap; spec.loader.exec_module(ap)
-G = 0.25
+G = float(__import__("os").environ.get("E350_G", "0.25"))
+E350 = __import__("os").environ.get("E350_FIX", "") == "1"   # E350: pads enter the search as the exact segment-to-polygon distance (one clearance), not a grown raster
 tomm, mm = pcbnew.ToMM, pcbnew.FromMM
 DIRS = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
 MIN_RUN = 2.0
@@ -419,6 +420,71 @@ def main():
                 i1, j1 = int(math.floor((tomm(b.GetBottom()) - Y0) / G)), int(math.floor((tomm(b.GetRight()) - X0) / G))
             m[max(i0, 0):max(i1 + 1, 0), max(j0, 0):max(j1 + 1, 0)] = True
         return m
+
+    _PD = {}
+    _FOOT = {}
+    _PB = {}
+
+    def _pad_blocks(layer, hs, m):
+        """E350: per pad on the layer: (net, first coarse row, first coarse col, 4 blocked maps by orientation). A ribbon centreline cell
+        is blocked when the segment of half length hs through it (perpendicular to DIRS[o]) comes within m of the pad's true polygon
+        (the test valid() makes); evaluated on a grid of G/5."""
+        key = (layer, round(hs, 3), round(m, 3))
+        if key in _PB:
+            return _PB[key]
+        f_ = G / 5.0
+        R = hs + m
+        out = []
+        for p in allpads:
+            if not p.IsOnLayer(layer):
+                continue
+            bb = p.GetBoundingBox()
+            fx0 = max(int(math.floor((tomm(bb.GetLeft()) - R - X0) / f_)), 0); fx1 = min(int(math.ceil((tomm(bb.GetRight()) + R - X0) / f_)), (W - 1) * 5)
+            fy0 = max(int(math.floor((tomm(bb.GetTop()) - R - Y0) / f_)), 0); fy1 = min(int(math.ceil((tomm(bb.GetBottom()) + R - Y0) / f_)), (H - 1) * 5)
+            if fx1 < fx0 or fy1 < fy0:
+                continue
+            ii, jj = np.meshgrid(np.arange(fy0, fy1 + 1), np.arange(fx0, fx1 + 1), indexing="ij")
+            pts = np.stack([X0 + jj.ravel() * f_, Y0 + ii.ravel() * f_], 1)
+            Dm = (_poly_dist(_padpoly(p, layer), pts).reshape(ii.shape) < m)
+            oy, ox = (-fy0) % 5, (-fx0) % 5
+            bls = []
+            if hs <= 0:
+                one = Dm[oy::5, ox::5]
+                bls = [one] * 4
+            else:
+                for o in range(4):
+                    fk = (o, round(hs, 3))
+                    if fk not in _FOOT:
+                        dx, dy = DIRS[o]; nr = math.hypot(dx, dy); px, py = -dy / nr, dx / nr
+                        K = int(math.ceil(hs / f_)) + 1
+                        ft = np.zeros((2 * K + 1, 2 * K + 1), bool)
+                        for t in np.arange(-hs, hs + 1e-9, f_ / 2):
+                            ft[K + int(round(t * py / f_)), K + int(round(t * px / f_))] = True
+                        _FOOT[fk] = ft
+                    bls.append(binary_dilation(Dm, structure=_FOOT[fk])[oy::5, ox::5])
+            out.append((p.GetNetCode(), (fy0 + oy) // 5, (fx0 + ox) // 5, bls))
+        _PB[key] = out
+        return out
+
+    def pad_free(layer, skip, hs, m, win=None):
+        """4 bool maps (free = not blocked by a foreign pad) over the board or over win = (i0, i1, j0, j1)."""
+        i0, i1, j0, j1 = win if win else (0, H, 0, W)
+        F = [np.ones((i1 - i0, j1 - j0), bool) for _ in range(4)]
+        for nc_, ci0, cj0, bls in _pad_blocks(layer, hs, m):
+            if nc_ in skip:
+                continue
+            h_, w_ = bls[0].shape
+            a0, a1, b0, b1 = max(ci0, i0), min(ci0 + h_, i1), max(cj0, j0), min(cj0 + w_, j1)
+            if a1 <= a0 or b1 <= b0:
+                continue
+            for o in range(4):
+                F[o][a0 - i0:a1 - i0, b0 - j0:b1 - j0] &= ~bls[o][a0 - ci0:a1 - ci0, b0 - cj0:b1 - cj0]
+        return F
+
+    def mk_free(layer, skip, w, clr, n_, pe_, rest, Wr_):
+        """E350: free maps per direction = exact pad test & the old dilation of the rest (edge, laid copper)."""
+        PF = pad_free(layer, skip, (n_ - 1) * pe_ / 2, w / 2 + clr - 0.03)
+        return [PF[d % 4] & ~binary_dilation(rest, structure=line_elem(d, Wr_)) for d in range(8)]
     edge = np.zeros((H, W), bool)
     _em = 2 if EXACT else 6
     edge[:_em, :] = edge[-_em:, :] = True; edge[:, :_em] = edge[:, -_em:] = True
@@ -671,7 +737,7 @@ def main():
             wp = pe
             CW = _NS(G=G, w=w, clr=clr, pe=wp, vd=vd, ux=ux, uy=uy, cn=cn, t_s=t_s, t_e=t_e, uw=uw, H=H, W=W, X0=X0, Y0=Y0,
                      ridx=ridx, allpads=allpads, tomm=tomm, DBG=DBG, F_Cu=pcbnew.F_Cu, B_Cu=pcbnew.B_Cu, pad_mask=pad_mask,
-                     edge=edge, laid_masks=laid_masks, line_elem=line_elem, cm=cm_w, search=search, simplify=simplify,
+                     edge=edge, laid_masks=laid_masks, line_elem=line_elem, pad_free=pad_free, E350=E350, cm=cm_w, search=search, simplify=simplify,
                      offset_pts=offset_pts, valid=valid, accepted=accepted, CUR_OWN=CUR_OWN, dense=_dense, tries=tries_w,
                      deadline=T0 + 270)
             if E340_ARM:
@@ -797,8 +863,12 @@ def main():
             if split_res:
                 path, lay, ds, uw, polys, P_, _r = split_res
         for layer in (LAYS if not ORA else ()):
-            obst = pad_mask(layer, skip, clr) | edge | laid_masks[layer]
-            free_ = [~binary_dilation(obst, structure=line_elem(d, Wr)) for d in range(8)]   # once per layer, not per search
+            if E350:
+                obst = edge | laid_masks[layer]
+                free_ = mk_free(layer, skip, w, clr, n, pe, obst, Wr)
+            else:
+                obst = pad_mask(layer, skip, clr) | edge | laid_masks[layer]
+                free_ = [~binary_dilation(obst, structure=line_elem(d, Wr)) for d in range(8)]   # once per layer, not per search
             lab_ = label(np.any(free_, axis=0), structure=np.ones((3, 3), int))[0]
             ts = t_s
             while ts <= t_s + MAX_START_SHIFT and ts < t_e - MIN_RUN and not path:   # start further out when the pin field blocks it

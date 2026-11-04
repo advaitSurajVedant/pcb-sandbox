@@ -1,0 +1,10 @@
+s = open("scripts/e348_table.py").read()
+s = s.replace("('SP', 'P2')", "(ARM, 'P2')")
+s = s.replace("d = 'runs/builder/e346/'\n", "import sys\nARM = sys.argv[1]\nd = 'runs/builder/e346/'\n", 1)
+s = s.replace("rows['SP']", "rows[ARM]")
+s = s.replace("/SP/legs348.jsonl' % n", "/%s/legs348.jsonl' % (n, ARM)")
+s = s.replace("b + '/SP/lay.kicad_pcb'", "b + '/' + ARM + '/lay.kicad_pcb'")
+s = s.replace("'SP ' +", "'SP ' +")  # labels stay "SP" = the arm under test
+s = s.replace("open('runs/builder/e348/step1.txt', 'w')", "open('runs/builder/e350/table_%s.txt' % ARM, 'w')")
+s = s.replace("os.makedirs('runs/builder/e348'", "os.makedirs('runs/builder/e350'")
+open("scripts/e350_table.py", "w").write(s)
