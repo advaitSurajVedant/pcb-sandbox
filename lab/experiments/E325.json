@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E322 s3 checked the export (DSN has 1968 fixed wires, Freerouting parses it) but not the return path: session import, merge, legalize. No past experiment checked fixed copper through that return path on Aleste.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-03T16:03:55",
+   "cycle": "20261103-160032-c1",
+   "by": "builder",
+   "note": "offline check of trunk put-back on real FR session"
+  },
+  {
+   "when": "2026-11-03T16:10:27",
+   "cycle": "20261103-160032-c1",
+   "by": "builder",
+   "note": "result: pass, 1968 once/0 doubles/0 dropped"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
