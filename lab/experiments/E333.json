@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E332 measured where plans are lost; E329/v60 hands only Aleste's pin-to-pin trunks; E271 handed partial stubs ending short of the pad. This hands whole pin-to-pin laid wires, stubs included, on the three boards next by lost length, and only measures whether they survive import.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-04T03:00:45",
+   "cycle": "20261104-025702-c1",
+   "by": "builder",
+   "note": "Step 1: stub-keeping extract option, plan counts per board"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
