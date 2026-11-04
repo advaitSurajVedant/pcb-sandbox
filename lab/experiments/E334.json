@@ -7,7 +7,7 @@
  "hypothesis": "The shared-gap lay lays bundle wires one by one, so wires of one bundle end on different layers, with gaps wider than one track pitch, or on different paths; splitting the designer's side-by-side length lost in the lay by reason, per bundle, names the part of the lay to change so the plan holds more than the plain router.",
  "change": "No version, no job. A per-bundle table on E333's laid boards (runs/builder/e332/<board>/kept_all.kicad_pcb) against the designer's board: designer side-by-side mm, lay mm, and the lost mm split into: wire not laid, laid on another layer than its neighbour, gap wider than one pitch, different path (neighbours part and rejoin), side-by-side run shorter than the designer's.",
  "check": "Per board, the reason that holds the largest share of the lost mm (at least half, or the top two) and the bundles that carry it; also whether the designer's side-by-side runs sit on one layer per bundle. Measures, does not fix.",
- "budget": 2,
+ "budget": 3,
  "why_budget": "",
  "why_new": "E255 split routed wires after Freerouting on v40; E332 counted where plans were dropped by extract. This measures the lay's own output before Freerouting, on the two boards where E333 found the plan shorter than the plain router.",
  "bugfix": "",
@@ -55,6 +55,12 @@
    "by": "lead",
    "cycle": "20261104-031139-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-04T03:34:22",
+   "by": "lead",
+   "cycle": "20261104-033300-c1",
+   "what": "budget +1: Step 2 named the top loss (the lay's runs are shorter than the designer's: 2438 of 2438 lost mm on Control_20Board, 1448 of 2160 on karabas-nano) but not why the lay stops short; one more no-job step splits that, and it picks the main bet's next lay change."
   }
  ]
 }

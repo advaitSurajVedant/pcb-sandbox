@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Learn search varies layer/order but loss is lay length (E334: runs 1/4 of designer) → add coverage measure to E335](plan_learn_search_levers_vs_dominant_loss.md) — 11-04
 - [bd update --notes REPLACES notes (pcb-s0xs7 bar note lost 11-04) → always --append-notes](plan_bd_update_notes_replaces.md) — 11-04
 - [Router-run labels are noise even pass-on (E331 120ch 20 vs 5 same router; via pick lost) → E335 lay-alone reward + headroom gate](plan_router_run_labels_noise_use_plan_alone_reward.md) — 11-04
 - [Plan copper survives FR but plan mm < plain (E333 Control 828 vs 996) → gate on arm > plain; fold passing board into pending version (v61)](plan_handoff_survives_but_plan_below_plain.md) — 11-04

@@ -335,6 +335,13 @@ def main():
     edge[:6, :] = edge[-6:, :] = True; edge[:, :6] = edge[:, -6:] = True
     laid_masks = {pcbnew.F_Cu: np.zeros((H, W), bool), pcbnew.B_Cu: np.zeros((H, W), bool)}
     order = sorted(groups, key=lambda g: -sum(bundles[i]["wires"] for i in g))
+    _E = __import__("os").environ
+    FLIP_G = None
+    if _E.get("E335_FLIP", "") != "":   # E335: the k-th largest group tries the other layer first
+        _k = int(_E["E335_FLIP"]); FLIP_G = order[_k] if _k < len(order) else None
+    if _E.get("E335_SEED", "") != "":   # E335: shuffled group order
+        import random as _r
+        order = list(order); _r.Random(int(_E["E335_SEED"])).shuffle(order)
     lanes_out, groups_out = [], []
     accepted = {}
 
@@ -383,6 +390,7 @@ def main():
         return True
     new = []
     for g in order:
+        LAYS = (pcbnew.B_Cu, pcbnew.F_Cu) if (FLIP_G is not None and g is FLIP_G) else (pcbnew.F_Cu, pcbnew.B_Cu)
         print('group start %.1f s' % (time.time() - T0), file=sys.stderr, flush=True)
         bs = [bundles[i] for i in g]
         wires = []   # (near_end, far_end)
@@ -458,7 +466,7 @@ def main():
                             cands.append([a_, (mx + sg * off * nx_, my + sg * off * ny_), b_])
                     done_ = False
                     for cand in cands:
-                        for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+                        for layer in LAYS:
                             if valid([cand], layer, {uw[k][2].GetNetCode()}, w, clr, acc2) and edge_ok(cand):
                                 dpa[k] = cand; plan.append((k, layer)); acc2.setdefault(layer, []).append(cand); done_ = True; break
                         if done_:
@@ -486,7 +494,7 @@ def main():
             rec.update(laid=True, layer="F" if lay == pcbnew.F_Cu else "B", direct=True, laid_wires=len(plan),
                        length_mm=round(sum(math.hypot(b2_[0] - a2_[0], b2_[1] - a2_[1]) for d_ in dp for a2_, b2_ in zip(d_, d_[1:])), 1))
             groups_out.append(rec); continue
-        for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+        for layer in LAYS:
             obst = pad_mask(layer, skip, clr) | edge | laid_masks[layer]
             free_ = [~binary_dilation(obst, structure=line_elem(d, Wr)) for d in range(8)]   # once per layer, not per search
             lab_ = label(np.any(free_, axis=0), structure=np.ones((3, 3), int))[0]

@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E157 searched plan order with a planner-only run when the planner's copper did not survive the router and could not afford the runs; E333 now shows laid wires survive 94-105%, and runs go side by side on 32 cores. E215 and E219 copied the designers' trunk layers and via rows (labels taken from designers); here labels come from searching our own lay against the designers' side-by-side length, so they say which choice works for our lay. E331 used the router's run as reward; this reward needs no router run, so it is repeatable.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-04T03:42:21",
+   "cycle": "20261104-033300-c1",
+   "by": "builder",
+   "note": "Headroom check: 272 lay-alone runs (34 boards x 8 variants), no caps. Headroom (best variant >=20% more designer side-by-side mm, no fewer wires) on 0 of 4 named boards and 5 of 30 training boards: bar (2 and 10) FAILS. Layer flips moved least (mean +0.9%); shuffled order +7.3% mean (a few boards).…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
