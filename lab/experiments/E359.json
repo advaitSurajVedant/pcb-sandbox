@@ -1,0 +1,47 @@
+{
+ "id": "E359",
+ "title": "Bus lay that does not quit on a fixed clock: lay time grows with the board, fine grid where pins are tight",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "The lay's hard 240 s clock, not the search, is what leaves big boards' bundles unlaid (Aleste SR 19 of 57 groups, fine grid 56 of 57). With a clock that grows with the board and stops on no progress, and the 0.125 mm grid where the coarse grid rejects pad gaps, pooled side-by-side coverage on the 34 lay boards rises above the coarse lay's.",
+ "change": "lane_ribbon_lay: replace the fixed 240/270 s checks with one env clock (E359_LAYCAP, default 240 = old behaviour) and stop on no progress (no group laid in the last N s); write seconds per stage (grid build, each group) to lay.json; fix the read-only input copy (unlink before copy). Arms on all 34 boards: SR-T (coarse grid, clock 1200 s) and SW1-T (0.125 mm grid, clock 1200 s); per board take the arm with more side-by-side length as arm BEST (informational pick rule, decided on the 26 non-gate boards).",
+ "check": "34 lay boards, SR row from E356 as the old baseline: groups unlaid for time = 0 on every board that ends before 1200 s; pooled coverage SW1-T >= .20 and >= SR-T + .03 (or BEST >= SR-T + .03 if SW1-T alone fails on open boards); lay <= 1200 s on every board; 0 new KiCad clearance errors on Aleste, karabas-nano, Control_20Board, srambo_1. Pass = version for the Referee.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E356 found the grid; this one removes the lay's fixed 240 s clock (never named before; E099/E108/E174/E186 were Freerouting/repair stage time, not the bus lay) and measures seconds per lay stage",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-04T15:26:03",
+ "by": "lead",
+ "cycle": "20261104-152400-c1",
+ "similar": [
+  {
+   "id": "E337",
+   "score": 0.34
+  },
+  {
+   "id": "E356",
+   "score": 0.25
+  },
+  {
+   "id": "E225",
+   "score": 0.24
+  }
+ ],
+ "tasks": [],
+ "target": "walled + lay clock on Aleste, KiCad-Library Teensy_test, karabas-nano and the 34 lay boards: coarse lay SR leaves 19 of 57 Aleste groups unlaid for time at 240 s (coverage .175 vs designer replay .453 pooled); fine grid SW1 laid 1 of 57 Aleste and 3 of 33 KiCad-Library groups before the clock; on 8 small boards that finished SW1 .480 vs SR .516",
+ "history": [
+  {
+   "when": "2026-11-04T15:26:03",
+   "by": "lead",
+   "cycle": "20261104-152400-c1",
+   "what": "created"
+  }
+ ]
+}
