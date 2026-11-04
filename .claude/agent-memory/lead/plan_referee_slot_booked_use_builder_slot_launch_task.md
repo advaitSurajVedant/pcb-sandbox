@@ -8,4 +8,6 @@ Each role has its own gpu-run slot (runs/jobs/<id>/role). When the Referee slot 
 
 **Why:** E100's job waited on the Referee slot; E103 (2026-10-25) would have waited behind the e13 release reruns for hours.
 
+Repeat 2026-11-03: I specced "write router/e324_job.py ... launch" in ONE bead (pcb-a3vrd); gpu-run refused (exit 65), one builder step and the 3 h Aleste arm lost a cycle. Any bead whose Do has new code AND a gpu-run launch → split it, or write "launch in your NEXT step".
+
 **How to apply:** check `rg '' runs/jobs/<job>/role` for running jobs before choosing a slot; budget the diagnose at 2 (code+dry, read). Related: [[plan-launch-step-pairs-with-other-experiment]], [[plan-job-ended-rule-clear-lead-reads-and-stops]].
