@@ -1,0 +1,47 @@
+{
+ "id": "E347",
+ "title": "Learned bus path guide for the lay's own search, gated first on the designer's path as an oracle guide with the new plan",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "Once the plan is right (E346 arm P), most of the designer's side-by-side length that our own lay loses is lost because our search picks other paths between the pin rows; a guide map of where the designer's bundles run, learned from 250+ designers' boards, recovers part of that gap on boards it never saw, more than a plain straight-corridor guide.",
+ "change": "Step 1 (no job, lay alone ~4 min): on the 34 lay boards with plan P (and P2 if E346 step 3 passes), three arms of our own search: SP plain search, CP search steered by the designer's own path of each bundle as a soft cost (oracle guide), LP steered by a plain rule guide (straight or L-shaped corridor between the two pin rows). Gate: CP - SP >= .05 mean coverage, else stop (the guide is not what the search lacks). Step 2: data set from 250+ designers' boards (never the 34, never test): per bundle a picture of the board around it (pads true shape, keep-outs, edge, both pin rows), label = cells the designer's bundle copper covers, per layer; trainer on the GPU. Step 3: arm MP (search steered by the model's map) on the 34 held-out boards vs SP and LP; card.",
+ "check": "Step 1 gate: CP - SP >= .05 mean coverage on 34 boards. Final: MP keeps more designer side-by-side mm than SP on more boards than not (sign test p<.1), mean coverage MP - SP >= .03 and MP > LP; 0 new KiCad clearance errors on Aleste, karabas-nano, Control_20Board, srambo_1. Card: train and held-out share of designer bundle cells inside the predicted map, against LP's corridor.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E063, E098 and E220 steered older lays whose plan dropped most bundles and whose pad check blocked the designer's own copper (fixed in E343); E220 found corridors were not what the search lacked then. Now the plan is fixed (E346 arm P lays every bundle pin pair) and the gap between our search and the designer's path is measured for the first time on the same plan; and the gate is the oracle guide on that plan before any training.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-04T08:37:25",
+ "by": "lead",
+ "cycle": "20261104-083333-c1",
+ "similar": [
+  {
+   "id": "E342",
+   "score": 0.39
+  },
+  {
+   "id": "E344",
+   "score": 0.37
+  },
+  {
+   "id": "E220",
+   "score": 0.35
+  }
+ ],
+ "tasks": [],
+ "target": "bundles on the 34 lay boards (Aleste, karabas-nano, Control_20Board, srambo_1 and 30 more): with the plan fixed to every bundle pin pair (E346 arm P) the designer's replayed paths keep mean coverage .557, while our own search kept .278 on the old plan (E344 Psearch); even the designer's fan-outs alone keep only .338, so the length is lost in the search between the pin rows",
+ "history": [
+  {
+   "when": "2026-11-04T08:37:25",
+   "by": "lead",
+   "cycle": "20261104-083333-c1",
+   "what": "created"
+  }
+ ]
+}

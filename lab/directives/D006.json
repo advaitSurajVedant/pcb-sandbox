@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "Train the neural model properly: think first about the data and how to train it, look at similar programs, and actually run the GPU training rather than stopping before it.",
- "plan": "Experiment E344 learns, from at least 200 designers' boards, how each bus wire leaves its pin row (a small picture of the pads around each pin, the designer's path as the answer) and is judged on 34 boards it never saw against our own search and a simple rule. This cycle the builder builds the data, writes a short note on its format and the training method, and tests the trainer; the next step starts the GPU training.",
+ "reading": "Think hard about the training data and method before training: enough boards (a couple hundred at least), how each board is cut up and fed in, what is added or removed, how the network is trained and scored, and what similar programs like AlphaChip do.",
+ "plan": "The fan-out model (E344) ended: it was no better than a plain rule, and the fan-out is not where length is lost. Next, E347: first test, with no training, whether steering our own bus search with the designer's own path would keep much more of the designer's bus length (oracle); only if it does, train a guide map from 250+ designers' boards (a picture around each bus, the designer's copper per layer as the answer) and test it on 34 boards it never saw against a plain straight-corridor guide. First step next cycle.",
  "question": "",
  "experiments": [
   "E076",
@@ -84,7 +84,8 @@
   "E339",
   "E342",
   "E343",
-  "E344"
+  "E344",
+  "E347"
  ],
  "result": "",
  "owner_note": "",
@@ -874,6 +875,18 @@
    "by": "lead",
    "cycle": "20261104-064213-c1",
    "what": "read: Experiment E344 learns, from at least 200 designers' boards, how each bus wire leaves its pin row (a small picture of the pads around each pin, the designer's path as the answer) and is judged on 34 boards it never saw against our own search and a simple rule. This cycle the builder builds th…"
+  },
+  {
+   "when": "2026-11-04T08:37:25",
+   "by": "lead",
+   "cycle": "20261104-083333-c1",
+   "what": "experiment E347: Learned bus path guide for the lay's own search, gated first on the designer's path as an oracle guide with the new plan"
+  },
+  {
+   "when": "2026-11-04T08:37:38",
+   "by": "lead",
+   "cycle": "20261104-083333-c1",
+   "what": "read: The fan-out model (E344) ended: it was no better than a plain rule, and the fan-out is not where length is lost. Next, E347: first test, with no training, whether steering our own bus search with the designer's own path would keep much more of the designer's bus length (oracle); only if it do…"
   }
  ]
 }
