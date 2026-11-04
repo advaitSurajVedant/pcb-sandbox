@@ -23,6 +23,18 @@
    "cycle": "20261104-032724-c1",
    "by": "builder",
    "note": "result: lost mm is 76% (Control_20Board, 2438 of 2438) / 67% (karabas-nano, 1448 of 2160) 'run shorter than designer's': lay wires cover ~1/4 of designer wire length (240 vs 1080 mm on RC bundles; 7.6 vs 1056 mm J5-RN4). Not-laid 3%, layer 1.5%, gap 3%, path 1%. Designer bundles on one layer: 0/5 a…"
+  },
+  {
+   "when": "2026-11-04T03:47:27",
+   "cycle": "20261104-034340-c1",
+   "by": "builder",
+   "note": "split why bus lay stops short, per wire"
+  },
+  {
+   "when": "2026-11-04T03:48:29",
+   "cycle": "20261104-034340-c1",
+   "by": "builder",
+   "note": "step3 result: lay lanes cover only the straight run between the two parts pad boxes (lane_ribbon_lay.main t_s t_e, 1.5mm margin, L433-441), laid mm per wire equals run_mm. Missing mm Control_20Board 3925 = a by design 2929 + f designer via near stop 995, b no_path group RC1-RC4 not laid. karabas-na…"
   }
  ],
  "status": "running",
