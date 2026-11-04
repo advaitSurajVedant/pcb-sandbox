@@ -94,12 +94,17 @@ def one(args):
                     oth = [pp for pp in near if pp[7] != net]
                     x = Wn.rasterize(own, oth, nb, keep, edges, org, nu, tv)
                     ev = None
+                    lab = None
                     if dp is not None:
                         lab = Wn.resample(dp[0])
                         if dp[0][:, 0].max() >= 2.5:
                             ev = float(np.clip(lab[-1][1], -Wn.V + 0.2, Wn.V - 0.2))
                     for a in arms:
-                        if a == "rule":
+                        if a == "designer":
+                            if lab is None:
+                                continue
+                            pw = lab
+                        elif a == "rule":
                             pw = Wn.rule_path(width, oth, org, nu, tv)
                         elif a == "exitrule" and ev is not None:
                             pw = Wn.rule_path(width, oth, org, nu, ev)

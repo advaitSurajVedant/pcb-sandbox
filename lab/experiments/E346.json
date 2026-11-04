@@ -7,7 +7,7 @@
  "hypothesis": "E345's two big losses are plan rules, not laying: (a) nets in the autopsy's bundles that the lay's own grouping never plans, dropped by one or two filters we can name; (f) multi-pin nets where the lay picks a pad pair other than the bundle's adjacent pin pair. Planning exactly the autopsy's bundle pin pairs, with the designer's paths replayed, keeps well above E345's side-by-side .230.",
  "change": "No router version, no job. Step 1: fix the E345 measure (skip nets with no designer copper in both sums: srambo_1, decelerator4030, avr-fuser-32). For every bucket-a net, the first plan step that drops it (grouping rule, size/length filter, layer filter, net-name match, other), mm per step; for every bucket-f net, side-by-side mm on the bundle's adjacent pin pair that the lay did not lay vs on other branches. Step 2: replay arm P (E343_PADFIX=1, designer paths) whose plan input is the autopsy's bundle pin pairs (tools/autopsy.py bundles definition), tree nets laid per bundle pin pair; same 34 lay boards.",
  "check": "Step 1: a's per-step mm sum to bucket a within 2%, f's split sums to bucket f within 2%, on the fixed measure; names the one step that drops the most a-mm. Step 2: arm P pooled side-by-side vs R .230 (fixed measure) and mean coverage vs R .473; P >= .40 pooled side-by-side opens the core fix (our own search paths, real run) as soon as a slot frees.",
- "budget": 2,
+ "budget": 3,
  "why_budget": "",
  "why_new": "E345 found WHERE the length goes (plan, buckets a and f). This splits those two buckets by the plan rule that causes them and measures one plan change (plan = the autopsy's bundle pin pairs) in replay; E345 changed nothing and split nothing below the bucket.",
  "bugfix": "",
@@ -55,6 +55,12 @@
    "by": "lead",
    "cycle": "20261104-070354-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-04T07:23:48",
+   "by": "lead",
+   "cycle": "20261104-072219-c1",
+   "what": "budget +1: Step 2 reached .362 (R .230) but its largest named loss, 7207 side-by-side mm, is the replay's rule that drops any designer path with 2+ vias (e340_replay_lay.py:181). The core bet lets a bundle change layer as often as it needs, so that rule is not part of the plan we are testing. One m…"
   }
  ]
 }

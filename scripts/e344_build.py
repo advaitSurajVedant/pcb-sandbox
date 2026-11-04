@@ -9,8 +9,18 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 OUT = ROOT / "runs/builder/e344"
-ROWS_ONLY = "--rows-only" in sys.argv; sys.argv = [a for a in sys.argv if a != "--rows-only"]   # only the exit-rule rows -> rows_exit.jsonl, data/ untouched
+MODELS = "--models" in sys.argv; sys.argv = [a for a in sys.argv if a != "--models"]   # E344 step 6: pad-pass / within-0.2 of the two trained models on val boards -> rows_model.jsonl
+ROWS_ONLY = "--rows-only" in sys.argv or MODELS; sys.argv = [a for a in sys.argv if a != "--rows-only"]   # only the exit-rule rows -> rows_exit.jsonl, data/ untouched
 from router.learn import e344_windows as Wn
+
+
+NETS = {}
+if MODELS:
+    import torch
+    from router.learn import e344_fanout as F
+    for t in ("ribbon", "exit"):
+        ck = torch.load(ROOT / "runs/builder/e344/job" / (t + ".pt"), map_location="cpu")
+        NETS[t] = F.Net(); NETS[t].load_state_dict(ck["state"]); NETS[t].eval()
 
 
 def load_ap():
@@ -81,8 +91,10 @@ def one(n):
         P = np.array([[p[0], p[1]] for p in pads]) if pads else np.zeros((0, 2))
         keep = [(v[0], v[1], v[2] / 2 + 0.2) for v in bi["vias"] if v[4]] + []
         edges = bi["edges"]
-        import router.fr_keepout.lane_ribbon_lay as LL
-        LL.G = Wn.G
+        if not MODELS:
+            import router.fr_keepout.lane_ribbon_lay as LL
+        if not MODELS:
+            LL.G = Wn.G
         xs, ys, tvs, rows, meta = [], [], [], [], []
         ends_all = [tuple(e) for b in found for e in b["ends_a"] + b["ends_b"]]
         seen = set()
@@ -145,6 +157,15 @@ def one(n):
                     ev = float(np.clip(lab[-1][1], -Wn.V + 0.2, Wn.V - 0.2))
                     ep = Wn.rule_path(width, oth, wo, nu, ev)        # exit rule: aimed at the designer's own exit point
                     r["E_pass"] = Wn.passes(ep, width, oth, wo, nu); r["E_close"] = bool(Wn.close(ep, path))
+                    if MODELS:
+                        import torch
+                        sys.path.insert(0, str(ROOT / "scripts"))
+                        from e344_props import exit_mark
+                        for key, t in (("Mr", "ribbon"), ("Me", "exit")):
+                            xx = x if t == "ribbon" else exit_mark(x, ev)
+                            with torch.no_grad():
+                                pw = NETS[t](torch.from_numpy(xx.astype(np.float32))[None])[0].numpy()
+                            r[key + "_pass"] = Wn.passes(pw, width, oth, wo, nu); r[key + "_close"] = bool(Wn.close(pw, path))
                     if ROWS_ONLY:
                         r["S_found"] = r["S_pass"] = r["S_close"] = False; xs.append(None); rows.append(r); continue
                     r["R_pass"] = Wn.passes(rp, width, oth, wo, nu); r["R_close"] = bool(Wn.close(rp, path))
@@ -206,18 +227,18 @@ if __name__ == "__main__":
     (OUT / "data").mkdir(parents=True, exist_ok=True)
     sp, lay = names()
     bad = set(sp["test"]) | set(sp.get("excluded_eval", [])) | lay | devv2()
-    nm = [n for k in ("train", "val") for n in sp[k] if n not in bad
+    nm = [n for k in (("val",) if MODELS else ("train", "val")) for n in sp[k] if n not in bad
           and (ROOT / "runs/fixtures" / n / "raw.kicad_pcb").exists() and (Path.home() / "pcb-data/pcbench" / n / "unrouted.kicad_pcb").exists()]
     if len(sys.argv) > 2:
         nm = nm[:int(sys.argv[2])]
     with ProcessPoolExecutor(int(sys.argv[1]) if len(sys.argv) > 1 else 16) as ex:
         res = dict(ex.map(one, nm))
     err = {n: r["error"] for n, r in res.items() if "error" in r}
-    with open(OUT / ("rows_exit.jsonl" if ROWS_ONLY else "rows.jsonl"), "w") as fo:
+    with open(OUT / ("rows_model.jsonl" if MODELS else "rows_exit.jsonl" if ROWS_ONLY else "rows.jsonl"), "w") as fo:
         for n, r in res.items():
             for row in r.get("rows", []):
                 fo.write(json.dumps(row) + "\n")
     summ = {"boards": len(nm), "with_windows": sum(1 for r in res.values() if r.get("windows")), "windows": sum(r.get("windows", 0) for r in res.values()),
             "errors": len(err), "first_err": list(err.items())[:2]}
-    json.dump({"boards": {n: r.get("windows", 0) for n, r in res.items()}, "errors": err}, open(OUT / ("boards_exit.json" if ROWS_ONLY else "boards.json"), "w"))
+    json.dump({"boards": {n: r.get("windows", 0) for n, r in res.items()}, "errors": err}, open(OUT / ("boards_model.json" if MODELS else "boards_exit.json" if ROWS_ONLY else "boards.json"), "w"))
     print(json.dumps(summ))
