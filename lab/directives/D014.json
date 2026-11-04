@@ -89,7 +89,8 @@
   "E340",
   "E341",
   "E343",
-  "E345"
+  "E345",
+  "E346"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -825,6 +826,12 @@
    "by": "lead",
    "cycle": "20261104-064213-c1",
    "what": "experiment E345: Where the designer's own bus paths, replayed through our lay with the fixed pad check, still lose half their side-by-side length"
+  },
+  {
+   "when": "2026-11-04T07:06:13",
+   "by": "lead",
+   "cycle": "20261104-070354-c1",
+   "what": "experiment E346: Why the bus plan leaves out 28% of bundle nets and lays one path on multi-pin nets, and what planning the measure's own bundles would keep"
   }
  ]
 }

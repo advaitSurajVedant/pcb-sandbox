@@ -9,6 +9,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 OUT = ROOT / "runs/builder/e344"
+ROWS_ONLY = "--rows-only" in sys.argv; sys.argv = [a for a in sys.argv if a != "--rows-only"]   # only the exit-rule rows -> rows_exit.jsonl, data/ untouched
 from router.learn import e344_windows as Wn
 
 
@@ -141,6 +142,11 @@ def one(n):
                     r = {"i": len(xs), "w": width, "tv": round(tv, 3), "layer": int(layer)}
                     r["D_pass"] = Wn.passes(path, width, oth, wo, nu)
                     rp = Wn.rule_path(width, oth, wo, nu, tv)
+                    ev = float(np.clip(lab[-1][1], -Wn.V + 0.2, Wn.V - 0.2))
+                    ep = Wn.rule_path(width, oth, wo, nu, ev)        # exit rule: aimed at the designer's own exit point
+                    r["E_pass"] = Wn.passes(ep, width, oth, wo, nu); r["E_close"] = bool(Wn.close(ep, path))
+                    if ROWS_ONLY:
+                        r["S_found"] = r["S_pass"] = r["S_close"] = False; xs.append(None); rows.append(r); continue
                     r["R_pass"] = Wn.passes(rp, width, oth, wo, nu); r["R_close"] = bool(Wn.close(rp, path))
                     # our search: cells blocked within CLR+0.03 of the true pad polygon (E343), 8 headings
                     obst = np.zeros((Wn.H, Wn.W), bool)
@@ -164,6 +170,10 @@ def one(n):
                     rows.append(r)
         if not xs:
             return n, {"windows": 0}
+        if ROWS_ONLY:
+            for r in rows:
+                r["board"] = n
+            return n, {"windows": len(xs), "rows": rows}
         f.parent.mkdir(parents=True, exist_ok=True)
         np.savez_compressed(f, x=np.stack(xs), y=np.stack(ys), tv=np.array(tvs, np.float32))
         for r in rows:
@@ -203,11 +213,11 @@ if __name__ == "__main__":
     with ProcessPoolExecutor(int(sys.argv[1]) if len(sys.argv) > 1 else 16) as ex:
         res = dict(ex.map(one, nm))
     err = {n: r["error"] for n, r in res.items() if "error" in r}
-    with open(OUT / "rows.jsonl", "w") as fo:
+    with open(OUT / ("rows_exit.jsonl" if ROWS_ONLY else "rows.jsonl"), "w") as fo:
         for n, r in res.items():
             for row in r.get("rows", []):
                 fo.write(json.dumps(row) + "\n")
     summ = {"boards": len(nm), "with_windows": sum(1 for r in res.values() if r.get("windows")), "windows": sum(r.get("windows", 0) for r in res.values()),
             "errors": len(err), "first_err": list(err.items())[:2]}
-    json.dump({"boards": {n: r.get("windows", 0) for n, r in res.items()}, "errors": err}, open(OUT / "boards.json", "w"))
+    json.dump({"boards": {n: r.get("windows", 0) for n, r in res.items()}, "errors": err}, open(OUT / ("boards_exit.json" if ROWS_ONLY else "boards.json"), "w"))
     print(json.dumps(summ))

@@ -525,7 +525,7 @@ def main():
                 continue
             seen.add(p.GetNetCode()); uw.append((ne, fe, p, q))
         n = len(uw)
-        rec = dict(wires=n, bundles=len(g), part=S)
+        rec = dict(wires=n, bundles=len(g), part=S, uw_nets=[u[2].GetNetname() for u in uw])   # E346: nets that got past the pad / dedupe filter
         if n < 2:
             rec.update(laid=False, why="few"); groups_out.append(rec); continue
         nc = ns.GetEffectiveNetClass(uw[0][2].GetNetname())
@@ -673,6 +673,7 @@ def main():
                 res = _e340.lay_group(CW, DT, E340_ARM)
             else:
                 res = _wl.lay_group(CW)
+            rec["net_fail"] = res.get("net_fail")   # E346
             if not res["wires"]:
                 rec.update(laid=False, why="w_none", w_fails=res["allfails"]); groups_out.append(rec); continue
             hq = int(math.ceil((w / 2 + (0 if EXACT else clr)) / G))
