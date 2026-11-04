@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [5th learn oracle hidden by lay (E353 rows on 2 of 40 bundles) → no oracles on the lay; diagnose designers' data (E355) until core passes](plan_learn_bet_blocked_by_lay_measure_data_first.md) — 11-04
 - [Oracle gate "OR rows share" met by construction by both arms (E353) → gate on coverage only; scope oracle to items the lay handles, min set 20](plan_oracle_gate_rows_share_by_construction.md) — 11-04
 - [Ribbon cut its class (18952->4065 mm) but pooled fell: 83% fell back to per-wire, 8x time (E352) → fix why it doesn't apply + cap fallback](plan_mechanism_works_but_fallback_doubles_time.md) — 11-04
 - [Partial fix shifts top class (E350 pads .073->.127; own legs 7970 mm) → stop, fixed arm = base for all arms, open new exp (E352)](plan_partial_fix_shifts_class_stop_open_new.md) — 11-04
@@ -12,7 +13,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [STATUS "47% vs 48%" compared lay-board coverage with dev-v2 bundle score (E345: side-by-side really .230) → same measure, same boards](plan_compare_same_measure_same_boards.md) — 11-04
 - [gpu-run starts scripts by path: E344 trainer died on "from router.learn" (11-04) → `uv run python <path> --help` at PLAN before a launch bead](plan_trainer_start_by_path_before_launch.md) — 11-04
 - [3-exp cap + 2 Referee-only exps left no slot when learn gate passed (E343 F-S .060); stopping a scoring exp drops its versions; core gets a no-cap diagnose (E345)](plan_slot_squeeze_referee_only_exps.md) — 11-04
-- [exp new prints similar list after creating: tail hid it → duplicate E341; lab lessons cut at ~400 chars → builder handoff](plan_exp_new_output_tail_duplicate.md) — 11-04
+- [Duplicate exps: tail hid exp new output (E341); short similar words missed E339 → E354 dup; similar on exact title+change, rg STATUS Not re-tried](plan_exp_new_output_tail_duplicate.md) — 11-04
 - [Equal new errors in model/random/no-spot arms (E339 pwm 2/2/2, karabas 40/40/40) → rip/put-back fails, not model; fix on small boards, gate Aleste](plan_control_arm_same_errors_procedure_fails.md) — 11-04
 - [Brief's WHERE IT FAILS lagged newest autopsy (v40 280 vs v57 101, wires now top); short exp similar missed E245/E249 → summary + full-text similar](plan_brief_autopsy_older_run_check_summary.md) — 11-04
 - [Grid/pad check rejects designer paths 5x (E087..E340: 69% of stops <0.25 mm by pin rows) → fix as core (E343); learn gate read through it = stop, re-measure](plan_grid_rejects_designer_paths_recurring.md) — 11-04
