@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Plan copper survives FR but plan mm < plain (E333 Control 828 vs 996) → gate on arm > plain; fold passing board into pending version (v61)](plan_handoff_survives_but_plan_below_plain.md) — 11-04
 - [One-run bar inside champion spread (E329 Aleste <=46 vs v57 runs 55/36) → bar = champion median of 3 + side-by-side mm](plan_single_run_bar_inside_champion_spread.md) — 11-04
 - [Count each board's planned segments before a multi-board plan launch (E329 trial: karabas 18/139, P8000 1, PSLab 0 → launch dropped; E332: extract drops stubs, count lay AND extract)](plan_count_plan_coverage_before_multiboard_launch.md) — 11-04
 - [Version read its trunk plan via global env into gitignored runs/ (E329 v59) → unscoreable; check committed + per-board before Referee; budget --add adds to budget](plan_version_input_must_be_committed_per_board.md) — 11-04
