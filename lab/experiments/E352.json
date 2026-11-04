@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E257 copied Freerouting's (v40) leader path and cut it into lanes on the routed board; its joins failed. Here the leader is our own search at the bundle's full width on E350's exact pad model, joins use the same exact test, and the measure is the class table on the 32 lay boards.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-04T10:33:15",
+   "cycle": "20261104-102852-c1",
+   "by": "builder",
+   "note": "add class-probe exact pads, split own_earlier_legs, build arm SR ribbon lay"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

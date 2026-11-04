@@ -16,6 +16,7 @@ m.ARMS["CF"] = dict(m.ARMS["SF"], E347_GUIDE="designer")   # E351: SF + designer
 m.ARMS["SNF"] = dict(m.ARMS["SF"], E349_PLAIN="1")   # E351: SF + plain layer rule
 m.ARMS["SN"] =dict(m.ARMS["SP"], E349_PLAIN="1")   # E349: plain layer rule, our search
 m.ARMS["RN"] = dict(m.ARMS["P2"], E349_PLAIN="1")   # E349: designer xy, plain layer rule
+m.ARMS["SR"] = dict(m.ARMS["SF"], E352_RIBBON="1")   # E352: SF + one leader per bundle, wires as offsets
 if __name__ == "__main__":
     if "--arms" not in sys.argv:
         sys.argv += ["--arms", "R"]
