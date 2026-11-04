@@ -1,0 +1,47 @@
+{
+ "id": "E353",
+ "title": "Bus via rows for the ribbon lay: where a whole bundle changes layer as one row, designer's rows vs a plain rule, gated on the ribbon first",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "Once a bundle is laid as one ribbon (E352), the choice that is left is where the ribbon changes layer as a group through a row of vias; the designers' boards show where, and a model can learn it if the choice is worth it.",
+ "change": "Step 1 (oracle, after E352 step 1 lands): on E352's ribbon lay, arm R_D changes layer at the designer's via rows for each bundle, arm R_P at a plain rule (change where the ribbon's path meets another ribbon or a pad row on its layer). Step 2 only if the gate passes: train a small model on designers' boards (board folds, held-out boards) to predict row sites, card it, compare with R_P. Step 3: model in the ribbon.",
+ "check": "Step 1 gate: R_D - R_P mean coverage >= .10 on the common lay boards, OR share of bundle vias in rows +.15 with 0 new KiCad clearance errors; else stop with the numbers. Step 2: held-out model beats R_P on held-out boards.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E349/E351 tested per-wire layers in the per-wire lay (+.015/+.019); this tests one layer change for the whole bundle, as a row, in the ribbon lay, which the per-wire lay cannot do (SNF lays 6 vias).",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-04T10:31:19",
+ "by": "lead",
+ "cycle": "20261104-102852-c1",
+ "similar": [
+  {
+   "id": "E349",
+   "score": 0.44
+  },
+  {
+   "id": "E316",
+   "score": 0.39
+  },
+  {
+   "id": "E224",
+   "score": 0.38
+  }
+ ],
+ "tasks": [],
+ "target": "via on the 32 lay boards (Aleste, karabas-nano, srambo_1, Control_20Board and 28 more): vias on bundles in rows ours 187 of 1408 vs designer 394 of 1453 (v57 c3); lay SF 66 of 224 in rows, plain-rule SNF lays 6 vias; Aleste via cause 26 of 43 open (v57)",
+ "history": [
+  {
+   "when": "2026-11-04T10:31:19",
+   "by": "lead",
+   "cycle": "20261104-102852-c1",
+   "what": "created"
+  }
+ ]
+}

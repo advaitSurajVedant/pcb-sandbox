@@ -14,3 +14,5 @@ search loses most length to mechanics (pad model mismatch), the gap reads near z
 own-search arm is the only one failing, open a cheap re-gate that runs right after the mechanics fix (E351 after
 E350, bead dep), with existing arms, instead of training or dropping the directive. See
 [[plan-guide-no-gain-trace-legs-and-hidden-oracle]], [[plan-oracle-gate-twice-final-bar]].
+
+Update 11-04 (E351): the re-gate after the partial mechanic fix (E350 exact pads) still read near 0 (path +.024, layers +.019). Rule: do not re-gate the same choices after each partial fix; open the learn exp on the NEW choice the next mechanic creates (E353: where the whole ribbon changes layer as a via row), its bead blocked on the mechanic's step. Tooling: `lab.py exp` has no note op (put caveats in the bead spec); `$(...)` in a Bash call is refused, so create the bead, then `bd list | grep` for its id.

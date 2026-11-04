@@ -19,11 +19,11 @@
    "note": "re-gate path guide and plain layers on the fixed search: arms SF, CF, SNF"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The lay's choices still are not where its bus length goes, on the exact-pad search too: designer path guide +.024 mean coverage (CF .405 vs SF .381, n=31) and designer layers +.019 (SF vs plain-rule SNF .362), both under the .10 gate; the guide adds 16 clearance errors (karabas 12, srambo_1 4) and raises own_earlier_legs 7970 -> 8746 mm. The lay's mechanics lose it (a bundle's earlier wires take…",
  "created": "2026-11-04T09:54:30",
  "by": "lead",
  "cycle": "20261104-095144-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261104-095144-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-04T10:31:09",
+   "by": "lead",
+   "cycle": "20261104-102852-c1",
+   "what": "stopped: The lay's choices still are not where its bus length goes, on the exact-pad search too: designer path guide +.024 mean coverage (CF .405 vs SF .381, n=31) and designer layers +.019 (SF vs plain-rule SNF .362), both under the .10 gate; the guide adds 16 clearance errors (karabas 12, srambo_…"
   }
- ]
+ ],
+ "ended": "2026-11-04T10:31:09"
 }
