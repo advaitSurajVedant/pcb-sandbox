@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "Past learning work (E060, E194, E287, E319) predicted which connections end open and found no use for it; E283 found no room in ranking bundles. This measures the reward a search over plans would use, before any model: whether short runs are faithful. E324 showed which setting makes runs repeatable (pass on), which the earlier reward tries lacked.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-03T17:22:33",
+   "cycle": "20261103-171946-c1",
+   "by": "builder",
+   "note": "write short-run reward job script"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
