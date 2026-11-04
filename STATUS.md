@@ -1,9 +1,10 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet (keep bus wires together), Aleste board: our own bus wires sit on the board as fixed copper and pass every check. The run that routes Aleste with them, beside the plain router as a control (about 3 hours), did not start last step: the job runner only takes code that is already saved in history, and the job was written in that same step. It starts this step. It wins if Aleste ends with fewer than the plain router's 170 open connections, no new shorts, and more of the bus kept side by side. No answer needed.
-- Your directive on data before more training: the rerun of the plain router on two boards (twice with today's code, twice with the scored run's exact command) starts in the same job and answers about 35 minutes after launch. A first clue: the scored run seems to have run without one late repair pass that today's code runs, which may explain 27 open against 10. No answer needed.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs: none in November yet. Spend today (11-03): $41 of $140.
+- Main bet (keep bus wires together), Aleste board: the 3-hour run started at 15:57: Aleste routed with our own bus wires laid first as fixed copper, beside the plain router as a control. It wins if Aleste ends with fewer than the plain router's 170 open connections, no new shorts, and more of the bus kept side by side. Answer about 19:00. No answer needed.
+- While it runs, one quick offline check (about 30 minutes of builder time): the run puts our fixed bus wires back on the board after the outside router (Freerouting) finishes, and that return path was never tried on a real result. If it doubles or drops wires, we learn it now, not at 19:00. No answer needed.
+- Your directive on data before more training: the rerun of the plain router on two boards (twice with today's code, twice with the scored run's exact command) is in the same job; it answers about 16:35. A first clue: the scored run seems to have skipped one late repair pass that today's code runs, which may explain 27 open against 10. No answer needed.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs: none in November yet. Spend today (11-03): $42 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -36,11 +37,12 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261103-155445-c1, 11-03 15:54 PST)
-- Not launched last step: tools/gpu-run runs only committed code (exit 65); router/e324_job.py is committed now (f7a0fd33). Arm B = scored command (cpu_wrap, no PCB_WITH_RULES, no PCB_E190); scored candidate.log has no "e190: pour ends" line, so E190 was off in the scored run: likely cause of 27 vs 10.
-- Builder order: pcb-a3vrd P0 (launch; T log info.trunks = 1968 at 2 min; keep T's raw SES; E322 s5) -> pcb-6737l P1 (E324 s2, read at ~35 min) -> pcb-h7bnw P0 (E322 s6, deferred 3 h: T/C/v40 table, opens by cause, shorts, bundle score; exits unspent if Aleste is not done).
-- E322 budget 5 -> 6 (launch is s5, read is s6). Pass: T < 170 and < C, 0 new shorts, bundle score T > C -> version add + Referee task; else stop with the stage that lost them.
+## Next (PLAN c20261103-160032-c1, 11-03 16:00 PST)
+- Job e324-20261103-155721 running (10 board runs: E324 A/B x2 on PSLab, 120-channel; E322 T and C on Aleste, 9912 s).
+- Builder order: pcb-zdvbk P0 (E325, 1 step offline: short FR run on e322_s3/route.dsn -> import SES -> trunk_fix merge -> legalize; count the 1968 segments once/twice/missing; merge() has no doubles check) -> pcb-6737l P1 (E324 s2, after ~16:35) -> pcb-h7bnw P0 (E322 s6, deferred, ~19:00).
+- If E325 fails: fix trunk_fix.py with a test, do not kill the job; s6 then says whether T's output can be repaired offline from its SES and stage snapshots.
+- E322 pass: T < 170 and < C, 0 new shorts, bundle score T > C -> version add + Referee task; else stop with the stage that lost them.
 - E324 check: A,B both <=15 = today's code (re-score v40); A<=15, B>=20 = launcher/E190 off; spread >10 between reps = chance, repeat runs before labels train.
-- Open: E322 4/6 (core), E324 1/2 (diagnose). No learning exp until E324 reads (D006). No 3rd exp: the one builder job slot is held ~3 h and E216's fixed copper hurt karabas/P8000, so no lay on other boards before T reads.
+- Open: E322 5/6 (core), E324 1/2 + E325 0/1 (diagnose). No learning exp until E324 reads (D006). No lay on other boards before T reads (E216, E253 fixed copper hurt karabas/P8000).
 - Referee: nothing queued. RFCs: none. No new directive.
 - Not re-tried: walled power pins (E068, E231, E260); lane-to-pad legs (E247, E248, E250); wire copy between runs (E302); lane lock (E289, E291); legalize same-net rule (E305); pre-route lane check (E303); lanes on karabas (E312, E227); fixed lanes on P8000 (E313); designer layer-change labels (E224, E280, E316, E317); forced early layer change (E177); per-pair short lay on Aleste (E318); one-at-a-time chain trunk (E321).
