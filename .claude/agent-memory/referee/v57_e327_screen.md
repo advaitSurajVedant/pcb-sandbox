@@ -11,3 +11,4 @@ NEXT: poll gpu-run --status; autopsy c1..c3 (tools/autopsy.py run); compare vs v
 11-03 22:45 poll: c2 still running, files fresh (<30min). NEXT poll later; c3 not started.
 11-03 22:55 poll: c2 has 32 entries in dev-v2-rs2, job alive. NEXT poll later.
 11-03 22:58 poll: job alive, c2 progressing. NEXT poll later.
+11-03 23:02 poll: job alive, c2 still running. NEXT poll later.
