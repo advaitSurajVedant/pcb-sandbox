@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E242 locked all routed copper (closed 12 of 130, Aleste 0 in a 400 s cap) and ran on v40's board (280 opens). This unlocks a window of other nets' copper round each spot (lock-all is the known loss, E084 7/207), runs under the 8.2 time rule, and starts from the champion's end-of-run pass board, where only 35 via-cause opens remain.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-04T05:01:27",
+   "cycle": "20261104-045214-c1",
+   "by": "builder",
+   "note": "Step 1: window finisher code (E339_WIN, finisher.apply_e339) + scripts/e339_run.py/e339_all.sh; arms M/R/N batch on 6 small boards running in background, table pending"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
