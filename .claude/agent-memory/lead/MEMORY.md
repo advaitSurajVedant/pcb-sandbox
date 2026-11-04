@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Replay gate missed on the harness's own reject rule (E346: 2+ via paths dropped, 7207 mm, vs core "change layer as often as needed") → rg fail( reasons first](plan_replay_rule_contradicts_bet_definition.md) — 11-04
 - [STATUS "47% vs 48%" compared lay-board coverage with dev-v2 bundle score (E345: side-by-side really .230) → same measure, same boards](plan_compare_same_measure_same_boards.md) — 11-04
 - [gpu-run starts scripts by path: E344 trainer died on "from router.learn" (11-04) → `uv run python <path> --help` at PLAN before a launch bead](plan_trainer_start_by_path_before_launch.md) — 11-04
 - [3-exp cap + 2 Referee-only exps left no slot when learn gate passed (E343 F-S .060); stopping a scoring exp drops its versions; core gets a no-cap diagnose (E345)](plan_slot_squeeze_referee_only_exps.md) — 11-04
