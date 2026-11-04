@@ -1,0 +1,60 @@
+{
+ "id": "E337",
+ "title": "Ceiling for any learned bus plan: the bus lay given the designer's own plan (path, layer per stretch, via rows) per bus, lay alone",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "Every learned plan so far (layer, order, run length) is capped by what the lay can do with a plan. If the lay, given the designer's own plan for each bus (its path over the coarse grid, its layer on each stretch, where it changes layer through a via row), keeps >=20% more designer side-by-side mm on many boards, a model that predicts that plan from the board has room to gain; if it does not, the lay itself (laying ribbons from a plan) is the part to fix, and no plan model can help until it is.",
+ "change": "Step 1 (oracle, no model): env switch in the lay (unset = unchanged): per bus (tools/autopsy.py bundles on the designer board), take the designer's side-by-side copper: its centre path rasterised to the lay's coarse grid, its layer per stretch, its via-row places; arm O = lay restricted to that corridor (+-2 cells) with those layers and via rows; arm L = designer layers and via rows only, lay picks the path; arm D = default. Lay alone on E335's 34 boards (4 named + runs/builder/e335/train30.json). Per board and arm: designer side-by-side mm kept, planned wires, coverage, vias in rows, lay check rejections counted by reason, lay errors. Step 2 (only with headroom): labels from the designers' boards (379 with bundles) at the coarse grid, a model predicting corridor and layer per stretch, he…",
+ "check": "Step 1: headroom if arm O keeps >=20% more designer side-by-side mm than arm D with no fewer planned wires and no new lay errors on >=2 of 4 named and >=10 of 30 training boards, and mean coverage rises above 0.40; arm L vs O says whether the path or the layers carry the gain. No headroom: the lesson names the lay check that rejects the designer-planned wires and how many (to a core experiment). Step 2: held-out sign test vs arm D, >= half the oracle's gain.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E335 and E336 searched our own choices (layer, order, run length) and found coverage 0.25 everywhere; E316 learned via rows from designer labels without asking whether the lay could use them. This hands the lay the designer's whole plan per bus (path, layers, via rows) as an oracle, lay alone (repeatable), to bound every plan model at once and to show whether the plan or the lay is the failing part. E315 handed designer copper itself to Freerouting; here our lay lays its own ribbons from the designer's plan.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-04T04:18:39",
+   "cycle": "20261104-041428-c1",
+   "by": "builder",
+   "note": "Oracle lay: designer plan per bus, arms D/O/L"
+  },
+  {
+   "when": "2026-11-04T04:22:09",
+   "cycle": "20261104-041428-c1",
+   "by": "builder",
+   "note": "informational: oracle lay 34 boards. O wins 0/4 named, 0/30 train; L 0/4, 0/30. Mean coverage D .252, O .184, L .233. No headroom. Rejections O: no path in ribbon-width free space 299 single + 88 split, row_split no_straight 34, pad 22268, acc 7494; L: nopath 114+40, no_straight 66. Table runs/buil…"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-04T04:16:54",
+ "by": "lead",
+ "cycle": "20261104-041428-c1",
+ "similar": [
+  {
+   "id": "E335",
+   "score": 0.46
+  },
+  {
+   "id": "E336",
+   "score": 0.46
+  },
+  {
+   "id": "E334",
+   "score": 0.38
+  }
+ ],
+ "tasks": [],
+ "target": "bundles on Control_20Board, karabas-nano, srambo_1, Aleste: the lay alone covers 0.25 of the designer's length on bus nets whatever we choose (E335 layer/order 8 variants 0.25; E336 run length 5 options 0.252-0.254); unlaid buses Control_20Board RC1-RC4 and karabas-nano J6 x2 find no path out of the pin field on either layer; dev-v2 bundle score 0.483 (we keep 17288 of 35808 mm)",
+ "history": [
+  {
+   "when": "2026-11-04T04:16:54",
+   "by": "lead",
+   "cycle": "20261104-041428-c1",
+   "what": "created"
+  }
+ ]
+}

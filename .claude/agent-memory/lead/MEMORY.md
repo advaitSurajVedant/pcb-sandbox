@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Choice searches one lever at a time hit the same lay cap (E335, E336 coverage 0.25) → oracle designer's whole plan through the lay first (E337)](plan_oracle_whole_plan_before_choice_search.md) — 11-04
 - [Learn search varies layer/order but loss is lay length (E334: a coded 1.5 mm stop rule) → coverage measure; grep stop params first](plan_learn_search_levers_vs_dominant_loss.md) — 11-04
 - [bd update --notes REPLACES notes (pcb-s0xs7 bar note lost 11-04) → always --append-notes](plan_bd_update_notes_replaces.md) — 11-04
 - [Router-run labels are noise even pass-on (E331 120ch 20 vs 5 same router; via pick lost) → E335 lay-alone reward + headroom gate](plan_router_run_labels_noise_use_plan_alone_reward.md) — 11-04

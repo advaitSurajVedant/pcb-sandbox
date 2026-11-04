@@ -19,11 +19,11 @@
    "note": "Step 1 headroom (lay alone, 34 boards, 5 options x whole/g0-g3; informational): NO headroom. Best whole-board option keeps >=20% more designer side-by-side mm on 1/4 named (Control_20Board only: ext_block 828->1225 mm) and 6/30 train (bar 2 and 10); with per-bundle scope 1/4 and 9/30. Winners: ext_…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "How far each bus run goes is not the lever: on 34 boards, lay alone, carrying the run to its first block gained >=20% of the designer's side-by-side mm on 1 of 4 named boards (Control_20Board 828 -> 1225 mm) and 6 of 30 training boards (bar 2 and 10); carrying it to the pins halved coverage (0.252 -> 0.127, unexplained); the whole-bus layer change through a via row never fired, because the unlaid…",
  "created": "2026-11-04T03:45:36",
  "by": "lead",
  "cycle": "20261104-034340-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261104-034340-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-04T04:16:54",
+   "by": "lead",
+   "cycle": "20261104-041428-c1",
+   "what": "stopped: How far each bus run goes is not the lever: on 34 boards, lay alone, carrying the run to its first block gained >=20% of the designer's side-by-side mm on 1 of 4 named boards (Control_20Board 828 -> 1225 mm) and 6 of 30 training boards (bar 2 and 10); carrying it to the pins halved coverag…"
   }
- ]
+ ],
+ "ended": "2026-11-04T04:16:54"
 }
