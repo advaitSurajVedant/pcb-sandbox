@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E335 and E336 searched our own choices (layer, order, run length) and found coverage 0.25 everywhere; E316 learned via rows from designer labels without asking whether the lay could use them. This hands the lay the designer's whole plan per bus (path, layers, via rows) as an oracle, lay alone (repeatable), to bound every plan model at once and to show whether the plan or the lay is the failing part. E315 handed designer copper itself to Freerouting; here our lay lays its own ribbons from the designer's plan.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-04T04:18:39",
+   "cycle": "20261104-041428-c1",
+   "by": "builder",
+   "note": "Oracle lay: designer plan per bus, arms D/O/L"
+  },
+  {
+   "when": "2026-11-04T04:22:09",
+   "cycle": "20261104-041428-c1",
+   "by": "builder",
+   "note": "informational: oracle lay 34 boards. O wins 0/4 named, 0/30 train; L 0/4, 0/30. Mean coverage D .252, O .184, L .233. No headroom. Rejections O: no path in ribbon-width free space 299 single + 88 split, row_split no_straight 34, pad 22268, acc 7494; L: nopath 114+40, no_straight 66. Table runs/buil…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
