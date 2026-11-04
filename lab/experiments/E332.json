@@ -1,0 +1,47 @@
+{
+ "id": "E332",
+ "title": "Where the bundle score is lost on all 56 dev-v2 boards, and which boards the trunk lay can plan",
+ "directive": "D014",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Movable trunks (E329) can only raise the bundle score on boards where the designer keeps long side-by-side runs that we lose AND the shared-gap lay plans many trunk segments; a per-board table names those boards for the next version's plans.",
+ "change": "No router change. A script under router/ reads Router v57's scored e14 run (runs/autopsy/fr-keepout@v57-e14-c2 or tools/autopsy.py bundles per board) and, for each of the 56 boards: designer side-by-side mm, ours, the lost mm, vias in rows ours/designer, clean or not; then runs the E322/E326 shared-gap lay offline on the top 8 boards by lost mm and counts planned trunk segments vs bundle wires.",
+ "check": "A table of 56 boards sorted by lost side-by-side mm, plus segments planned on the top 8; names the boards (if any) where lost >= 500 mm and the lay plans >= 50% of bundle wires. Measures, does not fix.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E326 asked only whether the lay closes opens on the unclean boards (PSLab, karabas, P8000); this measures bundle length lost on every board, clean ones included, to choose where movable trunks raise the bundle score",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-04T02:40:18",
+ "by": "lead",
+ "cycle": "20261104-023813-c1",
+ "similar": [
+  {
+   "id": "E326",
+   "score": 0.5
+  },
+  {
+   "id": "E329",
+   "score": 0.42
+  },
+  {
+   "id": "E217",
+   "score": 0.4
+  }
+ ],
+ "tasks": [],
+ "target": "bundles on dev-v2 (all 56, not only the 10 unclean): the designers keep 35808 mm side by side, we keep 18531 mm (score 0.518); vias in rows ours 191 of 1433 vs designers 394 of 1453; E329 plans exist only for Aleste (1968 segments), trial plans on karabas 18, P8000 1, PSLab 0",
+ "history": [
+  {
+   "when": "2026-11-04T02:40:18",
+   "by": "lead",
+   "cycle": "20261104-023813-c1",
+   "what": "created"
+  }
+ ]
+}

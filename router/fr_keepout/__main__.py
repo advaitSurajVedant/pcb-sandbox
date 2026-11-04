@@ -802,6 +802,7 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
             text, info["trunks"] = trunk_fix.apply(text, json.loads(Path(_tpl).read_text()))
         else:
             info["trunks"] = "no plan for this board"
+        print("E329 trunk plan:", (Path(_tpl).name + " " + str(info["trunks"])) if _tpl else "none", flush=True)
     if os.environ.get("E201_NETS_FILE"):  # E201 (default off): only the nets listed in this file stay in the network; the rest are plain obstacles
         from router.fr_keepout import staged as _st201
         text = _st201.only_nets(text, set(Path(os.environ["E201_NETS_FILE"]).read_text().split("\n")) - {""})
