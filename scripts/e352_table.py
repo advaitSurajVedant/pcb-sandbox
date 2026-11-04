@@ -39,7 +39,7 @@ for a in ARMS:
         if not os.path.exists(f): continue
         for l in open(f):
             j = json.loads(l)
-            for k, v in (j.get('rib') or {}).items(): rs[k] += v
+            for k, v in (j.get('rib') or {}).items(): rs[k] += v if isinstance(v, (int, float)) else 0
             for g in j['legs']:
                 if not g['ok']:
                     c = lcls(g['rt']); legc[c] += 1; legmm[c] += g['mm']

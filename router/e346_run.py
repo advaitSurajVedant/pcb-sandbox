@@ -17,6 +17,8 @@ m.ARMS["SNF"] = dict(m.ARMS["SF"], E349_PLAIN="1")   # E351: SF + plain layer ru
 m.ARMS["SN"] =dict(m.ARMS["SP"], E349_PLAIN="1")   # E349: plain layer rule, our search
 m.ARMS["RN"] = dict(m.ARMS["P2"], E349_PLAIN="1")   # E349: designer xy, plain layer rule
 m.ARMS["SR"] = dict(m.ARMS["SF"], E352_RIBBON="1")   # E352: SF + one leader per bundle, wires as offsets
+m.ARMS["RD"] = dict(m.ARMS["SR"], E353_ARM="D")   # E353: SR + bundles the designer changes layer on get one via row at the designer's row position
+m.ARMS["RP"] = dict(m.ARMS["SR"], E353_ARM="P")   # E353: same, row at the plain-rule spot (middle of the first straight stretch)
 if __name__ == "__main__":
     if "--arms" not in sys.argv:
         sys.argv += ["--arms", "R"]
