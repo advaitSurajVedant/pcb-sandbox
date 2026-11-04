@@ -25,11 +25,11 @@
    "note": "read written"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The bus lay is not what the other unclean boards need: E322's shared-gap lay laid PSLab 5/5 and karabas-nano 81/87 with 0 shorts, P8000 only 40/57 (13 new hole clearances, 17 wires no path), 120-channel and ExG have no bundles; and only 11 of their 97 opens sit on bundle nets (PSLab 0/27, 120ch 0/25, ExG 0/17, karabas 3/10, P8000 8/18). So the fixed-trunk route can help Aleste only; the other boa…",
  "created": "2026-11-03T16:14:16",
  "by": "lead",
  "cycle": "20261103-161150-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261103-161150-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-03T17:09:50",
+   "by": "lead",
+   "cycle": "20261103-170748-c1",
+   "what": "stopped: The bus lay is not what the other unclean boards need: E322's shared-gap lay laid PSLab 5/5 and karabas-nano 81/87 with 0 shorts, P8000 only 40/57 (13 new hole clearances, 17 wires no path), 120-channel and ExG have no bundles; and only 11 of their 97 opens sit on bundle nets (PSLab 0/27,…"
   }
- ]
+ ],
+ "ended": "2026-11-03T17:09:50"
 }
