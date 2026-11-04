@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E216/E217 tested the older core lay (no negotiation, one layer) on karabas and P8000 and failed as fixed copper; E322's negotiated per-wire lay is new and has only run on Aleste. This measures the new lay's coverage elsewhere, offline, and whether those boards' opens are on bus nets at all.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-03T16:16:09",
+   "cycle": "20261103-161150-c1",
+   "by": "builder",
+   "note": "run E322 negotiated lay offline on 5 boards"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
