@@ -631,6 +631,27 @@ def lay_group(C, DT, arm):
                 else:
                     leg = search_leg(a, b, L, skip, gp_)
                 if leg is None:
+                    if _os.environ.get("E356_LOG") and _LEGS and len(dpts) >= 2:   # E356: does the designer's path for this leg fit, empty board vs copper laid so far?
+                        try:
+                            _acc0 = {L: []}
+                            C.CUR_OWN[:] = []
+                            _a_ok = bool(C.valid([dpts], L, skip, w, clr, _acc0)) and edge_ok(dpts)
+                            C.CUR_OWN[:] = []
+                            _b_ok = bool(C.valid([dpts], L, skip, w, clr, {L: list(C.accepted.get(L, [])) + gp[L]})) and edge_ok(dpts)
+                            _r = 12.0
+                            _out = any(not (min(a[0], b[0]) - _r <= x_ <= max(a[0], b[0]) + _r and min(a[1], b[1]) - _r <= y_ <= max(a[1], b[1]) + _r) for x_, y_ in dpts)
+                            _sl = 9e9
+                            for x_, y_ in C.dense(dpts):
+                                for (l_, r_, t_, b2_, nc_) in pad_boxes:
+                                    if nc_ == p.GetNetCode():
+                                        continue
+                                    dx_ = max(l_ - x_, 0, x_ - r_); dy_ = max(t_ - y_, 0, y_ - b2_)
+                                    d_ = math.hypot(dx_, dy_)
+                                    if d_ < _sl:
+                                        _sl = d_
+                            _LEGS[-1]["d356"] = dict(a_ok=_a_ok, b_ok=_b_ok, out=bool(_out), slack=round(_sl - (w / 2 + clr), 3), G=G, n=len(dpts), dmm=round(sum(math.hypot(q[0] - o[0], q[1] - o[1]) for o, q in zip(dpts, dpts[1:])), 2))
+                        except Exception as e_:
+                            _LEGS[-1]["d356"] = dict(err=str(e_)[:80])
                     break
                 new.append((leg, L))
             if len(new) < len(pieces):

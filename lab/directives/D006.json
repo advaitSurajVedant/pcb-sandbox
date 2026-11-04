@@ -90,7 +90,8 @@
   "E351",
   "E353",
   "E354",
-  "E355"
+  "E355",
+  "E357"
  ],
  "result": "",
  "owner_note": "",
@@ -940,6 +941,12 @@
    "by": "lead",
    "cycle": "20261104-122233-c1",
    "what": "experiment E355: Where the designers put a bundle's via row: distance from its pins, row shape and pitch, on their own boards, before any model"
+  },
+  {
+   "when": "2026-11-04T13:12:40",
+   "by": "lead",
+   "cycle": "20261104-131129-c1",
+   "what": "experiment E357: Rank where a bus's via row goes along its run: candidate sites with their local room, plain rules first, a small model only if the rules leave room"
   }
  ]
 }

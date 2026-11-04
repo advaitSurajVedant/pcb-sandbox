@@ -1,0 +1,10 @@
+def lcls(rt):
+    if rt.get('noMgSame'): return 'own_net_legs(bug)'
+    if rt.get('noMgOther'): return 'same_bundle_other_net_legs'
+    if rt['noMg']: return 'own_earlier_legs_other'
+    if rt['noLaid']: return 'other_bundles_laid_this_stage'
+    if rt['big']: return 'window_12mm'
+    if rt['bare']: return 'both_copper'
+    if rt.get('bareW'): return 'search_clearance_doubled'
+    if rt['bare40']: return 'window+copper'
+    return 'walled_pads_edge'

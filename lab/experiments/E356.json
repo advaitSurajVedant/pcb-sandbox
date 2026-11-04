@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E343 fixed the pad check and E350 gave the search exact pads; neither split the remaining walled legs by whether the designer's path for the same leg fits at the moment it is laid. E352's class table now names walled_pads_edge as the top class after the ribbon; this attacks that class on the ribbon base.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-04T13:14:14",
+   "cycle": "20261104-131129-c1",
+   "by": "builder",
+   "note": "measure: split SR walled legs by designer path fit (empty vs with laid copper)"
+  },
+  {
+   "when": "2026-11-04T13:26:06",
+   "cycle": "20261104-131129-c1",
+   "by": "builder",
+   "note": "step1 done: search_fault 233 legs 4659mm of 7967; copper 2002; rule 878; proposal margin 0.04->0 plus finer grid retry"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

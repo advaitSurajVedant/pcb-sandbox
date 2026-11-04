@@ -25,11 +25,11 @@
    "note": "result: 37% of rows within 3 mm of pins pooled (34% lay), shapes spread -> MODEL; runs/builder/e355/step1.txt"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Diagnose done, the template idea failed: of 345 designer via rows (100 boards) only 37% sit within 3 mm of the bundle's pins (34% on the 17 lay boards with a row), shapes spread over 4 (diagonal .32, scattered .30, staggered .22, line .17), only 14% in the pad field; so no fan-out row template; where a row sits is a choice worth learning (runs/builder/e355/step1.txt).",
  "created": "2026-11-04T12:26:32",
  "by": "lead",
  "cycle": "20261104-122233-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261104-122233-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-04T13:12:21",
+   "by": "lead",
+   "cycle": "20261104-131129-c1",
+   "what": "stopped: Diagnose done, the template idea failed: of 345 designer via rows (100 boards) only 37% sit within 3 mm of the bundle's pins (34% on the 17 lay boards with a row), shapes spread over 4 (diagonal .32, scattered .30, staggered .22, line .17), only 14% in the pad field; so no fan-out row temp…"
   }
- ]
+ ],
+ "ended": "2026-11-04T13:12:21"
 }
