@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Designer-plan oracle below no plan (E337 0.184 vs 0.252) → lay fails; learn bet moves to the lay (E338 hard follow, not E213's cost)](plan_oracle_fails_on_lay_move_learning_to_lay.md) — 11-04
 - [Choice searches one lever at a time hit the same lay cap (E335, E336 coverage 0.25) → oracle designer's whole plan through the lay first (E337)](plan_oracle_whole_plan_before_choice_search.md) — 11-04
 - [Learn search varies layer/order but loss is lay length (E334: a coded 1.5 mm stop rule) → coverage measure; grep stop params first](plan_learn_search_levers_vs_dominant_loss.md) — 11-04
 - [bd update --notes REPLACES notes (pcb-s0xs7 bar note lost 11-04) → always --append-notes](plan_bd_update_notes_replaces.md) — 11-04

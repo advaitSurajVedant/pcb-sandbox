@@ -1,0 +1,47 @@
+{
+ "id": "E338",
+ "title": "Learn the bus lay, not the plan: lay each bus wire by wire, each wire beside its neighbour (plain rule first, then a model of the designer's moves)",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "The rigid full-width ribbon is what fails (E337, E133): it needs a free strip as wide as the whole bus at every cell. Laying wire by wire, the first wire takes a path and each next wire runs beside the previous one at the minimum pitch, free to neck through pad gaps and spread again, fits where the designer's wires went. If that plain rule lifts coverage, the per-step choice (which side, where to bend, where to change layer) is learnable from the designers' boards, fed as a small window around each wire's head on every layer, labelled by the designer's next move.",
+ "change": "Step 1 (plain rule, no model): env switch in router/fr_keepout/lane_ribbon_lay.py (unset = unchanged): E338_LAY=W lays each bus wire by wire (first wire: the lay's own path search at single-wire width; each next wire: shortest path that stays within one pitch of the previous wire where it can, otherwise its own path; vias where the previous wire changed layer, in a row). Arms on E337's runner and 34 boards, lay alone: D (default), W (wire by wire), WO (wire by wire inside the designer's corridor, E337_ORACLE=O). Per board and arm: designer side-by-side mm kept, coverage, planned wires, vias in rows, rejections by reason, lay errors, seconds. Step 2 (only if W or WO passes): from the designers' boards with bundles (379), windows around each bus wire's head on every layer (pads, other coppe…",
+ "check": "Step 1: W (or WO) keeps >=20% more designer side-by-side mm than D with no fewer planned wires and no new lay errors on >=2 of 4 named and >=10 of 30 training boards, and mean coverage >=0.35. WO vs W says whether the corridor helps once the lay can use it. Fail: the lesson names the rejection that stops the wire-by-wire lay and how often. Step 2: on held-out boards the model's next-move accuracy beats the plain rule and its lay keeps more designer mm than W on more boards than not (sign test).",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E337 and E133 showed the rigid ribbon (full bus width at every cell) fails even inside the designer's own corridor; every learn step so far ranked plans for that ribbon (E335 layer/order, E336 run length, E337 whole plan). This changes the lay itself to wire by wire, each wire beside its neighbour, and learns the lay's per-step moves from the designers' copper, not the plan. E063 learned a per-cell route map for single connections from 10 boards; this learns moves of bus wires beside a neighbour from 379 boards.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-04T04:26:20",
+ "by": "lead",
+ "cycle": "20261104-042336-c1",
+ "similar": [
+  {
+   "id": "E337",
+   "score": 0.44
+  },
+  {
+   "id": "E213",
+   "score": 0.41
+  },
+  {
+   "id": "E224",
+   "score": 0.37
+  }
+ ],
+ "tasks": [],
+ "target": "bundles on Control_20Board, karabas-nano, srambo_1, Aleste (and E335's 30 training boards): the rigid ribbon lay alone covers 0.252 of the designer's side-by-side length, and only 0.184 when handed the designer's own corridor (E337): the ribbon-width path search finds no path 387 times, the via-row split no straight stretch 34 times; dev-v2 bundle score 0.483 (17288 of 35808 mm)",
+ "history": [
+  {
+   "when": "2026-11-04T04:26:20",
+   "by": "lead",
+   "cycle": "20261104-042336-c1",
+   "what": "created"
+  }
+ ]
+}

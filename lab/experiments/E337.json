@@ -25,11 +25,11 @@
    "note": "informational: oracle lay 34 boards. O wins 0/4 named, 0/30 train; L 0/4, 0/30. Mean coverage D .252, O .184, L .233. No headroom. Rejections O: no path in ribbon-width free space 299 single + 88 split, row_split no_straight 34, pad 22268, acc 7494; L: nopath 114+40, no_straight 66. Table runs/buil…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The lay is the part that fails, not the plan: handed the designer's own plan per bus (corridor, layers, via row), lay alone on 34 boards, it keeps less of the designer's side-by-side length (mean coverage 0.184) than with no plan (0.252); with the designer's layers only, 0.233. Gain >=20%: 0/4 named, 0/30 training boards in both arms. Inside the designer's own corridor the ribbon-width path searc…",
  "created": "2026-11-04T04:16:54",
  "by": "lead",
  "cycle": "20261104-041428-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261104-041428-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-04T04:26:06",
+   "by": "lead",
+   "cycle": "20261104-042336-c1",
+   "what": "stopped: The lay is the part that fails, not the plan: handed the designer's own plan per bus (corridor, layers, via row), lay alone on 34 boards, it keeps less of the designer's side-by-side length (mean coverage 0.184) than with no plan (0.252); with the designer's layers only, 0.233. Gain >=20%:…"
   }
- ]
+ ],
+ "ended": "2026-11-04T04:26:06"
 }
