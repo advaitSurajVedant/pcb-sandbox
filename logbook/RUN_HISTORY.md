@@ -597,3 +597,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-03 13:52 | referee | ok | 3 | 6/580 (78.9k) | 0 | 0 | f9d863f8 | I have nothing to score this step. I had no in-progress or ready task, and `lab.py brief`… |
 | | logbook | | | | | | 19cb6644 | run history and failures updated |
 
+near-cap builder 61
