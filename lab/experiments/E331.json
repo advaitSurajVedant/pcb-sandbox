@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E185 tried 4 via costs on 20 training boards and its labels looked like run noise; those runs had the end-of-run pass off, which E324 showed makes repeats differ by up to 17 opens (within 1 with it on). This runs with the pass on, uses the quarter-run reward E328 found faithful on these two boards, and aims at via opens where we lay far fewer vias than the designer. E143 and E205 changed plane layers and the global direction cost on ExG and karabas-nano, not the via cost on these boards.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-03T23:21:13",
+   "cycle": "20261103-231350-c1",
+   "by": "builder",
+   "note": "wrote router/e331_job.py (E329 arm U + via-cost grid + pick-at-full); 120 s check at cost 25 shows via_costs=25 reaching Freerouting"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
