@@ -1,0 +1,9 @@
+---
+name: v57-e327-screen
+description: pcb-4lqg1 E327 launched 11-03 17:19 (job e14-v57-r23-20261103-171908, runs v57-e14-c2,c3); c1 = existing pcb-s32m run
+metadata:
+  type: project
+---
+
+Plan runs/referee/pcb-4lqg1/plan-r23.json (router 66a6bc35, PCB_E190=1, no v58). Bead pcb-4lqg1 stays in_progress.
+NEXT: poll gpu-run --status; autopsy c1..c3 (tools/autopsy.py run); compare vs v40 e14 c1/c2 (cmp_e190.py in pcb-yau8 as model): clean>=46 each, shorts 0, opens<175, PSLab+120ch<=30 median; lab.py exp verdict E327; write reports/evaluated line.
