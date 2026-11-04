@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E286 tested order, E115 rip-up reach, E132 the re-lay engine, E207 the designer's via spots, E141 predicted blockers; none measured whether the blockers themselves are longer than the designer's, which is what decides between shortening, layer change, or giving up.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-03T22:51:57",
+   "cycle": "20261103-224741-c1",
+   "by": "builder",
+   "note": "offline blocker measurement script"
+  },
+  {
+   "when": "2026-11-03T22:52:26",
+   "cycle": "20261103-224741-c1",
+   "by": "builder",
+   "note": "result: P8000 blockers 92% <=1.1x, 4% >=1.3x; karabas 72%/19%; designer other layer in 32/71 and 44/112 pairs. Not detours -> via plan (layers lever)"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
