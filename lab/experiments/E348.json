@@ -1,0 +1,60 @@
+{
+ "id": "E348",
+ "title": "Where our own bus search loses the length the designer's replay keeps on the full bus plan",
+ "directive": "D014",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "With the plan, layers and via spots fixed (plan P2), our search keeps .095 pooled side-by-side vs .420 for the designer's replayed paths, and a path guide does not help (E347). So the loss is mechanical: legs are dropped, not found, rejected by the check, laid apart from their neighbour, or removed later. One class holds most of it.",
+ "change": "No router version, no job. Rerun arm SP (router/e346_run.py --arms SP, ~4 min) with a per-leg log. For every bundle pin pair of plan P2: the designer's side-by-side mm and the class where SP loses it: (a) leg never searched, (b) search found no path (which limit: expansions, time, no route), (c) path found but rejected by the pad/clearance check, (d) laid but apart from its neighbour (gap, layer), (e) laid side by side, then removed (legalize/cleanup). mm per class per board and pooled; loss in the first vs last third of the lay order (our own earlier legs in the way); which legs give the KiCad clearance errors (SP 8/6/0/4 on Aleste/karabas/Control_20Board/srambo_1).",
+ "check": "A table whose classes add up to the SP vs replay gap (pooled .420 - .095) within 5%, the biggest class named with its mm and boards, and the clearance-error legs traced to a class. Outputs runs/builder/e348/ (step1.txt).",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-04T09:07:49",
+   "cycle": "20261104-090327-c1",
+   "by": "builder",
+   "note": "add per-leg loss log to SP search, rerun, classify losses"
+  },
+  {
+   "when": "2026-11-04T09:34:43",
+   "cycle": "20261104-090327-c1",
+   "by": "builder",
+   "note": "SP loss traced: walled 6870mm, own earlier legs 6146, valid 5286 of 17259 gap; see runs/builder/e348/step1.txt"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-04T09:05:45",
+ "by": "lead",
+ "cycle": "20261104-090327-c1",
+ "similar": [
+  {
+   "id": "E347",
+   "score": 0.39
+  },
+  {
+   "id": "E334",
+   "score": 0.35
+  },
+  {
+   "id": "E340",
+   "score": 0.35
+  }
+ ],
+ "tasks": [],
+ "target": "bundles on the 32 lay boards with designer copper (Aleste, karabas-nano, Control_20Board, srambo_1 and 28 more): plan P2 with the designer's layers and via spots; the designer's replayed paths keep pooled side-by-side .420 (mean coverage .590), our own search .095 (.290); our search legs leave KiCad clearance errors 8/6/0/4 on Aleste/karabas/Control/srambo_1, the replay 0",
+ "history": [
+  {
+   "when": "2026-11-04T09:05:45",
+   "by": "lead",
+   "cycle": "20261104-090327-c1",
+   "what": "created"
+  }
+ ]
+}

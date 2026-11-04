@@ -5,7 +5,7 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "Think hard about the training data and method before training: enough boards (a couple hundred at least), how each board is cut up and fed in, what is added or removed, how the network is trained and scored, and what similar programs like AlphaChip do.",
- "plan": "The fan-out model (E344) ended: it was no better than a plain rule, and the fan-out is not where length is lost. Next, E347: first test, with no training, whether steering our own bus search with the designer's own path would keep much more of the designer's bus length (oracle); only if it does, train a guide map from 250+ designers' boards (a picture around each bus, the designer's copper per layer as the answer) and test it on 34 boards it never saw against a plain straight-corridor guide. First step next cycle.",
+ "plan": "The path guide (E347) ended: steering our own bus search along the designer's path kept only 2 points more of the bus length, so the path is not what the search lacks. Next, E349: first measure, with no training, how much our own search loses when it must pick each bus stretch's layer and its row of layer changes by a plain rule instead of copying the designer. Only if it loses 10 points or more, train a model on 250+ designers' boards (a picture of the board around each bus stretch, per layer, the designer's layer and via row as the answer) and test it on 34 boards it never saw against the plain rule. First step this cycle.",
  "question": "",
  "experiments": [
   "E076",
@@ -85,7 +85,8 @@
   "E342",
   "E343",
   "E344",
-  "E347"
+  "E347",
+  "E349"
  ],
  "result": "",
  "owner_note": "",
@@ -887,6 +888,18 @@
    "by": "lead",
    "cycle": "20261104-083333-c1",
    "what": "read: The fan-out model (E344) ended: it was no better than a plain rule, and the fan-out is not where length is lost. Next, E347: first test, with no training, whether steering our own bus search with the designer's own path would keep much more of the designer's bus length (oracle); only if it do…"
+  },
+  {
+   "when": "2026-11-04T09:05:57",
+   "by": "lead",
+   "cycle": "20261104-090327-c1",
+   "what": "experiment E349: Learned bundle layers and via rows for the bus plan, gated first on what the designer's layers are worth to our own search"
+  },
+  {
+   "when": "2026-11-04T09:06:13",
+   "by": "lead",
+   "cycle": "20261104-090327-c1",
+   "what": "read: The path guide (E347) ended: steering our own bus search along the designer's path kept only 2 points more of the bus length, so the path is not what the search lacks. Next, E349: first measure, with no training, how much our own search loses when it must pick each bus stretch's layer and its…"
   }
  ]
 }

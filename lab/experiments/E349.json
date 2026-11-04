@@ -1,0 +1,47 @@
+{
+ "id": "E349",
+ "title": "Learned bundle layers and via rows for the bus plan, gated first on what the designer's layers are worth to our own search",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "Every lay arm so far took the designer's layers and via spots; the real router has to choose them. If our own search on plan P2 keeps much less with a plain layer rule than with the designer's layers, a model that predicts each bundle stretch's layer and its via rows from the board has room to help; if not, layers are not what the core lacks and we train nothing.",
+ "change": "Step 1 (no training): arm SN = arm SP (plan P2, our own search) with the designer's layers and via spots replaced by a plain rule: each leg on its start pad's layer (through-hole: the layer most of the bundle's pads use), one via row only where the two ends sit on different layers, beside the end pin row. Same 32 boards, router/e346_run.py --arms SN. Step 2 only if the gate passes: per bundle stretch, a picture of the board around it (pads, keep-outs, other bundles' plan, per layer) as input, the designer's layer and via-row spot as the answer, from 250+ designers' boards (never the 34 lay boards); held-out test on the 34 lay boards vs the plain rule, model card.",
+ "check": "Step 1 gate: SP - SN >= .10 mean coverage (twice a .05 final bar) on the 32 boards, and SN's vias in rows vs SP's. Step 2: the model's arm beats SN by >= .05 mean coverage on boards it never saw.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E215, E219 and E145 tested designer layers or via rows on the old trunk and lane lays, which capped coverage near .25 whatever the choice; this is the first test on the full bus plan with our own search, measured by coverage, and it decides whether the core needs a layer model at all.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-04T09:05:57",
+ "by": "lead",
+ "cycle": "20261104-090327-c1",
+ "similar": [
+  {
+   "id": "E219",
+   "score": 0.54
+  },
+  {
+   "id": "E337",
+   "score": 0.52
+  },
+  {
+   "id": "E316",
+   "score": 0.48
+  }
+ ],
+ "tasks": [],
+ "target": "via on the 32 lay boards (Aleste, karabas-nano, Control_20Board, srambo_1 and 28 more): our own search keeps mean coverage .290 only with the designer's layers and via spots given; on dev-v2 we keep 171 of 1246 vias in rows against the designers' 394 of 1453, and 136 of 280 opens need a via that fits",
+ "history": [
+  {
+   "when": "2026-11-04T09:05:57",
+   "by": "lead",
+   "cycle": "20261104-090327-c1",
+   "what": "created"
+  }
+ ]
+}

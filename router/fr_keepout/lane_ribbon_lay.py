@@ -23,6 +23,7 @@ MIN_RUN = 2.0
 EXACT = __import__("os").environ.get("E338_EXACT", "") == "1"   # E338: grid only proposes cells; the exact check decides (no doubled clearance)
 SHORT = __import__("os").environ.get("E318_SHORT", "") == "1"   # E318: short groups are laid as direct pin-to-pin lanes
 MAX_POPS = 400000
+SEARCH_WHY = [""]   # E348: why the last search() returned None
 E340_ARM = __import__("os").environ.get("E340_ARM", "")   # E340: "" = as before | R = designer wires as proposals | F = designer within 3 mm of the pins
 E340_LOG = E340_ARM != "" or __import__("os").environ.get("E340_LOG", "") == "1"   # log every failed exact check: kind, pad overlap depth, distance to the pin rows
 STOPS = []
@@ -179,15 +180,16 @@ def search(obst, Wr, s, e, turn=0.5, free=None, lab=None, guide=None):
     if free is None:
         free = [~binary_dilation(obst, structure=line_elem(d, Wr)) for d in range(8)]
     H, W = obst.shape
+    SEARCH_WHY[0] = "ok"
     if not (0 <= s[0] < H and 0 <= s[1] < W and 0 <= e[0] < H and 0 <= e[1] < W):
-        return None
+        SEARCH_WHY[0] = "outside"; return None
     if not any(free[d][s] for d in range(8)) or not any(free[d][e] for d in range(8)):
-        return None
+        SEARCH_WHY[0] = "end_blocked"; return None
     if lab is not None:   # exact prune: a path needs start and goal in one connected piece of the cells any direction can use
         r = int(0.3 / G) + 1
         win = lab[max(e[0] - r, 0):e[0] + r + 1, max(e[1] - r, 0):e[1] + r + 1]
         if lab[s] == 0 or not (win == lab[s]).any():
-            return None
+            SEARCH_WHY[0] = "disconnected"; return None
     rg = 0.3 / G
     def hh(i, j):   # admissible A* bound: octile distance to the goal disc (step costs 1 / 1.414)
         a, b = abs(i - e[0]), abs(j - e[1])
@@ -199,7 +201,7 @@ def search(obst, Wr, s, e, turn=0.5, free=None, lab=None, guide=None):
         _f, c, cell, d0 = heapq.heappop(pq)
         pops += 1
         if pops > MAX_POPS:   # a search that floods the board without reaching the goal is a failure; stop it
-            return None
+            SEARCH_WHY[0] = "max_pops"; return None
         if dist.get((cell, d0), 1e18) < c:
             continue
         if math.hypot(cell[0] - e[0], cell[1] - e[1]) * G <= 0.3:
@@ -213,7 +215,7 @@ def search(obst, Wr, s, e, turn=0.5, free=None, lab=None, guide=None):
                 dist[((ni, nj), d)] = nc; prev[((ni, nj), d)] = (cell, d0)
                 heapq.heappush(pq, (nc + hh(ni, nj), nc, (ni, nj), d))
     if goal is None:
-        return None
+        SEARCH_WHY[0] = "exhausted"; return None
     path = []; k = goal
     while k in prev:
         path.append(k[0]); k = prev[k]

@@ -49,3 +49,4 @@ own-finisher@v1 e14 gain-unconfirmed
 joint-search-v8 e14 broken
 joint-search-v9 e14 inconclusive
 own-finisher-v2 e14 gain-opens-only
+fr-keepout-v57 e14 gain

@@ -96,6 +96,10 @@ def designer_path(segs, vias, P, Q, tol=0.3):
     return out, vs
 
 
+_LEGS = []
+LEGK = [0]
+
+
 def lay_group(C, DT, arm):
     G, w, clr, vd = C.G, C.w, C.clr, C.vd
     Ww = w + 2 * clr
@@ -161,6 +165,33 @@ def lay_group(C, DT, arm):
                         gm[i - i0, j - j0] = True
             gm = binary_dilation(gm, iterations=max(1, int(round(0.3 / G))))
         cand = C.search(ob, Ww, (ia[0] - i0, ia[1] - j0), (ib[0] - i0, ib[1] - j0), 0.5, fr, lab, gm)
+        if _os.environ.get("E348_LOG"):
+            import json as _j, sys as _s
+            _lr = _s.modules.get("router.fr_keepout.lane_ribbon_lay") or _s.modules.get("lane_ribbon_lay") or _s.modules.get("__main__")
+            _why = getattr(_lr, "SEARCH_WHY", [""])[0] if cand is None or not cand else "ok"
+            _rt = {}
+            import time as _t
+            _t0 = _t.time()
+            if not cand:   # E348: which blocker is the limit: retry with our earlier legs off / earlier groups' copper off / a 40 mm window / pads+edge only
+                def _try(use_mg, use_laid, rr, WW=Ww):
+                    r2 = int(rr / G)
+                    a0, a1 = max(min(ia[0], ib[0]) - r2, 0), min(max(ia[0], ib[0]) + r2 + 1, H)
+                    b0, b1 = max(min(ia[1], ib[1]) - r2, 0), min(max(ia[1], ib[1]) + r2 + 1, W)
+                    m_ = C.pad_mask(L, skip, clr) | C.edge
+                    if use_laid:
+                        m_ = m_ | C.laid_masks[L]
+                    if use_mg:
+                        m_ = m_ | Mg[L]
+                    o2 = m_[a0:a1, b0:b1].copy()
+                    for (ci, cj) in (ia, ib):
+                        o2[max(ci - a0 - 3, 0):max(ci - a0 + 4, 0), max(cj - b0 - 3, 0):max(cj - b0 + 4, 0)] = False
+                    f2 = [~binary_dilation(o2, structure=C.line_elem(d, WW)) for d in range(8)]
+                    l2 = label(np.any(f2, axis=0), structure=np.ones((3, 3), int))[0]
+                    return bool(C.search(o2, WW, (ia[0] - a0, ia[1] - b0), (ib[0] - a0, ib[1] - b0), 0.5, f2, l2, None))
+                _rt = dict(noMg=_try(False, True, 12.0), noLaid=_try(True, False, 12.0), big=_try(True, True, 40.0), bare=_try(False, False, 12.0), bare40=_try(False, False, 40.0), bareW=_try(False, False, 12.0, w), bareW_ml=_try(True, True, 12.0, w))
+            if _lr is not None and hasattr(_lr, "T0"):
+                _lr.T0 += _t.time() - _t0   # the diagnostic retries must not eat the run's 240 s clock
+            _LEGS.append(dict(net=CUR_NET[0], k=LEGK[0], a=a, b=b, L=int(L), mm=math.hypot(a[0]-b[0], a[1]-b[1]), ok=bool(cand), why=_why if not cand else "ok", rt=_rt))
         if not cand:
             return None
         pts = [(C.X0 + (c[1] + j0) * G, C.Y0 + (c[0] + i0) * G) for c in cand]
@@ -179,6 +210,7 @@ def lay_group(C, DT, arm):
     for k, (ne, fe, p, q) in enumerate(uw):
         net = p.GetNetname()
         CUR_NET[0] = net
+        LEGK[0] = k
         ent = DT.get(net, {})
         segs = [s for s in ent.get("seg", []) if s[4] in (C.F_Cu, C.B_Cu)]
         P = (C.tomm(p.GetPosition().x), C.tomm(p.GetPosition().y))
@@ -306,4 +338,10 @@ def lay_group(C, DT, arm):
             gp[L].append(pts); paint(L, pts)
         wires.append(wd)
         tot += sum(math.hypot(b[0] - a[0], b[1] - a[1]) for pts, _ in pieces for a, b in zip(pts, pts[1:]))
+    if _os.environ.get("E348_LOG"):
+        import json as _j
+        import sys as _s2
+        _fo = open(_os.path.join(_os.path.dirname(_os.path.abspath(_s2.argv[1])), "legs348.jsonl"), "a")
+        _pp = [[u[2].GetNetname(), [C.tomm(u[2].GetPosition().x), C.tomm(u[2].GetPosition().y)], [C.tomm(u[3].GetPosition().x), C.tomm(u[3].GetPosition().y)]] for u in uw]
+        _fo.write(_j.dumps(dict(kind="legs", legs=_LEGS, nfail=nfail, pins=_pp, laid_k=[w_["k"] for w_ in wires])) + "\n"); _fo.close(); _LEGS.clear()
     return dict(uw=uw, wires=wires, fol_mm=0.0, tot_mm=tot, kind="e340" + arm, allfails=fails, net_fail=nfail)

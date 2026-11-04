@@ -19,11 +19,13 @@
    "note": "check whether the Referee launcher passes version launch env"
   }
  ],
- "status": "running",
- "versions": [],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "status": "done",
+ "versions": [
+  "fr-keepout-v57"
+ ],
+ "verdict": "gain",
+ "result": "3 dev-v2 e14 runs: clean 46/46/46 (v40 46,46), shorts 0, T0/T1 0, no v40-clean board lost or gained; summed opens 154/101/106 vs v40 175/280; PSLab+120ch 29/16/23 (median 23 <=30) vs v40 53/52; free-path cause 41/8/11 vs 54/62",
+ "lesson": "v40's scored runs lacked the end-of-run free-path pass; with it opens drop to ~100-150 and PSLab+120ch to 16-29, clean unchanged at 46; v57 is the new control arm",
  "created": "2026-11-03T17:10:01",
  "by": "lead",
  "cycle": "20261103-170748-c1",
@@ -41,6 +43,117 @@
    "by": "lead",
    "cycle": "20261103-170748-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-04T09:36:32",
+   "by": "referee",
+   "cycle": "20261104-090327-c1",
+   "what": "verdict gain: 3 dev-v2 e14 runs: clean 46/46/46 (v40 46,46), shorts 0, T0/T1 0, no v40-clean board lost or gained; summed opens 154/101/106 vs v40 175/280; PSLab+120ch 29/16/23 (median 23 <=30) vs v40 53/52; free-path cause 41/8/11 vs 54/62"
   }
- ]
+ ],
+ "ended": "2026-11-04T09:36:32",
+ "diagnosis": {
+  "run": "fr-keepout@v57-e14-c3",
+  "suite": "dev-v2-rs2",
+  "totals": {
+   "free": 11,
+   "via": 39,
+   "wires": 44,
+   "walled": 12
+  },
+  "opens": 106,
+  "unclean": 10,
+  "boards": {
+   "pcbench__Aleste-520EX_aleste": {
+    "opens": 43,
+    "classes": {
+     "free": 7,
+     "via": 26,
+     "wires": 10,
+     "walled": 0
+    }
+   },
+   "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield": {
+    "opens": 9,
+    "classes": {
+     "free": 1,
+     "via": 0,
+     "wires": 0,
+     "walled": 8
+    }
+   },
+   "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator": {
+    "opens": 10,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 10,
+     "walled": 0
+    }
+   },
+   "pcbench__karabas-nano_karabas-nano-revB": {
+    "opens": 10,
+    "classes": {
+     "free": 0,
+     "via": 1,
+     "wires": 9,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_120-channel-test-board": {
+    "opens": 12,
+    "classes": {
+     "free": 2,
+     "via": 7,
+     "wires": 3,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_BalthazarKeyboard3-keycaps": {
+    "opens": 3,
+    "classes": {
+     "free": 1,
+     "via": 2,
+     "wires": 0,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_PSLab": {
+    "opens": 11,
+    "classes": {
+     "free": 0,
+     "via": 2,
+     "wires": 9,
+     "walled": 0
+    }
+   },
+   "pcbench__nunchuk_rf_hw_NunchukRF_V3": {
+    "opens": 2,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 2,
+     "walled": 0
+    }
+   },
+   "pcbench__ponchoeduciaaiot_ponchoeduciaaiot": {
+    "opens": 1,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 1,
+     "walled": 0
+    }
+   },
+   "pcbench__pwm-2420-lus_pwm-2420-lus": {
+    "opens": 5,
+    "classes": {
+     "free": 0,
+     "via": 1,
+     "wires": 0,
+     "walled": 4
+    }
+   }
+  }
+ }
 }
