@@ -1,6 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
-- [3-exp cap + 2 Referee-only exps left no slot when learn gate passed (E343 F-S .060); stopping a scoring exp drops its versions](plan_slot_squeeze_referee_only_exps.md) — 11-04
+- [3-exp cap + 2 Referee-only exps left no slot when learn gate passed (E343 F-S .060); stopping a scoring exp drops its versions; core gets a no-cap diagnose (E345)](plan_slot_squeeze_referee_only_exps.md) — 11-04
 - [exp new prints similar list after creating: tail hid it → duplicate E341; lab lessons cut at ~400 chars → builder handoff](plan_exp_new_output_tail_duplicate.md) — 11-04
 - [Equal new errors in model/random/no-spot arms (E339 pwm 2/2/2, karabas 40/40/40) → rip/put-back fails, not model; fix on small boards, gate Aleste](plan_control_arm_same_errors_procedure_fails.md) — 11-04
 - [Brief's WHERE IT FAILS lagged newest autopsy (v40 280 vs v57 101, wires now top); short exp similar missed E245/E249 → summary + full-text similar](plan_brief_autopsy_older_run_check_summary.md) — 11-04

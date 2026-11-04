@@ -31,11 +31,11 @@
    "note": "Search blocks cells within clearance of true pad polygon (E343_PADFIX): S .265>.275 (bar .315 missed; real pad stops 431), R .473, F .333, F-S .058; 0 new DRC clearance errors on 4 boards"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Pad check fixed, search not: true-shape check lifts designer replay R .387 to .473 and fan-out F .333 with 0 new KiCad clearance errors, but our search S only .265 to .275 (bar .315): its 431 remaining pad stops are real, 789 of 1082 within the pin rows, where the ribbon's lane starts sit too close to neighbour pads. F-S .058 reopens fan-out learning (D006).",
  "created": "2026-11-04T06:20:24",
  "by": "lead",
  "cycle": "20261104-061720-c1",
@@ -67,9 +67,16 @@
    "by": "lead",
    "cycle": "20261104-061720-c1",
    "what": "also carries out D006"
+  },
+  {
+   "when": "2026-11-04T06:43:46",
+   "by": "lead",
+   "cycle": "20261104-064213-c1",
+   "what": "stopped: Pad check fixed, search not: true-shape check lifts designer replay R .387 to .473 and fan-out F .333 with 0 new KiCad clearance errors, but our search S only .265 to .275 (bar .315): its 431 remaining pad stops are real, 789 of 1082 within the pin rows, where the ribbon's lane starts sit…"
   }
  ],
  "directives": [
   "D006"
- ]
+ ],
+ "ended": "2026-11-04T06:43:46"
 }

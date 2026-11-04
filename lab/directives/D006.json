@@ -5,7 +5,7 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "Train the neural model properly: think first about the data and how to train it, look at similar programs, and actually run the GPU training rather than stopping before it.",
- "plan": "The gate is met: with the pad check fixed, handing the bus-laying step the designer's own first 3 mm of each wire keeps 6 points more of their side-by-side length than our own search (34 boards, bar 5). The fan-out model (learns from designers' boards how each bus wire leaves its pin row, judged on boards it never saw against our plain search) opens as its own experiment next cycle, in the slot the pad-check experiment frees after this step; its first step builds the data and starts the GPU training. This cycle the builder makes our own search obey the same pad check, which also re-measures the model's headroom against the better search.",
+ "plan": "Experiment E344 learns, from at least 200 designers' boards, how each bus wire leaves its pin row (a small picture of the pads around each pin, the designer's path as the answer) and is judged on 34 boards it never saw against our own search and a simple rule. This cycle the builder builds the data, writes a short note on its format and the training method, and tests the trainer; the next step starts the GPU training.",
  "question": "",
  "experiments": [
   "E076",
@@ -83,7 +83,8 @@
   "E338",
   "E339",
   "E342",
-  "E343"
+  "E343",
+  "E344"
  ],
  "result": "",
  "owner_note": "",
@@ -861,6 +862,18 @@
    "by": "lead",
    "cycle": "20261104-063329-c1",
    "what": "read: The gate is met: with the pad check fixed, handing the bus-laying step the designer's own first 3 mm of each wire keeps 6 points more of their side-by-side length than our own search (34 boards, bar 5). The fan-out model (learns from designers' boards how each bus wire leaves its pin row, jud…"
+  },
+  {
+   "when": "2026-11-04T06:44:07",
+   "by": "lead",
+   "cycle": "20261104-064213-c1",
+   "what": "experiment E344: Learned fan-out for the bus lay, now that the pad check passes the designer's copper: predict each bus wire's path out of its pin row"
+  },
+  {
+   "when": "2026-11-04T06:44:16",
+   "by": "lead",
+   "cycle": "20261104-064213-c1",
+   "what": "read: Experiment E344 learns, from at least 200 designers' boards, how each bus wire leaves its pin row (a small picture of the pads around each pin, the designer's path as the answer) and is judged on 34 boards it never saw against our own search and a simple rule. This cycle the builder builds th…"
   }
  ]
 }
