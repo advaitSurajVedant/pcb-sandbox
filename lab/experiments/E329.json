@@ -23,6 +23,12 @@
    "cycle": "20261103-230907-c1",
    "by": "builder",
    "note": "launcher moved to router/, checked"
+  },
+  {
+   "when": "2026-11-03T23:27:15",
+   "cycle": "20261103-232243-c1",
+   "by": "builder",
+   "note": "launched combined job e331-20261103-232709 (arm U 3h + via grid); alive"
   }
  ],
  "status": "running",

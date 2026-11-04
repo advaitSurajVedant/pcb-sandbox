@@ -17,6 +17,12 @@
    "cycle": "20261103-231350-c1",
    "by": "builder",
    "note": "wrote router/e331_job.py (E329 arm U + via-cost grid + pick-at-full); 120 s check at cost 25 shows via_costs=25 reaching Freerouting"
+  },
+  {
+   "when": "2026-11-03T23:27:15",
+   "cycle": "20261103-232243-c1",
+   "by": "builder",
+   "note": "job e331-20261103-232709 running: grid 16 runs, E329 arm U alive"
   }
  ],
  "status": "running",
