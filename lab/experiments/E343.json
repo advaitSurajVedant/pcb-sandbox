@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E087, E116, E193 and E338 found our grid or rules reject the designer's paths but each stopped at a count or a looser grid; none checked the lay's proposals in true geometry against KiCad's own rule, and E340 now places 62% of the rejections within 3 mm of a pin row and under one grid cell deep.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-04T06:22:37",
+   "cycle": "20261104-061720-c1",
+   "by": "builder",
+   "note": "Tag R pad stops by cause, fix pad check behind E343_PADFIX, re-run S/R/F lay, DRC check"
+  },
+  {
+   "when": "2026-11-04T06:31:59",
+   "cycle": "20261104-061720-c1",
+   "by": "builder",
+   "note": "Pad check in true shape (E343_PADFIX=1): mean lay-alone coverage S .265>.280, R .387>.473, F .304>.339; F-S .060 (was .039); 0 new DRC clearance errors (Aleste, karabas-nano, Control_20Board, srambo_1); bars R>=.50 and S>=.315 missed"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

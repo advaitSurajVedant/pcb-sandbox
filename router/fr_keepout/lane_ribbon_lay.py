@@ -43,6 +43,49 @@ def _stop(kind, pts=None, box=None):
             if GRP[0] is not None and len(GRP[0]):
                 d["dist"] = float(np.hypot(GRP[0][:, 0] - q[kk, 0], GRP[0][:, 1] - q[kk, 1]).min())
     STOPS.append(d)
+E343 = __import__("os").environ.get("E343_PADFIX", "") == "1"   # E343: pad check against the true pad polygon (unset = bounding box as before)
+CAUSES = []
+WMIN = [0.15]
+_PP = {}
+
+
+def _padpoly(pd, layer):
+    """outlines of the pad's true shape on the layer as arrays of (x, y) mm."""
+    k = (id(pd), layer)
+    if k not in _PP:
+        ps = pcbnew.SHAPE_POLY_SET()
+        pd.TransformShapeToPolygon(ps, layer, 0, 5000, pcbnew.ERROR_OUTSIDE)
+        _PP[k] = [np.array([(ps.Outline(i).CPoint(j).x / 1e6, ps.Outline(i).CPoint(j).y / 1e6) for j in range(ps.Outline(i).PointCount())])
+                  for i in range(ps.OutlineCount())]
+    return _PP[k]
+
+
+def _poly_dist(outs, pts):
+    """smallest distance from the points to the filled outlines (0 inside)."""
+    best = np.full(len(pts), 1e9)
+    for O in outs:
+        A, B = O, np.roll(O, -1, axis=0)
+        AB = B - A
+        L2 = np.maximum((AB ** 2).sum(1), 1e-18)
+        t = np.clip(((pts[:, None, :] - A[None]) * AB[None]).sum(2) / L2[None], 0, 1)
+        dv = pts[:, None, :] - (A[None] + t[..., None] * AB[None])
+        d = np.hypot(dv[..., 0], dv[..., 1]).min(1)
+        x, y = pts[:, 0:1], pts[:, 1:2]
+        dy = np.where(B[None, :, 1] == A[None, :, 1], 1e-18, B[None, :, 1] - A[None, :, 1])
+        cr = ((A[None, :, 1] > y) != (B[None, :, 1] > y)) & (x < (B[None, :, 0] - A[None, :, 0]) * (y - A[None, :, 1]) / dy + A[None, :, 0])
+        d = np.where(cr.sum(1) % 2 == 1, 0.0, d)
+        best = np.minimum(best, d)
+    return best
+
+
+def _cause(pd, layer, pts, w, clr, wmin):
+    """why the bbox test stopped: shape (true polygon clears it), width (clears at the board's min width), real."""
+    d = float(_poly_dist(_padpoly(pd, layer), pts).min())
+    if d >= w / 2 + clr + 0.001:
+        return "shape"
+    if d >= wmin / 2 + clr + 0.001:
+        return "width"
+    return "real"
 DBG = []
 CUR_OWN = []   # E318: net codes of the polys being validated (per lane), [] = old behaviour
 MAX_START_SHIFT = 3.0
@@ -326,6 +369,7 @@ def main():
     groups = groups_of(bundles)
     ns = board.GetDesignSettings().m_NetSettings
     allpads = list(board.GetPads())
+    WMIN[0] = max(tomm(board.GetDesignSettings().m_TrackMinWidth), 0.05)
     xs, ys = [], []
     for g in board.GetDrawings():
         if g.GetLayer() == pcbnew.Edge_Cuts:
@@ -396,6 +440,13 @@ def main():
                     if pd.GetNetCode() == CUR_OWN[k_]:
                         continue
                     if ((Sk[:, 0] > l_) & (Sk[:, 0] < r_) & (Sk[:, 1] > t_) & (Sk[:, 1] < b2)).any():
+                        if E343 or E340_LOG:
+                            q_ = Sk[(Sk[:, 0] > l_) & (Sk[:, 0] < r_) & (Sk[:, 1] > t_) & (Sk[:, 1] < b2)]
+                            c_ = _cause(pd, layer, q_, w, clr, WMIN[0])
+                            if E343 and c_ == "shape":
+                                continue
+                            if E340_LOG and not DIRECT[0]:
+                                CAUSES.append(c_)
                         DBG.append('pad2 ' + pd.GetParentFootprint().GetReference() + pd.GetNumber()); _stop('pad', Sk, (l_, r_, t_, b2)); return False
             return True
         for pd in allpads:
@@ -404,6 +455,13 @@ def main():
             bb = pd.GetBoundingBox()
             l_, r_, t_, b2 = tomm(bb.GetLeft()) - m_, tomm(bb.GetRight()) + m_, tomm(bb.GetTop()) - m_, tomm(bb.GetBottom()) + m_
             if ((allp[:, 0] > l_) & (allp[:, 0] < r_) & (allp[:, 1] > t_) & (allp[:, 1] < b2)).any():
+                if E343 or E340_LOG:
+                    q_ = allp[(allp[:, 0] > l_) & (allp[:, 0] < r_) & (allp[:, 1] > t_) & (allp[:, 1] < b2)]
+                    c_ = _cause(pd, layer, q_, w, clr, WMIN[0])
+                    if E343 and c_ == "shape":
+                        continue
+                    if E340_LOG and not DIRECT[0]:
+                        CAUSES.append(c_)
                 DBG.append('pad ' + pd.GetParentFootprint().GetReference() + pd.GetNumber()); _stop('pad', allp, (l_, r_, t_, b2)); return False
         return True
     def edge_ok(pl):
@@ -835,7 +893,7 @@ def main():
     e340 = None
     if E340_LOG:
         pads_ = [x for x in STOPS if x["kind"] == "pad"]
-        e340 = dict(stops=len(STOPS), by_kind=dict(_c.Counter(x["kind"] for x in STOPS)), pad=len(pads_),
+        e340 = dict(causes=dict(_c.Counter(CAUSES)), stops=len(STOPS), by_kind=dict(_c.Counter(x["kind"] for x in STOPS)), pad=len(pads_),
                     pad_near=sum(1 for x in pads_ if x.get("dist", 1e9) <= 3.0), pad_shallow=sum(1 for x in pads_ if x.get("depth", 1e9) < G),
                     pad_both=sum(1 for x in pads_ if x.get("dist", 1e9) <= 3.0 and x.get("depth", 1e9) < G))
     print(json.dumps(dict(e340=e340, dbg_counts=dict(cnt_), rows=ROWS_INFO, dbg=DBG[:60], groups=groups_out, lanes=lanes_out, wires=len(lanes_out), laid=sum(1 for r in groups_out if r.get("laid")),
