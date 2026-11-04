@@ -1,0 +1,1 @@
+{"id": "fr-keepout-v57", "release": "e14", "suite": "dev-v2-rs2", "runs": ["fr-keepout@v57-e14-c1","fr-keepout@v57-e14-c2","fr-keepout@v57-e14-c3"], "parent": "fr-keepout-v40", "verdict": "gain", "clean": "46,46,46 vs v40 46,46", "boards_lost": 0, "boards_gained": 0, "t0_t1": 0, "opens": "154,101,106 vs v40 175,280", "pslab_120ch": "29,16,23 vs v40 53,52", "experiment": "E327"}
