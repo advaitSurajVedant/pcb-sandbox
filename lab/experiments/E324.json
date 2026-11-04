@@ -17,6 +17,12 @@
    "cycle": "20261103-154844-c1",
    "by": "builder",
    "note": "s1: job written, launch blocked by uncommitted code"
+  },
+  {
+   "when": "2026-11-03T17:12:25",
+   "cycle": "20261103-170748-c1",
+   "by": "builder",
+   "note": "s2: read. Gap = PCB_E190 end-of-run pass (A ran it: 10-11 open; B did not: 19-31, equal to the count before the pass). WITH_RULES inert in router. B spread 12 on PSLab ~ E191 noise."
   }
  ],
  "status": "running",

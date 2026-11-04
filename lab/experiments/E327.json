@@ -1,0 +1,39 @@
+{
+ "id": "E327",
+ "title": "Score Router v40 with its end-of-run free-path pass on (v57) three times: the scored v40 runs never ran it",
+ "directive": "D011",
+ "line": "fr-keepout",
+ "lever": "finish",
+ "hypothesis": "Router v40's scored runs ran without the end-of-run pass (PCB_E190 unset), which is why PSLab and 120-channel leave 19-31 open there and 10-11 with it; v57 (v40 plus that pass, with the width fix) keeps all 46 clean boards and leaves clearly fewer opens over 3 runs, so it should be the champion every experiment is judged against.",
+ "change": "No new router code. Builder: from E324's read, confirm the setting that makes arm A differ (PCB_E190 alone, or also PCB_WITH_RULES) and that v57's registered launch carries it; if v57 lacks PCB_WITH_RULES and the read says it matters, register v58 = v57 plus PCB_WITH_RULES=1 with its map. Referee: score that version 3 times on dev-v2 under e14 (2 more if v57's e14 run counts).",
+ "check": "Gain if in each of 3 dev-v2 e14 runs: clean >= 46, shorts 0, T0/T1 0, and the summed open connections of all boards below v40's lower run (175); and PSLab plus 120-channel together <= 30 open in the median run. Then it is the new line best and the control arm of every later run. Fail if any run loses a v40-clean board (name it and its errors).",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E208 judged v57 on one run against a free-path bar (<=35) it missed by 5 and stopped, never asking whether it is a better champion; E324 now shows the scored v40 runs lacked the pass and that it cuts PSLab/120ch opens from 19-31 to 10-11 with a small spread. This is a 3-run champion check on total opens and clean count, not the pass's bar.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-03T17:10:01",
+ "by": "lead",
+ "cycle": "20261103-170748-c1",
+ "similar": [
+  {
+   "id": "E208",
+   "score": 0.38
+  }
+ ],
+ "tasks": [],
+ "target": "free and via on PSLab, 120-channel (and all 10 unclean dev-v2 boards): scored v40-e14 left 27/25 open (free 6/6, via 14/16), 280 on 10 boards; E324 (informational): same code with PCB_E190=1 PCB_WITH_RULES=1 left 10,10 on PSLab and 10,11 on 120ch; the scored launch (no E190) left 31,19 and 23,29; v57 (v40 + E190 pass) one run e14: 46/56 clean = v40, T2 .9952 vs .9938/.9928, opens 118 vs 175/280",
+ "history": [
+  {
+   "when": "2026-11-03T17:10:01",
+   "by": "lead",
+   "cycle": "20261103-170748-c1",
+   "what": "created"
+  }
+ ]
+}
