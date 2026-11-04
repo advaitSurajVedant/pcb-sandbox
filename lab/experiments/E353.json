@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E349/E351 tested per-wire layers in the per-wire lay (+.015/+.019); this tests one layer change for the whole bundle, as a row, in the ribbon lay, which the per-wire lay cannot do (SNF lays 6 vias).",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-04T11:45:55",
+   "cycle": "20261104-114243-c1",
+   "by": "builder",
+   "note": "oracle: ribbon lay with designer via rows vs plain rule"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

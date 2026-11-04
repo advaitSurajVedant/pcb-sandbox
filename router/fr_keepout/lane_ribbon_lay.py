@@ -296,7 +296,7 @@ ROWS_INFO = []
 E318 = SHORT   # ramped rows: 45-degree ramps, smaller margins
 
 
-def row_split(polys, P_, n, pe, w, clr, vd, allpads, skip, valid_fn, lay, other, accepted):
+def row_split(polys, P_, n, pe, w, clr, vd, allpads, skip, valid_fn, lay, other, accepted, target=None):
     """one via row for a laid group: widen the lane pitch to pr around the row, stagger the vias along the track, lanes go on
     `other` after their via. -> (first_parts, second_parts, vias, info) or (None, None, None, why)."""
     R = vd / 2 + w / 2 + clr
@@ -331,8 +331,9 @@ def row_split(polys, P_, n, pe, w, clr, vd, allpads, skip, valid_fn, lay, other,
         hi_p = min(hi, tot[-1] - 1.5 - tot[s] - h)
         if lo_p > hi_p:
             continue
-        uc = min(max((us + ue) / 2, lo_p), hi_p)
-        score = abs(tot[s] + uc - tot[-1] / 2)
+        tg = tot[-1] / 2 if target is None else target * tot[-1]   # E353: target = designer's via row position (fraction of the path)
+        uc = min(max((us + ue) / 2 if target is None else tg - tot[s], lo_p), hi_p)
+        score = abs(tot[s] + uc - tg)
         if best is None or score < best[0]:
             best = (score, s, d0, n0, shift, ramp, h, uc, lat, A0)
     if best is None:
@@ -429,21 +430,25 @@ def main():
         """E350: per pad on the layer: (net, first coarse row, first coarse col, 4 blocked maps by orientation). A ribbon centreline cell
         is blocked when the segment of half length hs through it (perpendicular to DIRS[o]) comes within m of the pad's true polygon
         (the test valid() makes); evaluated on a grid of G/5."""
-        key = (layer, round(hs, 3), round(m, 3), wbox)
-        if key in _PB:
-            return _PB[key]
+        key = (layer, round(hs, 3), round(m, 3))   # E353: per-pad cache across windows (the pad map was rebuilt for every bundle window)
+        cache = _PB.setdefault(key, {})
         f_ = G / 5.0
         R = hs + m
         out = []
-        for p in allpads:
+        for pi, p in enumerate(allpads):
             if not p.IsOnLayer(layer):
                 continue
             bb = p.GetBoundingBox()
             if wbox is not None and (tomm(bb.GetRight()) + R < wbox[0] or tomm(bb.GetLeft()) - R > wbox[1] or tomm(bb.GetBottom()) + R < wbox[2] or tomm(bb.GetTop()) - R > wbox[3]):
                 continue
+            if pi in cache:
+                if cache[pi] is not None:
+                    out.append(cache[pi])
+                continue
             fx0 = max(int(math.floor((tomm(bb.GetLeft()) - R - X0) / f_)), 0); fx1 = min(int(math.ceil((tomm(bb.GetRight()) + R - X0) / f_)), (W - 1) * 5)
             fy0 = max(int(math.floor((tomm(bb.GetTop()) - R - Y0) / f_)), 0); fy1 = min(int(math.ceil((tomm(bb.GetBottom()) + R - Y0) / f_)), (H - 1) * 5)
             if fx1 < fx0 or fy1 < fy0:
+                cache[pi] = None
                 continue
             ii, jj = np.meshgrid(np.arange(fy0, fy1 + 1), np.arange(fx0, fx1 + 1), indexing="ij")
             pts = np.stack([X0 + jj.ravel() * f_, Y0 + ii.ravel() * f_], 1)
@@ -464,8 +469,8 @@ def main():
                             ft[K + int(round(t * py / f_)), K + int(round(t * px / f_))] = True
                         _FOOT[fk] = ft
                     bls.append(binary_dilation(Dm, structure=_FOOT[fk])[oy::5, ox::5])
-            out.append((p.GetNetCode(), (fy0 + oy) // 5, (fx0 + ox) // 5, bls))
-        _PB[key] = out
+            cache[pi] = (p.GetNetCode(), (fy0 + oy) // 5, (fx0 + ox) // 5, bls)
+            out.append(cache[pi])
         return out
 
     def pad_free(layer, skip, hs, m, win=None):
