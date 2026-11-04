@@ -37,11 +37,11 @@
    "note": "Step 3 of 3 (read): script scripts/e328_read.py, table runs/builder/e328/s2.md. 25% run agrees with full runs on 4 of 5 boards (karabas misranked); Aleste T/C 25% pending."
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "A quarter-time run is a usable reward only where two routers differ by more than about 4 opens. It ranked the pair as the full runs do on 5 of 6 boards (Aleste 25%: T 682 vs C 358 open, full 125 vs 46; PSLab 77 vs 68, full 27 vs 17; 120-channel 66 vs 54, full 25 vs 12; P8000 24 vs 21; ExG); it misranked karabas-nano (full 10 vs 22, 25% 73 vs 70). Its repeat spread (2 runs) was below the gap on PS…",
  "created": "2026-11-03T17:15:43",
  "by": "lead",
  "cycle": "20261103-171339-c1",
@@ -79,6 +79,13 @@
    "by": "lead",
    "cycle": "20261103-230224-c1",
    "what": "budget +1: the 22:31 relaunch of the Aleste arms was logged as a step by mistake, so the read (the real last step) is step 4; no further steps"
+  },
+  {
+   "when": "2026-11-03T23:16:12",
+   "by": "lead",
+   "cycle": "20261103-231350-c1",
+   "what": "stopped: A quarter-time run is a usable reward only where two routers differ by more than about 4 opens. It ranked the pair as the full runs do on 5 of 6 boards (Aleste 25%: T 682 vs C 358 open, full 125 vs 46; PSLab 77 vs 68, full 27 vs 17; 120-channel 66 vs 54, full 25 vs 12; P8000 24 vs 21; ExG)…"
   }
- ]
+ ],
+ "ended": "2026-11-03T23:16:12"
 }
