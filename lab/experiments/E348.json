@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-04T09:07:49",
+   "cycle": "20261104-090327-c1",
+   "by": "builder",
+   "note": "add per-leg loss log to SP search, rerun, classify losses"
+  },
+  {
+   "when": "2026-11-04T09:34:43",
+   "cycle": "20261104-090327-c1",
+   "by": "builder",
+   "note": "SP loss traced: walled 6870mm, own earlier legs 6146, valid 5286 of 17259 gap; see runs/builder/e348/step1.txt"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

@@ -205,7 +205,7 @@ def board(n, dbg=None):
             f_net["pair_laid_mm"] += 0.0
     # side-by-side
     des_all = kept = 0.0
-    sa = collections.Counter(); sf = collections.Counter(); sb_other = collections.Counter()
+    sa = collections.Counter(); sf = collections.Counter(); sb_other = collections.Counter(); sa_net = collections.defaultdict(float)
     for bd in bundles:
         nets = bd["nets"]
         pp = min(bd["pitch_a"], bd["pitch_b"])
@@ -228,7 +228,7 @@ def board(n, dbg=None):
             df *= loss / sdef
             if n1 not in planned or n2 not in planned:
                 x = n1 if n1 not in planned else n2
-                sa[step.get(x, "no_copper")] += df
+                sa[step.get(x, "no_copper")] += df; sa_net[x + "|" + step.get(x, "no_copper")] += df
             elif npads[n1] > 2 or npads[n2] > 2:
                 m_ = n1 if npads[n1] > 2 else n2
                 o_ = n2 if m_ == n1 else n1
@@ -259,7 +259,7 @@ def board(n, dbg=None):
             else:
                 sb_other["not_f_not_a"] += df
     return dict(des=des_all, kept=kept, D=D, O=O, over=over, nt=dict(nt), a_steps=dict(a_steps), f_net=f_net,
-                sa=dict(sa), sf=dict(sf), sb_other=dict(sb_other), n_nod=len(nod))
+                sa=dict(sa), sa_net=dict(sa_net), sf=dict(sf), sb_other=dict(sb_other), n_nod=len(nod))
 
 
 def main():
