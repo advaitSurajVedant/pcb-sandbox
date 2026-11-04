@@ -1,0 +1,47 @@
+{
+ "id": "E325",
+ "title": "Do Aleste's fixed trunk wires come back whole after Freerouting, without doubles?",
+ "directive": "D014",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The T arm's put-back adds all 1968 kept segments after the session import with no check for doubles; if Freerouting's session file already carries the fixed wires, or legalize then removes trunk copper (it is not locked), the 3-hour run ends with doubled or missing trunks and its read is void.",
+ "change": "None to the router. Offline: a short Freerouting run (pass limit 1 to 2, under 15 min) on the kept DSN from E322 s3, import its session file into the board as the router does, run trunk_fix merge, then legalize as the router does; count trunk segments present once, twice and missing at each stage.",
+ "check": "Pass: after merge every one of the 1968 segments is on the board exactly once (no doubles, none missing) and legalize removes 0 of them. Fail: name which stage doubles or drops them and how many; the builder then says whether T's run must be redone or its output can be fixed offline.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E322 s3 checked the export (DSN has 1968 fixed wires, Freerouting parses it) but not the return path: session import, merge, legalize. No past experiment checked fixed copper through that return path on Aleste.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-03T16:02:19",
+ "by": "lead",
+ "cycle": "20261103-160032-c1",
+ "similar": [
+  {
+   "id": "E217",
+   "score": 0.37
+  },
+  {
+   "id": "E150",
+   "score": 0.32
+  },
+  {
+   "id": "E112",
+   "score": 0.31
+  }
+ ],
+ "tasks": [],
+ "target": "via on Aleste: 170 open (via 100, wires 33, free 37); E322's T arm (1968 fixed trunk segments, 59 nets) routes 9912 s and its put-back step (merge after the session import, before legalize) was never run on a real session file",
+ "history": [
+  {
+   "when": "2026-11-03T16:02:19",
+   "by": "lead",
+   "cycle": "20261103-160032-c1",
+   "what": "created"
+  }
+ ]
+}
