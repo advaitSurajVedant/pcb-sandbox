@@ -29,6 +29,12 @@
    "cycle": "20261104-133240-c1",
    "by": "builder",
    "note": "arm SW: search margin 0 + 0.125 grid retry; test on 233 legs then full 34-board lay"
+  },
+  {
+   "when": "2026-11-04T15:06:39",
+   "cycle": "20261104-150238-c1",
+   "by": "builder",
+   "note": "SL: windowed 0.125 mm retry of walled legs"
   }
  ],
  "status": "running",

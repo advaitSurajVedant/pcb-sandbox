@@ -31,11 +31,11 @@
    "note": "step 2: corridor +-10mm oracle .88; R1 .17 lay .18; MLP held-out .23/.23 (+.06 over rule); NO-GO"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The ranker's inputs are the part that fails, not the candidate set: with corridor sites up to 6 mm aside the best site is within 3 mm of the designer's row 79% of the time (88% at 10 mm), but plain room rules find it 12-17% and the best model (small MLP) 23% on held-out boards (train 33-38%, overfits), +.06 over the rule vs the +.10 bar. Where a designer puts a bus via row depends on routing cont…",
  "created": "2026-11-04T13:12:40",
  "by": "lead",
  "cycle": "20261104-131129-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261104-131129-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-04T15:04:41",
+   "by": "lead",
+   "cycle": "20261104-150238-c1",
+   "what": "stopped: The ranker's inputs are the part that fails, not the candidate set: with corridor sites up to 6 mm aside the best site is within 3 mm of the designer's row 79% of the time (88% at 10 mm), but plain room rules find it 12-17% and the best model (small MLP) 23% on held-out boards (train 33-38…"
   }
- ]
+ ],
+ "ended": "2026-11-04T15:04:41"
 }
