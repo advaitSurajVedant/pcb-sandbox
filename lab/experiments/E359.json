@@ -17,6 +17,12 @@
    "cycle": "20261104-152400-c1",
    "by": "builder",
    "note": "add lay clock env, stage seconds, e359_lay/job"
+  },
+  {
+   "when": "2026-11-04T15:37:29",
+   "cycle": "20261104-153556-c1",
+   "by": "builder",
+   "note": "write lay gate reader e359_read.py"
   }
  ],
  "status": "running",
