@@ -1,0 +1,13 @@
+{
+"//RD": "F.Cu",
+"//RST2": "B.Cu",
+"//TE": "B.Cu",
+"//WR": "F.Cu",
+"/PC6": "F.Cu",
+"/PC7": "F.Cu",
+"Net-(1C1-Pad1)": "B.Cu",
+"Net-(1C6-Pad2)": "B.Cu",
+"Net-(2C6-Pad2)": "B.Cu",
+"Net-(D1-Pad15)": "F.Cu",
+"Net-(D4-Pad8)": "F.Cu"
+}
