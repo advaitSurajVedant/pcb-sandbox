@@ -1,0 +1,47 @@
+{
+ "id": "E330",
+ "title": "Are the wires that block P8000's and karabas-nano's open connections detours, or straight wires in a full corridor?",
+ "directive": "",
+ "line": "fr-keepout",
+ "lever": "diagnose",
+ "hypothesis": "Most nets whose wires block these 33 opens run at least 1.3x the length of the designer's same net (detours that fill the corridor), so the next fix is to shorten blockers, not to reorder or rip up (E286, E115, E132 failed there).",
+ "change": "No router change. Offline script over the stored v57-e14-c1 routed boards and their autopsy files: for each wires open, each blocking net's copper length against the designer's same net, its layer in the open's corridor against the designer's, and whether the designer routes the blocked net through the same corridor on the same layer.",
+ "check": "Per board: share of blocking nets at >= 1.3x the designer's length; share at <= 1.1x. Decides: >= 50% detours -> next experiment shortens blockers; most <= 1.1x and the designer passes the blocked net on the other layer -> via plan (layers lever); else the corridor is full on both boards -> stop attacking wires there.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E286 tested order, E115 rip-up reach, E132 the re-lay engine, E207 the designer's via spots, E141 predicted blockers; none measured whether the blockers themselves are longer than the designer's, which is what decides between shortening, layer change, or giving up.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-03T22:50:23",
+ "by": "lead",
+ "cycle": "20261103-224741-c1",
+ "similar": [
+  {
+   "id": "E115",
+   "score": 0.43
+  },
+  {
+   "id": "E207",
+   "score": 0.41
+  },
+  {
+   "id": "E098",
+   "score": 0.33
+  }
+ ],
+ "tasks": [],
+ "target": "wires on P8000, karabas-nano: Router v40 with the end pass on (v57-e14-c1) leaves 14 of 16 and 19 of 22 opens blocked by other nets' wires (33 of 58 wires opens on dev-v2); vias ours 59 vs designer 27 (P8000), 360 vs 555 (karabas)",
+ "history": [
+  {
+   "when": "2026-11-03T22:50:23",
+   "by": "lead",
+   "cycle": "20261103-224741-c1",
+   "what": "created"
+  }
+ ]
+}
