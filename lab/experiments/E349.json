@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E215, E219 and E145 tested designer layers or via rows on the old trunk and lane lays, which capped coverage near .25 whatever the choice; this is the first test on the full bus plan with our own search, measured by coverage, and it decides whether the core needs a layer model at all.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-04T09:41:54",
+   "cycle": "20261104-093717-c1",
+   "by": "builder",
+   "note": "add SN and RN plain-layer arms, run, gate"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
