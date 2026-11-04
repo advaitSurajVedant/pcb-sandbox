@@ -81,7 +81,8 @@
   "E336",
   "E337",
   "E338",
-  "E339"
+  "E339",
+  "E342"
  ],
  "result": "",
  "owner_note": "",
@@ -841,6 +842,12 @@
    "by": "lead",
    "cycle": "20261104-045214-c1",
    "what": "read: Laying each bus wire by wire did not help, and neither did fixing our search grid: the grid did wrongly block 13% of the designers' bus wiring (it counted pad clearance twice), but with that fixed the lay kept 0.28 of the designer's side-by-side length against 0.25 (bar 0.35); what stops it i…"
+  },
+  {
+   "when": "2026-11-04T06:06:39",
+   "by": "lead",
+   "cycle": "20261104-060345-c1",
+   "what": "experiment E342: Learned fan-out for the bus lay: predict from designers' boards the path each bus wire takes out of its pin row"
   }
  ]
 }

@@ -25,11 +25,11 @@
    "note": "Step 1 done (informational): window-unlock finisher on 6 small boards, 18 runs. Closed via-cause opens / kept: M 2/0, R 1/0, N 1/0. Every try rejected (new errors, dangling copper). Aleste not launched; launch line: tools/gpu-run e339-aleste uv run python scripts/e339_run.py aleste M 2.0 400. Table…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The window rip-and-put-back is what fails, not the via spot: on 6 small boards x 3 arms (model spot, random spot, no spot; 2 mm window, 5-45 nets unlocked per open) the arms closed 2, 1 and 1 of 10 via opens and kept 0. Every run left more opens than it started with (120-channel 5 -> 15-17, Balthazar 5 -> 17-23, karabas-nano 10 -> 53-59 with 45 nets unlocked) and new errors were equal across arms…",
  "created": "2026-11-04T04:56:03",
  "by": "lead",
  "cycle": "20261104-045214-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261104-045214-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-04T06:05:56",
+   "by": "lead",
+   "cycle": "20261104-060345-c1",
+   "what": "stopped: The window rip-and-put-back is what fails, not the via spot: on 6 small boards x 3 arms (model spot, random spot, no spot; 2 mm window, 5-45 nets unlocked per open) the arms closed 2, 1 and 1 of 10 via opens and kept 0. Every run left more opens than it started with (120-channel 5 -> 15-17…"
   }
- ]
+ ],
+ "ended": "2026-11-04T06:05:56"
 }

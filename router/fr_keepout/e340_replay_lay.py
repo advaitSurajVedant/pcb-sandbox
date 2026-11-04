@@ -1,0 +1,229 @@
+"""E340 (E340_ARM=R|F): lay a group's wires where each wire's proposed path is the designer's own wire for its net.
+R: the whole designer path. F: the designer path only within FAN mm of each end pad; our grid search for the middle.
+Every proposal goes through the lay's exact checks (C.valid: pads of other nets, wires already laid) in the lay's order; a wire
+that fails any check is dropped and the failure is logged by C.valid (kind, depth, distance to the pin rows). No pcbnew calls.
+Returns the dict wire_lay.lay_group returns, so lane_ribbon_lay's writer is reused."""
+import heapq, math
+import numpy as np
+from scipy.ndimage import binary_dilation, label
+
+FAN = 3.0
+
+
+def _graph(segs, vias):
+    nodes = {}
+    def nid(x, y, L):
+        k = (round(x / 0.02), round(y / 0.02), L)
+        if k not in nodes:
+            nodes[k] = len(nodes)
+        return nodes[k]
+    pos = {}
+    edges = {}
+    def add(a, b, w, tag):
+        edges.setdefault(a, []).append((b, w, tag)); edges.setdefault(b, []).append((a, w, tag))
+    for (x1, y1, x2, y2, L) in segs:
+        a, b = nid(x1, y1, L), nid(x2, y2, L)
+        pos[a] = (x1, y1, L); pos[b] = (x2, y2, L)
+        if a != b:
+            add(a, b, math.hypot(x2 - x1, y2 - y1), None)
+    # vias join the two layers at the same spot (snap within 0.1 mm)
+    for (vx, vy) in vias:
+        by = {}
+        for n_, (x, y, L) in pos.items():
+            if math.hypot(x - vx, y - vy) < 0.1:
+                by.setdefault(L, []).append(n_)
+        Ls = list(by)
+        for i in range(len(Ls)):
+            for j in range(i + 1, len(Ls)):
+                for a in by[Ls[i]]:
+                    for b in by[Ls[j]]:
+                        add(a, b, 0.5, (vx, vy))
+    return pos, edges
+
+
+def designer_path(segs, vias, P, Q, tol=0.3):
+    """-> list of pieces [(pts, layer)] and via spots, or None. Shortest copper path between pad centres P and Q."""
+    pos, edges = _graph(segs, vias)
+    def near(pt):
+        return [n_ for n_, (x, y, L) in pos.items() if math.hypot(x - pt[0], y - pt[1]) < tol]
+    S, E = near(P), set(near(Q))
+    if not S or not E:
+        return None
+    dist = {s: 0.0 for s in S}
+    prev = {}
+    pq = [(0.0, s) for s in S]
+    heapq.heapify(pq)
+    goal = None
+    while pq:
+        d, u = heapq.heappop(pq)
+        if d > dist.get(u, 1e18):
+            continue
+        if u in E:
+            goal = u; break
+        for (v, w, tag) in edges.get(u, []):
+            if d + w < dist.get(v, 1e18):
+                dist[v] = d + w; prev[v] = (u, tag); heapq.heappush(pq, (d + w, v))
+    if goal is None:
+        return None
+    chain = [goal]
+    tags = []
+    while chain[-1] in prev:
+        u, tag = prev[chain[-1]]
+        chain.append(u); tags.append(tag)
+    chain.reverse(); tags.reverse()
+    pieces, vs = [], []
+    cur = [(pos[chain[0]][0], pos[chain[0]][1])]
+    L = pos[chain[0]][2]
+    for k in range(1, len(chain)):
+        x, y, L2 = pos[chain[k]]
+        if L2 != L:
+            pieces.append((cur, L)); vs.append(tags[k - 1])
+            cur = [(x, y)]; L = L2
+        else:
+            cur.append((x, y))
+    pieces.append((cur, L))
+    out = []
+    for pts, L in pieces:   # drop repeated points
+        q = [pts[0]]
+        for p in pts[1:]:
+            if math.hypot(p[0] - q[-1][0], p[1] - q[-1][1]) > 1e-4:
+                q.append(p)
+        out.append((q, L))
+    return out, vs
+
+
+def lay_group(C, DT, arm):
+    G, w, clr, vd = C.G, C.w, C.clr, C.vd
+    Ww = w + 2 * clr
+    H, W = C.H, C.W
+    uw = list(C.uw)
+    vc = vd + clr
+    mg_pad = vd / 2 + clr - 0.03
+    pad_boxes = []
+    for pd in C.allpads:
+        bb = pd.GetBoundingBox()
+        pad_boxes.append((C.tomm(bb.GetLeft()) - mg_pad, C.tomm(bb.GetRight()) + mg_pad, C.tomm(bb.GetTop()) - mg_pad,
+                          C.tomm(bb.GetBottom()) + mg_pad, pd.GetNetCode()))
+    hq = int(math.ceil(w / 2 / G))
+    Mg = {C.F_Cu: np.zeros((H, W), bool), C.B_Cu: np.zeros((H, W), bool)}
+    gp = {C.F_Cu: [], C.B_Cu: []}
+    vias_g = []
+    fails = {}
+    wires = []
+    fol = tot = 0.0
+
+    def fail(r):
+        fails[r] = fails.get(r, 0) + 1
+        C.DBG.append("E340_" + r)
+
+    def paint(L, pts):
+        for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+            m = max(2, int(math.hypot(x2 - x1, y2 - y1) / (G / 2)))
+            for q in range(m + 1):
+                i, j = C.ridx(x1 + (x2 - x1) * q / m, y1 + (y2 - y1) * q / m)
+                Mg[L][max(i - hq, 0):i + hq + 1, max(j - hq, 0):j + hq + 1] = True
+
+    def edge_ok(pts):
+        for x, y in C.dense(pts):
+            if min(math.hypot(x - pts[0][0], y - pts[0][1]), math.hypot(x - pts[-1][0], y - pts[-1][1])) < 1.5:
+                continue
+            i, j = C.ridx(x, y)
+            if not (0 <= i < H and 0 <= j < W) or C.edge[i, j]:
+                return False
+        return True
+
+    def search_leg(a, b, L, skip):
+        ia, ib = C.ridx(*a), C.ridx(*b)
+        r = int(12.0 / G)
+        i0, i1 = max(min(ia[0], ib[0]) - r, 0), min(max(ia[0], ib[0]) + r + 1, H)
+        j0, j1 = max(min(ia[1], ib[1]) - r, 0), min(max(ia[1], ib[1]) + r + 1, W)
+        ob = (C.pad_mask(L, skip, clr) | C.edge | C.laid_masks[L] | Mg[L])[i0:i1, j0:j1].copy()
+        for (ci, cj) in (ia, ib):
+            ob[max(ci - i0 - 3, 0):max(ci - i0 + 4, 0), max(cj - j0 - 3, 0):max(cj - j0 + 4, 0)] = False
+        fr = [~binary_dilation(ob, structure=C.line_elem(d, Ww)) for d in range(8)]
+        lab = label(np.any(fr, axis=0), structure=np.ones((3, 3), int))[0]
+        cand = C.search(ob, Ww, (ia[0] - i0, ia[1] - j0), (ib[0] - i0, ib[1] - j0), 0.5, fr, lab)
+        if not cand:
+            return None
+        pts = [(C.X0 + (c[1] + j0) * G, C.Y0 + (c[0] + i0) * G) for c in cand]
+        return [a] + pts[1:-1] + [b]
+
+    def cut_ends(pts, P, Q):
+        """head = leading points within FAN of P, tail = trailing points within FAN of Q (path indices)."""
+        h = 0
+        while h + 1 < len(pts) and math.hypot(pts[h + 1][0] - P[0], pts[h + 1][1] - P[1]) <= FAN:
+            h += 1
+        t = len(pts) - 1
+        while t - 1 > h and math.hypot(pts[t - 1][0] - Q[0], pts[t - 1][1] - Q[1]) <= FAN:
+            t -= 1
+        return h, t
+
+    for k, (ne, fe, p, q) in enumerate(uw):
+        net = p.GetNetname()
+        ent = DT.get(net, {})
+        segs = [s for s in ent.get("seg", []) if s[4] in (C.F_Cu, C.B_Cu)]
+        P = (C.tomm(p.GetPosition().x), C.tomm(p.GetPosition().y))
+        Q = (C.tomm(q.GetPosition().x), C.tomm(q.GetPosition().y))
+        dp = designer_path(segs, ent.get("via", []), P, Q) if segs else None
+        if dp is None:
+            fail("nodesign"); continue
+        pieces, vs = dp
+        if len(pieces) > 2:
+            fail("multivia"); continue
+        skip = {p.GetNetCode()}
+        if arm == "F":
+            new = []
+            ok = True
+            if len(pieces) == 1:
+                pts, L = pieces[0]
+                h, t = cut_ends(pts, P, Q)
+                if t - h < 2:
+                    new = [(pts, L)]
+                else:
+                    mid = search_leg(pts[h], pts[t], L, skip)
+                    if mid is None:
+                        fail("F_nosearch"); continue
+                    new = [(pts[:h] + mid + pts[t:], L)]
+            else:
+                (pa, La), (pb, Lb) = pieces
+                v = vs[0]
+                h, _ = cut_ends(pa, P, Q)
+                _, t = cut_ends(pb, P, Q)
+                legs = []
+                m1 = search_leg(pa[h], v, La, skip) if math.hypot(pa[h][0] - v[0], pa[h][1] - v[1]) > 2 * G else [pa[h], v]
+                m2 = search_leg(v, pb[t], Lb, skip) if math.hypot(pb[t][0] - v[0], pb[t][1] - v[1]) > 2 * G else [v, pb[t]]
+                if m1 is None or m2 is None:
+                    fail("F_nosearch"); continue
+                new = [(pa[:h] + m1, La), (m2 + pb[t + 1:], Lb)] if True else None
+                # head of the first piece up to h, then the leg to the via; second piece from the via, then the tail
+            pieces = new
+        # exact checks, piece by piece, then the via
+        good = True
+        for pts, L in pieces:
+            if len(pts) < 2:
+                continue
+            acc = {L: list(C.accepted.get(L, [])) + gp[L]}
+            C.CUR_OWN[:] = []
+            if not C.valid([pts], L, skip, w, clr, acc):
+                good = False; break
+            if not edge_ok(pts):
+                C.DBG.append("edge"); fails["edge"] = fails.get("edge", 0) + 1
+                good = False; break
+        if good and vs:
+            v = vs[0]
+            if any(nc_ != p.GetNetCode() and l_ < v[0] < r_ and t_ < v[1] < b_ for (l_, r_, t_, b_, nc_) in pad_boxes):
+                fail("via_pad"); good = False
+            elif any(math.hypot(v[0] - v2[0], v[1] - v2[1]) < vc - 0.03 for v2 in vias_g):
+                fail("via_via"); good = False
+        if not good:
+            continue
+        L1 = pieces[0][1]
+        wd = dict(k=k, pts=pieces[0][0], layer=L1, pts2=None, layer2=None, via=None)
+        if len(pieces) == 2:
+            wd.update(pts2=pieces[1][0], layer2=pieces[1][1], via=vs[0])
+            vias_g.append(vs[0])
+        for pts, L in pieces:
+            gp[L].append(pts); paint(L, pts)
+        wires.append(wd)
+        tot += sum(math.hypot(b[0] - a[0], b[1] - a[1]) for pts, _ in pieces for a, b in zip(pts, pts[1:]))
+    return dict(uw=uw, wires=wires, fol_mm=0.0, tot_mm=tot, kind="e340" + arm, allfails=fails)

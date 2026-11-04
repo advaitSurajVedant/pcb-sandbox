@@ -1,0 +1,60 @@
+{
+ "id": "E340",
+ "title": "Where the bus lay loses paths the designer drew: replay the designer's own bus wires as the lay's proposed paths",
+ "directive": "D014",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The lay's path search, not its map or its order, loses the designer's paths, and mostly within a few mm of the pin rows: replayed in our lay order with our checks, the designer's own paths keep far more of the side-by-side length than the search does.",
+ "change": "Measurement only, behind an env switch (unset = unchanged). Lay alone on the 34 boards of E338 (exact map, E338_EXACT=1), three arms: S our search (DX, as today); R replay: each bus wire's proposed path is the designer's own wire for that net (E338's replay), checked by the same exact pad check and clearance to already-laid wires, in our lay order; F fan-out replay: the designer's path only within 3 mm of each end's pin row, our search for the middle. Per stop: kind, depth of the pad overlap (under one grid cell = rounding), distance to the nearest pin row.",
+ "check": "Table per arm: mean coverage, planned wires, stops by kind. Reading: R >= .50 and F gains >= .05 over S = the search loses the path in the pin field (next: a learned or exact fan-out, the learning bet); R >= .50 but F < S+.05 = the search loses it in the open field (next: search on exact geometry); R < .35 = order or clearance to laid wires is at fault, not the search (next: lay order). Also the share of pad-check stops within 3 mm of a pin row and the share under one grid cell deep.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-04T06:08:23",
+   "cycle": "20261104-060345-c1",
+   "by": "builder",
+   "note": "build E340 arms S/R/F env switch in e338 lay, run 34 boards"
+  },
+  {
+   "when": "2026-11-04T06:16:09",
+   "cycle": "20261104-060345-c1",
+   "by": "builder",
+   "note": "numbers: mean cov S .265 R .387 F .304; between bars; table runs/builder/e340/table.txt"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-04T06:06:17",
+ "by": "lead",
+ "cycle": "20261104-060345-c1",
+ "similar": [
+  {
+   "id": "E337",
+   "score": 0.34
+  },
+  {
+   "id": "E237",
+   "score": 0.33
+  },
+  {
+   "id": "E338",
+   "score": 0.33
+  }
+ ],
+ "tasks": [],
+ "target": "bundles on Control_20Board, karabas-nano, srambo_1, Aleste (and the 30 training boards of E335): the lay alone keeps .252 (exact map .265, wire by wire .278) of the designer's side-by-side length, bar .35, though our map accepts 94.4% of the designer's bus copper (E338); the lay's top stops are the exact pad check on its proposed paths (~22k) and clearance to wires it already laid (~8k); dev-v2 bundle score 0.518 (v57)",
+ "history": [
+  {
+   "when": "2026-11-04T06:06:17",
+   "by": "lead",
+   "cycle": "20261104-060345-c1",
+   "what": "created"
+  }
+ ]
+}
