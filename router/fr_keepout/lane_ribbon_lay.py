@@ -177,6 +177,47 @@ def line_elem(d, width):
     return e
 
 
+_LD = {}
+
+
+def _shift(A, dy, dx):
+    """A moved by (dy, dx), zero fill."""
+    R = np.zeros_like(A)
+    h, w = A.shape
+    if abs(dy) >= h or abs(dx) >= w:
+        return R
+    R[max(dy, 0):h + min(dy, 0), max(dx, 0):w + min(dx, 0)] = A[max(-dy, 0):h + min(-dy, 0), max(-dx, 0):w + min(-dx, 0)]
+    return R
+
+
+def _line_dil(Dm, ft, fk):
+    """binary_dilation by a one-cell-wide lattice line, by doubling shifts (log n ORs) instead of scipy's n-point structure."""
+    if fk not in _LD:
+        ys, xs = np.nonzero(ft)
+        K = ft.shape[0] // 2
+        offs = sorted(zip((ys - K).tolist(), (xs - K).tolist()))
+        info = None
+        if len(offs) >= 2:
+            a = (offs[1][0] - offs[0][0], offs[1][1] - offs[0][1])
+            if max(abs(a[0]), abs(a[1])) == 1 and all((offs[i + 1][0] - offs[i][0], offs[i + 1][1] - offs[i][1]) == a for i in range(len(offs) - 1)):
+                info = (offs[0], a, len(offs))
+        elif len(offs) == 1:
+            info = (offs[0], (0, 1), 1)
+        _LD[fk] = info
+    info = _LD[fk]
+    if info is None:
+        return binary_dilation(Dm, structure=ft)
+    (y0, x0), (ay, ax), n = info
+    P_ = n + abs(y0) + abs(x0)   # pad so shifted-out cells can come back
+    Dp = np.pad(Dm, P_)
+    cur = _shift(Dp, y0, x0)
+    cov = 1
+    while cov < n:
+        st = min(cov, n - cov)
+        cur = cur | _shift(cur, st * ay, st * ax)
+        cov += st
+    return cur[P_:-P_, P_:-P_]
+
 def search(obst, Wr, s, e, turn=0.5, free=None, lab=None, guide=None):
     if free is None:
         free = [~binary_dilation(obst, structure=line_elem(d, Wr)) for d in range(8)]
@@ -425,6 +466,7 @@ def main():
     _PD = {}
     _FOOT = {}
     _PB = {}
+    _DM = {}
 
     def _pad_blocks(layer, hs, m, wbox=None):
         """E350: per pad on the layer: (net, first coarse row, first coarse col, 4 blocked maps by orientation). A ribbon centreline cell
@@ -434,6 +476,7 @@ def main():
         cache = _PB.setdefault(key, {})
         f_ = G / 5.0
         R = hs + m
+        Rb = math.ceil(R / 1.5) * 1.5   # step 3: distance map covers a bucket of R, shared by bundle sizes in it
         out = []
         for pi, p in enumerate(allpads):
             if not p.IsOnLayer(layer):
@@ -445,14 +488,43 @@ def main():
                 if cache[pi] is not None:
                     out.append(cache[pi])
                 continue
-            fx0 = max(int(math.floor((tomm(bb.GetLeft()) - R - X0) / f_)), 0); fx1 = min(int(math.ceil((tomm(bb.GetRight()) + R - X0) / f_)), (W - 1) * 5)
-            fy0 = max(int(math.floor((tomm(bb.GetTop()) - R - Y0) / f_)), 0); fy1 = min(int(math.ceil((tomm(bb.GetBottom()) + R - Y0) / f_)), (H - 1) * 5)
+            dk_ = (layer, round(m, 3), pi, Rb)
+            if dk_ in _DM:   # step 3: the distance map does not depend on hs: built once per pad, only the footprint dilation is per bundle size
+                if _DM[dk_] is None:
+                    cache[pi] = None
+                    continue
+                fy0, fx0, Dm = _DM[dk_]
+            else:
+                fy0 = fx0 = None
+            if fx0 is not None:
+                oy, ox = (-fy0) % 5, (-fx0) % 5
+                bls = []
+                if hs <= 0:
+                    bls = [Dm[oy::5, ox::5]] * 4
+                else:
+                    for o in range(4):
+                        fk = (o, round(hs, 3))
+                        if fk not in _FOOT:
+                            dx, dy = DIRS[o]; nr = math.hypot(dx, dy); px, py = -dy / nr, dx / nr
+                            K = int(math.ceil(hs / f_)) + 1
+                            ft = np.zeros((2 * K + 1, 2 * K + 1), bool)
+                            for t in np.arange(-hs, hs + 1e-9, f_ / 2):
+                                ft[K + int(round(t * py / f_)), K + int(round(t * px / f_))] = True
+                            _FOOT[fk] = ft
+                        bls.append(_line_dil(Dm, _FOOT[fk], fk)[oy::5, ox::5])
+                cache[pi] = (p.GetNetCode(), (fy0 + oy) // 5, (fx0 + ox) // 5, bls)
+                out.append(cache[pi])
+                continue
+            fx0 = max(int(math.floor((tomm(bb.GetLeft()) - Rb - X0) / f_)), 0); fx1 = min(int(math.ceil((tomm(bb.GetRight()) + Rb - X0) / f_)), (W - 1) * 5)
+            fy0 = max(int(math.floor((tomm(bb.GetTop()) - Rb - Y0) / f_)), 0); fy1 = min(int(math.ceil((tomm(bb.GetBottom()) + Rb - Y0) / f_)), (H - 1) * 5)
             if fx1 < fx0 or fy1 < fy0:
                 cache[pi] = None
+                _DM[(layer, round(m, 3), pi, Rb)] = None
                 continue
             ii, jj = np.meshgrid(np.arange(fy0, fy1 + 1), np.arange(fx0, fx1 + 1), indexing="ij")
             pts = np.stack([X0 + jj.ravel() * f_, Y0 + ii.ravel() * f_], 1)
             Dm = (_poly_dist(_padpoly(p, layer), pts).reshape(ii.shape) < m)
+            _DM[(layer, round(m, 3), pi, Rb)] = (fy0, fx0, Dm)
             oy, ox = (-fy0) % 5, (-fx0) % 5
             bls = []
             if hs <= 0:
@@ -468,7 +540,7 @@ def main():
                         for t in np.arange(-hs, hs + 1e-9, f_ / 2):
                             ft[K + int(round(t * py / f_)), K + int(round(t * px / f_))] = True
                         _FOOT[fk] = ft
-                    bls.append(binary_dilation(Dm, structure=_FOOT[fk])[oy::5, ox::5])
+                    bls.append(_line_dil(Dm, _FOOT[fk], fk)[oy::5, ox::5])
             cache[pi] = (p.GetNetCode(), (fy0 + oy) // 5, (fx0 + ox) // 5, bls)
             out.append(cache[pi])
         return out
