@@ -35,6 +35,12 @@
    "cycle": "20261104-150238-c1",
    "by": "builder",
    "note": "SL: windowed 0.125 mm retry of walled legs"
+  },
+  {
+   "when": "2026-11-04T15:17:19",
+   "cycle": "20261104-151444-c1",
+   "by": "builder",
+   "note": "launch SR,SW1 fine-grid lay on 34 boards"
   }
  ],
  "status": "running",

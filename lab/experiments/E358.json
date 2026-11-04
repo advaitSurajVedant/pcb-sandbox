@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E145 held every net its model called one-layer (most of the board) and those held nets walled the rest in (karabas 36 open vs 19). This holds only the 21-29 nets per board that the autopsy names as the wires in the way of our open connections, on the champion v57 (not v40), with the designer's own layer first as an oracle, so the label is what the board needs, not what a run happened to do.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-04T15:17:32",
+   "cycle": "20261104-151444-c1",
+   "by": "builder",
+   "note": "write blocker-net plans and launcher"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
