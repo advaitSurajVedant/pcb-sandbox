@@ -37,11 +37,11 @@
    "note": "informational: step 3 result. Replay of designer bus copper (90551 mm, 34 boards) through the lay map: 13.2% blocked (pad 12.0, edge 1.2), 276 of 2255 wires with sealed end pad; exact map (E338_EXACT=1, G 0.25): 5.6%, sealed 76. Lay alone mean coverage D .252 W .271 DX .265 WX .278 (bar .35); wins…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The wire-by-wire lay is not the fix, and neither is the grid. Our lay map blocked 13.2% of the designers' bus copper on 34 boards (pad clearance counted twice); the exact map cut that to 5.6%, but lay-alone coverage moved under 0.03 (rigid D .252, exact DX .265, wire-by-wire W .271, WX .278; bar .35; wins 1/4 named and 6/30 training against bars 2/4 and 10/30). What stops the lay in every arm is…",
  "created": "2026-11-04T04:26:20",
  "by": "lead",
  "cycle": "20261104-042336-c1",
@@ -67,6 +67,13 @@
    "by": "lead",
    "cycle": "20261104-042336-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-04T04:55:41",
+   "by": "lead",
+   "cycle": "20261104-045214-c1",
+   "what": "stopped: The wire-by-wire lay is not the fix, and neither is the grid. Our lay map blocked 13.2% of the designers' bus copper on 34 boards (pad clearance counted twice); the exact map cut that to 5.6%, but lay-alone coverage moved under 0.03 (rigid D .252, exact DX .265, wire-by-wire W .271, WX .27…"
   }
- ]
+ ],
+ "ended": "2026-11-04T04:55:41"
 }

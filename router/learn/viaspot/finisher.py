@@ -25,6 +25,18 @@ PRUNE = False  # E242 step 4: hole-to-hole-safe spots, delete new dangling vias/
 H2H_MM = 0.25  # hole-to-hole clearance assumed when the board states none
 
 
+def apply_e339(win=None):
+    """E339: window mode. Only the tracks/vias within win mm of the spot and of the pin-to-spot lines are unlocked (not whole
+    nets); spots shifted for hole-to-hole, dangling new copper pruned. Env E339_WIN=<mm> turns it on; unset = unchanged."""
+    import os
+    global RIP_MM, WHOLE_NET, NO_RIP, PRUNE
+    w = win if win is not None else os.environ.get("E339_WIN")
+    if not w:
+        return False
+    RIP_MM, WHOLE_NET, NO_RIP, PRUNE = float(w), False, False, True
+    return True
+
+
 def _seg_d(px, py, a, b):
     ax, ay = a
     bx, by = b
@@ -101,6 +113,7 @@ def make_candidate(routed, sites, with_via, dst, drop_min=0.0):
         pts = [(s["x"], s["y"])] + sample_line(tuple(s["open_a"]), (s["x"], s["y"])) + sample_line((s["x"], s["y"]), tuple(s["open_b"]))
         wins.append((s["net"], pts))
     uu, rn = (set(), set()) if NO_RIP else rip_set(tree, wins)
+    per_open = [] if NO_RIP else [len(rip_set(tree, [w])[1]) for w in wins]
     shutil.copyfile(routed, dst)
     p = Path(routed)
     for ext in (".kicad_pro", ".kicad_dru"):
@@ -121,7 +134,7 @@ def make_candidate(routed, sites, with_via, dst, drop_min=0.0):
         i = txt.rstrip().rfind(")")
         Path(dst).write_text(txt[:i].rstrip("\n") + "\n" + "".join(lines) + ")\n")
         n_via = len(lines)
-    return {"ripped_nets": len(rn), "ripped_items": len(uu), "vias_added": n_via}
+    return {"ripped_nets": len(rn), "ripped_items": len(uu), "vias_added": n_via, "unlocked_per_open": per_open}
 
 
 def _key(c):
