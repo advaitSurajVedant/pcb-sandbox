@@ -31,11 +31,11 @@
    "note": "Table (side-by-side mm planned/plain/whole; opens plain->whole): Control_20Board 828/996/856, 0->0; srambo_1 852/928/897, 0->0; karabas-nano 606/458/566, 108->102 (via 44->62, wires 35->19). Whole wires survive 94-105% of planned on all 3, but plain already keeps more than the plan on Control and s…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Handing whole laid bus wires (stubs kept) to Freerouting as movable copper works: after 5 min 94-105% of the planned side-by-side length survives on Control_20Board, srambo_1 and karabas-nano, opens no worse (0->0, 0->0, 108->102). But the lay is the part that limits two of them: it plans only 828 and 852 mm side by side where the plain router already keeps 996 and 928 (designer 3087 and 1145), s…",
  "created": "2026-11-04T02:59:11",
  "by": "lead",
  "cycle": "20261104-025702-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261104-025702-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-04T03:13:28",
+   "by": "lead",
+   "cycle": "20261104-031139-c1",
+   "what": "stopped: Handing whole laid bus wires (stubs kept) to Freerouting as movable copper works: after 5 min 94-105% of the planned side-by-side length survives on Control_20Board, srambo_1 and karabas-nano, opens no worse (0->0, 0->0, 108->102). But the lay is the part that limits two of them: it plans…"
   }
- ]
+ ],
+ "ended": "2026-11-04T03:13:28"
 }

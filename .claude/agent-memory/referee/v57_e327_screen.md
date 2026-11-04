@@ -23,3 +23,4 @@ NEXT: poll gpu-run --status; autopsy c1..c3 (tools/autopsy.py run); compare vs v
 11-04 02:47 poll: job alive, c3 in progress (started ~02:38). NEXT poll later.
 11-04 03:02 poll: job alive, c3 ~5 boards of 56. NEXT poll later (ends ~09:05).
 11-04 03:11 poll: job alive, c3 in progress. NEXT poll later (ends ~09:05).
+11-04 03:17 poll: job alive, c3 in progress. NEXT poll later (ends ~09:05).
