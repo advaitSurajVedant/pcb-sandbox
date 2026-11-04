@@ -25,11 +25,11 @@
    "note": "result: P8000 blockers 92% <=1.1x, 4% >=1.3x; karabas 72%/19%; designer other layer in 32/71 and 44/112 pairs. Not detours -> via plan (layers lever)"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Making blocking wires shorter is not the fix on P8000 and karabas-nano: the wires that block the 14 and 19 opens are mostly straight, not detours (P8000: 25 blocking nets, 92% within 1.1x the designer's length of the same net, 4% at 1.3x or more; karabas-nano: 32 nets with designer copper, 72% within 1.1x, 19% at 1.3x or more; the rule needed 50% detours). In 32 of 71 (P8000) and 44 of 112 (karab…",
  "created": "2026-11-03T22:50:23",
  "by": "lead",
  "cycle": "20261103-224741-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261103-224741-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-03T22:55:58",
+   "by": "lead",
+   "cycle": "20261103-225416-c1",
+   "what": "stopped: Making blocking wires shorter is not the fix on P8000 and karabas-nano: the wires that block the 14 and 19 opens are mostly straight, not detours (P8000: 25 blocking nets, 92% within 1.1x the designer's length of the same net, 4% at 1.3x or more; karabas-nano: 32 nets with designer copper,…"
   }
- ]
+ ],
+ "ended": "2026-11-03T22:55:58"
 }
