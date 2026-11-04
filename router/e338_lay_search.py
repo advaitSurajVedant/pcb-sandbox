@@ -6,8 +6,10 @@ from multiprocessing import Pool
 from router import e335_lay_search as e5
 
 ROOT = e5.ROOT
-OUT = ROOT / "runs/builder/e338"
-ARMS = {"D": {}, "W": {"E338_LAY": "W"}, "WO": {"E338_LAY": "W", "E337_ORACLE": "O"}}
+OUT = ROOT / "runs/builder/e338/step3"
+ARMS = {"D": {}, "W": {"E338_LAY": "W"}, "WO": {"E338_LAY": "W", "E337_ORACLE": "O"},
+        "DX": {"E338_EXACT": "1"}, "WX": {"E338_LAY": "W", "E338_EXACT": "1"},
+        "RA": {"E338_REPLAY": "1", "E337_ORACLE": "L"}, "RX": {"E338_REPLAY": "1", "E337_ORACLE": "L", "E338_EXACT": "1"}}
 
 
 def one(job):
@@ -32,6 +34,15 @@ def one(job):
         return dict(row, status="cap", secs=round(time.time() - t0, 1))
     except Exception as e:
         return dict(row, status="err:" + str(e)[:60], secs=round(time.time() - t0, 1))
+    if arm in ("RA", "RX"):
+        try:
+            lj = json.loads((wd / "lay.json").read_text().strip().splitlines()[-1])
+            rp = [g["replay"] for g in lj["groups"] if "replay" in g]
+            return dict(row, status="ok", secs=round(time.time() - t0, 1), groups=len(rp), wires=sum(x["wires"] for x in rp),
+                        tot_mm=round(sum(x["tot_mm"] for x in rp), 1), pad_mm=round(sum(x["blocked_pad_mm"] for x in rp), 1),
+                        edge_mm=round(sum(x["blocked_edge_mm"] for x in rp), 1), exact_mm=round(sum(x["exact_mm"] for x in rp), 1), sealed=sum(x["sealed"] for x in rp))
+        except Exception as e:
+            return dict(row, status="scoreerr:" + str(e)[:80])
     try:
         lj = json.loads((wd / "lay.json").read_text().strip().splitlines()[-1])
         r = a.bundles_only(str(wd / "input.kicad_pcb"), str(wd / "lay.kicad_pcb"), str(des))
@@ -45,6 +56,12 @@ def one(job):
                    groups=len(lj["groups"]), laid_mm=round(laid, 1), des_mm=round(dl, 1), coverage=round(laid / dl, 3) if dl else None,
                    w_fol=sum(g.get("w_fol_mm", 0) for g in lj["groups"]), w_tot=sum(g.get("w_tot_mm", 0) for g in lj["groups"]), row_vias=sum(1 for l in lj["lanes"] if "via" in l), reasons=dict(lj.get("dbg_counts", {})), unlaid=dict(why),
                    secs=round(time.time() - t0, 1))
+        try:
+            o_ = subprocess.run(["/usr/bin/python3", str(ROOT / "scripts/e338_clr.py"), str(wd / "input.kicad_pcb"), str(wd / "lay.kicad_pcb")],
+                                capture_output=True, text=True, timeout=120, cwd=ROOT)
+            row["clr_errs"] = json.loads(o_.stdout.strip().splitlines()[-1])["errs"]
+        except Exception as e:
+            row["clr_errs"] = -1
     except Exception as e:
         row.update(status="scoreerr:" + str(e)[:80], secs=round(time.time() - t0, 1))
     return row
@@ -55,7 +72,7 @@ def main():
     p.add_argument("--boards", default="")
     p.add_argument("--procs", type=int, default=16)
     p.add_argument("--cap", type=int, default=300)
-    p.add_argument("--arms", default="D,W,WO")
+    p.add_argument("--arms", default="D,W,DX,WX")
     o = p.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     boards = o.boards.split(",") if o.boards else e5.NAMED + [r[0] for r in json.load(open(e5.OUT / "train30.json"))]
