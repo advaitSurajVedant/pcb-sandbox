@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Choice oracles near 0 on a lay broken by its mechanics (E347 +.018, E349 +.015; replay +.091) → replay = ceiling; re-gate after fix (E351)](plan_choice_oracles_hidden_by_lay_mechanics.md) — 11-04
 - [Class table matched pooled gap but 3833 of 6870 "walled" mm sat on a zero-gap board (E348) → read per-board rows before "biggest"](plan_class_table_pooled_sum_hides_per_board.md) — 11-04
 - [Path guide +.018 on own search (E347) → loss is mechanical, trace legs (E348); "plain" SP still had designer layers/vias → plain-rule arm (E349)](plan_guide_no_gain_trace_legs_and_hidden_oracle.md) — 11-04
 - [Core gate met, no slot (E346 P2 .420; 3 slots held) → stop diagnose, learn step's plain arm on new plan = core baseline; open core next PLAN](plan_fold_core_baseline_into_learn_arm.md) — 11-04

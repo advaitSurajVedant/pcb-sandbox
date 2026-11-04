@@ -5,7 +5,7 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "Think hard about the training data and method before training: enough boards (a couple hundred at least), how each board is cut up and fed in, what is added or removed, how the network is trained and scored, and what similar programs like AlphaChip do.",
- "plan": "The path guide (E347) ended: steering our own bus search along the designer's path kept only 2 points more of the bus length, so the path is not what the search lacks. Next, E349: first measure, with no training, how much our own search loses when it must pick each bus stretch's layer and its row of layer changes by a plain rule instead of copying the designer. Only if it loses 10 points or more, train a model on 250+ designers' boards (a picture of the board around each bus stretch, per layer, the designer's layer and via row as the answer) and test it on 34 boards it never saw against the plain rule. First step this cycle.",
+ "plan": "The layer test (E349) ended: copying the designer's layers instead of a simple rule kept only 9 points more of the bus length even with the designer's own wire paths, and under 2 points with our own path search, which still loses most of the length to how it sees pads. Next (E351): once the search fix runs, measure again, with no training, what the designer's path and the designer's layers are worth to our own search. Only a choice worth 10 points or more gets a model, trained on 250+ designers' boards (a picture of the board around each bus stretch, per layer) and tested on 34 boards it never saw.",
  "question": "",
  "experiments": [
   "E076",
@@ -86,7 +86,8 @@
   "E343",
   "E344",
   "E347",
-  "E349"
+  "E349",
+  "E351"
  ],
  "result": "",
  "owner_note": "",
@@ -900,6 +901,18 @@
    "by": "lead",
    "cycle": "20261104-090327-c1",
    "what": "read: The path guide (E347) ended: steering our own bus search along the designer's path kept only 2 points more of the bus length, so the path is not what the search lacks. Next, E349: first measure, with no training, how much our own search loses when it must pick each bus stretch's layer and its…"
+  },
+  {
+   "when": "2026-11-04T09:54:30",
+   "by": "lead",
+   "cycle": "20261104-095144-c1",
+   "what": "experiment E351: Re-gate what a learned path guide and learned layers are worth once the bus search sees pads as its check does (E350)"
+  },
+  {
+   "when": "2026-11-04T09:54:38",
+   "by": "lead",
+   "cycle": "20261104-095144-c1",
+   "what": "read: The layer test (E349) ended: copying the designer's layers instead of a simple rule kept only 9 points more of the bus length even with the designer's own wire paths, and under 2 points with our own path search, which still loses most of the length to how it sees pads. Next (E351): once the s…"
   }
  ]
 }
