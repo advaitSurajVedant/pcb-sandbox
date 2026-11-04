@@ -5,7 +5,7 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "Before more GPU training, think harder about the data and how it is fed in (whole board, sections, which information), look at similar programs such as AlphaChip, check whether more data helps (a couple hundred boards at least), and build a scoring environment that rewards partial progress well.",
- "plan": "Run-based rewards turned out to be noise (the via-price search, E331, stopped: repeats on one board differ by 15 open connections even with the repair pass on). New environment, E335: our bus planner alone, with no router, scored by how much of the designer's side-by-side bus length its plan keeps; this is repeatable, takes seconds to minutes, and the router now keeps 94-105% of the planner's wires. First step: search 8 variants of each board's plan (bundle layers, bundle order) on 4 dev boards and 30 training boards to see if better choices exist; only if they do, label each bundle on the few hundred designer boards and train a model, checked on boards it never saw against the default plan.",
+ "plan": "The planner-alone score works and repeats, but searching which layer each bus goes on and in what order changed nothing (E335 stopped: 20% better on 0 of 4 test boards and 5 of 30 training boards; the planner's wires cover only a quarter of the designer's length whatever it picks). So the next search is over how far each bus's wires go (E336): carry them on toward the pins, or move the whole bus to the other layer through a row of vias where it is blocked. First step: right after the builder's current measurement says why the wires stop short, the planner alone runs those options on the same 34 boards; only if the best option per bus gains at least 20% on enough boards do we label each bus and train a model, checked on boards it never saw.",
  "question": "",
  "experiments": [
   "E076",
@@ -77,7 +77,8 @@
   "E324",
   "E328",
   "E331",
-  "E335"
+  "E335",
+  "E336"
  ],
  "result": "",
  "owner_note": "",
@@ -783,6 +784,18 @@
    "by": "lead",
    "cycle": "20261104-031711-c1",
    "what": "read: Run-based rewards turned out to be noise (the via-price search, E331, stopped: repeats on one board differ by 15 open connections even with the repair pass on). New environment, E335: our bus planner alone, with no router, scored by how much of the designer's side-by-side bus length its plan…"
+  },
+  {
+   "when": "2026-11-04T03:45:36",
+   "by": "lead",
+   "cycle": "20261104-034340-c1",
+   "what": "experiment E336: Bus run length learned from a repeatable reward: search how far each bundle's laid run goes (extend toward its pins, or move the whole bundle to the other laye…"
+  },
+  {
+   "when": "2026-11-04T03:45:51",
+   "by": "lead",
+   "cycle": "20261104-034340-c1",
+   "what": "read: The planner-alone score works and repeats, but searching which layer each bus goes on and in what order changed nothing (E335 stopped: 20% better on 0 of 4 test boards and 5 of 30 training boards; the planner's wires cover only a quarter of the designer's length whatever it picks). So the nex…"
   }
  ]
 }

@@ -19,11 +19,11 @@
    "note": "Headroom check: 272 lay-alone runs (34 boards x 8 variants), no caps. Headroom (best variant >=20% more designer side-by-side mm, no fewer wires) on 0 of 4 named boards and 5 of 30 training boards: bar (2 and 10) FAILS. Layer flips moved least (mean +0.9%); shuffled order +7.3% mean (a few boards).…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The bus lay's layer and order choices are not where the length is lost: on 34 boards x 8 lay-alone variants (272 runs, 222 s), the best variant kept >=20% more designer side-by-side mm on 0 of 4 named boards and 5 of 30 training boards (bar 2 and 10); layer flips moved least (+0.9% mean), shuffled order +7.3%; the lay's copper covers ~0.25 of the designer's copper on bundle nets in every variant.…",
  "created": "2026-11-04T03:21:21",
  "by": "lead",
  "cycle": "20261104-031711-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261104-031711-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-04T03:45:02",
+   "by": "lead",
+   "cycle": "20261104-034340-c1",
+   "what": "stopped: The bus lay's layer and order choices are not where the length is lost: on 34 boards x 8 lay-alone variants (272 runs, 222 s), the best variant kept >=20% more designer side-by-side mm on 0 of 4 named boards and 5 of 30 training boards (bar 2 and 10); layer flips moved least (+0.9% mean),…"
   }
- ]
+ ],
+ "ended": "2026-11-04T03:45:02"
 }

@@ -1,0 +1,47 @@
+{
+ "id": "E336",
+ "title": "Bus run length learned from a repeatable reward: search how far each bundle's laid run goes (extend toward its pins, or move the whole bundle to the other laye…",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "Where a bundle's laid run stops short (E334 step 3 names why), how it goes on (extend the run toward each pin row until blocked; or carry the whole bundle to the other layer through a row of vias at the block and go on) changes the designer's side-by-side mm the plan keeps by at least 20% on many boards, and the best choice differs per bundle; those choices, found with the lay-alone reward (repeatable, no router run), are labels a model can learn from designer boards.",
+ "change": "Step 1 (headroom, no model; after E334 step 3): env-switched options in the lay for the part E334 step 3 blames (unset = unchanged): (a) by design -> per-bundle extension toward each pin row {trunk only, to first block, to the pin row}; (b) blocked -> at the first block {stop, whole-bundle layer change through a via row, then go on}; (c) trimmed after laying -> {trim, keep}. Lay alone (no Freerouting) on E335's 34 boards (4 named + runs/builder/e335/train30.json), each option for the whole board and for each of the 4 longest bundles; per run: designer side-by-side mm kept, planned wires, coverage (lay mm / designer mm on bundle nets), vias in rows, lay shorts/clearance errors. Step 2 (only with headroom): per-bundle labels, gradient boosting on bundle features vs the default lay on dev-v2…",
+ "check": "Step 1: headroom if the best option keeps >=20% more designer side-by-side mm than the default lay, no fewer planned wires and no new lay shorts/clearance errors, on >=2 of 4 named and >=10 of 30 training boards, and coverage rises above 0.25. If ONE option wins on nearly every board, it is a core change, not a learned choice: say so and stop (the lead moves it to a core experiment). Step 2: held-out sign test vs default lay, >= half the oracle's gain.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E335 searched the lay's layer and bundle order (no headroom; coverage 0.25 in every variant). This searches how far each run goes (extension toward pins, whole-bundle layer change at the block), the lever E334 and E335 both name. E271/E200 fixed ribbons out of pin rows and judged them after Freerouting; here the reward is the lay alone (repeatable) and the choice is per bundle.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-04T03:45:36",
+ "by": "lead",
+ "cycle": "20261104-034340-c1",
+ "similar": [
+  {
+   "id": "E335",
+   "score": 0.59
+  },
+  {
+   "id": "E272",
+   "score": 0.41
+  },
+  {
+   "id": "E316",
+   "score": 0.41
+  }
+ ],
+ "tasks": [],
+ "target": "bundles on Control_20Board, karabas-nano, srambo_1, Aleste: the lay's copper covers ~0.25 of the designer's on bundle nets in all 8 E335 variants (Control_20Board RC buses 240 vs 1080 mm; karabas-nano J5-RN4 7.6 vs 1056 mm); 'run shorter than the designer's' holds 2438 of 2438 (Control_20Board) and 1448 of 2160 (karabas-nano) lost side-by-side mm; dev-v2 bundle score 0.483",
+ "history": [
+  {
+   "when": "2026-11-04T03:45:36",
+   "by": "lead",
+   "cycle": "20261104-034340-c1",
+   "what": "created"
+  }
+ ]
+}
