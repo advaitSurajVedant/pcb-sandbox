@@ -25,11 +25,11 @@
    "note": "result: pass, 1968 once/0 doubles/0 dropped"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The trunk put-back is not a part that fails: on a real 5-min Freerouting session on Aleste (1968 fixed trunk segments in route.dsn) the session file carries none of them, import leaves 0, trunk_fix merge puts back 1968 once (0 doubles, 0 missing), and legalize keeps all 1968 (it removed 15 Freerouting tracks; 25 DRC errors, 0 shorts left on the short run). E322's T run needs no redo.",
  "created": "2026-11-03T16:02:19",
  "by": "lead",
  "cycle": "20261103-160032-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261103-160032-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-03T16:12:29",
+   "by": "lead",
+   "cycle": "20261103-161150-c1",
+   "what": "stopped: The trunk put-back is not a part that fails: on a real 5-min Freerouting session on Aleste (1968 fixed trunk segments in route.dsn) the session file carries none of them, import leaves 0, trunk_fix merge puts back 1968 once (0 doubles, 0 missing), and legalize keeps all 1968 (it removed 15…"
   }
- ]
+ ],
+ "ended": "2026-11-03T16:12:29"
 }
