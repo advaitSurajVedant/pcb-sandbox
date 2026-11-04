@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E255 split routed wires after Freerouting on v40; E332 counted where plans were dropped by extract. This measures the lay's own output before Freerouting, on the two boards where E333 found the plan shorter than the plain router.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-04T03:30:35",
+   "cycle": "20261104-032724-c1",
+   "by": "builder",
+   "note": "measure per-bundle loss reasons on kept_all boards"
+  },
+  {
+   "when": "2026-11-04T03:31:39",
+   "cycle": "20261104-032724-c1",
+   "by": "builder",
+   "note": "result: lost mm is 76% (Control_20Board, 2438 of 2438) / 67% (karabas-nano, 1448 of 2160) 'run shorter than designer's': lay wires cover ~1/4 of designer wire length (240 vs 1080 mm on RC bundles; 7.6 vs 1056 mm J5-RN4). Not-laid 3%, layer 1.5%, gap 3%, path 1%. Designer bundles on one layer: 0/5 a…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
