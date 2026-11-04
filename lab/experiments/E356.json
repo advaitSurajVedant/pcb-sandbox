@@ -43,11 +43,11 @@
    "note": "launch SR,SW1 fine-grid lay on 34 boards"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The 0.125 mm search grid is the part that fixes walled legs only on tight-pin boards (srambo_1 .143->.327, karabas .197, 5 of 5 gate boards up), but run everywhere it is no better on open boards (8 small boards that finished: .480 vs SR .516) and the lay's hard-coded 240 s clock (lane_ribbon_lay.py:820) cut it off on big ones: Aleste 1 of 57 groups laid (SR also lost 19 groups to the clock), KiCa…",
  "created": "2026-11-04T13:07:14",
  "by": "lead",
  "cycle": "20261104-130524-c1",
@@ -85,6 +85,13 @@
    "by": "lead",
    "cycle": "20261104-151444-c1",
    "what": "budget +1: Step 4 window retry (arm SL) kept only 42% of the fine-grid gain (+.208 vs +.500 on 5 boards): it retries whole groups and misses legs failing inside laid groups (poncho 0 gain). The full fine grid (SW1) is built, committed, 0 clearance errors. Step 5 runs SW1 on all 34 boards (one gpu-r…"
+  },
+  {
+   "when": "2026-11-04T15:25:52",
+   "by": "lead",
+   "cycle": "20261104-152400-c1",
+   "what": "stopped: The 0.125 mm search grid is the part that fixes walled legs only on tight-pin boards (srambo_1 .143->.327, karabas .197, 5 of 5 gate boards up), but run everywhere it is no better on open boards (8 small boards that finished: .480 vs SR .516) and the lay's hard-coded 240 s clock (lane_ribb…"
   }
- ]
+ ],
+ "ended": "2026-11-04T15:25:52"
 }

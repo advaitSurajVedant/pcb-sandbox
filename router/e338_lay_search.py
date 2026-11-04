@@ -20,6 +20,8 @@ def one(job):
     des = a._designer(ROOT, "pcbench__" + n) or a._designer(ROOT, n)
     wd = OUT / "work" / n / arm
     wd.mkdir(parents=True, exist_ok=True)
+    for f_ in ("input.kicad_pcb", "input.kicad_pro", "input.kicad_dru", "lay.json", "lay.kicad_pcb"):
+        (wd / f_).unlink(missing_ok=True)   # E359: earlier runs leave read-only files
     shutil.copy(inp, wd / "input.kicad_pcb")
     for e in ("kicad_pro", "kicad_dru"):
         if (src / ("input." + e)).exists():
