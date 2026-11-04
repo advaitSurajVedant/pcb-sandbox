@@ -11,6 +11,8 @@ m.ARMS["P"] = dict(m.ARMS["R"], E346_PLAN="1")
 m.ARMS["P2"] = dict(m.ARMS["P"], E346_MULTIVIA="1")  # P + designer paths with 2+ vias laid piece by piece
 for _a, _g in (("SP", "none"), ("CP", "designer"), ("LP", "line")):
     m.ARMS[_a] = dict(m.ARMS["P2"], E340_ARM="S", E347_GUIDE=_g, E348_LOG="1")
+m.ARMS["SN"] = dict(m.ARMS["SP"], E349_PLAIN="1")   # E349: plain layer rule, our search
+m.ARMS["RN"] = dict(m.ARMS["P2"], E349_PLAIN="1")   # E349: designer xy, plain layer rule
 if __name__ == "__main__":
     if "--arms" not in sys.argv:
         sys.argv += ["--arms", "R"]
