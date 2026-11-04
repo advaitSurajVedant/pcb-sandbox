@@ -9,3 +9,4 @@ Plan runs/referee/pcb-4lqg1/plan-r23.json (router 66a6bc35, PCB_E190=1, no v58).
 NEXT: poll gpu-run --status; autopsy c1..c3 (tools/autopsy.py run); compare vs v40 e14 c1/c2 (cmp_e190.py in pcb-yau8 as model): clean>=46 each, shorts 0, opens<175, PSLab+120ch<=30 median; lab.py exp verdict E327; write reports/evaluated line.
 11-03 19:30 poll: c2 only 3 boards done (results in runs/wt/e14-v57-r23/runs/eval/...c2/dev-v2-rs2), Aleste running since 17:52, load ~2, heartbeat alive. Slow vs expected; recheck next step; if no new file by ~21:30 treat as stuck.
 11-03 22:45 poll: c2 still running, files fresh (<30min). NEXT poll later; c3 not started.
+11-03 22:55 poll: c2 has 32 entries in dev-v2-rs2, job alive. NEXT poll later.
