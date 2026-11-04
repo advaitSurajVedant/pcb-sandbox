@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E337 and E133 showed the rigid ribbon (full bus width at every cell) fails even inside the designer's own corridor; every learn step so far ranked plans for that ribbon (E335 layer/order, E336 run length, E337 whole plan). This changes the lay itself to wire by wire, each wire beside its neighbour, and learns the lay's per-step moves from the designers' copper, not the plan. E063 learned a per-cell route map for single connections from 10 boards; this learns moves of bus wires beside a neighbour from 379 boards.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-04T04:27:55",
+   "cycle": "20261104-042336-c1",
+   "by": "builder",
+   "note": "wire-by-wire lay W, lay alone, 34 boards"
+  },
+  {
+   "when": "2026-11-04T04:35:08",
+   "cycle": "20261104-042336-c1",
+   "by": "builder",
+   "note": "informational: step 1 result. W vs D, lay alone, 34 boards: >=20% more designer mm and no fewer wires on 0/4 named, 5/30 train (bar 2/4, 10/30); mean coverage D 0.252, W 0.271, WO 0.190 (bar 0.35); followed share of length 0.68. Rejections (all attempts) W: nopath1 1557, start_blocked 392, follow_b…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

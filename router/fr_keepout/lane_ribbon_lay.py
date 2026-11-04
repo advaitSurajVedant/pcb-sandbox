@@ -515,9 +515,93 @@ def main():
             rec.update(laid=True, layer="F" if lay == pcbnew.F_Cu else "B", direct=True, laid_wires=len(plan),
                        length_mm=round(sum(math.hypot(b2_[0] - a2_[0], b2_[1] - a2_[1]) for d_ in dp for a2_, b2_ in zip(d_, d_[1:])), 1))
             groups_out.append(rec); continue
+        if _E.get("E338_LAY", "") == "W":   # E338: wire by wire, each wire follows its neighbour
+            from types import SimpleNamespace as _NS
+            from router.fr_keepout import wire_lay as _wl
+            if time.time() - T0 > 240:
+                rec.update(laid=False, why="time"); groups_out.append(rec); continue
+            vd = tomm(nc.GetViaDiameter()) if nc else 0.6
+            vdrill = tomm(nc.GetViaDrill()) if nc else 0.3
+            cm_w, tries_w = None, []
+            if ORA:
+                nets_ = [u[2].GetNetname() for u in uw]
+                sg = [x for nn_ in nets_ for x in DT.get(nn_, {}).get("seg", []) if x[4] in (pcbnew.F_Cu, pcbnew.B_Cu)]
+                vs = [v_ for nn_ in nets_ for v_ in DT.get(nn_, {}).get("via", [])]
+                if not sg:
+                    rec.update(laid=False, why="ora_nocopper"); groups_out.append(rec); continue
+                corr = np.zeros((H, W), bool)
+                lenl = {pcbnew.F_Cu: 0.0, pcbnew.B_Cu: 0.0}
+                for x1, y1, x2, y2, l_ in sg:
+                    lenl[l_] += math.hypot(x2 - x1, y2 - y1)
+                    m_ = max(2, int(math.hypot(x2 - x1, y2 - y1) / (G / 2)))
+                    for q_ in range(m_ + 1):
+                        ii, jj = ridx(x1 + (x2 - x1) * q_ / m_, y1 + (y2 - y1) * q_ / m_)
+                        if 0 <= ii < H and 0 <= jj < W:
+                            corr[ii, jj] = True
+                cm_w = binary_dilation(corr, iterations=2) if ORA == "O" else None
+                dom = max(lenl, key=lenl.get)
+                if len(vs) >= 2:
+                    cutv = sorted((v_[0] - cn[0]) * ux + (v_[1] - cn[1]) * uy for v_ in vs)[len(vs) // 2]
+                    before = {pcbnew.F_Cu: 0.0, pcbnew.B_Cu: 0.0}
+                    for x1, y1, x2, y2, l_ in sg:
+                        if ((x1 + x2) / 2 - cn[0]) * ux + ((y1 + y2) / 2 - cn[1]) * uy < cutv:
+                            before[l_] += math.hypot(x2 - x1, y2 - y1)
+                    tries_w.append(("split", max(before, key=before.get), cutv))
+                tries_w.append(("single", dom, None))
+                tries_w.append(("single", pcbnew.B_Cu if dom == pcbnew.F_Cu else pcbnew.F_Cu, None))
+            else:
+                tries_w = [("single", L_, None) for L_ in LAYS]
+                for L_ in LAYS:
+                    for fr_ in (0.5, 0.35):
+                        tries_w.append(("split", L_, t_s + fr_ * (t_e - t_s)))
+            wp = pe
+            CW = _NS(G=G, w=w, clr=clr, pe=wp, vd=vd, ux=ux, uy=uy, cn=cn, t_s=t_s, t_e=t_e, uw=uw, H=H, W=W, X0=X0, Y0=Y0,
+                     ridx=ridx, allpads=allpads, tomm=tomm, DBG=DBG, F_Cu=pcbnew.F_Cu, B_Cu=pcbnew.B_Cu, pad_mask=pad_mask,
+                     edge=edge, laid_masks=laid_masks, line_elem=line_elem, cm=cm_w, search=search, simplify=simplify,
+                     offset_pts=offset_pts, valid=valid, accepted=accepted, CUR_OWN=CUR_OWN, dense=_dense, tries=tries_w,
+                     deadline=T0 + 270)
+            res = _wl.lay_group(CW)
+            if not res["wires"]:
+                rec.update(laid=False, why="w_none", w_fails=res["allfails"]); groups_out.append(rec); continue
+            hq = int(math.ceil((w / 2 + clr) / G))
+            for wd_ in res["wires"]:
+                ne, fe, p, q = res["uw"][wd_["k"]]
+                segs_ = [(wd_["pts"], wd_["layer"])]
+                ent = dict(net=p.GetNetname(), near=p.GetParentFootprint().GetReference() + "-" + p.GetNumber(),
+                           far=q.GetParentFootprint().GetReference() + "-" + q.GetNumber(), w=w, clr=clr,
+                           layer="F.Cu" if wd_["layer"] == pcbnew.F_Cu else "B.Cu",
+                           pts=[[round(x, 3), round(y, 3)] for x, y in wd_["pts"]], group=len(groups_out))
+                accepted.setdefault(wd_["layer"], []).append(wd_["pts"])
+                if wd_["pts2"] is not None:
+                    v_ = wd_["via"]
+                    ent.update(layer2="F.Cu" if wd_["layer2"] == pcbnew.F_Cu else "B.Cu",
+                               pts2=[[round(x, 3), round(y, 3)] for x, y in wd_["pts2"]],
+                               via=[round(v_[0], 3), round(v_[1], 3)], vd=vd, vdrill=vdrill)
+                    segs_.append((wd_["pts2"], wd_["layer2"]))
+                    accepted.setdefault(wd_["layer2"], []).append(wd_["pts2"])
+                    via_ = pcbnew.PCB_VIA(board)
+                    via_.SetPosition(pcbnew.VECTOR2I(mm(v_[0]), mm(v_[1]))); via_.SetWidth(mm(vd)); via_.SetDrill(mm(vdrill))
+                    via_.SetNetCode(p.GetNetCode()); via_.SetViaType(pcbnew.VIATYPE_THROUGH); via_.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
+                    board.Add(via_)
+                lanes_out.append(ent)
+                for sp_, sl_ in segs_:
+                    for (x1, y1), (x2, y2) in zip(sp_, sp_[1:]):
+                        if math.hypot(x2 - x1, y2 - y1) < 1e-4:
+                            continue
+                        t = pcbnew.PCB_TRACK(board)
+                        t.SetStart(pcbnew.VECTOR2I(mm(x1), mm(y1))); t.SetEnd(pcbnew.VECTOR2I(mm(x2), mm(y2)))
+                        t.SetWidth(mm(w)); t.SetLayer(sl_); t.SetNetCode(p.GetNetCode()); board.Add(t)
+                        for q_ in range(max(2, int(math.hypot(x2 - x1, y2 - y1) / (G / 2))) + 1):
+                            m2 = max(2, int(math.hypot(x2 - x1, y2 - y1) / (G / 2)))
+                            ii, jj = ridx(x1 + (x2 - x1) * q_ / m2, y1 + (y2 - y1) * q_ / m2)
+                            laid_masks[sl_][max(ii - hq, 0):ii + hq + 1, max(jj - hq, 0):jj + hq + 1] = True
+            rec.update(laid=True, layer=res["kind"], w_planned=len(res["wires"]), w_fol_mm=round(res["fol_mm"], 1),
+                       w_tot_mm=round(res["tot_mm"], 1), w_fails=res["allfails"], w_vias=sum(1 for x in res["wires"] if x["pts2"] is not None))
+            groups_out.append(rec)
+            continue
         split_res = None
         if ORA:
-            nets_ = [u[2].GetNetname() for u in uw]
+            nets_ =[u[2].GetNetname() for u in uw]
             sg = [x for nn_ in nets_ for x in DT.get(nn_, {}).get("seg", []) if x[4] in (pcbnew.F_Cu, pcbnew.B_Cu)]
             vs = [v_ for nn_ in nets_ for v_ in DT.get(nn_, {}).get("via", [])]
             corr = np.zeros((H, W), bool)
