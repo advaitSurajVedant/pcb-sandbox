@@ -7,7 +7,7 @@
  "hypothesis": "Our search loses bus wires at the pin rows (431 real pad stops, lane starts too close to neighbour pads) where the designer's own fan-out passes (F .333 vs S .275); a model trained on designers' fan-outs from boards it never saw recovers at least half of that gap, more than a plain rule fan-out does.",
  "change": "Step 1 (no job): data set from designers' boards with bundles, never the 34 lay boards (held out) nor test boards, at least 200 boards: one sample per bus wire end, a 3 mm window turned to its pin row (channels: pads in true shape own/other net, keep-outs, edge, neighbour bus pads, the plan's lane target at the window edge); label = the designer's path in the window. Plain baselines in the same windows: our search (E343_PADFIX=1) and a rule (straight out of the pad until clear of the row, then 45 deg to the lane). A short data note: format, what is added or dropped, counts, loss. Trainer smoke-tested on CPU. Step 2: GPU training via tools/gpu-run. Step 3: the model's path as the lay's fan-out proposal (E344_FANOUT=1), our search between; lay alone arms S, Rule, M, F on the 34 boards. Step…",
  "check": "On the 34 held-out lay boards, lay alone: M keeps more designer side-by-side mm than S on more boards than not (sign test p<.1), mean coverage M-S >= .03 and M > Rule; 0 new KiCad clearance errors on Aleste, karabas-nano, Control_20Board, srambo_1. Card: train and held-out share of windows whose path passes the pad check and stays within 0.2 mm of the designer's, for M, S and Rule.",
- "budget": 4,
+ "budget": 6,
  "why_budget": "",
  "why_new": "E342 stopped at its gate (F-S .039) because our pad check also blocked the designer's fan-outs; E343 fixed that check (true shape, 0 new KiCad errors), so F-S is .058. New: a rule fan-out baseline, and the model's path is judged by the same true-shape check.",
  "bugfix": "",
@@ -55,6 +55,12 @@
    "by": "lead",
    "cycle": "20261104-064213-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-04T06:55:15",
+   "by": "lead",
+   "cycle": "20261104-065326-c1",
+   "what": "budget +2: Step 1 was logged twice (one builder step); and the trainer cannot start by file path as the GPU launcher calls it (ModuleNotFoundError: router), so one prep step precedes the launch"
   }
  ]
 }

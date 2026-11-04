@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [gpu-run starts scripts by path: E344 trainer died on "from router.learn" (11-04) → `uv run python <path> --help` at PLAN before a launch bead](plan_trainer_start_by_path_before_launch.md) — 11-04
 - [3-exp cap + 2 Referee-only exps left no slot when learn gate passed (E343 F-S .060); stopping a scoring exp drops its versions; core gets a no-cap diagnose (E345)](plan_slot_squeeze_referee_only_exps.md) — 11-04
 - [exp new prints similar list after creating: tail hid it → duplicate E341; lab lessons cut at ~400 chars → builder handoff](plan_exp_new_output_tail_duplicate.md) — 11-04
 - [Equal new errors in model/random/no-spot arms (E339 pwm 2/2/2, karabas 40/40/40) → rip/put-back fails, not model; fix on small boards, gate Aleste](plan_control_arm_same_errors_procedure_fails.md) — 11-04
