@@ -29,6 +29,12 @@
    "cycle": "20261104-153938-c1",
    "by": "builder",
    "note": "fix reader crash, coverage cap"
+  },
+  {
+   "when": "2026-11-04T15:45:21",
+   "cycle": "20261104-154315-c1",
+   "by": "builder",
+   "note": "both-grids setting, offline check, draft"
   }
  ],
  "status": "running",

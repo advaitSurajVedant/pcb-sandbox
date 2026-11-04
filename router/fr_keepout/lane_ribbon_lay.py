@@ -1129,4 +1129,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if __import__("os").environ.get("E359_GRID") == "both":   # E359: coarse and 0.125 mm grids, keep the one with more laid mm
+        from router.fr_keepout import lay_both
+        lay_both.run(sys.argv[1], sys.argv[2])
+    else:
+        main()
