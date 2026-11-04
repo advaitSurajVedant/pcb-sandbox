@@ -10,7 +10,7 @@ from router import e338_lay_search as m
 m.OUT = m.ROOT / "runs/builder/e344/lay"
 PROPS = m.ROOT / "runs/builder/e344/props"
 BASE = {"E338_EXACT": "1", "E340_LOG": "1", "E343_PADFIX": "1", "E340_ARM": "P"}
-for a in ("rule", "exitrule", "mribbon", "mexit"):
+for a in ("rule", "exitrule", "mribbon", "mexit", "designer", "search"):
     m.ARMS["P" + a] = dict(BASE)
 _one = m.one
 

@@ -41,6 +41,12 @@
    "cycle": "20261104-070354-c1",
    "by": "builder",
    "note": "step 5: launch fan-out training; exit rule baseline, use harness"
+  },
+  {
+   "when": "2026-11-04T07:25:27",
+   "cycle": "20261104-072219-c1",
+   "by": "builder",
+   "note": "step 6: check arm P (Pdesigner/Psearch) on Control, then lay 34 boards with models"
   }
  ],
  "status": "running",
@@ -79,6 +85,24 @@
    "by": "lead",
    "cycle": "20261104-065326-c1",
    "what": "budget +2: Step 1 was logged twice (one builder step); and the trainer cannot start by file path as the GPU launcher calls it (ModuleNotFoundError: router), so one prep step precedes the launch"
+  },
+  {
+   "when": "2026-11-04T08:21:50",
+   "by": "builder",
+   "cycle": "20261104-072219-c1",
+   "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
   }
- ]
+ ],
+ "card": {
+  "task": "Predicts a bus wire's path out of its pin row (3 mm window): ribbon model aims at the plan's lane, exit model aims at the designer's own exit point",
+  "inputs": "Window raster 60x70: own and other-net pads in true shape, keep-outs, edge, neighbour bus pads, lane target mark (exit model: exit mark)",
+  "label": "The designer's own wire path inside the window",
+  "data": "4521 windows from 287 designer boards; train 3951/253 boards, held-out val 570/34 boards; use test on 34 held-out lay boards (lay alone)",
+  "metric": "share of windows within 0.2 mm of designer path (ribbon model)",
+  "baseline_name": "lane rule (straight out, 45 deg to lane)",
+  "why_failed": "Exit model .672 vs exit rule .546 within 0.2 (train .667), but it is given the designer's exit point; in the lay it ties the exit rule (coverage .308 vs .310). Ribbon model loses to our search on kept mm (6 wins/17 losses). Pad-pass share of models not measured (build too slow for one step). Labels are one designer's choice.",
+  "baseline": 0.375,
+  "train": 0.399,
+  "heldout": 0.44
+ }
 }
