@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-04T06:58:16",
+   "cycle": "20261104-065326-c1",
+   "by": "builder",
+   "note": "step: split replayed-path loss into buckets"
+  },
+  {
+   "when": "2026-11-04T07:02:33",
+   "cycle": "20261104-065326-c1",
+   "by": "builder",
+   "note": "R buckets (net mm, 34 boards): f multi-pin trees 33.4%, a unplanned 27.7%, c span 0.7%, b/d/e 0; removing f alone ->.738, a alone ->.683 (both >.60). srambo 1.41 = net-name mismatch (16/60 nets no designer copper). runs/builder/e345/table.txt"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
