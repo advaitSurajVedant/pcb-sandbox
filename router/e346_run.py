@@ -9,6 +9,8 @@ from router import e338_lay_search as m
 m.OUT = m.ROOT / "runs/builder/e346/lay"
 m.ARMS["P"] = dict(m.ARMS["R"], E346_PLAN="1")
 m.ARMS["P2"] = dict(m.ARMS["P"], E346_MULTIVIA="1")  # P + designer paths with 2+ vias laid piece by piece
+for _a, _g in (("SP", "none"), ("CP", "designer"), ("LP", "line")):
+    m.ARMS[_a] = dict(m.ARMS["P2"], E340_ARM="S", E347_GUIDE=_g)
 if __name__ == "__main__":
     if "--arms" not in sys.argv:
         sys.argv += ["--arms", "R"]
