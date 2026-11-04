@@ -7,7 +7,7 @@
  "hypothesis": "The lay's hard 240 s clock, not the search, is what leaves big boards' bundles unlaid (Aleste SR 19 of 57 groups, fine grid 56 of 57). With a clock that grows with the board and stops on no progress, and the 0.125 mm grid where the coarse grid rejects pad gaps, pooled side-by-side coverage on the 34 lay boards rises above the coarse lay's.",
  "change": "lane_ribbon_lay: replace the fixed 240/270 s checks with one env clock (E359_LAYCAP, default 240 = old behaviour) and stop on no progress (no group laid in the last N s); write seconds per stage (grid build, each group) to lay.json; fix the read-only input copy (unlink before copy). Arms on all 34 boards: SR-T (coarse grid, clock 1200 s) and SW1-T (0.125 mm grid, clock 1200 s); per board take the arm with more side-by-side length as arm BEST (informational pick rule, decided on the 26 non-gate boards).",
  "check": "34 lay boards, SR row from E356 as the old baseline: groups unlaid for time = 0 on every board that ends before 1200 s; pooled coverage SW1-T >= .20 and >= SR-T + .03 (or BEST >= SR-T + .03 if SW1-T alone fails on open boards); lay <= 1200 s on every board; 0 new KiCad clearance errors on Aleste, karabas-nano, Control_20Board, srambo_1. Pass = version for the Referee.",
- "budget": 3,
+ "budget": 5,
  "why_budget": "",
  "why_new": "E356 found the grid; this one removes the lay's fixed 240 s clock (never named before; E099/E108/E174/E186 were Freerouting/repair stage time, not the bus lay) and measures seconds per lay stage",
  "bugfix": "",
@@ -61,6 +61,12 @@
    "by": "lead",
    "cycle": "20261104-152400-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-04T15:44:10",
+   "by": "lead",
+   "cycle": "20261104-154315-c1",
+   "what": "budget +2: partial gate (19/34) passes on the fallback: BEST (keep the grid that lays more copper, a rule the router has) .170 vs coarse .131; needs 1 step to wire BEST as a router setting and 1 to register the version after the full read"
   }
  ]
 }
