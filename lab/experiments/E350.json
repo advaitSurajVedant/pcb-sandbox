@@ -1,0 +1,47 @@
+{
+ "id": "E350",
+ "title": "Bus lay's path search sees pads exactly as its own check does: true pad shape, clearance once, fine steps by pins",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "The search uses a .25 mm grid with pads grown by clearance plus slack and then again by width plus two clearances, while the check (fixed in E343) uses the true pad shape at one clearance. So the search walls itself in where the designer passed and elsewhere finds paths the check throws away. One obstacle model shared by both should recover most of those three classes.",
+ "change": "In lane_ribbon_lay.py search(): build the blocked map from the same true-shape pad test the check uses (one clearance, half width), with a finer step (.05-.1 mm) within 1 mm of pads and .25 mm elsewhere, and run the exact check on each candidate step near pads instead of after the whole leg. No change to the plan, window, lay order or Freerouting.",
+ "check": "Offline, router/e346_run.py --arms SP on the same boards as E348 + scripts/e348_table.py: pooled SP coverage from .073 to >= .20 and mean (32 boards) from .290 to >= .35; walled + valid + clearance-doubled classes down by half (13705 -> <= 6850 mm); 0 new KiCad clearance errors on Aleste, karabas, Control, srambo_1; lay time per board no more than 3x. Only if it passes: one real run vs v57 in a later step.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E343 fixed only the check (true pad shape); the search kept its grid-and-dilation obstacles. E348 measured that this mismatch is most of the search's loss; this changes the search, not the check.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-04T09:39:58",
+ "by": "lead",
+ "cycle": "20261104-093717-c1",
+ "similar": [
+  {
+   "id": "E343",
+   "score": 0.53
+  },
+  {
+   "id": "E344",
+   "score": 0.32
+  },
+  {
+   "id": "E137",
+   "score": 0.29
+  }
+ ],
+ "tasks": [],
+ "target": "walled on the 32 lay boards (Aleste, karabas-nano, Control_20Board, srambo_1 and 28 more): our own search on plan P2 keeps .073 of the designer's side-by-side bus length pooled vs .453 for the designer's paths; 13705 of the 17259 mm gap is search/check disagreement: walled by pads/edge alone 6870 mm, check rejects the search's path 5286 mm, clearance counted twice 1549 mm",
+ "history": [
+  {
+   "when": "2026-11-04T09:39:58",
+   "by": "lead",
+   "cycle": "20261104-093717-c1",
+   "what": "created"
+  }
+ ]
+}

@@ -25,11 +25,11 @@
    "note": "SP loss traced: walled 6870mm, own earlier legs 6146, valid 5286 of 17259 gap; see runs/builder/e348/step1.txt"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The search, not the plan, loses the bus length (SP .073 vs designer replay .453 pooled, 17259 mm). Per failed leg vs replay: own earlier legs of the same bundle block later ones 6146 mm (244 legs); the exact pad/clearance check rejects a path the search found 5286 mm; search walled in by pads/edge alone 6870 mm (3833 of it on d20_tri_r1.0 where the replay keeps 0 too, so ~3037 on boards with a ga…",
  "created": "2026-11-04T09:05:45",
  "by": "lead",
  "cycle": "20261104-090327-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261104-090327-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-04T09:39:47",
+   "by": "lead",
+   "cycle": "20261104-093717-c1",
+   "what": "stopped: The search, not the plan, loses the bus length (SP .073 vs designer replay .453 pooled, 17259 mm). Per failed leg vs replay: own earlier legs of the same bundle block later ones 6146 mm (244 legs); the exact pad/clearance check rejects a path the search found 5286 mm; search walled in by p…"
   }
- ]
+ ],
+ "ended": "2026-11-04T09:39:47"
 }
