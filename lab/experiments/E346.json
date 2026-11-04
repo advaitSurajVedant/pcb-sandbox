@@ -37,11 +37,11 @@
    "note": "step 3: arm P2 (P + 2+ via designer paths laid piece by piece, E346_MULTIVIA=1): pooled side-by-side .420 (P .362, R .230) >= .40 gate met; mean coverage .590 (P .557, R .486); multivia loss 0 (was 7207 mm); 0 clearance errors. Left a-loss: exact-check valid 5578, via_pad 1636. other_pair 21919 mm:…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The loss was the plan, not the lay: planning every bundle pin pair (P) and laying designer paths with 2+ vias piece by piece (P2) lift pooled side-by-side R .230 > P .362 > P2 .420 (coverage .486/.557/.590), 32 boards, 0 clearance errors. Left: exact-check 5578 mm, via_pad 1636; unlaid other pairs 21919 mm (18% a measure artefact). Gate .40 met: core fix next.",
  "created": "2026-11-04T07:06:13",
  "by": "lead",
  "cycle": "20261104-070354-c1",
@@ -73,6 +73,13 @@
    "by": "lead",
    "cycle": "20261104-072219-c1",
    "what": "budget +1: Step 2 reached .362 (R .230) but its largest named loss, 7207 side-by-side mm, is the replay's rule that drops any designer path with 2+ vias (e340_replay_lay.py:181). The core bet lets a bundle change layer as often as it needs, so that rule is not part of the plan we are testing. One m…"
+  },
+  {
+   "when": "2026-11-04T08:44:50",
+   "by": "lead",
+   "cycle": "20261104-084346-c1",
+   "what": "stopped: The loss was the plan, not the lay: planning every bundle pin pair (P) and laying designer paths with 2+ vias piece by piece (P2) lift pooled side-by-side R .230 > P .362 > P2 .420 (coverage .486/.557/.590), 32 boards, 0 clearance errors. Left: exact-check 5578 mm, via_pad 1636; unlaid oth…"
   }
- ]
+ ],
+ "ended": "2026-11-04T08:44:50"
 }

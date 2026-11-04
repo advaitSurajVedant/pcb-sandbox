@@ -175,7 +175,7 @@ def line_elem(d, width):
     return e
 
 
-def search(obst, Wr, s, e, turn=0.5, free=None, lab=None):
+def search(obst, Wr, s, e, turn=0.5, free=None, lab=None, guide=None):
     if free is None:
         free = [~binary_dilation(obst, structure=line_elem(d, Wr)) for d in range(8)]
     H, W = obst.shape
@@ -191,7 +191,7 @@ def search(obst, Wr, s, e, turn=0.5, free=None, lab=None):
     rg = 0.3 / G
     def hh(i, j):   # admissible A* bound: octile distance to the goal disc (step costs 1 / 1.414)
         a, b = abs(i - e[0]), abs(j - e[1])
-        return max(0.0, (max(a, b) + 0.414 * min(a, b)) - 1.5 * rg)
+        return max(0.0, (max(a, b) + 0.414 * min(a, b)) - 1.5 * rg) * (0.3 if guide is not None else 1.0)
     pq = [(hh(*s), 0.0, s, -1)]; dist = {(s, -1): 0.0}; prev = {}
     goal = None
     pops = 0
@@ -208,7 +208,7 @@ def search(obst, Wr, s, e, turn=0.5, free=None, lab=None):
             ni, nj = cell[0] + dy, cell[1] + dx
             if not (0 <= ni < H and 0 <= nj < W) or not free[d][ni, nj] or not free[d][cell]:
                 continue
-            nc = c + (1.414 if dx and dy else 1.0) + (turn if d0 >= 0 and d != d0 else 0.0)
+            nc = c + (1.414 if dx and dy else 1.0) * (0.3 if guide is not None and guide[ni, nj] else 1.0) + (turn if d0 >= 0 and d != d0 else 0.0)
             if nc < dist.get(((ni, nj), d), 1e18):
                 dist[((ni, nj), d)] = nc; prev[((ni, nj), d)] = (cell, d0)
                 heapq.heappush(pq, (nc + hh(ni, nj), nc, (ni, nj), d))

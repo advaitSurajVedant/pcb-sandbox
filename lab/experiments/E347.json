@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E063, E098 and E220 steered older lays whose plan dropped most bundles and whose pad check blocked the designer's own copper (fixed in E343); E220 found corridors were not what the search lacked then. Now the plan is fixed (E346 arm P lays every bundle pin pair) and the gap between our search and the designer's path is measured for the first time on the same plan; and the gate is the oracle guide on that plan before any training.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-04T08:46:34",
+   "cycle": "20261104-084346-c1",
+   "by": "builder",
+   "note": "build E347_GUIDE in lay search; run SP/CP/LP arms on plan P2"
+  },
+  {
+   "when": "2026-11-04T09:02:16",
+   "cycle": "20261104-084346-c1",
+   "by": "builder",
+   "note": "step1 result: mean cov SP .290, CP .308 (+.018, 25 wins/7 losses p=.002), LP .289 (-.001 vs SP); replay P2 .590. Gate (CP-SP>=.05) FAILED: designer path as soft guide barely helps, search not path-choice-limited. DRC clearance errors in own-search arms (SP 8/6/0/4, CP 2/12/0/4 on Aleste/karabas/Con…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
