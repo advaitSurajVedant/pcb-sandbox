@@ -29,6 +29,12 @@
    "cycle": "20261103-222802-c1",
    "by": "builder",
    "note": "launched e328-20261103-223129"
+  },
+  {
+   "when": "2026-11-03T23:07:41",
+   "cycle": "20261103-230224-c1",
+   "by": "builder",
+   "note": "Step 3 of 3 (read): script scripts/e328_read.py, table runs/builder/e328/s2.md. 25% run agrees with full runs on 4 of 5 boards (karabas misranked); Aleste T/C 25% pending."
   }
  ],
  "status": "running",
