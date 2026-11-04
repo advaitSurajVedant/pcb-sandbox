@@ -25,11 +25,11 @@
    "note": "R buckets (net mm, 34 boards): f multi-pin trees 33.4%, a unplanned 27.7%, c span 0.7%, b/d/e 0; removing f alone ->.738, a alone ->.683 (both >.60). srambo 1.41 = net-name mismatch (16/60 nets no designer copper). runs/builder/e345/table.txt"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Designer paths replayed through our lay (34 lay boards, true-shape pad check) lose their length in the lay's PLAN, not in laying: of 78399 mm designer bundle-net copper, 33.4% is on multi-pin nets where the lay lays one pad-to-pad path (f), 27.7% on nets the lay never plans (a); laid-but-short 0.7%, pad stops/extract/adjacency 0. Side-by-side (pooled .230): a 40%, f 36%. Removing f alone -> mean…",
  "created": "2026-11-04T06:44:44",
  "by": "lead",
  "cycle": "20261104-064213-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261104-064213-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-04T07:05:06",
+   "by": "lead",
+   "cycle": "20261104-070354-c1",
+   "what": "stopped: Designer paths replayed through our lay (34 lay boards, true-shape pad check) lose their length in the lay's PLAN, not in laying: of 78399 mm designer bundle-net copper, 33.4% is on multi-pin nets where the lay lays one pad-to-pad path (f), 27.7% on nets the lay never plans (a); laid-but-s…"
   }
- ]
+ ],
+ "ended": "2026-11-04T07:05:06"
 }
