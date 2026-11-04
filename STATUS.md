@@ -1,12 +1,11 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet (keep bus wires together), Aleste board: laying our bus wires first as fixed copper failed. The bus wires all survived and more of each bus stayed side by side (18.3 m against 15.9 m), but the fixed wires left no room for other wires to change layer: 125 connections stayed open against 46 for the plain router (same end-of-run repair pass). The same lesson came on two other boards a week ago. No answer needed.
-- So the next try keeps the same bus lay but hands the bus wires to the router as movable: it may push or remove only the pieces that block a layer change. It wins if Aleste ends with at most 46 open, no shorts, and more bus kept side by side than the plain router. A 5-minute check comes first, then a 3-hour run. No answer needed.
-- Your training directive: the job that asks whether a run cut to a quarter of its time ranks two routers as their full runs do starts now (about 50 minutes, 6 boards, 2 repeats). If yes, a search over bus plans can learn from minutes-long runs instead of hours. No answer needed.
-- The champion with the end-of-run repair pass on is being scored twice more (first run: 46 of 56 clean, 118 open against 175-280). If both keep the clean boards and leave fewer opens, it becomes the champion every experiment is judged against. No answer needed.
-- What still fails with that pass on: other nets' wires in the way (58 of 154 open: karabas-nano 19, P8000 14), then layer changes (42) and early stops (41). The third experiment slot waits for the two champion runs, so it is picked from their numbers. No answer needed.
-- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs: none in November yet. Spend today (11-03): $50 of $140.
+- Main bet (keep bus wires together), Aleste board: the bus wires now go to the router as movable copper, so it can push aside the pieces that block a layer change (fixed copper left 125 open against 46). The switch works on a toy board; a 5-minute Aleste check kept about half the bus length but was too short to finish. The 3-hour run starts as soon as the training job frees the machine slot. It wins with at most 46 open, no shorts, and more bus side by side than the plain router. No answer needed.
+- Your training directive: the job asking whether a run cut to a quarter of its time ranks two routers as their full runs do is running (since 22:31, about 50 minutes). On the Aleste pair it runs without the end-of-run repair pass by mistake; that pair is counted but flagged, and rerun only if the answer hinges on it. No answer needed.
+- The champion with the end-of-run repair pass on is still being scored twice more (since 17:19). If both runs keep the clean boards and leave fewer opens, it becomes the champion every experiment is judged against. No answer needed.
+- The third experiment slot waits for those two runs: it will attack other nets' wires in the way (the biggest cause with the pass on: 58 of 154 open, karabas-nano 19, P8000 14). No answer needed.
+- Champions: Router v40, 45 of 56 clean on dev-v2 (e11; 46/46 under e14). Placement: joint-search-v5, 19 of 35 on place-v2 (e12). Hidden-test runs: none in November yet. Spend today (11-03): $52 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -39,10 +38,10 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261103-222802-c1, 11-03 22:28 PST)
-- E322 stopped 6/6: Aleste T 125 vs C 46 open (via 103 vs 36); import snapshot 158 vs 73; 1968/1968 trunk segments intact; side by side 18307 vs 15957 mm. Same lesson as E216 (fixed bundle copper).
-- E329 (core) opened: same lay, trunks as normal wires (U) or shove_fix (S). Gain: Aleste <= 46 open, 0 shorts, side by side >= 17000 mm. Budget 3.
-- Builder, one step: [E328] launch router/e328_job.py --aleste (P0, one command), then [E329] s1 switch + toy DSN + 5-min Aleste counts (P0, no launch). Next step: E328 s2 read, E329 s2 launch.
-- Referee job e14-v57-r23 (E327 runs 2-3, pcb-4lqg1) still running at 22:28. Its rows decide the champion and the third slot (wires cause: karabas-nano, P8000).
-- Open: E327 1/2 (finish), E328 1/2 (diagnose), E329 0/3 (core). RFCs: none. No new directive.
+## Next (PLAN c20261103-224220-c1, 11-03 22:42 PST)
+- E329 s1 done: E329_TRUNK_TYPE switch; shove_fix acts as fix in a toy DSN, arm S dropped; 5-min U cut by budget (1140 open at import, trunk length kept 51.3%, 439/1968 exact segments).
+- E328 job e328-20261103-223129 running; Aleste T/C arms lack PCB_E190 (launcher bug) -> flagged, not relaunched. Budget 2 -> 3 (launch step logged twice).
+- Builder, one step: if e328 ended, [E329] launch U 9900 s (pcb-vzoh5, check PCB_E190=1 first) and [E328] read (pcb-6uuwy); else [E328] read script on finished runs, launch next step.
+- Referee job e14-v57-r23 (E327 runs 2-3, pcb-4lqg1) running since 17:19. Its rows decide the champion and the third slot (wires: karabas-nano, P8000).
+- Open: E327 1/2 (finish), E328 3/3 (diagnose), E329 1/3 (core). RFCs: none. No new directive.
 - Not re-tried: walled power pins (E068, E231, E260); lane-to-pad legs (E247, E248, E250); wire copy between runs (E302); lane lock (E289, E291); legalize same-net rule (E305); pre-route lane check (E303); lanes on karabas (E312, E227); fixed lanes on P8000 (E313); designer layer-change labels (E224, E280, E316, E317); forced early layer change (E177); per-pair short lay on Aleste (E318); one-at-a-time chain trunk (E321); bus lay on non-Aleste boards (E326); fixed whole trunks before Freerouting (E216, E322).
