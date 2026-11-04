@@ -23,6 +23,18 @@
    "cycle": "20261104-064213-c1",
    "by": "builder",
    "note": "data: 4521 windows, train 3951/253 boards, val 570/34; held-out 34 lay boards. Pad-pass/within-0.2: designer .96/-, Rule .83/.35, Search .83/.02 (train). Trainer CPU smoke ok, loss .70->.50."
+  },
+  {
+   "when": "2026-11-04T06:56:54",
+   "cycle": "20261104-065326-c1",
+   "by": "builder",
+   "note": "step 2: make trainer launchable, add exit target"
+  },
+  {
+   "when": "2026-11-04T06:58:11",
+   "cycle": "20261104-065326-c1",
+   "by": "builder",
+   "note": "trainer runs by path; --target ribbon|exit; job trains both (smoke 20 steps: loss .76/.79, ok). Launch next step: tools/gpu-run e344-train uv run python router/learn/e344_job.py --steps 6000 --eval-every 500. Rule-at-exit baseline not done."
   }
  ],
  "status": "running",
