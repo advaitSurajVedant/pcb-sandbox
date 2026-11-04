@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Builder left finished write bead in_progress → launch bead blocked (E331 pcb-vzoh5) → close prep at PLAN if done-when met](plan_prep_bead_left_in_progress_blocks_launch.md) — 11-03
 - [Quarter-time run ranks routers only when gap >~4 opens (E328: PSLab, 120ch ok; karabas wrong) → screen only there](plan_quarter_run_screen_gap_rule.md) — 11-03
 - [Builder skipped a no-job read twice even with DO NOT SKIP (E328 11-03) → bd in_progress + "(this needs no job)" in title; check launch lines vs gpu-run router/ rule](plan_builder_skips_slot_held_branch.md) — 11-03
 - [Wires blockers straight, not detours (E330: P8000 92%, karabas 72% ≤1.1x designer) → lane/layer per net, not shortening](plan_wires_blockers_straight_not_detours_e330.md) — 11-03
