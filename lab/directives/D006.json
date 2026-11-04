@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "Before more GPU training, think harder about the data and how it is fed in (whole board, sections, which information), look at similar programs such as AlphaChip, check whether more data helps (a couple hundred boards at least), and build a scoring environment that rewards partial progress well.",
- "plan": "The fan-out model (learning how each bus wire leaves its pin row, from designers' boards) was not trained: handing our bus-laying step the designer's own fan-out gained only 0.04 of side-by-side length (bar 0.05), because our pad check rejects the designer's legal copper next to the pins, by less than a quarter millimetre. Experiment E343 fixes that check first and measures the fan-out gain again in its first step; at 0.05 or more the fan-out model starts on designers' boards, tested on boards it never saw against our plain search.",
+ "reading": "Train the neural model properly: think first about the data and how to train it, look at similar programs, and actually run the GPU training rather than stopping before it.",
+ "plan": "The gate is met: with the pad check fixed, handing the bus-laying step the designer's own first 3 mm of each wire keeps 6 points more of their side-by-side length than our own search (34 boards, bar 5). The fan-out model (learns from designers' boards how each bus wire leaves its pin row, judged on boards it never saw against our plain search) opens as its own experiment next cycle, in the slot the pad-check experiment frees after this step; its first step builds the data and starts the GPU training. This cycle the builder makes our own search obey the same pad check, which also re-measures the model's headroom against the better search.",
  "question": "",
  "experiments": [
   "E076",
@@ -855,6 +855,12 @@
    "by": "lead",
    "cycle": "20261104-061720-c1",
    "what": "read: The fan-out model (learning how each bus wire leaves its pin row, from designers' boards) was not trained: handing our bus-laying step the designer's own fan-out gained only 0.04 of side-by-side length (bar 0.05), because our pad check rejects the designer's legal copper next to the pins, by…"
+  },
+  {
+   "when": "2026-11-04T06:36:27",
+   "by": "lead",
+   "cycle": "20261104-063329-c1",
+   "what": "read: The gate is met: with the pad check fixed, handing the bus-laying step the designer's own first 3 mm of each wire keeps 6 points more of their side-by-side length than our own search (34 boards, bar 5). The fan-out model (learns from designers' boards how each bus wire leaves its pin row, jud…"
   }
  ]
 }
