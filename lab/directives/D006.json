@@ -5,7 +5,7 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "Before more GPU training, think harder about the data and how it is fed in (whole board, sections, which information), look at similar programs such as AlphaChip, check whether more data helps (a couple hundred boards at least), and build a scoring environment that rewards partial progress well.",
- "plan": "Laying each bus wire by wire (each wire beside the one before it) kept only a little more of the designer's side-by-side length than the rigid strip (0.27 against 0.25; the bar was 0.35). The main reason: 1557 times our path search found no path even for a single wire. Our search works on a 0.25 mm grid with rounded-up clearances, and earlier tests on older code found that such a grid rejects paths the designer's own wires take. So the next step first measures how much of the designer's bus wiring our grid calls blocked (on a legal designer board it should be almost none), then reruns the wire-by-wire lay with exact clearances. Only if that keeps clearly more of the designer's length does a small network learn each wire's next move from the 379 designers' boards with buses, checked on boards it never saw.",
+ "plan": "Laying each bus wire by wire did not help, and neither did fixing our search grid: the grid did wrongly block 13% of the designers' bus wiring (it counted pad clearance twice), but with that fixed the lay kept 0.28 of the designer's side-by-side length against 0.25 (bar 0.35); what stops it is the legality check on each proposed path. So the learning bet turns to the biggest failure left after the champion's end-of-run pass: 35 connections that need a layer change (25 on the large Aleste board). Our network trained on designers' boards (with the routed wires hidden from it) predicts where a wire should change layer; on two boards it never saw it roughly halved such failures, but earlier tries on Aleste either froze every wire (nothing moved) or freed too much (the router drowned). First step: on the champion's finished boards, put the network's via at each such connection, free only the wires in a small window round it, re-route, and compare with random spots and with no spot.",
  "question": "",
  "experiments": [
   "E076",
@@ -80,7 +80,8 @@
   "E335",
   "E336",
   "E337",
-  "E338"
+  "E338",
+  "E339"
  ],
  "result": "",
  "owner_note": "",
@@ -828,6 +829,18 @@
    "by": "lead",
    "cycle": "20261104-043626-c1",
    "what": "read: Laying each bus wire by wire (each wire beside the one before it) kept only a little more of the designer's side-by-side length than the rigid strip (0.27 against 0.25; the bar was 0.35). The main reason: 1557 times our path search found no path even for a single wire. Our search works on a 0…"
+  },
+  {
+   "when": "2026-11-04T04:56:03",
+   "by": "lead",
+   "cycle": "20261104-045214-c1",
+   "what": "experiment E339: Via-spot model for the via opens left after the champion's end-of-run pass, with a ripped window round each spot"
+  },
+  {
+   "when": "2026-11-04T04:56:31",
+   "by": "lead",
+   "cycle": "20261104-045214-c1",
+   "what": "read: Laying each bus wire by wire did not help, and neither did fixing our search grid: the grid did wrongly block 13% of the designers' bus wiring (it counted pad clearance twice), but with that fixed the lay kept 0.28 of the designer's side-by-side length against 0.25 (bar 0.35); what stops it i…"
   }
  ]
 }

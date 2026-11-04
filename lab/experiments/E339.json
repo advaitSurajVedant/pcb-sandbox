@@ -1,0 +1,47 @@
+{
+ "id": "E339",
+ "title": "Via-spot model for the via opens left after the champion's end-of-run pass, with a ripped window round each spot",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "The via-spot model trained on designers' boards with the routed copper hidden (E228: held-out hit rate 46.7% vs plain rule 7.6%; PSLab 27->12, 120-channel 25->16 at full budget) places layer changes that work. E242's finisher locked all routed copper and closed 12 of 130 (0 on Aleste in a 400 s cap). With room made round each spot (other nets' copper within a small window unlocked and re-routed), the model's spots close many of the 35 via-cause opens left by the champion's end-of-run pass, where random spots and no spots do not.",
+ "change": "router/learn/viaspot finisher (E242 code), new env switch, unset = unchanged: on the champion's saved routed board, for each via-cause open (autopsy code), place the model's top spot (E228 copper-hidden model) as a movable via, unlock other nets' copper within a window (start 2 mm) round the spot and the open's two ends, route only the via-cause net and the unlocked nets with Freerouting under the board's time rule (stop on no progress, not a 400 s cap), keep the result only if legal with fewer opens. Arms: M model spot, R random spot from the same candidates, N window only (no spot). Step 1 offline on fr-keepout@v57-e14-c2 run-2 saved boards (the 7 boards with via opens). Step 2 if GO: version = v57 + this finisher, map and model card, Referee screen.",
+ "check": "Step 1 GO if arm M closes and keeps >=12 of the 35 via-cause opens (Aleste >=6 of 25), >=1.5x the better of R and N, 0 new shorts or DRC errors, no board's total opens up, and finisher time per board <=10% of that board's budget. NO-GO if M closes <=5 or not more than max(R, N): the lesson names whether spots, window or Freerouting failed (per open: spot placed, window nets, Freerouting result). Step 2: Referee screen of the version vs v57 runs on dev-v2: fewer open connections on the 7 boards, the other boards no worse.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E242 locked all routed copper (closed 12 of 130, Aleste 0 in a 400 s cap) and ran on v40's board (280 opens). This unlocks a window of other nets' copper round each spot (lock-all is the known loss, E084 7/207), runs under the 8.2 time rule, and starts from the champion's end-of-run pass board, where only 35 via-cause opens remain.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-04T04:56:03",
+ "by": "lead",
+ "cycle": "20261104-045214-c1",
+ "similar": [
+  {
+   "id": "E242",
+   "score": 0.68
+  },
+  {
+   "id": "E249",
+   "score": 0.62
+  },
+  {
+   "id": "E245",
+   "score": 0.58
+  }
+ ],
+ "tasks": [],
+ "target": "via on Aleste, 120-channel, BalthazarKeyboard (and PSLab, OpenHardwareExG, pwm-2420, karabas-nano 1 each): champion with end-of-run pass (v57 run 2) leaves 35 via-cause opens of 101 (Aleste 25, 120-channel 3, Balthazar 3); vias on Aleste 599 vs designer 1041",
+ "history": [
+  {
+   "when": "2026-11-04T04:56:03",
+   "by": "lead",
+   "cycle": "20261104-045214-c1",
+   "what": "created"
+  }
+ ]
+}
