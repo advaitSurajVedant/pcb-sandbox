@@ -9,8 +9,11 @@ import math
 import sys
 
 
-def extract(laid, kept_json, kept_board):
+def extract(laid, kept_json, kept_board, keep_all=None):
+    import os
     import pcbnew
+    if keep_all is None:
+        keep_all = os.environ.get("E333_KEEP_ALL") == "1"  # E333: keep every laid segment, stubs too (default off)
     b = pcbnew.LoadBoard(str(laid))
     tomm = pcbnew.ToMM
     tr = [t for t in b.GetTracks() if t.GetClass() == "PCB_TRACK"]
@@ -54,7 +57,7 @@ def extract(laid, kept_json, kept_board):
                     for k, pad in enumerate(pads):
                         if padnet[k] == net and pad.HitTest(v):
                             (touch if pad.IsOnLayer(lay) else other).add(k)
-            if len(touch) >= 2:
+            if len(touch) >= 2 or keep_all:
                 st["kept_components"] += 1
                 for i in ids:
                     keep.append(dict(net=net, layer=b.GetLayerName(lay), w=S[i][2], a=S[i][0], b=S[i][1]))

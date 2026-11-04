@@ -19,11 +19,11 @@
    "note": "table of 56 boards by lost bundle mm; lay offline on top 8; counts"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The extract step is the part that loses the bus plans off Aleste: the shared-gap lay lays at least half the bundle wires on 7 of the top 8 boards by lost length (Control_20Board 36/39, srambo_1 54/63, karabas-nano 67/87), but trunk_fix extract keeps only pin-to-pin trunk pieces and drops stub-only ones, so it keeps 0, 0 and 18 segments there. The loss is concentrated: of 17917 mm lost on 56 board…",
  "created": "2026-11-04T02:40:18",
  "by": "lead",
  "cycle": "20261104-023813-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261104-023813-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-04T02:58:56",
+   "by": "lead",
+   "cycle": "20261104-025702-c1",
+   "what": "stopped: The extract step is the part that loses the bus plans off Aleste: the shared-gap lay lays at least half the bundle wires on 7 of the top 8 boards by lost length (Control_20Board 36/39, srambo_1 54/63, karabas-nano 67/87), but trunk_fix extract keeps only pin-to-pin trunk pieces and drops s…"
   }
- ]
+ ],
+ "ended": "2026-11-04T02:58:56"
 }
