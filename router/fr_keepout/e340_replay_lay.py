@@ -177,10 +177,12 @@ def lay_group(C, DT, arm):
         if dp is None:
             fail("nodesign"); continue
         pieces, vs = dp
-        if len(pieces) > 2:
+        if len(pieces) > 2 and _os.environ.get("E346_MULTIVIA") != "1":
             fail("multivia"); continue
         skip = {p.GetNetCode()}
-        if arm == "P":
+        if arm == "P" and len(pieces) > 2:
+            pass  # E346 multivia: designer pieces laid as they are
+        elif arm == "P":
             # E344: fan-out head/tail from proposals (rule or model, board coordinates); layer and vias as the designer's; our search between
             def prop(pt):
                 return PROPS.get("%.2f,%.2f" % (pt[0], pt[1]))
@@ -243,19 +245,20 @@ def lay_group(C, DT, arm):
             if not edge_ok(pts):
                 C.DBG.append("edge"); fails["edge"] = fails.get("edge", 0) + 1; nfail[net] = "edge"
                 good = False; break
-        if good and vs:
-            v = vs[0]
+        for v in (vs if good else []):
             if any(nc_ != p.GetNetCode() and l_ < v[0] < r_ and t_ < v[1] < b_ for (l_, r_, t_, b_, nc_) in pad_boxes):
-                fail("via_pad"); good = False
+                fail("via_pad"); good = False; break
             elif any(math.hypot(v[0] - v2[0], v[1] - v2[1]) < vc - 0.03 for v2 in vias_g):
-                fail("via_via"); good = False
+                fail("via_via"); good = False; break
         if not good:
             continue
         L1 = pieces[0][1]
         wd = dict(k=k, pts=pieces[0][0], layer=L1, pts2=None, layer2=None, via=None)
-        if len(pieces) == 2:
+        if len(pieces) >= 2:
             wd.update(pts2=pieces[1][0], layer2=pieces[1][1], via=vs[0])
-            vias_g.append(vs[0])
+            vias_g.extend(vs)
+        if len(pieces) > 2:
+            wd["more"] = [(pieces[i][0], pieces[i][1], vs[i - 1]) for i in range(2, len(pieces))]
         for pts, L in pieces:
             gp[L].append(pts); paint(L, pts)
         wires.append(wd)

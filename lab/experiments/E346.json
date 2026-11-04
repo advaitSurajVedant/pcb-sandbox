@@ -23,6 +23,18 @@
    "cycle": "20261104-071602-c1",
    "by": "builder",
    "note": "step 2: arm P (plan = every bundle pin pair, tree nets once per pair, direct branch replays designer path) pooled side-by-side .362 vs R .230, mean coverage .557 vs .486; P < .40. Largest remaining losses: multivia 7207 mm, exact-check 'valid' 5683 mm; bucket f other_pair 20757 mm. runs/builder/e34…"
+  },
+  {
+   "when": "2026-11-04T08:39:35",
+   "cycle": "20261104-083333-c1",
+   "by": "builder",
+   "note": "arm P2: multivia pieces laid in replay + other_pair check"
+  },
+  {
+   "when": "2026-11-04T08:42:32",
+   "cycle": "20261104-083333-c1",
+   "by": "builder",
+   "note": "step 3: arm P2 (P + 2+ via designer paths laid piece by piece, E346_MULTIVIA=1): pooled side-by-side .420 (P .362, R .230) >= .40 gate met; mean coverage .590 (P .557, R .486); multivia loss 0 (was 7207 mm); 0 clearance errors. Left a-loss: exact-check valid 5578, via_pad 1636. other_pair 21919 mm:…"
   }
  ],
  "status": "running",

@@ -700,6 +700,13 @@ def main():
                     via_.SetPosition(pcbnew.VECTOR2I(mm(v_[0]), mm(v_[1]))); via_.SetWidth(mm(vd)); via_.SetDrill(mm(vdrill))
                     via_.SetNetCode(p.GetNetCode()); via_.SetViaType(pcbnew.VIATYPE_THROUGH); via_.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
                     board.Add(via_)
+                for mp_, ml_, mv_ in wd_.get("more", []):
+                    accepted.setdefault(ml_, []).append(mp_)
+                    segs_.append((mp_, ml_))
+                    via_ = pcbnew.PCB_VIA(board)
+                    via_.SetPosition(pcbnew.VECTOR2I(mm(mv_[0]), mm(mv_[1]))); via_.SetWidth(mm(vd)); via_.SetDrill(mm(vdrill))
+                    via_.SetNetCode(p.GetNetCode()); via_.SetViaType(pcbnew.VIATYPE_THROUGH); via_.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
+                    board.Add(via_)
                 lanes_out.append(ent)
                 for sp_, sl_ in segs_:
                     for (x1, y1), (x2, y2) in zip(sp_, sp_[1:]):
