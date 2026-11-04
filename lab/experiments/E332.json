@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E326 asked only whether the lay closes opens on the unclean boards (PSLab, karabas, P8000); this measures bundle length lost on every board, clean ones included, to choose where movable trunks raise the bundle score",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-04T02:55:46",
+   "cycle": "20261104-024652-c1",
+   "by": "builder",
+   "note": "table of 56 boards by lost bundle mm; lay offline on top 8; counts"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
