@@ -7,7 +7,7 @@
  "hypothesis": "A search or value net over the core's choices (Direction's learning bet; the owner's question on how to score and build the right environment) needs a reward that costs minutes, not hours. The partial score (tools/autopsy.py partial) of a run cut to a fraction of each board's time budget ranks two router variants the same way their full runs do, and its spread over 2 repeats is smaller than the gap between the variants.",
  "change": "No router change. s1: write one job (not launched this step, the builder slot is held by job e324 until ~19:00): for pairs with known full results (v40 scored launch vs v57 = v40 with PCB_E190=1, on PSLab, 120-channel, P8000, karabas-nano, OpenHardwareExG; Aleste T vs C after E322 s6), run each variant at 10% and 25% of the board's e14 time budget, 2 repeats, PCB_STAGES=1; check the job on one small board for 2 min. s2 (after launch): partial score and opens by cause per run, rank agreement with the full runs, repeat spread.",
  "check": "Reward found if the 25% run ranks the variants as the full runs do on at least 5 of 6 board pairs and its repeat spread is below the variants' gap on those boards; then it is the search's reward and the next learning step trains on it. If only on boards under N connections or not at all: name the boards it misranks, and whether the cut run's opens are mostly free (stopped early) rather than via or wires.",
- "budget": 2,
+ "budget": 3,
  "why_budget": "",
  "why_new": "Past learning work (E060, E194, E287, E319) predicted which connections end open and found no use for it; E283 found no room in ranking bundles. This measures the reward a search over plans would use, before any model: whether short runs are faithful. E324 showed which setting makes runs repeatable (pass on), which the earlier reward tries lacked.",
  "bugfix": "",
@@ -61,6 +61,12 @@
    "by": "lead",
    "cycle": "20261103-171339-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-03T22:44:25",
+   "by": "lead",
+   "cycle": "20261103-224220-c1",
+   "what": "budget +1: The launch step was logged twice by accident (builder handoff 11-03); the analysis step (s2) has not run yet: one more step to read the job's runs. Aleste pair runs without the end pass: counted but flagged; if the verdict hinges on Aleste, rerun that pair with the pass on."
   }
  ]
 }
