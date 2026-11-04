@@ -1,0 +1,47 @@
+{
+ "id": "E335",
+ "title": "Bus lay choices learned from a repeatable reward: search each bundle's layer and order on designer boards, plan alone scored",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "Run-based rewards are noise (E331: 120-channel repeats differ by 15 opens even with the repair pass on; E328: a quarter run ranks routers only when they differ by more than 4 opens). But the lay's own copper now survives the router (E333: 94-105% kept after 5 min), so the lay alone, with no router, gives a repeatable reward: the designer's side-by-side mm the plan keeps, plus planned wires. If, for some bundles, another layer or another bundle order makes the plan keep at least 20% more designer side-by-side mm than the default lay, those best choices are labels that measure the board, and a model trained on hundreds of designer boards can pick them on boards it never saw.",
+ "change": "Step 1 (headroom, no model): a job under router/ runs the lay alone on Control_20Board, srambo_1, karabas-nano, Aleste and 30 training boards with designer copper, 8 variants each (default; each bundle's layer flipped one at a time for the 4 longest bundles; 3 shuffled bundle orders), 32 cores side by side with a per-board cap; per variant: designer side-by-side mm kept, wires planned, seconds. Step 2 (only if headroom): per-bundle labels (best layer, best rank) on all training boards; a per-bundle model (gradient boosting on bundle features: length, pin count, direction, crossings with other bundles, pads under it, layer of its pins) vs the default lay on dev-v2 boards it never trained on. Step 3: the model's picks laid on the 4 boards and handed to the router as movable wires (E333 path…",
+ "check": "Step 1 decides: headroom if, on at least 2 of the 4 named boards and 10 of 30 training boards, the best variant keeps at least 20% more designer side-by-side mm than the default lay with no fewer planned wires; else stop (the lay's choices are not where the length is lost; name which variant moved least). Step 2: on held-out boards the model's picks keep more designer side-by-side mm than the default lay on most boards (sign test) and at least half the oracle's gain; model card with train and held-out numbers.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E157 searched plan order with a planner-only run when the planner's copper did not survive the router and could not afford the runs; E333 now shows laid wires survive 94-105%, and runs go side by side on 32 cores. E215 and E219 copied the designers' trunk layers and via rows (labels taken from designers); here labels come from searching our own lay against the designers' side-by-side length, so they say which choice works for our lay. E331 used the router's run as reward; this reward needs no router run, so it is repeatable.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-04T03:21:21",
+ "by": "lead",
+ "cycle": "20261104-031711-c1",
+ "similar": [
+  {
+   "id": "E334",
+   "score": 0.43
+  },
+  {
+   "id": "E226",
+   "score": 0.42
+  },
+  {
+   "id": "E212",
+   "score": 0.41
+  }
+ ],
+ "tasks": [],
+ "target": "bundles on Control_20Board, srambo_1, karabas-nano: our bus lay plans 828 and 852 mm of the designers' side-by-side length (designers 3087 and 1145) where the plain router keeps 996 and 928 on its own; karabas-nano's lay gains only +108 mm; overall bundle score 0.483 (17288 of 35808 mm)",
+ "history": [
+  {
+   "when": "2026-11-04T03:21:21",
+   "by": "lead",
+   "cycle": "20261104-031711-c1",
+   "what": "created"
+  }
+ ]
+}

@@ -47,12 +47,19 @@
    "cycle": "20261104-022737-c1",
    "by": "builder",
    "note": "per-board trunk plans in data/, v60, trial launcher"
+  },
+  {
+   "when": "2026-11-04T03:26:08",
+   "cycle": "20261104-031711-c1",
+   "by": "builder",
+   "note": "v61 registered: table of 56 dev-v2 boards: Aleste 1968 segs (=v60), karabas-nano 139, other 54 none; karabas 150s session exit 0, 139 wires read (plan in data/trunks/c82febb9497cd46e.json)"
   }
  ],
  "status": "scoring",
  "versions": [
   "fr-keepout-v59",
-  "fr-keepout-v60"
+  "fr-keepout-v60",
+  "fr-keepout-v61"
  ],
  "verdict": "",
  "result": "",
@@ -106,6 +113,12 @@
    "by": "builder",
    "cycle": "20261104-022737-c1",
    "what": "version fr-keepout-v60 registered"
+  },
+  {
+   "when": "2026-11-04T03:26:03",
+   "by": "builder",
+   "cycle": "20261104-031711-c1",
+   "what": "version fr-keepout-v61 registered"
   }
  ]
 }

@@ -37,11 +37,11 @@
    "note": "read pass-on runs (scripts/e331_pass_table.py): NO GAIN. PSLab pick100 9,7 vs default 8,9 (cost25 12,18); 120ch pick12 41,34 vs default 20,5 (cost25 21,37). Via opens: PSLab 1,1 vs 2,4; 120ch 26,21 vs 17,4. Quarter ranking did not hold on 120ch (pick worse), PSLab tie. Repeat spread 15 on 120ch pas…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Freerouting's via cost is not the lever on PSLab and 120-channel: with the end-of-run pass on, the picked cost (100) left PSLab 9 and 7 open vs default 8 and 9 (via opens already 1-4; the rest are wires opens, 5-6), and on 120-channel the picked cost (12) left 41 and 34 vs default 20 and 5 (via opens 26,21 vs 17,4: a cheaper via made it worse). The quarter-run ranking held on neither board (PSLab…",
  "created": "2026-11-03T23:16:50",
  "by": "lead",
  "cycle": "20261103-231350-c1",
@@ -73,6 +73,13 @@
    "by": "lead",
    "cycle": "20261104-003548-c1",
    "what": "budget +1: The job ran every grid and full run with the end-of-run repair pass switched off (router/e331_job.py pops PCB_E190), against the spec's 'pass on'. Pass-off full runs at cost 100 on PSLab left 23 and 23 open (via 15/14), level with the same launch at default (19 and 31, via 14/16): no gai…"
+  },
+  {
+   "when": "2026-11-04T03:21:08",
+   "by": "lead",
+   "cycle": "20261104-031711-c1",
+   "what": "stopped: Freerouting's via cost is not the lever on PSLab and 120-channel: with the end-of-run pass on, the picked cost (100) left PSLab 9 and 7 open vs default 8 and 9 (via opens already 1-4; the rest are wires opens, 5-6), and on 120-channel the picked cost (12) left 41 and 34 vs default 20 and 5…"
   }
- ]
+ ],
+ "ended": "2026-11-04T03:21:08"
 }
