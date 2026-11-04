@@ -17,6 +17,18 @@
    "cycle": "20261103-171946-c1",
    "by": "builder",
    "note": "write short-run reward job script"
+  },
+  {
+   "when": "2026-11-03T22:31:26",
+   "cycle": "20261103-222802-c1",
+   "by": "builder",
+   "note": "launch short-run reward job (Aleste pair)"
+  },
+  {
+   "when": "2026-11-03T22:31:38",
+   "cycle": "20261103-222802-c1",
+   "by": "builder",
+   "note": "launched e328-20261103-223129"
   }
  ],
  "status": "running",

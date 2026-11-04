@@ -80,14 +80,17 @@ def apply(text, kept):
     toks = staged.net_tokens(text)
     um = lambda v: str(int(round(v * 1000)))
     out, miss = [], 0
+    import os
+    ty = os.environ.get("E329_TRUNK_TYPE", "fix")  # E329: fix (default) | normal (arm U, no type) | shove_fix (arm S)
+    tys = "" if ty == "normal" else "(type %s)" % ty
     for e in kept["segments"]:
         tok = toks.get(e["net"])
         if not tok:
             miss += 1
             continue
-        out.append("    (wire (path %s %d  %s %s  %s %s)(net %s)(type fix))" % (
+        out.append("    (wire (path %s %d  %s %s  %s %s)(net %s)%s)" % (
             ribbon_standin.dsn_layer(text, e["layer"]), int(round(e["w"] * 1000)), um(e["a"][0]), um(-e["a"][1]),
-            um(e["b"][0]), um(-e["b"][1]), tok))
+            um(e["b"][0]), um(-e["b"][1]), tok, tys))
     return staged.with_wiring(text, "\n".join(out) + "\n"), dict(wires=len(out), no_net_token=miss)
 
 

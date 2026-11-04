@@ -11,8 +11,15 @@
  "why_budget": "s1 switch and toy check, s2 launch of a 2.75 h run, s3 read",
  "why_new": "E271 handed Freerouting partial unfixed stubs with the pad still a start and lost 35%; E274-E322 fixed the copper. Here whole pin-to-pin trunks from E322's lay (all 1968 segments survived when fixed) go in movable; only the fixed flag changes, judged against E322's T and C on the same board and pass.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-03T22:40:07",
+   "cycle": "20261103-222802-c1",
+   "by": "builder",
+   "note": "switch, toy DSN, 5-min Aleste U arm"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
