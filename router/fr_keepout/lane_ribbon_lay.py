@@ -20,6 +20,7 @@ G = 0.25
 tomm, mm = pcbnew.ToMM, pcbnew.FromMM
 DIRS = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
 MIN_RUN = 2.0
+EXACT = __import__("os").environ.get("E338_EXACT", "") == "1"   # E338: grid only proposes cells; the exact check decides (no doubled clearance)
 SHORT = __import__("os").environ.get("E318_SHORT", "") == "1"   # E318: short groups are laid as direct pin-to-pin lanes
 MAX_POPS = 400000
 DBG = []
@@ -102,7 +103,7 @@ def path_dirs(path):
 def line_elem(d, width):
     dx, dy = DIRS[d]
     nrm = math.hypot(dx, dy); px, py = -dy / nrm, dx / nrm
-    h = int(width / 2 / G) + 1
+    h = int(width / 2 / G) + (0 if EXACT else 1)
     e = np.zeros((2 * h + 3, 2 * h + 3), bool)
     for k in range(-h - 1, h + 2):
         for t in (-0.5, 0, 0.5):
@@ -324,15 +325,21 @@ def main():
 
     def pad_mask(layer, skip, clr):
         m = np.zeros((H, W), bool)
+        if EXACT:
+            clr = 0.0
         for p in allpads:
             if not p.IsOnLayer(layer) or p.GetNetCode() in skip:
                 continue
             b = p.GetBoundingBox()
             i0, j0 = ridx(tomm(b.GetLeft()) - clr, tomm(b.GetTop()) - clr); i1, j1 = ridx(tomm(b.GetRight()) + clr, tomm(b.GetBottom()) + clr)
+            if EXACT:   # cells whose centre lies inside the pad box
+                i0, j0 = int(math.ceil((tomm(b.GetTop()) - Y0) / G)), int(math.ceil((tomm(b.GetLeft()) - X0) / G))
+                i1, j1 = int(math.floor((tomm(b.GetBottom()) - Y0) / G)), int(math.floor((tomm(b.GetRight()) - X0) / G))
             m[max(i0, 0):max(i1 + 1, 0), max(j0, 0):max(j1 + 1, 0)] = True
         return m
     edge = np.zeros((H, W), bool)
-    edge[:6, :] = edge[-6:, :] = True; edge[:, :6] = edge[:, -6:] = True
+    _em = 2 if EXACT else 6
+    edge[:_em, :] = edge[-_em:, :] = True; edge[:, :_em] = edge[:, -_em:] = True
     laid_masks = {pcbnew.F_Cu: np.zeros((H, W), bool), pcbnew.B_Cu: np.zeros((H, W), bool)}
     order = sorted(groups, key=lambda g: -sum(bundles[i]["wires"] for i in g))
     _E = __import__("os").environ
@@ -391,7 +398,7 @@ def main():
     new = []
     ORA = _E.get("E337_ORACLE", "")   # E337: "" = default | O = designer corridor + layers + via cut | L = designer layers + via cut only
     DT = {}
-    if ORA:
+    if ORA or _E.get("E338_REPLAY", ""):
         db_ = pcbnew.LoadBoard(_E["E337_DES"])
         for t_ in db_.GetTracks():
             nm_ = t_.GetNetname()
@@ -433,6 +440,12 @@ def main():
         clr = tomm(nc.GetClearance()) if nc else 0.2
         pe = w + clr + 0.05
         Wr = (n - 1) * pe + w + 2 * clr
+        PW = Wr - 2 * clr if EXACT else Wr + 2 * clr
+        if _E.get("E338_REPLAY", ""):   # E338 part A: replay the designer's copper of this group's nets through the lay's blocking map
+            from router.fr_keepout import e338_replay as _rp
+            rec.update(replay=_rp.replay(dict(uw=uw, DT=DT, pad_mask=pad_mask, edge=edge, line_elem=line_elem, ridx=ridx, H=H, W=W, w=w,
+                                              clr=clr, G=G, allpads=allpads, tomm=tomm, F_Cu=pcbnew.F_Cu, B_Cu=pcbnew.B_Cu, X0=X0, Y0=Y0)))
+            groups_out.append(rec); continue
         near = [u[0] for u in uw]; far = [u[1] for u in uw]
         cn, cf = centroid(near), centroid(far)
         D = math.hypot(cf[0] - cn[0], cf[1] - cn[1])
@@ -563,7 +576,7 @@ def main():
             res = _wl.lay_group(CW)
             if not res["wires"]:
                 rec.update(laid=False, why="w_none", w_fails=res["allfails"]); groups_out.append(rec); continue
-            hq = int(math.ceil((w / 2 + clr) / G))
+            hq = int(math.ceil((w / 2 + (0 if EXACT else clr)) / G))
             for wd_ in res["wires"]:
                 ne, fe, p, q = res["uw"][wd_["k"]]
                 segs_ = [(wd_["pts"], wd_["layer"])]
@@ -756,13 +769,13 @@ def main():
         if first is not None:
             idx = int(rinfo["frac"] * len(path))
             for (i, j), d in list(zip(path, ds))[:idx + 2]:
-                paint(laid_masks[lay], i, j, d, Wr + 2 * clr)
+                paint(laid_masks[lay], i, j, d, PW)
             for (i, j), d in list(zip(path, ds))[max(idx - 2, 0):]:
-                paint(laid_masks[other], i, j, d, Wr + 2 * clr)
+                paint(laid_masks[other], i, j, d, PW)
             accepted.setdefault(lay, []).extend(first); accepted.setdefault(other, []).extend(second)
         else:
             for (i, j), d in zip(path, ds):
-                paint(laid_masks[lay], i, j, d, Wr + 2 * clr)
+                paint(laid_masks[lay], i, j, d, PW)
             accepted.setdefault(lay, []).extend(polys)
         for k, (ne, fe, p, q) in enumerate(uw):
             pts = first[k] if first is not None else polys[k]

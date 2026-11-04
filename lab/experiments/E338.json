@@ -23,6 +23,18 @@
    "cycle": "20261104-042336-c1",
    "by": "builder",
    "note": "informational: step 1 result. W vs D, lay alone, 34 boards: >=20% more designer mm and no fewer wires on 0/4 named, 5/30 train (bar 2/4, 10/30); mean coverage D 0.252, W 0.271, WO 0.190 (bar 0.35); followed share of length 0.68. Rejections (all attempts) W: nopath1 1557, start_blocked 392, follow_b…"
+  },
+  {
+   "when": "2026-11-04T04:39:53",
+   "cycle": "20261104-043626-c1",
+   "by": "builder",
+   "note": "step 3: replay designer wires through lay grid; exact-clearance arms DX/WX"
+  },
+  {
+   "when": "2026-11-04T04:50:50",
+   "cycle": "20261104-043626-c1",
+   "by": "builder",
+   "note": "informational: step 3 result. Replay of designer bus copper (90551 mm, 34 boards) through the lay map: 13.2% blocked (pad 12.0, edge 1.2), 276 of 2255 wires with sealed end pad; exact map (E338_EXACT=1, G 0.25): 5.6%, sealed 76. Lay alone mean coverage D .252 W .271 DX .265 WX .278 (bar .35); wins…"
   }
  ],
  "status": "running",

@@ -5,7 +5,7 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "Before more GPU training, think harder about the data and how it is fed in (whole board, sections, which information), look at similar programs such as AlphaChip, check whether more data helps (a couple hundred boards at least), and build a scoring environment that rewards partial progress well.",
- "plan": "Handing the bus planner the designer's own plan for each bus did not help (it kept 0.18 of the designer's side-by-side length against 0.25 with no plan): the planner lays each bus as one rigid strip as wide as the whole bus, and that strip does not fit even where the designer's wires went. So no model of the plan can gain yet, and the model moves to the part that fails: laying. E338 first lays each bus wire by wire, each wire following its neighbour at the minimum spacing and free to squeeze through gaps between pads (a fixed rule, measured in minutes on the same 34 boards). If that keeps clearly more of the designer's length, a small network learns each wire's next move from the 379 designers' boards with buses, fed as a small window around the wire's tip on every layer, and is checked on boards it never saw against the fixed rule.",
+ "plan": "Laying each bus wire by wire (each wire beside the one before it) kept only a little more of the designer's side-by-side length than the rigid strip (0.27 against 0.25; the bar was 0.35). The main reason: 1557 times our path search found no path even for a single wire. Our search works on a 0.25 mm grid with rounded-up clearances, and earlier tests on older code found that such a grid rejects paths the designer's own wires take. So the next step first measures how much of the designer's bus wiring our grid calls blocked (on a legal designer board it should be almost none), then reruns the wire-by-wire lay with exact clearances. Only if that keeps clearly more of the designer's length does a small network learn each wire's next move from the 379 designers' boards with buses, checked on boards it never saw.",
  "question": "",
  "experiments": [
   "E076",
@@ -822,6 +822,12 @@
    "by": "lead",
    "cycle": "20261104-042336-c1",
    "what": "read: Handing the bus planner the designer's own plan for each bus did not help (it kept 0.18 of the designer's side-by-side length against 0.25 with no plan): the planner lays each bus as one rigid strip as wide as the whole bus, and that strip does not fit even where the designer's wires went. So…"
+  },
+  {
+   "when": "2026-11-04T04:38:35",
+   "by": "lead",
+   "cycle": "20261104-043626-c1",
+   "what": "read: Laying each bus wire by wire (each wire beside the one before it) kept only a little more of the designer's side-by-side length than the rigid strip (0.27 against 0.25; the bar was 0.35). The main reason: 1557 times our path search found no path even for a single wire. Our search works on a 0…"
   }
  ]
 }
