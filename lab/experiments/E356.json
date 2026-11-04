@@ -23,6 +23,12 @@
    "cycle": "20261104-131129-c1",
    "by": "builder",
    "note": "step1 done: search_fault 233 legs 4659mm of 7967; copper 2002; rule 878; proposal margin 0.04->0 plus finer grid retry"
+  },
+  {
+   "when": "2026-11-04T13:35:11",
+   "cycle": "20261104-133240-c1",
+   "by": "builder",
+   "note": "arm SW: search margin 0 + 0.125 grid retry; test on 233 legs then full 34-board lay"
   }
  ],
  "status": "running",
