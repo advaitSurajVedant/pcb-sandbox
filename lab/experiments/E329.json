@@ -29,10 +29,24 @@
    "cycle": "20261103-232243-c1",
    "by": "builder",
    "note": "launched combined job e331-20261103-232709 (arm U 3h + via grid); alive"
+  },
+  {
+   "when": "2026-11-04T02:24:57",
+   "cycle": "20261104-022020-c1",
+   "by": "builder",
+   "note": "read arm U: opens, shorts, bundles"
+  },
+  {
+   "when": "2026-11-04T02:25:54",
+   "cycle": "20261104-022020-c1",
+   "by": "builder",
+   "note": "read U: 38 open, 0 shorts, 522 vias, side-by-side 21346 mm; registered fr-keepout-v59"
   }
  ],
- "status": "running",
- "versions": [],
+ "status": "scoring",
+ "versions": [
+  "fr-keepout-v59"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -67,6 +81,12 @@
    "by": "lead",
    "cycle": "20261103-230224-c1",
    "what": "budget +1: gpu-run starts only committed code under router/; the launcher is in scripts/, so moving it costs one step before the launch; the result read stays the last step"
+  },
+  {
+   "when": "2026-11-04T02:25:44",
+   "by": "builder",
+   "cycle": "20261104-022020-c1",
+   "what": "version fr-keepout-v59 registered"
   }
  ]
 }

@@ -8,3 +8,5 @@ E322 (11-03, 6/6 steps): Aleste trunks fixed before Freerouting: all 1968 segmen
 
 **Why:** each fixed-copper lay was judged on its lay quality (pairs laid, shorts), while the cost shows up in what the fixed copper blocks (layer changes of crossing nets).
 **How to apply:** when a core experiment pre-lays copper as fixed, its step-1 check must include the FR-import snapshot opens by cause vs the control (a 5-min session is enough), before the multi-hour run. E329 tests the remaining form: same lay, trunks as normal wires or shove_fix. If E329 also fails (FR rips the trunks or opens > 55), the pre-laid-trunk line is done; plan in the router's cost instead. Related: [[plan_fr_ignores_fixed_copper_start_at_pad]], [[plan_per_wire_layer_before_stopping_lay]].
+
+**Follow-up 2026-11-04 (informational, builder numbers):** E329 U, same trunks handed over MOVABLE + pass on: Aleste 38 open (via 29) vs plain 46, fixed 125; side by side 21346 mm vs 15957. Hand our plan to Freerouting as movable copper, never fixed; await Referee screen (pcb-s0xs7).
