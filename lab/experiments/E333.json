@@ -1,0 +1,47 @@
+{
+ "id": "E333",
+ "title": "Do whole laid bus wires (stubs kept) survive Freerouting as movable copper on Control_20Board, srambo_1, karabas-nano?",
+ "directive": "D014",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "E332 showed extract, not the lay, drops these boards' plans. If whole laid bus wires (every lay segment, stubs included, pin to pin) go to Freerouting as ordinary movable wires, as v60 does for Aleste's trunks, most of their side-by-side length survives a 5-minute session and opens are no worse than the plain router; if Freerouting rips them (as with E271's partial stubs, 35% lost), the core version for these boards needs another hand-off.",
+ "change": "No scored version. A stub-keeping option for the plan extract (keep every segment of a laid bus wire), a 5-minute Freerouting session per board and arm (plain v57 vs v57 + whole movable bus wires) with the end-of-run pass off, 6 sessions in parallel; count planned wires kept/moved/ripped, side-by-side mm (tools/autopsy.py bundles), opens and shorts.",
+ "check": "Per board: wires and mm planned by the stub-keeping extract (vs 0/0/18 segments now); after 5 min, side-by-side mm and opens, plain vs movable-wire arm. Names the boards where at least half the planned side-by-side length survives, shorts are 0 and opens are no worse than plain; those get the next core version. Measures, does not fix.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E332 measured where plans are lost; E329/v60 hands only Aleste's pin-to-pin trunks; E271 handed partial stubs ending short of the pad. This hands whole pin-to-pin laid wires, stubs included, on the three boards next by lost length, and only measures whether they survive import.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-04T02:59:11",
+ "by": "lead",
+ "cycle": "20261104-025702-c1",
+ "similar": [
+  {
+   "id": "E332",
+   "score": 0.39
+  },
+  {
+   "id": "E329",
+   "score": 0.36
+  },
+  {
+   "id": "E314",
+   "score": 0.34
+  }
+ ],
+ "tasks": [],
+ "target": "bundles on Control_20Board, srambo_1, karabas-nano: lost side-by-side 2091/603/1249 mm (designer 3087/1145/2160, ours 996/542/911 in v57 e14 c2); the lay lays 36/39, 54/63, 67/87 bundle wires but trunk_fix extract keeps 0, 0, 18 segments (stub-only pieces dropped); vias in rows ours/designer 0/128, 24/6, 88/126; karabas-nano 10 open (wires 9, via 1)",
+ "history": [
+  {
+   "when": "2026-11-04T02:59:11",
+   "by": "lead",
+   "cycle": "20261104-025702-c1",
+   "what": "created"
+  }
+ ]
+}

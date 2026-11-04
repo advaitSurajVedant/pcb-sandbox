@@ -1,7 +1,7 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
 - [One-run bar inside champion spread (E329 Aleste <=46 vs v57 runs 55/36) → bar = champion median of 3 + side-by-side mm](plan_single_run_bar_inside_champion_spread.md) — 11-04
-- [Count each board's planned segments before a multi-board plan launch (E329 trial: karabas 18/139, P8000 1, PSLab 0 → launch dropped, E332)](plan_count_plan_coverage_before_multiboard_launch.md) — 11-04
+- [Count each board's planned segments before a multi-board plan launch (E329 trial: karabas 18/139, P8000 1, PSLab 0 → launch dropped; E332: extract drops stubs, count lay AND extract)](plan_count_plan_coverage_before_multiboard_launch.md) — 11-04
 - [Version read its trunk plan via global env into gitignored runs/ (E329 v59) → unscoreable; check committed + per-board before Referee; budget --add adds to budget](plan_version_input_must_be_committed_per_board.md) — 11-04
 - [Job script popped PCB_E190 against spec (E331 grid+full pass-off; pick 23/23 vs pass-on 10) → rg env line + log block before judging; +1 rerun](plan_job_script_env_vs_spec.md) — 11-04
 - [bd --defer "+30m" = 30 MONTHS (2029); defer read beads to an absolute UTC time while a job holds the slot](plan_bd_defer_relative_m_is_months.md) — 11-03
