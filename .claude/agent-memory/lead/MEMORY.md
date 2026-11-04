@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Path guide +.018 on own search (E347) → loss is mechanical, trace legs (E348); "plain" SP still had designer layers/vias → plain-rule arm (E349)](plan_guide_no_gain_trace_legs_and_hidden_oracle.md) — 11-04
 - [Core gate met, no slot (E346 P2 .420; 3 slots held) → stop diagnose, learn step's plain arm on new plan = core baseline; open core next PLAN](plan_fold_core_baseline_into_learn_arm.md) — 11-04
 - [Thin oracle gate (E344 designer fan-out +.058 vs bar .05 → model +.03 = plain rule) → gate at ~2x final bar; compare part oracles first](plan_oracle_gate_twice_final_bar.md) — 11-04
 - [Replay gate missed on the harness's own reject rule (E346: 2+ via paths dropped, 7207 mm, vs core "change layer as often as needed") → rg fail( reasons first](plan_replay_rule_contradicts_bet_definition.md) — 11-04

@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 29 (pcb 8.5)",
  "status": "planned",
  "reading": "Two asks. Speed: should the slow parts move to C or C++, since big boards take up to 10,000 seconds. Bundling: take wires whose pins already sit next to each other and keep them together from end to end (as on karabas-nano, mirrored order too), decided by computation before routing about which wires form groups and which layer each group uses; a group may change layer together through a row of vias as often as it needs; try radical changes, a learned bundling model with a clear score or something simpler; do this as the plan-first core.",
- "plan": "Speed, answered: no C or C++; our own code is at most 6.6% of a board's time, Freerouting 80 to 97%. Bundling: the lanes untangle karabas-nano's bus weave (45 crossings to 0), but our own clean-up step after Freerouting deletes almost all lane copper, even locked (srambo: 1532 mm laid, 6 mm kept; E289 stopped). E291 finds which clashes make it delete them (lane against another net's wire, a pad, or another lane; lanes Freerouting never had) and fixes the largest, then re-runs srambo (next builder step). If half the lane copper survives with at most 3 more missing connections, karabas-nano, then 3 runs per board against the plain router, then the Referee.",
+ "plan": "Speed, answered: no C or C++; our own code is at most 6.6% of a board's time, Freerouting 80 to 97%. Bundling: the plan now covers every pair of neighbouring bus pins, and the designer's own paths laid on it keep 42% of the designer's side-by-side bus length. Our own path search on the same plan keeps only 10%, and steering it along the designer's path barely helps. So E348 (this cycle) traces where our search loses the rest: wires never tried, no path found, rejected by the spacing check, laid apart from their neighbour, or removed later. Its biggest loss is the core fix that follows: fix it, then hand the bus copper to Freerouting as movable copper in a real run on Aleste, karabas-nano, PSLab and P8000 against the plain router.",
  "question": "",
  "experiments": [
   "E209",
@@ -90,7 +90,8 @@
   "E341",
   "E343",
   "E345",
-  "E346"
+  "E346",
+  "E348"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -832,6 +833,18 @@
    "by": "lead",
    "cycle": "20261104-070354-c1",
    "what": "experiment E346: Why the bus plan leaves out 28% of bundle nets and lays one path on multi-pin nets, and what planning the measure's own bundles would keep"
+  },
+  {
+   "when": "2026-11-04T09:05:45",
+   "by": "lead",
+   "cycle": "20261104-090327-c1",
+   "what": "experiment E348: Where our own bus search loses the length the designer's replay keeps on the full bus plan"
+  },
+  {
+   "when": "2026-11-04T09:06:27",
+   "by": "lead",
+   "cycle": "20261104-090327-c1",
+   "what": "read: Speed, answered: no C or C++; our own code is at most 6.6% of a board's time, Freerouting 80 to 97%. Bundling: the plan now covers every pair of neighbouring bus pins, and the designer's own paths laid on it keep 42% of the designer's side-by-side bus length. Our own path search on the same p…"
   }
  ]
 }
