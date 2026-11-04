@@ -23,6 +23,12 @@
    "cycle": "20261104-153556-c1",
    "by": "builder",
    "note": "write lay gate reader e359_read.py"
+  },
+  {
+   "when": "2026-11-04T15:41:41",
+   "cycle": "20261104-153938-c1",
+   "by": "builder",
+   "note": "fix reader crash, coverage cap"
   }
  ],
  "status": "running",
