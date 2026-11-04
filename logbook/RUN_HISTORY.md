@@ -620,3 +620,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-01 01:24 | referee | ok | 2 | 4/358 (49.8k) | 0 | 0 | d8c735fd | I found nothing to score this step. I have no task in progress, and `lab.py brief` lists … |
 | | logbook | | | | | | 850eb02f | run history and failures updated |
 
+job-wait e14-v57-r23-20261103-171908 28
