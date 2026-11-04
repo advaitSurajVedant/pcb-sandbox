@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Equal new errors in model/random/no-spot arms (E339 pwm 2/2/2, karabas 40/40/40) → rip/put-back fails, not model; fix on small boards, gate Aleste](plan_control_arm_same_errors_procedure_fails.md) — 11-04
 - [Brief's WHERE IT FAILS lagged newest autopsy (v40 280 vs v57 101, wires now top); short exp similar missed E245/E249 → summary + full-text similar](plan_brief_autopsy_older_run_check_summary.md) — 11-04
 - [Grid rejects designer paths found 4x (E087, E116, E193, E338 nopath1 1557), never fixed in today's lay → replay designer copper through our map first](plan_grid_rejects_designer_paths_recurring.md) — 11-04
 - [Designer-plan oracle below no plan (E337 0.184 vs 0.252) → lay fails; learn bet moves to the lay (E338 hard follow, not E213's cost)](plan_oracle_fails_on_lay_move_learning_to_lay.md) — 11-04

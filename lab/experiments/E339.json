@@ -17,6 +17,12 @@
    "cycle": "20261104-045214-c1",
    "by": "builder",
    "note": "Step 1: window finisher code (E339_WIN, finisher.apply_e339) + scripts/e339_run.py/e339_all.sh; arms M/R/N batch on 6 small boards running in background, table pending"
+  },
+  {
+   "when": "2026-11-04T06:02:36",
+   "cycle": "20261104-053615-c1",
+   "by": "builder",
+   "note": "Step 1 done (informational): window-unlock finisher on 6 small boards, 18 runs. Closed via-cause opens / kept: M 2/0, R 1/0, N 1/0. Every try rejected (new errors, dangling copper). Aleste not launched; launch line: tools/gpu-run e339-aleste uv run python scripts/e339_run.py aleste M 2.0 400. Table…"
   }
  ],
  "status": "running",
