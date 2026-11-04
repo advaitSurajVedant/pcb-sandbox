@@ -1,0 +1,1 @@
+{"stats": {"segments": 28, "components": 10, "kept_components": 1, "dropped_stub": 9, "dropped_pad_layer": 0, "kept_segments": 1, "kept_nets": 1}, "segments": [{"net": "/D3", "layer": "Front", "w": 0.2032, "a": [86.36, 32.38], "b": [88.9, 27.3]}], "board_key": "a022b397586ae356", "board": "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator"}

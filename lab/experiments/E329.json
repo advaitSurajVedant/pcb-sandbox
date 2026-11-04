@@ -41,11 +41,18 @@
    "cycle": "20261104-022020-c1",
    "by": "builder",
    "note": "read U: 38 open, 0 shorts, 522 vias, side-by-side 21346 mm; registered fr-keepout-v59"
+  },
+  {
+   "when": "2026-11-04T02:35:58",
+   "cycle": "20261104-022737-c1",
+   "by": "builder",
+   "note": "per-board trunk plans in data/, v60, trial launcher"
   }
  ],
  "status": "scoring",
  "versions": [
-  "fr-keepout-v59"
+  "fr-keepout-v59",
+  "fr-keepout-v60"
  ],
  "verdict": "",
  "result": "",
@@ -93,6 +100,12 @@
    "by": "lead",
    "cycle": "20261104-022737-c1",
    "what": "budget +3: the check passed on the builder's run (Aleste 38 open vs 46, 0 shorts, 21346 vs 15957 mm side by side), but v59 cannot be scored as registered: its trunk file is one global setting pointing at an uncommitted file under runs/, so the Referee's job would hand Aleste's trunks to all 56 boar…"
+  },
+  {
+   "when": "2026-11-04T02:36:13",
+   "by": "builder",
+   "cycle": "20261104-022737-c1",
+   "what": "version fr-keepout-v60 registered"
   }
  ]
 }

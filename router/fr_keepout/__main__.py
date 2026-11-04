@@ -795,9 +795,13 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
                 wiring = staged.fixed_wiring(ses1_text, to_dsn=True, tokens=staged.net_tokens(text))
                 info["regions"]["fixed_items"] = len(wiring.splitlines())
                 text = staged.with_wiring(text, wiring)
-    if os.environ.get("E322_TRUNKS"):  # E322 s3 (default off): per-wire trunk copper goes in the DSN as fixed wire, back on the board after import
+    if os.environ.get("E322_TRUNKS") or os.environ.get("PCB_E329") == "1":  # E322 s3 (default off): per-wire trunk copper goes in the DSN as fixed wire, back on the board after import; E329: plan looked up per board in data/trunks, movable
         from router.fr_keepout import trunk_fix
-        text, info["trunks"] = trunk_fix.apply(text, json.loads(Path(os.environ["E322_TRUNKS"]).read_text()))
+        _tpl = trunk_fix.plan_for(inp)
+        if _tpl:
+            text, info["trunks"] = trunk_fix.apply(text, json.loads(Path(_tpl).read_text()))
+        else:
+            info["trunks"] = "no plan for this board"
     if os.environ.get("E201_NETS_FILE"):  # E201 (default off): only the nets listed in this file stay in the network; the rest are plain obstacles
         from router.fr_keepout import staged as _st201
         text = _st201.only_nets(text, set(Path(os.environ["E201_NETS_FILE"]).read_text().split("\n")) - {""})
