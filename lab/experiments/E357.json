@@ -17,6 +17,18 @@
    "cycle": "20261104-132733-c1",
    "by": "builder",
    "note": "step 1: R1/R2/R3 score 0.17/0.19/0.17 pooled (lay .18/.18/.17); oracle on straight axis 0.54; gate -> model step 2"
+  },
+  {
+   "when": "2026-11-04T14:58:45",
+   "cycle": "20261104-144318-c1",
+   "by": "builder",
+   "note": "corridor candidates, rules vs ranker"
+  },
+  {
+   "when": "2026-11-04T15:01:31",
+   "cycle": "20261104-144318-c1",
+   "by": "builder",
+   "note": "step 2: corridor +-10mm oracle .88; R1 .17 lay .18; MLP held-out .23/.23 (+.06 over rule); NO-GO"
   }
  ],
  "status": "running",
