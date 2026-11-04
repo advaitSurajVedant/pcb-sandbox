@@ -1,0 +1,47 @@
+{
+ "id": "E342",
+ "title": "Learned fan-out for the bus lay: predict from designers' boards the path each bus wire takes out of its pin row",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "If E340's fan-out replay (designer path within 3 mm of the pin rows, our search between) gains >= .05 coverage over our search, a model trained on the designers' fan-outs can recover part of that gain on boards it never saw.",
+ "change": "Step 1 (no GPU, only if E340 says the pin field holds the loss): data from the designers' boards (never test boards): per bus wire end, a local picture of pads, keep-outs and neighbour wires in a 3 mm window and the designer's path through it; plain baseline = our search's path in the same window; held-out = the 34 lay boards. Step 2: train (GPU allowed), offer the model's path as the lay's proposal in the fan-out zone, our search between. Step 3: lay-alone coverage on held-out boards.",
+ "check": "Gate (step 1): E340 arm F gains >= .05 mean coverage over S; else stop with E340's numbers. Pass: on the 34 held-out lay boards the model's fan-out lay keeps more designer side-by-side mm than our search on more boards than not (sign test p<.1) and mean coverage gains >= .03, no new lay errors. Model card with train and held-out path agreement vs the plain baseline.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "Past learned models ranked plans, via spots or layer choices (E317, E126, E337, E339) where the oracle showed no headroom. This one learns the path a bus wire takes out of its pin row, the place E340 tests as the lay's loss, and is gated on E340's fan-out replay showing headroom before any training.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-04T06:06:39",
+ "by": "lead",
+ "cycle": "20261104-060345-c1",
+ "similar": [
+  {
+   "id": "E338",
+   "score": 0.4
+  },
+  {
+   "id": "E337",
+   "score": 0.38
+  },
+  {
+   "id": "E340",
+   "score": 0.38
+  }
+ ],
+ "tasks": [],
+ "target": "bundles on Control_20Board, karabas-nano, srambo_1, Aleste (and E335's 30 training boards): lay alone keeps .252-.278 of the designer's side-by-side length (bar .35); top lay stop is the exact pad check on proposed paths (~22k, E338); dev-v2 bundle score 0.518",
+ "history": [
+  {
+   "when": "2026-11-04T06:06:39",
+   "by": "lead",
+   "cycle": "20261104-060345-c1",
+   "what": "created"
+  }
+ ]
+}
