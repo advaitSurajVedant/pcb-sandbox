@@ -35,6 +35,12 @@
    "cycle": "20261104-065326-c1",
    "by": "builder",
    "note": "trainer runs by path; --target ribbon|exit; job trains both (smoke 20 steps: loss .76/.79, ok). Launch next step: tools/gpu-run e344-train uv run python router/learn/e344_job.py --steps 6000 --eval-every 500. Rule-at-exit baseline not done."
+  },
+  {
+   "when": "2026-11-04T07:07:55",
+   "cycle": "20261104-070354-c1",
+   "by": "builder",
+   "note": "step 5: launch fan-out training; exit rule baseline, use harness"
   }
  ],
  "status": "running",

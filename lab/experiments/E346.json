@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E345 found WHERE the length goes (plan, buckets a and f). This splits those two buckets by the plan rule that causes them and measures one plan change (plan = the autopsy's bundle pin pairs) in replay; E345 changed nothing and split nothing below the bucket.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-04T07:10:10",
+   "cycle": "20261104-070354-c1",
+   "by": "builder",
+   "note": "step 1: split buckets a and f by plan rule, fixed measure"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

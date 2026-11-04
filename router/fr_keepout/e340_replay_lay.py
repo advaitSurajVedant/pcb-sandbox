@@ -8,6 +8,10 @@ import numpy as np
 from scipy.ndimage import binary_dilation, label
 
 FAN = 3.0
+import json as _json, os as _os
+PROPS = {}   # E344 arm P: {"x,y" of a pad: [[x, y], ...] path from the pad to the window edge}, from E344_PROPS (a json file)
+if _os.environ.get("E344_PROPS"):
+    PROPS = _json.load(open(_os.environ["E344_PROPS"]))
 
 
 def _graph(segs, vias):
@@ -111,9 +115,13 @@ def lay_group(C, DT, arm):
     fails = {}
     wires = []
     fol = tot = 0.0
+    CUR_NET = [None]
+
+    nfail = {}   # E346: net name -> why that net's wire was not laid (diagnostic only)
 
     def fail(r):
         fails[r] = fails.get(r, 0) + 1
+        nfail[CUR_NET[0]] = r
         C.DBG.append("E340_" + r)
 
     def paint(L, pts):
@@ -160,6 +168,7 @@ def lay_group(C, DT, arm):
 
     for k, (ne, fe, p, q) in enumerate(uw):
         net = p.GetNetname()
+        CUR_NET[0] = net
         ent = DT.get(net, {})
         segs = [s for s in ent.get("seg", []) if s[4] in (C.F_Cu, C.B_Cu)]
         P = (C.tomm(p.GetPosition().x), C.tomm(p.GetPosition().y))
@@ -171,6 +180,31 @@ def lay_group(C, DT, arm):
         if len(pieces) > 2:
             fail("multivia"); continue
         skip = {p.GetNetCode()}
+        if arm == "P":
+            # E344: fan-out head/tail from proposals (rule or model, board coordinates); layer and vias as the designer's; our search between
+            def prop(pt):
+                return PROPS.get("%.2f,%.2f" % (pt[0], pt[1]))
+            hd, tl = prop(P), prop(Q)
+            hd = [tuple(c) for c in hd] if hd else [P]
+            tl = [tuple(c) for c in reversed(tl)] if tl else [Q]
+            def span(a, b, L):
+                if math.hypot(a[0] - b[0], a[1] - b[1]) <= 2 * G:
+                    return [a, b]
+                return search_leg(a, b, L, skip)
+            if len(pieces) == 1:
+                L = pieces[0][1]
+                mid = span(hd[-1], tl[0], L)
+                if mid is None:
+                    fail("P_nosearch"); continue
+                new = [(hd[:-1] + mid + tl[1:], L)]
+            else:
+                (pa, La), (pb, Lb) = pieces
+                v = vs[0]
+                m1, m2 = span(hd[-1], v, La), span(v, tl[0], Lb)
+                if m1 is None or m2 is None:
+                    fail("P_nosearch"); continue
+                new = [(hd[:-1] + m1, La), (m2 + tl[1:], Lb)]
+            pieces = new
         if arm == "F":
             new = []
             ok = True
@@ -205,9 +239,9 @@ def lay_group(C, DT, arm):
             acc = {L: list(C.accepted.get(L, [])) + gp[L]}
             C.CUR_OWN[:] = []
             if not C.valid([pts], L, skip, w, clr, acc):
-                good = False; break
+                good = False; nfail[net] = "valid"; break
             if not edge_ok(pts):
-                C.DBG.append("edge"); fails["edge"] = fails.get("edge", 0) + 1
+                C.DBG.append("edge"); fails["edge"] = fails.get("edge", 0) + 1; nfail[net] = "edge"
                 good = False; break
         if good and vs:
             v = vs[0]
@@ -226,4 +260,4 @@ def lay_group(C, DT, arm):
             gp[L].append(pts); paint(L, pts)
         wires.append(wd)
         tot += sum(math.hypot(b[0] - a[0], b[1] - a[1]) for pts, _ in pieces for a, b in zip(pts, pts[1:]))
-    return dict(uw=uw, wires=wires, fol_mm=0.0, tot_mm=tot, kind="e340" + arm, allfails=fails)
+    return dict(uw=uw, wires=wires, fol_mm=0.0, tot_mm=tot, kind="e340" + arm, allfails=fails, net_fail=nfail)
