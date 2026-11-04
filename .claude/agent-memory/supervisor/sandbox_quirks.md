@@ -9,7 +9,7 @@ metadata:
   and so are jq filters that use `$var` ("simple_expansion"). So are shell `for d in ...; do "$d"` loops. Use a
   script, or compare counts (`ls runs/jobs/*/exit_code | wc -l` against `ls -d runs/jobs/*/ | wc -l`).
 - Role transcripts are readable at ~/.claude/projects/-home-advait-pcb-sandbox/<session>.jsonl, even for a timed-out
-  step whose session_id is null. Their timestamps are UTC (local time is UTC-7). Match on the first timestamp.
+  step whose session_id is null. Their timestamps are UTC (local time is UTC-7 in summer, UTC-8 from November). Match on the first timestamp.
 - `git status` in the supervisor sandbox shows untracked .bashrc, .gitconfig, .mcp.json, .idea, .claude/commands,
   and similar. They are /dev/null char devices from the sandbox mounts, not real files. Ignore them.
 - tools/cycle.py (since 10-09): caps are lead 60, referee 80, builder 60. turn_cap fires when turns >= cap AND
@@ -51,7 +51,8 @@ metadata:
 - The health file lists only a step's last record. When a record has `"retry": true`, read both records of that step
   in registry/tokens.jsonl: `"limited": true` means the account's usage limit cut the first session, and the driver
   waits and re-runs it by itself. A role's "running in background" claim is false when it used the Bash tool's
-  background flag (grep `run_in_background":true` in the transcript): that task ends with the step's session.
+  background flag (grep `run_in_background":true` in the transcript). Up to 10-24 such a task died with the session.
+  Since 11-04 it HOLDS `claude -p` open until the 30-min watchdog kills it: the step shows unparseable_output with a null session.
   A match can also be a long tools/q call the harness moved to the background; check that its runs/logs file is complete.
 - ctx7 (`npx ctx7@latest`) fails: registry.npmjs.org is denied (10-14). For a hooks-format question, say in the RFC
   that the human must check the format against the docs. Don't spend turns retrying.
