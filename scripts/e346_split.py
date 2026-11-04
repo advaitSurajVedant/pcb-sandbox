@@ -13,6 +13,9 @@ sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "scripts"))
 import e345_split as E
 a = E.a
 OUT = ROOT / "runs/builder/e346"
+import os
+ARM = os.environ.get("E346_ARM", "R")
+SUF = "" if ARM == "R" else "_" + ARM
 DEPTH = {"uw_filter": 0, "group": 1, "nodesign": 2, "multivia": 3, "valid": 4, "edge": 5, "via_pad": 5, "via_via": 5, "nosearch": 5, "other": 6}
 
 
@@ -109,7 +112,7 @@ def samples_idx(segs1, segs2, pitch, clearance=0.15, step=0.25):
 
 
 def board(n, dbg=None):
-    wd = OUT / "lay/work" / n / "R"
+    wd = OUT / "lay/work" / n / ARM
     des = a._designer(ROOT, "pcbench__" + n) or a._designer(ROOT, n)
     lj = json.loads((wd / "lay.json").read_text().strip().splitlines()[-1])
     bi = a.parse_board(Path(wd / "input.kicad_pcb"))
@@ -293,8 +296,8 @@ def main():
     lines.append("SIDE-BY-SIDE bucket f %.0f (%.1f%% of des) by where the designer's side-by-side sits: " % (sum(sf.values()), 100 * sum(sf.values()) / ds) + json.dumps({k: round(v) for k, v in sf.most_common()}))
     lines.append("side-by-side loss in neither a nor f: %.0f; total loss %.0f = des-kept %.0f" % (sum(sbo.values()), sum(sa.values()) + sum(sf.values()) + sum(sbo.values()), ds - T["kept"]))
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "table.txt").write_text("\n".join(lines) + "\n")
-    (OUT / "rows.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+    (OUT / ("table%s.txt" % SUF)).write_text("\n".join(lines) + "\n")
+    (OUT / ("rows%s.jsonl" % SUF)).write_text("\n".join(json.dumps(r) for r in rows) + "\n")
     print("\n".join(lines[-9:]))
 
 

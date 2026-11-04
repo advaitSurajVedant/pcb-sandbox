@@ -43,6 +43,7 @@ def _stop(kind, pts=None, box=None):
             if GRP[0] is not None and len(GRP[0]):
                 d["dist"] = float(np.hypot(GRP[0][:, 0] - q[kk, 0], GRP[0][:, 1] - q[kk, 1]).min())
     STOPS.append(d)
+E346P = __import__("os").environ.get("E346_PLAN", "") == "1"   # E346 arm P: plan = every bundle pin pair (tree nets once per pair), designer path replayed on short groups too
 E343 = __import__("os").environ.get("E343_PADFIX", "") == "1"   # E343: pad check against the true pad polygon (unset = bounding box as before)
 CAUSES = []
 WMIN = [0.15]
@@ -521,12 +522,15 @@ def main():
         seen, uw = set(), []
         for ne, fe in wires:
             p, q = pad_at(*ne), pad_at(*fe)
-            if p is None or q is None or p.GetNetCode() != q.GetNetCode() or p.GetNetCode() in seen:
+            if p is None or q is None or p.GetNetCode() != q.GetNetCode():
                 continue
-            seen.add(p.GetNetCode()); uw.append((ne, fe, p, q))
+            key_ = (p.GetNetCode(), id(p), id(q)) if E346P else p.GetNetCode()
+            if key_ in seen or (E346P and (p.GetNetCode(), id(q), id(p)) in seen):
+                continue
+            seen.add(key_); uw.append((ne, fe, p, q))
         n = len(uw)
         rec = dict(wires=n, bundles=len(g), part=S, uw_nets=[u[2].GetNetname() for u in uw])   # E346: nets that got past the pad / dedupe filter
-        if n < 2:
+        if n < (1 if E346P else 2):
             rec.update(laid=False, why="few"); groups_out.append(rec); continue
         nc = ns.GetEffectiveNetClass(uw[0][2].GetNetname())
         w = tomm(nc.GetTrackWidth()) if nc else 0.25
@@ -572,7 +576,7 @@ def main():
         if t_e - t_s < MIN_RUN:
             if not SHORT:
                 rec.update(laid=False, why="run_short"); groups_out.append(rec); continue
-            direct = True
+            direct = not (E346P and E340_ARM)
         skip = {u[2].GetNetCode() for u in uw}
         path = lay = None
         DIRECT[0] = direct
