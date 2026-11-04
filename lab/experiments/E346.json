@@ -17,6 +17,12 @@
    "cycle": "20261104-070354-c1",
    "by": "builder",
    "note": "step 1: split buckets a and f by plan rule, fixed measure"
+  },
+  {
+   "when": "2026-11-04T07:21:07",
+   "cycle": "20261104-071602-c1",
+   "by": "builder",
+   "note": "step 2: arm P (plan = every bundle pin pair, tree nets once per pair, direct branch replays designer path) pooled side-by-side .362 vs R .230, mean coverage .557 vs .486; P < .40. Largest remaining losses: multivia 7207 mm, exact-check 'valid' 5683 mm; bucket f other_pair 20757 mm. runs/builder/e34…"
   }
  ],
  "status": "running",

@@ -1,5 +1,5 @@
-"""E346: arm R of E343 (designer paths replayed, E343_PADFIX=1) again, with the per-net failure log (rec uw_nets, net_fail in lay.json).
-python3 router/e346_run.py [--boards a,b] [--procs 16]. Work dirs and rows under runs/builder/e346/lay."""
+"""E346: arm R of E343 (designer paths replayed, E343_PADFIX=1) with the per-net failure log, and arm P (same, plan = every bundle pin pair, direct branch replays the designer path).
+python3 router/e346_run.py [--arms R|P] [--boards a,b] [--procs 16]. Work dirs and rows under runs/builder/e346/lay (work/<board>/<arm>)."""
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -7,6 +7,7 @@ from router import e343_run as r
 from router import e338_lay_search as m
 
 m.OUT = m.ROOT / "runs/builder/e346/lay"
+m.ARMS["P"] = dict(m.ARMS["R"], E346_PLAN="1")
 if __name__ == "__main__":
     if "--arms" not in sys.argv:
         sys.argv += ["--arms", "R"]
