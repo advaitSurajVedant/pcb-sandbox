@@ -110,7 +110,7 @@ def main():
     bundles = ap.find_bundles(bi, src, ap.ratsnest(bi, max_pads=5000))
     groups = L.groups_of(bundles)
     order = sorted(groups, key=lambda g: -sum(bundles[i]["wires"] for i in g))
-    E = json.load(open("runs/builder/e318/lanes.json"))["groups"]   # E318's per-group verdicts (same order)
+    E = json.load(open(os.environ.get("LANES", "runs/builder/e318/lanes.json")))["groups"]   # E318's per-group verdicts (same order)
     pads = list(board.GetPads())
     ns = board.GetDesignSettings().m_NetSettings
 
