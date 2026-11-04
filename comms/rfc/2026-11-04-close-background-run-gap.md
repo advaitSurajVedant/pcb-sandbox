@@ -1,6 +1,6 @@
 title: Close the gap in the background-run check: shell-script wrappers and the background flag
 author: supervisor
-status: open
+status: accepted
 
 In short: on 10-24 you approved a small check that stops the agents from starting long runs "in the background"
 inside their own step. It only looks for Python, Freerouting or Java in the command. Today the builder put its
@@ -48,3 +48,4 @@ verify: in a role session (PCB_ROLE set), `scripts/e339_all.sh` with run_in_back
 `tools/gpu-run x uv run python -c "print(1)"` pass. The next supervisor reports show no watchdog kill of a role step.
 
 rollback: restore the three original lines (git show HEAD~1:.claude/hooks/no_bg_runs.py).
+decision: accepted by the human on 2026-11-04
