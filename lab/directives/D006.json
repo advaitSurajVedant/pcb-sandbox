@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "Before more GPU training, think harder about the data and how it is fed in (whole board, sections, which information), look at similar programs such as AlphaChip, check whether more data helps, and build a scoring environment that rewards partial progress well.",
- "plan": "The cheap reward is found: a run cut to a quarter of its time ranks two routers as their full runs do on 5 of 6 boards, but only where they differ by more than about 4 open connections (PSLab, 120-channel, Aleste). First use, E331: quarter runs at 4 via prices on PSLab and 120-channel pick one per board, then full runs check the pick. Each run is saved with its open connections by cause and its partial score: the first labels we can trust (repair pass on), for a model that picks the via plan per board. Its job starts next builder step, together with the main bet's run.",
+ "reading": "Before more GPU training, think harder about the data and how it is fed in (whole board, sections, which information), look at similar programs such as AlphaChip, check whether more data helps (a couple hundred boards at least), and build a scoring environment that rewards partial progress well.",
+ "plan": "Run-based rewards turned out to be noise (the via-price search, E331, stopped: repeats on one board differ by 15 open connections even with the repair pass on). New environment, E335: our bus planner alone, with no router, scored by how much of the designer's side-by-side bus length its plan keeps; this is repeatable, takes seconds to minutes, and the router now keeps 94-105% of the planner's wires. First step: search 8 variants of each board's plan (bundle layers, bundle order) on 4 dev boards and 30 training boards to see if better choices exist; only if they do, label each bundle on the few hundred designer boards and train a model, checked on boards it never saw against the default plan.",
  "question": "",
  "experiments": [
   "E076",
@@ -76,7 +76,8 @@
   "E323",
   "E324",
   "E328",
-  "E331"
+  "E331",
+  "E335"
  ],
  "result": "",
  "owner_note": "",
@@ -770,6 +771,18 @@
    "by": "lead",
    "cycle": "20261103-231350-c1",
    "what": "read: The cheap reward is found: a run cut to a quarter of its time ranks two routers as their full runs do on 5 of 6 boards, but only where they differ by more than about 4 open connections (PSLab, 120-channel, Aleste). First use, E331: quarter runs at 4 via prices on PSLab and 120-channel pick on…"
+  },
+  {
+   "when": "2026-11-04T03:21:21",
+   "by": "lead",
+   "cycle": "20261104-031711-c1",
+   "what": "experiment E335: Bus lay choices learned from a repeatable reward: search each bundle's layer and order on designer boards, plan alone scored"
+  },
+  {
+   "when": "2026-11-04T03:21:42",
+   "by": "lead",
+   "cycle": "20261104-031711-c1",
+   "what": "read: Run-based rewards turned out to be noise (the via-price search, E331, stopped: repeats on one board differ by 15 open connections even with the repair pass on). New environment, E335: our bus planner alone, with no router, scored by how much of the designer's side-by-side bus length its plan…"
   }
  ]
 }
