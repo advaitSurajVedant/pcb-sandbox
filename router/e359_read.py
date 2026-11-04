@@ -13,7 +13,7 @@ def rows(p, arm=None):
         for line in Path(p).read_text().splitlines():
             if line.strip():
                 r = json.loads(line)
-                if arm is None or r.get("arm") == arm:
+                if (arm is None or r.get("arm") == arm) and r.get("status", "ok") == "ok":
                     out[r["board"]] = r
     return out
 
@@ -45,7 +45,7 @@ def main():
                 continue
             tm = timing(b, a)
             g = tm.get("groups", [])
-            t[a] = {"cov": r["coverage"], "laid": r["groups_laid"], "groups": r["groups"],
+            t[a] = {"cov": (min(r["kept_mm"], r["designer_mm"]) / r["designer_mm"]) if r.get("designer_mm") else None, "laid": r["groups_laid"], "groups": r["groups"],
                     "unlaid_time": sum(x.get("why") == "time" for x in g),
                     "total_s": tm.get("total_s") or r.get("secs"), "grid_build_s": tm.get("grid_build_s"),
                     "clr_errs": r.get("clr_errs")}
