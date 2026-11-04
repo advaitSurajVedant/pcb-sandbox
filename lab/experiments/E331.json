@@ -7,7 +7,7 @@
  "hypothesis": "The via opens on PSLab and 120-channel come from a via cost too high for these boards (we lay 45% and 70% of the designer's vias). A small search over Freerouting's via cost, scored by a run cut to a quarter of the board's time with the end-of-run pass on (the reward E328 found faithful on exactly these two boards: gap 10-12 opens, repeat spread 1-2), picks a cost whose full run leaves fewer via opens than the default. The labels it writes (opens by cause and partial score per board and cost, pass on) are the first trustworthy data for a learned via-plan picker (D006).",
  "change": "No new router stage. One job under router/ that also carries E329's 3-hour Aleste run (the builder has one job slot): v57 (Router v40, PCB_E190=1, PCB_STAGES=1) on PSLab and 120-channel at 25% of each board's e14 budget, at 4 via costs (default, 1/2, 1/4, 2x; passed as scripts/e185_viacost.py does, --router.scoring.via_costs), 2 repeats = 16 runs; per run opens by cause, vias, shorts, partial score. Then in the same job, per board, the cost with the fewest mean opens at 25%, if ahead of default by more than its 2-run spread, runs at full time, 2 repeats (else the board stops there).",
  "check": "Gain if the picked cost's two full runs both leave fewer opens than v57's default full run (PSLab under 17, 120-channel under 12) with via opens down, 0 shorts and no new DRC errors, and the 25% ranking of picked vs default matches the full runs. If no cost beats default at 25% by more than the spread on either board: via cost is not the lever there; say which cause the via opens turn into at each cost.",
- "budget": 4,
+ "budget": 5,
  "why_budget": "",
  "why_new": "E185 tried 4 via costs on 20 training boards and its labels looked like run noise; those runs had the end-of-run pass off, which E324 showed makes repeats differ by up to 17 opens (within 1 with it on). This runs with the pass on, uses the quarter-run reward E328 found faithful on these two boards, and aims at via opens where we lay far fewer vias than the designer. E143 and E205 changed plane layers and the global direction cost on ExG and karabas-nano, not the via cost on these boards.",
  "bugfix": "",
@@ -23,6 +23,12 @@
    "cycle": "20261103-232243-c1",
    "by": "builder",
    "note": "job e331-20261103-232709 running: grid 16 runs, E329 arm U alive"
+  },
+  {
+   "when": "2026-11-04T00:42:03",
+   "cycle": "20261104-003548-c1",
+   "by": "builder",
+   "note": "read.md: grid pass-off; PSLab cost100 quarter pick (72 vs 77.5, spread 4) did not hold at full: 23,23 vs default 31,19 (pass on default 10,10); quarter runs unfinished fanout (72-85 open, 9-13 vias). Added --pass-on and --full-only to e331_job.py; 120 s check on 120ch cost 12 has e190 block"
   }
  ],
  "status": "running",
@@ -55,6 +61,12 @@
    "by": "lead",
    "cycle": "20261103-231350-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-04T00:37:55",
+   "by": "lead",
+   "cycle": "20261104-003548-c1",
+   "what": "budget +1: The job ran every grid and full run with the end-of-run repair pass switched off (router/e331_job.py pops PCB_E190), against the spec's 'pass on'. Pass-off full runs at cost 100 on PSLab left 23 and 23 open (via 15/14), level with the same launch at default (19 and 31, via 14/16): no gai…"
   }
  ]
 }
