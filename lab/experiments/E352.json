@@ -17,6 +17,12 @@
    "cycle": "20261104-102852-c1",
    "by": "builder",
    "note": "add class-probe exact pads, split own_earlier_legs, build arm SR ribbon lay"
+  },
+  {
+   "when": "2026-11-04T10:55:27",
+   "cycle": "20261104-105143-c1",
+   "by": "builder",
+   "note": "fan ribbon from pin rows, profile and fail places, cap ribbon cost"
   }
  ],
  "status": "running",

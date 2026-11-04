@@ -1,4 +1,4 @@
-"""E352 step 1 -> runs/builder/e352/step1.txt. SF vs SR on the same boards: pooled/mean side-by-side, class table (own_earlier_legs split
+"""E352 step 2 -> runs/builder/e352/step2.txt. SF vs SR on the same boards: pooled/mean side-by-side, class table (own_earlier_legs split
 three ways), ribbon share, lay seconds, KiCad clearance errors. python3 scripts/e352_table.py [SF SR]"""
 import json, glob, collections, os, subprocess, sys
 ARMS = sys.argv[1:] or ['SF', 'SR']
@@ -71,5 +71,5 @@ for a in ARMS:
                 n = 'err'
             out.append('DRC clearance %s %s: %s' % (a, os.path.basename(b)[:30], n))
 os.makedirs('runs/builder/e352', exist_ok=True)
-open('runs/builder/e352/step1.txt', 'w').write('\n'.join(out) + '\n')
+open('runs/builder/e352/step2.txt', 'w').write('\n'.join(out) + '\n')
 print('\n'.join(out))
