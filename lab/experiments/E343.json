@@ -23,6 +23,12 @@
    "cycle": "20261104-061720-c1",
    "by": "builder",
    "note": "Pad check in true shape (E343_PADFIX=1): mean lay-alone coverage S .265>.280, R .387>.473, F .304>.339; F-S .060 (was .039); 0 new DRC clearance errors (Aleste, karabas-nano, Control_20Board, srambo_1); bars R>=.50 and S>=.315 missed"
+  },
+  {
+   "when": "2026-11-04T06:41:03",
+   "cycle": "20261104-063329-c1",
+   "by": "builder",
+   "note": "Search blocks cells within clearance of true pad polygon (E343_PADFIX): S .265>.275 (bar .315 missed; real pad stops 431), R .473, F .333, F-S .058; 0 new DRC clearance errors on 4 boards"
   }
  ],
  "status": "running",
