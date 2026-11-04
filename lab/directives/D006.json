@@ -5,7 +5,7 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "Before more GPU training, think harder about the data and how it is fed in (whole board, sections, which information), look at similar programs such as AlphaChip, check whether more data helps (a couple hundred boards at least), and build a scoring environment that rewards partial progress well.",
- "plan": "The planner-alone score works and repeats, but searching which layer each bus goes on and in what order changed nothing (E335 stopped: 20% better on 0 of 4 test boards and 5 of 30 training boards; the planner's wires cover only a quarter of the designer's length whatever it picks). So the next search is over how far each bus's wires go (E336): carry them on toward the pins, or move the whole bus to the other layer through a row of vias where it is blocked. First step: right after the builder's current measurement says why the wires stop short, the planner alone runs those options on the same 34 boards; only if the best option per bus gains at least 20% on enough boards do we label each bus and train a model, checked on boards it never saw.",
+ "plan": "Searching our own bus choices found nothing to learn: which layer and order (E335) and how far each bus runs (E336, stopped: 20% better on 1 of 4 test boards and 6 of 30 training boards) all leave the bus planner covering a quarter of the designer's length. So before any model, we measure the ceiling every plan model shares (E337): the planner is handed the designer's own plan for each bus (its path, its layer on each stretch, where it changes layer through a row of vias) and lays alone, in minutes, on the same 34 boards. If that keeps at least 20% more of the designer's length on enough boards, a model learns that plan from the 379 designers' boards with buses (an AlphaChip-like picture of the board at a coarse grid) and is checked on boards it never saw; if not, the planner's laying is what fails, and that goes to the main bet first.",
  "question": "",
  "experiments": [
   "E076",
@@ -78,7 +78,8 @@
   "E328",
   "E331",
   "E335",
-  "E336"
+  "E336",
+  "E337"
  ],
  "result": "",
  "owner_note": "",
@@ -796,6 +797,18 @@
    "by": "lead",
    "cycle": "20261104-034340-c1",
    "what": "read: The planner-alone score works and repeats, but searching which layer each bus goes on and in what order changed nothing (E335 stopped: 20% better on 0 of 4 test boards and 5 of 30 training boards; the planner's wires cover only a quarter of the designer's length whatever it picks). So the nex…"
+  },
+  {
+   "when": "2026-11-04T04:16:54",
+   "by": "lead",
+   "cycle": "20261104-041428-c1",
+   "what": "experiment E337: Ceiling for any learned bus plan: the bus lay given the designer's own plan (path, layer per stretch, via rows) per bus, lay alone"
+  },
+  {
+   "when": "2026-11-04T04:17:13",
+   "by": "lead",
+   "cycle": "20261104-041428-c1",
+   "what": "read: Searching our own bus choices found nothing to learn: which layer and order (E335) and how far each bus runs (E336, stopped: 20% better on 1 of 4 test boards and 6 of 30 training boards) all leave the bus planner covering a quarter of the designer's length. So before any model, we measure the…"
   }
  ]
 }
