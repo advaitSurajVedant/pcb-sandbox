@@ -168,12 +168,28 @@ def lay_group(C, DT, arm):
         nfail[CUR_NET[0]] = r
         C.DBG.append("E340_" + r)
 
+    MgN = {}   # E352: net -> {layer: mask} of this bundle's legs, so same-net copper can be told from other nets'
+    SAMEPASS = _os.environ.get("E352_SAMEPASS") == "1"
+
     def paint(L, pts):
+        mn = MgN.setdefault(CUR_NET[0], {C.F_Cu: np.zeros((H, W), bool), C.B_Cu: np.zeros((H, W), bool)})
         for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
             m = max(2, int(math.hypot(x2 - x1, y2 - y1) / (G / 2)))
             for q in range(m + 1):
                 i, j = C.ridx(x1 + (x2 - x1) * q / m, y1 + (y2 - y1) * q / m)
                 Mg[L][max(i - hq, 0):i + hq + 1, max(j - hq, 0):j + hq + 1] = True
+                mn[L][max(i - hq, 0):i + hq + 1, max(j - hq, 0):j + hq + 1] = True
+
+    def mg_view(L, mode="all", win=None):
+        """Mg for the current net: all | nosame (other nets' legs only) | noother (own net's legs only)."""
+        i0, i1, j0, j1 = win if win else (0, H, 0, W)
+        if mode == "all" and not SAMEPASS:
+            return Mg[L][i0:i1, j0:j1]
+        out = np.zeros((i1 - i0, j1 - j0), bool)
+        for nn_, mm_ in MgN.items():
+            if (nn_ == CUR_NET[0]) == (mode == "noother"):
+                out |= mm_[L][i0:i1, j0:j1]
+        return out
 
     def edge_ok(pts):
         for x, y in C.dense(pts):
@@ -190,7 +206,7 @@ def lay_group(C, DT, arm):
         i0, i1 = max(min(ia[0], ib[0]) - r, 0), min(max(ia[0], ib[0]) + r + 1, H)
         j0, j1 = max(min(ia[1], ib[1]) - r, 0), min(max(ia[1], ib[1]) + r + 1, W)
         if C.E350:   # E350: pads as the exact distance (one clearance), the rest (edge, copper laid) as before
-            ob = (C.edge | C.laid_masks[L] | Mg[L])[i0:i1, j0:j1].copy()
+            ob = (C.edge | C.laid_masks[L])[i0:i1, j0:j1] | mg_view(L, 'all', (i0, i1, j0, j1))
             for (ci, cj) in (ia, ib):
                 ob[max(ci - i0 - 3, 0):max(ci - i0 + 4, 0), max(cj - j0 - 3, 0):max(cj - j0 + 4, 0)] = False
             pf = C.pad_free(L, skip, 0.0, w / 2 + clr - 0.03 + float(_os.environ.get("E350_MARG", "0")), (i0, i1, j0, j1))[0]
@@ -198,7 +214,7 @@ def lay_group(C, DT, arm):
                 pf[max(ci - i0 - 1, 0):max(ci - i0 + 2, 0), max(cj - j0 - 1, 0):max(cj - j0 + 2, 0)] = True
             fr = [pf & ~binary_dilation(ob, structure=C.line_elem(d, Ww)) for d in range(8)]
         else:
-            ob = (C.pad_mask(L, skip, clr) | C.edge | C.laid_masks[L] | Mg[L])[i0:i1, j0:j1].copy()
+            ob = (C.pad_mask(L, skip, clr) | C.edge | C.laid_masks[L])[i0:i1, j0:j1] | mg_view(L, 'all', (i0, i1, j0, j1))
             for (ci, cj) in (ia, ib):
                 ob[max(ci - i0 - 3, 0):max(ci - i0 + 4, 0), max(cj - j0 - 3, 0):max(cj - j0 + 4, 0)] = False
             fr = [~binary_dilation(ob, structure=C.line_elem(d, Ww)) for d in range(8)]
@@ -222,22 +238,29 @@ def lay_group(C, DT, arm):
             import time as _t
             _t0 = _t.time()
             if not cand:   # E348: which blocker is the limit: retry with our earlier legs off / earlier groups' copper off / a 40 mm window / pads+edge only
-                def _try(use_mg, use_laid, rr, WW=Ww):
+                def _try(use_mg, use_laid, rr, WW=Ww, mgmode="all"):
                     r2 = int(rr / G)
                     a0, a1 = max(min(ia[0], ib[0]) - r2, 0), min(max(ia[0], ib[0]) + r2 + 1, H)
                     b0, b1 = max(min(ia[1], ib[1]) - r2, 0), min(max(ia[1], ib[1]) + r2 + 1, W)
-                    m_ = C.pad_mask(L, skip, clr) | C.edge
+                    win = (a0, a1, b0, b1)
+                    m_ = C.edge if C.E350 else (C.pad_mask(L, skip, clr) | C.edge)   # E352: same exact pad test as the search
                     if use_laid:
                         m_ = m_ | C.laid_masks[L]
-                    if use_mg:
-                        m_ = m_ | Mg[L]
                     o2 = m_[a0:a1, b0:b1].copy()
+                    if use_mg:
+                        o2 = o2 | mg_view(L, mgmode, win)
                     for (ci, cj) in (ia, ib):
                         o2[max(ci - a0 - 3, 0):max(ci - a0 + 4, 0), max(cj - b0 - 3, 0):max(cj - b0 + 4, 0)] = False
-                    f2 = [~binary_dilation(o2, structure=C.line_elem(d, WW)) for d in range(8)]
+                    if C.E350:
+                        pf2 = C.pad_free(L, skip, 0.0, w / 2 + clr - 0.03 + float(_os.environ.get("E350_MARG", "0")), win)[0]
+                        for (ci, cj) in (ia, ib):
+                            pf2[max(ci - a0 - 1, 0):max(ci - a0 + 2, 0), max(cj - b0 - 1, 0):max(cj - b0 + 2, 0)] = True
+                        f2 = [pf2 & ~binary_dilation(o2, structure=C.line_elem(d, WW)) for d in range(8)]
+                    else:
+                        f2 = [~binary_dilation(o2, structure=C.line_elem(d, WW)) for d in range(8)]
                     l2 = label(np.any(f2, axis=0), structure=np.ones((3, 3), int))[0]
                     return bool(C.search(o2, WW, (ia[0] - a0, ia[1] - b0), (ib[0] - a0, ib[1] - b0), 0.5, f2, l2, None))
-                _rt = dict(noMg=_try(False, True, 12.0), noLaid=_try(True, False, 12.0), big=_try(True, True, 40.0), bare=_try(False, False, 12.0), bare40=_try(False, False, 40.0), bareW=_try(False, False, 12.0, w), bareW_ml=_try(True, True, 12.0, w))
+                _rt = dict(noMg=_try(False, True, 12.0), noMgSame=_try(True, True, 12.0, mgmode='nosame'), noMgOther=_try(True, True, 12.0, mgmode='noother'), noLaid=_try(True, False, 12.0), big=_try(True, True, 40.0), bare=_try(False, False, 12.0), bare40=_try(False, False, 40.0), bareW=_try(False, False, 12.0, w), bareW_ml=_try(True, True, 12.0, w))
             if _lr is not None and hasattr(_lr, "T0"):
                 _lr.T0 += _t.time() - _t0   # the diagnostic retries must not eat the run's 240 s clock
             _LEGS.append(dict(net=CUR_NET[0], k=LEGK[0], a=a, b=b, L=int(L), mm=math.hypot(a[0]-b[0], a[1]-b[1]), ok=bool(cand), why=_why if not cand else "ok", rt=_rt))
@@ -256,6 +279,69 @@ def lay_group(C, DT, arm):
             t -= 1
         return h, t
 
+    RIB = {}   # E352: wire index -> (offset path, layer)
+    RS = dict(n_wires=len(uw), cand=0, leader_ok=0, leader_fail=0, offset=0, fallback=0, join_fail=0, check_fail=0)
+
+    def search_ribbon(a, b, L, skip, hs):
+        """one leader path at the bundle's full width: pads by the exact test at spread hs, the rest dilated by Ww + 2 hs."""
+        ia, ib = C.ridx(*a), C.ridx(*b)
+        r = int(12.0 / G)
+        i0, i1 = max(min(ia[0], ib[0]) - r, 0), min(max(ia[0], ib[0]) + r + 1, H)
+        j0, j1 = max(min(ia[1], ib[1]) - r, 0), min(max(ia[1], ib[1]) + r + 1, W)
+        Wl = Ww + 2 * hs
+        ob = (C.edge | C.laid_masks[L])[i0:i1, j0:j1] | Mg[L][i0:i1, j0:j1]
+        pf = C.pad_free(L, skip, hs, w / 2 + clr - 0.03 + float(_os.environ.get("E350_MARG", "0")), (i0, i1, j0, j1))[0]
+        rc = int((hs + 1.0) / G)
+        for (ci, cj) in (ia, ib):
+            ob[max(ci - i0 - rc, 0):max(ci - i0 + rc + 1, 0), max(cj - j0 - rc, 0):max(cj - j0 + rc + 1, 0)] = False
+            pf[max(ci - i0 - rc, 0):max(ci - i0 + rc + 1, 0), max(cj - j0 - rc, 0):max(cj - j0 + rc + 1, 0)] = True
+        fr = [pf & ~binary_dilation(ob, structure=C.line_elem(d, Wl)) for d in range(8)]
+        lab = label(np.any(fr, axis=0), structure=np.ones((3, 3), int))[0]
+        cand = C.search(ob, Wl, (ia[0] - i0, ia[1] - j0), (ib[0] - i0, ib[1] - j0), 0.5, fr, lab, None)
+        if not cand:
+            return None
+        pts = [(C.X0 + (c[1] + j0) * G, C.Y0 + (c[0] + i0) * G) for c in cand]
+        return [a] + pts[1:-1] + [b]
+
+    if arm == "S" and _os.environ.get("E352_RIBBON") == "1":
+        info = {}
+        for k, (ne, fe, p, q) in enumerate(uw):
+            ent = DT.get(p.GetNetname(), {})
+            segs = [s_ for s_ in ent.get("seg", []) if s_[4] in (C.F_Cu, C.B_Cu)]
+            P = (C.tomm(p.GetPosition().x), C.tomm(p.GetPosition().y))
+            Q = (C.tomm(q.GetPosition().x), C.tomm(q.GetPosition().y))
+            dp = designer_path(segs, ent.get("via", []), P, Q) if segs else None
+            if dp is None or len(dp[0]) != 1:
+                continue
+            pts, L = dp[0][0]
+            h, t = cut_ends(pts, P, Q)
+            if t - h < 1:
+                continue
+            info[k] = (pts[h], pts[t], L, p.GetNetCode())
+        byL = {}
+        for k, v in info.items():
+            byL.setdefault(v[2], []).append(k)
+        if byL:
+            L = max(byL, key=lambda x: len(byL[x]))
+            ks = byL[L]
+            RS["cand"] = len(ks)
+            if len(ks) >= 3:
+                a = (sum(info[k][0][0] for k in ks) / len(ks), sum(info[k][0][1] for k in ks) / len(ks))
+                b = (sum(info[k][1][0] for k in ks) / len(ks), sum(info[k][1][1] for k in ks) / len(ks))
+                pe_ = C.pe
+                hs = (len(ks) - 1) * pe_ / 2
+                lead = search_ribbon(a, b, L, {info[k][3] for k in ks}, hs)
+                if lead is None or len(lead) < 2:
+                    RS["leader_fail"] = 1
+                else:
+                    RS["leader_ok"] = 1
+                    (x1, y1), (x2, y2) = lead[0], lead[1]
+                    ln = math.hypot(x2 - x1, y2 - y1) or 1e-9
+                    nx, ny = -(y2 - y1) / ln, (x2 - x1) / ln
+                    ks.sort(key=lambda k: (info[k][0][0] - a[0]) * nx + (info[k][0][1] - a[1]) * ny)
+                    for r_, k in enumerate(ks):
+                        RIB[k] = (C.offset_pts(lead, (r_ - (len(ks) - 1) / 2) * pe_), L)
+
     for k, (ne, fe, p, q) in enumerate(uw):
         net = p.GetNetname()
         CUR_NET[0] = net
@@ -270,7 +356,25 @@ def lay_group(C, DT, arm):
         pieces, vs = dp
         if _os.environ.get("E349_PLAIN") == "1":   # E349: plain layer rule instead of the designer's layers and via spots
             pieces, vs = _plain(C, uw, p, q, P, Q, pieces, arm)
-        if len(pieces) > 2 and _os.environ.get("E346_MULTIVIA") != "1":
+        rib_done = False
+        if k in RIB:   # E352: this wire as an offset of the bundle's leader; only the pin-end joins are searched
+            off, Lr = RIB[k]
+            skip_r = {p.GetNetCode()}
+            j1 = [P, off[0]] if math.hypot(P[0] - off[0][0], P[1] - off[0][1]) <= 2 * G else search_leg(P, off[0], Lr, skip_r)
+            j2 = [off[-1], Q] if math.hypot(Q[0] - off[-1][0], Q[1] - off[-1][1]) <= 2 * G else search_leg(off[-1], Q, Lr, skip_r)
+            if j1 is None or j2 is None:
+                RS["join_fail"] += 1
+            else:
+                rpts = j1 + off[1:] + j2[1:]
+                C.CUR_OWN[:] = []
+                if C.valid([rpts], Lr, skip_r, w, clr, {Lr: list(C.accepted.get(Lr, [])) + gp[Lr]}) and edge_ok(rpts):
+                    pieces, vs, rib_done = [(rpts, Lr)], [], True
+                    RS["offset"] += 1
+                else:
+                    RS["check_fail"] += 1
+            if not rib_done:
+                RS["fallback"] += 1
+        if not rib_done and len(pieces) > 2 and _os.environ.get("E346_MULTIVIA") != "1":
             fail("multivia"); continue
         skip = {p.GetNetCode()}
         if arm == "P" and len(pieces) > 2:
@@ -300,7 +404,7 @@ def lay_group(C, DT, arm):
                     fail("P_nosearch"); continue
                 new = [(hd[:-1] + m1, La), (m2 + tl[1:], Lb)]
             pieces = new
-        if arm == "S":   # E347: our own search leg by leg between the designer's via spots on the designer's layers; guide per E347_GUIDE
+        if arm == "S" and not rib_done:   # E347: our own search leg by leg between the designer's via spots on the designer's layers; guide per E347_GUIDE
             gmode = _os.environ.get("E347_GUIDE", "none")
             wps = [P] + [tuple(v) for v in vs] + [Q]
             new = []
@@ -394,5 +498,5 @@ def lay_group(C, DT, arm):
         import sys as _s2
         _fo = open(_os.path.join(_os.path.dirname(_os.path.abspath(_s2.argv[1])), "legs348.jsonl"), "a")
         _pp = [[u[2].GetNetname(), [C.tomm(u[2].GetPosition().x), C.tomm(u[2].GetPosition().y)], [C.tomm(u[3].GetPosition().x), C.tomm(u[3].GetPosition().y)]] for u in uw]
-        _fo.write(_j.dumps(dict(kind="legs", legs=_LEGS, nfail=nfail, pins=_pp, laid_k=[w_["k"] for w_ in wires])) + "\n"); _fo.close(); _LEGS.clear()
+        _fo.write(_j.dumps(dict(kind="legs", rib=RS, legs=_LEGS, nfail=nfail, pins=_pp, laid_k=[w_["k"] for w_ in wires])) + "\n"); _fo.close(); _LEGS.clear()
     return dict(uw=uw, wires=wires, fol_mm=0.0, tot_mm=tot, kind="e340" + arm, allfails=fails, net_fail=nfail)

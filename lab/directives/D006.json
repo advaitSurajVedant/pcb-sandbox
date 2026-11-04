@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "Think hard about the training data and method before training: enough boards (a couple hundred at least), how each board is cut up and fed in, what is added or removed, how the network is trained and scored, and what similar programs like AlphaChip do.",
- "plan": "The layer test (E349) ended: copying the designer's layers instead of a simple rule kept only 9 points more of the bus length even with the designer's own wire paths, and under 2 points with our own path search, which still loses most of the length to how it sees pads. Next (E351): once the search fix runs, measure again, with no training, what the designer's path and the designer's layers are worth to our own search. Only a choice worth 10 points or more gets a model, trained on 250+ designers' boards (a picture of the board around each bus stretch, per layer) and tested on 34 boards it never saw.",
+ "reading": "Train the network with more thought about the data and the training method first, looking at how similar programs learn routing; the model must cut a measured failure.",
+ "plan": "E351 ended: on the exact-pad search the designer's paths (+.024) and per-wire layers (+.019) are still worth too little to learn. Next, E353: once the bus is laid as one ribbon (E352), test whether the designer's spots for changing the whole bundle's layer through a row of vias beat a plain rule; train on designers' boards only if that is worth 10 points. First step runs right after the ribbon's first step.",
  "question": "",
  "experiments": [
   "E076",
@@ -87,7 +87,8 @@
   "E344",
   "E347",
   "E349",
-  "E351"
+  "E351",
+  "E353"
  ],
  "result": "",
  "owner_note": "",
@@ -913,6 +914,18 @@
    "by": "lead",
    "cycle": "20261104-095144-c1",
    "what": "read: The layer test (E349) ended: copying the designer's layers instead of a simple rule kept only 9 points more of the bus length even with the designer's own wire paths, and under 2 points with our own path search, which still loses most of the length to how it sees pads. Next (E351): once the s…"
+  },
+  {
+   "when": "2026-11-04T10:31:19",
+   "by": "lead",
+   "cycle": "20261104-102852-c1",
+   "what": "experiment E353: Bus via rows for the ribbon lay: where a whole bundle changes layer as one row, designer's rows vs a plain rule, gated on the ribbon first"
+  },
+  {
+   "when": "2026-11-04T10:31:29",
+   "by": "lead",
+   "cycle": "20261104-102852-c1",
+   "what": "read: E351 ended: on the exact-pad search the designer's paths (+.024) and per-wire layers (+.019) are still worth too little to learn. Next, E353: once the bus is laid as one ribbon (E352), test whether the designer's spots for changing the whole bundle's layer through a row of vias beat a plain r…"
   }
  ]
 }
