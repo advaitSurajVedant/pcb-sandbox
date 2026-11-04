@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Builder skipped a bead's "job still runs → script on finished runs" branch (E328 40/42 done, 2 turns) → count runs on disk, DO NOT SKIP note](plan_builder_skips_slot_held_branch.md) — 11-03
 - [Wires blockers straight, not detours (E330: P8000 92%, karabas 72% ≤1.1x designer) → lane/layer per net, not shortening](plan_wires_blockers_straight_not_detours_e330.md) — 11-03
 - [Fixed trunks before FR relearned (E216→E322: Aleste 125 vs 46, import 158 vs 73) → 5-min import check first; E329 movable trunks](plan_fixed_copper_lesson_repeated_e216_e322.md) — 11-03
 - [Bar from a champion run with a setting off goes stale (E322 Aleste <170 vs pass-on 55) → re-autopsy corrected run, rewrite open bars](plan_bar_stale_after_champion_setting_change.md) — 11-03
