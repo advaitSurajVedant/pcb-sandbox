@@ -28,8 +28,8 @@ def timing(board, arm):
 
 def pooled(rs, boards=None):
     sel = [r for b, r in rs.items() if boards is None or b in boards]
-    d = sum(r["des_mm"] for r in sel)
-    return sum(r["laid_mm"] for r in sel) / d if d else 0.0
+    d = sum(r["designer_mm"] for r in sel)
+    return sum(min(r["kept_mm"], r["designer_mm"]) for r in sel) / d if d else 0.0
 
 
 def main():
@@ -47,7 +47,7 @@ def main():
             g = tm.get("groups", [])
             t[a] = {"cov": r["coverage"], "laid": r["groups_laid"], "groups": r["groups"],
                     "unlaid_time": sum(x.get("why") == "time" for x in g),
-                    "total_s": tm.get("total_s", r.get("secs")), "grid_build_s": tm.get("grid_build_s"),
+                    "total_s": tm.get("total_s") or r.get("secs"), "grid_build_s": tm.get("grid_build_s"),
                     "clr_errs": r.get("clr_errs")}
         cand = [new[a][b] for a in ARMS if b in new[a]]
         if cand:
@@ -78,7 +78,11 @@ def main():
          "board | old | SRT cov laid/groups tot_s | SW1T cov laid/groups tot_s"]
 
     def f(t, a):
-        return "%.3f %d/%d %s" % (t[a]["cov"], t[a]["laid"], t[a]["groups"], t[a]["total_s"]) if a in t else "-"
+        if a not in t:
+            return "-"
+        x = t[a]
+        c = "-" if x["cov"] is None else "%.3f" % x["cov"]
+        return "%s %s/%s %s" % (c, x["laid"], x["groups"], "-" if x["total_s"] is None else x["total_s"])
 
     for t in table[:13]:
         oc = t["old_cov"]

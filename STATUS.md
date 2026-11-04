@@ -1,7 +1,7 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet (keep bus wires together): the new laying step, which no longer quits on a fixed 4-minute clock, started its run on all 34 boards at 15:34. Nothing to read until it ends. No answer needed.
+- Main bet (keep bus wires together): the laying step without the fixed 4-minute clock is running on all 34 boards since 15:34 (about 12 boards done). Its result reader crashed on a missing time value; the builder fixes that now so the result can be read the moment the run ends. No answer needed.
 - Your training directive (learning bet): its runs (only the nets that block our open connections held on the designer's layer, 3 boards) run in the same job, right after the laying step. No answer needed.
 - Champions: router v57, 46 of 56 boards clean in all 3 runs. The Referee is still screening the movable bus-copper router against it (running since 09:51). Placement: joint-search-v5, 19 of 35. Spend today: $72 of $140.
 
@@ -36,10 +36,10 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261104-153556-c1, 11-04 15:36 PST)
-- Builder job e359-20261104-153431 running (launched 15:34 by pcb-tycbk; pre-launch rows 2): lay 34 boards (SRT, SW1T), then E358 oracle runs.
-- Builder next step: pcb-kt1bt P0 (no job): router/e359_read.py on E356 SR + smoke rows; pcb-2r14t waits for the job end.
-- When the job ends: reader -> E359 gate (0 time-unlaid on boards < 1200 s; SW1T or BEST pooled >= .20 and >= SRT + .03; 0 new clearance errors); pcb-2r14t reads E358.
+## Next (PLAN c20261104-153938-c1, 11-04 15:40 PST)
+- Builder job e359-20261104-153431 running (25 rows at 15:40): lay 34 boards (SRT, SW1T), then E358 oracle runs.
+- Builder next step: pcb-j2xe2 P0 (no job, E359 step 3/3): fix e359_read.py crash (total_s None) + explain PICA coverage 1.194 > 1. pcb-2r14t waits for the job end.
+- When the job ends: lead runs e359_read.py -> E359 verdict input (0 time-unlaid on boards < 1200 s; SW1T or BEST pooled >= .20 and >= SRT + .03; 0 new clearance errors); pcb-2r14t reads E358.
 - Referee: pcb-s0xs7 screens v61 for E329 (job e14-v61-r1, heartbeat live).
-- Open: E329 7/7 scoring, E358 1/3 (learn), E359 1/3 (core). No new directive.
+- Open: E329 7/7 scoring, E358 1/3 (learn), E359 2/3 (core). No new directive.
 - Not re-tried: via-spot finisher on the champion's leftovers in any window (E339, E354); ribbon via row at designer vs rule spot (E353); fan-out models for the lay (E342, E344); via-spot finisher with a small ripped window (E339); walled power pins (E068, E231, E260); lane-to-pad legs (E247, E248, E250); wire copy between runs (E302); lane lock (E289, E291); legalize same-net rule (E305); pre-route lane check (E303); lanes on karabas (E312, E227); fixed lanes on P8000 (E313); designer layer-change labels (E224, E280, E316, E317); forced early layer change (E177); per-pair short lay on Aleste (E318); one-at-a-time chain trunk (E321); bus lay on non-Aleste boards (E326); fixed whole trunks before Freerouting (E216, E322); designer per-net layers (E145, E207, E215); shortening blockers (E330); quarter-run screens on karabas/ExG (E328); via-cost pick (E185, E331); lay layer/order search (E335); lay run-length search (E336); fan-out via-row template (E355); designer plan oracle for the lay (E337); wire-by-wire lane cost (E213); wire-by-wire lay and exact lay grid (E338); via-spot finisher lock-all or wide unlock on Aleste (E242, E245, E249); via-row spot models (E219, E316); designer-path guide for the lay's own search (E347); designer layers vs a plain layer rule on the bus plan (E349, E351); search pad model (E350, done: keep E350_FIX); one-ribbon lay with tapered ends (E352: keep taper, strict check, pad-map cache as base); via-row site ranker, rules or MLP (E357); fine grid everywhere or in a window under the 240 s lay clock (E356).
