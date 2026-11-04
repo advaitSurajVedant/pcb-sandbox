@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E335 searched the lay's layer and bundle order (no headroom; coverage 0.25 in every variant). This searches how far each run goes (extension toward pins, whole-bundle layer change at the block), the lever E334 and E335 both name. E271/E200 fixed ribbons out of pin rows and judged them after Freerouting; here the reward is the lay alone (repeatable) and the choice is per bundle.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-04T04:13:03",
+   "cycle": "20261104-034952-c1",
+   "by": "builder",
+   "note": "Step 1 headroom (lay alone, 34 boards, 5 options x whole/g0-g3; informational): NO headroom. Best whole-board option keeps >=20% more designer side-by-side mm on 1/4 named (Control_20Board only: ext_block 828->1225 mm) and 6/30 train (bar 2 and 10); with per-bundle scope 1/4 and 9/30. Winners: ext_…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

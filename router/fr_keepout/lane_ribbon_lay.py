@@ -389,7 +389,13 @@ def main():
                 return False
         return True
     new = []
+    _gorder = list(order)
     for g in order:
+        _gi = _gorder.index(g)
+        _only = _E.get("E336_ONLY", "")
+        _on = _only == "" or int(_only) == _gi
+        EXT = _E.get("E336_EXT", "trunk") if _on else "trunk"      # E336: trunk | block | pins
+        SPLIT = (_E.get("E336_SPLIT", "") == "1") if _on else False   # E336: whole-bundle layer change at the block
         LAYS = (pcbnew.B_Cu, pcbnew.F_Cu) if (FLIP_G is not None and g is FLIP_G) else (pcbnew.F_Cu, pcbnew.B_Cu)
         print('group start %.1f s' % (time.time() - T0), file=sys.stderr, flush=True)
         bs = [bundles[i] for i in g]
@@ -434,12 +440,16 @@ def main():
         t_s = 0.0
         while t_s < D and min(sx_) - 0.5 <= cn[0] + ux * t_s <= max(sx_) + 0.5 and min(sy_) - 0.5 <= cn[1] + uy * t_s <= max(sy_) + 0.5:
             t_s += 0.25
-        t_s += 1.5
+        t_s += {"trunk": 1.5, "block": 0.5, "pins": 0.0}[EXT]
+        if EXT == "pins":
+            t_s = 0.0
         fx_, fy_ = box(fparts)
         t_e = D
         while t_e > t_s and min(fx_) - 0.5 <= cn[0] + ux * t_e <= max(fx_) + 0.5 and min(fy_) - 0.5 <= cn[1] + uy * t_e <= max(fy_) + 0.5:
             t_e -= 0.25
-        t_e -= 1.5
+        t_e -= {"trunk": 1.5, "block": 0.5, "pins": 0.0}[EXT]
+        if EXT == "pins":
+            t_e = D
         rec.update(run_mm=round(t_e - t_s, 1), width_mm=round(Wr, 2), parts=sorted({S} | fparts))
         if t_e - t_s < MIN_RUN:
             if not SHORT:
@@ -522,13 +532,55 @@ def main():
                 ts += 0.5
             if path:
                 break
+        split_res = None
+        if not path and SPLIT:
+            for lay0 in LAYS:
+                oth0 = pcbnew.B_Cu if lay0 == pcbnew.F_Cu else pcbnew.F_Cu
+                oA = pad_mask(lay0, skip, clr) | edge | laid_masks[lay0]
+                oB = pad_mask(oth0, skip, clr) | edge | laid_masks[oth0]
+                ii_, jj_ = np.mgrid[0:H, 0:W]
+                proj = ((X0 + jj_ * G - cn[0]) * ux + (Y0 + ii_ * G - cn[1]) * uy)
+                for fr in (0.5, 0.35, 0.65):
+                    cut = t_s + fr * (t_e - t_s)
+                    obst = np.where(proj < cut, oA, oB)
+                    free_ = [~binary_dilation(obst, structure=line_elem(d, Wr)) for d in range(8)]
+                    lab_ = label(np.any(free_, axis=0), structure=np.ones((3, 3), int))[0]
+                    for tp in (8.0, 0.5):
+                        rec.setdefault("split_dbg", []).append("%s%.2f" % ("F" if lay0 == pcbnew.F_Cu else "B", fr))
+                        cand = search(obst, Wr, ridx(cn[0] + ux * t_s, cn[1] + uy * t_s), ridx(cn[0] + ux * t_e, cn[1] + uy * t_e), tp, free_, lab_)
+                        if not cand:
+                            break
+                        if len(cand) * G < MIN_RUN:
+                            continue
+                        ds_ = path_dirs(cand)
+                        P_ = simplify([(X0 + c[1] * G, Y0 + c[0] * G) for c in cand], 0.3)
+                        nx, ny = -(P_[1][1] - P_[0][1]), P_[1][0] - P_[0][0]
+                        nn = math.hypot(nx, ny) or 1e-9; nx, ny = nx / nn, ny / nn
+                        ax0, ay0 = P_[0]
+                        uw2 = sorted(uw, key=lambda u: (u[0][0] - ax0) * nx + (u[0][1] - ay0) * ny)
+                        polys = [offset_pts(P_, (k - (n - 1) / 2) * pe) for k in range(n)]
+                        CUR_OWN[:] = [u[2].GetNetCode() for u in uw2]
+                        vd = tomm(nc.GetViaDiameter()) if nc else 0.6
+                        r_ = row_split(polys, P_, n, pe, w, clr, vd, allpads, skip, valid, lay0, oth0, accepted)
+                        rec["split_dbg"][-1] += ":" + str(r_[3])[:30]
+                        if r_[0] is not None:
+                            split_res = (cand, lay0, ds_, uw2, polys, P_, r_)
+                            break
+                    if split_res:
+                        break
+                if split_res:
+                    break
+            if split_res:
+                path, lay, ds, uw, polys, P_, _r = split_res[0], split_res[1], split_res[2], split_res[3], split_res[4], split_res[5], split_res[6]
         if not path:
             rec.update(laid=False, why="no_path"); groups_out.append(rec); continue
         other = pcbnew.B_Cu if lay == pcbnew.F_Cu else pcbnew.F_Cu
         rowmatch = None
-        if ROWS_FILE:
+        if ROWS_FILE or split_res:
             gparts = {S} | fparts
-            rowmatch = [r_ for r_ in json.load(open(ROWS_FILE))["rows"] if r_["a"] in gparts and r_["b"] in gparts]
+            rowmatch = [r_ for r_ in json.load(open(ROWS_FILE))["rows"] if r_["a"] in gparts and r_["b"] in gparts] if ROWS_FILE else []
+            if split_res:
+                rowmatch = rowmatch or [dict(a="x", b="y")]
         first = second = vias = None
         if rowmatch:
             vd = tomm(nc.GetViaDiameter()) if nc else 0.6

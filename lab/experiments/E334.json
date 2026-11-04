@@ -37,11 +37,11 @@
    "note": "step3 result: lay lanes cover only the straight run between the two parts pad boxes (lane_ribbon_lay.main t_s t_e, 1.5mm margin, L433-441), laid mm per wire equals run_mm. Missing mm Control_20Board 3925 = a by design 2929 + f designer via near stop 995, b no_path group RC1-RC4 not laid. karabas-na…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The bus lay's short runs are mostly by design, not by blocks or clean-up: lane_ribbon_lay.main lays only the straight run between the two parts' pad boxes (t_s/t_e, 1.5 mm margin), so laid mm = run_mm. Of the missing side-by-side mm, Control_20Board: 2929 of 3925 by design, 995 where a designer via sits within 2 mm of our stop; karabas-nano: 3525 of 3532 next to a designer via (ambiguous: its via…",
  "created": "2026-11-04T03:13:53",
  "by": "lead",
  "cycle": "20261104-031139-c1",
@@ -73,6 +73,13 @@
    "by": "lead",
    "cycle": "20261104-033300-c1",
    "what": "budget +1: Step 2 named the top loss (the lay's runs are shorter than the designer's: 2438 of 2438 lost mm on Control_20Board, 1448 of 2160 on karabas-nano) but not why the lay stops short; one more no-job step splits that, and it picks the main bet's next lay change."
+  },
+  {
+   "when": "2026-11-04T03:50:38",
+   "by": "lead",
+   "cycle": "20261104-034952-c1",
+   "what": "stopped: The bus lay's short runs are mostly by design, not by blocks or clean-up: lane_ribbon_lay.main lays only the straight run between the two parts' pad boxes (t_s/t_e, 1.5 mm margin), so laid mm = run_mm. Of the missing side-by-side mm, Control_20Board: 2929 of 3925 by design, 995 where a des…"
   }
- ]
+ ],
+ "ended": "2026-11-04T03:50:38"
 }
