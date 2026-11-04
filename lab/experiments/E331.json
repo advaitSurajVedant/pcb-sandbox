@@ -29,6 +29,12 @@
    "cycle": "20261104-003548-c1",
    "by": "builder",
    "note": "read.md: grid pass-off; PSLab cost100 quarter pick (72 vs 77.5, spread 4) did not hold at full: 23,23 vs default 31,19 (pass on default 10,10); quarter runs unfinished fanout (72-85 open, 9-13 vias). Added --pass-on and --full-only to e331_job.py; 120 s check on 120ch cost 12 has e190 block"
+  },
+  {
+   "when": "2026-11-04T03:15:57",
+   "cycle": "20261104-031139-c1",
+   "by": "builder",
+   "note": "read pass-on runs (scripts/e331_pass_table.py): NO GAIN. PSLab pick100 9,7 vs default 8,9 (cost25 12,18); 120ch pick12 41,34 vs default 20,5 (cost25 21,37). Via opens: PSLab 1,1 vs 2,4; 120ch 26,21 vs 17,4. Quarter ranking did not hold on 120ch (pick worse), PSLab tie. Repeat spread 15 on 120ch pas…"
   }
  ],
  "status": "running",
