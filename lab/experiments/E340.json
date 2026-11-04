@@ -25,11 +25,11 @@
    "note": "numbers: mean cov S .265 R .387 F .304; between bars; table runs/builder/e340/table.txt"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The lay loses the designer's paths at our pad check by the pin rows, not in the search: on 34 boards the designer's own paths replayed keep .387 (our search .265, fan-out replay .304); 322 replayed wires stop at the pad check, 87% within 3 mm of a pin row, 69% under one 0.25 mm grid cell deep, so the check rejects legal copper (fix: E343). srambo_1 R 1.36 > 1 is a coverage bug.",
  "created": "2026-11-04T06:06:17",
  "by": "lead",
  "cycle": "20261104-060345-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261104-060345-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-04T06:20:07",
+   "by": "lead",
+   "cycle": "20261104-061720-c1",
+   "what": "stopped: The lay loses the designer's paths at our pad check by the pin rows, not in the search: on 34 boards the designer's own paths replayed keep .387 (our search .265, fan-out replay .304); 322 replayed wires stop at the pad check, 87% within 3 mm of a pin row, 69% under one 0.25 mm grid cell d…"
   }
- ]
+ ],
+ "ended": "2026-11-04T06:20:07"
 }

@@ -5,7 +5,7 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "Before more GPU training, think harder about the data and how it is fed in (whole board, sections, which information), look at similar programs such as AlphaChip, check whether more data helps (a couple hundred boards at least), and build a scoring environment that rewards partial progress well.",
- "plan": "Laying each bus wire by wire did not help, and neither did fixing our search grid: the grid did wrongly block 13% of the designers' bus wiring (it counted pad clearance twice), but with that fixed the lay kept 0.28 of the designer's side-by-side length against 0.25 (bar 0.35); what stops it is the legality check on each proposed path. So the learning bet turns to the biggest failure left after the champion's end-of-run pass: 35 connections that need a layer change (25 on the large Aleste board). Our network trained on designers' boards (with the routed wires hidden from it) predicts where a wire should change layer; on two boards it never saw it roughly halved such failures, but earlier tries on Aleste either froze every wire (nothing moved) or freed too much (the router drowned). First step: on the champion's finished boards, put the network's via at each such connection, free only the wires in a small window round it, re-route, and compare with random spots and with no spot.",
+ "plan": "The fan-out model (learning how each bus wire leaves its pin row, from designers' boards) was not trained: handing our bus-laying step the designer's own fan-out gained only 0.04 of side-by-side length (bar 0.05), because our pad check rejects the designer's legal copper next to the pins, by less than a quarter millimetre. Experiment E343 fixes that check first and measures the fan-out gain again in its first step; at 0.05 or more the fan-out model starts on designers' boards, tested on boards it never saw against our plain search.",
  "question": "",
  "experiments": [
   "E076",
@@ -82,7 +82,8 @@
   "E337",
   "E338",
   "E339",
-  "E342"
+  "E342",
+  "E343"
  ],
  "result": "",
  "owner_note": "",
@@ -848,6 +849,12 @@
    "by": "lead",
    "cycle": "20261104-060345-c1",
    "what": "experiment E342: Learned fan-out for the bus lay: predict from designers' boards the path each bus wire takes out of its pin row"
+  },
+  {
+   "when": "2026-11-04T06:21:06",
+   "by": "lead",
+   "cycle": "20261104-061720-c1",
+   "what": "read: The fan-out model (learning how each bus wire leaves its pin row, from designers' boards) was not trained: handing our bus-laying step the designer's own fan-out gained only 0.04 of side-by-side length (bar 0.05), because our pad check rejects the designer's legal copper next to the pins, by…"
   }
  ]
 }

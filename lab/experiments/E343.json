@@ -1,0 +1,69 @@
+{
+ "id": "E343",
+ "title": "Bus lay's pad check passes the designer's own copper: check pads in true geometry at the clearance KiCad uses, neck the wire in the pin field",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Our pad check rejects legal copper next to pin rows because it tests something KiCad's check does not (path snapped to the 0.25 mm grid, our bus width instead of the designer's, a wider clearance than the board's rule for that pair, a pad shape approximated); testing exactly what KiCad tests, and letting the wire neck to the board's minimum width within 3 mm of a pin row, lets the designer's paths through and lets our search leave the pin rows.",
+ "change": "Behind env E343_PADFIX=1 (unset = unchanged) in the lay's pad check: step 1 tags each of R's 322 pad stops by cause (grid snap, width, clearance value, pad shape, real violation: designer's copper also fails KiCad DRC) and corrects the top causes (check unsnapped segments against true pad polygons at KiCad's clearance; neck to netclass/board min width within 3 mm of a pin row). Re-run S/R/F lay alone on the 34 boards. Step 2 (if the check passes): plan copper as movable wires to Freerouting (E329's v61 path) offline on Aleste and karabas-nano. Step 3: register the version.",
+ "check": "Step 1: mean lay-alone coverage R >= .50 and S >= .315 (S+.05) on the 34 boards, with 0 new clearance errors from tools/kicad-cli DRC on boards holding only the laid copper; report F-S (>= .05 reopens fan-out learning) and fix coverage over 1 (srambo_1 R 1.36). Step 2: Aleste and karabas-nano opens at or below the champion's 3-run median and side-by-side mm above the champion's best run. Version: Referee screen on dev-v2.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E087, E116, E193 and E338 found our grid or rules reject the designer's paths but each stopped at a count or a looser grid; none checked the lay's proposals in true geometry against KiCad's own rule, and E340 now places 62% of the rejections within 3 mm of a pin row and under one grid cell deep.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-04T06:22:37",
+   "cycle": "20261104-061720-c1",
+   "by": "builder",
+   "note": "Tag R pad stops by cause, fix pad check behind E343_PADFIX, re-run S/R/F lay, DRC check"
+  },
+  {
+   "when": "2026-11-04T06:31:59",
+   "cycle": "20261104-061720-c1",
+   "by": "builder",
+   "note": "Pad check in true shape (E343_PADFIX=1): mean lay-alone coverage S .265>.280, R .387>.473, F .304>.339; F-S .060 (was .039); 0 new DRC clearance errors (Aleste, karabas-nano, Control_20Board, srambo_1); bars R>=.50 and S>=.315 missed"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-04T06:20:24",
+ "by": "lead",
+ "cycle": "20261104-061720-c1",
+ "similar": [
+  {
+   "id": "E119",
+   "score": 0.32
+  },
+  {
+   "id": "E340",
+   "score": 0.32
+  },
+  {
+   "id": "E341",
+   "score": 0.32
+  }
+ ],
+ "tasks": [],
+ "target": "bundles on Control_20Board, karabas-nano, srambo_1, Aleste (+30 lay boards of E340): lay alone keeps .265 of the designer's side-by-side length (S); even the designer's own paths replayed keep only .387 (R) because our pad check stops 322 of them, 87% within 3 mm of a pin row, 69% under 0.25 mm deep; dev-v2 bundle score 0.483 (v40-e14)",
+ "history": [
+  {
+   "when": "2026-11-04T06:20:24",
+   "by": "lead",
+   "cycle": "20261104-061720-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-11-04T06:21:06",
+   "by": "lead",
+   "cycle": "20261104-061720-c1",
+   "what": "also carries out D006"
+  }
+ ],
+ "directives": [
+  "D006"
+ ]
+}
