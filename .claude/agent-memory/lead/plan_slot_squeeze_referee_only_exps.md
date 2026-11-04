@@ -9,3 +9,5 @@ lab.py `exp new` refuses a 4th open non-diagnose experiment (MAX_RUNNING, line ~
 **Why:** 11-04 06:33 the fan-out learning gate passed (E343 step 1: F-S .060 >= .05) but E327 (champion 3 runs) and E329 (v61 screen) only waited on the Referee and E343 held the core slot; the learning bet (D006) had to wait one cycle for E343's slot.
 
 **How to apply:** when a gate for a new experiment can pass in the coming step, give the running core experiment's step a clear end ("this is its last step") so its slot frees next PLAN; don't open a second core experiment while one core version is still scoring; never stop a scoring experiment to free a slot. Builder logging `exp step` twice in one step burns budget: say "log once" in the spec. Related: [[plan-learn-pick-already-best-oracle-gate]].
+
+Follow-up 11-04 06:50: with E327/E329 scoring and the learn exp in the 3rd slot, the main bet got a diagnose exp instead (E345, diagnose doesn't count toward the cap), no job, paired in one builder step with the learn exp's short gpu-run launch so core still gets every other step.

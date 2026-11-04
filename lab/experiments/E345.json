@@ -1,0 +1,47 @@
+{
+ "id": "E345",
+ "title": "Where the designer's own bus paths, replayed through our lay with the fixed pad check, still lose half their side-by-side length",
+ "directive": "D014",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "With the true-shape pad check, replaying the designer's own paths keeps only .473 of their side-by-side length on the 34 lay boards; the other .527 sits in a few measurable buckets (bundles the plan never forms, length the lay skips by design near the pad boxes, cut at extract, multi-pin trees, real pad stops, the coverage measure itself), and the biggest bucket is the core's next fix.",
+ "change": "No router change, no job. Run the R arm (E343_PADFIX=1) on the 34 lay boards with per-wire accounting: for each designer side-by-side mm, the first step that loses it: (a) wire not in any planned bundle, (b) bundle planned but pair not adjacent in our ribbon, (c) outside the laid span (pad-box margin, E334), (d) stopped by the pad check (real), (e) cut at extract, (f) multi-pin tree, (g) other. Also fix or explain srambo_1 coverage above 1 (R 1.36). Table per board and total in runs/builder/e345/.",
+ "check": "Buckets (a)-(g) sum to the designer's side-by-side mm within 2% on each of the 34 boards; srambo_1 coverage at or below 1 or the cause named; the lesson names the biggest bucket in mm and share, and whether removing it alone would put R above .60.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-04T06:44:44",
+ "by": "lead",
+ "cycle": "20261104-064213-c1",
+ "similar": [
+  {
+   "id": "E340",
+   "score": 0.38
+  },
+  {
+   "id": "E341",
+   "score": 0.38
+  },
+  {
+   "id": "E334",
+   "score": 0.37
+  }
+ ],
+ "tasks": [],
+ "target": "bundles on Control_20Board, karabas-nano, srambo_1, Aleste (+30 lay boards of E340): designer paths replayed keep R .473 (our search .275); dev-v2 bundle score 0.483 (v40-e14), so the lay's ceiling is below what the plain router keeps",
+ "history": [
+  {
+   "when": "2026-11-04T06:44:44",
+   "by": "lead",
+   "cycle": "20261104-064213-c1",
+   "what": "created"
+  }
+ ]
+}
