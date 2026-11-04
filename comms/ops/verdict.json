@@ -1,1 +1,1 @@
-{"cycle": "20261103-135818-c1", "action": "continue", "retry_step": "", "reason": "transient ENOTFOUND network outage hit only the referee, which had no task to score; outage cleared, nothing lost", "human": ""}
+{"cycle": "20261103-185650-c1", "action": "continue", "retry_step": "", "reason": "transient ECONNRESET network drop hit only lead:PLAN (0 tokens, no changes); connection back for builder and referee; next cycle replans", "human": ""}
