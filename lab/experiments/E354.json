@@ -1,0 +1,54 @@
+{
+ "id": "E354",
+ "title": "Designer-learned layer-change spots finish the champion's via opens: via-spot model vs a plain rule on v57's boards, Aleste with its full time",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "Where the designer changes layer is learnable from their boards (E125 via-spot model: held-out hit 46.7% vs plain rule 7.6%) and, offered on the nets the champion leaves open for want of a layer change, closes them where a plain rule's spots do not.",
+ "change": "Step 1: on v57's newest scored boards with via-cause opens (Aleste, 120-channel, PSLab, karabas-nano, BalthazarKeyboard, pwm-2420), run the E242 maze finisher (router/learn/viaspot/maze_finisher.py) on only the via-cause opens, v57's copper kept; arms M = model spots (routed copper hidden), R = plain-rule spots, N = no spots; Aleste gets its board-size time (stop on no progress, no 400 s cap). Write the model card. Step 2 if the gate passes: retrain with board folds on the designers' boards and label each spot by whether it closed and kept the open. Step 3: version over v57 for the Referee.",
+ "check": "Step 1 gate: M closes and keeps >= 12 of the 39 via-cause opens (Aleste >= 8) and >= 2x R, 0 new shorts, no new KiCad DRC types, no board's total opens above v57's; else stop with the numbers per board and arm.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "Moves the learning bet off our own lay, whose mechanics hid every choice (E347, E349, E351, E353), onto the champion's remaining via opens. E242 ran on v40 without the end-of-run free-path pass and with a 400 s Freerouting cap that left Aleste (100 of its 130) untouched; this runs on v57's leftovers (39 via opens), Aleste with its full board-size time.",
+ "bugfix": "",
+ "steps": [],
+ "status": "stopped",
+ "versions": [],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "Opened by mistake: it repeats E339 (same maze finisher, model/plain/no spots, on the champion's leftover via opens), whose lesson stands: the window rip-and-put-back fails (arms closed 2/1/1 of 10, kept 0, more opens after), and E249 (Aleste, 989 s, all else fixed: 0 of 84 via nets). No builder step spent.",
+ "created": "2026-11-04T12:25:16",
+ "by": "lead",
+ "cycle": "20261104-122233-c1",
+ "similar": [
+  {
+   "id": "E339",
+   "score": 0.7
+  },
+  {
+   "id": "E242",
+   "score": 0.54
+  },
+  {
+   "id": "E249",
+   "score": 0.54
+  }
+ ],
+ "tasks": [],
+ "target": "via on Aleste, 120-channel, PSLab: 35 of Router v57's 106 open connections need a layer change that fits (26, 7, 2; newest autopsy v57-e14-c3); our vias 570/236/89 vs the designers' 1041/285/174",
+ "history": [
+  {
+   "when": "2026-11-04T12:25:16",
+   "by": "lead",
+   "cycle": "20261104-122233-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-11-04T12:25:58",
+   "by": "lead",
+   "cycle": "20261104-122233-c1",
+   "what": "stopped: Opened by mistake: it repeats E339 (same maze finisher, model/plain/no spots, on the champion's leftover via opens), whose lesson stands: the window rip-and-put-back fails (arms closed 2/1/1 of 10, kept 0, more opens after), and E249 (Aleste, 989 s, all else fixed: 0 of 84 via nets). No bu…"
+  }
+ ],
+ "ended": "2026-11-04T12:25:58"
+}

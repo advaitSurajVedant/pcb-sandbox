@@ -19,11 +19,11 @@
    "note": "oracle: ribbon lay with designer via rows vs plain rule"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The ribbon's via row is the part that fails, not where it sits: of 249 wires in 40 bundles the designer changes layer on, 14 leaders failed and 27 rows had no place (no straight stretch 9, via on a pad 7, half crosses copper 11); rows laid on 2 bundles, 2 wires survived the pin fans, RD = RP = .107 pooled (SR .103). The designer's rows sit at 0.9-1.0 of the leader, by the pins, where a row has no…",
  "created": "2026-11-04T10:31:19",
  "by": "lead",
  "cycle": "20261104-102852-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261104-102852-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-04T12:24:53",
+   "by": "lead",
+   "cycle": "20261104-122233-c1",
+   "what": "stopped: The ribbon's via row is the part that fails, not where it sits: of 249 wires in 40 bundles the designer changes layer on, 14 leaders failed and 27 rows had no place (no straight stretch 9, via on a pad 7, half crosses copper 11); rows laid on 2 bundles, 2 wires survived the pin fans, RD =…"
   }
- ]
+ ],
+ "ended": "2026-11-04T12:24:53"
 }

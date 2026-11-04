@@ -1,0 +1,47 @@
+{
+ "id": "E355",
+ "title": "Where the designers put a bundle's via row: distance from its pins, row shape and pitch, on their own boards, before any model",
+ "directive": "D006",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The designers' bus via rows sit in or right after the pin fan-out in a few regular shapes (in line, staggered two-deep, diagonal), so a plain template could place them and the ribbon must leave room there; if rows are spread along the run, the choice is open and worth a model.",
+ "change": "A read-only script over the designers' boards (dev-v2 and the training boards; never the hidden test): for each bundle (tools/autopsy.py bundles definition) whose wires change layer, find its via row, and measure distance from the nearest bundle pin (mm and as a share of the bundle's length), inside/outside the pad field, shape (in line, staggered, diagonal, scattered), via pitch vs pin pitch, and whether each via sits on the pin's own fan-out stub. Table per board and pooled.",
+ "check": "Report the share of rows within 3 mm of the bundle's pins and the share in each shape, pooled and on the 32 lay boards. If >= 60% sit within 3 mm in <= 3 shapes: the core gets a fan-out row template (rule first, model only if the rule misses); else a row-site model is worth a learn experiment.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E316 learned where rows are (label 14% of bundles, F1 low); nobody measured where a row sits relative to the pins and its shape. E353's informal read: the designer's row sits at 0.9-1.0 of the leader, by the pins, which our ribbon never leaves room for.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-04T12:26:32",
+ "by": "lead",
+ "cycle": "20261104-122233-c1",
+ "similar": [
+  {
+   "id": "E316",
+   "score": 0.33
+  },
+  {
+   "id": "E197",
+   "score": 0.32
+  },
+  {
+   "id": "E275",
+   "score": 0.32
+  }
+ ],
+ "tasks": [],
+ "target": "via on the 32 lay boards (Aleste, karabas-nano, srambo_1, Control_20Board and 28 more): the ribbon laid a via row on 2 of 40 bundles the designer changes layer on (E353); designers' vias in rows 394 of 1453, ours 187 of 1408 (v57-e14-c3)",
+ "history": [
+  {
+   "when": "2026-11-04T12:26:32",
+   "by": "lead",
+   "cycle": "20261104-122233-c1",
+   "what": "created"
+  }
+ ]
+}
