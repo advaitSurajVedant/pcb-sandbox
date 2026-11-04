@@ -7,7 +7,7 @@
  "hypothesis": "E322's shared-gap lay keeps more of Aleste's buses side by side (18307 vs 15957 mm) but, fixed, the trunks wall off layer changes (158 vs 73 open at Freerouting's import). Given as movable copper, Freerouting moves or rips only the trunk pieces that block a layer change, so Aleste ends near the plain router's opens while keeping more bus side by side.",
  "change": "Same E322 trunk lay, same end pass (PCB_E190=1), same 9900 s. Only the trunks' wire type in board.dsn changes: arm U = normal wires (no fix), arm S = shove_fix if a toy DSN shows Freerouting reads it (else U only). s1: the switch, toy DSN check, 5-min Aleste session counting trunk segments kept/moved/ripped per arm. s2: launch U (and S) as one job, PCB_STAGES=1. s3: read opens by cause at import and final, side-by-side length, trunk share kept.",
  "check": "Gain if an arm ends Aleste with opens <= 46 (E322 control, same code and pass), shorts 0, and side-by-side bus length >= 17000 mm (control 15957, fixed 18307); then it runs on the other unclean boards. Fail if opens > 55 (scored v57 run 1) or side-by-side <= 15957 mm (Freerouting ripped the trunks; name the share kept).",
- "budget": 4,
+ "budget": 7,
  "why_budget": "s1 switch and toy check, s2 launch of a 2.75 h run, s3 read",
  "why_new": "E271 handed Freerouting partial unfixed stubs with the pad still a start and lost 35%; E274-E322 fixed the copper. Here whole pin-to-pin trunks from E322's lay (all 1968 segments survived when fixed) go in movable; only the fixed flag changes, judged against E322's T and C on the same board and pass.",
  "bugfix": "",
@@ -41,11 +41,18 @@
    "cycle": "20261104-022020-c1",
    "by": "builder",
    "note": "read U: 38 open, 0 shorts, 522 vias, side-by-side 21346 mm; registered fr-keepout-v59"
+  },
+  {
+   "when": "2026-11-04T02:35:58",
+   "cycle": "20261104-022737-c1",
+   "by": "builder",
+   "note": "per-board trunk plans in data/, v60, trial launcher"
   }
  ],
  "status": "scoring",
  "versions": [
-  "fr-keepout-v59"
+  "fr-keepout-v59",
+  "fr-keepout-v60"
  ],
  "verdict": "",
  "result": "",
@@ -87,6 +94,18 @@
    "by": "builder",
    "cycle": "20261104-022020-c1",
    "what": "version fr-keepout-v59 registered"
+  },
+  {
+   "when": "2026-11-04T02:31:04",
+   "by": "lead",
+   "cycle": "20261104-022737-c1",
+   "what": "budget +3: the check passed on the builder's run (Aleste 38 open vs 46, 0 shorts, 21346 vs 15957 mm side by side), but v59 cannot be scored as registered: its trunk file is one global setting pointing at an uncommitted file under runs/, so the Referee's job would hand Aleste's trunks to all 56 boar…"
+  },
+  {
+   "when": "2026-11-04T02:36:13",
+   "by": "builder",
+   "cycle": "20261104-022737-c1",
+   "what": "version fr-keepout-v60 registered"
   }
  ]
 }

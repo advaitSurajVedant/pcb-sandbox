@@ -1,16 +1,51 @@
-import re,pathlib
-p=pathlib.Path("router/fr_keepout/trunk_fix.py"); s=p.read_text()
-s=s.replace('''    out, miss = [], 0
-    for e in kept["segments"]:''','''    out, miss = [], 0
+from pathlib import Path
+p = Path("router/fr_keepout/trunk_fix.py")
+t = p.read_text()
+t = t.replace('''def apply(text, kept):''', '''def board_key(pcb):
+    """E329: 16 hex of sha1 over the sorted (reference, x, y) of every footprint: the same for a board and its prepared input."""
+    import hashlib
+    import re
+    s = open(pcb, encoding="utf-8", errors="replace").read()
+    items = []
+    for ch in re.split(r"\\n\\s*\\(footprint ", s)[1:]:
+        m = re.search(r"\\(at ([-\\d.]+) ([-\\d.]+)", ch)
+        r = re.search(r'\\(property "Reference" "([^"]*)"', ch) or re.search(r'\\(fp_text reference "?([^"\\s)]*)', ch)
+        if m and r:
+            items.append("%s|%s|%s" % (r.group(1), m.group(1), m.group(2)))
+    return hashlib.sha1("\\n".join(sorted(items)).encode()).hexdigest()[:16]
+
+
+def plan_for(pcb):
+    """Path of the trunk plan for this board or None. E322_TRUNKS (explicit file) wins; else PCB_E329=1 looks up
+    data/trunks/<board_key>.json in the repo (its "board_key" must match) and makes the wires movable (E329_TRUNK_TYPE normal)."""
     import os
-    ty = os.environ.get("E329_TRUNK_TYPE", "fix")  # E329: fix (default) | normal (arm U, no type) | shove_fix (arm S)
-    tys = "" if ty == "normal" else "(type %s)" % ty
-    for e in kept["segments"]:''')
-s=s.replace('(net %s)(type fix))" % (','(net %s)%s)" % (')
-s=s.replace('um(e["b"][0]), um(-e["b"][1]), tok))','um(e["b"][0]), um(-e["b"][1]), tok, tys))')
-p.write_text(s)
-q=pathlib.Path("router/fr_keepout/__main__.py"); t=q.read_text()
-t=t.replace('''        if os.environ.get("E322_TRUNKS"):
-            _r = subprocess''','''        if os.environ.get("E322_TRUNKS") and os.environ.get("E329_TRUNK_TYPE", "fix") == "fix":  # movable trunks (E329) are already in FR's result
-            _r = subprocess''')
-q.write_text(t)
+    from pathlib import Path
+    if os.environ.get("E322_TRUNKS"):
+        return os.environ["E322_TRUNKS"]
+    if os.environ.get("PCB_E329") != "1":
+        return None
+    root = Path(__file__).resolve().parents[2]
+    d = os.environ.get("E329_PLAN_DIR") or str(root / "data/trunks")
+    f = Path(d) / (board_key(pcb) + ".json")
+    if not f.exists() or json.loads(f.read_text()).get("board_key") != f.stem:
+        return None
+    os.environ.setdefault("E329_TRUNK_TYPE", "normal")
+    return str(f)
+
+
+def apply(text, kept):''',1)
+p.write_text(t)
+m = Path("router/fr_keepout/__main__.py")
+s = m.read_text()
+a = '''    if os.environ.get("E322_TRUNKS"):  # E322 s3 (default off): per-wire trunk copper goes in the DSN as fixed wire, back on the board after import
+        from router.fr_keepout import trunk_fix
+        text, info["trunks"] = trunk_fix.apply(text, json.loads(Path(os.environ["E322_TRUNKS"]).read_text()))'''
+b = '''    if os.environ.get("E322_TRUNKS") or os.environ.get("PCB_E329") == "1":  # E322 s3 (default off): per-wire trunk copper goes in the DSN as fixed wire, back on the board after import; E329: plan looked up per board in data/trunks, movable
+        from router.fr_keepout import trunk_fix
+        _tpl = trunk_fix.plan_for(inp)
+        if _tpl:
+            text, info["trunks"] = trunk_fix.apply(text, json.loads(Path(_tpl).read_text()))
+        else:
+            info["trunks"] = "no plan for this board"'''
+assert a in s
+m.write_text(s.replace(a, b))
