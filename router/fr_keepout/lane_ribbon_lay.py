@@ -686,7 +686,16 @@ def main():
                 board.Add(v)
             lanes_out.append(ent)
     _only_g = _E.get("E356_GROUP", "")
+    _CAP = float(_E.get("E359_LAYCAP", "240")); _STALL = float(_E.get("E359_STALL", "300"))
+    _prog = [time.time() - T0]; _prev = [0]; _gt0 = [time.time() - T0]; _tm = dict(grid_build_s=round(time.time() - T0, 1), groups=[])
+    def _stamp():
+        now = time.time() - T0
+        for r_ in groups_out[_prev[0]:]:
+            _tm["groups"].append(dict(secs=round(now - _gt0[0], 1), laid=bool(r_.get("laid")), why=r_.get("why")))
+            if r_.get("laid"): _prog[0] = now
+        _prev[0] = len(groups_out); _gt0[0] = now
     for g in order:
+        _stamp()
         _gi = _gorder.index(g)
         if _only_g != "" and int(_only_g) != _gi:
             groups_out.append(dict(laid=False, why="skip")); continue
@@ -817,7 +826,7 @@ def main():
         if _E.get("E338_LAY", "") == "W" or E340_ARM:   # E338: wire by wire, each wire follows its neighbour
             from types import SimpleNamespace as _NS
             from router.fr_keepout import wire_lay as _wl
-            if time.time() - T0 > 240:
+            if time.time() - T0 > _CAP or (_CAP != 240 and time.time() - T0 - _prog[0] > _STALL):
                 rec.update(laid=False, why="time"); groups_out.append(rec); continue
             vd = tomm(nc.GetViaDiameter()) if nc else 0.6
             vdrill = tomm(nc.GetViaDrill()) if nc else 0.3
@@ -858,7 +867,7 @@ def main():
                      ridx=ridx, allpads=allpads, tomm=tomm, DBG=DBG, F_Cu=pcbnew.F_Cu, B_Cu=pcbnew.B_Cu, pad_mask=pad_mask,
                      edge=edge, laid_masks=laid_masks, line_elem=line_elem, pad_free=pad_free, E350=E350, cm=cm_w, search=search, simplify=simplify,
                      offset_pts=offset_pts, valid=valid, accepted=accepted, CUR_OWN=CUR_OWN, dense=_dense, tries=tries_w,
-                     deadline=T0 + 270)
+                     deadline=T0 + _CAP + 30)
             if E340_ARM:
                 from router.fr_keepout import e340_replay_lay as _e340
                 res = _e340.lay_group(CW, DT, E340_ARM)
@@ -1114,7 +1123,8 @@ def main():
         e340 = dict(causes=dict(_c.Counter(CAUSES)), stops=len(STOPS), by_kind=dict(_c.Counter(x["kind"] for x in STOPS)), pad=len(pads_),
                     pad_near=sum(1 for x in pads_ if x.get("dist", 1e9) <= 3.0), pad_shallow=sum(1 for x in pads_ if x.get("depth", 1e9) < G),
                     pad_both=sum(1 for x in pads_ if x.get("dist", 1e9) <= 3.0 and x.get("depth", 1e9) < G))
-    print(json.dumps(dict(e340=e340, dbg_counts=dict(cnt_), rows=ROWS_INFO, dbg=DBG[:60], groups=groups_out, lanes=lanes_out, wires=len(lanes_out), laid=sum(1 for r in groups_out if r.get("laid")),
+    _stamp(); _tm['total_s'] = round(time.time() - T0, 1)
+    print(json.dumps(dict(timing=_tm, e340=e340, dbg_counts=dict(cnt_), rows=ROWS_INFO, dbg=DBG[:60], groups=groups_out, lanes=lanes_out, wires=len(lanes_out), laid=sum(1 for r in groups_out if r.get("laid")),
                           nets=[l["net"] for l in lanes_out])))
 
 

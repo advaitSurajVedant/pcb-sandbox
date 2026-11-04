@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E356 found the grid; this one removes the lay's fixed 240 s clock (never named before; E099/E108/E174/E186 were Freerouting/repair stage time, not the bus lay) and measures seconds per lay stage",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-04T15:27:55",
+   "cycle": "20261104-152400-c1",
+   "by": "builder",
+   "note": "add lay clock env, stage seconds, e359_lay/job"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
