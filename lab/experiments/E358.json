@@ -1,0 +1,47 @@
+{
+ "id": "E358",
+ "title": "Layer for the wires in the way: hold only the nets that block our open connections to the designer's layer; oracle with the designer's layer first, then a lear…",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "Most wire-blocked opens are blocked by a few nets on the wrong layer. Holding just those blocker nets (not all one-layer nets, as E145 did, which walled others in) to the layer the designer put them on frees the blocked connections; if the designer's layer does, a model that predicts a net's layer from the unrouted board (E145's layer pick, 0.82 balanced accuracy on the one-layer call) can stand in for it.",
+ "change": "Step 1 (oracle, one gpu-run job): blocker nets = the 'blockers' of the wires opens in runs/autopsy/fr-keepout@v57-e14-c{1,2,3} for the 3 boards (union), minus power nets; for each, the designer's majority layer if >= 80% of its designer copper is on that layer, else left free. Write a per-board plan.json for PCB_LAYER_PLAN_FILE (router/fr_keepout/__main__.py line ~679; see router/e143_launch.py arm e145) and run v57's exact launch (same flags, PCB_E190 pass, e14 budget) with the plan, 2 runs per board. Step 2 only if the oracle passes: the same hold with a learned layer pick (E145 model or a refit) vs the plain rule 'side most of its pads are on', on held-out boards, then the same run.",
+ "check": "Oracle gate (step 1): on the 3 boards, wires opens (median of 2 runs, summed) <= 15 against v57's 31 (about half: the oracle gate is twice the final bar) and total opens summed not above v57's median 35 (P8000 14, PSLab 11, karabas 10); partial score (tools/autopsy.py partial) not below v57's. Fail = stop with the numbers. Step 2 GO: learned pick matches the designer's layer on held-out blocker nets >= .10 above the plain rule and keeps >= 60% of the oracle's wires drop.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E145 held every net its model called one-layer (most of the board) and those held nets walled the rest in (karabas 36 open vs 19). This holds only the 21-29 nets per board that the autopsy names as the wires in the way of our open connections, on the champion v57 (not v40), with the designer's own layer first as an oracle, so the label is what the board needs, not what a run happened to do.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-04T15:04:51",
+ "by": "lead",
+ "cycle": "20261104-150238-c1",
+ "similar": [
+  {
+   "id": "E145",
+   "score": 0.56
+  },
+  {
+   "id": "E349",
+   "score": 0.44
+  },
+  {
+   "id": "E149",
+   "score": 0.42
+  }
+ ],
+ "tasks": [],
+ "target": "wires on P8000, PSLab, karabas-nano: v57 median of 3 runs keeps 13+9+9 = 31 connections open blocked by other nets' wires (21-29 blocker nets per board); the blockers run straight, so their layer, not their detour, is what is in the way (E330)",
+ "history": [
+  {
+   "when": "2026-11-04T15:04:51",
+   "by": "lead",
+   "cycle": "20261104-150238-c1",
+   "what": "created"
+  }
+ ]
+}

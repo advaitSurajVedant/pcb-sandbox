@@ -91,7 +91,8 @@
   "E353",
   "E354",
   "E355",
-  "E357"
+  "E357",
+  "E358"
  ],
  "result": "",
  "owner_note": "",
@@ -947,6 +948,12 @@
    "by": "lead",
    "cycle": "20261104-131129-c1",
    "what": "experiment E357: Rank where a bus's via row goes along its run: candidate sites with their local room, plain rules first, a small model only if the rules leave room"
+  },
+  {
+   "when": "2026-11-04T15:04:51",
+   "by": "lead",
+   "cycle": "20261104-150238-c1",
+   "what": "experiment E358: Layer for the wires in the way: hold only the nets that block our open connections to the designer's layer; oracle with the designer's layer first, then a lear…"
   }
  ]
 }
