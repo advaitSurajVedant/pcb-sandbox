@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Wires blockers straight, not detours (E330: P8000 92%, karabas 72% ≤1.1x designer) → lane/layer per net, not shortening](plan_wires_blockers_straight_not_detours_e330.md) — 11-03
 - [Fixed trunks before FR relearned (E216→E322: Aleste 125 vs 46, import 158 vs 73) → 5-min import check first; E329 movable trunks](plan_fixed_copper_lesson_repeated_e216_e322.md) — 11-03
 - [Bar from a champion run with a setting off goes stale (E322 Aleste <170 vs pass-on 55) → re-autopsy corrected run, rewrite open bars](plan_bar_stale_after_champion_setting_change.md) — 11-03
 - [Scored champion launch lacked PCB_E190 (E324: 10 vs 19-31 open); v57 stopped on a side bar → 3-run champion check (E327); core opens Aleste-only (E326)](plan_champion_launch_missing_pass.md) — 11-03

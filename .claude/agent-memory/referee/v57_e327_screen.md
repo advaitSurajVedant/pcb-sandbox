@@ -10,3 +10,4 @@ NEXT: poll gpu-run --status; autopsy c1..c3 (tools/autopsy.py run); compare vs v
 11-03 19:30 poll: c2 only 3 boards done (results in runs/wt/e14-v57-r23/runs/eval/...c2/dev-v2-rs2), Aleste running since 17:52, load ~2, heartbeat alive. Slow vs expected; recheck next step; if no new file by ~21:30 treat as stuck.
 11-03 22:45 poll: c2 still running, files fresh (<30min). NEXT poll later; c3 not started.
 11-03 22:55 poll: c2 has 32 entries in dev-v2-rs2, job alive. NEXT poll later.
+11-03 22:58 poll: job alive, c2 progressing. NEXT poll later.
