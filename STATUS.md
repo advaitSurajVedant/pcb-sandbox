@@ -1,10 +1,10 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet (keep bus wires together): the router that hands its planned bus wires to Freerouting as movable copper kept far more of the designer's side-by-side bus length in its first scored run (about 29,500 mm against at most 22,500 for the champion, fewer vias, same 46 of 56 clean boards). The Referee is running it twice more to confirm (about 11 hours in). No answer needed.
-- Main bet, where the new router still loses bus length: measured. Of the 10,000 mm of the designer's side-by-side bus length it still loses on the two boards that have it, our own plan loses 93% and the finishing router (Freerouting) only 7%. Over half (5,400 mm, almost all on the largest board, Aleste) is whole buses the plan never draws at all, such as the address bus. Next: find why the plan skips them, fix that, and redraw the plans (no routing run yet). No answer needed.
-- Your training directive (learning bet): the job that lays the 8 bus plans on the first 240 of 723 training boards (never the test boards) is running in the background, no crashes so far. When it ends: a refit and a check on the 27 boards the model never saw, against the plain rule. The best possible gain from choosing among the 8 plans is small (+1.6 points), so the model is judged on keeping half of it. No answer needed.
-- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $14 of $140.
+- Main bet (keep bus wires together): the router that hands its planned bus wires to Freerouting as movable copper kept far more of the designer's side-by-side bus length in its first scored run (about 29,500 mm against at most 22,500 for the champion, fewer vias, same 46 of 56 clean boards). The Referee is running it twice more to confirm (still running). No answer needed.
+- Main bet, the buses the plan skipped: found and fixed in the plan. On the largest board (Aleste) most skipped buses were short wires between neighbouring chips that the plan could not fit straight past a pad; the plan now tries S-shaped wires through the gap. Planned side-by-side length on those buses rose from 124 mm to 3,496 mm (goal was +2,500), with no routing run yet. Next: a new router version with these plans, one trial run on the two bus boards. No answer needed.
+- Your training directive (learning bet): the job that lays the 8 bus plans on 240 training boards (never the test boards) is still running, no crashes. When it ends: refit and a check on 27 unseen boards against the plain rule. No answer needed.
+- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $15 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -37,8 +37,7 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261105-061056-c1, 11-05 06:12)
-- Builder now: pcb-opq68 (P0, E375 step 1, main bet): split why Aleste/karabas buses get no trunk (never grouped vs lay laid nothing), fix the larger, regenerate plans into data/trunks-v62/; gate +2500 mm after-lay of 5367.
-- Then: the new E372 bead (P2, steps 2-3) once job e372-train-20261105-060858 ends: table, refit, 27-board dev check vs plain rule, model card.
+## Next (PLAN c20261105-062525-c1, 11-05 06:27)
+- Builder now: pcb-85s1e (P0, E375 step 2, main bet): register fr-keepout-v62 = v61 + data/trunks-v62 plans (committed, no operator env), one informational run on Aleste + karabas-nano; gates: opens <= 45 + 13, bundle side-by-side >= v61 + 1500 mm, s/board <= 1.25x v61. Unchecked: DRC of the sparser new Aleste plan (484 segments vs 1968).
+- Then: pcb-58jy8 (P2, E372 steps 2-3) when job e372-train-20261105-060858 ends.
 - Referee: pcb-ghqv3 (P0, E363): job e14-v61-r23 running, then verdict vs v57.
-- E373 stopped (diagnose done): plan/lay 93% of the gap, Freerouting 7%.
