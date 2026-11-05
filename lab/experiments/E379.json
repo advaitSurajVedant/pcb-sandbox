@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E363 judged v61 broken but never looked at the crash or which wires block the extra opens; E373 measured lost bus length, not opens",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-05T09:17:49",
+   "cycle": "20261105-091538-c1",
+   "by": "builder",
+   "note": "find crash line, opens by cause per run, trunk-blocked count"
+  },
+  {
+   "when": "2026-11-05T09:18:56",
+   "cycle": "20261105-091538-c1",
+   "by": "builder",
+   "note": "crash named (FR no session, rc2), opens table done"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
