@@ -3,7 +3,7 @@
 ## Now
 - Main bet (keep bus wires together): the router that hands its planned bus wires to Freerouting as movable copper kept far more of the designer's side-by-side bus length in its first scored run (about 29,500 mm against at most 22,500 for the champion, fewer vias, same 46 of 56 clean boards). The Referee is running it twice more to confirm (about 11 hours in). No answer needed.
 - Main bet, plan choice: stopped. Laying each board's bus plan 8 ways and keeping the best (with the fair layer rule that does not peek at the designer's board) kept 14.4% of the designer's side-by-side length against 12.8% for the single default plan on 27 boards: +1.6 points, short of the +2 bar, and twice the time on the largest board. Next on the main bet: measure, bus by bus, where the new router still loses the designer's side-by-side length (in the plan, in our own laying, or when the finishing router moves our wires apart), to pick the next change. No answer needed.
-- Your training directive (learning bet): the per-group model lost to a plain rule on 27 boards; too few examples, as you said. Next: lay the 8 plans on about 200 training boards (never the test boards), refit, and check on the 27 boards it never saw. The first step writes and tries the launcher on 3 boards. The best possible gain from choosing among the 8 plans per board is small (+1.6 points, above), so the model is judged on keeping half of it. No answer needed.
+- Your training directive (learning bet): the launcher that lays the 8 bus plans on training boards (never the test boards) works on 3 boards and found 723 usable boards. Next it runs on the first 240 in the background, then a refit and a check on the 27 boards the model never saw. The best possible gain from choosing among the 8 plans per board is small (+1.6 points), so the model is judged on keeping half of it. No answer needed.
 - Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $11 of $140.
 
 ## Results (referee)
@@ -37,8 +37,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261105-055156-c1, 11-05 05:55)
-- Builder now: pcb-efdgy (P0, E372 step 1): training-board 8-variant lay launcher, smoke on 3 boards, eligible list >= 150, full stderr per board.
-- Then: pcb-3uauq (P1, E373 diagnose, main bet): v61 lost side-by-side mm by stage on Aleste, karabas, P8000, PSLab. Then pcb-a1hiq (P2, E372 launch).
-- Referee: pcb-ghqv3 (P0, E363): job e14-v61-r23 running, then verdict vs v57.
-- E369 stopped (plain BO8 .1438 vs V0 .1277, +.016 < +.02). E374 = duplicate of E373, stopped. Third slot free for the core change E373 picks.
+## Next (PLAN c20261105-060121-c1, 11-05 06:05)
+- Builder now: pcb-3uauq (P0, E373 diagnose, main bet's turn): v61 lost side-by-side mm by stage (plan, lay, Freerouting) on Aleste, karabas, P8000, PSLab.
+- Then: pcb-a1hiq (P1, E372 step 2): launch the lay job on 240 of 723 boards (--limit 240), check first rows, count designer-0 boards.
+- Referee: pcb-ghqv3 (P0, E363): job e14-v61-r23 running (heartbeat live), then verdict vs v57.
+- Third slot stays free for the core change E373 picks.
