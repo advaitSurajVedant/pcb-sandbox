@@ -25,11 +25,11 @@
    "note": "table, refit, 27-board dev check"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The per-group plan-variant model is the part that failed, and more data did not save it: trained on 62 training boards (1072 rows; 124 of 220 laid boards gave no rows, 34 kept nothing) it ties the plain rule in training cross-check (Spearman .356 vs .362) and beats it on the 27 unseen dev boards by only +.046 (.369 vs .323, bar +.10); its board pick keeps 22% of the best-of-8 gain (share .1655 vs…",
  "created": "2026-11-05T05:48:30",
  "by": "lead",
  "cycle": "20261105-054705-c1",
@@ -61,6 +61,12 @@
    "by": "builder",
    "cycle": "20261105-063043-c1",
    "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
+  },
+  {
+   "when": "2026-11-05T06:35:27",
+   "by": "lead",
+   "cycle": "20261105-063425-c1",
+   "what": "stopped: The per-group plan-variant model is the part that failed, and more data did not save it: trained on 62 training boards (1072 rows; 124 of 220 laid boards gave no rows, 34 kept nothing) it ties the plain rule in training cross-check (Spearman .356 vs .362) and beats it on the 27 unseen dev…"
   }
  ],
  "card": {
@@ -74,5 +80,6 @@
   "baseline": 0.323,
   "train": 0.356,
   "heldout": 0.369
- }
+ },
+ "ended": "2026-11-05T06:35:27"
 }
