@@ -29,6 +29,12 @@
    "cycle": "20261104-205647-c1",
    "by": "builder",
    "note": "write combined launcher"
+  },
+  {
+   "when": "2026-11-05T04:07:09",
+   "cycle": "20261105-040447-c1",
+   "by": "builder",
+   "note": "find why karabas variants identical"
   }
  ],
  "status": "running",
