@@ -19,11 +19,11 @@
    "note": "Measure v61 bundle loss by stage on 4 boards"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Measured, not fixed: of the 10047 mm of designer side-by-side bus length v61 loses on Aleste and karabas-nano, the plan/lay loses 93% (no trunk at all for a net of the pair 5367 mm, 5335 of it on Aleste; lay laid the pair short 3988 mm) and Freerouting only 7% (moved 476, ripped 217). Plan for Aleste covers 59 nets; bundles #0 (address bus A5-A10) and #8/10/12/14/16 have no trunk. P8000/PSLab hav…",
  "created": "2026-11-05T05:53:22",
  "by": "lead",
  "cycle": "20261105-055156-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261105-055156-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-05T06:07:35",
+   "by": "lead",
+   "cycle": "20261105-060652-c1",
+   "what": "stopped: Measured, not fixed: of the 10047 mm of designer side-by-side bus length v61 loses on Aleste and karabas-nano, the plan/lay loses 93% (no trunk at all for a net of the pair 5367 mm, 5335 of it on Aleste; lay laid the pair short 3988 mm) and Freerouting only 7% (moved 476, ripped 217). Plan…"
   }
- ]
+ ],
+ "ended": "2026-11-05T06:07:35"
 }
