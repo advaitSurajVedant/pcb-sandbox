@@ -1,8 +1,8 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet (keep bus wires together): the full trial of the version that keeps room free for a bus's later wires finished at about 17:20 on all 34 boards. The builder reads it next; that read decides whether it goes to the Referee. Early, informational: on 11 boards it kept a little less of the bus together than without it. No answer needed.
-- Your training directive (learning bet): both reasons the router ignored our "keep this net on the designer's layer" rule are fixed and checked offline. The machine is free again, so the 3-board test is repeated right after the read. No answer needed.
+- Main bet (keep bus wires together): keeping room free for a bus's later wires failed its test on 33 of 34 boards. It did cut the bus's own wires blocking each other by about a third, but kept less of the bus side by side overall (16% of the designers' length vs 20% without it). The code reserved room against a net's own other wires; we fix that one mistake and re-run once, as the last try of this idea. No answer needed.
+- Your training directive (learning bet): the 3-board test of "keep these nets on the designer's layer" starts now that the machine is free. No answer needed.
 - Champions: router v57, 46 of 56 boards clean in all 3 runs. The Referee is still screening the movable bus-copper router against it. Placement: joint-search-v5, 19 of 35. Spend today: $83 of $140.
 
 ## Results (referee)
@@ -36,7 +36,7 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261104-172206-c1, 11-04 17:22 PST; E360 job finished exit 0)
-- Builder next: pcb-vbgsd (E360 step 4 of 4). Job e360-20261104-165434 ended (exit 0): full 34-board read + gate; failed mm per arm split own-bundle (E348 reader) / other nets / neither, so the next core exp targets the biggest class (partial says other nets).
-- Then pcb-ecjz4 (E362 oracle re-run, 3 boards x2) once the slot frees. Gate: kept >= 80% held nets per board first, then wires opens vs v57 31.
-- Referee: pcb-s0xs7 (v61/v60 screen). If E360 fails: stop with lesson, open core exp on other nets' space taking bus lanes.
+## Next (PLAN c20261104-172522-c1, 11-04 17:25 PST)
+- Builder: pcb-ecjz4 (P0, E362 oracle hold launch, 3 boards x2; gate kept >= 80% held nets per board, then wires opens vs v57 31).
+- Then pcb-s2fbf (E360 ext 5-6): exclude same-net wires' lanes from the reserved window; step A inline on decelerator403 + poncho_fpga (no job, own_net_legs <= 50 mm), step B 34-board re-run after the E362 job. Same gate (own-bundle <= 50% of SW1T 5590, sbs >= .20). Fail = stop E360; next core exp from read_fix class tally.
+- Referee: pcb-s0xs7 (v61/v60 screen).
