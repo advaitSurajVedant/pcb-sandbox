@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E358 measured the outcome only; this measures the part (did the hold reach Freerouting and stay), on its runs, with no new routing.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-04T16:55:12",
+   "cycle": "20261104-165159-c1",
+   "by": "builder",
+   "note": "read E358 runs: use_layer in DSN for all planned nets, kept 1-2/11, 1-2/6, 5/7, vias on held nets: HOLD BROKEN"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
