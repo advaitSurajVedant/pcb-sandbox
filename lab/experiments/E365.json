@@ -23,6 +23,12 @@
    "cycle": "20261104-192210-c1",
    "by": "builder",
    "note": "launch 4-board x 21 lay variants job"
+  },
+  {
+   "when": "2026-11-04T20:59:25",
+   "cycle": "20261104-205647-c1",
+   "by": "builder",
+   "note": "write combined launcher"
   }
  ],
  "status": "running",
