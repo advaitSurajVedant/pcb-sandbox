@@ -10,3 +10,5 @@ NEXT: poll `tools/gpu-run --status`, autopsy + bundles (scripts runs/referee/pcb
 Polled 11-04 19:30: running, c2 has 5 boards in runs/wt/e14-v61-r23/runs/eval (not runs/eval). NEXT poll.
 
 Polled 11-04 19:44: still running, c2 ~5 boards. NEXT poll.
+
+Polled 11-04 19:59: still running (c2). NEXT poll.
