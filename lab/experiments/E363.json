@@ -1,0 +1,47 @@
+{
+ "id": "E363",
+ "title": "Confirm movable bus trunks (fr-keepout-v61) with 2 more scored runs against router v57",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Handing the planned bus trunks to Freerouting as movable copper keeps far more of the designer's side-by-side bus length (1 run: 29463 vs 21796-22528 mm on 56 boards, Aleste .767 vs .50) with no loss of clean boards; 2 more runs show whether that holds and whether opens stay inside v57's spread.",
+ "change": "No code change: the Referee runs fr-keepout-v61 twice more on dev-v2 under e14, same launcher as job e14-v61-r1-20261104-095103, and autopsies each run with bundles.",
+ "check": "Over 3 runs: clean >= 46/56 in every run, 0 shorts; median opens <= v57 median (106); Aleste side-by-side mm >= 20000 in every run and all-56 side-by-side >= 26000 in every run (v57 max 22528); vias <= v57 min (1341). All met = gain (v61 becomes the line best on the bundle score); clean or opens worse = no gain.",
+ "budget": 2,
+ "why_budget": "Referee runs only; builder steps are for any launcher fix.",
+ "why_new": "E329 scored v61 once (inconclusive: one run inside v57's spread); this is the confirm runs only, no new code.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-04T18:30:18",
+ "by": "lead",
+ "cycle": "20261104-182905-c1",
+ "similar": [
+  {
+   "id": "E329",
+   "score": 0.38
+  },
+  {
+   "id": "E332",
+   "score": 0.38
+  },
+  {
+   "id": "E333",
+   "score": 0.3
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on Aleste, karabas-nano: Aleste 45 open (v57 55/36/43), karabas 13 (22/10/10); bundle side-by-side 29463 mm vs v57 22528 max, vias 1105 vs 1341-1455",
+ "history": [
+  {
+   "when": "2026-11-04T18:30:18",
+   "by": "lead",
+   "cycle": "20261104-182905-c1",
+   "what": "created"
+  }
+ ]
+}

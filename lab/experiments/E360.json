@@ -37,11 +37,11 @@
    "note": "full 34-board read: RES fails gate (own-bundle 63% of SW1T, sbs .158 vs .197)"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The reserved-lane search is the part that failed: with sibling lanes reserved, the A* hits its pop cap (why=max_pops) on 14-42 mm legs, so own-bundle failed mm stayed (decelerator 1633->1681 mm, poncho 377->375 with the same-net fix); on 34 boards RES cut own-bundle mm to 63% of SW1T (gate 50%) and side-by-side fell .197->.158. The 'own net' label was an artifact of the pop cap.",
  "created": "2026-11-04T15:54:23",
  "by": "lead",
  "cycle": "20261104-155131-c1",
@@ -73,6 +73,13 @@
    "by": "lead",
    "cycle": "20261104-172522-c1",
    "what": "budget +2: Full read (33/34 boards): lane reservation cut own-bundle failed mm 5590->3516 (-37%) but a class that was ~0 jumped: a net's legs blocked by its own net 5->2709 mm (decelerator403 537->1770 other-class, poncho_fpga 5->388), pooled side-by-side .197->.158. Likely cause in the code: the r…"
+  },
+  {
+   "when": "2026-11-04T18:30:01",
+   "by": "lead",
+   "cycle": "20261104-182905-c1",
+   "what": "stopped: The reserved-lane search is the part that failed: with sibling lanes reserved, the A* hits its pop cap (why=max_pops) on 14-42 mm legs, so own-bundle failed mm stayed (decelerator 1633->1681 mm, poncho 377->375 with the same-net fix); on 34 boards RES cut own-bundle mm to 63% of SW1T (gate…"
   }
- ]
+ ],
+ "ended": "2026-11-04T18:30:01"
 }

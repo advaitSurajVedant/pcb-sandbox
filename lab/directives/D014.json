@@ -96,7 +96,9 @@
   "E352",
   "E356",
   "E359",
-  "E360"
+  "E360",
+  "E363",
+  "E364"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -886,6 +888,18 @@
    "by": "lead",
    "cycle": "20261104-155131-c1",
    "what": "experiment E360: Bus lay keeps lanes free for a bundle's unlaid wires, so its own earlier legs stop blocking later ones"
+  },
+  {
+   "when": "2026-11-04T18:30:18",
+   "by": "lead",
+   "cycle": "20261104-182905-c1",
+   "what": "experiment E363: Confirm movable bus trunks (fr-keepout-v61) with 2 more scored runs against router v57"
+  },
+  {
+   "when": "2026-11-04T18:30:34",
+   "by": "lead",
+   "cycle": "20261104-182905-c1",
+   "what": "experiment E364: Bus lay search with reserved sibling lanes gets a pop cap that grows with leg length, so long legs stop failing on the cap"
   }
  ]
 }

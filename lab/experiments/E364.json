@@ -1,0 +1,47 @@
+{
+ "id": "E364",
+ "title": "Bus lay search with reserved sibling lanes gets a pop cap that grows with leg length, so long legs stop failing on the cap",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "E360's reserved-lane legs fail with why=max_pops on 14-42 mm legs, not for lack of room (every no-reserve diagnostic finds a path). A pop cap scaled to leg length (cells along the leg x a factor) lets them finish, so the reservation finally cuts own-bundle failed mm.",
+ "change": "router/fr_keepout/e340_replay_lay.py, under E360_RESERVE=1 E360_FIX=1: new env E364_POPSCALE=k (default off): max_pops = max(current cap, k x leg length in grid cells x layers); log pops used and why per leg. Try k=200 and k=1000 on decelerator403 and poncho_fpga inline (lay cap 420 s, as runs/builder/e360/fix2.txt).",
+ "check": "Step 1 (2 boards, inline): legs with why=max_pops fall by >= 80% and own-bundle failed mm on decelerator403 <= 800 (RESF 1681, SW1T base) and poncho <= 190 (375), lay time <= 2x RESF. Pass = step 2: the 34-board two-arm job (SW1T vs RESF+POPSCALE) with E360's gate (own-bundle <= half SW1T, side-by-side >= .20 and >= SW1T + .02, lay <= 1200 s/board). Fail = stop: the reservation itself is the problem.",
+ "budget": 3,
+ "why_budget": "1 inline 2-board step, 1 34-board job launch, 1 read.",
+ "why_new": "E360 reserved lanes but left the search's pop cap fixed; its last step showed the cap, not room or own-net copper, is what fails those legs. This changes only the cap.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-04T18:30:34",
+ "by": "lead",
+ "cycle": "20261104-182905-c1",
+ "similar": [
+  {
+   "id": "E360",
+   "score": 0.35
+  },
+  {
+   "id": "E250",
+   "score": 0.32
+  },
+  {
+   "id": "E356",
+   "score": 0.3
+  }
+ ],
+ "tasks": [],
+ "target": "wires (own bundle) on decelerator403, poncho_fpga, then the 34 lay boards: own-bundle failed mm 1681 / 375 with reservation, all fail why=max_pops on 14-42 mm legs; 34-board RES side-by-side .158 vs SW1T .197",
+ "history": [
+  {
+   "when": "2026-11-04T18:30:34",
+   "by": "lead",
+   "cycle": "20261104-182905-c1",
+   "what": "created"
+  }
+ ]
+}

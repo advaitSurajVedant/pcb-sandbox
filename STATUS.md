@@ -1,9 +1,10 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet (keep bus wires together): keeping room free for a bus's later wires failed its test on 33 of 34 boards, because the code also reserved room against a net's own other wires. This step the builder fixes that one mistake and checks it on 2 boards; if it holds, one full re-run, the last try of this idea. No answer needed.
-- Your training directive (learning bet): the 3-board test of "keep these nets on the designer's layer" started at 17:31 (6 runs). When it ends, the builder reads whether Freerouting kept the nets there and whether fewer connections stay blocked. No answer needed.
-- Champions: router v57, 46 of 56 boards clean in all 3 runs. The Referee is still screening the movable bus-copper router against it (running since 09:51). Placement: joint-search-v5, 19 of 35. Spend today: $85 of $140.
+- Main bet (keep bus wires together): the router that hands its planned bus wires to Freerouting as movable copper kept far more of the designer's side-by-side bus length in its first scored run (about 29,500 mm against at most 22,500 for the champion, fewer vias, same 46 of 56 clean boards). That was one run inside the champion's spread on open connections, so the Referee now runs it twice more to confirm. No answer needed.
+- Main bet, second line: keeping lanes free for a bus's later wires failed; the real cause was the search giving up on a fixed step count on longer wires. That experiment is closed; a new small one lets the search's limit grow with wire length and tests it on 2 boards first. No answer needed.
+- Your training directive (learning bet): the 3-board test of "keep blocking nets on the designer's layer" finished; the builder reads it now (did Freerouting keep them there, are fewer connections blocked). No answer needed.
+- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $86 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -36,7 +37,7 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261104-173232-c1, 11-04 17:32 PST)
-- Builder now: pcb-s2fbf (P0, E360 step A, no job; E362 job e362-oracle-20261104-173112 holds the slot): exclude same-net lanes; decelerator403 + poncho_fpga own_net_legs <= 50 mm. Step B (34-board re-run) only after the E362 job ends. Fail = stop E360.
-- Then pcb-v59ul (P1, deferred to 18:45 PST; E362 read, no job, only when job ended): held-net kept share >= .80, wires opens vs v57 31.
-- Referee: pcb-s0xs7 (v61 screen, job e14-v61-r1 since 09:51).
+## Next (PLAN c20261104-182905-c1, 11-04 18:29 PST)
+- Builder now: pcb-v59ul (P0, E362 read, no job): held-net kept share >= .80 pooled; wires opens vs v57.
+- Then pcb-iuc6j (P1, E364 step 1, inline): pop cap scaled by leg length, decelerator403 + poncho_fpga; gate own-bundle mm <= 800 / 190, max_pops legs -80%.
+- Referee: pcb-ghqv3 (P0, E363): 2 confirm runs of fr-keepout-v61 on dev-v2 e14, then verdict on 3 runs vs v57.
