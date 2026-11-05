@@ -3,8 +3,8 @@
 ## Now
 - Main bet (keep bus wires together): the router that hands its planned bus wires to Freerouting as movable copper kept far more of the designer's side-by-side bus length in its first scored run (about 29,500 mm against at most 22,500 for the champion, fewer vias, same 46 of 56 clean boards). That was one run inside the champion's spread on open connections, so the Referee now runs it twice more to confirm. No answer needed.
 - Main bet, second line: keeping lanes free for a bus's later wires failed; the real cause was the search giving up on a fixed step count on longer wires. That experiment is closed; a new small one lets the search's limit grow with wire length and tests it on 2 boards first. No answer needed.
-- Your training directive (learning bet): the 3-board test of "keep blocking nets on the designer's layer" finished; the builder reads it now (did Freerouting keep them there, are fewer connections blocked). No answer needed.
-- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $86 of $140.
+- Your training directive (learning bet): keeping the nets in the way on the designer's layer is dead. Freerouting kept 27 of 48 of them there, and blocked connections did not drop (35 against 31 for the champion). Next, in the spirit of AlphaChip's search over placements, a small offline test checks whether other bus-plan choices (which buses, in what order, on which layer) lay much better than our default. We train a search over those choices only if they do. No answer needed.
+- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $87 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -37,7 +37,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261104-182905-c1, 11-04 18:29 PST)
-- Builder now: pcb-v59ul (P0, E362 read, no job): held-net kept share >= .80 pooled; wires opens vs v57.
-- Then pcb-iuc6j (P1, E364 step 1, inline): pop cap scaled by leg length, decelerator403 + poncho_fpga; gate own-bundle mm <= 800 / 190, max_pops legs -80%.
+## Next (PLAN c20261104-183413-c1, 11-04 18:34 PST)
+- E362 stopped (hold kept 27/48, wires opens 35 vs 31). Opened E365 (diagnose, D006, budget 2): plan-choice headroom on the v61 lay.
+- Builder now: pcb-iuc6j (P0, E364 step 1, main bet, inline): pop cap scaled by leg length, decelerator403 + poncho_fpga; gate own-bundle mm <= 800 / 190, max_pops legs -80%.
+- Then pcb-r9k9e (P1, E365 step 1, offline): 4 boards x 20 plan variants, lay alone; GO bar best >= +10% side-by-side mm on 2 of 4.
 - Referee: pcb-ghqv3 (P0, E363): 2 confirm runs of fr-keepout-v61 on dev-v2 e14, then verdict on 3 runs vs v57.
