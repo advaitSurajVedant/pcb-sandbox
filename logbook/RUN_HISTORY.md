@@ -594,3 +594,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-04 06:16 | referee | ok | 4 | 8/606 (113.2k) | 1 | 0 | f77d1dfe | The E327 screen (pcb-4lqg1) is still running, so nothing is scored yet. The job is alive … |
 | | logbook | | | | | | 9fa10322 | run history and failures updated |
 
+job-wait e14-v61-r23-20261104-183336 180
