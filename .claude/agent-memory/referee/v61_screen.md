@@ -8,3 +8,4 @@ pcb-s0xs7 launched 11-04 09:51 (job e14-v61-r1-20261104-095103, plan runs/refere
 NEXT: poll `tools/gpu-run --status`, check only Aleste + karabas-nano name a plan, autopsy, bundles vs v57 c1-c3 (Aleste opens, side-by-side mm, karabas mm), report, `lab.py exp verdict E329`, evaluated.txt.
 11-04 15:36: running, ~30/56 boards done (results.jsonl in runs/wt/e14-v61-r1/runs/eval/fr-keepout@v61-e14-c1); not finished, poll again later (est. 4h more?).
 11-04 16:46: running, 46/56 boards done; poll again.
+11-04 17:00: running, 46/56 still; poll again.
