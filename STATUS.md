@@ -1,10 +1,10 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet (keep bus wires together): the router that hands its planned bus wires to Freerouting as movable copper kept far more of the designer's side-by-side bus length in its first scored run (about 29,500 mm against at most 22,500 for the champion, fewer vias, same 46 of 56 clean boards). The Referee is still running it twice more to confirm (about 5.5 hours in). No answer needed.
-- Main bet, plan choice: picking the bus plan by our own side-by-side length worked on the plans already laid (+5% to +31% on 5 boards, never worse). The test on all 34 lay boards, with its extra lay time, is written but did not start last step; it starts this step. No answer needed.
-- Your training directive (learning bet): the full routes of the default, best and worst plan on Aleste and karabas (does more side by side also leave fewer connections open?) run in that same job. No answer needed.
-- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend: $100 of $140 (11-04).
+- Main bet (keep bus wires together): the router that hands its planned bus wires to Freerouting as movable copper kept far more of the designer's side-by-side bus length in its first scored run (about 29,500 mm against at most 22,500 for the champion, fewer vias, same 46 of 56 clean boards). The Referee is still running it twice more to confirm (about 8.5 hours in). No answer needed.
+- Main bet, plan choice: laying 8 bus plans per board and keeping the one with the most side-by-side length keeps more of the designer's bus length on the first 12 of 34 boards (share .214 against .168 for the one default plan; Aleste 5,621 mm against 4,116). But the 8 plans are laid one after another, so the lay takes 6.6 times as long (Aleste 6,276 s against 924 s). Next: lay them at the same time on the machine's 32 cores, then make it a version for the Referee. No answer needed.
+- Your training directive (learning bet): full routes of three plans per board. On Aleste the plan with the most side by side left 54 connections open against 69 for the other two (one run each, inside the normal run-to-run spread). On karabas all three came out identical to the last digit, which points to a bug (the plan probably never reached the route); the builder checks that next. No answer needed.
+- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $1 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -37,7 +37,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261105-000153-c1, 11-05 00:03)
-- Builder now: pcb-fe1yy (P0): launch router/e369_e365_launch.py (E365 s3 + E369 s4) as its own call; write and test the gate reader on partial rows; one relaunch at most.
-- Gates when the job ends: E365 best opens <= default on both boards; E369 pooled pick share >= V0 +.02, lay time <= 4x V0 and <= 15 min on Aleste; then register a version on v61 (E369 may need +1 step for that).
+## Next (PLAN c20261105-030532-c1, 11-05 03:05)
+- Builder now: pcb-efilf (P0, E369, no job): lay the 8 plan variants in parallel (must match the serial rows), add wall-time and best-of-4 lines to the gate reader.
+- Then pcb-9xyy8 (P0, E369, after job e369-e365-20261105-000348 ends): read the 34-board gate (share >= V0 +.02; wall <= 2x V0, Aleste <= 1500 s); register v61 + parallel best-of-K.
+- pcb-gx8rx (P1, E365, no job): why karabas' three variants routed identically; write E365's result (headroom for the learning bet).
 - Referee: pcb-ghqv3 (P0, E363): job e14-v61-r23 running, then verdict vs v57.
