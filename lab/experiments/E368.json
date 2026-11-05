@@ -7,7 +7,7 @@
  "hypothesis": "Reserving sibling lanes helps some bundles finish (failed bus mm 4277->2922) but makes other bundles fail the very wires the plain lay set side by side. Choosing per bundle, by the bundle's own kept side-by-side length, keeps the gains of both.",
  "change": "Step 1, no job: from the rows on disk (E364 job34_resf reserved arm, the plain SW1T arm it was compared with), per bundle take the arm with more kept side-by-side mm and report the pooled share against .205 and .174 (an upper bound: it ignores bundles blocking each other). Step 2, only if step 1 passes: in the lay, lay each bundle with reserved lanes; if any of its wires fails, re-lay that bundle without reservation and keep whichever keeps more of its own side-by-side mm; run the lay alone on the 34 boards in one gpu-run job from router/. Step 3: if the lay gate holds, register a version on v61's core for the Referee.",
  "check": "Step 1 gate: per-bundle pick pooled share >= .225 on the 34 boards (else stop: the choice per bundle has no room). Step 2 gate: lay alone pooled share >= .220 and failed bus mm <= 3200 and median lay time per board <= plain + 60 s. Final: Referee bundle score above v61 with clean boards not fewer.",
- "budget": 3,
+ "budget": 4,
  "why_budget": "One no-job read, one build plus one lay job, one version step.",
  "why_new": "E364/E360 ran reserved lanes for every bundle; E366 showed its loss is failed wires the plain lay had set adjacent. This chooses reservation per bundle by its own side-by-side length, the first lay change gated on per-pair adjacency.",
  "bugfix": "",
@@ -49,6 +49,12 @@
    "by": "lead",
    "cycle": "20261104-192210-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-04T19:29:08",
+   "by": "lead",
+   "cycle": "20261104-192744-c1",
+   "what": "budget +1: Step 1 bar .225 was set on E364's measure (plain .205); the pick script measures plain at .167. Re-based to the bar's intent on one measure: pick .193 = plain +.026 (bar intent +.020) passes. Step 2 split into a no-job build and a launch because the slot is held by E365; gate now pooled…"
   }
  ]
 }

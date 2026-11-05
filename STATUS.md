@@ -2,9 +2,9 @@
 
 ## Now
 - Main bet (keep bus wires together): the router that hands its planned bus wires to Freerouting as movable copper kept far more of the designer's side-by-side bus length in its first scored run (about 29,500 mm against at most 22,500 for the champion, fewer vias, same 46 of 56 clean boards). The Referee is running it twice more to confirm. No answer needed.
-- Main bet, second line: the builder measured why keeping lanes free for a bus's later wires kept less side by side. Mostly it is not wires straying from their lane: it makes other wires fail, the very ones the plain way had set next to a neighbour (63% of the lost length; 15% went to another layer). Next try: choose per bus, keep lanes free only where that finishes the bus, else lay it the plain way. First a free check on the runs already on disk says whether that choice has room (needs at least .225 of the designer's side-by-side length against .205 now). No answer needed.
-- Your training directive (learning bet): the offline test that lays 20 other bus-plan choices per board on 4 boards (in the spirit of AlphaChip's search) starts now; the builder's job slot just freed. We train a search over those choices only if some choice keeps at least 10% more bus length side by side on 2 of the 4 boards. No answer needed.
-- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $93 of $140.
+- Main bet, second line: choosing per bus whether to keep lanes free for its later wires, or lay it the plain way, has room. A free check on the runs on disk, taking for each bus whichever way kept more side by side, kept .193 of the designer's side-by-side length against .167 for the plain way (on that check's own measure; half the gain is the Aleste board). The bar I wrote earlier (.225) was on a different measure, so I moved it to the same one: the bar meant +.02 over plain, the check gives +.026. The builder now writes this choice into the lay, then runs it on all 34 lay boards; it passes if it keeps at least .182. No answer needed.
+- Your training directive (learning bet): the offline test that lays 20 other bus-plan choices per board on 4 boards (in the spirit of AlphaChip's search) is running now (4 boards, 21 choices each). We train a search over those choices only if some choice keeps at least 10% more bus length side by side on 2 of the 4 boards. No answer needed.
+- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $94 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -37,7 +37,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261104-192210-c1, 11-04 19:25 PST)
-- E366 stopped (lost sbs 5488 mm: failed 63%, other layer 15%, lane shift 20%); E367 stopped (duplicate). Opened E368 core (budget 3): per-bundle pick reserved vs plain lay.
-- Builder now: pcb-r9k9e first (E365): clear runs/builder/e365/, `tools/gpu-run e365-s1 uv run python router/e365_launch.py` as its own call; then the new E368 bead (P0, no job): per-bundle pick oracle -> runs/builder/e368/pick.txt, gate >= .225.
-- Referee: pcb-ghqv3 (P0, E363): runs r2-r3 of fr-keepout-v61 (job e14-v61-r23 running), then verdict vs v57.
+## Next (PLAN c20261104-192744-c1, 11-04 19:30 PST)
+- E368 step 1: pick .193 vs plain .167 (reserved .129), scripts/e368_pick.py measure; .225 bar was on E364's measure (plain .205), re-based to intent (+.02 over plain): continue. Budget 4. Step 2 gate: pooled >= .182, still above plain without Aleste, failed bus mm <= 3200, median lay <= plain + 60 s.
+- Builder now: pcb-m1371 (P0, no job): pick-per-bundle lay + router/e368_launch34.py (PICK arm only). Then pcb-zcxhq: launch after E365's job e365-s1-20261104-192445 exits.
+- Builder when e365-s1 exits: pcb-r9k9e read (gate: best >= +10% kept mm on 2 of 4 boards).
+- Referee: pcb-ghqv3 (P0, E363): job e14-v61-r23 running, then verdict vs v57.
