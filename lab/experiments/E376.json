@@ -25,11 +25,11 @@
    "note": "fit ridge/boosting on pair table, compare with rule on dev"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The pair model is the part that failed its gate: boosted trees on 178 training boards covered .750 of the 26 unseen boards' designer side-by-side mm vs the neighbouring-pins rule .643 (+17%), mixed .781 vs .622 (+26%), but two-row .648 vs .712 (-9%) missed the +20% bar. The plain rule widened to 2-wire adjacent pairs reaches .767 overall, .804 two-row, .696 mixed with no model: the bundle finder'…",
  "created": "2026-11-05T06:35:37",
  "by": "lead",
  "cycle": "20261105-063425-c1",
@@ -61,6 +61,12 @@
    "by": "builder",
    "cycle": "20261105-090314-c1",
    "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
+  },
+  {
+   "when": "2026-11-05T09:11:24",
+   "by": "lead",
+   "cycle": "20261105-091012-c1",
+   "what": "stopped: The pair model is the part that failed its gate: boosted trees on 178 training boards covered .750 of the 26 unseen boards' designer side-by-side mm vs the neighbouring-pins rule .643 (+17%), mixed .781 vs .622 (+26%), but two-row .648 vs .712 (-9%) missed the +20% bar. The plain rule wide…"
   }
  ],
  "card": {
@@ -74,5 +80,6 @@
   "baseline": 0.643,
   "train": 0.531,
   "heldout": 0.75
- }
+ },
+ "ended": "2026-11-05T09:11:24"
 }

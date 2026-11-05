@@ -1,0 +1,47 @@
+{
+ "id": "E377",
+ "title": "Pair model vs the 2-wire adjacent-pins rule: learn what the widened rule still misses",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "A pair model given the widened rule (rank-1 adjacent at both ends, same or mirrored order, 2+ wires) as a feature and baseline finds which pairs to add or drop, covering 10% more designer side-by-side mm than the rule at its pair count",
+ "change": "router/learn/e376_pair_model.py: add a rule2 flag feature and the rule2 baseline; same 178 train / 26 dev boards, board-grouped CV",
+ "check": "On the 26 unseen dev boards at rule2's pair count per board: model covers >= 10% more designer side-by-side mm than rule2 overall and does not lose on two-row or mixed; model card with train/dev numbers",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E376 compared with the 3-wire rule and lost to a 2-wire rule it never saw; this one learns only the residual over the widened rule",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-05T09:11:39",
+ "by": "lead",
+ "cycle": "20261105-091012-c1",
+ "similar": [
+  {
+   "id": "E376",
+   "score": 0.48
+  },
+  {
+   "id": "E346",
+   "score": 0.27
+  },
+  {
+   "id": "E316",
+   "score": 0.25
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on Aleste, karabas-nano, PSLab, P8000 (+22 dev boards): designers keep 35808 mm side by side on dev-v2 bundles, we keep 17288 (bundle score .483); the 2-wire rule finds .767 of the dev designers' pair mm, the E376 model .750",
+ "history": [
+  {
+   "when": "2026-11-05T09:11:39",
+   "by": "lead",
+   "cycle": "20261105-091012-c1",
+   "what": "created"
+  }
+ ]
+}
