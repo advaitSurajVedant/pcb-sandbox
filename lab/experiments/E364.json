@@ -17,6 +17,12 @@
    "cycle": "20261104-183413-c1",
    "by": "builder",
    "note": "add E364_POPSCALE pop cap scaled by leg length; run 2 boards k=200,1000"
+  },
+  {
+   "when": "2026-11-04T18:52:10",
+   "cycle": "20261104-184956-c1",
+   "by": "builder",
+   "note": "launch 34-board RESF lay job with popscale 8000"
   }
  ],
  "status": "running",
