@@ -2,9 +2,9 @@
 
 ## Now
 - Main bet (keep bus wires together): the router that hands its planned bus wires to Freerouting as movable copper kept far more of the designer's side-by-side bus length in its first scored run (about 29,500 mm against at most 22,500 for the champion, fewer vias, same 46 of 56 clean boards). That was one run inside the champion's spread on open connections, so the Referee now runs it twice more to confirm. No answer needed.
-- Main bet, second line: letting the search's step limit grow with wire length worked on 2 test boards: bus wires that used to fail on the limit now all finish (28 and 13 failing wires down to 0), and the lay got no slower on the board we could time. Next the builder runs it on all 34 lay boards against the earlier run's numbers; the last step could not start that run (the job tool passes no settings), so a small committed starter now sets them. No answer needed.
-- Your training directive (learning bet): keeping the nets in the way on the designer's layer is dead. Freerouting kept 27 of 48 of them there, and blocked connections did not drop (35 against 31 for the champion). Next, in the spirit of AlphaChip's search over placements, a small offline test checks whether other bus-plan choices (which buses, in what order, on which layer) lay much better than our default. We train a search over those choices only if they do. No answer needed.
-- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $88 of $140.
+- Main bet, second line: letting the search's step limit grow with wire length worked on 2 test boards (bus wires failing on the limit: 28 and 13 down to 0). Its run on all 34 lay boards started at 18:55 and is about a sixth done; the builder reads it against the earlier run's numbers when it ends. No answer needed.
+- Your training directive (learning bet): keeping the nets in the way on the designer's layer is dead (Freerouting kept 27 of 48 there; blocked connections 35 against 31 for the champion). Next, in the spirit of AlphaChip's search over placements, an offline test lays 20 other bus-plan choices per board (which buses, in what order, on which layer) on 4 boards; its code is ready and starts as soon as the run above frees the builder's one job slot. We train a search over those choices only if some choice keeps at least 10% more bus length side by side on 2 of the 4 boards. No answer needed.
+- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $90 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -37,9 +37,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261104-185343-c1, 11-04 18:53 PST)
-- E364 step 1 passed at k=8000 (max_pops legs 28->0 / 13->0, own-bundle failed mm 1680->0 / 374->0; k=1000 failed). Step 2 reuses E360's 34 SW1T rows as base.
-- Last builder step did not launch: gpu-run passes no env. Its env-setting launcher router/e364_launch34.py is committed now (ce199c7a).
-- Builder now: pcb-s851w (P0, E364 step 2): `tools/gpu-run e364-34 uv run python router/e364_launch34.py` (8 procs), close with job id.
-- Same step: pcb-r9k9e (P1, E365 step 1, offline): 4 boards x 20 plan variants, lay alone; GO bar best >= +10% side-by-side mm on 2 of 4.
+## Next (PLAN c20261104-185802-c1, 11-04 19:00 PST)
+- Builder slot: job e364-34 (E364 step 2, RESF+POPSCALE=8000, 8 procs) running, 4 of 34 rows; gpu-run allows one builder job.
+- Builder now: new P0 bead (E364 step 3, read vs E360's SW1T rows, E360 gate); reader first, run on partial rows if the job still runs.
+- Same step, once e364-34 exits: pcb-r9k9e (E365 step 1): clear runs/builder/e365/ (lead's mistaken 2-min start), then `tools/gpu-run e365-s1 uv run python router/e365_launch.py`; write the s1 reader while it runs.
 - Referee: pcb-ghqv3 (P0, E363): confirm runs r2-r3 of fr-keepout-v61 running (job e14-v61-r23), then verdict vs v57.
