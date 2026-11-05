@@ -47,6 +47,12 @@
    "cycle": "20261105-035049-c1",
    "by": "builder",
    "note": "plain-layer arm for plan_live, guard, launcher"
+  },
+  {
+   "when": "2026-11-05T04:02:10",
+   "cycle": "20261105-040015-c1",
+   "by": "builder",
+   "note": "launch 34-board plain-arm lay job"
   }
  ],
  "status": "running",
