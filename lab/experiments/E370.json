@@ -1,0 +1,47 @@
+{
+ "id": "E370",
+ "title": "Predict which bus-plan variant keeps the most side by side, from the board, before laying it",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "Which plan variant wins depends on what the board looks like (bundle sizes, layer count, pin-row density); a small model on those, trained on the E365 and E369 lay rows, picks 2 variants that keep most of best-of-8's gain, so the search can try more variants per minute.",
+ "change": "Offline, no job: per (board, variant) rows from runs/builder/e369/plain/rows34.jsonl (own_sbs per variant) and the E365 step-1 lay rows; features = the variant's settings + board features from the starting board only; label = the variant's side-by-side mm over the board's designer mm. Leave-boards-out folds. Model: logistic/ridge ranker, then a small tree; plain baselines: always the default variant, and the best fixed pair of variants chosen on the training boards.",
+ "check": "On held-out boards, the model's top-2 pick recovers >= 60% of best-of-8's pooled gain over default AND beats the best fixed pair by >= .01 pooled share; else stop with the numbers (which variant wins is not readable from the board).",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E335 searched lay choices per bundle on an older lay that lost length mechanically; E365 measured headroom; nobody has trained a predictor of the winning whole-board variant on the plain-rule lay's own rows, with a fixed-pair baseline.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-05T05:32:32",
+ "by": "lead",
+ "cycle": "20261105-053038-c1",
+ "similar": [
+  {
+   "id": "E369",
+   "score": 0.48
+  },
+  {
+   "id": "E335",
+   "score": 0.38
+  },
+  {
+   "id": "E365",
+   "score": 0.35
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on Aleste, karabas-nano, P8000, PSLab (+30 lay boards): plain-rule lay keeps .162 of the designers' side-by-side mm (25 boards, informational), best of 8 variants .194; but best-of-8 lays every board 8 times (Aleste 2890 s) and the default variant already wins on 14 of 25",
+ "history": [
+  {
+   "when": "2026-11-05T05:32:32",
+   "by": "lead",
+   "cycle": "20261105-053038-c1",
+   "what": "created"
+  }
+ ]
+}

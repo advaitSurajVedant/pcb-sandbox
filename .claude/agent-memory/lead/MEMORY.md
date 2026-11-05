@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Stored-plan env bypassed the variant arm: all arms one plan (E365 s3 void) → done-when needs per-arm log from the reading stage](plan_launcher_env_bypasses_variant_arm.md) — 11-05
 - [Lay arm chain inherited designer read E340_ARM=S (E369 gate +.031 not scoreable; v61 trunks clean) → rg arm env, require guard](plan_lay_arm_chain_inherits_designer_read.md) — 11-05
 - [Best-of-K ran serial 6.6x; Aleste gate 900 s < V0 924 s (E369) → spec parallel, gate wall vs V0 own secs](plan_best_of_k_serial_time_gate_below_base.md) — 11-05
 - [Write+launch split: create the launch bead in the same PLAN (E365/E369 idled a cycle 11-04)](plan_split_write_launch_create_launch_bead_too.md) — 11-05

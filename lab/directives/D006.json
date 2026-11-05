@@ -95,7 +95,8 @@
   "E358",
   "E361",
   "E362",
-  "E365"
+  "E365",
+  "E370"
  ],
  "result": "",
  "owner_note": "",
@@ -987,6 +988,12 @@
    "by": "lead",
    "cycle": "20261104-183413-c1",
    "what": "read: Holding the nets in the way on the designer's layer is dead: Freerouting kept 27 of 48 there and blocked connections did not fall (35 vs 31). Next, like AlphaChip's search over placements: measure first whether other choices of the bus plan (which buses get laid first, their order and layer)…"
+  },
+  {
+   "when": "2026-11-05T05:32:32",
+   "by": "lead",
+   "cycle": "20261105-053038-c1",
+   "what": "experiment E370: Predict which bus-plan variant keeps the most side by side, from the board, before laying it"
   }
  ]
 }
