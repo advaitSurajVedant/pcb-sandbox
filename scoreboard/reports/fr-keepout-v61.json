@@ -1,0 +1,20 @@
+{
+ "id": "fr-keepout-v61",
+ "release": "e14",
+ "suite": "dev-v2-rs2",
+ "runs": [
+  "fr-keepout@v61-e14-c1"
+ ],
+ "parent": "fr-keepout-v57",
+ "verdict": "inconclusive",
+ "clean": "46 vs v57 46,46,46",
+ "boards_lost": 0,
+ "boards_gained": 0,
+ "t0_t1": 0,
+ "opens": "119 vs v57 154,101,106",
+ "aleste_opens": "45 vs v57 55,36,43 (median 43)",
+ "aleste_side_by_side_mm": "22232 vs v57 14385,15199,15006",
+ "all56_side_by_side_mm": "29463 vs v57 21796,22528,22220",
+ "karabas_opens": "13 vs v57 22,10,10",
+ "experiment": "E329"
+}

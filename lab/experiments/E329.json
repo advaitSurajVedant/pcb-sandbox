@@ -55,15 +55,15 @@
    "note": "v61 registered: table of 56 dev-v2 boards: Aleste 1968 segs (=v60), karabas-nano 139, other 54 none; karabas 150s session exit 0, 139 wires read (plan in data/trunks/c82febb9497cd46e.json)"
   }
  ],
- "status": "scoring",
+ "status": "done",
  "versions": [
   "fr-keepout-v59",
   "fr-keepout-v60",
   "fr-keepout-v61"
  ],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "inconclusive",
+ "result": "1 screen run of v61 (v60 + karabas plan; only Aleste and karabas named a plan), dev-v2 e14: clean 46 of 56 like every v57 run, 0 shorts, 0 T0/T1, no board gained or lost vs any v57 run. Opens 119 vs v57 154/101/106. Aleste 45 open (v57 55/36/43, median 43; bar <=46 met, but above the median); Aleste side by side 22232 mm vs v57 14385/15199/15006 (bar >=17000 met, far above best), vias 575 vs 842-872, score .767 vs .50-.52. karabas 13 open vs v57 22/10/10 (above median 10). All 56: side by side 29463 mm vs 21796-22528, vias 1105 vs 1341-1455. Causes free/via/wires/walled 14/44/48/13 vs v57 41/42/58/13, 8/35/44/14, 11/39/44/12.",
+ "lesson": "Movable trunks keep far more of Aleste's buses side by side (+7000 mm, fewer vias) at no clean-board cost, but Aleste opens (45) sit inside v57's 36-55 spread, so no opens gain shown; karabas 13 vs median 10 is within noise; one run only.",
  "created": "2026-11-03T22:29:42",
  "by": "lead",
  "cycle": "20261103-222802-c1",
@@ -119,6 +119,117 @@
    "by": "builder",
    "cycle": "20261104-031711-c1",
    "what": "version fr-keepout-v61 registered"
+  },
+  {
+   "when": "2026-11-04T18:08:54",
+   "by": "referee",
+   "cycle": "20261104-173232-c1",
+   "what": "verdict inconclusive: 1 screen run of v61 (v60 + karabas plan; only Aleste and karabas named a plan), dev-v2 e14: clean 46 of 56 like every v57 run, 0 shorts, 0 T0/T1, no board gained or lost vs any v57 run. Opens 119 vs v57 154/101/106. Aleste 45 open (v57 55/36/43, median 43; bar <=46 met, but ab…"
   }
- ]
+ ],
+ "ended": "2026-11-04T18:08:54",
+ "diagnosis": {
+  "run": "fr-keepout@v61-e14-c1",
+  "suite": "dev-v2-rs2",
+  "totals": {
+   "free": 14,
+   "via": 44,
+   "wires": 48,
+   "walled": 13
+  },
+  "opens": 119,
+  "unclean": 10,
+  "boards": {
+   "pcbench__Aleste-520EX_aleste": {
+    "opens": 45,
+    "classes": {
+     "free": 6,
+     "via": 29,
+     "wires": 10,
+     "walled": 0
+    }
+   },
+   "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield": {
+    "opens": 13,
+    "classes": {
+     "free": 4,
+     "via": 1,
+     "wires": 0,
+     "walled": 8
+    }
+   },
+   "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator": {
+    "opens": 14,
+    "classes": {
+     "free": 1,
+     "via": 0,
+     "wires": 13,
+     "walled": 0
+    }
+   },
+   "pcbench__karabas-nano_karabas-nano-revB": {
+    "opens": 13,
+    "classes": {
+     "free": 0,
+     "via": 2,
+     "wires": 11,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_120-channel-test-board": {
+    "opens": 12,
+    "classes": {
+     "free": 2,
+     "via": 7,
+     "wires": 3,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_BalthazarKeyboard3-keycaps": {
+    "opens": 5,
+    "classes": {
+     "free": 1,
+     "via": 3,
+     "wires": 0,
+     "walled": 1
+    }
+   },
+   "pcbench__kitspace_PSLab": {
+    "opens": 9,
+    "classes": {
+     "free": 0,
+     "via": 1,
+     "wires": 8,
+     "walled": 0
+    }
+   },
+   "pcbench__nunchuk_rf_hw_NunchukRF_V3": {
+    "opens": 2,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 2,
+     "walled": 0
+    }
+   },
+   "pcbench__ponchoeduciaaiot_ponchoeduciaaiot": {
+    "opens": 1,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 1,
+     "walled": 0
+    }
+   },
+   "pcbench__pwm-2420-lus_pwm-2420-lus": {
+    "opens": 5,
+    "classes": {
+     "free": 0,
+     "via": 1,
+     "wires": 0,
+     "walled": 4
+    }
+   }
+  }
+ }
 }
