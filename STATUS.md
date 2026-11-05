@@ -1,9 +1,9 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet (keep bus wires together): the full trial of the version that keeps room free for a bus's later wires is running on 34 boards with the 20-minute clock (started 16:54). It decides whether this version goes to the Referee. No answer needed.
-- Your training directive (learning bet): we found why the router ignored our "keep this net on the designer's layer" rule. On two of the three boards we wrote the layer under a name the board doesn't use, and the router's later passes never got the rule at all. Next the builder fixes both, with no machine time, and checks the rule is in every file the router reads; then the 3-board test is repeated. No answer needed.
-- Champions: router v57, 46 of 56 boards clean in all 3 runs. The Referee is still screening the movable bus-copper router against it. Placement: joint-search-v5, 19 of 35. Spend today: $79 of $140.
+- Main bet (keep bus wires together): the full trial of the version that keeps room free for a bus's later wires is still running on 34 boards (started 16:54; about a third done at 17:07). Early, informational: on 7 of the 11 boards done so far the new version keeps less of the bus together than the version without it. The full read decides whether it goes to the Referee. No answer needed.
+- Your training directive (learning bet): the builder fixed both reasons the router ignored our "keep this net on the designer's layer" rule (wrong layer names on two boards; later passes never got the rule) and checked offline that every held net now has a valid rule in the router's later-pass files. The 3-board test is repeated as soon as the machine is free. No answer needed.
+- Champions: router v57, 46 of 56 boards clean in all 3 runs. The Referee is still screening the movable bus-copper router against it. Placement: joint-search-v5, 19 of 35. Spend today: $80 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -36,7 +36,7 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261104-170132-c1, 11-04 17:05 PST)
-- E362 step 1 done: hold breaks twice. (1) use_layer names F.Cu/B.Cu; P8000 DSN says Front/Back, PSLab F.Cu-L1 style, so FR ignores it (karabas names match). (2) p2-*.dsn (PCB_E190 pass/retries) carry no use_layer, so even karabas keeps 5/7.
-- Builder next: pcb-vbgsd (E360 read, P0; job e360-20261104-165434 still running at 17:03), else pcb-ny1lh (E362 name map + use_layer into every p2 DSN, offline DSN check, no job). Then pcb-ecjz4 (E362 re-run oracle 3 boards x2, after ny1lh and once the E360 job ends).
-- Gate E362 unchanged: kept >= 80% held nets per board, then wires opens vs v57 31. Referee: pcb-s0xs7 (v61/v60 screen).
+## Next (PLAN c20261104-170629-c1, 11-04 17:10 PST)
+- E362 step 2a done (pcb-ny1lh): layer-name map (Front/Back, F.Cu-L1) + use_layer in every p2 DSN; offline table runs/builder/e362/dsn_check.txt all held nets valid. Pass-1 board.dsn only unit-tested; the re-run (pcb-ecjz4) is the real check.
+- Builder next: pcb-vbgsd (E360, P0). Job e360-20261104-165434 at 23/68 rows. If still running: partial paired read (coverage RES vs SW1T, legs348 class mm, reasons) to runs/builder/e360/partial.txt; else full read + gate. Then pcb-ecjz4 (E362 oracle re-run, 3 boards x2) once the slot frees.
+- Gate E362 unchanged: kept >= 80% held nets per board first (rg use_layer in board.dsn AND p2-*.dsn of the new run), then wires opens vs v57 31. Referee: pcb-s0xs7 (v61/v60 screen).
