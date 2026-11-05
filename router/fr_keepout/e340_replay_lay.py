@@ -310,7 +310,7 @@ def lay_group(C, DT, arm):
                 _rt = dict(noMg=_try(False, True, 12.0), noMgSame=_try(True, True, 12.0, mgmode='nosame'), noMgOther=_try(True, True, 12.0, mgmode='noother'), noLaid=_try(True, False, 12.0), big=_try(True, True, 40.0), bare=_try(False, False, 12.0), bare40=_try(False, False, 40.0), bareW=_try(False, False, 12.0, w), bareW_ml=_try(True, True, 12.0, w))
             if _lr is not None and hasattr(_lr, "T0"):
                 _lr.T0 += _t.time() - _t0   # the diagnostic retries must not eat the run's 240 s clock
-            _LEGS.append(dict(net=CUR_NET[0], k=LEGK[0], a=a, b=b, L=int(L), mm=math.hypot(a[0]-b[0], a[1]-b[1]), ok=bool(cand), why=_why if not cand else "ok", rt=_rt))
+            _LEGS.append(dict(net=CUR_NET[0], k=LEGK[0], a=a, b=b, L=int(L), mm=math.hypot(a[0]-b[0], a[1]-b[1]), ok=bool(cand), why=_why if not cand else "ok", rt=_rt, pops=list(getattr(_lr, "POPS_INFO", [0, 0]))))
         if not cand:
             return None
         pts = [(C.X0 + (c[1] + j0) * G, C.Y0 + (c[0] + i0) * G) for c in cand]

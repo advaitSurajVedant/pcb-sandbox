@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Blocker-layer hold dead (E362 kept 27/48, wires 35 vs 31; order/rip-up/short dead too) → learn bet to plan-choice headroom E365](plan_blocker_layer_dead_move_to_plan_headroom.md) — 11-04
 - [Reservation blocked own net: bug class 5->2709 mm (E360, excluded wire not net) → grep exclusion, extend once +2](plan_reservation_blocks_own_net.md) — 11-04
 - [FR rule ignored: DSN layer names differ per board (Front/Back, F.Cu-L1) + p2 DSNs drop it (E362 s1) → check name exists, every DSN](plan_dsn_layer_names_differ_per_board.md) — 11-04
 - [use_layer hold judged 3x without checking FR kept it (E361 1-2/11) → gate oracles on kept share first (E362)](plan_hold_handoff_never_checked.md) — 11-04

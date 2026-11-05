@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "Train the network with more thought about the data and the training method first, looking at how similar programs learn routing; the model must cut a measured failure.",
- "plan": "E358 ended: holding the nets in the way on the designer's layer did not help even as a cheat test (wires opens 39.5 vs 31), and only half stayed on that layer. E361 (one offline step, this cycle) finds out whether the hold never reached the router or the idea itself is dead; a fix and re-test follows only in the first case, else the learning bet moves to another failure.",
+ "reading": "Train the network with more thought about the data and the training method first, looking at how similar programs (like AlphaChip) learn; the model must cut a measured failure.",
+ "plan": "Holding the nets in the way on the designer's layer is dead: Freerouting kept 27 of 48 there and blocked connections did not fall (35 vs 31). Next, like AlphaChip's search over placements: measure first whether other choices of the bus plan (which buses get laid first, their order and layer) lay much better than our default on the newest router; only if they do (10% more side-by-side length on 2 of 4 boards) do we train a search over those choices. First step this cycle or next, offline.",
  "question": "",
  "experiments": [
   "E076",
@@ -94,7 +94,8 @@
   "E357",
   "E358",
   "E361",
-  "E362"
+  "E362",
+  "E365"
  ],
  "result": "",
  "owner_note": "",
@@ -974,6 +975,18 @@
    "by": "lead",
    "cycle": "20261104-165643-c1",
    "what": "experiment E362: Make the designer-layer hold on blocker nets stick in Freerouting, then re-run the oracle (P8000, PSLab, karabas-nano)"
+  },
+  {
+   "when": "2026-11-04T18:36:18",
+   "by": "lead",
+   "cycle": "20261104-183413-c1",
+   "what": "experiment E365: Headroom for a search over the core's plan choices: do other bundle choices lay much better than the default plan?"
+  },
+  {
+   "when": "2026-11-04T18:36:33",
+   "by": "lead",
+   "cycle": "20261104-183413-c1",
+   "what": "read: Holding the nets in the way on the designer's layer is dead: Freerouting kept 27 of 48 there and blocked connections did not fall (35 vs 31). Next, like AlphaChip's search over placements: measure first whether other choices of the bus plan (which buses get laid first, their order and layer)…"
   }
  ]
 }

@@ -11,8 +11,15 @@
  "why_budget": "1 inline 2-board step, 1 34-board job launch, 1 read.",
  "why_new": "E360 reserved lanes but left the search's pop cap fixed; its last step showed the cap, not room or own-net copper, is what fails those legs. This changes only the cap.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-04T18:37:41",
+   "cycle": "20261104-183413-c1",
+   "by": "builder",
+   "note": "add E364_POPSCALE pop cap scaled by leg length; run 2 boards k=200,1000"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

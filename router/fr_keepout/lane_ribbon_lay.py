@@ -24,6 +24,7 @@ MIN_RUN = 2.0
 EXACT = __import__("os").environ.get("E338_EXACT", "") == "1"   # E338: grid only proposes cells; the exact check decides (no doubled clearance)
 SHORT = __import__("os").environ.get("E318_SHORT", "") == "1"   # E318: short groups are laid as direct pin-to-pin lanes
 MAX_POPS = 400000
+POPS_INFO = [0, 0]   # E364: cap and pops used by the last search
 SEARCH_WHY = [""]   # E348: why the last search() returned None
 E340_ARM = __import__("os").environ.get("E340_ARM", "")   # E340: "" = as before | R = designer wires as proposals | F = designer within 3 mm of the pins
 E340_LOG = E340_ARM != "" or __import__("os").environ.get("E340_LOG", "") == "1"   # log every failed exact check: kind, pad overlap depth, distance to the pin rows
@@ -239,10 +240,17 @@ def search(obst, Wr, s, e, turn=0.5, free=None, lab=None, guide=None, pen=None):
     pq = [(hh(*s), 0.0, s, -1)]; dist = {(s, -1): 0.0}; prev = {}
     goal = None
     pops = 0
+    cap = MAX_POPS
+    _k = float(__import__("os").environ.get("E364_POPSCALE", "0") or 0)
+    if _k > 0:   # E364: cap grows with leg length (octile cells) x layers searched (1 per search call)
+        _a, _b = abs(s[0] - e[0]), abs(s[1] - e[1])
+        cap = max(MAX_POPS, int(_k * (max(_a, _b) + 0.414 * min(_a, _b))))
+    POPS_INFO[0] = cap
     while pq:
         _f, c, cell, d0 = heapq.heappop(pq)
         pops += 1
-        if pops > MAX_POPS:   # a search that floods the board without reaching the goal is a failure; stop it
+        POPS_INFO[1] = pops
+        if pops > cap:   # a search that floods the board without reaching the goal is a failure; stop it
             SEARCH_WHY[0] = "max_pops"; return None
         if dist.get((cell, d0), 1e18) < c:
             continue

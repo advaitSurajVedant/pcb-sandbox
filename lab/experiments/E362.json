@@ -37,11 +37,11 @@
    "note": "read oracle hold run"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The hold itself is the part that failed, now that the hand-off works: Freerouting kept 27 of 48 held blocker nets on the designer's layer (P8000 8/11, karabas 4-5/7, PSLab 1/6; 89% of planned mm), yet wires opens did not fall (mean 35.0 over 2 runs vs v57 31; P8000 13/18 wires, karabas 15/12, PSLab 6/6). Putting the nets in the way on the designer's layer does not free our open connections; the l…",
  "created": "2026-11-04T16:57:59",
  "by": "lead",
  "cycle": "20261104-165643-c1",
@@ -73,6 +73,13 @@
    "by": "lead",
    "cycle": "20261104-172924-c1",
    "what": "budget +2: Step 3 wrote the launcher but gpu-run refused it until the driver committed it; one step launches the 3-board oracle hold, one reads kept share and wires opens vs v57's 31."
+  },
+  {
+   "when": "2026-11-04T18:34:42",
+   "by": "lead",
+   "cycle": "20261104-183413-c1",
+   "what": "stopped: The hold itself is the part that failed, now that the hand-off works: Freerouting kept 27 of 48 held blocker nets on the designer's layer (P8000 8/11, karabas 4-5/7, PSLab 1/6; 89% of planned mm), yet wires opens did not fall (mean 35.0 over 2 runs vs v57 31; P8000 13/18 wires, karabas 15/…"
   }
- ]
+ ],
+ "ended": "2026-11-04T18:34:42"
 }
