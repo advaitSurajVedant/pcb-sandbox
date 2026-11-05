@@ -1,0 +1,40 @@
+"""E369: best-of-K whole-board plan pick. PCB_PLAN_BEST_OF=K (K>=2) in lane_ribbon_lay's main: lay the default plan and K-1
+seeded plan variants (E365_VAR=1..K-1), each with the lay alone, keep the one with most laid mm (router-known; default wins ties).
+PCB_PLAN_KEEP=1 keeps each variant's board as <dst>.v<k> and json as <dst>.v<k>.json (for offline scoring)."""
+import json, os, shutil, subprocess, sys, time
+from pathlib import Path
+from router.fr_keepout.lay_both import laid_mm
+
+
+def run(src, dst):
+    K = int(os.environ["PCB_PLAN_BEST_OF"]); keep = os.environ.get("PCB_PLAN_KEEP") == "1"
+    res, secs = [], []
+    for k in range(K):
+        env = dict(os.environ, PCB_PLAN_BEST_OF="")
+        env.pop("E365_VAR", None)
+        if k:
+            env["E365_VAR"] = str(k)
+        out = "%s.v%d" % (dst, k); t0 = time.time()
+        try:
+            p = subprocess.run([sys.executable, "-m", "router.fr_keepout.lane_ribbon_lay", src, out], env=env,
+                               capture_output=True, text=True, check=True)
+            res.append(json.loads(p.stdout.strip().splitlines()[-1]))
+        except Exception:
+            res.append(None)
+        secs.append(round(time.time() - t0, 1))
+    best, bi = -1.0, None
+    for i, r in enumerate(res):
+        if r is not None and laid_mm(r) > best + 1e-9:
+            best, bi = laid_mm(r), i
+    if bi is None:
+        raise SystemExit("all plan variants failed")
+    shutil.copy("%s.v%d" % (dst, bi), dst)
+    for k in range(K):
+        if keep:
+            if res[k] is not None:
+                Path("%s.v%d.json" % (dst, k)).write_text(json.dumps(res[k]))
+        else:
+            Path("%s.v%d" % (dst, k)).unlink(missing_ok=True)
+    w = res[bi]
+    w["plan_pick"] = dict(pick=bi, mm=[round(laid_mm(r), 1) if r else None for r in res], secs=secs)
+    print(json.dumps(w))

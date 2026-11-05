@@ -25,11 +25,11 @@
    "note": "local pick lay on Teensy, d20, headstage"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The per-bundle pick inside the lay is the part that failed: its offline bound was only +.026 over plain, and laid in sequence it fell below plain on 2 of 3 small boards (d20 796 vs 889 mm kept side by side, 28 of 102 bundles kept reserved and shifted the lanes later bundles met; headstage 307 vs 319 with no reserved bundle kept, so the plain baseline from an earlier run does not reproduce; Teensy…",
  "created": "2026-11-04T19:23:26",
  "by": "lead",
  "cycle": "20261104-192210-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261104-192744-c1",
    "what": "budget +1: Step 1 bar .225 was set on E364's measure (plain .205); the pick script measures plain at .167. Re-based to the bar's intent on one measure: pick .193 = plain +.026 (bar intent +.020) passes. Step 2 split into a no-job build and a launch because the slot is held by E365; gate now pooled…"
+  },
+  {
+   "when": "2026-11-04T19:46:03",
+   "by": "lead",
+   "cycle": "20261104-194448-c1",
+   "what": "stopped: The per-bundle pick inside the lay is the part that failed: its offline bound was only +.026 over plain, and laid in sequence it fell below plain on 2 of 3 small boards (d20 796 vs 889 mm kept side by side, 28 of 102 bundles kept reserved and shifted the lanes later bundles met; headstage…"
   }
- ]
+ ],
+ "ended": "2026-11-04T19:46:03"
 }
