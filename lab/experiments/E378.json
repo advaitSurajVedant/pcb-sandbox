@@ -25,11 +25,11 @@
    "note": "Result: lost 2-wire pair mm Aleste 1088, karabas 308, PSLab 0, P8000 0 = 1396 < 2000 bar, so NO-GO for step 2. Planner sets the 3-wire minimum at router/core/plan.py:446 (find_bundles default min_size=3). Table runs/builder/e378/pairs.json"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The 2-wire pair count is the part that failed its go bar: pairs outside any 3+ bus lose only 1396 mm of the designers' side-by-side length (Aleste 1088 of 3180, karabas-nano 308 of 694, PSLab and P8000 0) against the 2000 mm bar, so planning them as trunks cannot reach the +1500 mm trial target; step 2 (v63) not built.",
  "created": "2026-11-05T09:11:48",
  "by": "lead",
  "cycle": "20261105-091012-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261105-091012-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-05T09:16:33",
+   "by": "lead",
+   "cycle": "20261105-091538-c1",
+   "what": "stopped: The 2-wire pair count is the part that failed its go bar: pairs outside any 3+ bus lose only 1396 mm of the designers' side-by-side length (Aleste 1088 of 3180, karabas-nano 308 of 694, PSLab and P8000 0) against the 2000 mm bar, so planning them as trunks cannot reach the +1500 mm trial t…"
   }
- ]
+ ],
+ "ended": "2026-11-05T09:16:33"
 }
