@@ -25,11 +25,11 @@
    "note": "launch 34-board RESF lay job with popscale 8000"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The reserved-lane lay's placement of the wires it now finishes is the part that failed, not the pop cap: the growing cap ended the cap failures (legs failing on it 14 -> 0) and cut failed bus wire length 4277 -> 2922 mm on 29 of 34 boards (own-bundle 2973 -> 2010, walled 880 -> 469), yet the share of the designer's side-by-side length kept fell .205 -> .174, so finished wires do not sit beside th…",
  "created": "2026-11-04T18:30:34",
  "by": "lead",
  "cycle": "20261104-182905-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261104-182905-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-04T19:17:59",
+   "by": "lead",
+   "cycle": "20261104-191631-c1",
+   "what": "stopped: The reserved-lane lay's placement of the wires it now finishes is the part that failed, not the pop cap: the growing cap ended the cap failures (legs failing on it 14 -> 0) and cut failed bus wire length 4277 -> 2922 mm on 29 of 34 boards (own-bundle 2973 -> 2010, walled 880 -> 469), yet t…"
   }
- ]
+ ],
+ "ended": "2026-11-04T19:17:59"
 }
