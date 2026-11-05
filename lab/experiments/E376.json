@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E211 only measured where the finder misses; E316 learned via rows (labels too sparse); E370-E372 learned which of our plan variants to pick. None learned the pair list (what to bundle) from designers' boards against the adjacent-pin rule.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-05T06:42:05",
+   "cycle": "20261105-064033-c1",
+   "by": "builder",
+   "note": "build designer pair table on train + dev boards"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

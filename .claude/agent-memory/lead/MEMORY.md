@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Job bead left in_progress idles builder off the ready task (E375 vs E376, again after 10-27) → set it blocked at launch](plan_inprogress_job_bead_idles_builder.md) — 11-05
 - [Variant pick oracle tiny (.03 share) and 62 boards still tie rule (E372) → learn designer pair list (E376)](plan_variant_pick_headroom_too_small.md) — 11-05
 - [Learn on 27 dev lay boards loses to plain rule (E370, E371 .228 vs .323) → grow data on ~200 training boards first (E372)](plan_learn_on_dev_lay_too_few_boards.md) — 11-05
 - [Random-seed variant pick unlearnable from board counts (E370 .084 vs pair .082, Bo8 .149) → learn per-item choices (E371)](plan_random_seed_variant_pick_unlearnable.md) — 11-05
