@@ -97,7 +97,8 @@
   "E362",
   "E365",
   "E370",
-  "E371"
+  "E371",
+  "E372"
  ],
  "result": "",
  "owner_note": "",
@@ -1001,6 +1002,12 @@
    "by": "lead",
    "cycle": "20261105-053958-c1",
    "what": "experiment E371: Which bus groups to give a trunk: a per-group value model learned from the 8 plan variants"
+  },
+  {
+   "when": "2026-11-05T05:48:30",
+   "by": "lead",
+   "cycle": "20261105-054705-c1",
+   "what": "experiment E372: More data for the bus-plan choice: lay 8 plan variants on ~200 training boards, then refit the per-group model"
   }
  ]
 }
