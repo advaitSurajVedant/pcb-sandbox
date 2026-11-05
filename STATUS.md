@@ -2,9 +2,9 @@
 
 ## Now
 - Main bet (keep bus wires together): the router that hands its planned bus wires to Freerouting as movable copper kept far more of the designer's side-by-side bus length in its first scored run (about 29,500 mm against at most 22,500 for the champion, fewer vias, same 46 of 56 clean boards). That was one run inside the champion's spread on open connections, so the Referee now runs it twice more to confirm. No answer needed.
-- Main bet, second line: letting the search's step limit grow with wire length worked on 2 test boards (bus wires failing on the limit: 28 and 13 down to 0). Its run on all 34 lay boards started at 18:55 and is about a sixth done; the builder reads it against the earlier run's numbers when it ends. No answer needed.
+- Main bet, second line: letting the search's step limit grow with wire length fixed what it aimed at (bus wires failing on the limit: 10 down to 0 on the 21 of 34 boards done so far), but keeping lanes free for a bus's later wires now looks like the real cost: the share of the designer's side-by-side length we keep fell on 18 of those 21 boards (.218 to .186). Unless the 13 big boards left reverse it, this line stops when the run ends, and the builder's count of where the failed wire length goes picks the next try. No answer needed.
 - Your training directive (learning bet): keeping the nets in the way on the designer's layer is dead (Freerouting kept 27 of 48 there; blocked connections 35 against 31 for the champion). Next, in the spirit of AlphaChip's search over placements, an offline test lays 20 other bus-plan choices per board (which buses, in what order, on which layer) on 4 boards; its code is ready and starts as soon as the run above frees the builder's one job slot. We train a search over those choices only if some choice keeps at least 10% more bus length side by side on 2 of the 4 boards. No answer needed.
-- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $90 of $140.
+- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $91 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -37,8 +37,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261104-185802-c1, 11-04 19:00 PST)
-- Builder slot: job e364-34 (E364 step 2, RESF+POPSCALE=8000, 8 procs) running, 4 of 34 rows; gpu-run allows one builder job.
-- Builder now: new P0 bead (E364 step 3, read vs E360's SW1T rows, E360 gate); reader first, run on partial rows if the job still runs.
+## Next (PLAN c20261104-191310-c1, 11-04 19:17 PST)
+- Builder slot: job e364-34 (E364 step 2) running, 21 of 34 rows; partial gate FAIL (own 2241->1756 mm, not <= half; sbs .218->.186). gpu-run has no kill, so it runs out.
+- Builder now: pcb-243tm (E364 step 3, no job): fix reader's designer_mm=0 board (avr-fuser share 1254) out of pooled sums; add per-arm loss-class tally (runs/builder/e364/classes.txt); final gate line when the job exits. Then lead stops E364 with the lesson and opens the next core exp from the tally.
 - Same step, once e364-34 exits: pcb-r9k9e (E365 step 1): clear runs/builder/e365/ (lead's mistaken 2-min start), then `tools/gpu-run e365-s1 uv run python router/e365_launch.py`; write the s1 reader while it runs.
 - Referee: pcb-ghqv3 (P0, E363): confirm runs r2-r3 of fr-keepout-v61 running (job e14-v61-r23), then verdict vs v57.
