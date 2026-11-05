@@ -146,6 +146,7 @@ def lay_group(C, DT, arm):
     H, W = C.H, C.W
     uw = list(C.uw)
     RES = _os.environ.get("E360_RESERVE") == "1"
+    FIX = _os.environ.get("E360_FIX") == "1"
     E360S = dict(legs=0, blocks=0, retries=0, retry_ok=0, last_rm=False)
     DONE_K = set()
     LANES = {}
@@ -238,13 +239,17 @@ def lay_group(C, DT, arm):
         j0, j1 = max(min(ia[1], ib[1]) - r, 0), min(max(ia[1], ib[1]) + r + 1, W)
         RM = None
         if mode:
-            RM = _e360.reserved_window([LANES[j][L] for j in range(len(uw)) if j not in DONE_K and j != LEGK[0] and L in LANES[j]],
+            RM = _e360.reserved_window([LANES[j][L] for j in range(len(uw)) if j not in DONE_K and j != LEGK[0] and L in LANES[j]
+                                        and not (FIX and uw[j][2].GetNetname() == CUR_NET[0])],
                                        (i0, i1, j0, j1), hq + 1)
+            if FIX:   # E360 fix: keep the leg's own end points clear of reserved lanes
+                for (ci, cj) in (ia, ib):
+                    RM[max(ci - i0 - 4, 0):max(ci - i0 + 5, 0), max(cj - j0 - 4, 0):max(cj - j0 + 5, 0)] = False
             E360S["last_rm"] = bool(RM.any())
             if mode == "block" and not E360S["last_rm"]:
                 RM = None
         if C.E350:   # E350: pads as the exact distance (one clearance), the rest (edge, copper laid) as before
-            ob = (C.edge | C.laid_masks[L])[i0:i1, j0:j1] | mg_view(L, 'all', (i0, i1, j0, j1))
+            ob = (C.edge | C.laid_masks[L])[i0:i1, j0:j1] | mg_view(L, 'nosame' if FIX else 'all', (i0, i1, j0, j1))
             if RM is not None and mode == "block":
                 ob = ob | RM
             for (ci, cj) in (ia, ib):
@@ -254,7 +259,7 @@ def lay_group(C, DT, arm):
                 pf[max(ci - i0 - 1, 0):max(ci - i0 + 2, 0), max(cj - j0 - 1, 0):max(cj - j0 + 2, 0)] = True
             fr = [pf & ~binary_dilation(ob, structure=C.line_elem(d, Ww)) for d in range(8)]
         else:
-            ob = (C.pad_mask(L, skip, clr) | C.edge | C.laid_masks[L])[i0:i1, j0:j1] | mg_view(L, 'all', (i0, i1, j0, j1))
+            ob = (C.pad_mask(L, skip, clr) | C.edge | C.laid_masks[L])[i0:i1, j0:j1] | mg_view(L, 'nosame' if FIX else 'all', (i0, i1, j0, j1))
             if RM is not None and mode == "block":
                 ob = ob | RM
             for (ci, cj) in (ia, ib):
