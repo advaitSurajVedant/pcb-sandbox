@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [gpu-run has no kill: failing 34-board job holds slot to the end (E364) → early-stop gate in launcher; no-job work meanwhile](plan_gpu_run_no_kill_job_runs_out.md) — 11-04
 - [Launcher "--help" ran E365 job in my PLAN (no argparse) → rg argparse first, else ast.parse](plan_launcher_has_no_help_flag.md) — 11-04
 - [gpu-run takes no env prefix (E364 s2 lost a step) → spec a committed router/ launcher that sets env, a step before launch](plan_gpu_run_no_env_prefix.md) — 11-04
 - [Builder launcher in scripts/ re-ran base arm (E364 s2) → launch only new arm from committed router/, base = parent rows](plan_reuse_base_arm_rows_for_launch.md) — 11-04
