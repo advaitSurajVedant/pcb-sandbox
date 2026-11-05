@@ -19,11 +19,11 @@
    "note": "build per-group table from 8 plan variants, test per-group model vs plain rule"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The per-group model is the part that failed, on too little data: on 27 boards (2280 group x variant rows, leave-one-board-out) a ridge model ranked a group's kept side-by-side mm worse than the plain rule (pooled Spearman .228 vs .323; needed rule +.10), though better within a board (.477 vs .441). Picking each board's plan by summed predictions kept .1665 of the designers' side-by-side mm vs def…",
  "created": "2026-11-05T05:41:12",
  "by": "lead",
  "cycle": "20261105-053958-c1",
@@ -55,6 +55,12 @@
    "by": "builder",
    "cycle": "20261105-053958-c1",
    "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
+  },
+  {
+   "when": "2026-11-05T05:48:14",
+   "by": "lead",
+   "cycle": "20261105-054705-c1",
+   "what": "stopped: The per-group model is the part that failed, on too little data: on 27 boards (2280 group x variant rows, leave-one-board-out) a ridge model ranked a group's kept side-by-side mm worse than the plain rule (pooled Spearman .228 vs .323; needed rule +.10), though better within a board (.477…"
   }
  ],
  "card": {
@@ -68,5 +74,6 @@
   "baseline": 0.323,
   "train": 0.0,
   "heldout": 0.228
- }
+ },
+ "ended": "2026-11-05T05:48:14"
 }

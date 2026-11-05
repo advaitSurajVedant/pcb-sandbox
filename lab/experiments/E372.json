@@ -1,0 +1,47 @@
+{
+ "id": "E372",
+ "title": "More data for the bus-plan choice: lay 8 plan variants on ~200 training boards, then refit the per-group model",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "E371's per-group model lost to the plain rule on 27 boards because order and layer are random seeds with few rows per group; with ~200 designers' training boards (about 10x the rows) a per-group model (and a pairwise which-group-blocks-which term) can learn when a group's trunk, order and layer help, and pick one plan per board that keeps most of the best-of-8 gain.",
+ "change": "Step 1 (short job or no job): a launcher (committed in router/) that runs the E369 plain-rule 8-variant lay on training boards from ~/pcb-data/pcbench (never dev-v2, never holdout), starting board = designer board with signal copper stripped, label = the lay's kept side-by-side mm per group vs the designer's (tools/autopsy.py bundles measure); pick boards whose V0 lay takes <= 120 s; smoke on 3 boards. Step 2: launch it with tools/gpu-run, parallel workers. Step 3: E371 table + ridge/GBM with a pairwise group-conflict feature, board folds, vs the plain rule; then the pick on dev-v2 lay boards.",
+ "check": "Step 1: smoke rows for 3 boards with per-group labels, list of eligible boards >= 150. Step 2: table rows from >= 150 boards. Step 3: held-out pooled Spearman model >= plain rule + .10, and board pick from the table on the 27 dev lay boards (trained only on training boards) keeps >= 50% of the best-of-8 gain over V0 (E371 bar: V0 .1588, best .1888, so >= .1738).",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E371 fitted the same per-group model on 27 dev boards only (2280 rows); this first grows the data ~10x on training boards, as the owner asked (a couple hundred boards is the minimum), adds a pairwise conflict term, and tests the pick on dev boards the model never saw. E280/E316/E349 learned layers or via rows from designer copper, not the lay's outcome of a plan choice.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-05T05:48:30",
+ "by": "lead",
+ "cycle": "20261105-054705-c1",
+ "similar": [
+  {
+   "id": "E371",
+   "score": 0.66
+  },
+  {
+   "id": "E335",
+   "score": 0.4
+  },
+  {
+   "id": "E370",
+   "score": 0.4
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on Aleste, karabas-nano, P8000, PSLab (+23 lay boards): the default bus plan keeps .1588 of the designers' side-by-side mm (27 boards), best of 8 plans .1888, E371's per-group model .1665 from only 27 boards of data",
+ "history": [
+  {
+   "when": "2026-11-05T05:48:30",
+   "by": "lead",
+   "cycle": "20261105-054705-c1",
+   "what": "created"
+  }
+ ]
+}
