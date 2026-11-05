@@ -1,0 +1,47 @@
+{
+ "id": "E366",
+ "title": "Why the reserved-lane bus lay keeps less side by side though fewer wires fail: do finished wires leave the lane kept for them?",
+ "directive": "D014",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "With lanes reserved, each sibling wire finishes but takes a lane other than the one kept for it (or a detour/other layer), so pairs that were adjacent in the plain arm are now apart; the kept side-by-side length falls even as failures fall.",
+ "change": "No router change. A reader over the existing E364 job rows (runs/builder/e364/job34_resf) and E360's plain-arm rows: per board and pooled, for each bundle wire pair adjacent in the designer's board, is it adjacent in each arm (same layer, lane gap <= 1 pitch)? For pairs adjacent in plain but not in reserved: did the wire take its reserved lane, another lane, another layer, or fail? Plus per-arm loss classes into classes.txt.",
+ "check": "Names the part: if >= 50% of lost adjacent-pair mm come from wires that finished off their reserved lane, the next core step makes the reservation bind its owner (lane cost); if most come from layer changes or fails, that is the target instead. Done when runs/builder/e366/pairs.txt has the pooled split and top 3 boards.",
+ "budget": 1,
+ "why_budget": "One no-job read of rows already on disk while the builder's job slot is held.",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-04T19:18:11",
+ "by": "lead",
+ "cycle": "20261104-191631-c1",
+ "similar": [
+  {
+   "id": "E255",
+   "score": 0.36
+  },
+  {
+   "id": "E310",
+   "score": 0.35
+  },
+  {
+   "id": "E314",
+   "score": 0.31
+  }
+ ],
+ "tasks": [],
+ "target": "wires (own bundle) on headstage-adapter, Teensy-3.5-Breakout, FreeSmartEEG and the 29 read lay boards: reserved-lane arm failed 2922 mm vs 4277 for the plain arm, yet side-by-side share .174 vs .205; headstage 990 mm own-bundle failure in both",
+ "history": [
+  {
+   "when": "2026-11-04T19:18:11",
+   "by": "lead",
+   "cycle": "20261104-191631-c1",
+   "what": "created"
+  }
+ ]
+}
