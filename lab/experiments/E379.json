@@ -25,11 +25,11 @@
    "note": "crash named (FR no session, rc2), opens table done"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Measured, not fixed: the v61 Aleste crash (run c3, exit 2 at 4638 s) is our wrapper's missing fallback: Freerouting exited ok after pass 4 (136 unrouted) but wrote no session file, router/fr_keepout/__main__.py:1049 exits 2 and the whole board is lost; peak memory 7.0 GB vs 4.8-6.3 in other runs (memory fault suspected, no stderr kept). The extra opens are run noise: Aleste v61 45/53 vs v57 55/36…",
  "created": "2026-11-05T09:16:40",
  "by": "lead",
  "cycle": "20261105-091538-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261105-091538-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-05T09:20:45",
+   "by": "lead",
+   "cycle": "20261105-092014-c1",
+   "what": "stopped: Measured, not fixed: the v61 Aleste crash (run c3, exit 2 at 4638 s) is our wrapper's missing fallback: Freerouting exited ok after pass 4 (136 unrouted) but wrote no session file, router/fr_keepout/__main__.py:1049 exits 2 and the whole board is lost; peak memory 7.0 GB vs 4.8-6.3 in othe…"
   }
- ]
+ ],
+ "ended": "2026-11-05T09:20:45"
 }
