@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E371 fitted the same per-group model on 27 dev boards only (2280 rows); this first grows the data ~10x on training boards, as the owner asked (a couple hundred boards is the minimum), adds a pairwise conflict term, and tests the pick on dev boards the model never saw. E280/E316/E349 learned layers or via rows from designer copper, not the lay's outcome of a plan choice.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-05T06:08:55",
+   "cycle": "20261105-060652-c1",
+   "by": "builder",
+   "note": "launch 8-variant training lay job, check first rows"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
