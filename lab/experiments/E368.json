@@ -11,8 +11,15 @@
  "why_budget": "One no-job read, one build plus one lay job, one version step.",
  "why_new": "E364/E360 ran reserved lanes for every bundle; E366 showed its loss is failed wires the plain lay had set adjacent. This chooses reservation per bundle by its own side-by-side length, the first lay change gated on per-pair adjacency.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-04T19:24:48",
+   "cycle": "20261104-192210-c1",
+   "by": "builder",
+   "note": "per-bundle pick oracle from disk rows"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
