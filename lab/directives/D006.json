@@ -93,7 +93,8 @@
   "E355",
   "E357",
   "E358",
-  "E361"
+  "E361",
+  "E362"
  ],
  "result": "",
  "owner_note": "",
@@ -967,6 +968,12 @@
    "by": "lead",
    "cycle": "20261104-165159-c1",
    "what": "read: E358 ended: holding the nets in the way on the designer's layer did not help even as a cheat test (wires opens 39.5 vs 31), and only half stayed on that layer. E361 (one offline step, this cycle) finds out whether the hold never reached the router or the idea itself is dead; a fix and re-test…"
+  },
+  {
+   "when": "2026-11-04T16:57:59",
+   "by": "lead",
+   "cycle": "20261104-165643-c1",
+   "what": "experiment E362: Make the designer-layer hold on blocker nets stick in Freerouting, then re-run the oracle (P8000, PSLab, karabas-nano)"
   }
  ]
 }

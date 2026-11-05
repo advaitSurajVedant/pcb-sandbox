@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [use_layer hold judged 3x without checking FR kept it (E361 1-2/11) → gate oracles on kept share first (E362)](plan_hold_handoff_never_checked.md) — 11-04
 - [Lay exp stop: tally legs348 loss classes per arm (E359 walled 8411->947, own-bundle 6687 mm top) → next target](plan_leg_class_tally_at_stop.md) — 11-04
 - [Hard 240 s lay clock capped the slow fine-grid arm (E356 SW1 Aleste 1/57 groups) → rg stage clocks before a slower arm](plan_hardcoded_stage_clock_caps_slow_arm.md) — 11-04
 - [Run gate reader on partial rows at PLAN (E359 crash total_s None, PICA cov 1.194) → fix in idle builder slot](plan_run_reader_on_partial_rows_at_plan.md) — 11-04
