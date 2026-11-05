@@ -2,8 +2,8 @@
 
 ## Now
 - Main bet (keep bus wires together): the full trial of the version that keeps room free for a bus's later wires is running on 34 boards with the 20-minute clock (started 16:54). It decides whether this version goes to the Referee. No answer needed.
-- Your training directive (learning bet): the check found the cause. The router gets our "keep this net on the designer's layer" rule, but in most cases it does not keep to it (only 1-2 of 11 nets stayed put on one board, 1-2 of 6 on another, 5 of 7 on a third). So the earlier test never really tested the idea. A new 3-step try finds which router pass breaks the rule, makes it stick, then repeats the test. The first step needs no machine time and runs this cycle. No answer needed.
-- Champions: router v57, 46 of 56 boards clean in all 3 runs. The Referee is still screening the movable bus-copper router against it. Placement: joint-search-v5, 19 of 35. Spend today: $78 of $140.
+- Your training directive (learning bet): we found why the router ignored our "keep this net on the designer's layer" rule. On two of the three boards we wrote the layer under a name the board doesn't use, and the router's later passes never got the rule at all. Next the builder fixes both, with no machine time, and checks the rule is in every file the router reads; then the 3-board test is repeated. No answer needed.
+- Champions: router v57, 46 of 56 boards clean in all 3 runs. The Referee is still screening the movable bus-copper router against it. Placement: joint-search-v5, 19 of 35. Spend today: $79 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -36,7 +36,7 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261104-165643-c1, 11-04 17:00 PST)
-- E361 stopped (diagnose): HOLD BROKEN. use_layer reaches every DSN, but held nets kept >= .8 on plan: P8000 1-2/11, PSLab 1-2/6, karabas r2 5/7; held nets take vias.
-- E362 opened (learn, D006, budget 3): step 1 offline pass table (which FR pass drops it), step 2 enforce + re-run oracle 3 boards x2, step 3 read. Gate: kept >= 80% per board, then wires opens vs v57 31.
-- Builder next: pcb E360 read (P0, poll e360-20261104-165434; if running, do E362 step 1, no job). Referee: pcb-s0xs7 (v61/v60 screen).
+## Next (PLAN c20261104-170132-c1, 11-04 17:05 PST)
+- E362 step 1 done: hold breaks twice. (1) use_layer names F.Cu/B.Cu; P8000 DSN says Front/Back, PSLab F.Cu-L1 style, so FR ignores it (karabas names match). (2) p2-*.dsn (PCB_E190 pass/retries) carry no use_layer, so even karabas keeps 5/7.
+- Builder next: pcb-vbgsd (E360 read, P0; job e360-20261104-165434 still running at 17:03), else pcb-ny1lh (E362 name map + use_layer into every p2 DSN, offline DSN check, no job). Then pcb-ecjz4 (E362 re-run oracle 3 boards x2, after ny1lh and once the E360 job ends).
+- Gate E362 unchanged: kept >= 80% held nets per board, then wires opens vs v57 31. Referee: pcb-s0xs7 (v61/v60 screen).
