@@ -23,6 +23,12 @@
    "cycle": "20261104-194448-c1",
    "by": "builder",
    "note": "local 3-board result written"
+  },
+  {
+   "when": "2026-11-04T20:54:36",
+   "cycle": "20261104-205038-c1",
+   "by": "builder",
+   "note": "Offline: own side-by-side pick score on 96 kept lays"
   }
  ],
  "status": "running",

@@ -2,9 +2,9 @@
 
 ## Now
 - Main bet (keep bus wires together): the router that hands its planned bus wires to Freerouting as movable copper kept far more of the designer's side-by-side bus length in its first scored run (about 29,500 mm against at most 22,500 for the champion, fewer vias, same 46 of 56 clean boards). The Referee is running it twice more to confirm. No answer needed.
-- Main bet, stopped line: choosing per bus between "keep lanes free for its later wires" and the plain lay fell below the plain lay on 2 of 3 small boards, because each bus's choice changed the room left for the next ones. Next we choose among whole-board bus plans instead: lay 4 complete plans per board and keep the one that keeps most side by side. The builder tries it on 3 small boards first. No answer needed.
-- Your training directive (learning bet): of 84 test lays (21 bus plans on 4 boards) 9 are done. On the hardest board (Aleste) the best plan so far keeps 7,600 mm side by side against 5,800 for the default plan (+31%), so the search has room there; we need the same on one more of the 4 boards (about an hour). No answer needed.
-- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $96 of $140.
+- Main bet, plan choice: laying 4 whole-board bus plans and keeping the one with the most wire laid did not work: it gained 13% on 1 of 3 small boards and lost 7% on another, because "most wire laid" is a poor sign of "most kept side by side". Next the router picks by its own side-by-side length (wires of one bus running next to each other, measured without the designer's board), tested first on the 96 plans we already laid. No answer needed.
+- Your training directive (learning bet): all 84 test lays are done. The best of 21 bus plans keeps more side by side than the default plan on 3 of 4 boards (+31%, +29%, +17%; the bar was 10% on 2), so a search over plans has room. Next we route the default, best and worst plan of the two hardest boards fully, to see whether keeping more side by side also leaves fewer connections open. No answer needed.
+- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $97 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -37,7 +37,7 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261104-194448-c1, 11-04 19:47 PST)
-- Builder now: pcb-uom16 (P0, no job): E369 step 1, best-of-4 whole-board plan pick in the v61 lay on Teensy, d20, headstage; default laid twice (repeatable?); gate >= default +5% on 2 of 3.
-- Builder when e365-s1-20261104-192445 exits (pcb-r9k9e deferred to ~20:50): E365 s1.md and gate (best >= default +10% on 2 of 4; Aleste +31% so far), then step 2 routes default/best/worst. Then E369 step 2 (34-board lay-alone job) if step 1 passes.
+## Next (PLAN c20261104-205038-c1, 11-04 20:52 PST)
+- Builder now: pcb-3sz69 (P0, no job): E369 step 3, pick the plan variant by our own side-by-side mm (no designer copper) on the 96 kept lays; gate >= default +5% on 3 of 7 boards, never below default by >2%.
+- Builder same step if turns allow: pcb-xe4ua (P1): E365 launcher router/e365_route_launch.py (Aleste, karabas x default/best/worst, full v61); launch next step as its own call; read gate best opens <= default on both.
 - Referee: pcb-ghqv3 (P0, E363): job e14-v61-r23 running, then verdict vs v57.
