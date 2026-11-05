@@ -47,6 +47,7 @@ def _stop(kind, pts=None, box=None):
                 d["dist"] = float(np.hypot(GRP[0][:, 0] - q[kk, 0], GRP[0][:, 1] - q[kk, 1]).min())
     STOPS.append(d)
 E346P = __import__("os").environ.get("E346_PLAN", "") == "1"   # E346 arm P: plan = every bundle pin pair (tree nets once per pair), designer path replayed on short groups too
+E375S = __import__("os").environ.get("E375_SSHAPE", "") == "1"   # E375: S-shaped candidates for direct pin-to-pin wires
 E343 = __import__("os").environ.get("E343_PADFIX", "") == "1"   # E343: pad check against the true pad polygon (unset = bounding box as before)
 CAUSES = []
 WMIN = [0.15]
@@ -816,6 +817,15 @@ def main():
                     for off in (0.8, 1.6, 2.4, 3.2, 4.8):
                         for sg in (1, -1):
                             cands.append([a_, (mx + sg * off * nx_, my + sg * off * ny_), b_])
+                    if E375S:   # E375: S-shape with 45-degree ramps through the gap between pads of the part in the way (lane shifted half a pitch)
+                        ux2, uy2 = (b_[0] - a_[0]) / ln, (b_[1] - a_[1]) / ln
+                        for off in (1.27, 2.54, 0.8, 1.6, 3.81, 5.08):
+                            for sg in (1, -1):
+                                r2 = off
+                                if ln <= 2 * r2 + 0.2:
+                                    continue
+                                sx2, sy2 = sg * off * nx_, sg * off * ny_
+                                cands.append([a_, (a_[0] + r2 * ux2 + sx2, a_[1] + r2 * uy2 + sy2), (b_[0] - r2 * ux2 + sx2, b_[1] - r2 * uy2 + sy2), b_])
                     done_ = False
                     for cand in cands:
                         for layer in LAYS:
