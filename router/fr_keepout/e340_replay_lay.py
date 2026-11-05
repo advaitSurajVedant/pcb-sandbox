@@ -145,6 +145,24 @@ def lay_group(C, DT, arm):
     Ww = w + 2 * clr
     H, W = C.H, C.W
     uw = list(C.uw)
+    RES = _os.environ.get("E360_RESERVE") == "1"
+    E360S = dict(legs=0, blocks=0, retries=0, retry_ok=0, last_rm=False)
+    DONE_K = set()
+    LANES = {}
+    if RES:   # E360: outer edge inward; the straight pin-to-pin lanes of the wires not yet laid are kept free for each search
+        from router.fr_keepout import e360_reserve as _e360
+        _nx, _ny = -C.uy, C.ux
+        _srt = sorted(range(len(uw)), key=lambda i_: (uw[i_][0][0] - C.cn[0]) * _nx + (uw[i_][0][1] - C.cn[1]) * _ny)
+        uw = [uw[i_] for i_ in _e360.outer_in(_srt)]
+        for j_, (ne_, fe_, p_, q_) in enumerate(uw):
+            P_ = (C.tomm(p_.GetPosition().x), C.tomm(p_.GetPosition().y))
+            Q_ = (C.tomm(q_.GetPosition().x), C.tomm(q_.GetPosition().y))
+            ent_ = DT.get(p_.GetNetname(), {})
+            sg_ = [x_ for x_ in ent_.get("seg", []) if x_[4] in (C.F_Cu, C.B_Cu)]
+            dp_ = designer_path(sg_, ent_.get("via", []), P_, Q_) if sg_ else None
+            ls_ = {L_ for _, L_ in dp_[0]} if dp_ else {C.F_Cu, C.B_Cu}
+            cells_ = _e360.lane_cells(P_, Q_, G, C.ridx)
+            LANES[j_] = {L_: cells_ for L_ in ls_}
     vc = vd + clr
     mg_pad = vd / 2 + clr - 0.03
     pad_boxes = []
@@ -201,12 +219,34 @@ def lay_group(C, DT, arm):
         return True
 
     def search_leg(a, b, L, skip, gpts=None):
+        if not RES:
+            return _search_leg(a, b, L, skip, gpts, "")
+        r_ = _search_leg(a, b, L, skip, gpts, "block")
+        if r_ is None and E360S["last_rm"]:
+            E360S["blocks"] += 1; E360S["retries"] += 1
+            r_ = _search_leg(a, b, L, skip, gpts, "cost")
+            if r_ is not None:
+                E360S["retry_ok"] += 1
+        if r_ is not None:
+            E360S["legs"] += 1
+        return r_
+
+    def _search_leg(a, b, L, skip, gpts=None, mode=""):
         ia, ib = C.ridx(*a), C.ridx(*b)
         r = int(12.0 / G)
         i0, i1 = max(min(ia[0], ib[0]) - r, 0), min(max(ia[0], ib[0]) + r + 1, H)
         j0, j1 = max(min(ia[1], ib[1]) - r, 0), min(max(ia[1], ib[1]) + r + 1, W)
+        RM = None
+        if mode:
+            RM = _e360.reserved_window([LANES[j][L] for j in range(len(uw)) if j not in DONE_K and j != LEGK[0] and L in LANES[j]],
+                                       (i0, i1, j0, j1), hq + 1)
+            E360S["last_rm"] = bool(RM.any())
+            if mode == "block" and not E360S["last_rm"]:
+                RM = None
         if C.E350:   # E350: pads as the exact distance (one clearance), the rest (edge, copper laid) as before
             ob = (C.edge | C.laid_masks[L])[i0:i1, j0:j1] | mg_view(L, 'all', (i0, i1, j0, j1))
+            if RM is not None and mode == "block":
+                ob = ob | RM
             for (ci, cj) in (ia, ib):
                 ob[max(ci - i0 - 3, 0):max(ci - i0 + 4, 0), max(cj - j0 - 3, 0):max(cj - j0 + 4, 0)] = False
             pf = C.pad_free(L, skip, 0.0, w / 2 + clr - 0.03 + float(_os.environ.get("E350_MARG", "0")), (i0, i1, j0, j1))[0]
@@ -215,6 +255,8 @@ def lay_group(C, DT, arm):
             fr = [pf & ~binary_dilation(ob, structure=C.line_elem(d, Ww)) for d in range(8)]
         else:
             ob = (C.pad_mask(L, skip, clr) | C.edge | C.laid_masks[L])[i0:i1, j0:j1] | mg_view(L, 'all', (i0, i1, j0, j1))
+            if RM is not None and mode == "block":
+                ob = ob | RM
             for (ci, cj) in (ia, ib):
                 ob[max(ci - i0 - 3, 0):max(ci - i0 + 4, 0), max(cj - j0 - 3, 0):max(cj - j0 + 4, 0)] = False
             fr = [~binary_dilation(ob, structure=C.line_elem(d, Ww)) for d in range(8)]
@@ -229,8 +271,8 @@ def lay_group(C, DT, arm):
                     if i0 <= i < i1 and j0 <= j < j1:
                         gm[i - i0, j - j0] = True
             gm = binary_dilation(gm, iterations=max(1, int(round(0.3 / G))))
-        cand = C.search(ob, Ww, (ia[0] - i0, ia[1] - j0), (ib[0] - i0, ib[1] - j0), 0.5, fr, lab, gm)
-        if _os.environ.get("E348_LOG"):
+        cand = C.search(ob, Ww, (ia[0] - i0, ia[1] - j0), (ib[0] - i0, ib[1] - j0), 0.5, fr, lab, gm, RM if mode == "cost" else None)
+        if _os.environ.get("E348_LOG") and not (mode == "block" and E360S["last_rm"] and not cand):   # E360: diagnose once, after the cost retry
             import json as _j, sys as _s
             _lr = _s.modules.get("router.fr_keepout.lane_ribbon_lay") or _s.modules.get("lane_ribbon_lay") or _s.modules.get("__main__")
             _why = getattr(_lr, "SEARCH_WHY", [""])[0] if cand is None or not cand else "ok"
@@ -444,6 +486,7 @@ def lay_group(C, DT, arm):
         net = p.GetNetname()
         CUR_NET[0] = net
         LEGK[0] = k
+        DONE_K.update(range(k))
         ent = DT.get(net, {})
         segs = [s for s in ent.get("seg", []) if s[4] in (C.F_Cu, C.B_Cu)]
         P = (C.tomm(p.GetPosition().x), C.tomm(p.GetPosition().y))
@@ -719,4 +762,6 @@ def lay_group(C, DT, arm):
         _fo = open(_os.path.join(_os.path.dirname(_os.path.abspath(_s2.argv[1])), "legs348.jsonl"), "a")
         _pp = [[u[2].GetNetname(), [C.tomm(u[2].GetPosition().x), C.tomm(u[2].GetPosition().y)], [C.tomm(u[3].GetPosition().x), C.tomm(u[3].GetPosition().y)]] for u in uw]
         _fo.write(_j.dumps(dict(kind="legs", rib=RS, legs=_LEGS, nfail=nfail, pins=_pp, laid_k=[w_["k"] for w_ in wires])) + "\n"); _fo.close(); _LEGS.clear()
-    return dict(uw=uw, wires=wires, fol_mm=0.0, tot_mm=tot, kind="e340" + arm, allfails=fails, net_fail=nfail)
+    if RES:
+        E360S.pop('last_rm', None); E360S['wires_laid'] = len(wires); E360S['wires'] = len(uw)
+    return dict(uw=uw, wires=wires, fol_mm=0.0, tot_mm=tot, kind="e340" + arm, allfails=fails, net_fail=nfail, e360=E360S if RES else None)

@@ -218,7 +218,7 @@ def _line_dil(Dm, ft, fk):
         cov += st
     return cur[P_:-P_, P_:-P_]
 
-def search(obst, Wr, s, e, turn=0.5, free=None, lab=None, guide=None):
+def search(obst, Wr, s, e, turn=0.5, free=None, lab=None, guide=None, pen=None):
     if free is None:
         free = [~binary_dilation(obst, structure=line_elem(d, Wr)) for d in range(8)]
     H, W = obst.shape
@@ -252,7 +252,7 @@ def search(obst, Wr, s, e, turn=0.5, free=None, lab=None, guide=None):
             ni, nj = cell[0] + dy, cell[1] + dx
             if not (0 <= ni < H and 0 <= nj < W) or not free[d][ni, nj] or not free[d][cell]:
                 continue
-            nc = c + (1.414 if dx and dy else 1.0) * (0.3 if guide is not None and guide[ni, nj] else 1.0) + (turn if d0 >= 0 and d != d0 else 0.0)
+            nc = c + (1.414 if dx and dy else 1.0) * (0.3 if guide is not None and guide[ni, nj] else 1.0) * (10.0 if pen is not None and pen[ni, nj] else 1.0) + (turn if d0 >= 0 and d != d0 else 0.0)
             if nc < dist.get(((ni, nj), d), 1e18):
                 dist[((ni, nj), d)] = nc; prev[((ni, nj), d)] = (cell, d0)
                 heapq.heappush(pq, (nc + hh(ni, nj), nc, (ni, nj), d))
@@ -874,6 +874,8 @@ def main():
             else:
                 res = _wl.lay_group(CW)
             rec["net_fail"] = res.get("net_fail")   # E346
+            if res.get("e360") is not None:
+                rec["e360"] = res["e360"]   # E360: legs laid, own-bundle blocks, retries
             if not res["wires"]:
                 rec.update(laid=False, why="w_none", w_fails=res["allfails"]); groups_out.append(rec); continue
             hq = int(math.ceil((w / 2 + (0 if EXACT else clr)) / G))

@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E348 named this class (6146 mm) and E352's ribbon cut it but fell back to per-wire search on 83% of wires; this keeps the per-wire search (which now lays 83% of leg mm with the fine grid) and only reserves the siblings' lanes and orders legs, on the base without the clock cap (E359).",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-04T15:56:15",
+   "cycle": "20261104-155131-c1",
+   "by": "builder",
+   "note": "add E360_RESERVE sibling-lane reservation to fine-grid lay, smoke, job script"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
