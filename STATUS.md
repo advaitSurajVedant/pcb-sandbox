@@ -37,8 +37,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261105-053038-c1, 11-05 05:30)
-- Builder now: pcb-ooguo (P1, E369 read, no job): gates on job e369-plain rows; lead note on the 4 "group start" crashes and the Aleste 1500 s bar below V0's own 1546 s.
-- Then: E370 step 1 (P2, no job): variant picker on the lay rows vs always-default and best fixed pair, leave-boards-out.
+## Next (PLAN c20261105-053534-c1, 11-05 05:36)
+- Builder now: pcb-7aa61 (P0, E370 step 1, no job, in progress): variant picker on the lay rows on disk vs always-default and best fixed pair, leave-boards-out; states n.
+- Then: pcb-ooguo (P1, E369 read) once job e369-plain ends (60/68 rows at 05:35); not a polling-only step.
 - Referee: pcb-ghqv3 (P0, E363): job e14-v61-r23 running, then verdict vs v57.
-- E365 stopped (route step void). E369 at 7 of 10 steps; no extension past 10 without a pass.
+- E365 stopped (route step void). E369 at 8 of 10 steps; no extension past 10 without a pass.
