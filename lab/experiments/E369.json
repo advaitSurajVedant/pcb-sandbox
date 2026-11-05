@@ -61,11 +61,11 @@
    "note": "read partial 34-board rows (gate reader)"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The plan pick is the part that failed: with the scoreable plain layer rule, keeping the best of 8 bus-plan variants per board (picked by its own side-by-side share, so an upper bound for any picker) kept .1438 of the designers' side-by-side length against .1277 for the default plan on 27 boards (+.016, bar +.02); time passed (0 boards over), but Aleste took 2884 s against 1546 s for one plan, and…",
  "created": "2026-11-04T19:46:18",
  "by": "lead",
  "cycle": "20261104-194448-c1",
@@ -109,6 +109,13 @@
    "by": "lead",
    "cycle": "20261105-035049-c1",
    "what": "budget +2: 34-board lay passed share +.031 (V0 .137 -> pick .168, n=31) but the lay arm (RESF chain, E340_ARM=S) reads the designer's layers and via spots: not scoreable. 2 steps: rebuild the lay on the E349 plain layer rule (input only), rerun the 34 boards."
+  },
+  {
+   "when": "2026-11-05T05:53:13",
+   "by": "lead",
+   "cycle": "20261105-055156-c1",
+   "what": "stopped: The plan pick is the part that failed: with the scoreable plain layer rule, keeping the best of 8 bus-plan variants per board (picked by its own side-by-side share, so an upper bound for any picker) kept .1438 of the designers' side-by-side length against .1277 for the default plan on 27 b…"
   }
- ]
+ ],
+ "ended": "2026-11-05T05:53:13"
 }

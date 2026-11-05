@@ -1,0 +1,54 @@
+{
+ "id": "E374",
+ "title": "Where the movable-trunk router (v61) still loses the designer's side-by-side bus length, by stage",
+ "directive": "D014",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Most of v61's lost side-by-side length sits in a few large bundles, and one stage loses it: the plan gave the bundle no trunk, the lay failed its wires, or Freerouting moved the laid trunk apart or ripped it; knowing which decides the next core change.",
+ "change": "No router change. Rerun v61 with PCB_STAGES=1 on the 4 boards (or use kept snapshots) and measure per designer bundle: designer side-by-side mm, ours after the lay, after Freerouting, final; tag each lost mm no-trunk / lay-failed / FR-moved / FR-ripped; tally per board and pooled; list the 10 bundles losing most with their wires' autopsy causes.",
+ "check": "A table in runs/builder/e373/ whose lost-mm classes sum to within 5% of the gap, the top class with its mm and boards, and the 10 worst bundles; it picks the next core experiment.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E332 split v57's loss per board before movable trunks and found the extract bug (fixed since); E334/E366 measured the lay alone. None splits v61's final loss by stage (plan, lay, Freerouting moving the movable trunk) on the scored run.",
+ "bugfix": "",
+ "steps": [],
+ "status": "stopped",
+ "versions": [],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "Duplicate of E373, opened by mistake in the same PLAN (the first exp new printed its similar list last, hiding that it had created E373); no steps run.",
+ "created": "2026-11-05T05:53:34",
+ "by": "lead",
+ "cycle": "20261105-055156-c1",
+ "similar": [
+  {
+   "id": "E373",
+   "score": 0.99
+  },
+  {
+   "id": "E332",
+   "score": 0.51
+  },
+  {
+   "id": "E365",
+   "score": 0.46
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on Aleste, karabas-nano, P8000, PSLab: v61 keeps 25122 of the designers' 35808 mm side by side (bundle score .702), 10686 mm lost; 57 opens blocked by wires (Aleste 22, karabas 11, P8000 10, PSLab 8), 43 need a via; vias in rows ours 186 of 1017 vs designers' 394 of 1453",
+ "history": [
+  {
+   "when": "2026-11-05T05:53:34",
+   "by": "lead",
+   "cycle": "20261105-055156-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-11-05T05:53:44",
+   "by": "lead",
+   "cycle": "20261105-055156-c1",
+   "what": "stopped: Duplicate of E373, opened by mistake in the same PLAN (the first exp new printed its similar list last, hiding that it had created E373); no steps run."
+  }
+ ],
+ "ended": "2026-11-05T05:53:44"
+}
