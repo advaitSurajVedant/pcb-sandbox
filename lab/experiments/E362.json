@@ -7,7 +7,7 @@
  "hypothesis": "Some step of our Freerouting runs (a later pass, a window or retry DSN, or the first pass itself) drops or ignores the class use_layer rule; enforcing it in every DSN Freerouting reads keeps >= 80% of held nets on plan, and only then does the oracle say whether the designer's layer for blocker nets cuts wires opens.",
  "change": "Step 1 offline on E358 runs: for every DSN Freerouting read (first pass, PCB_E190 pass, windows) grep use_layer per held net and, from each pass's .ses, held-net share on plan after that pass; name the pass that breaks it. Step 2: enforce the rule there (write use_layer into that DSN too; if pass 1 already ignores it, also give the other layer's held-net class a too-wide trace width or put the net's wires as fixed copper) and re-run the E358 oracle arm on the 3 boards, 2 runs. Step 3: read.",
  "check": "Held nets kept on plan (mm share >= .8) on >= 80% of held nets per board, AND wires opens on the 3 boards vs v57's 31 (pooled mean of 2 runs). Kept < 80% after the fix: hold can't be enforced, stop, learn bet leaves blocker layers. Kept >= 80% but wires opens >= 31: lever dead, stop. Kept and wires opens <= 25: learn the designer layer for blocker nets.",
- "budget": 3,
+ "budget": 5,
  "why_budget": "",
  "why_new": "E358 and E145 used the same use_layer hand-off and never checked it held; E361 showed it does not. This finds the pass that breaks it and fixes it before testing the lever again.",
  "bugfix": "",
@@ -61,6 +61,12 @@
    "by": "lead",
    "cycle": "20261104-165643-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-04T17:30:01",
+   "by": "lead",
+   "cycle": "20261104-172924-c1",
+   "what": "budget +2: Step 3 wrote the launcher but gpu-run refused it until the driver committed it; one step launches the 3-board oracle hold, one reads kept share and wires opens vs v57's 31."
   }
  ]
 }
