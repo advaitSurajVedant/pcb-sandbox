@@ -8,3 +8,5 @@ pcb-ghqv3 launched 11-04 18:33 (job e14-v61-r23-20261104-183336, plan runs/refer
 NEXT: poll `tools/gpu-run --status`, autopsy + bundles (scripts runs/referee/pcb-s0xs7/{cmp.py,bund.sh,bund56.py}) for c1-c3 vs v57 c1-c3, `lab.py exp verdict E363`. Bare tools/gpu-run only (no cd prefix).
 
 Polled 11-04 19:30: running, c2 has 5 boards in runs/wt/e14-v61-r23/runs/eval (not runs/eval). NEXT poll.
+
+Polled 11-04 19:44: still running, c2 ~5 boards. NEXT poll.
