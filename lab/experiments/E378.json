@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E375 adds trunks for nets of 3+ bundles the plan skipped; this adds 2-wire pairs that no bundle contains, found by E376",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-05T09:13:06",
+   "cycle": "20261105-091012-c1",
+   "by": "builder",
+   "note": "measure designer side-by-side mm in dropped 2-wire pairs on 4 boards"
+  },
+  {
+   "when": "2026-11-05T09:14:22",
+   "cycle": "20261105-091012-c1",
+   "by": "builder",
+   "note": "Result: lost 2-wire pair mm Aleste 1088, karabas 308, PSLab 0, P8000 0 = 1396 < 2000 bar, so NO-GO for step 2. Planner sets the 3-wire minimum at router/core/plan.py:446 (find_bundles default min_size=3). Table runs/builder/e378/pairs.json"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
