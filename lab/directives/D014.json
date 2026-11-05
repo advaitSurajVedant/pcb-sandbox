@@ -100,7 +100,8 @@
   "E363",
   "E364",
   "E366",
-  "E367"
+  "E367",
+  "E368"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -914,6 +915,12 @@
    "by": "lead",
    "cycle": "20261104-191631-c1",
    "what": "experiment E367: Why the reserved-lane bus lay keeps less side by side though fewer wires fail: do finished wires leave the lane kept for them?"
+  },
+  {
+   "when": "2026-11-04T19:23:26",
+   "by": "lead",
+   "cycle": "20261104-192210-c1",
+   "what": "experiment E368: Bus lay picks per bundle: reserved lanes where they finish the bundle, plain lay where reservation fails its wires"
   }
  ]
 }

@@ -1,0 +1,47 @@
+{
+ "id": "E368",
+ "title": "Bus lay picks per bundle: reserved lanes where they finish the bundle, plain lay where reservation fails its wires",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Reserving sibling lanes helps some bundles finish (failed bus mm 4277->2922) but makes other bundles fail the very wires the plain lay set side by side. Choosing per bundle, by the bundle's own kept side-by-side length, keeps the gains of both.",
+ "change": "Step 1, no job: from the rows on disk (E364 job34_resf reserved arm, the plain SW1T arm it was compared with), per bundle take the arm with more kept side-by-side mm and report the pooled share against .205 and .174 (an upper bound: it ignores bundles blocking each other). Step 2, only if step 1 passes: in the lay, lay each bundle with reserved lanes; if any of its wires fails, re-lay that bundle without reservation and keep whichever keeps more of its own side-by-side mm; run the lay alone on the 34 boards in one gpu-run job from router/. Step 3: if the lay gate holds, register a version on v61's core for the Referee.",
+ "check": "Step 1 gate: per-bundle pick pooled share >= .225 on the 34 boards (else stop: the choice per bundle has no room). Step 2 gate: lay alone pooled share >= .220 and failed bus mm <= 3200 and median lay time per board <= plain + 60 s. Final: Referee bundle score above v61 with clean boards not fewer.",
+ "budget": 3,
+ "why_budget": "One no-job read, one build plus one lay job, one version step.",
+ "why_new": "E364/E360 ran reserved lanes for every bundle; E366 showed its loss is failed wires the plain lay had set adjacent. This chooses reservation per bundle by its own side-by-side length, the first lay change gated on per-pair adjacency.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-04T19:23:26",
+ "by": "lead",
+ "cycle": "20261104-192210-c1",
+ "similar": [
+  {
+   "id": "E366",
+   "score": 0.51
+  },
+  {
+   "id": "E367",
+   "score": 0.51
+  },
+  {
+   "id": "E334",
+   "score": 0.39
+  }
+ ],
+ "tasks": [],
+ "target": "wires (own bundle, failed legs) on Aleste, headstage-adapter, Teensy test layout and the 34 lay boards: the reserved-lane lay keeps side by side .174 vs plain .205; 3460 of 5488 mm of pairs adjacent in plain but lost in reserved have a failed wire (Aleste 1616 mm)",
+ "history": [
+  {
+   "when": "2026-11-04T19:23:26",
+   "by": "lead",
+   "cycle": "20261104-192210-c1",
+   "what": "created"
+  }
+ ]
+}

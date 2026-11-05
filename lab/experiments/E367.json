@@ -12,11 +12,11 @@
  "why_new": "E255 split our routed bus wires after Freerouting on v40; this splits the lay alone, reserved arm against plain, per designer-adjacent pair, by whether the wire took its reserved lane: E364's new puzzle (fewer fails, less side by side).",
  "bugfix": "",
  "steps": [],
- "status": "planned",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Duplicate of E366, opened by mistake in the same PLAN; no steps run.",
  "created": "2026-11-04T19:18:19",
  "by": "lead",
  "cycle": "20261104-191631-c1",
@@ -42,6 +42,13 @@
    "by": "lead",
    "cycle": "20261104-191631-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-04T19:23:11",
+   "by": "lead",
+   "cycle": "20261104-192210-c1",
+   "what": "stopped: Duplicate of E366, opened by mistake in the same PLAN; no steps run."
   }
- ]
+ ],
+ "ended": "2026-11-04T19:23:11"
 }
