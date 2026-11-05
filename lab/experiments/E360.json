@@ -17,6 +17,12 @@
    "cycle": "20261104-155131-c1",
    "by": "builder",
    "note": "add E360_RESERVE sibling-lane reservation to fine-grid lay, smoke, job script"
+  },
+  {
+   "when": "2026-11-04T16:49:27",
+   "cycle": "20261104-164717-c1",
+   "by": "builder",
+   "note": "launch two-arm lay job on 34 boards"
   }
  ],
  "status": "running",
