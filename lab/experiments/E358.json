@@ -19,11 +19,11 @@
    "note": "write blocker-net plans and launcher"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The oracle hold is the part that failed: holding the 6-11 nets that block our open connections to the designer's layer (PCB_LAYER_PLAN_FILE) kept only about half of them there (P8000 3-4 of 11, PSLab 3-4 of 6, karabas 5 of 7), and wires opens rose to 39.5 summed (P8000 17.5, PSLab 6, karabas 16) against v57's 31; total opens 51 vs 35. Only PSLab gained (8 opens vs 11). Gate (<= 15 wires opens) fa…",
  "created": "2026-11-04T15:04:51",
  "by": "lead",
  "cycle": "20261104-150238-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261104-150238-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-04T16:53:05",
+   "by": "lead",
+   "cycle": "20261104-165159-c1",
+   "what": "stopped: The oracle hold is the part that failed: holding the 6-11 nets that block our open connections to the designer's layer (PCB_LAYER_PLAN_FILE) kept only about half of them there (P8000 3-4 of 11, PSLab 3-4 of 6, karabas 5 of 7), and wires opens rose to 39.5 summed (P8000 17.5, PSLab 6, karab…"
   }
- ]
+ ],
+ "ended": "2026-11-04T16:53:05"
 }

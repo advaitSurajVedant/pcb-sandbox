@@ -1,0 +1,54 @@
+{
+ "id": "E361",
+ "title": "Why the designer-layer hold on blocker nets did not cut wires opens (E358 runs, offline)",
+ "directive": "D006",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Either Freerouting does not honor the hold (a plumbing fault: held nets end on the other layer or get layer-changing vias), or the hold works and the blockage moves to other nets (the layer lever is dead for learning).",
+ "change": "No routing. On E358's finished runs (P8000 r1+r2, PSLab r1+r2, karabas r2) and v57's runs on the same boards: per held net, planned layer vs routed signal-layer mm per layer and vias added; per wires-open, its blocker nets now (autopsy blockers) vs v57's, split held / not held; grep how PCB_LAYER_PLAN_FILE reaches the DSN (a layer rule per net, or a cost only).",
+ "check": "Table per board: held nets kept on plan (mm share >= .8) / total; wires-open blockers held vs not held; how the hold is passed to Freerouting. Decides: HOLD BROKEN (kept < 60% and the DSN carries only a cost or nothing) -> fix and re-run the oracle as a learn exp; LEVER DEAD (kept >= 60% or blockers are mostly unheld nets) -> learning bet moves off blocker layers.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E358 measured the outcome only; this measures the part (did the hold reach Freerouting and stay), on its runs, with no new routing.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-04T16:55:12",
+   "cycle": "20261104-165159-c1",
+   "by": "builder",
+   "note": "read E358 runs: use_layer in DSN for all planned nets, kept 1-2/11, 1-2/6, 5/7, vias on held nets: HOLD BROKEN"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-04T16:53:17",
+ "by": "lead",
+ "cycle": "20261104-165159-c1",
+ "similar": [
+  {
+   "id": "E358",
+   "score": 0.44
+  },
+  {
+   "id": "E145",
+   "score": 0.36
+  },
+  {
+   "id": "E207",
+   "score": 0.3
+  }
+ ],
+ "tasks": [],
+ "target": "wires on P8000, PSLab, karabas-nano: E358 oracle held 6-11 blocker nets on the designer's layer; only about half stayed there and wires opens rose 31 -> 39.5 (P8000 17.5, karabas 16, PSLab 6)",
+ "history": [
+  {
+   "when": "2026-11-04T16:53:17",
+   "by": "lead",
+   "cycle": "20261104-165159-c1",
+   "what": "created"
+  }
+ ]
+}

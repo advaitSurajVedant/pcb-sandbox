@@ -5,7 +5,7 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "Train the network with more thought about the data and the training method first, looking at how similar programs learn routing; the model must cut a measured failure.",
- "plan": "E351 ended: on the exact-pad search the designer's paths (+.024) and per-wire layers (+.019) are still worth too little to learn. Next, E353: once the bus is laid as one ribbon (E352), test whether the designer's spots for changing the whole bundle's layer through a row of vias beat a plain rule; train on designers' boards only if that is worth 10 points. First step runs right after the ribbon's first step.",
+ "plan": "E358 ended: holding the nets in the way on the designer's layer did not help even as a cheat test (wires opens 39.5 vs 31), and only half stayed on that layer. E361 (one offline step, this cycle) finds out whether the hold never reached the router or the idea itself is dead; a fix and re-test follows only in the first case, else the learning bet moves to another failure.",
  "question": "",
  "experiments": [
   "E076",
@@ -92,7 +92,8 @@
   "E354",
   "E355",
   "E357",
-  "E358"
+  "E358",
+  "E361"
  ],
  "result": "",
  "owner_note": "",
@@ -954,6 +955,18 @@
    "by": "lead",
    "cycle": "20261104-150238-c1",
    "what": "experiment E358: Layer for the wires in the way: hold only the nets that block our open connections to the designer's layer; oracle with the designer's layer first, then a lear…"
+  },
+  {
+   "when": "2026-11-04T16:53:17",
+   "by": "lead",
+   "cycle": "20261104-165159-c1",
+   "what": "experiment E361: Why the designer-layer hold on blocker nets did not cut wires opens (E358 runs, offline)"
+  },
+  {
+   "when": "2026-11-04T16:53:34",
+   "by": "lead",
+   "cycle": "20261104-165159-c1",
+   "what": "read: E358 ended: holding the nets in the way on the designer's layer did not help even as a cheat test (wires opens 39.5 vs 31), and only half stayed on that layer. E361 (one offline step, this cycle) finds out whether the hold never reached the router or the idea itself is dead; a fix and re-test…"
   }
  ]
 }
