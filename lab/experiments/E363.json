@@ -12,11 +12,13 @@
  "why_new": "E329 scored v61 once (inconclusive: one run inside v57's spread); this is the confirm runs only, no new code.",
  "bugfix": "",
  "steps": [],
- "status": "planned",
- "versions": [],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "status": "done",
+ "versions": [
+  "fr-keepout-v61"
+ ],
+ "verdict": "broken",
+ "result": "3 runs v61 vs v57 x3 on dev-v2 e14: clean 46/46/46 vs 46/46/46, 0 shorts, no board gained or lost vs any v57 run. c3: Aleste candidate crashed (exit 2 at 4638 s after FR pass 4; T0 fail, no routed board) so Aleste side-by-side is missing in c3. Median opens 119 (c1 119, c2 128, c3 76 only 55 boards) vs v57 106 (154/101/106): c1,c2 above median. Aleste kept side-by-side c1 21486, c2 21189 mm (>=20000) vs v57 14073-14718; vias 575/517 vs 842-872. Causes c1/c2 (free,via,wires,walled) 14,44,48,13 / 14,43,57,14 vs v57 median-run 11,39,44,12.",
+ "lesson": "Bus length gain holds (Aleste ~21.3k vs ~14.5k mm, vias -40%) but the check fails: Aleste crashed in c3 (T0) and median opens 119 > 106; v61 cannot be promoted as is.",
  "created": "2026-11-04T18:30:18",
  "by": "lead",
  "cycle": "20261104-182905-c1",
@@ -42,6 +44,117 @@
    "by": "lead",
    "cycle": "20261104-182905-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-05T09:09:23",
+   "by": "referee",
+   "cycle": "20261105-090314-c1",
+   "what": "verdict broken: 3 runs v61 vs v57 x3 on dev-v2 e14: clean 46/46/46 vs 46/46/46, 0 shorts, no board gained or lost vs any v57 run. c3: Aleste candidate crashed (exit 2 at 4638 s after FR pass 4; T0 fail, no routed board) so Aleste side-by-side is missing in c3. Median opens 119 (c1 119, c2 128, c3 7…"
   }
- ]
+ ],
+ "ended": "2026-11-05T09:09:23",
+ "diagnosis": {
+  "run": "fr-keepout@v61-e14-c2",
+  "suite": "dev-v2-rs2",
+  "totals": {
+   "free": 14,
+   "via": 43,
+   "wires": 57,
+   "walled": 14
+  },
+  "opens": 128,
+  "unclean": 10,
+  "boards": {
+   "pcbench__Aleste-520EX_aleste": {
+    "opens": 53,
+    "classes": {
+     "free": 4,
+     "via": 27,
+     "wires": 22,
+     "walled": 0
+    }
+   },
+   "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield": {
+    "opens": 13,
+    "classes": {
+     "free": 4,
+     "via": 0,
+     "wires": 0,
+     "walled": 9
+    }
+   },
+   "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator": {
+    "opens": 14,
+    "classes": {
+     "free": 3,
+     "via": 1,
+     "wires": 10,
+     "walled": 0
+    }
+   },
+   "pcbench__karabas-nano_karabas-nano-revB": {
+    "opens": 14,
+    "classes": {
+     "free": 0,
+     "via": 3,
+     "wires": 11,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_120-channel-test-board": {
+    "opens": 12,
+    "classes": {
+     "free": 2,
+     "via": 7,
+     "wires": 3,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_BalthazarKeyboard3-keycaps": {
+    "opens": 5,
+    "classes": {
+     "free": 1,
+     "via": 3,
+     "wires": 0,
+     "walled": 1
+    }
+   },
+   "pcbench__kitspace_PSLab": {
+    "opens": 9,
+    "classes": {
+     "free": 0,
+     "via": 1,
+     "wires": 8,
+     "walled": 0
+    }
+   },
+   "pcbench__nunchuk_rf_hw_NunchukRF_V3": {
+    "opens": 2,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 2,
+     "walled": 0
+    }
+   },
+   "pcbench__ponchoeduciaaiot_ponchoeduciaaiot": {
+    "opens": 1,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 1,
+     "walled": 0
+    }
+   },
+   "pcbench__pwm-2420-lus_pwm-2420-lus": {
+    "opens": 5,
+    "classes": {
+     "free": 0,
+     "via": 1,
+     "wires": 0,
+     "walled": 4
+    }
+   }
+  }
+ }
 }

@@ -17,6 +17,12 @@
    "cycle": "20261105-064033-c1",
    "by": "builder",
    "note": "build designer pair table on train + dev boards"
+  },
+  {
+   "when": "2026-11-05T09:05:01",
+   "cycle": "20261105-090314-c1",
+   "by": "builder",
+   "note": "fit ridge/boosting on pair table, compare with rule on dev"
   }
  ],
  "status": "running",
@@ -49,6 +55,24 @@
    "by": "lead",
    "cycle": "20261105-063425-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-05T09:06:05",
+   "by": "builder",
+   "cycle": "20261105-090314-c1",
+   "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
   }
- ]
+ ],
+ "card": {
+  "task": "Predict which candidate net pairs (same two parts, near pins) a designer runs side by side, as designer side-by-side mm",
+  "inputs": "pin pitch, row/two-row, pair and part order, part types, net-name pattern, distance, neighbour rank, connection count",
+  "label": "designer side-by-side mm per pair (share of pair length for the best model)",
+  "data": "train 178 boards/2647 pairs; held-out 26 dev boards/3761 pairs; 5-fold board-grouped CV on train picks the model",
+  "metric": "designer mm covered at the rule's pair count per board",
+  "baseline_name": "adjacent-pin bundle rule",
+  "why_failed": "Gate failed: overall +16.7% (needs 10) and mixed +25.6% (needs 20) pass, but two-row -9% (.648 vs rule .712). Train CV .531 vs rule .445 on train. Rule extended with adjacent-pin 2-wire pairs gets .767 overall/.804 two-row with no model, so the rule's 3-wire minimum is the main miss. Only 178 boards; features cannot see two-row row structure well. Models: numpy ridge and boosted trees (sklearn no…",
+  "baseline": 0.643,
+  "train": 0.531,
+  "heldout": 0.75
+ }
 }
