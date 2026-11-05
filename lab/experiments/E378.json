@@ -1,0 +1,60 @@
+{
+ "id": "E378",
+ "title": "Plan trunks for 2-wire adjacent pairs too, not only buses of 3+ wires",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "The trunk plan only takes bundles of 3+ wires (find_bundles min_size=3); designers also run 2-wire adjacent pairs side by side, and the widened rule finds .767 of their pair mm vs .643; planning those pairs as trunks keeps more designer side-by-side length without more opens",
+ "change": "Step 1 measure (no router change): on dev-v2 Aleste, karabas-nano, PSLab, P8000, the designer side-by-side mm in 2-wire adjacent pairs outside 3+ bundles and how much v61's Referee c1 boards keep. Step 2 if >= 2000 mm lost: the trunk planner calls find_bundles(min_size=2) (router copy, tools/ unchanged), version v63 on v61, one trial run on Aleste and karabas",
+ "check": "Step 1: lost 2-wire pair mm on the 4 boards (go if >= 2000 mm). Step 2 trial: pair side-by-side mm kept +1500 on Aleste+karabas vs v61 c1, bundle score not lower, opens not higher than v61 c1; then Referee scores",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E375 adds trunks for nets of 3+ bundles the plan skipped; this adds 2-wire pairs that no bundle contains, found by E376",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-05T09:13:06",
+   "cycle": "20261105-091012-c1",
+   "by": "builder",
+   "note": "measure designer side-by-side mm in dropped 2-wire pairs on 4 boards"
+  },
+  {
+   "when": "2026-11-05T09:14:22",
+   "cycle": "20261105-091012-c1",
+   "by": "builder",
+   "note": "Result: lost 2-wire pair mm Aleste 1088, karabas 308, PSLab 0, P8000 0 = 1396 < 2000 bar, so NO-GO for step 2. Planner sets the 3-wire minimum at router/core/plan.py:446 (find_bundles default min_size=3). Table runs/builder/e378/pairs.json"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-05T09:11:48",
+ "by": "lead",
+ "cycle": "20261105-091012-c1",
+ "similar": [
+  {
+   "id": "E375",
+   "score": 0.55
+  },
+  {
+   "id": "E373",
+   "score": 0.43
+  },
+  {
+   "id": "E374",
+   "score": 0.43
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on Aleste, karabas-nano, PSLab, P8000: 2-wire adjacent pairs get no planned trunk (find_bundles min_size=3); widened rule covers .767 of dev designers' pair mm vs .643; v61 keeps 19247 of Aleste's 28017 mm",
+ "history": [
+  {
+   "when": "2026-11-05T09:11:48",
+   "by": "lead",
+   "cycle": "20261105-091012-c1",
+   "what": "created"
+  }
+ ]
+}

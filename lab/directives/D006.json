@@ -99,7 +99,8 @@
   "E370",
   "E371",
   "E372",
-  "E376"
+  "E376",
+  "E377"
  ],
  "result": "",
  "owner_note": "",
@@ -1015,6 +1016,12 @@
    "by": "lead",
    "cycle": "20261105-063425-c1",
    "what": "experiment E376: Learn which net pairs the designers run side by side (what to bundle), from training boards, against the adjacent-pin rule"
+  },
+  {
+   "when": "2026-11-05T09:11:39",
+   "by": "lead",
+   "cycle": "20261105-091012-c1",
+   "what": "experiment E377: Pair model vs the 2-wire adjacent-pins rule: learn what the widened rule still misses"
   }
  ]
 }

@@ -105,7 +105,8 @@
   "E369",
   "E373",
   "E374",
-  "E375"
+  "E375",
+  "E378"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -949,6 +950,12 @@
    "by": "lead",
    "cycle": "20261105-060652-c1",
    "what": "experiment E375: Trunks for every bus the plan skips: find why Aleste's address/data buses get no trunk and plan them"
+  },
+  {
+   "when": "2026-11-05T09:11:48",
+   "by": "lead",
+   "cycle": "20261105-091012-c1",
+   "what": "experiment E378: Plan trunks for 2-wire adjacent pairs too, not only buses of 3+ wires"
   }
  ]
 }

@@ -1,10 +1,10 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet (keep bus wires together): the two extra scored runs of the router that hands its planned bus wires to Freerouting as movable copper have finished; the Referee publishes whether it beats the champion this cycle. No answer needed.
-- Main bet, the buses the plan skipped: the trial on the largest board (Aleste) is nearly done, at about the same time as its parent (about 2.7 hours); karabas-nano runs next. If it keeps at least 1,500 mm more bus length side by side than its parent, the Referee scores it. No answer needed.
-- Your training directive (learning bet): the table of wire pairs the designers run side by side is built (178 training boards, 2,647 pairs; 26 unseen boards, 3,761 pairs). The plain "neighbouring pins" rule finds 64% of the designers' side-by-side length on the unseen boards. Next: train a small model on the training pairs; it must find at least 10% more than the rule with the same number of pairs. No answer needed.
-- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $18 of $140.
+- Main bet (keep bus wires together): the router that hands its planned bus wires to Freerouting as movable copper kept far more bus length side by side on the largest board (about 21,300 mm vs 14,500 mm, 40% fewer layer changes), but the Referee ruled it broken: in 1 of 3 runs the largest board (Aleste) crashed after 77 minutes, and the median open connections rose (119 vs 106). The builder now finds why it crashed. No answer needed.
+- Main bet, the buses the plan skipped: the trial on Aleste and karabas-nano finished. A first look (not a scored result) shows Aleste only about 870 mm better than its parent, short of the 1,500 mm bar; the builder confirms this step. No answer needed.
+- Your training directive (learning bet): the trained pair model found 75% of the designers' side-by-side length on 26 unseen boards against 64% for the plain neighbouring-pins rule, but lost on two-row buses. A plain rule that also counts two-wire pairs finds 77% with no model, so the bundle finder's three-wire minimum was the main miss. Two follow-ups: the model now learns only what that wider rule misses; and the router plans two-wire pairs as bus trunks too (first a count of how much length they lose). No answer needed.
+- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $20 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -37,7 +37,7 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261105-090314-c1, 11-05 09:10)
-- Builder now: pcb-jtv9p (P0, E376 step 2): fit ridge + boosting on pairs_train.csv, compare with rule on pairs_dev.csv at equal pair count; model card.
-- Next PLAN after job e375v62-20261105-063223 ends: reopen pcb-85s1e (E375): opens vs v61 (Aleste 45, karabas 13), side-by-side vs v61 + 1500 mm, s/board <= 1.25x v61 (v61 Aleste wall 9895 s).
-- Referee: pcb-ghqv3 (E363) job e14-v61-r23 finished exit 0: publish the verdict vs v57; then pcb-wit9d only once the v62 gate is met.
+## Next (PLAN c20261105-091012-c1, 11-05 09:20)
+- Builder, in order: pcb-85s1e (P0, E375 step 3: v62 vs v61 numbers; name the v61 Aleste exit-2 crash in Referee run c3 and fix it if ours), pcb-gbcct (P0, E378 step 1: lost 2-wire pair mm on Aleste, karabas, PSLab, P8000; go if >= 2000 mm), pcb-a3iay (P1, E377: model vs 2-wire rule, +10% gate, card).
+- E375: if v62 misses +1500 mm, stop it next PLAN with the lesson; pcb-wit9d (Referee) only if the gate is met.
+- E376 stopped (model lost to the 2-wire rule on two-row buses).
