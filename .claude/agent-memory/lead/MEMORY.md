@@ -30,7 +30,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [STATUS "47% vs 48%" compared lay-board coverage with dev-v2 bundle score (E345: side-by-side really .230) → same measure, same boards](plan_compare_same_measure_same_boards.md) — 11-04
 - [gpu-run starts scripts by path: E344 trainer died on "from router.learn" (11-04) → `uv run python <path> --help` at PLAN before a launch bead](plan_trainer_start_by_path_before_launch.md) — 11-04
 - [3-exp cap + 2 Referee-only exps left no slot when learn gate passed (E343 F-S .060); stopping a scoring exp drops its versions; core gets a no-cap diagnose (E345)](plan_slot_squeeze_referee_only_exps.md) — 11-04
-- [Duplicate exps: tail hid exp new output (E341); short similar words missed E339 → E354 dup; similar on exact title+change, rg STATUS Not re-tried](plan_exp_new_output_tail_duplicate.md) — 11-04
+- [Duplicate exps: tail hid exp new output (E341); short similar words missed E339 → E354 dup; E366→E367 dup again (11-04: run brief OPEN list after exp new); similar on exact title+change, rg STATUS Not re-tried](plan_exp_new_output_tail_duplicate.md) — 11-04
 - [Equal new errors in model/random/no-spot arms (E339 pwm 2/2/2, karabas 40/40/40) → rip/put-back fails, not model; fix on small boards, gate Aleste](plan_control_arm_same_errors_procedure_fails.md) — 11-04
 - [Brief's WHERE IT FAILS lagged newest autopsy (v40 280 vs v57 101, wires now top); short exp similar missed E245/E249 → summary + full-text similar](plan_brief_autopsy_older_run_check_summary.md) — 11-04
 - [Grid/pad check rejects designer paths 5x (E087..E340: 69% of stops <0.25 mm by pin rows) → fix as core (E343); learn gate read through it = stop, re-measure](plan_grid_rejects_designer_paths_recurring.md) — 11-04

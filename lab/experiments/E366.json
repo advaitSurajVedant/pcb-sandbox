@@ -25,11 +25,11 @@
    "note": "pairs read (31 boards, e364-34 still running): lost adjacent-pair mm pooled 5488: failed 63%, other layer 15%, lane-shift/sibling moved 20%, detour off lane 1% (proxy; reservation not logged per leg). Finished-off-lane < 50%"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The reserved-lane lay loses side-by-side length mostly by failing wires that the plain lay set next to a neighbour, not by finished wires straying from their lane: of 5488 mm of designer-adjacent pairs adjacent in plain but not in reserved (31 boards), 63% have a failed wire, 15% went to another layer, 20% sit one lane off, 1% detour. Aleste carries 3000 mm of it (1616 failed). Classes are proxie…",
  "created": "2026-11-04T19:18:11",
  "by": "lead",
  "cycle": "20261104-191631-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261104-191631-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-04T19:23:11",
+   "by": "lead",
+   "cycle": "20261104-192210-c1",
+   "what": "stopped: The reserved-lane lay loses side-by-side length mostly by failing wires that the plain lay set next to a neighbour, not by finished wires straying from their lane: of 5488 mm of designer-adjacent pairs adjacent in plain but not in reserved (31 boards), 63% have a failed wire, 15% went to a…"
   }
- ]
+ ],
+ "ended": "2026-11-04T19:23:11"
 }

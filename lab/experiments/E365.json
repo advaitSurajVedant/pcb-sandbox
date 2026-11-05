@@ -17,6 +17,12 @@
    "cycle": "20261104-185343-c1",
    "by": "builder",
    "note": "lay 20 plan-choice variants x 4 boards with v61 core lay alone"
+  },
+  {
+   "when": "2026-11-04T19:24:40",
+   "cycle": "20261104-192210-c1",
+   "by": "builder",
+   "note": "launch 4-board x 21 lay variants job"
   }
  ],
  "status": "running",
