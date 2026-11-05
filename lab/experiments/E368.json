@@ -17,6 +17,12 @@
    "cycle": "20261104-192210-c1",
    "by": "builder",
    "note": "per-bundle pick oracle from disk rows"
+  },
+  {
+   "when": "2026-11-04T19:37:39",
+   "cycle": "20261104-193522-c1",
+   "by": "builder",
+   "note": "local pick lay on Teensy, d20, headstage"
   }
  ],
  "status": "running",
