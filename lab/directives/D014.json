@@ -109,7 +109,8 @@
   "E378",
   "E379",
   "E380",
-  "E382"
+  "E382",
+  "E383"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -977,6 +978,12 @@
    "by": "lead",
    "cycle": "20261105-124131-c1",
    "what": "experiment E382: Why our bus vias don't sit in rows: does the v61 plan place any, or does Freerouting add them one by one?"
+  },
+  {
+   "when": "2026-11-05T15:51:40",
+   "by": "lead",
+   "cycle": "20261105-155020-c1",
+   "what": "experiment E383: Bus trunks that change layer as a group through a via row (plan the row, hand it to Freerouting movable)"
   }
  ]
 }
