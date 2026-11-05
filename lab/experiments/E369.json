@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E365 only measures headroom offline on 4 boards; E368 picked per bundle inside one lay (choices interfered). This picks among complete board plans inside the router and routes the winner; E335/E336 searched one lever at a time on the older lay (coverage cap .25).",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-04T19:48:00",
+   "cycle": "20261104-194448-c1",
+   "by": "builder",
+   "note": "best-of-K plan pick in lay, local 3 boards"
+  },
+  {
+   "when": "2026-11-04T19:58:28",
+   "cycle": "20261104-194448-c1",
+   "by": "builder",
+   "note": "local 3-board result written"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

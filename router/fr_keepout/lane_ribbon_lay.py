@@ -1156,7 +1156,10 @@ def main():
 
 
 if __name__ == "__main__":
-    if __import__("os").environ.get("E359_GRID") == "both":   # E359: coarse and 0.125 mm grids, keep the one with more laid mm
+    if __import__("os").environ.get("PCB_PLAN_BEST_OF", "") not in ("", "0", "1"):   # E369: best of K whole-board plans
+        from router.fr_keepout import plan_best_of
+        plan_best_of.run(sys.argv[1], sys.argv[2])
+    elif __import__("os").environ.get("E359_GRID") == "both":   # E359: coarse and 0.125 mm grids, keep the one with more laid mm
         from router.fr_keepout import lay_both
         lay_both.run(sys.argv[1], sys.argv[2])
     else:
