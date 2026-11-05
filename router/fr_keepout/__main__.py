@@ -799,7 +799,7 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
                 text = staged.with_wiring(text, wiring)
     if os.environ.get("E322_TRUNKS") or os.environ.get("PCB_E329") == "1":  # E322 s3 (default off): per-wire trunk copper goes in the DSN as fixed wire, back on the board after import; E329: plan looked up per board in data/trunks, movable
         from router.fr_keepout import trunk_fix
-        _tpl = trunk_fix.plan_for(inp)
+        _tpl = trunk_fix.plan_for(inp, work=work / "e369-plan", budget_s=budget_s)
         if _tpl:
             text, info["trunks"] = trunk_fix.apply(text, json.loads(Path(_tpl).read_text()))
         else:

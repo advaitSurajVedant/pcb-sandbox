@@ -91,7 +91,7 @@ def board_key(pcb):
     return hashlib.sha1("\n".join(sorted(items)).encode()).hexdigest()[:16]
 
 
-def plan_for(pcb):
+def plan_for(pcb, work=None, budget_s=600.0):
     """Path of the trunk plan for this board or None. E322_TRUNKS (explicit file) wins; else PCB_E329=1 looks up
     data/trunks/<board_key>.json in the repo (its "board_key" must match) and makes the wires movable (E329_TRUNK_TYPE normal)."""
     import os
@@ -100,6 +100,10 @@ def plan_for(pcb):
         return os.environ["E322_TRUNKS"]
     if os.environ.get("PCB_E329") != "1":
         return None
+    if int(os.environ.get("PCB_E369_K", "0") or 0) >= 2 and work is not None:  # E369 s6: plan made now, best of K variants (default off)
+        from router.fr_keepout import plan_live
+        os.environ.setdefault("E329_TRUNK_TYPE", "normal")
+        return plan_live.make(pcb, work, budget_s)
     root = Path(__file__).resolve().parents[2]
     d = os.environ.get("E329_PLAN_DIR") or str(root / "data/trunks")
     f = Path(d) / (board_key(pcb) + ".json")
