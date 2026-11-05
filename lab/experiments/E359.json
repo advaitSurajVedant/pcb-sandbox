@@ -37,11 +37,11 @@
    "note": "both-grids setting, offline check, draft"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The lay's fixed clock was the part that left big boards' bundles unlaid, and the fine grid the part that walled legs in: at 33/34 boards with a 1200 s clock Aleste lays 47 of 57 groups (was 1 of 57 on the fine grid), no board stops for time, both grids together stay under 1200 s (Aleste 919 s), and walled legs fall 8411 -> 947 mm (SRT vs SW1T). But pooled side-by-side is only .178 on the fine gri…",
  "created": "2026-11-04T15:26:03",
  "by": "lead",
  "cycle": "20261104-152400-c1",
@@ -73,6 +73,13 @@
    "by": "lead",
    "cycle": "20261104-154315-c1",
    "what": "budget +2: partial gate (19/34) passes on the fallback: BEST (keep the grid that lays more copper, a rule the router has) .170 vs coarse .131; needs 1 step to wire BEST as a router setting and 1 to register the version after the full read"
+  },
+  {
+   "when": "2026-11-04T15:54:10",
+   "by": "lead",
+   "cycle": "20261104-155131-c1",
+   "what": "stopped: The lay's fixed clock was the part that left big boards' bundles unlaid, and the fine grid the part that walled legs in: at 33/34 boards with a 1200 s clock Aleste lays 47 of 57 groups (was 1 of 57 on the fine grid), no board stops for time, both grids together stay under 1200 s (Aleste 91…"
   }
- ]
+ ],
+ "ended": "2026-11-04T15:54:10"
 }

@@ -95,7 +95,8 @@
   "E350",
   "E352",
   "E356",
-  "E359"
+  "E359",
+  "E360"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -879,6 +880,12 @@
    "by": "lead",
    "cycle": "20261104-152400-c1",
    "what": "experiment E359: Bus lay that does not quit on a fixed clock: lay time grows with the board, fine grid where pins are tight"
+  },
+  {
+   "when": "2026-11-04T15:54:23",
+   "by": "lead",
+   "cycle": "20261104-155131-c1",
+   "what": "experiment E360: Bus lay keeps lanes free for a bundle's unlaid wires, so its own earlier legs stop blocking later ones"
   }
  ]
 }

@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Lay exp stop: tally legs348 loss classes per arm (E359 walled 8411->947, own-bundle 6687 mm top) → next target](plan_leg_class_tally_at_stop.md) — 11-04
 - [Hard 240 s lay clock capped the slow fine-grid arm (E356 SW1 Aleste 1/57 groups) → rg stage clocks before a slower arm](plan_hardcoded_stage_clock_caps_slow_arm.md) — 11-04
 - [Run gate reader on partial rows at PLAN (E359 crash total_s None, PICA cov 1.194) → fix in idle builder slot](plan_run_reader_on_partial_rows_at_plan.md) — 11-04
 - [Ratio time gate on a 17-65 s base blocked a fine grid worth minutes (E356 SW1) → gate time in absolute s/board](plan_ratio_time_gate_on_tiny_base.md) — 11-04
