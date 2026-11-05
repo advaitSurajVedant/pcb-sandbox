@@ -23,6 +23,12 @@
    "cycle": "20261104-164717-c1",
    "by": "builder",
    "note": "launch two-arm lay job on 34 boards"
+  },
+  {
+   "when": "2026-11-04T17:08:53",
+   "cycle": "20261104-170629-c1",
+   "by": "builder",
+   "note": "partial read of 11 paired lay rows while job runs"
   }
  ],
  "status": "running",
