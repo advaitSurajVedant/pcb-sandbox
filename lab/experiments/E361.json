@@ -19,11 +19,11 @@
    "note": "read E358 runs: use_layer in DSN for all planned nets, kept 1-2/11, 1-2/6, 5/7, vias on held nets: HOLD BROKEN"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The hold's hand-off to Freerouting is the part that failed, not the lever: every planned blocker net reached the DSN as a use_layer class rule (planned = enforced in all 5 runs), yet only 1-2/11 (P8000), 1-2/6 (PSLab) and 5/7 (karabas r2) held nets kept >= .8 of their length on the planned layer, and held nets still took vias. Not measured: which Freerouting pass breaks the rule, blocker split he…",
  "created": "2026-11-04T16:53:17",
  "by": "lead",
  "cycle": "20261104-165159-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261104-165159-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-04T16:57:50",
+   "by": "lead",
+   "cycle": "20261104-165643-c1",
+   "what": "stopped: The hold's hand-off to Freerouting is the part that failed, not the lever: every planned blocker net reached the DSN as a use_layer class rule (planned = enforced in all 5 runs), yet only 1-2/11 (P8000), 1-2/6 (PSLab) and 5/7 (karabas r2) held nets kept >= .8 of their length on the planned…"
   }
- ]
+ ],
+ "ended": "2026-11-04T16:57:50"
 }

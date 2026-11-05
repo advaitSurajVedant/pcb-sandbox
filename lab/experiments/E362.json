@@ -1,0 +1,54 @@
+{
+ "id": "E362",
+ "title": "Make the designer-layer hold on blocker nets stick in Freerouting, then re-run the oracle (P8000, PSLab, karabas-nano)",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "Some step of our Freerouting runs (a later pass, a window or retry DSN, or the first pass itself) drops or ignores the class use_layer rule; enforcing it in every DSN Freerouting reads keeps >= 80% of held nets on plan, and only then does the oracle say whether the designer's layer for blocker nets cuts wires opens.",
+ "change": "Step 1 offline on E358 runs: for every DSN Freerouting read (first pass, PCB_E190 pass, windows) grep use_layer per held net and, from each pass's .ses, held-net share on plan after that pass; name the pass that breaks it. Step 2: enforce the rule there (write use_layer into that DSN too; if pass 1 already ignores it, also give the other layer's held-net class a too-wide trace width or put the net's wires as fixed copper) and re-run the E358 oracle arm on the 3 boards, 2 runs. Step 3: read.",
+ "check": "Held nets kept on plan (mm share >= .8) on >= 80% of held nets per board, AND wires opens on the 3 boards vs v57's 31 (pooled mean of 2 runs). Kept < 80% after the fix: hold can't be enforced, stop, learn bet leaves blocker layers. Kept >= 80% but wires opens >= 31: lever dead, stop. Kept and wires opens <= 25: learn the designer layer for blocker nets.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E358 and E145 used the same use_layer hand-off and never checked it held; E361 showed it does not. This finds the pass that breaks it and fixes it before testing the lever again.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-04T16:59:34",
+   "cycle": "20261104-165643-c1",
+   "by": "builder",
+   "note": "offline: find which FR pass drops use_layer hold"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-04T16:57:59",
+ "by": "lead",
+ "cycle": "20261104-165643-c1",
+ "similar": [
+  {
+   "id": "E358",
+   "score": 0.44
+  },
+  {
+   "id": "E361",
+   "score": 0.4
+  },
+  {
+   "id": "E215",
+   "score": 0.32
+  }
+ ],
+ "tasks": [],
+ "target": "wires on P8000, PSLab, karabas-nano: E358 held 6-11 blocker nets on the designer's layer via use_layer; only 1-2/11, 1-2/6, 5/7 kept >= .8 of length there; wires opens 39.5 vs 31 (v57)",
+ "history": [
+  {
+   "when": "2026-11-04T16:57:59",
+   "by": "lead",
+   "cycle": "20261104-165643-c1",
+   "what": "created"
+  }
+ ]
+}
