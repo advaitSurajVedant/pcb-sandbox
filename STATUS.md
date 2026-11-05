@@ -1,10 +1,10 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet (keep bus wires together): the router that hands its planned bus wires to Freerouting as movable copper kept far more of the designer's side-by-side bus length in its first scored run (about 29,500 mm against at most 22,500 for the champion, fewer vias, same 46 of 56 clean boards). The Referee is still running it twice more to confirm (about 8.5 hours in). No answer needed.
-- Main bet, plan choice: the builder rebuilt the bus plans from the starting board only (no designer copying). On a 3-board test, keeping the best of 4 plans raised the side-by-side length a lot on one board (Teensy, +62%) and changed nothing on the other two. On one board (headstage) the simple layer rule lays almost none of the bus wires (21 mm against 307 with the designer's layers). The 34-board run starts now and decides whether keeping the best of 8 plans helps; it also shows how much the simple layer rule costs against the designer's layers. No answer needed.
-- Your training directive (learning bet): full routes of three plans per board. On Aleste the plan with the most side by side left 54 connections open against 69 for the other two (one run each, inside the normal run-to-run spread). These plans also used the designer's layers, so the result only shows what a well-chosen plan could gain. On karabas all three came out identical to the last digit, which points to a bug (the plan probably never reached the route); the builder checks that next. No answer needed.
-- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $5 of $140.
+- Main bet (keep bus wires together): the router that hands its planned bus wires to Freerouting as movable copper kept far more of the designer's side-by-side bus length in its first scored run (about 29,500 mm against at most 22,500 for the champion, fewer vias, same 46 of 56 clean boards). The Referee is still running it twice more to confirm (about 9.5 hours in). No answer needed.
+- Main bet, plan choice: the 34-board run started at 04:02. It lays each board's bus plan 8 ways, using only the starting board (no designer copying), and keeps the plan with the most wires side by side. It passes if that beats the single default plan by 2 points of side-by-side share without costing too much time; it also shows how much the simple layer rule loses against the designer's layers. No answer needed.
+- Your training directive (learning bet): on Aleste the plan with the most side by side left 54 connections open against 69 for the other two (one run each, inside the normal spread; these plans used the designer's layers, so this is only what a well-chosen plan could gain). On karabas all three came out identical, likely a bug; the builder finds why now. No answer needed.
+- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $6 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -37,8 +37,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261105-040015-c1, 11-05 04:00)
-- Builder now: pcb-9xyy8 (P0, E369): launch the 34-board lay, V0 vs best-of-8, plain arm, as is (logbone crash = missing row). Read step after the job: gate share >= V0 + .02, time gates; per board plain V0 vs designer-informed V0.
-- While the job runs: pcb-gx8rx (P1, E365, no job): karabas identical routes; E365 result says its plans were designer-informed.
+## Next (PLAN c20261105-040447-c1, 11-05 04:05)
+- Builder now: pcb-gx8rx (P1, E365, no job): why karabas plan variants routed identically (file:line), then E365's 5-line result (designer-informed headroom).
+- Then: E369 read bead (P1, deferred to 05:30 local; job e369-plain-20261105-040215): gates share >= V0 + .02, per-board time, Aleste <= 1500 s; pass = register version on v61 + referee bead; fail = name the gate.
 - Referee: pcb-ghqv3 (P0, E363): job e14-v61-r23 running, then verdict vs v57.
-- E369 at 7-8 of 10 steps: launch, read, register. No extension past 10 without a pass.
+- E369 at 8 of 10 steps, E365 at 3 of 5. No extension past 10 for E369 without a pass.
