@@ -1,9 +1,9 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet (keep bus wires together): the router that hands its planned bus wires to Freerouting as movable copper kept far more of the designer's side-by-side bus length in its first scored run (about 29,500 mm against at most 22,500 for the champion, fewer vias, same 46 of 56 clean boards). The Referee is running it twice more to confirm (still running). No answer needed.
-- Main bet, the buses the plan skipped: the trial run of the router that uses the fixed bus plans (largest board Aleste, and karabas-nano) is running. If it keeps at least 1,500 mm more bus length side by side than its parent, at no more than 1.25x the time, the Referee scores it. No answer needed.
-- Your training directive (learning bet): the model trained on 220 training boards still did not beat the plain rule enough (+.046 against a bar of +.10) and picked plans that kept only 22% of the possible gain, so I stopped it. Even a perfect pick among our own plan variants gains little; the designers keep about 5 times more bus length side by side. The next learning step learns from the designers' training boards which wire pairs they run side by side (what to bundle), tested on 27 unseen boards against the plain "neighbouring pins" rule. No answer needed.
+- Main bet (keep bus wires together): the two extra scored runs of the router that hands its planned bus wires to Freerouting as movable copper have finished; the Referee publishes whether it beats the champion this cycle. No answer needed.
+- Main bet, the buses the plan skipped: the trial on the largest board (Aleste) is nearly done, at about the same time as its parent (about 2.7 hours); karabas-nano runs next. If it keeps at least 1,500 mm more bus length side by side than its parent, the Referee scores it. No answer needed.
+- Your training directive (learning bet): the table of wire pairs the designers run side by side is built (178 training boards, 2,647 pairs; 26 unseen boards, 3,761 pairs). The plain "neighbouring pins" rule finds 64% of the designers' side-by-side length on the unseen boards. Next: train a small model on the training pairs; it must find at least 10% more than the rule with the same number of pairs. No answer needed.
 - Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $18 of $140.
 
 ## Results (referee)
@@ -37,7 +37,7 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261105-064033-c1, 11-05 06:45)
-- Builder now: pcb-frelc (P0, E376 step 1): designer pair table on >= 150 training boards + 27 dev boards. Last step idled re-polling pcb-85s1e; that bead is now blocked while job e375v62-20261105-063223 runs.
-- Next PLAN after that job ends: reopen pcb-85s1e (E375): opens vs v61 (Aleste 45, karabas 13), bundle side-by-side vs v61 + 1500 mm, s/board <= 1.25x v61.
-- Referee: pcb-ghqv3 (P0, E363) job running, then verdict vs v57; then pcb-wit9d (score v62), only once the v62 gate is met.
+## Next (PLAN c20261105-090314-c1, 11-05 09:10)
+- Builder now: pcb-jtv9p (P0, E376 step 2): fit ridge + boosting on pairs_train.csv, compare with rule on pairs_dev.csv at equal pair count; model card.
+- Next PLAN after job e375v62-20261105-063223 ends: reopen pcb-85s1e (E375): opens vs v61 (Aleste 45, karabas 13), side-by-side vs v61 + 1500 mm, s/board <= 1.25x v61 (v61 Aleste wall 9895 s).
+- Referee: pcb-ghqv3 (E363) job e14-v61-r23 finished exit 0: publish the verdict vs v57; then pcb-wit9d only once the v62 gate is met.
