@@ -595,3 +595,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-04 03:02 | referee | ok | 5 | 8/762 (116.5k) | 1 | 0 | 79809b94 | The E327 scoring job (`e14-v57-r23-20261103-171908`) is still running, so I can't score a… |
 | | logbook | | | | | | aec0b819 | run history and failures updated |
 
+job-wait e362-oracle-20261104-173112 19
