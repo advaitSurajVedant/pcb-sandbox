@@ -17,6 +17,12 @@
    "cycle": "20261105-123026-c1",
    "by": "builder",
    "note": "write corridor oracle arm launcher + test, PSLab smoke"
+  },
+  {
+   "when": "2026-11-05T12:44:30",
+   "cycle": "20261105-124131-c1",
+   "by": "builder",
+   "note": "plan-only check, launch 4-board corridor job"
   }
  ],
  "status": "running",
