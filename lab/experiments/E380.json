@@ -1,0 +1,74 @@
+{
+ "id": "E380",
+ "title": "Movable bus trunks (v61) that never lose a board: fall back when Freerouting writes no session",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "v61's bus gain (Aleste ~21.3k vs ~14.5k mm side by side, vias -40%) failed its confirm only because one Aleste run lost the whole board when Freerouting exited without a session file; opens are run noise (E379). A fallback that always returns a routed board turns v61 into a passing version.",
+ "change": "router/fr_keepout: when Freerouting exits with no .ses, keep the board instead of exit 2 (rerun Freerouting on the same DSN for the remaining board budget, or the last saved pass if one exists); save Freerouting stderr and the JVM heap setting in the run log; register v63 = v61 + this fix with its map.",
+ "check": "Referee: 3 runs v63 vs v57 x3 on dev-v2 e14: no board lost (Aleste routed in all 3), clean boards >= 46, 0 shorts, Aleste median opens <= v57 median 43, bundle side-by-side mm on Aleste >= 19,000 (v57 ~14.5k).",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "missing-session exit 2 loses the whole board",
+ "steps": [
+  {
+   "when": "2026-11-05T09:22:17",
+   "cycle": "20261105-092014-c1",
+   "by": "builder",
+   "note": "add missing-session fallback to fr_keepout, test, register v63"
+  }
+ ],
+ "status": "scoring",
+ "versions": [
+  "fr-keepout-v63"
+ ],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-05T09:20:53",
+ "by": "lead",
+ "cycle": "20261105-092014-c1",
+ "similar": [
+  {
+   "id": "E363",
+   "score": 0.45
+  },
+  {
+   "id": "E373",
+   "score": 0.41
+  },
+  {
+   "id": "E379",
+   "score": 0.38
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on Aleste: v61 lost Aleste in 1 of 3 runs (no session after FR pass 4, 7.0 GB peak); v61 opens 45/53 vs v57 55/36/43; v61 keeps ~21.3k mm side by side vs v57 ~14.5k",
+ "history": [
+  {
+   "when": "2026-11-05T09:20:53",
+   "by": "lead",
+   "cycle": "20261105-092014-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-11-05T09:23:27",
+   "by": "builder",
+   "cycle": "20261105-092014-c1",
+   "what": "version fr-keepout-v63 registered"
+  },
+  {
+   "when": "2026-11-05T09:23:32",
+   "by": "builder",
+   "cycle": "20261105-092014-c1",
+   "what": "version fr-keepout-v63 registered"
+  },
+  {
+   "when": "2026-11-05T09:24:24",
+   "by": "builder",
+   "cycle": "20261105-092014-c1",
+   "what": "version fr-keepout-v63 registered"
+  }
+ ]
+}
