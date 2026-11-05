@@ -7,7 +7,7 @@
  "hypothesis": "Later legs of a bundle fail because earlier legs of the same bundle take their lanes. If each leg is laid while its unlaid siblings' lanes (at the bundle's pitch, on their side of the ribbon, in pin order) are kept free or costly, and legs are laid from the ribbon's outer edge inward, the own-bundle class falls and pooled side-by-side rises above .20.",
  "change": "lane_ribbon_lay (fine grid E359_GRID=fine, E359_LAYCAP=1200 as base): new env E360_RESERVE=1: before laying a leg, mark the straight lanes of the bundle's not-yet-laid legs (offset by pitch per pin-order slot, both ends) as blocked (or cost x10 if blocked fails), and order a bundle's legs from the ribbon's outer edge inward; unset = SW1T. Arms on the 34 lay boards: SW1T (rerun, same code) and RES.",
  "check": "34 lay boards, same reader (router/e359_read.py style, capped coverage) for both arms: own-bundle leg class (same_bundle_other_net_legs) mm at most half of SW1T's; pooled side-by-side RES >= .20 and >= SW1T + .02; lay <= 1200 s per board; 0 new KiCad clearance errors on Aleste, karabas-nano, Control_20Board, srambo_1. Pass = version for the Referee.",
- "budget": 4,
+ "budget": 6,
  "why_budget": "",
  "why_new": "E348 named this class (6146 mm) and E352's ribbon cut it but fell back to per-wire search on 83% of wires; this keeps the per-wire search (which now lays 83% of leg mm with the fine grid) and only reserves the siblings' lanes and orders legs, on the base without the clock cap (E359).",
  "bugfix": "",
@@ -67,6 +67,12 @@
    "by": "lead",
    "cycle": "20261104-155131-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-04T17:26:20",
+   "by": "lead",
+   "cycle": "20261104-172522-c1",
+   "what": "budget +2: Full read (33/34 boards): lane reservation cut own-bundle failed mm 5590->3516 (-37%) but a class that was ~0 jumped: a net's legs blocked by its own net 5->2709 mm (decelerator403 537->1770 other-class, poncho_fpga 5->388), pooled side-by-side .197->.158. Likely cause in the code: the r…"
   }
  ]
 }
