@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E371 tried to learn which groups get a trunk and failed on data; this finds the step that drops whole buses and fixes it by rule, measured by the E373 stage split",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-05T06:12:42",
+   "cycle": "20261105-061056-c1",
+   "by": "builder",
+   "note": "classify dropped Aleste/karabas buses, fix larger reason, regenerate plans to data/trunks-v62"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
