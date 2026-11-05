@@ -1,0 +1,47 @@
+{
+ "id": "E375",
+ "title": "Trunks for every bus the plan skips: find why Aleste's address/data buses get no trunk and plan them",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "v61 loses 5367 mm of the designer's side-by-side length because a net of the pair never gets a planned trunk (Aleste bundles #0, #8-#16, #39, #58). Finding the step that drops them (never grouped vs grouped but the lay laid nothing) and fixing it gives those buses trunks that v61's movable-trunk handoff keeps.",
+ "change": "Builder step 1: split no-trunk mm per bundle into not-grouped vs lay-laid-nothing (from the lay's group list and data/trunks), fix the larger part, regenerate the stored plans for Aleste and karabas-nano under a new committed plan dir. Step 2: version fr-keepout-v62 = v61 + new plans; one informational run on Aleste and karabas-nano. Step 3: Referee scores.",
+ "check": "On Aleste + karabas-nano, after-lay planned side-by-side length of the no-trunk bundles rises by >= 2500 mm (of 5367), final bundle side-by-side >= v61 + 1500 mm, opens no worse than v61's 45 + 13, time per board <= 1.25x v61.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E371 tried to learn which groups get a trunk and failed on data; this finds the step that drops whole buses and fixes it by rule, measured by the E373 stage split",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-05T06:07:43",
+ "by": "lead",
+ "cycle": "20261105-060652-c1",
+ "similar": [
+  {
+   "id": "E329",
+   "score": 0.47
+  },
+  {
+   "id": "E373",
+   "score": 0.46
+  },
+  {
+   "id": "E363",
+   "score": 0.45
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on Aleste, karabas-nano: 5367 mm of the designer's side-by-side length lost because a net of the pair has no planned trunk (Aleste 5335; bundles #0 A5-A10, #8/10/12/14/16 six nets each, #39, #58); v61 keeps 19247 of Aleste's 28017 mm; opens Aleste 45 (wires 22, via 27), karabas 13",
+ "history": [
+  {
+   "when": "2026-11-05T06:07:43",
+   "by": "lead",
+   "cycle": "20261105-060652-c1",
+   "what": "created"
+  }
+ ]
+}
