@@ -94,3 +94,4 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [v9 screen](v9_screen.md) — joint-search-v9 launched 10-31 20:37 (job e14-js9-r1-20261031-203754); NEXT poll, autopsy, verdict E300
 - [v57 E327 screen](v57_e327_screen.md) — pcb-4lqg1 CLOSED 11-04: E327 gain, v57 new control; NEXT pcb-s0xs7 (v60/v61 screen)
 - [v61 screen](v61_screen.md) — pcb-s0xs7 launched 11-04 09:51 (job e14-v61-r1-20261104-095103); NEXT poll, autopsy, verdict E329
+- [v61 confirm](v61_confirm.md) — pcb-ghqv3 launched 11-04 18:33 (job e14-v61-r23-20261104-183336); NEXT poll, autopsy, verdict E363
