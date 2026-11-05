@@ -7,7 +7,7 @@
  "hypothesis": "Plan choices interact across the whole board (E368: a per-bundle pick hurt later bundles), so choosing among complete board plans by their lay-alone side-by-side length keeps more of the designers' bus length than the one default plan, with no more open connections after Freerouting.",
  "change": "In the v61 core: before handing trunks to Freerouting, lay the default plan plus K-1 seeded plan variants (the same variant draw as E365's router/e365_launch.py: which bundles get trunks, order, layer per bundle), each with the lay alone, in parallel where the board's budget allows; keep the variant with the most kept side-by-side mm (default wins ties); then route as v61. Step 1 no job: local on Teensy v1, d20 r0.2, headstage with K=4. Step 2: lay alone on the 34 lay boards in one gpu-run job from router/ (after E365's job ends). Step 3: register a version on v61 for the Referee.",
  "check": "Step 1: best-of-4 keeps >= default +5% side-by-side mm on 2 of 3 small boards and is never below default (by construction; if below, a bug). Step 2: pooled lay-alone share >= default +.02 on the 34 boards, lay time per board <= 4x default and <= 15 min on Aleste. Final: Referee bundle score above v61 (.709) with clean boards not fewer than v61 (46 of 56).",
- "budget": 4,
+ "budget": 6,
  "why_budget": "",
  "why_new": "E365 only measures headroom offline on 4 boards; E368 picked per bundle inside one lay (choices interfered). This picks among complete board plans inside the router and routes the winner; E335/E336 searched one lever at a time on the older lay (coverage cap .25).",
  "bugfix": "",
@@ -29,6 +29,12 @@
    "cycle": "20261104-205038-c1",
    "by": "builder",
    "note": "Offline: own side-by-side pick score on 96 kept lays"
+  },
+  {
+   "when": "2026-11-04T20:59:25",
+   "cycle": "20261104-205647-c1",
+   "by": "builder",
+   "note": "write combined launcher"
   }
  ],
  "status": "running",
@@ -61,6 +67,12 @@
    "by": "lead",
    "cycle": "20261104-194448-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-04T20:58:37",
+   "by": "lead",
+   "cycle": "20261104-205647-c1",
+   "what": "budget +2: s3 offline gate passed (own side-by-side pick +31/+29/+17% on Aleste, karabas, sizif, never below default); step 4 = 34-board lay-alone time+share check in E365's job, steps 5-6 = read gate, register version on v61"
   }
  ]
 }
