@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E376 compared with the 3-wire rule and lost to a 2-wire rule it never saw; this one learns only the residual over the widened rule",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-05T09:28:18",
+   "cycle": "20261105-092645-c1",
+   "by": "builder",
+   "note": "fit pair model with rule2 feature, compare to rule2 baseline"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
@@ -42,6 +49,24 @@
    "by": "lead",
    "cycle": "20261105-091012-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-05T09:29:07",
+   "by": "builder",
+   "cycle": "20261105-092645-c1",
+   "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
   }
- ]
+ ],
+ "card": {
+  "task": "Predicts which wire pairs between two parts a designer routes side by side (how many mm), so we pick the pairs to bundle",
+  "inputs": "pin pitch, rows, name adjacency, rank at both ends, order, distance, and the 2-wire adjacent-pins rule flag",
+  "label": "designer side-by-side length in mm per pair (178 train boards)",
+  "data": "178 train boards (5-fold by board CV), 26 unseen dev boards",
+  "metric": "share of designer side-by-side mm covered at rule2's pair count per board",
+  "baseline_name": "2-wire adjacent-pins rule",
+  "why_failed": "Gain over rule is +2.6% overall (gate +10%), loses 11% on two-row boards (0.71 vs 0.80); wins 19% on mixed. Rule already captures most; residual is small and noisy; 26 dev boards only.",
+  "baseline": 0.767,
+  "train": 0.767,
+  "heldout": 0.787
+ }
 }
