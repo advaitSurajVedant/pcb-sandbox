@@ -21,8 +21,7 @@ def own_sbs(src, lay):
 
 def run(src, dst):
     K = int(os.environ["PCB_PLAN_BEST_OF"]); keep = os.environ.get("PCB_PLAN_KEEP") == "1"
-    res, secs = [], []
-    for k in range(K):
+    def lay(k):
         env = dict(os.environ, PCB_PLAN_BEST_OF="")
         env.pop("E365_VAR", None)
         if k:
@@ -31,10 +30,16 @@ def run(src, dst):
         try:
             p = subprocess.run([sys.executable, "-m", "router.fr_keepout.lane_ribbon_lay", src, out], env=env,
                                capture_output=True, text=True, check=True)
-            res.append(json.loads(p.stdout.strip().splitlines()[-1]))
+            r = json.loads(p.stdout.strip().splitlines()[-1])
         except Exception:
-            res.append(None)
-        secs.append(round(time.time() - t0, 1))
+            r = None
+        return r, round(time.time() - t0, 1)
+    # E369 s5: variants are independent subprocesses; lay them at once (workers = min(K, cores//2)); results equal the serial ones
+    nw = max(1, min(K, (os.cpu_count() or 2) // 2)) if os.environ.get("PCB_PLAN_PAR", "1") == "1" else 1
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(nw) as ex:
+        out_ = list(ex.map(lay, range(K)))
+    res = [o[0] for o in out_]; secs = [o[1] for o in out_]
     best, bi = -1.0, None
     sbs = os.environ.get("PCB_PLAN_PICK") == "sbs"   # E369 s3: pick by own side-by-side mm (default: laid mm)
     scores = [None] * K

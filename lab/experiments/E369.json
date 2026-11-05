@@ -35,6 +35,12 @@
    "cycle": "20261104-205647-c1",
    "by": "builder",
    "note": "write combined launcher"
+  },
+  {
+   "when": "2026-11-05T03:08:36",
+   "cycle": "20261105-030532-c1",
+   "by": "builder",
+   "note": "Parallelize variant lays in a process pool; add wall-time and best-of-4 to gate reader"
   }
  ],
  "status": "running",
