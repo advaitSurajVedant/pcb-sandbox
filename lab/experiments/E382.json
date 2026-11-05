@@ -19,11 +19,11 @@
    "note": "tally bundle vias by source and row"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Measured, not fixed: the v61 trunk plan is the part that lacks via rows. 100% of our bundle vias are added by Freerouting one by one: the stored trunk plans hold 0 vias (only Aleste and karabas have a plan; P8000, PSLab, 120-channel none). karabas ours 243 vias, 69 in rows vs designer 198, 126 in rows (12 of 21 bundles have a designer row where ours scatter); P8000 ours 56, 8 in rows vs 16, 8. Ne…",
  "created": "2026-11-05T12:42:46",
  "by": "lead",
  "cycle": "20261105-124131-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261105-124131-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-05T15:51:29",
+   "by": "lead",
+   "cycle": "20261105-155020-c1",
+   "what": "stopped: Measured, not fixed: the v61 trunk plan is the part that lacks via rows. 100% of our bundle vias are added by Freerouting one by one: the stored trunk plans hold 0 vias (only Aleste and karabas have a plan; P8000, PSLab, 120-channel none). karabas ours 243 vias, 69 in rows vs designer 198,…"
   }
- ]
+ ],
+ "ended": "2026-11-05T15:51:29"
 }

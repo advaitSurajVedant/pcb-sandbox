@@ -1,0 +1,54 @@
+{
+ "id": "E383",
+ "title": "Bus trunks that change layer as a group through a via row (plan the row, hand it to Freerouting movable)",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "v61's trunk plan keeps each bus on one layer and holds zero vias, so every bus via is added by Freerouting one wire at a time and scatters (karabas 69 of 243 in rows vs designer 126 of 198). If the trunk planner lets a bus change layer as a group where its one-layer corridor is blocked, placing a row of vias across the ribbon and handing them with the trunk as movable copper, more bus vias sit in rows, fewer single-wire vias are needed and side-by-side length holds or grows.",
+ "change": "In v63's trunk planner (v61 + fallback): when a bus's corridor on its layer is blocked, allow a group layer change: one via per wire in a row perpendicular to the ribbon at the bus pitch (or staggered when the pitch is too tight), trunk continues on the other layer; vias written into the stored plan and passed to Freerouting as movable copper like the trunks. Arm env flag, off by default. Step 1: code + unit test + plan-only count (buses with a planned row, vias per row) on karabas, P8000, Aleste. Step 2: 3-board job at full budget vs v61/v63 rows. Step 3: version for the Referee if it passes.",
+ "check": "On karabas-nano, P8000 and Aleste (full budget, one run): bundle vias in rows (autopsy bundles) rise by >=50% over v61 c3 (karabas 69, P8000 8; Aleste vs v63 median), side-by-side mm not lower than v61 by more than 5% on any board, open connections summed not higher than v61's median. Then a Referee screen.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E315 laid via rows in our own lane lay, which failed in Freerouting; E103/E121 put vias beside pads. This puts the row inside v61's movable trunks, the first lay that gains in Freerouting, and only where the one-layer corridor is blocked.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-05T15:53:39",
+   "cycle": "20261105-155020-c1",
+   "by": "builder",
+   "note": "Group via-row in trunk planner (arm PCB_E383), unit test, plan-only count, launcher"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-05T15:51:40",
+ "by": "lead",
+ "cycle": "20261105-155020-c1",
+ "similar": [
+  {
+   "id": "E375",
+   "score": 0.55
+  },
+  {
+   "id": "E363",
+   "score": 0.49
+  },
+  {
+   "id": "E381",
+   "score": 0.49
+  }
+ ],
+ "tasks": [],
+ "target": "via on karabas-nano, P8000, Aleste: bundle vias in rows ours 171 of 1246 vs designers' 394 of 1453 (dev-v2); karabas 69/243 vs 126/198, P8000 8/56 vs 8/16; 100% of our bundle vias are Freerouting-added (E382); Aleste via-cause opens 100 at v40",
+ "history": [
+  {
+   "when": "2026-11-05T15:51:40",
+   "by": "lead",
+   "cycle": "20261105-155020-c1",
+   "what": "created"
+  }
+ ]
+}
