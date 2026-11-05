@@ -11,9 +11,18 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "missing-session exit 2 loses the whole board",
- "steps": [],
- "status": "planned",
- "versions": [],
+ "steps": [
+  {
+   "when": "2026-11-05T09:22:17",
+   "cycle": "20261105-092014-c1",
+   "by": "builder",
+   "note": "add missing-session fallback to fr_keepout, test, register v63"
+  }
+ ],
+ "status": "scoring",
+ "versions": [
+  "fr-keepout-v63"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -42,6 +51,24 @@
    "by": "lead",
    "cycle": "20261105-092014-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-05T09:23:27",
+   "by": "builder",
+   "cycle": "20261105-092014-c1",
+   "what": "version fr-keepout-v63 registered"
+  },
+  {
+   "when": "2026-11-05T09:23:32",
+   "by": "builder",
+   "cycle": "20261105-092014-c1",
+   "what": "version fr-keepout-v63 registered"
+  },
+  {
+   "when": "2026-11-05T09:24:24",
+   "by": "builder",
+   "cycle": "20261105-092014-c1",
+   "what": "version fr-keepout-v63 registered"
   }
  ]
 }
