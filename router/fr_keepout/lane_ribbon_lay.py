@@ -664,7 +664,10 @@ def main():
     new = []
     ORA = _E.get("E337_ORACLE", "")   # E337: "" = default | O = designer corridor + layers + via cut | L = designer layers + via cut only
     DT = {}
-    if ORA or _E.get("E338_REPLAY", "") or E340_ARM:
+    if _E.get("E369_INPUT", "") == "1":   # E369: input board only, no designer copper
+        if ORA or _E.get("E338_REPLAY", "") or _E.get("E337_DES", ""):
+            raise RuntimeError("E369_INPUT with a designer-board setting")
+    elif ORA or _E.get("E338_REPLAY", "") or E340_ARM:
         db_ = pcbnew.LoadBoard(_E["E337_DES"])
         for t_ in db_.GetTracks():
             nm_ = t_.GetNetname()

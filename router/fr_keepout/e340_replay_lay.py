@@ -136,6 +136,13 @@ def _plain(C, uw, p, q, P, Q, pieces, arm):
     return [(pts[:i + 1], L0), (pts[i:], L1)], [v]
 
 
+def _dpath(C, uw, p, q, P, Q, segs, vias):
+    """designer path, or (E369_INPUT=1) the input-only plain path: straight P-Q on the start pad's layer, one via row beside Q if the ends differ."""
+    if _os.environ.get("E369_INPUT") == "1":
+        return _plain(C, uw, p, q, P, Q, [], "S")
+    return designer_path(segs, vias, P, Q) if segs else None
+
+
 _LEGS = []
 LEGK = [0]
 
@@ -160,7 +167,7 @@ def lay_group(C, DT, arm):
             Q_ = (C.tomm(q_.GetPosition().x), C.tomm(q_.GetPosition().y))
             ent_ = DT.get(p_.GetNetname(), {})
             sg_ = [x_ for x_ in ent_.get("seg", []) if x_[4] in (C.F_Cu, C.B_Cu)]
-            dp_ = designer_path(sg_, ent_.get("via", []), P_, Q_) if sg_ else None
+            dp_ = _dpath(C, uw, p_, q_, P_, Q_, sg_, ent_.get("via", []))
             ls_ = {L_ for _, L_ in dp_[0]} if dp_ else {C.F_Cu, C.B_Cu}
             cells_ = _e360.lane_cells(P_, Q_, G, C.ridx)
             LANES[j_] = {L_: cells_ for L_ in ls_}
@@ -376,7 +383,7 @@ def lay_group(C, DT, arm):
             segs = [s_ for s_ in ent.get("seg", []) if s_[4] in (C.F_Cu, C.B_Cu)]
             P = (C.tomm(p.GetPosition().x), C.tomm(p.GetPosition().y))
             Q = (C.tomm(q.GetPosition().x), C.tomm(q.GetPosition().y))
-            dp = designer_path(segs, ent.get("via", []), P, Q) if segs else None
+            dp = _dpath(C, uw, p, q, P, Q, segs, ent.get("via", []))
             if dp is None or len(dp[0]) != 1:
                 continue
             pts, L = dp[0][0]
@@ -421,7 +428,7 @@ def lay_group(C, DT, arm):
             segs = [s_ for s_ in ent.get("seg", []) if s_[4] in (C.F_Cu, C.B_Cu)]
             P = (C.tomm(p.GetPosition().x), C.tomm(p.GetPosition().y))
             Q = (C.tomm(q.GetPosition().x), C.tomm(q.GetPosition().y))
-            dp = designer_path(segs, ent.get("via", []), P, Q) if segs else None
+            dp = _dpath(C, uw, p, q, P, Q, segs, ent.get("via", []))
             if dp is None or len(dp[0]) != 2 or len(dp[1]) != 1:
                 continue
             (pa, La), (pb, Lb) = dp[0]
@@ -496,7 +503,7 @@ def lay_group(C, DT, arm):
         segs = [s for s in ent.get("seg", []) if s[4] in (C.F_Cu, C.B_Cu)]
         P = (C.tomm(p.GetPosition().x), C.tomm(p.GetPosition().y))
         Q = (C.tomm(q.GetPosition().x), C.tomm(q.GetPosition().y))
-        dp = designer_path(segs, ent.get("via", []), P, Q) if segs else None
+        dp = _dpath(C, uw, p, q, P, Q, segs, ent.get("via", []))
         if dp is None:
             fail("nodesign"); continue
         pieces, vs = dp

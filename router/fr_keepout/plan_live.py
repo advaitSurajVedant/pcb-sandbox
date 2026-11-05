@@ -8,14 +8,23 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
+FORBIDDEN = ("E337_DES", "E337_ORACLE", "E338_REPLAY", "PCB_E369_DES")
+
+
 def arm_env():
     sys.path.insert(0, str(ROOT))
     from router import e360_lay  # noqa: F401  (defines the arms)
     from router import e338_lay_search as m
-    return dict(m.ARMS["RESF"])
+    a = dict(m.ARMS["RESF"])
+    for _v in FORBIDDEN:
+        a.pop(_v, None)
+    return a
 
 
 def make(inp, work, budget_s):
+    for _v in FORBIDDEN:
+        if os.environ.get(_v):
+            raise RuntimeError(f"{_v} is set: the route path may not read a designer board")
     K = int(os.environ["PCB_E369_K"]); work = Path(work); work.mkdir(parents=True, exist_ok=True)
     src = work / "input.kicad_pcb"; shutil.copy(inp, src)
     for e in ("kicad_pro", "kicad_dru"):
@@ -23,8 +32,7 @@ def make(inp, work, budget_s):
         if s.exists():
             shutil.copy(s, work / ("input." + e))
     env = dict(os.environ, E318_SHORT="1", PCB_PLAN_BEST_OF=str(K), PCB_PLAN_PICK="sbs", PCB_PLAN_KEEP="1", **arm_env())
-    if os.environ.get("PCB_E369_DES"):   # TEST ONLY: the arm's lay (E340_ARM=S) reads the designer's layers/via spots; no such file exists for a real board
-        env["E337_DES"] = os.environ["PCB_E369_DES"]
+    env["E369_INPUT"] = "1"   # lay reads the input board only: straight pin-to-pin legs, plain layer rule (E349 idea)
     env["E359_LAYCAP"] = str(int(float(os.environ.get("PCB_E369_LAY_SHARE", "0.35")) * budget_s))
     lay = work / "lay.kicad_pcb"
     with open(work / "lay.json", "w") as fo:
