@@ -1,0 +1,47 @@
+{
+ "id": "E369",
+ "title": "Best of several whole-board bus plans: lay K plan variants per board, keep the one with most side-by-side length, route it with v61",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Plan choices interact across the whole board (E368: a per-bundle pick hurt later bundles), so choosing among complete board plans by their lay-alone side-by-side length keeps more of the designers' bus length than the one default plan, with no more open connections after Freerouting.",
+ "change": "In the v61 core: before handing trunks to Freerouting, lay the default plan plus K-1 seeded plan variants (the same variant draw as E365's router/e365_launch.py: which bundles get trunks, order, layer per bundle), each with the lay alone, in parallel where the board's budget allows; keep the variant with the most kept side-by-side mm (default wins ties); then route as v61. Step 1 no job: local on Teensy v1, d20 r0.2, headstage with K=4. Step 2: lay alone on the 34 lay boards in one gpu-run job from router/ (after E365's job ends). Step 3: register a version on v61 for the Referee.",
+ "check": "Step 1: best-of-4 keeps >= default +5% side-by-side mm on 2 of 3 small boards and is never below default (by construction; if below, a bug). Step 2: pooled lay-alone share >= default +.02 on the 34 boards, lay time per board <= 4x default and <= 15 min on Aleste. Final: Referee bundle score above v61 (.709) with clean boards not fewer than v61 (46 of 56).",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E365 only measures headroom offline on 4 boards; E368 picked per bundle inside one lay (choices interfered). This picks among complete board plans inside the router and routes the winner; E335/E336 searched one lever at a time on the older lay (coverage cap .25).",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-04T19:46:18",
+ "by": "lead",
+ "cycle": "20261104-194448-c1",
+ "similar": [
+  {
+   "id": "E365",
+   "score": 0.6
+  },
+  {
+   "id": "E335",
+   "score": 0.4
+  },
+  {
+   "id": "E363",
+   "score": 0.4
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on Aleste, karabas-nano, P8000, PSLab: v61 leaves 45/13/14/9 open (wires 10/11/13/8, via 29/2/0/1); bundle score .709 (25400 of 35808 mm); on Aleste the default lay keeps 5810 mm side by side, the best of 8 drawn plan variants 7625 (+31%)",
+ "history": [
+  {
+   "when": "2026-11-04T19:46:18",
+   "by": "lead",
+   "cycle": "20261104-194448-c1",
+   "what": "created"
+  }
+ ]
+}
