@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E334 and E366 measured the lay alone before v61's movable trunks; E365/E369 searched plan choices. None split v61's final bundle loss by stage (plan, lay, Freerouting) on the scored run.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-05T06:02:52",
+   "cycle": "20261105-060121-c1",
+   "by": "builder",
+   "note": "Measure v61 bundle loss by stage on 4 boards"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
