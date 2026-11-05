@@ -592,6 +592,15 @@ def main():
     if _E.get("E335_SEED", "") != "":   # E335: shuffled group order
         import random as _r
         order = list(order); _r.Random(int(_E["E335_SEED"])).shuffle(order)
+    V365 = _E.get("E365_VAR", "")   # E365: seed -> random group subset (50-100% get trunks), order, layer-first per group
+    DROP365, FLIPS365 = set(), set()
+    if V365 != "":
+        import random as _r5
+        _rg = _r5.Random(int(V365)); _fr = _rg.uniform(0.5, 1.0)
+        order = list(order); _rg.shuffle(order)
+        _nk = max(1, round(_fr * len(order)))
+        DROP365 = {id(x) for x in order[_nk:]}
+        FLIPS365 = {id(x) for x in order if _rg.random() < 0.5}
     lanes_out, groups_out = [], []
     accepted = {}
 
@@ -711,7 +720,10 @@ def main():
         _on = _only == "" or int(_only) == _gi
         EXT = _E.get("E336_EXT", "trunk") if _on else "trunk"      # E336: trunk | block | pins
         SPLIT = (_E.get("E336_SPLIT", "") == "1") if _on else False   # E336: whole-bundle layer change at the block
+        if id(g) in DROP365:
+            groups_out.append(dict(laid=False, why="skip")); continue
         LAYS = (pcbnew.B_Cu, pcbnew.F_Cu) if (FLIP_G is not None and g is FLIP_G) else (pcbnew.F_Cu, pcbnew.B_Cu)
+        if id(g) in FLIPS365: LAYS = (pcbnew.B_Cu, pcbnew.F_Cu)
         print('group start %.1f s' % (time.time() - T0), file=sys.stderr, flush=True)
         bs = [bundles[i] for i in g]
         wires = []   # (near_end, far_end)
