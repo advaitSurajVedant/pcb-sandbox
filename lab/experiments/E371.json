@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E370 picked a whole variant from board counts (random seeds, unlearnable); this learns per group from the choices inside the variants. E226 was stopped before a lay existed; E335 searched layer and order per bundle under a lay that failed at its mechanics, not the subset of groups.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-05T05:42:50",
+   "cycle": "20261105-053958-c1",
+   "by": "builder",
+   "note": "build per-group table from 8 plan variants, test per-group model vs plain rule"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
@@ -42,6 +49,24 @@
    "by": "lead",
    "cycle": "20261105-053958-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-05T05:45:30",
+   "by": "builder",
+   "cycle": "20261105-053958-c1",
+   "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
   }
- ]
+ ],
+ "card": {
+  "task": "predict how many mm of a bus group's wires end up side by side in a lay, given whether the group gets a planned trunk, its order and size",
+  "inputs": "per group: wires, width, run length, parts, end distance, crossings with other groups (all, trunked, earlier), share of groups trunked, order rank, trunk yes/no",
+  "label": "the group's own kept side-by-side mm in each of the 8 plan variants of the E369 plain lay",
+  "data": "27 boards x 8 variants, 2280 group rows; leave-one-board-out; E369 job still running so 7 lay boards absent",
+  "metric": "pooled Spearman, held-out",
+  "baseline_name": "plain rule: every group trunked, size = (wires-1) x end distance",
+  "why_failed": "trunk yes/no explains most of the label and the rule already encodes size; the other choices (order, layer) are random seeds with few rows per group; only 27 boards",
+  "baseline": 0.323,
+  "train": 0.0,
+  "heldout": 0.228
+ }
 }
