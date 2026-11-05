@@ -29,6 +29,12 @@
    "cycle": "20261104-170629-c1",
    "by": "builder",
    "note": "partial read of 11 paired lay rows while job runs"
+  },
+  {
+   "when": "2026-11-04T17:24:06",
+   "cycle": "20261104-172206-c1",
+   "by": "builder",
+   "note": "full 34-board read: RES fails gate (own-bundle 63% of SW1T, sbs .158 vs .197)"
   }
  ],
  "status": "running",
