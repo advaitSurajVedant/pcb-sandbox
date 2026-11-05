@@ -1,0 +1,47 @@
+{
+ "id": "E381",
+ "title": "Designer corridors for the movable bus trunks: oracle first, then a learned corridor map",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "v61 hands its bus trunks to Freerouting as movable copper and gains side-by-side length; its trunk path comes from our own coarse search. If the trunks followed the designer's own corridor, they would keep more length and block fewer single wires. If that oracle gains, a corridor map learned from ~800 designer boards (not 10 as in E063) can stand in for it.",
+ "change": "Step 1 (oracle, offline): v61's trunk planner takes each bus's corridor from the designer's copper on 4 dev boards (Aleste, karabas-nano, PSLab, P8000) instead of its own search; lay + Freerouting as v61 does; compare with v61's own plan rows. Step 2 only if step 1 passes: train a corridor map (per coarse cell and layer, from pads and netlist) on training boards, check on held-out boards against the plain shortest corridor, then plug into the planner.",
+ "check": "Step 1 go: designer-corridor arm keeps >=10% more side-by-side mm than v61's own plan on 2 of 4 boards, with no more open connections (sum over the 4). Step 2: learned map beats the plain corridor by >=.10 corridor overlap on held-out boards, then a Referee run.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E063 trained on 10 boards and fed an old per-wire search; E337 oracled the designer plan through the old ribbon lay. This oracles corridors through v61's movable trunks (the first lay that gains in Freerouting), then learns from ~800 boards.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-05T12:32:13",
+ "by": "lead",
+ "cycle": "20261105-123026-c1",
+ "similar": [
+  {
+   "id": "E220",
+   "score": 0.51
+  },
+  {
+   "id": "E373",
+   "score": 0.39
+  },
+  {
+   "id": "E375",
+   "score": 0.39
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on Aleste, karabas-nano, PSLab, P8000: v61 c3 left wires 36 + via 18 of 76 opens; designers keep 8748 mm side by side on these bundles, we 4135 (score .473)",
+ "history": [
+  {
+   "when": "2026-11-05T12:32:13",
+   "by": "lead",
+   "cycle": "20261105-123026-c1",
+   "what": "created"
+  }
+ ]
+}
