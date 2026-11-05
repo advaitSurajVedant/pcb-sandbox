@@ -1,0 +1,47 @@
+{
+ "id": "E382",
+ "title": "Why our bus vias don't sit in rows: does the v61 plan place any, or does Freerouting add them one by one?",
+ "directive": "D014",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Our bundle vias are mostly Freerouting's per-wire choices, not planned group layer changes: v61 trunks carry no via rows, so a bundle that must change layer splits into single vias scattered along it.",
+ "change": "No router change. On v61 run c3 rows (and v63 rows when the Referee job ends), tally each bundle's vias by source (in the stored trunk plan vs added by Freerouting), whether they sit in a row (autopsy's row test), and for the designer's bundles where their via rows sit relative to ours (same bundle, same spot or not).",
+ "check": "A table per board (karabas-nano, P8000, 120-channel, PSLab, Aleste where rows exist): bundle vias ours/designer, in rows ours/designer, planned vs Freerouting-added, and the bundles where the designer has a via row and we have scattered vias or none. Decides: if >70% of our bundle vias are Freerouting-added, the next core step plans group layer changes (a via row per bundle crossing) in the trunk plan.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-05T12:42:46",
+ "by": "lead",
+ "cycle": "20261105-124131-c1",
+ "similar": [
+  {
+   "id": "E373",
+   "score": 0.43
+  },
+  {
+   "id": "E374",
+   "score": 0.39
+  },
+  {
+   "id": "E379",
+   "score": 0.38
+  }
+ ],
+ "tasks": [],
+ "target": "via on karabas-nano, P8000, 120-channel, PSLab: bundle vias in rows ours 124 of 500 vs the designers' 302 of 522 (v61 c3); bundle score .473",
+ "history": [
+  {
+   "when": "2026-11-05T12:42:46",
+   "by": "lead",
+   "cycle": "20261105-124131-c1",
+   "what": "created"
+  }
+ ]
+}

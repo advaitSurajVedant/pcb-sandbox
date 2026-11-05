@@ -1,9 +1,9 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet (keep bus wires together): the router that hands its planned bus wires to Freerouting as movable copper keeps far more bus length side by side on the largest board (about 21,300 mm vs 14,500 mm, 40% fewer layer changes). The Referee ruled it broken for two reasons; the builder's check found both are smaller than they looked. The crash: Freerouting (the outside router we call) once finished without writing its result file, and our code then threw the whole board away. The extra open connections: 49 vs 45 on average, inside the old router's own run-to-run spread (36 to 55). The builder fixed it: when that file is missing the router now retries once and otherwise keeps the board. The Referee is now scoring this fixed router 3 times against the champion. No answer needed.
-- Your training directive (learning bet): learning which wires to bundle is done; the model matched a plain rule (79% vs 77% of the designers' side-by-side length on unseen boards), so it stops there. The loss is now in where the bus wires run. Next: give the bus router the designers' own paths on 4 boards; only if that keeps 10% more side-by-side length on 2 of them do we train a path map on about 800 designer boards. No answer needed.
-- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $24 of $140.
+- Main bet (keep bus wires together): the fixed router (it keeps a board when Freerouting, the outside router we call, finishes without writing its result) is still being scored 3 times against the champion; results due later today. Meanwhile a small measuring step asks why our bus layer changes are scattered: on the boards that finished, only 124 of our 500 bus vias sit in neat rows, against 302 of the designers' 522. If Freerouting adds most of them one by one, the next step plans a row of vias for each bus that must change layer. No answer needed.
+- Your training directive (learning bet): learning which wires to bundle matched a plain rule, so it stopped. The builder has written the step that gives our bus router the designers' own bus paths; a short test on one board ran. Next it runs on 4 boards; only if that keeps 10% more side-by-side length on 2 of them do we train a path map on about 800 designer boards. No answer needed.
+- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $25 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -36,8 +36,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261105-123026-c1, 11-05 12:30)
-- Builder: pcb-qszee (E381 step 1a: designer-corridor oracle arm for v61 trunks, PSLab smoke), then pcb-khgdz (4-board job, go bar 10% more side-by-side mm on 2 of 4, opens not up).
-- Referee: pcb-n1jhh polls job e14-v63-r123 (3 runs; 3 rows of run 1 at 12:30), then verdict E380 vs v57 x3.
-- After E380's verdict: GAIN → v63 champion, next core step from E373's split (buses with no trunk 5367 mm, laid short 3988 mm); else stop with the failing part named.
-- Slots: E380 (core), E381 (learn); one free. E377 stopped (no headroom).
+## Next (PLAN c20261105-124131-c1, 11-05 12:41)
+- Builder: pcb-khgdz (E381: plan-only check on Aleste, karabas, P8000, then 4-board corridor job, set blocked), then pcb-i2pj6 (E382 diagnose: bus vias by source and row, no job).
+- Referee: pcb-n1jhh polls job e14-v63-r123 (still running at 12:41), then verdict E380 vs v57 x3.
+- After E380: GAIN → v63 champion; next core step from E382 (via rows) and E373's split. Else stop with the part named.
+- Slots: E380 (core), E381 (learn); E382 diagnose (no slot).
