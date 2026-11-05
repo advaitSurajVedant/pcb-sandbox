@@ -890,7 +890,12 @@ def main():
                      deadline=T0 + _CAP + 30)
             if E340_ARM:
                 from router.fr_keepout import e340_replay_lay as _e340
-                res = _e340.lay_group(CW, DT, E340_ARM)
+                if __import__("os").environ.get("E368_PICK") == "1":
+                    from router.fr_keepout import e368_pick as _e368
+                    res = _e368.lay_group_pick(CW, DT, E340_ARM)
+                    rec["e368"] = res.get("e368")
+                else:
+                    res = _e340.lay_group(CW, DT, E340_ARM)
             else:
                 res = _wl.lay_group(CW)
             rec["net_fail"] = res.get("net_fail")   # E346
