@@ -592,3 +592,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-04 15:14 | referee | ok | 3 | 6/376 (80.5k) | 0 | 0 | c78bad45 | The v61 screen run (pcb-s0xs7) is still going, so I haven't scored anything. Its job, e14… |
 | | logbook | | | | | | 85849e71 | run history and failures updated |
 
+job-wait e14-v63-r123-20261105-092603 180
