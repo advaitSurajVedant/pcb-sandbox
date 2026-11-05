@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Write+launch split: create the launch bead in the same PLAN (E365/E369 idled a cycle 11-04)](plan_split_write_launch_create_launch_bead_too.md) — 11-05
 - [Best-of-K pick by laid mm failed (E369 s1 -7% headstage); E365 rows had rho .33-.82 → check proxy on existing rows at PLAN](plan_best_of_k_proxy_check_on_rows_first.md) — 11-04
 - [Gate copied from another exp's measure (E368 .225 vs builder plain .167; pick +.026 met intent) → gate as plain + X, same script](plan_gate_on_other_measure_rebase.md) — 11-04
 - [Fewer failed legs but less side by side (E364 4277->2922 mm, sbs .205->.174) → gate lay changes on per-pair adjacency (E366)](plan_fewer_fails_less_adjacent.md) — 11-04
