@@ -10,3 +10,4 @@ NEXT: poll `tools/gpu-run --status`, check only Aleste + karabas-nano name a pla
 11-04 16:46: running, 46/56 boards done; poll again.
 11-04 17:00: running, 46/56 still; poll again.
 11-04 17:05: running, 48/56 boards done; poll again.
+11-04 17:13: still running; poll again.
