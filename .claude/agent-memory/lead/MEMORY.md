@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Builder launcher in scripts/ re-ran base arm (E364 s2) → launch only new arm from committed router/, base = parent rows](plan_reuse_base_arm_rows_for_launch.md) — 11-04
 - [Blocker-layer hold dead (E362 kept 27/48, wires 35 vs 31; order/rip-up/short dead too) → learn bet to plan-choice headroom E365](plan_blocker_layer_dead_move_to_plan_headroom.md) — 11-04
 - [Reservation blocked own net: bug class 5->2709 mm (E360, excluded wire not net) → grep exclusion, extend once +2](plan_reservation_blocks_own_net.md) — 11-04
 - [FR rule ignored: DSN layer names differ per board (Front/Back, F.Cu-L1) + p2 DSNs drop it (E362 s1) → check name exists, every DSN](plan_dsn_layer_names_differ_per_board.md) — 11-04
