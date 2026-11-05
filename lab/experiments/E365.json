@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E335/E336 searched one lever at a time on the old lay (coverage .25 cap) and E357 ranked via-row sites; none measured the spread of whole-plan choices on the v61 lay that hands trunks to Freerouting as movable copper (first lay that keeps +7000 mm).",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-04T18:55:38",
+   "cycle": "20261104-185343-c1",
+   "by": "builder",
+   "note": "lay 20 plan-choice variants x 4 boards with v61 core lay alone"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
