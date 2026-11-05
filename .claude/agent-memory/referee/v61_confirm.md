@@ -26,3 +26,5 @@ Polled 11-05 03:59: still running. NEXT poll.
 Polled 11-05 04:05: still running (c2). NEXT poll.
 
 Polled 11-05 04:10: still running (c2). NEXT poll.
+
+Polled 11-05 05:35: still running (c2 done?, c3 started). NEXT poll.

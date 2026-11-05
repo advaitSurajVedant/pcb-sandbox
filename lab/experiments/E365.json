@@ -37,11 +37,11 @@
    "note": "find why karabas variants identical"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The route-level step is the part that failed: the launcher (router/e369_e365_launch.py) set PCB_E329=1 with E329_PLAN_DIR=data/trunks, so trunk_fix.plan_for loaded the stored plan and never ran the variant lay; default/best/worst got one plan (karabas 16 open, 329 vias, 1076 mm in all three). Aleste 69/54/69 open on that one plan is run-to-run spread (15 opens), larger than any plan gap a single…",
  "created": "2026-11-04T18:36:18",
  "by": "lead",
  "cycle": "20261104-183413-c1",
@@ -79,6 +79,13 @@
    "by": "lead",
    "cycle": "20261104-205038-c1",
    "what": "budget +1: Step 1 gate met on 3 of 4 boards (best +31/+29/+17%); the routing step needs a launcher step (committed code) before its launch and read"
+  },
+  {
+   "when": "2026-11-05T05:32:20",
+   "by": "lead",
+   "cycle": "20261105-053038-c1",
+   "what": "stopped: The route-level step is the part that failed: the launcher (router/e369_e365_launch.py) set PCB_E329=1 with E329_PLAN_DIR=data/trunks, so trunk_fix.plan_for loaded the stored plan and never ran the variant lay; default/best/worst got one plan (karabas 16 open, 329 vias, 1076 mm in all thre…"
   }
- ]
+ ],
+ "ended": "2026-11-05T05:32:20"
 }

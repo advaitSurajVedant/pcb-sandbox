@@ -53,6 +53,12 @@
    "cycle": "20261105-040015-c1",
    "by": "builder",
    "note": "launch 34-board plain-arm lay job"
+  },
+  {
+   "when": "2026-11-05T05:34:01",
+   "cycle": "20261105-053038-c1",
+   "by": "builder",
+   "note": "read partial 34-board rows (gate reader)"
   }
  ],
  "status": "running",
