@@ -9,3 +9,4 @@ NEXT: poll `tools/gpu-run --status`, check only Aleste + karabas-nano name a pla
 11-04 15:36: running, ~30/56 boards done (results.jsonl in runs/wt/e14-v61-r1/runs/eval/fr-keepout@v61-e14-c1); not finished, poll again later (est. 4h more?).
 11-04 16:46: running, 46/56 boards done; poll again.
 11-04 17:00: running, 46/56 still; poll again.
+11-04 17:05: running, 48/56 boards done; poll again.

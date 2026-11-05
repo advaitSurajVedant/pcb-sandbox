@@ -60,6 +60,7 @@ def _score(path, input_board, work: Path | None = None) -> tuple:
 # unpruned unconnected count under-reports the loss. A round that leaves one is never accepted.
 STRIPPED_TYPES = ("starved_thermal",)
 REJECT_U = 10 ** 9
+LAYER_PLAN: dict | None = None  # E362: set by __main__ when PCB_LAYER_PLAN=1
 
 
 def gate_score(r: dict, u: int) -> tuple:
@@ -124,6 +125,9 @@ def reroute(out, base_board, input_board, inp, work: Path, spots, remaining_s: f
         if SCOPE_NETS is not None:  # E249 (default off)
             from router.learn.viaspot import scope
             text, rd["scope"] = scope.limit_nets(text, SCOPE_NETS)
+        if LAYER_PLAN:  # E362: the held-net class rule goes into every DSN Freerouting reads
+            from router.fr_keepout import e142_layers
+            text, rd["layer_hold"] = e142_layers.apply(text, LAYER_PLAN)
         dsn.write_text(text)
         if DRY:  # E249: build the DSN, do not route
             rd["dry"] = True
