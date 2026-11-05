@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E358 and E145 used the same use_layer hand-off and never checked it held; E361 showed it does not. This finds the pass that breaks it and fixes it before testing the lever again.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-04T16:59:34",
+   "cycle": "20261104-165643-c1",
+   "by": "builder",
+   "note": "offline: find which FR pass drops use_layer hold"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
