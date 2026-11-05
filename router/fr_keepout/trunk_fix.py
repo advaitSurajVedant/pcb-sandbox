@@ -100,6 +100,18 @@ def plan_for(pcb, work=None, budget_s=600.0):
         return os.environ["E322_TRUNKS"]
     if os.environ.get("PCB_E329") != "1":
         return None
+    if os.environ.get("PCB_E383") == "1":  # E383 (default off): stored plan + via rows for buses whose layer is blocked
+        base = _stored(pcb, work, budget_s)
+        from router.fr_keepout import via_row
+        import tempfile
+        os.environ.setdefault("E329_TRUNK_TYPE", "normal")
+        return via_row.augment(pcb, base, work if work is not None else tempfile.mkdtemp(prefix="e383-"))
+    return _stored(pcb, work, budget_s)
+
+
+def _stored(pcb, work, budget_s):
+    import os
+    from pathlib import Path
     if int(os.environ.get("PCB_E369_K", "0") or 0) >= 2 and work is not None:  # E369 s6: plan made now, best of K variants (default off)
         from router.fr_keepout import plan_live
         os.environ.setdefault("E329_TRUNK_TYPE", "normal")
@@ -122,6 +134,14 @@ def apply(text, kept):
     import os
     ty = os.environ.get("E329_TRUNK_TYPE", "fix")  # E329: fix (default) | normal (arm U, no type) | shove_fix (arm S)
     tys = "" if ty == "normal" else "(type %s)" % ty
+    for e in kept.get("vias", []):  # E383: planned via rows, movable like the trunks
+        tok = toks.get(e["net"])
+        if not tok:
+            miss += 1
+            continue
+        from router.fr_keepout import lane_ribbon
+        out.append("    (via %s %s %s (net %s)%s)" % (lane_ribbon._via_name(text, e["dia"]), um(e["x"]), um(-e["y"]), tok, tys))
+    nv = len(out)
     for e in kept["segments"]:
         tok = toks.get(e["net"])
         if not tok:
@@ -130,7 +150,7 @@ def apply(text, kept):
         out.append("    (wire (path %s %d  %s %s  %s %s)(net %s)%s)" % (
             ribbon_standin.dsn_layer(text, e["layer"]), int(round(e["w"] * 1000)), um(e["a"][0]), um(-e["a"][1]),
             um(e["b"][0]), um(-e["b"][1]), tok, tys))
-    return staged.with_wiring(text, "\n".join(out) + "\n"), dict(wires=len(out), no_net_token=miss)
+    return staged.with_wiring(text, "\n".join(out) + "\n"), dict(wires=len(out) - nv, vias=nv, no_net_token=miss)
 
 
 def merge(routed, kept_json):

@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E315 laid via rows in our own lane lay, which failed in Freerouting; E103/E121 put vias beside pads. This puts the row inside v61's movable trunks, the first lay that gains in Freerouting, and only where the one-layer corridor is blocked.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-05T15:53:39",
+   "cycle": "20261105-155020-c1",
+   "by": "builder",
+   "note": "Group via-row in trunk planner (arm PCB_E383), unit test, plan-only count, launcher"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
