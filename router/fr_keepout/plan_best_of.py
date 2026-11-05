@@ -6,6 +6,19 @@ from pathlib import Path
 from router.fr_keepout.lay_both import laid_mm
 
 
+def own_sbs(src, lay):
+    """Router-known score: mm over which sibling wires of each bundle (found from pads/nets of src) run side by side in lay."""
+    import importlib.util
+    sp = importlib.util.spec_from_file_location("autopsy_pick", Path(__file__).resolve().parents[2] / "tools/autopsy.py")
+    A = importlib.util.module_from_spec(sp); sys.modules["autopsy_pick"] = A; sp.loader.exec_module(A)
+    bi = A.parse_board(Path(src)); seg = A.ratsnest(bi, max_pads=5000)
+    by = A._segs_by_net(A.parse_board(Path(lay))); tot = 0.0
+    for bd in A.find_bundles(bi, src, seg):
+        n = bd["nets"]; pp = min(bd["pitch_a"], bd["pitch_b"])
+        tot += sum(A._side_by_side(by.get(n[i]), by.get(n[i + 1]), pitch=pp) for i in range(len(n) - 1))
+    return tot
+
+
 def run(src, dst):
     K = int(os.environ["PCB_PLAN_BEST_OF"]); keep = os.environ.get("PCB_PLAN_KEEP") == "1"
     res, secs = [], []
@@ -23,9 +36,14 @@ def run(src, dst):
             res.append(None)
         secs.append(round(time.time() - t0, 1))
     best, bi = -1.0, None
+    sbs = os.environ.get("PCB_PLAN_PICK") == "sbs"   # E369 s3: pick by own side-by-side mm (default: laid mm)
+    scores = [None] * K
     for i, r in enumerate(res):
-        if r is not None and laid_mm(r) > best + 1e-9:
-            best, bi = laid_mm(r), i
+        if r is None:
+            continue
+        scores[i] = own_sbs(src, "%s.v%d" % (dst, i)) if sbs else laid_mm(r)
+        if scores[i] > best + 1e-9:
+            best, bi = scores[i], i
     if bi is None:
         raise SystemExit("all plan variants failed")
     shutil.copy("%s.v%d" % (dst, bi), dst)
@@ -36,5 +54,5 @@ def run(src, dst):
         else:
             Path("%s.v%d" % (dst, k)).unlink(missing_ok=True)
     w = res[bi]
-    w["plan_pick"] = dict(pick=bi, mm=[round(laid_mm(r), 1) if r else None for r in res], secs=secs)
+    w["plan_pick"] = dict(pick=bi, mm=[round(laid_mm(r), 1) if r else None for r in res], secs=secs, pick_by="sbs" if sbs else "laid", scores=[round(x, 1) if x is not None else None for x in scores])
     print(json.dumps(w))
