@@ -11,8 +11,21 @@
  "why_budget": "One no-job read of rows already on disk while the builder's job slot is held.",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-04T19:19:45",
+   "cycle": "20261104-191631-c1",
+   "by": "builder",
+   "note": "read existing rows: adjacent-pair loss classes"
+  },
+  {
+   "when": "2026-11-04T19:20:50",
+   "cycle": "20261104-191631-c1",
+   "by": "builder",
+   "note": "pairs read (31 boards, e364-34 still running): lost adjacent-pair mm pooled 5488: failed 63%, other layer 15%, lane-shift/sibling moved 20%, detour off lane 1% (proxy; reservation not logged per leg). Finished-off-lane < 50%"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
