@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E063 trained on 10 boards and fed an old per-wire search; E337 oracled the designer plan through the old ribbon lay. This oracles corridors through v61's movable trunks (the first lay that gains in Freerouting), then learns from ~800 boards.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-05T12:33:56",
+   "cycle": "20261105-123026-c1",
+   "by": "builder",
+   "note": "write corridor oracle arm launcher + test, PSLab smoke"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
