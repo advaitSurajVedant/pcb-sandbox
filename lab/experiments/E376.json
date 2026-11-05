@@ -1,0 +1,47 @@
+{
+ "id": "E376",
+ "title": "Learn which net pairs the designers run side by side (what to bundle), from training boards, against the adjacent-pin rule",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "The learn bet failed four times choosing among our own plan variants, where even a perfect pick adds .03 share. The bigger headroom is the bundle list itself: a pair model trained on designers' training boards (pin features: pitch, row, order at both ends, part types, net-name pattern, distance) predicts which net pairs designers lay side by side better than the adjacent-pin rule, most on two-row connectors and mixed order.",
+ "change": "Step 1: a committed builder script builds a pair table from ~200 training boards in ~/pcb-data/pcbench (never dev-v2 boards, never holdout): candidate pairs = nets whose pins are within k neighbours at both ends; features as above; label = designer side-by-side mm of the pair on its own board (the measure tools/autopsy.py bundles uses), plus the same table on the 27 dev lay boards for test only. Step 2: fit a small model (ridge or gradient boosting, CPU fine) on training boards; compare with the plain adjacent-pin rule on dev boards. Step 3 (only if the gate passes): hand the model's top pairs as extra bundles to the core's plan on Aleste and karabas-nano, informational run.",
+ "check": "Step 1: pair table with labels from >= 150 training boards and the 27 dev boards; the plain rule's dev numbers printed. Step 2 gate: on the 27 dev boards, at the same number of predicted pairs as the rule, the designer side-by-side mm covered by the model's pairs >= rule's + 10% (relative), and >= +20% on two-row connector and mixed-order pairs; train and dev numbers on a model card.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E211 only measured where the finder misses; E316 learned via rows (labels too sparse); E370-E372 learned which of our plan variants to pick. None learned the pair list (what to bundle) from designers' boards against the adjacent-pin rule.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-05T06:35:37",
+ "by": "lead",
+ "cycle": "20261105-063425-c1",
+ "similar": [
+  {
+   "id": "E316",
+   "score": 0.47
+  },
+  {
+   "id": "E212",
+   "score": 0.46
+  },
+  {
+   "id": "E335",
+   "score": 0.45
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on Aleste, karabas-nano, PSLab, P8000 (+23 dev lay boards): designers keep 35808 mm side by side on dev-v2, we 17288 (bundle score .483); the adjacent-pin rule misses two-row connector ends (designers keep 39% there) and mixed-order buses (56%) per E211",
+ "history": [
+  {
+   "when": "2026-11-05T06:35:37",
+   "by": "lead",
+   "cycle": "20261105-063425-c1",
+   "what": "created"
+  }
+ ]
+}

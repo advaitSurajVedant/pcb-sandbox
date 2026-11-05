@@ -98,7 +98,8 @@
   "E365",
   "E370",
   "E371",
-  "E372"
+  "E372",
+  "E376"
  ],
  "result": "",
  "owner_note": "",
@@ -1008,6 +1009,12 @@
    "by": "lead",
    "cycle": "20261105-054705-c1",
    "what": "experiment E372: More data for the bus-plan choice: lay 8 plan variants on ~200 training boards, then refit the per-group model"
+  },
+  {
+   "when": "2026-11-05T06:35:37",
+   "by": "lead",
+   "cycle": "20261105-063425-c1",
+   "what": "experiment E376: Learn which net pairs the designers run side by side (what to bundle), from training boards, against the adjacent-pin rule"
   }
  ]
 }
