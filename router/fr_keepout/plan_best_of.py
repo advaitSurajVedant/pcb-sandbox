@@ -51,6 +51,9 @@ def run(src, dst):
             best, bi = scores[i], i
     if bi is None:
         raise SystemExit("all plan variants failed")
+    fo = os.environ.get("PCB_PLAN_FORCE", "")   # test only: take variant k instead of the best
+    if fo and res[int(fo)] is not None:
+        bi = int(fo)
     shutil.copy("%s.v%d" % (dst, bi), dst)
     for k in range(K):
         if keep:
