@@ -2,9 +2,9 @@
 
 ## Now
 - Main bet (keep bus wires together): the router that hands its planned bus wires to Freerouting as movable copper kept far more of the designer's side-by-side bus length in its first scored run (about 29,500 mm against at most 22,500 for the champion, fewer vias, same 46 of 56 clean boards). The Referee is running it twice more to confirm (still running). No answer needed.
-- Main bet, the buses the plan skipped: found and fixed in the plan. On the largest board (Aleste) most skipped buses were short wires between neighbouring chips that the plan could not fit straight past a pad; the plan now tries S-shaped wires through the gap. Planned side-by-side length on those buses rose from 124 mm to 3,496 mm (goal was +2,500), with no routing run yet. Next: a new router version with these plans, one trial run on the two bus boards. No answer needed.
-- Your training directive (learning bet): the job that lays the 8 bus plans on 240 training boards (never the test boards) is still running, no crashes. When it ends: refit and a check on 27 unseen boards against the plain rule. No answer needed.
-- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $15 of $140.
+- Main bet, the buses the plan skipped: the new router version that uses the fixed bus plans (S-shaped wires through the gaps on the largest board, Aleste) is registered; its trial run on the two bus boards starts this cycle. If it keeps at least 1,500 mm more bus length side by side than its parent, at no more than 1.25x the time, the Referee scores it. No answer needed.
+- Your training directive (learning bet): the job that lays the 8 bus plans on 240 training boards (never the test boards) finished: 220 boards gave rows, 20 ran out of their 2 minutes. Next: refit the model on them and check it on 27 unseen boards against the plain rule. No answer needed.
+- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $16 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -37,7 +37,7 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261105-062525-c1, 11-05 06:27)
-- Builder now: pcb-85s1e (P0, E375 step 2, main bet): register fr-keepout-v62 = v61 + data/trunks-v62 plans (committed, no operator env), one informational run on Aleste + karabas-nano; gates: opens <= 45 + 13, bundle side-by-side >= v61 + 1500 mm, s/board <= 1.25x v61. Unchecked: DRC of the sparser new Aleste plan (484 segments vs 1968).
-- Then: pcb-58jy8 (P2, E372 steps 2-3) when job e372-train-20261105-060858 ends.
-- Referee: pcb-ghqv3 (P0, E363): job e14-v61-r23 running, then verdict vs v57.
+## Next (PLAN c20261105-063043-c1, 11-05 06:33)
+- Builder now: pcb-85s1e (P0, E375 step 2): launch job router/e375_v62_run.py (code committed), id in notes, no waiting; then pcb-58jy8 (P1, E372 steps 2-3): table 220 boards' rows, refit, 27-board check vs plain rule, model card.
+- Next builder step: read the v62 job: opens (v61 Aleste 45, karabas 13), bundle side-by-side vs v61 + 1500 mm, s/board <= 1.25x v61.
+- Referee: pcb-ghqv3 (P0, E363) job e14-v61-r23 running, then verdict vs v57; then pcb-wit9d (score v62), blocked until the builder's v62 gate is met.
