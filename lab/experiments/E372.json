@@ -17,6 +17,12 @@
    "cycle": "20261105-060652-c1",
    "by": "builder",
    "note": "launch 8-variant training lay job, check first rows"
+  },
+  {
+   "when": "2026-11-05T06:32:29",
+   "cycle": "20261105-063043-c1",
+   "by": "builder",
+   "note": "table, refit, 27-board dev check"
   }
  ],
  "status": "running",
@@ -49,6 +55,24 @@
    "by": "lead",
    "cycle": "20261105-054705-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-05T06:32:59",
+   "by": "builder",
+   "cycle": "20261105-063043-c1",
+   "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
   }
- ]
+ ],
+ "card": {
+  "task": "predicts how many mm of a bus group's designer side-by-side length our lay keeps, per plan variant, to pick one plan per board",
+  "inputs": "per-group features: wires, width, run, parts, distance, crossings with other groups, trunk flag, rank",
+  "label": "kept side-by-side mm per group from the lay (training boards)",
+  "data": "62 training boards/1072 rows (34 of 96 with rows dropped for zero kept); held-out 27 dev lay boards/2280 rows",
+  "metric": "pooled Spearman on dev, and share of best-of-8 gain kept by the board pick",
+  "baseline_name": "plain rule: every group trunked, wires x length",
+  "why_failed": "only +.046 over rule (need +.10); pick keeps 22% of best-of-8 gain (need 50%); only 96 of 220 ok boards produced rows with any bus groups, labels are lay-run noise",
+  "baseline": 0.323,
+  "train": 0.356,
+  "heldout": 0.369
+ }
 }
