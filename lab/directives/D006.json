@@ -5,7 +5,7 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "Train the network with more thought about the data and the training method first, looking at how similar programs (like AlphaChip) learn; the model must cut a measured failure.",
- "plan": "Holding the nets in the way on the designer's layer is dead: Freerouting kept 27 of 48 there and blocked connections did not fall (35 vs 31). Next, like AlphaChip's search over placements: measure first whether other choices of the bus plan (which buses get laid first, their order and layer) lay much better than our default on the newest router; only if they do (10% more side-by-side length on 2 of 4 boards) do we train a search over those choices. First step this cycle or next, offline.",
+ "plan": "Learning which wires to bundle has no headroom left: the pair model matched the plain rule (.787 vs .767 of the designers' side-by-side length on 26 unseen boards). The loss is now in where the bus trunks run. First step: hand the trunk router the designers' own corridors on 4 boards; only if that keeps 10% more side-by-side length on 2 of them do we train a corridor map on about 800 designer boards.",
  "question": "",
  "experiments": [
   "E076",
@@ -100,7 +100,8 @@
   "E371",
   "E372",
   "E376",
-  "E377"
+  "E377",
+  "E381"
  ],
  "result": "",
  "owner_note": "",
@@ -1022,6 +1023,18 @@
    "by": "lead",
    "cycle": "20261105-091012-c1",
    "what": "experiment E377: Pair model vs the 2-wire adjacent-pins rule: learn what the widened rule still misses"
+  },
+  {
+   "when": "2026-11-05T12:32:13",
+   "by": "lead",
+   "cycle": "20261105-123026-c1",
+   "what": "experiment E381: Designer corridors for the movable bus trunks: oracle first, then a learned corridor map"
+  },
+  {
+   "when": "2026-11-05T12:32:53",
+   "by": "lead",
+   "cycle": "20261105-123026-c1",
+   "what": "read: Learning which wires to bundle has no headroom left: the pair model matched the plain rule (.787 vs .767 of the designers' side-by-side length on 26 unseen boards). The loss is now in where the bus trunks run. First step: hand the trunk router the designers' own corridors on 4 boards; only if…"
   }
  ]
 }

@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Choice learning exhausted (E372 .03, E377 +.02) → learn bet = corridor oracle via v61 trunks (E381); sandbox refuses x=$(...)](plan_learn_choice_headroom_exhausted_corridor_oracle.md) — 11-05
 - [Broken confirm was wrapper exit 2 on missing FR .ses + opens in spread (E363→E379) → 1 diagnose step before dropping a gain](plan_broken_verdict_wrapper_crash_noise.md) — 11-05
 - [Job bead left in_progress idles builder off the ready task (E375 vs E376, again after 10-27) → set it blocked at launch](plan_inprogress_job_bead_idles_builder.md) — 11-05
 - [Variant pick oracle tiny (.03 share) and 62 boards still tie rule (E372) → learn designer pair list (E376)](plan_variant_pick_headroom_too_small.md) — 11-05

@@ -19,11 +19,11 @@
    "note": "fit pair model with rule2 feature, compare to rule2 baseline"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The pair model is the part that failed its gate: learning only what the 2-wire rule misses gave .787 vs rule .767 of the designers' side-by-side mm on 26 unseen boards (+2.6%, gate +10%), lost on two-row boards (.712 vs .804), won only on mixed (.827 vs .696). With E378 (pairs outside buses worth 1396 mm) and E372 (plan-variant oracle .03), choice learning over which wires to bundle has no headro…",
  "created": "2026-11-05T09:11:39",
  "by": "lead",
  "cycle": "20261105-091012-c1",
@@ -55,6 +55,12 @@
    "by": "builder",
    "cycle": "20261105-092645-c1",
    "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
+  },
+  {
+   "when": "2026-11-05T12:32:13",
+   "by": "lead",
+   "cycle": "20261105-123026-c1",
+   "what": "stopped: The pair model is the part that failed its gate: learning only what the 2-wire rule misses gave .787 vs rule .767 of the designers' side-by-side mm on 26 unseen boards (+2.6%, gate +10%), lost on two-row boards (.712 vs .804), won only on mixed (.827 vs .696). With E378 (pairs outside buse…"
   }
  ],
  "card": {
@@ -68,5 +74,6 @@
   "baseline": 0.767,
   "train": 0.767,
   "heldout": 0.787
- }
+ },
+ "ended": "2026-11-05T12:32:13"
 }
