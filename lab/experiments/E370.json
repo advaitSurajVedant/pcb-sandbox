@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E335 searched lay choices per bundle on an older lay that lost length mechanically; E365 measured headroom; nobody has trained a predictor of the winning whole-board variant on the plain-rule lay's own rows, with a fixed-pair baseline.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-05T05:38:37",
+   "cycle": "20261105-053534-c1",
+   "by": "builder",
+   "note": "train ridge/tree top-2 picker on 29 boards, leave-one-board-out"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
@@ -42,6 +49,24 @@
    "by": "lead",
    "cycle": "20261105-053038-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-05T05:38:37",
+   "by": "builder",
+   "cycle": "20261105-053534-c1",
+   "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
   }
- ]
+ ],
+ "card": {
+  "task": "predict which 2 of 8 random bus-plan variants keep most side-by-side length",
+  "inputs": "starting-board counts only: log wires, log groups, variant seed settings (kept fraction)",
+  "label": "variant side-by-side mm over designer mm, relative to variant 0",
+  "data": "29 boards (28 from E369 plain lay, 1 from E365), leave-one-board-out; no held-out set beyond folds",
+  "metric": "pooled share of designer side-by-side mm",
+  "baseline_name": "best fixed pair on train boards",
+  "why_failed": "variants are random seeds, so nothing in the board says which wins; only 29 boards; no layer/pin/area features; best-of-8 is mostly luck per board",
+  "baseline": 0.0816,
+  "train": 0.0,
+  "heldout": 0.0844
+ }
 }
