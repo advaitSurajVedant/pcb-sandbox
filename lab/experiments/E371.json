@@ -1,0 +1,47 @@
+{
+ "id": "E371",
+ "title": "Which bus groups to give a trunk: a per-group value model learned from the 8 plan variants",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "The best-of-8 gain comes from which groups get trunks and in what order: some groups block others. Per group, across 8 variants x ~30 boards, whether it was given a trunk, its order and layer, and the side-by-side mm the board kept are known, so a per-group model can choose one plan that keeps most of the best-of-8 gain in a single lay.",
+ "change": "Step 1 (no job): build a per-group table from the variant lay records (lay.kicad_pcb.v0..v7.json, rows34.jsonl) of the E369 plain run: features from the starting board (wires, width, run length, parts, crossings with other groups, pin spread), the variant's choice for the group (trunk yes/no, order rank, first layer), label = group's own kept side-by-side mm and the board's total. Fit a small logistic or ridge model; compare on board folds with a plain rule (all groups, longest first). Step 2: lay the model's one plan per board on held-out folds (one job), measure pooled share.",
+ "check": "Step 1: on held-out boards the model ranks a group's kept mm better than the plain rule (Spearman or AUC +.10). Step 2: the model's one plan keeps pooled share >= V0 + .03 and >= 50% of the best-of-8 gain on boards it did not train on, lay time <= 1.5x V0.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E370 picked a whole variant from board counts (random seeds, unlearnable); this learns per group from the choices inside the variants. E226 was stopped before a lay existed; E335 searched layer and order per bundle under a lay that failed at its mechanics, not the subset of groups.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-05T05:41:12",
+ "by": "lead",
+ "cycle": "20261105-053958-c1",
+ "similar": [
+  {
+   "id": "E370",
+   "score": 0.52
+  },
+  {
+   "id": "E335",
+   "score": 0.37
+  },
+  {
+   "id": "E365",
+   "score": 0.36
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on Aleste, karabas-nano, P8000, PSLab (+30 lay boards): one default plan keeps .0766 of the designers' side-by-side mm (29 boards), best of 8 random plans .1485, a board-level picker .0844 (E370)",
+ "history": [
+  {
+   "when": "2026-11-05T05:41:12",
+   "by": "lead",
+   "cycle": "20261105-053958-c1",
+   "what": "created"
+  }
+ ]
+}

@@ -96,7 +96,8 @@
   "E361",
   "E362",
   "E365",
-  "E370"
+  "E370",
+  "E371"
  ],
  "result": "",
  "owner_note": "",
@@ -994,6 +995,12 @@
    "by": "lead",
    "cycle": "20261105-053038-c1",
    "what": "experiment E370: Predict which bus-plan variant keeps the most side by side, from the board, before laying it"
+  },
+  {
+   "when": "2026-11-05T05:41:12",
+   "by": "lead",
+   "cycle": "20261105-053958-c1",
+   "what": "experiment E371: Which bus groups to give a trunk: a per-group value model learned from the 8 plan variants"
   }
  ]
 }

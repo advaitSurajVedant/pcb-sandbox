@@ -3,7 +3,7 @@
 ## Now
 - Main bet (keep bus wires together): the router that hands its planned bus wires to Freerouting as movable copper kept far more of the designer's side-by-side bus length in its first scored run (about 29,500 mm against at most 22,500 for the champion, fewer vias, same 46 of 56 clean boards). The Referee is running it twice more to confirm (about 11 hours in). No answer needed.
 - Main bet, plan choice: the 34-board run (each board's bus plan laid 8 ways from the starting board only, keeping the plan with the most wires side by side) is nearly done. Early numbers, not yet judged: 19.4% of the designer's side-by-side length kept against 16.2% for the single default plan, on 25 boards; but the default plan crashed on 4 boards and the largest board (Aleste) took 48 minutes to lay. The builder reads it next and, if it passes, makes it a version for the Referee. No answer needed.
-- Your training directive (learning bet): the test of whether a better plan also routes better was void (a launcher bug fed every run the same stored plan), so that test is closed; the Referee's 3 runs of the plan-choice version will answer it instead. New learning step: train a small model to predict, from the starting board, which of the 8 plans will keep the most side by side, so the search can lay 2 plans instead of 8. It is judged against simply always using the 2 plans that win most often. No answer needed.
+- Your training directive (learning bet): the model that picked 2 of the 8 plans from simple board counts failed: it kept 8.4% of the designer's side-by-side length on boards it did not train on, against 8.2% for always using the 2 most frequent winners and 14.9% for trying all 8. The 8 plans differ by random choices of which bus groups get a planned route, their order and layer, so the board as a whole cannot say which wins. That step is closed. Next learning step: learn per bus group (not per board) whether giving it a planned route helps, from the 8 plans already laid on about 30 boards, and test it first against a plain rule on boards it did not train on. No answer needed.
 - Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $6 of $140.
 
 ## Results (referee)
@@ -37,8 +37,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261105-053534-c1, 11-05 05:36)
-- Builder now: pcb-7aa61 (P0, E370 step 1, no job, in progress): variant picker on the lay rows on disk vs always-default and best fixed pair, leave-boards-out; states n.
-- Then: pcb-ooguo (P1, E369 read) once job e369-plain ends (60/68 rows at 05:35); not a polling-only step.
+## Next (PLAN c20261105-053958-c1, 11-05 05:45)
+- Builder now: pcb-oeke9 (P0, E371 step 1, no job, in progress): per-group table from the 8 variant lays, model vs plain rule on board folds.
+- Then: pcb-ooguo (P1, E369 read) once job e369-plain ends (62/68 rows at 05:42); not a polling-only step.
 - Referee: pcb-ghqv3 (P0, E363): job e14-v61-r23 running, then verdict vs v57.
-- E365 stopped (route step void). E369 at 8 of 10 steps; no extension past 10 without a pass.
+- E370 stopped (board-level pick .0844 vs fixed pair .0816, best-of-8 .1485). E369 at 8 of 10 steps; no extension past 10 without a pass.
