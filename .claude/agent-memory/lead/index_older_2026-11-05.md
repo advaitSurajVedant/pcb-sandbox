@@ -1,0 +1,40 @@
+# Older lead index entries (moved 2026-11-05: the 11-01 and 11-03 lessons)
+- [bd --defer "+30m" = 30 MONTHS (2029); defer read beads to an absolute UTC time while a job holds the slot](plan_bd_defer_relative_m_is_months.md) — 11-03
+- [Builder left finished write bead in_progress → launch bead blocked (E331 pcb-vzoh5) → close prep at PLAN if done-when met](plan_prep_bead_left_in_progress_blocks_launch.md) — 11-03
+- [Quarter-time run ranks routers only when gap >~4 opens (E328: PSLab, 120ch ok; karabas wrong) → screen only there](plan_quarter_run_screen_gap_rule.md) — 11-03
+- [Builder skipped a no-job read twice even with DO NOT SKIP (E328 11-03) → bd in_progress + "(this needs no job)" in title; check launch lines vs gpu-run router/ rule](plan_builder_skips_slot_held_branch.md) — 11-03
+- [Wires blockers straight, not detours (E330: P8000 92%, karabas 72% ≤1.1x designer) → lane/layer per net, not shortening](plan_wires_blockers_straight_not_detours_e330.md) — 11-03
+- [Bar from a champion run with a setting off goes stale (E322 Aleste <170 vs pass-on 55) → re-autopsy corrected run, rewrite open bars](plan_bar_stale_after_champion_setting_change.md) — 11-03
+- [Scored champion launch lacked PCB_E190 (E324: 10 vs 19-31 open); v57 stopped on a side bar → 3-run champion check (E327); core opens Aleste-only (E326)](plan_champion_launch_missing_pass.md) — 11-03
+- [Fixed-copper arm input = control board; trunks only in fr-work/board.dsn (E322 T 1968 "(type fix)") → cmp DSNs at first PLAN; idle slot → offline gate (E326)](plan_check_fixed_arm_input_in_dsn.md) — 11-03
+- [Long run launched with untested put-back (E322 T: merge no doubles check, legalize unlocked) → 1-step offline diagnose while slot held (E325)](plan_untested_return_path_check_while_long_run.md) — 11-03
+- [Bead with new code + gpu-run launch loses a step: gpu-run takes committed code only (E324 a3vrd exit 65, 11-03) → split or "launch next step"](plan_referee_slot_booked_use_builder_slot_launch_task.md) — 11-03
+- [One-layer lay fails on capacity (E322 62/177) → per-wire layer choice 148/177; jam in pad gaps/open field; prep bead → combined launch](plan_per_wire_layer_before_stopping_lay.md) — 11-03
+- [Load ruled out but same-router gap stays (E323 PSLab 27 vs 10) → today's code vs scored launcher, 2 reps each (E324); arms keep cpu.json + open list](plan_unexplained_gap_after_load_ruled_out.md) — 11-03
+- [Lay step read as no-gain while it also dropped a layer (E322 B.Cu-only 62 vs E321 B+F 67) → match layer set to baseline first](plan_lay_arm_layer_set_vs_baseline.md) — 11-03
+- [Oracle list from an older scored run names nets the control already routes (E319: C 10/12 open vs scored 27/25, same wall) → oracle from control arm; E323](plan_oracle_list_from_other_run.md) — 11-03
+- [One-track pad gaps: fixed-order lay takes them (E321 D chain 6/15, +27 shorts) → E322: DRC fix first, then negotiated congestion](plan_one_track_pad_gaps_negotiate.md) — 11-03
+- [Diagnose bar met only on a loose reading (E320 trunk: connected 170/177, straight 0) → name the exact test; gate follow-up offline (E321)](plan_loose_vs_strict_trunk_reading.md) — 11-03
+- [Stage table needs seconds per stage: E313 lanes lost at legalize AND retry quit at 0.7 s vs 1545 s (1222 of 2178 s used)](plan_stage_table_needs_seconds_per_stage.md) — 11-03
+- [Per-pair lay fails on chip-to-chip chained buses (E318 Aleste 177 wires short-blocked, run -1.6 mm) → E320 chains-as-trunk diagnose](plan_chained_chip_groups_one_trunk.md) — 11-03
+- [Reusing a trained model: find its past USE attempts (E177 forced layer change, free opens 6->30) before speccing E319-like use; oracle arm first](plan_learn_use_check_past_use_attempts.md) — 11-03
+- [First run reaching FR on a new board died in DSN parse (E313 P8000 26 s: stand-in pads F.Cu, layers Front/Back) → prep done-when = FR parses DSN; exit!=0 <1 min = plumbing, +2](plan_first_run_on_new_board_fr_parse_check.md) — 11-03
+- [Ceiling passes (E315 Aleste 170→61, non-bus halved) but own lay 42/116 nets, 0/11 rows → stop, new exp fixes lay, gate route on coverage (E318)](plan_ceiling_passes_own_lay_fails_gate_coverage.md) — 11-03
+- [Job cmd list kept a closed exp arm (E311 --jobs 9) + trainer at 2 threads (E317 ~3 h) → read arms at PLAN; partial = early read of long run](plan_job_cmd_list_closed_exp_arms.md) — 11-03
+- [Class floor hit by a class the spec never named (E317 "both" 8.3%) → two yes/no labels (.302/.275); check rule isn't constant](plan_class_floor_hit_by_added_class.md) — 11-03
+- [Designer layer-change labels unlearnable: hand features 5x AND picture CNN (E317 held .57 vs logreg .54-.60, curve flat) → own-run labels next](plan_designer_labels_hand_features_exhausted_try_input.md) — 11-03
+- [Binned-majority headroom empty at rare label (E316 rows 14%: F1 .119 even on TRAIN vs rule .394) → threshold tuned on train / balanced logreg, board folds](plan_binned_majority_empty_at_low_base_rate.md) — 11-03
+- [Learn: pick = best on 3/4 boards (E311) or oracle no gain (E219) → stop; gate designer-copy training on an oracle run (E316 on E315)](plan_learn_pick_already_best_oracle_gate.md) — 11-03
+- [Multi-hour run holds slot → P0 no-job check that its input is valid (E315 a_FIX via pre-E308 handoff: copper in dsn + fixed?) → pcb-nb6xn](plan_validate_long_run_input_while_it_routes.md) — 11-03
+- [All rows "route timeout" = launcher killed at b+300 while v40 runs 2 arms in series; boards finished on disk (E311 12/31) → open 1 dir, relabel](plan_launcher_kill_shorter_than_router_two_arms.md) — 11-03
+- [Rerun into same dir keeps dead run's run.json (E313 L 01:07 vs rerun 07:05) → read spec gates on mtime > launch](plan_rerun_same_dir_stale_run_json.md) — 11-03
+- [Long 1-arm job holds the one builder slot (E311 3 h; E329 9900 s on 1 proc) → fold the next exp's runs into the same router/ job](plan_long_learn_job_holds_builder_slot.md) — 11-03
+- [Arm died at 300 s twice, then 534 s = lane-lay clock cap, not load (E313 L 3x); a bigger cap failed → time the stage alone and fix it; cap ~12 FR](plan_combined_job_worker_cap_check_load.md) — 11-01
+- [Lane hand-off check per board before launch; P8000 129 mm alarm was the check's bug (DA2 saved as DA0 + trims) → fix step checks the check first](plan_handoff_fix_per_board_export_check.md) — 11-01
+- [bd create --deps blocks:X = new bead BLOCKS X (launch bead went first, 11-01) → bd dep add <launch> <prep>, check bd ready](plan_bd_deps_blocks_direction.md) — 11-01
+- [Fixed bundle copper: check the designer-copper ceiling per board before picking one (E227: P8000 8 vs v40 18; karabas fails at layer changes; E312 6/38 lanes on karabas) → E313 P8000](plan_fixed_bundle_ceiling_per_board.md) — 11-01
+- [Launch line in scripts/ refused + ONE gpu-run job per role (E311 handoff; I wrote "2 jobs ok") → rg gpu-run at PLAN; 2 exps' runs = 1 combined router/ job](plan_launcher_in_scripts_refused_one_job_per_role.md) — 11-01
+- [Autopsy blockers filled only on wires opens (E310 B 02: 16/49; via/free none) → blame-by-blocker spec covers wires only; add open nets (E312)](plan_autopsy_blockers_only_on_wires_opens.md) — 11-01
+- [Learned pick vs same-evaluator baseline + training band (E309: 237 vs v8 251, not vs v5 414; 190/237 on 5 big boards never trained on)](plan_learned_pick_same_evaluator_baseline_and_training_band.md) — 11-01
+- [Judge a variant vs the CHAMPION on each axis, not its parent (E308 lanes 570 mm "kept" vs e299 489; v40 988 mm, 10 opens vs 54)](plan_judge_variant_against_champion_not_parent.md) — 11-01
+- [Sum rows' unconnected_legal before claiming "no opens" (11-01: STATUS said 1 of 15; really 237 on all 15; place-v2 autopsy blind, 0)](plan_check_rows_opens_before_status_claim.md) — 11-01

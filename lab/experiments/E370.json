@@ -19,11 +19,11 @@
    "note": "train ridge/tree top-2 picker on 29 boards, leave-one-board-out"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The board-level picker is the part that failed: on 29 boards (leave-one-board-out) a model choosing 2 of 8 plan variants from board counts kept .0844 of the designers' side-by-side mm against .0816 for the best fixed pair and .1485 for best-of-8 (11% of the gain, needed 60%). Variants are random seeds over which groups get trunks, their order and first layer, so the board as a whole says nothing…",
  "created": "2026-11-05T05:32:32",
  "by": "lead",
  "cycle": "20261105-053038-c1",
@@ -55,6 +55,12 @@
    "by": "builder",
    "cycle": "20261105-053534-c1",
    "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
+  },
+  {
+   "when": "2026-11-05T05:41:11",
+   "by": "lead",
+   "cycle": "20261105-053958-c1",
+   "what": "stopped: The board-level picker is the part that failed: on 29 boards (leave-one-board-out) a model choosing 2 of 8 plan variants from board counts kept .0844 of the designers' side-by-side mm against .0816 for the best fixed pair and .1485 for best-of-8 (11% of the gain, needed 60%). Variants are…"
   }
  ],
  "card": {
@@ -68,5 +74,6 @@
   "baseline": 0.0816,
   "train": 0.0,
   "heldout": 0.0844
- }
+ },
+ "ended": "2026-11-05T05:41:11"
 }
