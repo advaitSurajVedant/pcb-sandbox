@@ -1,9 +1,9 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet (keep bus wires together): the full trial of the version that keeps room free for a bus's later wires is still running on 34 boards (started 16:54; 23 of 68 board runs done at 17:15). Early, informational: on 11 boards the new version keeps a little less of the bus together (half of the bus length kept, against slightly more without it), and the wires it loses are taken by other nets' space, not by the bus's own later wires. The full read decides whether it goes to the Referee. No answer needed.
+- Main bet (keep bus wires together): the full trial of the version that keeps room free for a bus's later wires is still running on 34 boards (started 16:54; still running at 17:14). Early, informational: on 11 boards the new version keeps a little less of the bus together (half of the bus length kept, against slightly more without it), and the wires it loses are taken by other nets' space, not by the bus's own later wires. The full read decides whether it goes to the Referee. No answer needed.
 - Your training directive (learning bet): both reasons the router ignored our "keep this net on the designer's layer" rule are fixed and checked offline. The 3-board test is repeated as soon as the machine is free. No answer needed.
-- Champions: router v57, 46 of 56 boards clean in all 3 runs. The Referee is still screening the movable bus-copper router against it. Placement: joint-search-v5, 19 of 35. Spend today: $81 of $140.
+- Champions: router v57, 46 of 56 boards clean in all 3 runs. The Referee is still screening the movable bus-copper router against it. Placement: joint-search-v5, 19 of 35. Spend today: $82 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -36,7 +36,7 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261104-171012-c1, 11-04 17:12 PST)
+## Next (PLAN c20261104-171307-c1, 11-04 17:14 PST; unchanged, job still running)
 - Builder next: pcb-vbgsd (E360 step 4 of 4). If job e360-20261104-165434 still runs: short partial update only. When it ends: full 34-board read + gate; failed mm per arm split own-bundle (E348 reader) / other nets / neither, so the next core exp targets the biggest class (partial says other nets).
 - Then pcb-ecjz4 (E362 oracle re-run, 3 boards x2) once the slot frees. Gate: kept >= 80% held nets per board first, then wires opens vs v57 31.
 - Referee: pcb-s0xs7 (v61/v60 screen). If E360 fails: stop with lesson, open core exp on other nets' space taking bus lanes.
