@@ -17,10 +17,18 @@
    "cycle": "20261105-061056-c1",
    "by": "builder",
    "note": "classify dropped Aleste/karabas buses, fix larger reason, regenerate plans to data/trunks-v62"
+  },
+  {
+   "when": "2026-11-05T06:27:27",
+   "cycle": "20261105-062525-c1",
+   "by": "builder",
+   "note": "register fr-keepout-v62 and launch run"
   }
  ],
- "status": "running",
- "versions": [],
+ "status": "scoring",
+ "versions": [
+  "fr-keepout-v62"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -49,6 +57,12 @@
    "by": "lead",
    "cycle": "20261105-060652-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-05T06:29:18",
+   "by": "builder",
+   "cycle": "20261105-062525-c1",
+   "what": "version fr-keepout-v62 registered"
   }
  ]
 }

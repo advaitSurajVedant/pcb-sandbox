@@ -105,7 +105,7 @@ def plan_for(pcb, work=None, budget_s=600.0):
         os.environ.setdefault("E329_TRUNK_TYPE", "normal")
         return plan_live.make(pcb, work, budget_s)
     root = Path(__file__).resolve().parents[2]
-    d = os.environ.get("E329_PLAN_DIR") or str(root / "data/trunks")
+    d = os.environ.get("E329_PLAN_DIR") or str(root / "data/trunks-v62")  # v62: S-shape lay plans (v61 plans stay in data/trunks: E329_PLAN_DIR)
     f = Path(d) / (board_key(pcb) + ".json")
     if not f.exists() or json.loads(f.read_text()).get("board_key") != f.stem:
         return None
