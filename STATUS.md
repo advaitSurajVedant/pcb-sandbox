@@ -1,7 +1,7 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet (keep bus wires together): the full trial of the version that keeps room free for a bus's later wires is still running on 34 boards (started 16:54; still running at 17:14). Early, informational: on 11 boards the new version keeps a little less of the bus together (half of the bus length kept, against slightly more without it), and the wires it loses are taken by other nets' space, not by the bus's own later wires. The full read decides whether it goes to the Referee. No answer needed.
+- Main bet (keep bus wires together): the full trial of the version that keeps room free for a bus's later wires is still running on 34 boards (started 16:54; still running at 17:16). Early, informational: on 11 boards the new version keeps a little less of the bus together (half of the bus length kept, against slightly more without it), and the wires it loses are taken by other nets' space, not by the bus's own later wires. The full read decides whether it goes to the Referee. No answer needed.
 - Your training directive (learning bet): both reasons the router ignored our "keep this net on the designer's layer" rule are fixed and checked offline. The 3-board test is repeated as soon as the machine is free. No answer needed.
 - Champions: router v57, 46 of 56 boards clean in all 3 runs. The Referee is still screening the movable bus-copper router against it. Placement: joint-search-v5, 19 of 35. Spend today: $82 of $140.
 
