@@ -1,0 +1,47 @@
+{
+ "id": "E379",
+ "title": "Why v61 (movable bus trunks) crashed once and leaves more opens on Aleste than v57",
+ "directive": "D014",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "v61's bus gain is real but two separate faults sink it: a crash on Aleste (a bug in our code or the run clock) and extra opens from the movable trunks blocking other nets. Naming each with numbers tells whether a bugfix plus a trunk rule makes v61 a champion.",
+ "change": "Measure only: (1) read the c3 err log of job e14-v61-r23-20261104-183336 for Aleste and name the failing line and why; (2) autopsy diff v61 c1/c2 vs v57 runs on Aleste: opens by cause, and for each extra v61 open whether the wires in its way are trunk copper (from data/trunks) or Freerouting copper.",
+ "check": "Crash named to a line with a reproduce-or-explain; extra opens split into trunk-blocked vs other with mm/counts per cause. Decides the next core fix.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E363 judged v61 broken but never looked at the crash or which wires block the extra opens; E373 measured lost bus length, not opens",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-05T09:16:40",
+ "by": "lead",
+ "cycle": "20261105-091538-c1",
+ "similar": [
+  {
+   "id": "E363",
+   "score": 0.55
+  },
+  {
+   "id": "E373",
+   "score": 0.51
+  },
+  {
+   "id": "E375",
+   "score": 0.45
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on Aleste: v61 opens 119/128 vs v57 median 106 (clean boards equal 46/46); Referee run c3 Aleste exit 2 at 4638 s after FR pass 4; v61 keeps 21.3k mm side by side vs 14.5k",
+ "history": [
+  {
+   "when": "2026-11-05T09:16:40",
+   "by": "lead",
+   "cycle": "20261105-091538-c1",
+   "what": "created"
+  }
+ ]
+}

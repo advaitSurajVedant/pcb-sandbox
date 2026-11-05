@@ -25,13 +25,13 @@
    "note": "register fr-keepout-v62 and launch run"
   }
  ],
- "status": "scoring",
+ "status": "stopped",
  "versions": [
   "fr-keepout-v62"
  ],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The re-planned trunks for the skipped buses are the part that failed: v62 (v61 + new stored Aleste plan) kept 20117 mm side by side on Aleste, +870 over the step-1 base 19247 and below v61's own scored runs (21486/21189), short of the +1500 mm bar; Aleste took 9450 s. Informational job e375v62-20261105-063223; not scored. The v61 Aleste crash (exit 2 at 4638 s, Referee run c3) is still unexplaine…",
  "created": "2026-11-05T06:07:43",
  "by": "lead",
  "cycle": "20261105-060652-c1",
@@ -63,6 +63,13 @@
    "by": "builder",
    "cycle": "20261105-062525-c1",
    "what": "version fr-keepout-v62 registered"
+  },
+  {
+   "when": "2026-11-05T09:16:33",
+   "by": "lead",
+   "cycle": "20261105-091538-c1",
+   "what": "stopped: The re-planned trunks for the skipped buses are the part that failed: v62 (v61 + new stored Aleste plan) kept 20117 mm side by side on Aleste, +870 over the step-1 base 19247 and below v61's own scored runs (21486/21189), short of the +1500 mm bar; Aleste took 9450 s. Informational job e37…"
   }
- ]
+ ],
+ "ended": "2026-11-05T09:16:33"
 }
