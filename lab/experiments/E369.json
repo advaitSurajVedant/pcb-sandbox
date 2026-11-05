@@ -41,6 +41,12 @@
    "cycle": "20261105-030532-c1",
    "by": "builder",
    "note": "Parallelize variant lays in a process pool; add wall-time and best-of-4 to gate reader"
+  },
+  {
+   "when": "2026-11-05T03:53:41",
+   "cycle": "20261105-035049-c1",
+   "by": "builder",
+   "note": "plain-layer arm for plan_live, guard, launcher"
   }
  ],
  "status": "running",
