@@ -594,3 +594,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-04 07:21 | referee | ok | 4 | 8/539 (115.6k) | 1 | 0 | c3e64b63 | Nothing is scored this step. The E327 screen (pcb-4lqg1) is still running: gpu-run shows … |
 | | logbook | | | | | | f5636238 | run history and failures updated |
 
+job-wait e14-v61-r23-20261104-183336 81
