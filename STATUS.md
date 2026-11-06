@@ -1,8 +1,8 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet (keep bus wires together): the fixed router (it keeps a board when Freerouting, the outside router we call, finishes without writing its result) is still being scored 3 times against the champion; the job has run about 7 hours. The step that lets a planned bus change layer as a group through a row of vias now finds rows for 9 of 21 buses on karabas-nano, but none on P8000 or the big Aleste board: there the through-hole pins of other nets block every layer, so a layer change cannot pass them. The builder next counts rows on every test board and starts the test on karabas-nano plus the boards where rows fit, instead of the two through-hole boards. No answer needed.
-- Your training directive (learning bet): the run that gives our bus router the designers' own bus paths finished on all 4 test boards; the builder judges it next. Only if it keeps 10% more side-by-side length on 2 of the 4 do we train a path map on about 800 designer boards. No answer needed.
+- Main bet (keep bus wires together): the fixed router (it keeps a board when Freerouting, the outside router we call, finishes without writing its result) is still being scored 3 times against the champion; about 7 hours in. The step that moves a whole bus to another layer through a row of vias finds rows on only 5 of the 56 test boards (karabas-nano 9 of 21 buses, srambo 5 of 12, three boards with a few); on the other 51, other nets' pins block the row. Its test on karabas-nano and srambo starts in the next builder step. If it helps only there, the next step routes the bus around those pins instead. No answer needed.
+- Your training directive (learning bet): the run that gives our bus router the designers' own bus paths finished on all 4 test boards; the builder judges it in the next step. Only if it keeps 10% more side-by-side length on 2 of the 4 do we train a path map on about 800 designer boards. No answer needed.
 - Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $30 of $140.
 
 ## Results (referee)
@@ -36,7 +36,7 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261105-160348-c1, 11-05 16:05)
-- Builder: pcb-khgdz (E381: judge the corridor oracle job, go/no-go; last budgeted step), then pcb-vlq4x (E383 step 3 of 5: row count on every dev-v2 board, karabas import check, launch on karabas + boards with rows).
+## Next (PLAN c20261105-161212-c1, 11-05 16:15)
+- Builder (one step): pcb-z30p3 first (one command: launch the E383 job on karabas + srambo, set it blocked with the job id), then pcb-khgdz (E381 judge, go/no-go by its bead's bar).
 - Referee: pcb-n1jhh polls e14-v63-r123, then verdict E380 vs v57 x3. GAIN -> v63 champion, E383 builds on it.
-- E383 budget 4 -> 5 (step 2 was recorded twice). Through-hole boards (P8000, Aleste): no row can pass other nets' pins; if E383 gains on SMD boards only, the next core step routes the ribbon around those pins.
+- E383 at step 4 of 5: its last step judges the job's rows (rows in vias >= 1.5x v61 c3; side-by-side not >5% below; opens not above).
