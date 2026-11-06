@@ -4,11 +4,12 @@
  "when": "2026-11-05T18:14:54",
  "source": "dashboard",
  "status": "planned",
- "reading": "Judging a change only by routing a whole board and scoring the whole board is slow and blunt. You want a score for a section of a board, compared with what the designer did in that same section (how many vias, how well wires are bundled, how evenly they are spaced, which connections pass where), and a loop that re-routes and refines one section at a time at small scale until it scores well. Your example: on the Nunchuk RF board the designer bundled wires in one small area and passed under it with fewer vias, where we used more vias and routed worse; on larger boards their spacing looks even and ours crammed.",
- "plan": "Experiment E385, the main bet's next step. This cycle the builder builds the section score: it cuts each board into windows and compares each window with the designer's (vias, side-by-side bundle length, wire spacing and its evenness, open connections), draws a heat map, and checks it finds your Nunchuk section among the 3 worst. Next: a harness that re-routes one window alone with copper outside held fixed (seconds per try instead of minutes to hours per board), then a refine loop on each board's worst windows, kept only where the section score rises and the whole board stays legal.",
+ "reading": "Judging a change only by routing a whole board and scoring the whole board is slow and blunt. You want a score for a section of a board, compared with what the designer did in that same section (vias, how well wires are bundled, how evenly they are spaced, which connections pass where), and a loop that re-routes and refines one section at a time at small scale until it scores well. Your example: on the Nunchuk RF board the designer bundled wires in one small area and passed under it with fewer vias, where we used more vias and routed worse; on larger boards their spacing looks even and ours crammed.",
+ "plan": "The section score is built and finds your Nunchuk section among its 3 worst. Re-routing a section failed so far because we handed Freerouting (the outside router) the whole board, and it misreads big nets far from the section. New experiment E387: hand it a small separate board holding only the section, then refine each board's 3 worst sections and keep a change only where the section score rises. First step next builder slot.",
  "question": "",
  "experiments": [
-  "E385"
+  "E385",
+  "E387"
  ],
  "result": "",
  "owner_note": "",
@@ -30,6 +31,18 @@
    "by": "lead",
    "cycle": "20261105-184238-c1",
    "what": "read: Experiment E385, the main bet's next step. This cycle the builder builds the section score: it cuts each board into windows and compares each window with the designer's (vias, side-by-side bundle length, wire spacing and its evenness, open connections), draws a heat map, and checks it finds y…"
+  },
+  {
+   "when": "2026-11-05T20:41:56",
+   "by": "lead",
+   "cycle": "20261105-204026-c1",
+   "what": "experiment E387: Clipped window board: re-route one 10 mm window as a stand-alone small Freerouting board, so Freerouting never reads the whole board"
+  },
+  {
+   "when": "2026-11-05T20:42:03",
+   "by": "lead",
+   "cycle": "20261105-204026-c1",
+   "what": "read: The section score is built and finds your Nunchuk section among its 3 worst. Re-routing a section failed so far because we handed Freerouting (the outside router) the whole board, and it misreads big nets far from the section. New experiment E387: hand it a small separate board holding only t…"
   }
  ]
 }

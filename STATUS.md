@@ -1,11 +1,11 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Your advice on scoring sections of a board: the section score is built (10 mm squares, each compared with the designer's same square). On Nunchuk RF its 3 worst squares are the bus area in the upper middle (we use 6 vias where the designer used 1). Picture: runs/builder/e385/pcbench__nunchuk_rf_hw_NunchukRF_V3.png. If the section you saw is not boxed there, tell us where; otherwise no answer needed.
-- Re-routing one square alone, third try: giving Freerouting only the square's own connections put back 2 of 12 squares whole (gate was 8). The real blocker showed up: when we hand Freerouting a board, it believes 125 to 216 connections are missing on boards where KiCad finds 14. Something in how we write the board for it loses connections. I gave the experiment its one extension (2 steps): next step finds and fixes that loss; the last re-tries the same 12 squares. This fix would also help any plan that hands Freerouting copper we laid first. No answer needed.
-- Your training directive (learning bet): the critic (a small model that scores a routed 10 mm square from our own copper alone, so boards without a designer layout can be judged) runs after the next step; it must beat a plain hand rule on boards it did not train on. No answer needed.
+- Your advice on scoring sections of a board: the section score is built (10 mm squares, each compared with the designer's same square); on Nunchuk RF its 3 worst squares are the bus area in the upper middle (we use 6 vias where the designer used 1). Picture: runs/builder/e385/pcbench__nunchuk_rf_hw_NunchukRF_V3.png. If your section is not boxed there, tell us where; otherwise no answer needed.
+- Re-routing one square at a time: I stopped the try that handed Freerouting (the outside router) the whole board with one square's wires lifted; it put back 2 of 12 squares whole. Fixing how we write the board cut Freerouting's false "missing" connections on Aleste from 145 to 111, still far from KiCad's 34; the false ones sit on big nets like ground, far from the square. New try: hand Freerouting a small separate board holding only the square, so it never reads the rest. Its first step re-tries the same 12 squares (bar: 8 put back whole). No answer needed.
+- Your training directive (learning bet): the critic (a small model that scores a routed 10 mm square from our own copper alone, so boards without a designer layout can be judged) runs next; it must beat a plain hand rule on boards it did not train on. No answer needed.
 - Main bet: the fixed router is still being scored 3 times against the champion; verdict about 11-06 10:00. No answer needed.
-- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $39 of $140.
+- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $41 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -38,8 +38,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261105-200856-c1, 11-05 20:10)
-- Builder: pcb-pf3ax (p0, E385 step 7 of 8: why Freerouting sees 125-216 unrouted nets on our untouched DSN vs KiCad's 14; class table, fix top class; GO = within 5 on 3 of 4 boards), then pcb-fv1e8 (p1, E386 s1 critic vs hand rule, board folds).
-- Then E385 step 8: re-try the s4 12 windows, gate 8/12 whole, no new DRC; else stop with the class that failed.
+## Next (PLAN c20261105-204026-c1, 11-05 20:45)
+- Builder: pcb-fv1e8 (p0, E386 s1: dump windows, critic vs hand rule on board folds, model card), then pcb-36mus (p1, E387 s1: clipped window DSN; GO = FR start count = lifted on 11/12 and 8/12 whole, no new DRC, <60 s).
+- E385 stopped (2/12 whole; FR false opens 111/50/44/5 vs KiCad 34/12/10/2 on big nets). D015 now carried by E387 (budget 3).
 - Referee: pcb-n1jhh polls v63 x3, then verdict E380 vs v57 x3 (~11-06 10:00).
-- E385 s4: arm A 2/12 whole (Nunchuk w1, w2), 0/12 without new DRC (dangling stubs at cut edge).
+- runs/freerouting/freerouting.log is 8 GB (debug level): E387 s1 truncates it; ops to watch if it regrows.
