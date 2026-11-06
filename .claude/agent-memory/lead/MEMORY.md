@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Bare "&" in bd -d text trips the background-run hook (E399 bead refused) → write "and"](plan_bd_desc_ampersand_blocked.md) — 11-06
 - [Retitled bead kept old exp's body (x3ova E395 title, E389 spec; skipped a cycle) → bd show ready beads, rewrite -d on retitle](plan_retitled_bead_keeps_old_spec.md) — 11-06
 - [Empty job out.log ≠ failed: router/ launchers write rows to own file (e394s2 exit 0) → rg launcher for rows path](plan_empty_job_log_check_rows_file.md) — 11-06
 - [Gate on last budget step lost to a refused launch (E389, slot held by E394 job) → launch near-budget gate first; refused launch ≠ step](plan_gate_starved_by_job_slot.md) — 11-06

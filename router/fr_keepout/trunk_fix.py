@@ -122,6 +122,9 @@ def _stored(pcb, work, budget_s):
     if not f.exists() or json.loads(f.read_text()).get("board_key") != f.stem:
         return None
     os.environ.setdefault("E329_TRUNK_TYPE", "normal")
+    if os.environ.get("PCB_E398_CUT"):  # E398: drop the most-crossed runs (router/fr_keepout/trunk_cut.py)
+        from router.fr_keepout import trunk_cut
+        return trunk_cut.apply(str(f), pcb)
     return str(f)
 
 
