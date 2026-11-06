@@ -1,10 +1,11 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Your new advice on scoring sections of a board (not only whole boards): taken up as the main bet's next step. This cycle the builder builds a section score: each small window of our board compared with the designer's same window (vias, how many bus wires stay side by side, how even the spacing is, open connections), with a heat map, and checks it finds the Nunchuk RF section you saw among the 3 worst. Then a tool that re-routes one window alone in seconds, and a loop that refines each board's worst windows. No answer needed.
-- Main bet: moving a whole bus to another layer through a row of vias failed (on the 2 boards where rows fit, only 1.2x more vias in rows, 27% less side-by-side wire on srambo, 8 more open connections there); stopped. The fixed router is still being scored 3 times against the champion; verdict about 11-06 10:00. No answer needed.
-- Your training directive (learning bet): a one-step count of where lost side-by-side length goes, by plan choice, decides whether any choice is still worth learning. No answer needed.
-- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $33 of $140.
+- Your advice on scoring sections of a board: the section score is built. It cuts each board into 10 mm squares and compares each with the designer's same square (vias, bus wires kept side by side, open connections) in about 14 s a board. On Nunchuk RF its 3 worst squares are the bus area in the upper middle: there we use 6 vias where the designer used 1, and keep 0 mm of the bus side by side where the designer kept 13 mm. The picture is runs/builder/e385/pcbench__nunchuk_rf_hw_NunchukRF_V3.png (ours left, red = worse; the designer's right; worst squares boxed). If the section you saw is not boxed there, tell us where it is; otherwise no answer needed.
+- Next on that: a tool that re-routes one square alone (copper outside held fixed), tried on the 3 worst squares of 4 boards. Two older tools that re-routed whole nets in a window put back 0 of 10 and 0 of 26 windows, so this step first measures how many it puts back whole before any refine loop. No answer needed.
+- Main bet: the fixed router is still being scored 3 times against the champion; verdict about 11-06 10:00. No answer needed.
+- Your training directive (learning bet): a one-step count of where lost side-by-side length goes, by plan choice, decides whether any choice is still worth learning; it runs after the window step. No answer needed.
+- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $34 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -37,7 +38,7 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261105-184238-c1, 11-05 18:50)
-- Builder: pcb-38bom (p0, E385 step 1: section score, heat maps, Nunchuk top-3 windows, no routing runs), then pcb-5dvqz (p1, E384 tally, no job).
-- Referee: pcb-n1jhh polls v63 x3 (c1 done, c2/c3 running), then verdict E380 vs v57 x3.
-- E383 stopped (via-row trunks NO-GO). E385 next: step 2 = one-window re-route harness (copper outside fixed, < 60 s per try).
+## Next (PLAN c20261105-184910-c1, 11-05 18:55)
+- Builder: pcb-p8lgl (p0, E385 step 2: one-window re-route harness, 12 windows x 2 arms, go bar 8/12 put back whole, no new DRC, < 60 s), then pcb-5dvqz (p1, E384 tally, no job).
+- Referee: pcb-n1jhh polls v63 x3, then verdict E380 vs v57 x3.
+- E385 step 1 (informational): Nunchuk top 3 = bus area (6/1, 11/6, 4/7 vias; sbs 0/12.8, 3.6/16.4, 4.5/26.4 mm); mean window deficit vs bundle score Spearman -0.57 at 10 mm (n=19), weak.
