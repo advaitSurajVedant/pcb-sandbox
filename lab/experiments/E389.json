@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E386/E388 tried to predict the designer's window content from our copper or from pads (underfit). This learns a choice (which router setting) from labels made by routing each window several ways and scoring against the designer, a new data source; E134/E267 were re-lay engines on our whole board, not settings per clipped window.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-05T22:16:03",
+   "cycle": "20261105-221326-c1",
+   "by": "builder",
+   "note": "identity-arm gate with snap on 12 E391 windows, then oracle"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
