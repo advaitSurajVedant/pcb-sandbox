@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E395 measured how many windows fail; this sorts the failing links by their designer-board join (pours were never checked) and finds the Aleste_w2 crash.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-06T04:10:05",
+   "cycle": "20261106-040758-c1",
+   "by": "builder",
+   "note": "classify unrouted links of 5 failing windows by what joins them on designer board"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
