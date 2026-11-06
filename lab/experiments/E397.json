@@ -25,11 +25,11 @@
    "note": "Tally done, runs/builder/e397/tally.md: of 50 wires opens 21 have a core-trunk blocker (2 trunk-only, 19 mixed), 27 FR-only, 2 none. Designer crossed a trunk blocker by layer change on 9 of 21. Next fix: trunk layer/gap on bus nets, not order."
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Freerouting's own wires are the part that blocks most: of v63 run 2's 50 wires-cause opens, 27 are blocked only by Freerouting wires, 19 by trunks and Freerouting wires, 2 by trunks only, 2 list no blocker; the 21 trunk-blocked are all on Aleste and karabas-nano (the only boards with a trunk plan), and the designer crossed at least one of those trunk blockers on another layer on 9 of 21. Order is…",
  "created": "2026-11-06T03:55:07",
  "by": "lead",
  "cycle": "20261106-035420-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261106-035420-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-06T04:00:01",
+   "by": "lead",
+   "cycle": "20261106-035851-c1",
+   "what": "stopped: Freerouting's own wires are the part that blocks most: of v63 run 2's 50 wires-cause opens, 27 are blocked only by Freerouting wires, 19 by trunks and Freerouting wires, 2 by trunks only, 2 list no blocker; the 21 trunk-blocked are all on Aleste and karabas-nano (the only boards with a tru…"
   }
- ]
+ ],
+ "ended": "2026-11-06T04:00:01"
 }
