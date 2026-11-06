@@ -7,7 +7,7 @@
  "hypothesis": "The window harness is already usable for D015 when judged on the merged whole board, not on Freerouting's start count; lifting and re-routing our own worst squares improves the section score on some of them without new opens",
  "change": "Run scripts/window_clip.py (pad snap E400PAD=1, E399VIA=1) on our v63 run-2 routed boards instead of designer windows: per board the 3 worst squares by the section score; lifted re-route (not identity), 3 runs each; strip dangling stubs before DRC",
  "check": "Per square: merged board whole (0 new opens), new DRC errors besides dangling stubs, section score before/after, vias and side-by-side mm. Usable if >= 8 of 12 squares come back whole with no new DRC in 2 of 3 runs; worth a core refine exp if >= 4 squares gain >= .05 section score",
- "budget": 2,
+ "budget": 4,
  "why_budget": "",
  "why_new": "E385/E387/E389/E395/E399/E400 all gated on Freerouting's start count; this gates on the merged board and runs on our routed boards, not the designer's",
  "bugfix": "",
@@ -49,6 +49,12 @@
    "by": "lead",
    "cycle": "20261106-044426-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-06T05:05:23",
+   "by": "lead",
+   "cycle": "20261106-050452-c1",
+   "what": "budget +2: s2 named the part: 210 of 331 new DRC items (63%) hit the lifted nets' own copper kept outside the box, which the clip never carried; s3 tests that cause (carry own-net copper within box+1.5 mm as fixed, or lift it all) and checks class B (105) against widened-wire clearance; one test of…"
   }
  ]
 }

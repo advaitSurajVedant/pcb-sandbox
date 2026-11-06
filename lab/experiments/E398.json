@@ -23,6 +23,12 @@
    "cycle": "20261106-045846-c1",
    "by": "builder",
    "note": "fix pcbnew import in trunk_cut, smoke, relaunch"
+  },
+  {
+   "when": "2026-11-06T05:06:43",
+   "cycle": "20261106-050452-c1",
+   "by": "builder",
+   "note": "launch trunk-cut job e398s2b"
   }
  ],
  "status": "running",
