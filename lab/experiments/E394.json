@@ -17,6 +17,12 @@
    "cycle": "20261105-220413-c1",
    "by": "builder",
    "note": "snap_dsn shared function in trunk_fix.apply; karabas credit 10 of 23 (layer-defect 13 need fan-out stubs), Aleste 177 kept; whole-board export exact"
+  },
+  {
+   "when": "2026-11-05T22:28:40",
+   "cycle": "20261105-222605-c1",
+   "by": "builder",
+   "note": "step 2 prep: launcher router/e394_launch.py written; gpu-run refused until committed, launch next step"
   }
  ],
  "status": "running",
