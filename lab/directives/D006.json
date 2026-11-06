@@ -101,7 +101,8 @@
   "E372",
   "E376",
   "E377",
-  "E381"
+  "E381",
+  "E384"
  ],
  "result": "",
  "owner_note": "",
@@ -1035,6 +1036,12 @@
    "by": "lead",
    "cycle": "20261105-123026-c1",
    "what": "read: Learning which wires to bundle has no headroom left: the pair model matched the plain rule (.787 vs .767 of the designers' side-by-side length on 26 unseen boards). The loss is now in where the bus trunks run. First step: hand the trunk router the designers' own corridors on 4 boards; only if…"
+  },
+  {
+   "when": "2026-11-05T18:38:25",
+   "by": "lead",
+   "cycle": "20261105-183617-c1",
+   "what": "experiment E384: Which plan choice still has room for learning on the movable bus trunks: tally the oracle gaps by choice"
   }
  ]
 }

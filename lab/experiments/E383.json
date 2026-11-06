@@ -35,6 +35,12 @@
    "cycle": "20261105-160348-c1",
    "by": "builder",
    "note": "Step 3: counted rows on all 56 boards (karabas 76 vias, srambo 66, wavegen 14, 2 small; P8000/Aleste 0); leg-clearance drop added; karabas import check ok (DSN 76 vias, plan 76); launcher gets srambo. Launch refused: uncommitted router changes."
+  },
+  {
+   "when": "2026-11-05T18:41:21",
+   "cycle": "20261105-183617-c1",
+   "by": "builder",
+   "note": "Step 5 judge NO-GO: rows 93->113 (1.22x, karabas 1.45x, srambo 24->13), side-by-side srambo -27%, opens 16->24 (srambo 0->8). Failed part: rows cost opens on srambo and are not kept by Freerouting (planned 76/66 vias). See runs/builder/e383/judge.md"
   }
  ],
  "status": "running",

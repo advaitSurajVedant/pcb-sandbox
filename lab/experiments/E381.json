@@ -31,11 +31,11 @@
    "note": "judge: NO-GO, 0 of 4 boards >=+10 pct side-by-side"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The designers' corridors are the part that failed: given to the v61 bus trunks as an oracle, they kept less side-by-side length on karabas-nano (803 vs 999 mm, -20%), the same on P8000 (+1.2%) and PSLab (0%), and left 42 opens vs 39 on the 3 comparable boards (Aleste had no v61 baseline). Go bar was +10% on 2 of 4: not met, so no corridor map is trained. Our trunk lay, not the corridor choice, li…",
  "created": "2026-11-05T12:32:13",
  "by": "lead",
  "cycle": "20261105-123026-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261105-123026-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-05T18:37:23",
+   "by": "lead",
+   "cycle": "20261105-183617-c1",
+   "what": "stopped: The designers' corridors are the part that failed: given to the v61 bus trunks as an oracle, they kept less side-by-side length on karabas-nano (803 vs 999 mm, -20%), the same on P8000 (+1.2%) and PSLab (0%), and left 42 opens vs 39 on the 3 comparable boards (Aleste had no v61 baseline).…"
   }
- ]
+ ],
+ "ended": "2026-11-05T18:37:23"
 }

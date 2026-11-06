@@ -1,0 +1,47 @@
+{
+ "id": "E384",
+ "title": "Which plan choice still has room for learning on the movable bus trunks: tally the oracle gaps by choice",
+ "directive": "D006",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "After E365-E381 every designer oracle (pair list, variant pick, corridors) gained under .05 or lost; if no single choice (which buses get a trunk, layer per stretch, via-row site, order) is worth 1000 mm side by side on 2 of 4 boards, the learning bet must wait for the lay, and says so with numbers",
+ "change": "No router change: a script reads the existing v61 c1-c3 rows, the E373 loss table and the E381 oracle rows on Aleste, karabas-nano, PSLab, P8000, and assigns each lost mm of designer side-by-side length to one choice the plan makes or to the lay's mechanics",
+ "check": "Table per board: mm lost per choice and per mechanic; GO for a learn experiment only on a choice with >=1000 mm on 2 of 4 boards that no past oracle already tested",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E373 split loss into plan/lay vs Freerouting; this splits the plan/lay part by the choice that decides it, to pick the learning target",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-05T18:38:25",
+ "by": "lead",
+ "cycle": "20261105-183617-c1",
+ "similar": [
+  {
+   "id": "E374",
+   "score": 0.37
+  },
+  {
+   "id": "E373",
+   "score": 0.36
+  },
+  {
+   "id": "E365",
+   "score": 0.34
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on Aleste, karabas-nano, PSLab, P8000: v61 loses 10047 mm of designer side-by-side length on Aleste+karabas (93% plan/lay, E373); E381 corridors -20% karabas",
+ "history": [
+  {
+   "when": "2026-11-05T18:38:25",
+   "by": "lead",
+   "cycle": "20261105-183617-c1",
+   "what": "created"
+  }
+ ]
+}

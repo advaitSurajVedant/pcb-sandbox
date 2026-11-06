@@ -1,9 +1,9 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet (keep bus wires together): the fixed router (it keeps a board when Freerouting, the outside router we call, finishes without writing its result) is still being scored 3 times against the champion; about 7 hours in. The step that moves a whole bus to another layer through a row of vias finds rows on only 5 of the 56 test boards (karabas-nano 9 of 21 buses, srambo 5 of 12, three boards with a few); on the other 51, other nets' pins block the row. Its test on karabas-nano and srambo starts in the next builder step. If it helps only there, the next step routes the bus around those pins instead. No answer needed.
-- Your training directive (learning bet): the run that gives our bus router the designers' own bus paths finished on all 4 test boards; the builder judges it in the next step. Only if it keeps 10% more side-by-side length on 2 of the 4 do we train a path map on about 800 designer boards. No answer needed.
-- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $30 of $140.
+- Main bet (keep bus wires together): the fixed router (it keeps a board when Freerouting, the outside router we call, finishes without writing its result) is being scored 3 times against the champion; run 1 of 3 finished after 7.8 hours, so the verdict comes in about 16 hours. The test of moving a whole bus to another layer through a row of vias finished on karabas-nano and srambo (the only boards where such rows fit); the builder judges it next. No answer needed.
+- Your training directive (learning bet): giving our bus router the designers' own bus paths did not help: 20% less side-by-side wire on karabas-nano, no change on P8000 and PSLab, 3 more open connections. So we will not train a path map. Next, a one-step count of where the lost side-by-side length goes, split by the plan choice behind it, to find a choice still worth learning. If none is worth 1000 mm on 2 of 4 boards, learning waits until the bus layout itself improves. No answer needed.
+- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $31 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -36,7 +36,7 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261105-161212-c1, 11-05 16:15)
-- Builder (one step): pcb-z30p3 first (one command: launch the E383 job on karabas + srambo, set it blocked with the job id), then pcb-khgdz (E381 judge, go/no-go by its bead's bar).
-- Referee: pcb-n1jhh polls e14-v63-r123, then verdict E380 vs v57 x3. GAIN -> v63 champion, E383 builds on it.
-- E383 at step 4 of 5: its last step judges the job's rows (rows in vias >= 1.5x v61 c3; side-by-side not >5% below; opens not above).
+## Next (PLAN c20261105-183617-c1, 11-05 18:40)
+- Builder (one step): pcb-rg7yh (p0, E383 judge: vias in rows >= 1.5x v61; side-by-side not >5% below; opens not above), then pcb-5dvqz (E384 tally, no job).
+- Referee: pcb-n1jhh polls e14-v63-r123 (c1 done 28210 s, c2/c3 running), then verdict E380 vs v57 x3.
+- E381 stopped (corridor oracle NO-GO). E384 GO -> open a learn exp on that choice; NO-GO -> learn slot to the lay.
