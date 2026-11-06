@@ -17,6 +17,12 @@
    "cycle": "20261106-042946-c1",
    "by": "builder",
    "note": "measure misread window ends and classify why"
+  },
+  {
+   "when": "2026-11-06T04:36:26",
+   "cycle": "20261106-043443-c1",
+   "by": "builder",
+   "note": "layer-set read of misread via/XP ends; arms P and L on 5 windows"
   }
  ],
  "status": "running",
