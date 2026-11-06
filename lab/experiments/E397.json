@@ -1,0 +1,47 @@
+{
+ "id": "E397",
+ "title": "Whose copper blocks the 50 wires-cause opens of v63: our handed-over bus trunks or Freerouting's own wires, and how the designer got past them",
+ "directive": "D014",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Most wires-cause opens are blocked by nets the core laid as fixed trunks, which the designer passed over or under on another layer",
+ "change": "No router change: a script reads the v63 c2 autopsy blockers per open, marks each blocker net as core trunk or Freerouting-routed (trunk plan files of the run), and for each open checks the designer's route of the open net: layer(s), vias where it crosses the blocker",
+ "check": "Share of the 50 wires opens whose blockers are core trunks; per such open whether the designer crossed on another layer (via count) or went round; decides the next core step: trunk layer/gap vs order",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E217 asked what blocks failed trunks (pads); this asks what blocks the non-trunk nets that the fallback router v63 leaves open, after trunks were handed over",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-06T03:55:07",
+ "by": "lead",
+ "cycle": "20261106-035420-c1",
+ "similar": [
+  {
+   "id": "E217",
+   "score": 0.51
+  },
+  {
+   "id": "E330",
+   "score": 0.43
+  },
+  {
+   "id": "E392",
+   "score": 0.42
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano, P8000, PSLab, Aleste: v63 run 2 leaves 50 opens blocked by other nets' wires (karabas 14, P8000 13, PSLab 8, Aleste 8) of 109",
+ "history": [
+  {
+   "when": "2026-11-06T03:55:07",
+   "by": "lead",
+   "cycle": "20261106-035420-c1",
+   "what": "created"
+  }
+ ]
+}

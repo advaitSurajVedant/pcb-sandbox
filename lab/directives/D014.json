@@ -113,7 +113,8 @@
   "E383",
   "E392",
   "E394",
-  "E396"
+  "E396",
+  "E397"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -1005,6 +1006,12 @@
    "by": "lead",
    "cycle": "20261106-034351-c1",
    "what": "experiment E396: Trunk-end snap on the fallback router: score v64 = v63 + snap 3 times against the champion"
+  },
+  {
+   "when": "2026-11-06T03:55:07",
+   "by": "lead",
+   "cycle": "20261106-035420-c1",
+   "what": "experiment E397: Whose copper blocks the 50 wires-cause opens of v63: our handed-over bus trunks or Freerouting's own wires, and how the designer got past them"
   }
  ]
 }
