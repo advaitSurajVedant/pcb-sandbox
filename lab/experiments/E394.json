@@ -23,6 +23,12 @@
    "cycle": "20261105-222605-c1",
    "by": "builder",
    "note": "step 2 prep: launcher router/e394_launch.py written; gpu-run refused until committed, launch next step"
+  },
+  {
+   "when": "2026-11-05T22:31:44",
+   "cycle": "20261105-223001-c1",
+   "by": "builder",
+   "note": "launch 2-board route with trunk end snap"
   }
  ],
  "status": "running",
