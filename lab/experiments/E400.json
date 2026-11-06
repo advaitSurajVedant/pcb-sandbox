@@ -25,11 +25,11 @@
    "note": "layer-set read of misread via/XP ends; arms P and L on 5 windows"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The clipped-window DSN writer's pad ends are a partial cause, layers are not: 0 of 61 misread via/edge-pin ends lack a wire layer in their padstack; snapping pad ends within the pad radius to the centre cut misread links 78 -> 49 and start-unrouted medians 3/8/8/8/10 -> 3/4/5/7/5, but 0 of 5 failing windows read clean, so put-back stays 7 of 12 (bar 8). Left: pour/edge pins 16, pad-to-pad links w…",
  "created": "2026-11-06T04:30:41",
  "by": "lead",
  "cycle": "20261106-042946-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261106-042946-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-06T04:45:18",
+   "by": "lead",
+   "cycle": "20261106-044426-c1",
+   "what": "stopped: The clipped-window DSN writer's pad ends are a partial cause, layers are not: 0 of 61 misread via/edge-pin ends lack a wire layer in their padstack; snapping pad ends within the pad radius to the centre cut misread links 78 -> 49 and start-unrouted medians 3/8/8/8/10 -> 3/4/5/7/5, but 0 of…"
   }
- ]
+ ],
+ "ended": "2026-11-06T04:45:18"
 }
