@@ -7,7 +7,7 @@
  "hypothesis": "A window routed alone is a fast, cheap routing problem (5-25 s). Running it under several settings (via cost, preferred direction per layer) and scoring each against the designer's own copper gives labels that measure the board; if the best setting differs per window by enough, a model from the window's pads and ratsnest can pick it, and the window refine loop (E387) uses the pick.",
  "change": "Step 1 (oracle, no model): on 10 dev boards, 3 worst + 3 random windows each, lift the designer's copper in the whole clip box, re-route with 6 settings (via cost low/default/high x preferred directions default/swapped), score each with the section score vs the designer's window. Step 2: same on ~120 training boards, fit ridge/GBM on pad+ratsnest features to pick the setting. Step 3: held-out boards, model pick vs best single fixed setting.",
  "check": "Step 1 GO if best-of-6 per window beats the best single fixed setting by >= .10 mean section score on the 60 windows and the best setting is not the same one on >= 40% of windows; step 3 GO if the model pick beats the best fixed setting by >= .05 on held-out boards; else NO-GO with the numbers.",
- "budget": 3,
+ "budget": 5,
  "why_budget": "",
  "why_new": "E386/E388 tried to predict the designer's window content from our copper or from pads (underfit). This learns a choice (which router setting) from labels made by routing each window several ways and scoring against the designer, a new data source; E134/E267 were re-lay engines on our whole board, not settings per clipped window.",
  "bugfix": "",
@@ -61,6 +61,12 @@
    "by": "lead",
    "cycle": "20261105-220413-c1",
    "what": "also carries out D015"
+  },
+  {
+   "when": "2026-11-05T22:34:54",
+   "by": "lead",
+   "cycle": "20261105-223414-c1",
+   "what": "budget +2: Window harness gate rose 0 -> 7 of 12 after two back-side pad fixes (step 1); the last misreads sit on PSLab U3/U7 and Nunchuk w1. One step to fix them and pass the gate, one for the 60-window oracle that answers D015."
   }
  ],
  "directives": [
