@@ -592,3 +592,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-04 17:09 | referee | ok | 3 | 6/384 (79.5k) | 0 | 0 | 9b2e73de | The v61 screen (pcb-s0xs7, E329) is still running: 48 of 56 boards are done. I scored not… |
 | | logbook | | | | | | b8960947 | run history and failures updated |
 
+near-cap builder 69
