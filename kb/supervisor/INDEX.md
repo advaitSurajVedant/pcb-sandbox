@@ -68,3 +68,4 @@ One line per entry: recurring failure → cause → fix that worked. Newest firs
 - 2026-11-03 ENOTFOUND hit only the referee (0 tokens, 1140 s) with no open referee task and no version to score → continue, not retry (a retry re-runs an empty step)
 - 2026-11-03 ECONNRESET ("Connection dropped") is the same transient network loss as ENOTFOUND: 10 api_error retries over ~21 min, 0 tokens. Hit only lead:PLAN, later steps fine → continue (next cycle replans).
 - 2026-11-04 builder error_max_turns but the result file is complete (check its mtime against the transcript end, and that the last edit came before the last run): release the claim, append "close-out only, do not re-run", then continue, not retry.
+- 2026-11-06 a long ENOTFOUND outage (~1h40m, 6 steps over 2 cycles, ~19 min/step of retries) can cut a builder mid-step: note it on its bead; continue once the supervisor itself reaches the API.

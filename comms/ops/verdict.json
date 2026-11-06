@@ -1,1 +1,1 @@
-{"cycle": "20261104-122233-c1", "action": "continue", "retry_step": "", "reason": "builder hit the 60-message cap after writing the complete E352 step 3 result (gate FAIL); claim released with a close-out note, nothing broken", "human": ""}
+{"cycle": "20261106-061411-c1", "action": "continue", "retry_step": "", "reason": "API/DNS outage (ENOTFOUND) failed 6 steps from 05:35 to 07:12; it has cleared (this step reached the API), next cycle replans", "human": ""}
