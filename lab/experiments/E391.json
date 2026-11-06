@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E387 lifted the whole box; E390 added strip copper as obstacles. This one fixes the connectivity of cut nets (start > lifted) and zone fill, which neither did.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-05T21:23:23",
+   "cycle": "20261105-212050-c1",
+   "by": "builder",
+   "note": "identity arm, keep cut nets connected via outside fixed copper, zone fill in strip"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
