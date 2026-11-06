@@ -35,6 +35,18 @@
    "cycle": "20261105-224937-c1",
    "by": "builder",
    "note": "step 3: fan-out stubs (flag PCB_E394_FANOUT, off): karabas credit 14 of 23 (target 18 not met), Aleste 177 kept, 0 clearance violations (own check)"
+  },
+  {
+   "when": "2026-11-06T00:36:12",
+   "cycle": "20261106-001926-c1",
+   "by": "builder",
+   "note": "dogleg/staggered stubs for uncredited karabas fan-out chains"
+  },
+  {
+   "when": "2026-11-06T00:37:46",
+   "cycle": "20261106-001926-c1",
+   "by": "builder",
+   "note": "doglegs: karabas credit 15 of 23 (was 14), 1 dogleg only; vias walled; s4.md"
   }
  ],
  "status": "running",
