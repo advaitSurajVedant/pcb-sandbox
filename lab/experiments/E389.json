@@ -23,6 +23,12 @@
    "cycle": "20261105-223001-c1",
    "by": "builder",
    "note": "fix PSLab U3/U7 and Nunchuk w1 pad-centre misreads, rerun identity gate"
+  },
+  {
+   "when": "2026-11-05T22:36:03",
+   "cycle": "20261105-223414-c1",
+   "by": "builder",
+   "note": "list leftover FR items per window, fix U3/U7 cause, rerun gate"
   }
  ],
  "status": "running",
