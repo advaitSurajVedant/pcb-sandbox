@@ -142,6 +142,9 @@ def clip_dsn(cb, work, routed):
     text = rules.apply_board_rules(text, tree, minima)[0]
     text = re.sub(r'"([^"\n()]*/)"(\w+)""', r'"\1_\2_"', text)
     text, _ = R.keep_nets(text, set(routed))
+    if os.environ.get('E389SNAP', '1') == '1':
+        from router.fr_keepout.snap_ends import snap_dsn
+        text, _snap = snap_dsn(text, float(os.environ.get('E389TOL', '10')))
     dsn.write_text(text)
     return dsn, minima
 

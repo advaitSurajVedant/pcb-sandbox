@@ -34,6 +34,8 @@ def _pads(t):
         for p in re.finditer(r'\(pin (\S+)(?: \(rotate [-\d.]+\))? (\S+) ([-\d.]+) ([-\d.]+)\)', m.group(2)):
             pins[p.group(2)] = (stk.get(p.group(1).strip('"')) or (None, [0.0, 0.0]), float(p.group(3)), float(p.group(4)))
         images[m.group(1).strip('"')] = pins
+    lnames = re.findall(r'\n    \(layer ("[^"]+"|\S+)', t.split('(padstack', 1)[0])
+    mirror = dict(zip(lnames, lnames[::-1]))
     where = {}
     for cm in re.finditer(r'\(component ("[^"]+"|\S+)\n((?:\s+\(place .*\n)+)', t):
         img = cm.group(1).strip('"')
@@ -42,7 +44,8 @@ def _pads(t):
             for pn, ((ly, ext), px, py) in images.get(img, {}).items():
                 a = math.radians(rot)
                 if side == "back":
-                    px, a = -px, -a
+                    ly = {mirror.get(l, l) for l in ly} if ly else ly  # padstack layers are for the front side
+                    px = -px  # back part: mirror x, then rotate by +rot (checked on PSLab C32, rot 90)
                 if rot % 90:
                     hx = hy = max(ext)
                 elif round(rot / 90.0) % 2:
@@ -149,6 +152,15 @@ def snap_dsn(text, tol_um=10.0):
                 st["cut_points"] += 1
             if len(v) < 4:
                 st["dropped_wires"] += 1
+                return extra
+        d = v[:2]  # drop repeated points (a doubled stub snapped onto its pad becomes zero-length)
+        for i in range(2, len(v), 2):
+            if (v[i], v[i + 1]) != (d[-2], d[-1]):
+                d += v[i:i + 2]
+        if len(d) < len(v):
+            st["zero_len"] = st.get("zero_len", 0) + 1
+            v = d
+            if len(v) < 4:
                 return extra
         return pre + lay + " " + w + "  " + " ".join("%.1f" % a for a in v) + ")(net " + net + ")" + post + ")" + extra
 
