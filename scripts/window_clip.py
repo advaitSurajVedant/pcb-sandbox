@@ -20,7 +20,7 @@ from router import copper_normalize as CN  # noqa: E402
 
 E391 = os.environ.get("E391", "")   # "keep" = cut nets keep strip copper, zones kept; "ident" = same, nothing lifted
 ARM = "obst" if E391 else os.environ.get("E390", "")   # "" = current arm, "obst" = strip copper kept as fixed obstacles
-A, OUT, mm, inside = R3.A, Path("runs/builder/e391s2/" + E391 if E391 else "runs/builder/e390/" + (ARM or "cur") if os.environ.get("E390") is not None else "runs/builder/e387"), pcbnew.FromMM, R3.inside
+A, OUT, mm, inside = R3.A, Path("runs/builder/e401/lift" if os.environ.get("E401") else "runs/builder/e391s2/" + E391 if E391 else "runs/builder/e390/" + (ARM or "cur") if os.environ.get("E390") is not None else "runs/builder/e387"), pcbnew.FromMM, R3.inside
 PINS = []
 NORM = {}
 BAND = 2.0
@@ -304,7 +304,9 @@ def run_board(short, n, only=None):
             op = R3.open_by_net(dd)
             newop = sum(v - bopen.get(k, 0) for k, v in op.items() if v > bopen.get(k, 0))
             row["left_open"] = newop
-            row["new_drc"] = F.vdelta(F.vkeys(dd), bk)
+            nd = F.vdelta(F.vkeys(dd), bk)
+            row["dangling"] = nd.pop("track_dangling|Track", 0)   # E401: loose stubs counted apart, not a new error
+            row["new_drc"] = nd
             row["where"] = classify(dd, bd, B, list(PINS))
             row["whole"] = newop == 0
             o1, s1 = R3.sec(sdd, S.Side(A.parse_board(outp), clear), bundles, win, newop)

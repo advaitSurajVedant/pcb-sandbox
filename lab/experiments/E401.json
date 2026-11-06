@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E385/E387/E389/E395/E399/E400 all gated on Freerouting's start count; this gates on the merged board and runs on our routed boards, not the designer's",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-06T04:47:58",
+   "cycle": "20261106-044426-c1",
+   "by": "builder",
+   "note": "run lifted re-route of 3 worst squares on 4 v63 boards, measure merged"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
