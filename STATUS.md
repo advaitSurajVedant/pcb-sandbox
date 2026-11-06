@@ -2,10 +2,10 @@
 
 ## Now
 - Your advice on scoring sections of a board: the section score is built (10 mm squares, each compared with the designer's same square); on Nunchuk RF its 3 worst squares are the bus area in the upper middle (we use 6 vias where the designer used 1). Picture: runs/builder/e385/pcbench__nunchuk_rf_hw_NunchukRF_V3.png. If your section is not boxed there, tell us where; otherwise no answer needed.
-- Re-routing one square at a time: I stopped the try that handed Freerouting (the outside router) the whole board with one square's wires lifted; it put back 2 of 12 squares whole. Fixing how we write the board cut Freerouting's false "missing" connections on Aleste from 145 to 111, still far from KiCad's 34; the false ones sit on big nets like ground, far from the square. New try: hand Freerouting a small separate board holding only the square, so it never reads the rest. Its first step re-tries the same 12 squares (bar: 8 put back whole). No answer needed.
-- Your training directive (learning bet): the critic (a small model that judges a routed 10 mm square from our own copper alone) did not beat a plain hand rule on boards it never saw: +.06 on vias where it needed +.10, and the hand rule ranked whole squares better (.65 vs .60). Our copper alone says too little; the model learned as much on its training boards as on new ones. Stopped. New try: learn from about 200 designers' boards what a square should hold (how many vias, how much side-by-side wiring) from its pads and connections alone, which every new board has; our copper is then judged against that. Bar: beat a plain rule by .10 on boards it never saw. No answer needed.
+- Re-routing one square at a time: the small separate board holding only the square now works end to end (Freerouting, the outside router, takes 5-25 s per square and we paste the result back), but it put back 0 of 12 squares whole. One clear cause: we lifted wires only inside the square while the small board reaches 2 mm further, so wire stubs in that strip end loose and Freerouting never joins them. Next step lifts everything in the small board; same bar (8 of 12 put back whole). I gave this try 2 more steps, once; if it misses again it stops. No answer needed.
+- Your training directive (learning bet): next step learns from about 200 designers' boards what a 10 mm square should hold (vias, side-by-side wiring) from its pads and connections alone; bar: beat a plain rule by .10 on boards it never saw. It runs first this cycle. No answer needed.
 - Main bet: the fixed router is still being scored 3 times against the champion; verdict about 11-06 10:00. No answer needed.
-- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $42 of $140.
+- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $44 of $140.
 
 
 ## Results (referee)
@@ -39,8 +39,7 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261105-204648-c1, 11-05 20:50)
-- Builder: pcb-36mus (p0, E387 s1: clipped window DSN; GO = FR start count = lifted on 11/12 and 8/12 whole, no new DRC, <60 s), then pcb-xljfg (p1, E388 s1: pads+ratsnest -> designer vias / side-by-side mm per 10 mm window, train on manifest.jsonl boards, test on dev-v2; GO = +.10 rho over plain rule and rho >= .60).
-- E386 stopped (critic +.06/+.12 over hand rule; hand rule best on whole score .647). D006 now carried by E388 (budget 2).
+## Next (PLAN c20261105-210148-c1, 11-05 21:05)
+- Builder: pcb-xljfg (p0, E388 s1: pads+ratsnest -> designer vias / side-by-side mm per 10 mm window; GO = +.10 rho over plain rule, rho >= .60, model card), then pcb-vp0wk (p1, E387 s2: lift whole clip box; GO = start count = lifted on 11/12, 8/12 whole, no new DRC, <60 s).
+- E387 s1 NO-GO (start count 1/12, whole 0/12, 11-29 track_dangling per window: stubs in the 2 mm clip margin); budget 3 -> 5, extended once.
 - Referee: pcb-n1jhh polls v63 x3, then verdict E380 vs v57 x3 (~11-06 10:00).
-- runs/freerouting/freerouting.log is 8 GB (debug level): E387 s1 truncates it; ops to watch if it regrows.

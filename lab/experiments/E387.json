@@ -7,7 +7,7 @@
  "hypothesis": "Freerouting fails window re-routes because it reads the whole board and chokes on big nets' wiring outside the window; a clipped board holding only the window (outline = window + 2 mm, its lifted nets with edge crossings as fixed pins, all other copper inside as fixed obstacles) starts with exactly the lifted connections and puts windows back whole in seconds.",
  "change": "Step 1: scripts/window_clip.py writes the clipped DSN from a routed board and a window box; identity check (FR start count = lifted connections) and arm A (FR frozen settings, 30 s) on E385 s4's 12 windows; paste back, KiCad DRC on the whole board. Step 2: on each board's 3 worst windows (section_score.py) try 3 plan choices (via cost order, layer of the bus, net order) and keep one only if the section score rises with no new DRC. Step 3: whole-board check of the refined boards against v63 c1.",
  "check": "Step 1 GO: FR start count equals the lifted connections on 11 of 12 windows, and 8 of 12 windows put back whole with no new DRC marks, each under 60 s. Final: refined worst windows cut vias 20% or more and raise side-by-side mm, no new opens or DRC errors on the whole board.",
- "budget": 3,
+ "budget": 5,
  "why_budget": "",
  "why_new": "E139 and E385 handed Freerouting the whole board with a window's nets lifted (its read of big nets outside the window fails: 111 vs 34 false opens on Aleste); E267 used our own search. This gives Freerouting a separate small board of the window alone, so nothing outside it is read.",
  "bugfix": "",
@@ -55,6 +55,12 @@
    "by": "lead",
    "cycle": "20261105-204026-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-05T21:02:43",
+   "by": "lead",
+   "cycle": "20261105-210148-c1",
+   "what": "budget +2: s1 found one concrete defect: lifted nets' stubs between window and the 2 mm clip margin end loose (11-29 track_dangling per window; FR start 10-28 vs lifted 9-17). s2 lifts the whole clip box so pins and boundary terminals are the only ends; same gate. Extended once; stop if s2 misses."
   }
  ]
 }
