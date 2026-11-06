@@ -7,7 +7,7 @@
  "hypothesis": "A trunk laid before Freerouting blocks nets that must cross it. At plan time, count for each trunk run how many other nets' pin-to-pin lines cross it; handing the most-crossed runs back to Freerouting as plain nets gives crossers room.",
  "change": "Step 1: crossing count per trunk run on Aleste and karabas-nano and whether the 21 blocker trunks rank on top. Step 2: drop runs above the cut in the trunk plan (env switch in router/), one run each of v64 + cut on both boards.",
  "check": "Opens blocked by trunks on Aleste + karabas-nano fall from 21 to 10 or fewer, and total opens on the two boards stay at or under v64's run (informational, then Referee).",
- "budget": 3,
+ "budget": 4,
  "why_budget": "",
  "why_new": "E215 moved trunk layers and E383 added via rows; this removes trunk copper where crossers need room, chosen by a plan-time crossing count, no designer data",
  "bugfix": "",
@@ -61,6 +61,12 @@
    "by": "lead",
    "cycle": "20261106-035851-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-06T05:08:34",
+   "by": "lead",
+   "cycle": "20261106-050809-c1",
+   "what": "budget +1: the job launched in step 3 (v64 + trunk cut on Aleste and karabas-nano) needs one step to read: autopsy both boards and judge the gate (trunk-blocked opens 19 to 10 or fewer, total opens 51 or fewer, side-by-side mm within 10% of v64)"
   }
  ]
 }
