@@ -55,11 +55,11 @@
    "note": "s2: karabas 19 opens (v57 med 10), Aleste 32 (v57 med 43); report runs/builder/e394/s2.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The trunk-end snap is the part that worked on through-hole boards and half-worked on fine-pitch SMD: it credited 15 of 23 failing karabas chains (target 18; the other 8 end on bottom-layer copper at 0.8 mm QFP pads where no via fits) and kept Aleste's 177. One routed run each: Aleste 32 opens vs champion v57 runs 55/36/43 (below all three), karabas 19 vs 22/10/10 (18 blocked by wires; 15 of 139 t…",
  "created": "2026-11-05T21:50:33",
  "by": "lead",
  "cycle": "20261105-214933-c1",
@@ -103,6 +103,13 @@
    "by": "lead",
    "cycle": "20261106-033906-c1",
    "what": "budget +1: the routed 2-board job (e394s2) finished: Aleste 32 opens (v57 median 43, v61 45/53), karabas 19 (wires 18); one builder step to write the comparison table and find why karabas got more wire-blocked opens, then the lead decides a version"
+  },
+  {
+   "when": "2026-11-06T03:44:57",
+   "by": "lead",
+   "cycle": "20261106-034351-c1",
+   "what": "stopped: The trunk-end snap is the part that worked on through-hole boards and half-worked on fine-pitch SMD: it credited 15 of 23 failing karabas chains (target 18; the other 8 end on bottom-layer copper at 0.8 mm QFP pads where no via fits) and kept Aleste's 177. One routed run each: Aleste 32 op…"
   }
- ]
+ ],
+ "ended": "2026-11-06T03:44:57"
 }
