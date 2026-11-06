@@ -4,9 +4,9 @@
 - Your advice on scoring sections of a board: the section score is built (10 mm squares, each compared with the designer's same square); on Nunchuk RF its 3 worst squares are the bus area in the upper middle (we use 6 vias where the designer used 1). Picture: runs/builder/e385/pcbench__nunchuk_rf_hw_NunchukRF_V3.png. If your section is not boxed there, tell us where; otherwise no answer needed.
 - Main bet: the router that falls back when Freerouting loses a board (v63) is still being scored 3 times; verdict about 11-06 10:00. Its second run left 109 connections open on 10 boards (the champion's older reading: 280) and keeps 71% of the designers' side-by-side bus length (was 48%). One run is not a verdict. No answer needed.
 - Bus wire ends put exactly on their pads (v64 = v63 + that fix) is registered; the Referee scores it 3 times right after v63. No answer needed.
-- Re-routing one square at a time (your section directive): putting a square back unchanged works (whole board connected, same score). But really re-routing the 3 worst squares on 4 of our boards (Nunchuk RF included) failed: 0 of 12 came back clean; the new wires touch or cross wires we kept (in about 30 of 36 runs). Next: find whose wires they hit (wires just outside the square that the outside router never saw, or wires it saw but ignored), which says the fix. No answer needed.
-- Pre-planned bus wires that block crossing wires: the routing run crashed at the start (a part of the new switch needs a KiCad library the router's environment lacks). The builder fixes that, checks it in 2 minutes, and starts the hour-long run again. No answer needed.
-- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $15 of $140.
+- Re-routing one square at a time (your section directive): the cause of the bad re-routes is found. Most new wires (63%) run into the same nets' own wires just outside the square: we lift only the square, but the outside router was never shown those wires, so it routed over them. Next: show it those wires as fixed and re-run the same 12 squares; if 8 of 12 come back clean, re-routing squares becomes a real router step. No answer needed.
+- Pre-planned bus wires that leave room for crossing wires: the crash is fixed and checked (2 seconds on both test boards); the hour-long run starts this step. No answer needed.
+- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $16 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -39,8 +39,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261106-045846-c1, 11-06 05:00)
-- No new directives. E401 s1: lifted re-route 0/12 squares whole+clean (bar 8), 0 gain (bar 4); shorts/crossings vs kept copper in ~30/36 runs; PSLab score .76-.85 -> .11-.17 every run. s2 (pcb-nfs6k) sorts those hits A-E (outside-clip copper / fixed in DSN / old copper not removed / FR outside box) -> names the fix.
-- Builder: pcb-6jbke P0 (E398 fix pcbnew import, smoke, relaunch), then pcb-nfs6k (E401 s2, no job).
+## Next (PLAN c20261106-050452-c1, 11-06 05:05)
+- No new directives. E401 s2: of 331 new DRC items on 12 merged squares, 210 (63%) hit the lifted nets' own copper outside the box (clip carries it only inside the box), 105 other-net fixed copper (unexplained; widening?), 16 beyond the clip. Budget +2 (now 4).
+- Builder: pcb-6jbke P0 (E398 launch only: gpu-run e398s2b, block with job id), then pcb-2d67t (E401 s3: carry own-net copper within box+1.5 mm as fixed, re-run 12 squares, bar 8 whole+clean / 4 gain; sample 10 class-B pairs).
 - Referee: pcb-n1jhh (v63 verdict, E380), then pcb-b9osd (score v64, E396).
-- E401 s2 names one part -> open a core section-refine fix exp in E380's slot after its verdict; D015 stays on E401 until then.
+- E401 s3 meets bar -> core section-refine exp in E380's slot after its verdict; else stop E401 with the part named.
