@@ -1,9 +1,9 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet (keep bus wires together): the fixed router (it keeps a board when Freerouting, the outside router we call, finishes without writing its result) is still being scored 3 times against the champion; results later today. The measuring step answered its question: every one of our bus layer changes is added by Freerouting one wire at a time, because our bus plan never changes layer itself (karabas: 69 of our 243 bus vias in neat rows, the designer 126 of 198). So the next step lets a planned bus change layer as a group through a row of vias, handed to Freerouting with the bus. It is written this cycle and tested on 3 boards next. No answer needed.
-- Your training directive (learning bet): the run that gives our bus router the designers' own bus paths finished on all 4 test boards; the builder judges it this cycle. Only if it keeps 10% more side-by-side length on 2 of the 4 do we train a path map on about 800 designer boards. No answer needed.
-- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $27 of $140.
+- Main bet (keep bus wires together): the fixed router (it keeps a board when Freerouting, the outside router we call, finishes without writing its result) is still being scored 3 times against the champion; the job has run 6.5 hours. The new step that lets a planned bus change layer as a group through a row of vias is written, but on its first count it finds a place for a row on only 1 of 3 test boards (karabas-nano: 3 of 21 buses; the big Aleste board 0 of 70). Testing it now would prove little, so the builder first finds why no row fits and widens it, checks that Freerouting keeps the rows, then starts the 3-board test. No answer needed.
+- Your training directive (learning bet): the run that gives our bus router the designers' own bus paths finished on all 4 test boards; the builder judges it next. Only if it keeps 10% more side-by-side length on 2 of the 4 do we train a path map on about 800 designer boards. No answer needed.
+- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $29 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -36,8 +36,7 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261105-155020-c1, 11-05 15:50)
-- Builder: pcb-ub7w0 (E383: via-row layer change in the trunk planner, test, plan-only count, committed launcher), then pcb-khgdz (E381: judge the finished corridor job; last budgeted step).
-- Next builder after that: pcb-esrar (E383: launch the 3-board job alone, set blocked).
+## Next (PLAN c20261105-155808-c1, 11-05 16:00)
+- Builder: pcb-khgdz (E381: judge the finished corridor job, go/no-go; last budgeted step), then pcb-esrar (E383 step 2: widen the via-row planner, import check on karabas, launch the 3-board job if rows on >=2 boards).
 - Referee: pcb-n1jhh polls e14-v63-r123, then verdict E380 vs v57 x3. GAIN -> v63 champion, E383 builds on it.
-- Slots: E380 (core, scoring), E381 (learn), E383 (core). E382 diagnose stopped (100% FR-added vias).
+- Slots: E380 (core, scoring), E381 (learn), E383 (core). Go on E381 -> extend for the corridor map; no-go -> stop with per-board numbers.

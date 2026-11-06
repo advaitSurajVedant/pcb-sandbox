@@ -17,6 +17,18 @@
    "cycle": "20261105-155020-c1",
    "by": "builder",
    "note": "Group via-row in trunk planner (arm PCB_E383), unit test, plan-only count, launcher"
+  },
+  {
+   "when": "2026-11-05T16:00:28",
+   "cycle": "20261105-155808-c1",
+   "by": "builder",
+   "note": "Widen via-row planner (stagger/slide/all layers, mirrored order), import check on karabas, launch 3-board job"
+  },
+  {
+   "when": "2026-11-05T16:02:32",
+   "cycle": "20261105-155808-c1",
+   "by": "builder",
+   "note": "Step 2: widened planner (ribbon slides sideways to 15 mm): karabas 3->9 buses with a row (76 vias); P8000 and Aleste stay 0 because through-hole pads block both layers. Not launched (needs rows on >=2 of 3 boards)."
   }
  ],
  "status": "running",

@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 STEP = 0.25      # mm, sampling along the ribbon
 LEAD = 1.0       # mm, ribbon starts this far from the pin ends (leg to the pad before it)
+OFFSETS = (0.0, 1.0, -1.0, 2.0, -2.0, 3.0, -3.0, 4.5, -4.5, 6.0, -6.0, 8.0, -8.0, 11.0, -11.0, 15.0, -15.0)  # mm, ribbon slid sideways
 MARGIN = 0.3     # mm, extra room between a row and the blocked stretch
 
 
@@ -94,6 +95,34 @@ def _foot_clear(pts, pads, own, rad):
     return True
 
 
+def _find_pairs(pts, bh, bo, ns, u, n, pitch, vd, clr, pads, own, rad):
+    pairs, k = [], 0
+    while k < ns:
+        if not bh[k]:
+            k += 1
+            continue
+        k2 = k
+        while k2 + 1 < ns and bh[k2 + 1]:
+            k2 += 1
+        r1 = r2 = None
+        kk = k - int(MARGIN / STEP) - 1
+        while kk >= 0:
+            if not bh[kk] and _foot_clear(row_positions(pts[kk], u, n, pitch, vd, clr), pads, own, rad):
+                r1 = kk
+                break
+            kk -= 1
+        kk = k2 + int(MARGIN / STEP) + 1
+        while kk < ns:
+            if not bh[kk] and _foot_clear(row_positions(pts[kk], u, n, pitch, vd, clr), pads, own, rad):
+                r2 = kk
+                break
+            kk += 1
+        if r1 is not None and r2 is not None and not any(bo[r1:r2 + 1]) and (not pairs or r1 > pairs[-1][1]):
+            pairs.append((r1, r2))
+        k = k2 + 1
+    return pairs
+
+
 def plan_buses(inp, stored=None):
     """-> (info list per bus, new segments, vias). A bus with no valid row gets info only. `stored`: plan dict whose segments of a
     row bus's nets are replaced by the ribbon copper."""
@@ -137,47 +166,35 @@ def plan_buses(inp, stored=None):
         hw = (n - 1) / 2.0 * pitch + w / 2.0 + clr
         ns = int((L - 2 * LEAD) / STEP) + 1
         ss = [LEAD + k * STEP for k in range(ns)]
-        pts = [(ca[0] + u[0] * s, ca[1] + u[1] * s) for s in ss]
-        bh = _blocked(pts, pads, home, hw, own)
-        if not any(bh):
+        rad = vd / 2.0 + clr
+        pairs, off, free0 = [], 0.0, False
+        for off in OFFSETS:
+            pts = [(ca[0] + u[0] * s_ + v[0] * off, ca[1] + u[1] * s_ + v[1] * off) for s_ in ss]
+            bh = _blocked(pts, pads, home, hw, own)
+            if not any(bh):
+                if off == 0.0:
+                    free0 = True
+                    break
+                continue
+            bo = _blocked(pts, pads, other, hw, own)
+            pairs = _find_pairs(pts, bh, bo, ns, u, n, pitch, vd, clr, pads, own, rad)
+            if pairs:
+                break
+        if free0:
             rec["why"] = "home layer free"
             continue
-        bo = _blocked(pts, pads, other, hw, own)
-        rad = vd / 2.0 + clr
-        pairs, k = [], 0
-        while k < ns:
-            if not bh[k]:
-                k += 1
-                continue
-            k2 = k
-            while k2 + 1 < ns and bh[k2 + 1]:
-                k2 += 1
-            # row before [k], row after [k2]; search outward for a clear footprint
-            r1 = r2 = None
-            kk = k - int(MARGIN / STEP) - 1
-            while kk >= 0:
-                if not bh[kk] and _foot_clear(row_positions(pts[kk], u, n, pitch, vd, clr), pads, own, rad):
-                    r1 = kk
-                    break
-                kk -= 1
-            kk = k2 + int(MARGIN / STEP) + 1
-            while kk < ns:
-                if not bh[kk] and _foot_clear(row_positions(pts[kk], u, n, pitch, vd, clr), pads, own, rad):
-                    r2 = kk
-                    break
-                kk += 1
-            if r1 is not None and r2 is not None and not any(bo[r1:r2 + 1]) and (not pairs or r1 > pairs[-1][1]):
-                pairs.append((r1, r2))
-            k = k2 + 1
         if not pairs:
-            rec["why"] = "blocked but no row fits or other layer blocked too"
+            nb = sum(bo[k] for k in range(ns) if bh[k])
+            nh = sum(bh)
+            rec["why"] = "blocked; other layer also blocked on %d of %d home-blocked samples" % (nb, nh) if nb else "blocked; no clear spot for a row"
+            rec["why_kind"] = "other_layer" if nb else "no_spot"
             continue
         rec.update(rows=2 * len(pairs), vias_per_row=n, why="ok", pitch=round(pitch, 3),
                    staggered=pitch < vd + clr, lengths=[round((r2 - r1) * STEP, 2) for r1, r2 in pairs])
         # ribbon copper: pin leg -> trunk start -> (row, other layer, row)* -> trunk end -> pin leg
         names_by_wire = list(b["nets"])
         for i in range(n):
-            t = (rank[i] - (n - 1) / 2.0) * pitch
+            t = (rank[i] - (n - 1) / 2.0) * pitch + off
             ta = (ca[0] + v[0] * t + u[0] * LEAD, ca[1] + v[1] * t + u[1] * LEAD)
             tb = (cb[0] + v[0] * t - u[0] * LEAD, cb[1] + v[1] * t - u[1] * LEAD)
             cur, curl = ta, home
