@@ -2,10 +2,10 @@
 
 ## Now
 - Your advice on scoring sections of a board: the section score is built (10 mm squares, each compared with the designer's same square); on Nunchuk RF its 3 worst squares are the bus area in the upper middle (we use 6 vias where the designer used 1). Picture: runs/builder/e385/pcbench__nunchuk_rf_hw_NunchukRF_V3.png. If your section is not boxed there, tell us where; otherwise no answer needed.
-- Re-routing one square at a time: the small separate board holding only the square now works end to end (Freerouting, the outside router, takes 5-25 s per square and we paste the result back), but it put back 0 of 12 squares whole. One clear cause: we lifted wires only inside the square while the small board reaches 2 mm further, so wire stubs in that strip end loose and Freerouting never joins them. Next step lifts everything in the small board; same bar (8 of 12 put back whole). I gave this try 2 more steps, once; if it misses again it stops. No answer needed.
-- Your training directive (learning bet): predicting what a 10 mm square should hold from its pads and connections alone missed its bar (it ranked the designer's via count per square at .51, the bar was .60; a plain rule did as well on side-by-side wiring). New bet: take each square of a designer's board, re-route it alone under 6 router settings (how costly a via is, which way each layer runs), score each against the designer's own copper, and learn which setting suits which square. First step checks there is something to learn: the best setting per square must beat the best single setting by .10. It runs right after the re-routing step below. No answer needed.
+- Re-routing one square at a time: lifting everything in the small separate board fixed the loose wire ends, but 0 of 12 squares came back without new wiring errors (bar 8), so that try is stopped as promised. Likely reason: the small board reaches 1.5 mm past the square and the neighbouring wires in that strip are missing from it, so Freerouting (the outside router) lays wires where real copper sits. Next builder step only measures where the errors fall and tries the small board with those neighbouring wires included (one step). No answer needed.
+- Your training directive (learning bet): re-route each square of a designer's board under 6 router settings and learn which setting suits which square. It needs clean squares to score, so it waits for the step above. No answer needed.
 - Main bet: the fixed router is still being scored 3 times against the champion; verdict about 11-06 10:00. No answer needed.
-- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $45 of $140.
+- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $46 of $140.
 
 
 ## Results (referee)
@@ -39,7 +39,7 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261105-210710-c1, 11-05 21:10)
-- Builder: pcb-vp0wk (p1, E387 s2: lift whole clip box; GO = start count = lifted on 11/12, 8/12 whole, no new DRC, <60 s), then pcb-x3ova (p1, E389 s1 oracle: 10 dev boards x 6 windows x 6 FR settings from the designer's copper; GO = best-of-6 >= best fixed + .10 and >= 40% differ). x3ova depends on vp0wk.
-- E388 stopped: pads+ratsnest ridge vias rho .509 vs rule .355 (bar .60); side-by-side rule .599 beat ridge .473.
+## Next (PLAN c20261105-211457-c1, 11-05 21:20)
+- Builder: pcb-4w9fe (p0, E390 diagnose, 1 step: classify new DRC marks inside box / strip / boundary pins on the 12 E387 windows; arm with outside strip copper as fixed obstacles; confirmed if >= 60% of marks in strip/boundary and obstacle arm 8/12 whole with no new DRC), then pcb-x3ova (p1, E389 s1 oracle, depends on 4w9fe; uses the clean arm).
+- E387 stopped: whole-box lift dangling 11-29 -> 0-12 but 0/12 whole without new DRC, 3/12 whole.
 - Referee: pcb-n1jhh polls v63 x3, then verdict E380 vs v57 x3 (~11-06 10:00).

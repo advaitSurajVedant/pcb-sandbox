@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Clipped window: outline strip lacks outside copper → 0/12 clean (E387 stop) → diagnose marks by place first (E390)](plan_clip_outline_strip_missing_copper.md) — 11-05
 - [Designer-free critic 2x underfit (E386, E388 .509<.60) → learn FR setting per clipped window from re-route labels (E389)](plan_designer_free_critic_third_try_stop.md) — 11-05
 - [Window critic from our copper underfits (E386 +.06 vias, train=held-out) → learn designer window contents from pads (E388)](plan_critic_from_own_copper_underfits.md) — 11-05
 - [Window re-route on whole-board DSN failed 3x (E139, E385 s5 export fix 1/4) → clipped window DSN, gate start count (E387)](plan_window_reroute_needs_clipped_board.md) — 11-05

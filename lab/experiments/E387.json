@@ -37,11 +37,11 @@
    "note": "NO-GO step 2: lifted the whole clip box + boundary pins at cut stub ends. Dangling gone (0-12 left), but start count equals lifted 1/12 (FR counts each boundary pin as an item: 11-40 vs 13-33), whole 3/12 and all 12 have new shorts/crossings/clearance: the outline sits 1.5 mm beyond the box, so FR…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The clipped small board is the part that failed: lifting the whole clip box fixed loose stubs (dangling 11-29 -> 0-12 per window) but 0 of 12 windows came back whole without new DRC (bar 8), 3 of 12 whole at all; every window gained shorts/clearance marks. Likely cause, untested: the small board's outline sits 1.5 mm outside the lifted box, so Freerouting routes in a strip where the outside coppe…",
  "created": "2026-11-05T20:41:56",
  "by": "lead",
  "cycle": "20261105-204026-c1",
@@ -73,6 +73,13 @@
    "by": "lead",
    "cycle": "20261105-210148-c1",
    "what": "budget +2: s1 found one concrete defect: lifted nets' stubs between window and the 2 mm clip margin end loose (11-29 track_dangling per window; FR start 10-28 vs lifted 9-17). s2 lifts the whole clip box so pins and boundary terminals are the only ends; same gate. Extended once; stop if s2 misses."
+  },
+  {
+   "when": "2026-11-05T21:15:45",
+   "by": "lead",
+   "cycle": "20261105-211457-c1",
+   "what": "stopped: The clipped small board is the part that failed: lifting the whole clip box fixed loose stubs (dangling 11-29 -> 0-12 per window) but 0 of 12 windows came back whole without new DRC (bar 8), 3 of 12 whole at all; every window gained shorts/clearance marks. Likely cause, untested: the small…"
   }
- ]
+ ],
+ "ended": "2026-11-05T21:15:45"
 }
