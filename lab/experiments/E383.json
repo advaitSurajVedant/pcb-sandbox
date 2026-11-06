@@ -43,11 +43,11 @@
    "note": "Step 5 judge NO-GO: rows 93->113 (1.22x, karabas 1.45x, srambo 24->13), side-by-side srambo -27%, opens 16->24 (srambo 0->8). Failed part: rows cost opens on srambo and are not kept by Freerouting (planned 76/66 vias). See runs/builder/e383/judge.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The via-row trunk plan is the part that failed: on karabas-nano and srambo (the only boards where rows fit) vias in rows went 93 -> 113 (1.22x, gate 1.5x), side-by-side mm fell 998.9 -> 981.0 on karabas and 867.1 -> 633.6 (-27%) on srambo, opens 16 -> 24 (srambo 0 -> 8). Of 142 planned row vias Freerouting kept few in rows (srambo 13 of 66): rows planned before routing are not kept and cost room.",
  "created": "2026-11-05T15:51:40",
  "by": "lead",
  "cycle": "20261105-155020-c1",
@@ -79,6 +79,13 @@
    "by": "lead",
    "cycle": "20261105-160348-c1",
    "what": "budget +1: Step 2 was recorded twice in one builder step (16:00 and 16:02), so 3/4 shows 2 real steps; one more step lets the karabas-type boards (where rows fit) be launched and judged"
+  },
+  {
+   "when": "2026-11-05T18:43:40",
+   "by": "lead",
+   "cycle": "20261105-184238-c1",
+   "what": "stopped: The via-row trunk plan is the part that failed: on karabas-nano and srambo (the only boards where rows fit) vias in rows went 93 -> 113 (1.22x, gate 1.5x), side-by-side mm fell 998.9 -> 981.0 on karabas and 867.1 -> 633.6 (-27%) on srambo, opens 16 -> 24 (srambo 0 -> 8). Of 142 planned row…"
   }
- ]
+ ],
+ "ended": "2026-11-05T18:43:40"
 }

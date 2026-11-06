@@ -3,11 +3,13 @@
  "text": "I think you need to adjust scoring and testing doing a whole board and then scoring it to evualuate is slow and not great. If you are doing bad routing you should be able to take chunks / sections of the board and score those and see if its good or not. Just as an example for nunchuk_rf_hw_NunchukRF_V3 i notice in one section the designer bundled the wires better in one small area and then used less vias to just route under it while ours instead put more vias and tried routing it worse. You need better metrics for partial scoring and also do a better job of partial routing and scoring and refining. You should be able to test sections of a board and score and see if its good or not and make adjustments and figure out how to improve those sections at a small scale. This won't be perfect but its doable. Its all about spacing choosing the right connections ect. Especially on the larger boards where they just seem to have better visual spacing while your design bundles are a lot more crammed and still not as clean.",
  "when": "2026-11-05T18:14:54",
  "source": "dashboard",
- "status": "new",
- "reading": "",
- "plan": "",
+ "status": "planned",
+ "reading": "Judging a change only by routing a whole board and scoring the whole board is slow and blunt. You want a score for a section of a board, compared with what the designer did in that same section (how many vias, how well wires are bundled, how evenly they are spaced, which connections pass where), and a loop that re-routes and refines one section at a time at small scale until it scores well. Your example: on the Nunchuk RF board the designer bundled wires in one small area and passed under it with fewer vias, where we used more vias and routed worse; on larger boards their spacing looks even and ours crammed.",
+ "plan": "Experiment E385, the main bet's next step. This cycle the builder builds the section score: it cuts each board into windows and compares each window with the designer's (vias, side-by-side bundle length, wire spacing and its evenness, open connections), draws a heat map, and checks it finds your Nunchuk section among the 3 worst. Next: a harness that re-routes one window alone with copper outside held fixed (seconds per try instead of minutes to hours per board), then a refine loop on each board's worst windows, kept only where the section score rises and the whole board stays legal.",
  "question": "",
- "experiments": [],
+ "experiments": [
+  "E385"
+ ],
  "result": "",
  "owner_note": "",
  "history": [
@@ -16,6 +18,18 @@
    "by": "owner",
    "cycle": "",
    "what": "from the owner (dashboard)"
+  },
+  {
+   "when": "2026-11-05T18:44:15",
+   "by": "lead",
+   "cycle": "20261105-184238-c1",
+   "what": "experiment E385: Section score and section refine: score each window of a routed board against the designer's same window, re-route the worst windows alone"
+  },
+  {
+   "when": "2026-11-05T18:44:21",
+   "by": "lead",
+   "cycle": "20261105-184238-c1",
+   "what": "read: Experiment E385, the main bet's next step. This cycle the builder builds the section score: it cuts each board into windows and compares each window with the designer's (vias, side-by-side bundle length, wire spacing and its evenness, open connections), draws a heat map, and checks it finds y…"
   }
  ]
 }
