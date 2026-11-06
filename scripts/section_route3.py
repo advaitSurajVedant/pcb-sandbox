@@ -32,6 +32,9 @@ BOARDS = {"Nunchuk": "pcbench__nunchuk_rf_hw_NunchukRF_V3", "Aleste": "pcbench__
           "karabas-nano": "pcbench__karabas-nano_karabas-nano-revB", "PSLab": "pcbench__kitspace_PSLab"}
 MARGIN, RING, VIA_B = 1.0, 0.5, 200
 MAXNETS = 10
+OPEN_NETS = {}
+ZALL = set()
+BASE = [None]
 mm = pcbnew.FromMM
 
 
@@ -158,11 +161,65 @@ def single_pin(text, keep):
     return head + sec
 
 
+def split_islands(src, dst, keep, open_nets):
+    """E385 s4: in a temp copy, every NOT-lifted net that has opens is split into one net per connected piece
+    (tracks+pads BFS; the biggest piece keeps the name), so the window DSN has no open connection outside the lifted
+    nets. Nets that carry a zone are left alone. Returns number of new nets."""
+    b = pcbnew.LoadBoard(str(src))
+    zn = {z.GetNetname() for z in b.Zones() if not z.GetIsRuleArea()}
+    items = {}
+    for fp in b.GetFootprints():
+        for pd in fp.Pads():
+            n = pd.GetNetname()
+            if n in open_nets and n not in keep and n not in zn:
+                items.setdefault(n, []).append(pd)
+    for t in b.GetTracks():
+        n = t.GetNetname()
+        if n in open_nets and n not in keep and n not in zn:
+            items.setdefault(n, []).append(t)
+    conn = b.GetConnectivity()
+    made = 0
+    for n, its in items.items():
+        seen, isl = set(), []
+        byu = {x.m_Uuid.AsString(): x for x in its}
+        for x in its:
+            if x.m_Uuid.AsString() in seen:
+                continue
+            comp, st = [], [x]
+            seen.add(x.m_Uuid.AsString())
+            while st:
+                c = st.pop()
+                comp.append(c)
+                nb = list(conn.GetConnectedTracks(c))
+                if c.GetClass() != "PAD":
+                    nb += list(conn.GetConnectedPads(c))
+                for y in nb:
+                    u = y.m_Uuid.AsString()
+                    if u in byu and u not in seen:
+                        seen.add(u)
+                        st.append(byu[u])
+            isl.append(comp)
+        isl.sort(key=len, reverse=True)
+        for k, comp in enumerate(isl[1:], 1):
+            ni = pcbnew.NETINFO_ITEM(b, f"{n}_ISL{k}")
+            b.Add(ni)
+            for c in comp:
+                c.SetNet(ni)
+            made += 1
+    pcbnew.SaveBoard(str(dst), b)
+    F._sidecars(src, dst)
+    return made
+
+
 def make_dsn(lifted, inp, nets, work, box):
     tree = sexpr.parse_file(inp)
     minima = keepout.board_minima(Path(inp).with_suffix(".kicad_pro"))
     dsn = work / "r.dsn"
-    kicad_py.run("export-dsn", lifted, dsn)
+    lifted_x = lifted
+    if os.environ.get("S4", "1") == "1":
+        lifted_x = work / "split.kicad_pcb"
+        split_islands(lifted, lifted_x, set(nets), set(OPEN_NETS))
+    kicad_py.run("export-dsn", lifted_x, dsn)
     text, _ = keepout.strip_permissive_keepouts(dsn.read_text(), keepout.permissive_zone_polygons(tree))
     text, _ = keepout.power_layers_to_signal(text)
     text = text.replace("(type route)", "(type protect)")
@@ -172,7 +229,16 @@ def make_dsn(lifted, inp, nets, work, box):
     # E385 s3 (Aleste): net names with embedded quotes ("/Gate Array/"A"") break Freerouting's wiring parse, so every
     # wire after the first one is lost and the board looks all unrouted; rename them in the window DSN only
     text = re.sub(r'"([^"\n()]*/)"(\w+)""', r'"\1_\2_"', text)
-    text, dropped = R.keep_nets(text, set(nets))
+    zb = pcbnew.LoadBoard(str(lifted))
+    ZALL.clear()
+    ZALL.update(z.GetNetname() for z in zb.Zones() if not z.GetIsRuleArea())
+    text, dropped = R.keep_nets(text, set(nets) - ZALL)
+    if os.environ.get("S4Z", "1") == "1":
+        # zone nets (planes made signal layers) show up as dozens of open pins: not routed, one pin kept,
+        # their lifted copper is put back from the base board
+        zn = set(ZALL)
+        allnets = {x.strip('"') for x in re.findall(r'\(net ("[^"]*"|\S+)', text[text.index("(network"):])}
+        text = single_pin(text, allnets - zn)
     dsn.write_text(text)
     return dsn, minima
 
@@ -195,7 +261,9 @@ def run_fr(dsn, ses, minima, inp, out, extra, work, lifted, nets, box, fr_s):
     imp = work / "imp.kicad_pcb"
     kicad_py.run("import-ses", inp, ses, imp)
     F._sidecars(inp, imp)
-    merge(lifted, imp, nets, out, [-1e6, -1e6, 1e6, 1e6])
+    merge(lifted, imp, set(nets) - ZALL, out, [-1e6, -1e6, 1e6, 1e6])
+    if ZALL & set(nets):
+        merge(out, BASE[0], ZALL & set(nets), out, box)
     F.refill(out)
     return None
 
@@ -260,12 +328,14 @@ def sec(sd_side, so_side, bundles, win, nop):
 def run_board(short, arms, n):
     name, rd, d, bundles, clear, wins = prep(short)
     routed, inp = rd / "routed.kicad_pcb", rd / "input.kicad_pcb"
-    W = OUT / "s3work" / short
+    W = OUT / "s4work" / short
     W.mkdir(parents=True, exist_ok=True)
     base_b = W / "base.kicad_pcb"
     shutil.copyfile(routed, base_b); F._sidecars(routed, base_b); F.refill(base_b)
     bd = F.drc(base_b)
     bk, bopen = F.vkeys(bd), open_by_net(bd)
+    BASE[0] = base_b
+    OPEN_NETS.clear(); OPEN_NETS.update(bopen)
     bb = pcbnew.LoadBoard(str(base_b))
     sdd = S.Side(d, clear)
     sb = S.Side(A.parse_board(base_b), clear)
@@ -311,14 +381,14 @@ def run_board(short, arms, n):
                 row["t_total"] = round(time.monotonic() - t0 - sum(r.get("_x", 0) for r in rows), 1)
             rows.append(row)
             print(json.dumps({k: row.get(k) for k in ("board", "arm", "whole", "left_open", "error", "t_route")}), flush=True)
-            (OUT / "s3").mkdir(exist_ok=True)
-            json.dump(rows, open(OUT / "s3" / (short + ".json"), "w"), indent=1)
+            (OUT / "s4").mkdir(exist_ok=True)
+            json.dump(rows, open(OUT / "s4" / (short + ".json"), "w"), indent=1)
 
 
 def table():
     rows = []
     for s in BOARDS:
-        p = OUT / "s3" / (s + ".json")
+        p = OUT / "s4" / (s + ".json")
         if p.exists():
             rows += json.load(open(p))
     L = ["| board | window | arm | lifted nets | tracks/vias cut | whole | left open | new DRC | vias b->a | sbs mm b->a (designer) | score b->a | route s | note |",
@@ -335,7 +405,7 @@ def table():
             "->".join(map(str, r.get("score", ["-"]))), r.get("t_route"), r.get("error") or ""))
     L.append("")
     L.append(f"Windows put back whole by FR arm A, no new DRC, under 90 s: {sum(ok.values())} of {len(ok)} (go bar: 8 of 12).")
-    (OUT / "s3.md").write_text("\n".join(L) + "\n")
+    (OUT / "s4.md").write_text("\n".join(L) + "\n")
     print(L[-1])
 
 

@@ -41,6 +41,12 @@
    "cycle": "20261105-191334-c1",
    "by": "builder",
    "note": "step 3 NO-GO: identity 12/12, score opens-first ok, window cap ok, rules fixed on 2/4 boards; arm A 0/12 whole: FR spends its pass on the other nets' real opens (Aleste/karabas/PSLab)"
+  },
+  {
+   "when": "2026-11-05T19:52:39",
+   "cycle": "20261105-195057-c1",
+   "by": "builder",
+   "note": "s4: window DSN with only lifted nets' connections; retry 12 windows"
   }
  ],
  "status": "running",
