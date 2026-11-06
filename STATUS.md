@@ -2,10 +2,10 @@
 
 ## Now
 - Your advice on scoring sections of a board: the section score is built (10 mm squares, each compared with the designer's same square). On Nunchuk RF its 3 worst squares are the bus area in the upper middle (we use 6 vias where the designer used 1). Picture: runs/builder/e385/pcbench__nunchuk_rf_hw_NunchukRF_V3.png. If the section you saw is not boxed there, tell us where; otherwise no answer needed.
-- The first tool that re-routes one square alone put back 0 of 12 squares whole. Its own faults are named: Freerouting's rules in the cut-out did not match the board (thousands of false violations even before any change), one board routed nothing, the squares held too many connections, and the section score rated an emptied square higher than a routed one. The next window step fixes these four and re-tries the same 12 squares; only if 8 come back whole does a refine loop follow. No answer needed.
-- Your training directive (learning bet): the count of where lost side-by-side length goes found no plan choice still worth learning (only 'bus got no trunk' passes 1000 mm, and on one board). The learning bet now trains a critic: a small model that scores a routed 10 mm square from our own copper alone, so the window work can judge boards that have no designer layout. It must beat a plain hand rule on boards it did not train on. No answer needed.
+- Re-routing one square alone, second try: the cut-out now matches the board's rules on the small boards (8 and 3 false violations, down from thousands), copying a square back unchanged works 12 of 12, and an emptied square now scores below a routed one. But Freerouting still put back 0 of 12 squares whole: on the big boards it spends its time on the other nets' connections that were already open elsewhere. The last step of this experiment gives the cut-out only the re-routed square's connections and re-tries the same 12; 8 of 12 whole starts a refine loop, fewer ends the experiment with the reason. No answer needed.
+- Your training directive (learning bet): the critic (a small model that scores a routed 10 mm square from our own copper alone, so boards without a designer layout can be judged) is next after the window step; it must beat a plain hand rule on boards it did not train on. No answer needed.
 - Main bet: the fixed router is still being scored 3 times against the champion; verdict about 11-06 10:00. No answer needed.
-- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $36 of $140.
+- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $38 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -38,7 +38,7 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261105-191334-c1, 11-05 19:15)
-- Builder: pcb-xntn3 (p0, E385 step 3: harness fixes; go 8/12 windows whole), then pcb-fv1e8 (p1, E386 step 1: dump every window, critic vs hand rule on board folds; go +.10 Spearman on s_vias and s_sbs + worst-3 hit on >= 50% of boards).
+## Next (PLAN c20261105-195057-c1, 11-05 19:55)
+- Builder: pcb-mntl7 (p0, E385 step 6 of 6: window DSN with only lifted nets' connections + why Nunchuk stubs stay; go 8/12 whole), then pcb-fv1e8 (p1, E386 s1 critic vs hand rule, board folds).
 - Referee: pcb-n1jhh polls v63 x3, then verdict E380 vs v57 x3 (~11-06 10:00).
-- E384 stopped: Aleste no trunk 5335 / lay short 3048 / FR 387 mm; karabas 32 / 940 / 306; P8000, PSLab no stored plan.
+- E385 s3: arm I 12/12 whole; arm A 0/12 (opens left Nunchuk 1-4, PSLab 3-5, karabas 7-15, Aleste 9-11); start violations Nunchuk 8, karabas 3, PSLab/Aleste 100-230.
