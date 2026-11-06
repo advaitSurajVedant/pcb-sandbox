@@ -593,3 +593,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-04 19:44 | referee | ok | 6 | 12/799 (176.2k) | 1 | 0 | b54a7ec3 | The two v61 confirm runs (pcb-ghqv3) are still going, so I did nothing else this step. Ru… |
 | | logbook | | | | | | 361dfc42 | run history and failures updated |
 
+job-wait e14-v63-r123-20261105-092603 180
