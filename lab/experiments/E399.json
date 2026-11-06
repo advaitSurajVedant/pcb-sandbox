@@ -17,6 +17,12 @@
    "cycle": "20261106-040758-c1",
    "by": "builder",
    "note": "classify unrouted links of 5 failing windows by what joins them on designer board"
+  },
+  {
+   "when": "2026-11-06T04:28:20",
+   "cycle": "20261106-042133-c1",
+   "by": "builder",
+   "note": "diagnose step 2: Aleste_w2 crash fixed; via/boundary-pin snap at 10 um changes nothing, gate not met"
   }
  ],
  "status": "running",

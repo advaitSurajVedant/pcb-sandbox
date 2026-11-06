@@ -25,7 +25,7 @@ EXT = (".kicad_pro", ".kicad_dru")
 
 def _sidecars(src, dst):
     for ext in EXT:
-        if Path(src).with_suffix(ext).exists():
+        if Path(src).with_suffix(ext).exists() and Path(src).with_suffix(ext).resolve() != Path(dst).with_suffix(ext).resolve():
             shutil.copyfile(Path(src).with_suffix(ext), Path(dst).with_suffix(ext))
 
 
