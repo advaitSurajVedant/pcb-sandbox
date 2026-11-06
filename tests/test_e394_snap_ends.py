@@ -56,3 +56,9 @@ def test_far_end_stays():
 def test_wrong_layer_end_is_dropped():
     out, st = run("    (wire (path B.Cu 250  1000.0 -1000.0  3000.0 -1000.0)(net N))")
     assert st["vias_added"] == 1 and "(via \"Via" in out.split("(wiring")[1]
+
+
+def test_tjunction_end_joins_wire_body():
+    out, st = run("    (wire (path F.Cu 250  2000.0 -1000.0  4000.0 -1000.0)(net N))\n"
+                  "    (wire (path F.Cu 250  3000.0 -1010.0  3000.0 -3000.0)(net N))")
+    assert st["tjunctions"] == 1 and "2000.0 -1000.0 3000.0 -1000.0 4000.0 -1000.0" in out
