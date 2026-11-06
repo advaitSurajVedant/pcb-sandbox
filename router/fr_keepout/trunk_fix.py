@@ -150,7 +150,12 @@ def apply(text, kept):
         out.append("    (wire (path %s %d  %s %s  %s %s)(net %s)%s)" % (
             ribbon_standin.dsn_layer(text, e["layer"]), int(round(e["w"] * 1000)), um(e["a"][0]), um(-e["a"][1]),
             um(e["b"][0]), um(-e["b"][1]), tok, tys))
-    return staged.with_wiring(text, "\n".join(out) + "\n"), dict(wires=len(out) - nv, vias=nv, no_net_token=miss)
+    res = staged.with_wiring(text, "\n".join(out) + "\n")
+    info = dict(wires=len(out) - nv, vias=nv, no_net_token=miss)
+    if os.environ.get("PCB_E394", "1") != "0":  # E394: ends exactly on pad centres, no end on a pad without its layer (default on)
+        from router.fr_keepout.snap_ends import snap_dsn
+        res, info["snap"] = snap_dsn(res)
+    return res, info
 
 
 def merge(routed, kept_json):
