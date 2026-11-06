@@ -17,6 +17,12 @@
    "cycle": "20261106-040342-c1",
    "by": "builder",
    "note": "Count plan-time crossings per trunk run, rank vs E397 blockers"
+  },
+  {
+   "when": "2026-11-06T05:00:36",
+   "cycle": "20261106-045846-c1",
+   "by": "builder",
+   "note": "fix pcbnew import in trunk_cut, smoke, relaunch"
   }
  ],
  "status": "running",

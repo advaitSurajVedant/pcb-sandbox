@@ -35,7 +35,7 @@ def mst(pts):
     return ed
 
 
-def pads_by_net(path):
+def _pads_pcbnew(path):
     import pcbnew
     b = pcbnew.LoadBoard(str(path))
     nets = {}
@@ -45,6 +45,28 @@ def pads_by_net(path):
             pos = p.GetPosition()
             nets.setdefault(n, []).append((pcbnew.ToMM(pos.x), pcbnew.ToMM(pos.y)))
     return nets
+
+
+def pads_by_net(path):
+    """Pads per net. pcbnew lives in the system python, so under uv run it goes through /usr/bin/python3."""
+    try:
+        import pcbnew  # noqa: F401
+        return _pads_pcbnew(path)
+    except ImportError:
+        pass
+    import subprocess, sys
+    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    r = subprocess.run(["/usr/bin/python3", "-m", "router.fr_keepout.trunk_cut", "pads", str(path)],
+                       capture_output=True, text=True, cwd=root, timeout=300)
+    if r.returncode:
+        raise RuntimeError("pads_by_net subprocess failed: " + r.stderr[-400:])
+    return {n: [tuple(p) for p in ps] for n, ps in json.loads(r.stdout.splitlines()[-1]).items()}
+
+
+if __name__ == "__main__":
+    import sys
+    if len(sys.argv) == 3 and sys.argv[1] == "pads":
+        print(json.dumps(_pads_pcbnew(sys.argv[2])))
 
 
 def runs_of(segs):
