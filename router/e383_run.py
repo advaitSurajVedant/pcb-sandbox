@@ -14,7 +14,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 R = ROOT / "runs/structure-freeze/dev-v2-rs2"
 BOARDS = {"aleste": "pcbench__Aleste-520EX_aleste", "karabas": "pcbench__karabas-nano_karabas-nano-revB",
-          "p8000": "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator"}
+          "p8000": "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator",
+          "srambo": "pcbench__srambo_1_srambo_1"}
 FLAGS = ["--grid-net-width", "--reroute-net-width", "--mask-clearance", "--grid-rules", "--fr-ripup", "--grid-legal",
          "--dangling-clean", "--power-pour-after", "--retry-left"]
 ARM_KEYS = ("PCB_STAGES", "PCB_E190", "PCB_WITH_RULES", "PCB_E329", "PCB_E383", "E329_PLAN_DIR")

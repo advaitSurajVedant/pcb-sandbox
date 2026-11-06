@@ -95,6 +95,19 @@ def _foot_clear(pts, pads, own, rad):
     return True
 
 
+def _leg_clear(p, q, pads, own, w, clr, lay):
+    """False when the pin leg p-q on layer bit lay comes closer than w/2+clr to a foreign pad (E383: dropped legs are left to Freerouting)."""
+    dx, dy = q[0] - p[0], q[1] - p[1]
+    L2 = dx * dx + dy * dy
+    for pd in pads:
+        if pd[7] in own or not (int(pd[6]) & lay):
+            continue
+        t = 0.0 if L2 < 1e-9 else max(0.0, min(1.0, ((pd[0] - p[0]) * dx + (pd[1] - p[1]) * dy) / L2))
+        if math.hypot(pd[0] - p[0] - t * dx, pd[1] - p[1] - t * dy) < w / 2.0 + clr + max(pd[2], pd[3]) / 2.0:
+            return False
+    return True
+
+
 def _find_pairs(pts, bh, bo, ns, u, n, pitch, vd, clr, pads, own, rad):
     pairs, k = [], 0
     while k < ns:
@@ -204,7 +217,8 @@ def plan_buses(inp, stored=None):
             def add(p, q, lay):
                 if math.hypot(q[0] - p[0], q[1] - p[1]) > 1e-4:
                     segs.append(dict(net=net, layer=wl(lay), w=w, a=[round(p[0], 4), round(p[1], 4)], b=[round(q[0], 4), round(q[1], 4)]))
-            add(tuple(A[i]), ta, home)
+            if _leg_clear(tuple(A[i]), ta, pads, own, w, clr, home):
+                add(tuple(A[i]), ta, home)
             for (r1, r2) in pairs:
                 v1 = row_positions(pts[r1], u, n, pitch, vd, clr)[rank[i]]
                 v2 = row_positions(pts[r2], u, n, pitch, vd, clr)[rank[i]]
@@ -214,7 +228,8 @@ def plan_buses(inp, stored=None):
                     vias.append(dict(net=net, x=round(q[0], 4), y=round(q[1], 4), dia=vd, drill=vh))
                 cur = v2
             add(cur, tb, home)
-            add(tb, tuple(B[i]), home)
+            if _leg_clear(tb, tuple(B[i]), pads, own, w, clr, home):
+                add(tb, tuple(B[i]), home)
     return info, segs, vias
 
 
