@@ -17,6 +17,12 @@
    "cycle": "20261105-221326-c1",
    "by": "builder",
    "note": "identity-arm gate with snap on 12 E391 windows, then oracle"
+  },
+  {
+   "when": "2026-11-05T22:31:53",
+   "cycle": "20261105-223001-c1",
+   "by": "builder",
+   "note": "fix PSLab U3/U7 and Nunchuk w1 pad-centre misreads, rerun identity gate"
   }
  ],
  "status": "running",
