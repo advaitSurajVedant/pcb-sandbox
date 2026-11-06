@@ -592,3 +592,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-04 19:34 | referee | ok | 6 | 10/705 (145.3k) | 0 | 0 | ccbed900 | The v61 confirm job (pcb-ghqv3, `e14-v61-r23-20261104-183336`) is still running, so I did… |
 | | logbook | | | | | | a340ec3f | run history and failures updated |
 
+job-wait e14-v63-r123-20261105-092603 79
