@@ -2,11 +2,10 @@
 
 ## Now
 - Your advice on scoring sections of a board: the section score is built (10 mm squares, each compared with the designer's same square); on Nunchuk RF its 3 worst squares are the bus area in the upper middle (we use 6 vias where the designer used 1). Picture: runs/builder/e385/pcbench__nunchuk_rf_hw_NunchukRF_V3.png. If your section is not boxed there, tell us where; otherwise no answer needed.
-- Re-routing one square at a time: adding the neighbouring wires to the small separate board halved the new wiring errors (328 to 162 over 11 squares), but still 0 of 12 squares came back clean (bar 8). What is left sits at pins near the square's edge and in the strip around it: wires that cross the edge lose their outside part, so Freerouting (the outside router) thinks they are unconnected and re-routes them; copper pours are not copied either. Next builder step fixes both and first checks that a square with nothing lifted comes back with zero errors (one step). No answer needed.
-- Your training directive (learning bet): re-route each square of a designer's board under 6 router settings and learn which setting suits which square. It runs right after the step above, on whichever version of the small board has fewer errors. No answer needed.
-- Main bet: the fixed router is still being scored 3 times against the champion; verdict about 11-06 10:00. No answer needed.
-- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $47 of $140.
-
+- Re-routing one square at a time: the fix for wires cut by the square's edge did not work (1 of 12 squares clean, bar 8). The real problem showed up in the check where nothing is re-routed: Freerouting (the outside router) already thinks 12 to 44 connections are open. It misreads copper we hand it (wires that join mid-wire, zero-length bits), the same misreading found on whole boards earlier. Next builder step lists each false open and cleans the copper before handing it over (last step of this test). No answer needed.
+- Your training directive (learning bet): learning which router setting suits which square waits for that fix, so it learns from real routing, not from the handover errors. No answer needed.
+- Main bet: the fixed router is still being scored 3 times against the champion; verdict about 11-06 10:00. Meanwhile one cheap check counts how much of the planned bus copper Freerouting misreads the same way. No answer needed.
+- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $48 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -39,7 +38,7 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261105-212050-c1, 11-05 21:25)
-- Builder: pcb-v4nai (p0, E391 s1: identity arm start 0 / 0 marks; cut nets kept connected as fixed outside copper; strip zone fill; GO start==lifted >= 9/11 and whole w/o new DRC >= 8/12), then pcb-x3ova (p1, E389 s1 oracle, depends on v4nai; arm with fewer marks, score windows whole under all 6 settings).
-- E390 stopped: obstacle arm 328 -> 162 marks (pin 73, strip 61), 0/12; start > lifted by up to 15 (cut nets).
+## Next (PLAN c20261105-212905-c1, 11-05 21:36)
+- Builder: pcb-p4rv6 (p0, E391 s2 of 2: class FR start opens on identity windows, copper normalizer in router/ before DSN export, re-run ident + keep; GO ident start 0 and 0 marks >= 10/11, whole w/o new DRC >= 8/12), then pcb-kfpzv (p1, E392 core diagnose, no job: trunk connections FR reads open at start on Aleste/PSLab/karabas), then pcb-x3ova (E389 s1, depends on p4rv6).
+- E391 s1 NO-GO: ident start 12-44, 61 marks (pin 34); keep 177 marks, 0/12.
 - Referee: pcb-n1jhh polls v63 x3, then verdict E380 vs v57 x3 (~11-06 10:00).

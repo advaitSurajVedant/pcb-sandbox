@@ -1,0 +1,47 @@
+{
+ "id": "E392",
+ "title": "False opens on the core's handed-over trunks: how many trunk connections Freerouting reads as unrouted at start",
+ "directive": "D014",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Part of the trunks the plan lays reach Freerouting as unconnected (T-joints, stubs), so it re-routes or rips them and the bundle is lost.",
+ "change": "No router change, no job: from v61/v63 stage snapshots (PCB_STAGES=1) or a 1-board re-export, count per board the trunk connections KiCad calls connected but FR lists unrouted at start, by class.",
+ "check": "Table per board: trunk connections, FR-open at start, classes; decides whether E391's copper normalizer must go into the core handoff (>=10% of trunk connections FR-open = yes).",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-05T21:30:23",
+ "by": "lead",
+ "cycle": "20261105-212905-c1",
+ "similar": [
+  {
+   "id": "E373",
+   "score": 0.43
+  },
+  {
+   "id": "E374",
+   "score": 0.42
+  },
+  {
+   "id": "E217",
+   "score": 0.38
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on Aleste, PSLab, karabas-nano: v61 opens 45/53 vs v57; FR reads 34/10/12 extra opens on untouched whole-board copper (E385 s5: T-joints, zero-length stubs)",
+ "history": [
+  {
+   "when": "2026-11-05T21:30:23",
+   "by": "lead",
+   "cycle": "20261105-212905-c1",
+   "what": "created"
+  }
+ ]
+}

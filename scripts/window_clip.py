@@ -16,11 +16,13 @@ from eval import kicad_py, sexpr  # noqa: E402
 from eval.baselines import freerouting as base  # noqa: E402
 from router.bundle_finish import finish as F  # noqa: E402
 from router.fr_keepout import keepout, rules  # noqa: E402
+from router import copper_normalize as CN  # noqa: E402
 
 E391 = os.environ.get("E391", "")   # "keep" = cut nets keep strip copper, zones kept; "ident" = same, nothing lifted
 ARM = "obst" if E391 else os.environ.get("E390", "")   # "" = current arm, "obst" = strip copper kept as fixed obstacles
-A, OUT, mm, inside = R3.A, Path("runs/builder/e391/" + E391 if E391 else "runs/builder/e390/" + (ARM or "cur") if os.environ.get("E390") is not None else "runs/builder/e387"), pcbnew.FromMM, R3.inside
+A, OUT, mm, inside = R3.A, Path("runs/builder/e391s2/" + E391 if E391 else "runs/builder/e390/" + (ARM or "cur") if os.environ.get("E390") is not None else "runs/builder/e387"), pcbnew.FromMM, R3.inside
 PINS = []
+NORM = {}
 BAND = 2.0
 OUTSET = 1.5   # outline sits this far outside the cut box so crossing pins clear the edge keepout
 
@@ -39,6 +41,7 @@ def clipped_board(lifted, dst, nets, B):
     C = [B[0] - OUTSET, B[1] - OUTSET, B[2] + OUTSET, B[3] + OUTSET] if ARM == "obst" else B
     b = pcbnew.LoadBoard(str(lifted))
     bx = (lambda t: C) if E391 else (lambda t: C if t.GetNetname() not in nets else B)
+    comp = CN.components(b) if E391 else {}
     todo = []
     for fp in b.GetFootprints():
         outs, n_all = [], 0
@@ -62,6 +65,7 @@ def clipped_board(lifted, dst, nets, B):
     pins = {}
     for t in list(b.GetTracks()):
         cls = t.GetClass()
+        uid = t.m_Uuid.AsString()
         if cls == "PCB_VIA":
             p = t.GetPosition()
             if not inside(tmm(p.x), tmm(p.y), bx(t)):
@@ -78,29 +82,45 @@ def clipped_board(lifted, dst, nets, B):
                     for k in (0, 1):
                         x, y = seg[2 * k], seg[2 * k + 1]
                         if on_edge(x, y, C if E391 else B):
-                            pins.setdefault((t.GetNetname(), t.GetLayer(), round(x, 2), round(y, 2)), (x, y, t.GetWidth(), t.GetNet()))
+                            pins.setdefault((t.GetNetname(), t.GetLayer(), round(x, 2), round(y, 2)), (x, y, t.GetWidth(), t.GetNet(), comp.get(uid, -1), t.GetLayer()))
                 b.RemoveNative(t)
                 continue
             for k, (x, y) in enumerate(((c[0], c[1]), (c[2], c[3]))):
                 ox, oy = seg[2 * k], seg[2 * k + 1]
                 if math.hypot(x - ox, y - oy) > 1e-4 and t.GetNetname() in nets:
-                    pins.setdefault((t.GetNetname(), t.GetLayer(), round(x, 2), round(y, 2)), (x, y, t.GetWidth(), t.GetNet()))
+                    pins.setdefault((t.GetNetname(), t.GetLayer(), round(x, 2), round(y, 2)), (x, y, t.GetWidth(), t.GetNet(), comp.get(uid, -1), t.GetLayer()))
             t.SetStart(pcbnew.VECTOR2I(mm(c[0]), mm(c[1]))); t.SetEnd(pcbnew.VECTOR2I(mm(c[2]), mm(c[3])))
-    PINS[:] = [(x, y) for (x, y, w, net) in pins.values()]
-    for i, ((nn, lay, _, _), (x, y, w, net)) in enumerate(pins.items()):
+    PINS[:] = [(x, y) for (x, y, w, net, cp, ly) in pins.values()]
+    groups = {}
+    for (nn, lay, _, _), (x, y, w, net, cp, ly) in pins.items():
+        groups.setdefault((nn, cp), []).append((x, y, lay, w, net))
+    linked = {k: v for k, v in groups.items() if len(v) > 1 and k[1] != -1} if E391 and os.environ.get('E391L', '1') == '1' else {}
+    gl = {}
+    for k, v in linked.items():
+        for (x, y, lay, w, net) in v:
+            gl.setdefault((k[0], round(x, 2), round(y, 2)), set()).update(l for (_, _, l, _, _) in v)
+    for i, ((nn, lay, _, _), (x, y, w, net, cp, ly)) in enumerate(pins.items()):
         fp = pcbnew.FOOTPRINT(b)
         fp.SetFPID(pcbnew.LIB_ID("clip", f"XP{i}"))
         fp.SetReference(f"XP{i}")
         pd = pcbnew.PAD(fp)
         pd.SetShape(pcbnew.PAD_SHAPE_CIRCLE); pd.SetAttribute(pcbnew.PAD_ATTRIB_SMD)
-        pd.SetSize(pcbnew.VECTOR2I(w, w)); ls = pcbnew.LSET(); ls.AddLayer(lay); pd.SetLayerSet(ls); pd.SetNumber("1")
+        pd.SetSize(pcbnew.VECTOR2I(w, w)); ls = pcbnew.LSET(); [ls.AddLayer(l) for l in (gl.get((nn, round(x, 2), round(y, 2))) or {lay})]; pd.SetLayerSet(ls); pd.SetNumber("1")
         pd.SetNet(net)
         fp.Add(pd)
         fp.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y))); pd.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y)))
         b.Add(fp)
+    nl = 0
+    for gi, (k, v) in enumerate(sorted(linked.items(), key=lambda kv: kv[0][0] + str(kv[0][1]))):
+        d = 0.6 * (gi + 1)
+        for a, c in zip(v, v[1:]):
+            nl += CN.add_wire(b, CN.ring_path(C, (a[0], a[1]), (c[0], c[1]), d), v[0][2], v[0][3], v[0][4].GetNetCode())
+    if E391:
+        NORM.update(CN.normalize(b)); NORM['links'] = nl; NORM['groups'] = len(linked)
     r = pcbnew.PCB_SHAPE(b)
     r.SetShape(pcbnew.SHAPE_T_RECT); r.SetLayer(pcbnew.Edge_Cuts); r.SetWidth(mm(0.1))
-    r.SetStart(pcbnew.VECTOR2I(mm(B[0] - OUTSET), mm(B[1] - OUTSET))); r.SetEnd(pcbnew.VECTOR2I(mm(B[2] + OUTSET), mm(B[3] + OUTSET)))
+    ex = OUTSET + (0.6 * (len(linked) + 1) + 0.6 if linked else 0)
+    r.SetStart(pcbnew.VECTOR2I(mm(B[0] - ex), mm(B[1] - ex))); r.SetEnd(pcbnew.VECTOR2I(mm(B[2] + ex), mm(B[3] + ex)))
     b.Add(r)
     pcbnew.SaveBoard(str(dst), b)
     F._sidecars(lifted, dst)
@@ -114,7 +134,9 @@ def clip_dsn(cb, work, routed):
     kicad_py.run("export-dsn", cb, dsn)
     text, _ = keepout.strip_permissive_keepouts(dsn.read_text(), keepout.permissive_zone_polygons(tree))
     text, _ = keepout.power_layers_to_signal(text)
-    text = text.replace("(type route)", "(type protect)")
+    text = text if os.environ.get("E391R") else text.replace("(type route)", "(type protect)")
+    if os.environ.get("E391R") == "2":
+        text = text.replace("(type protect)", "(type route)")
     text = keepout.clamp_dsn(keepout.patch_dsn(text, keepout.netless_items(tree)), minima)
     text = keepout.inflate_edge_keepouts(text, minima.get("min_copper_edge_clearance", 0))[0]
     text = rules.apply_board_rules(text, tree, minima)[0]
@@ -167,6 +189,8 @@ def load(p):
 
 
 def paste(full_lifted, clipped, imp, nets, dst, B):
+    Cb = [B[0] - OUTSET, B[1] - OUTSET, B[2] + OUTSET, B[3] + OUTSET] if B else None
+    ok = (lambda p: True) if not Cb else (lambda p: Cb[0] - 0.01 <= tmm(p.x) <= Cb[2] + 0.01 and Cb[1] - 0.01 <= tmm(p.y) <= Cb[3] + 0.01)
     """new copper of `nets` in imp (not in clipped) -> full_lifted."""
     b = load(full_lifted)
     cb = load(clipped)
@@ -177,7 +201,7 @@ def paste(full_lifted, clipped, imp, nets, dst, B):
     for t in ib.GetTracks():
         nn = t.GetNetname()
         net = b.FindNet(nn)
-        if nn not in nets or net is None:
+        if nn not in nets or net is None or not (ok(t.GetStart()) and ok(t.GetEnd())):
             continue
         if t.GetClass() == "PCB_VIA":
             p = t.GetPosition()
@@ -252,6 +276,8 @@ def run_board(short, n, only=None):
         row = {"board": short, "win": win, "nets": len(nets), "lifted_conn": lifted_conn}
         o0, s0 = R3.sec(sdd, sb, bundles, win, 0)
         row["pins"] = clipped_board(lifted, cbp, nets, B)
+        row["norm"] = dict(NORM)
+        row["clip_open"] = sum(R3.open_by_net(F.drc(cbp)).values())
         dsn, minima = clip_dsn(cbp, w, routed)
         ses, cnt = fr(dsn, w, int(max(15, min(30, 6 + 4 * len(nets)))))
         row["start"] = cnt
@@ -263,7 +289,7 @@ def run_board(short, n, only=None):
             kicad_py.run("import-ses", cbp, ses, imp)
             F._sidecars(cbp, imp)
             json.dump(sorted(routed), open(w / "routed.json", "w"))
-            subprocess.run(["/usr/bin/python3", __file__, "paste", str(lifted), str(cbp), str(imp), str(w / "routed.json"), str(outp)],
+            subprocess.run(["/usr/bin/python3", __file__, "paste", str(lifted), str(cbp), str(imp), str(w / "routed.json"), str(outp), json.dumps(B)],
                            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             row["pasted"] = 1
             if zn & nets:
@@ -313,7 +339,7 @@ if __name__ == "__main__":
     if sys.argv[1] == "refill":
         F.refill(sys.argv[2])
     elif sys.argv[1] == "paste":
-        paste(sys.argv[2], sys.argv[3], sys.argv[4], set(json.load(open(sys.argv[5]))), sys.argv[6], None)
+        paste(sys.argv[2], sys.argv[3], sys.argv[4], set(json.load(open(sys.argv[5]))), sys.argv[6], json.loads(sys.argv[7]) if len(sys.argv) > 7 else None)
     elif sys.argv[1] == "table":
         table()
     else:
