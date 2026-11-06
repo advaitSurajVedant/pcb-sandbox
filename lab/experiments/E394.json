@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E392 found the exact failing ends (SMD layer and off-centre); E091/E103/E119 placed fan-out vias in the plan, this fixes only the written handoff ends of already planned trunks.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-05T22:12:05",
+   "cycle": "20261105-220413-c1",
+   "by": "builder",
+   "note": "snap_dsn shared function in trunk_fix.apply; karabas credit 10 of 23 (layer-defect 13 need fan-out stubs), Aleste 177 kept; whole-board export exact"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

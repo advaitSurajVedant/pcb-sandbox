@@ -5,14 +5,15 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "Score and test a board one section at a time instead of whole-board runs only, and use the section scores to improve sections (re-route a bad section on its own, refine it, check it at small scale).",
- "plan": "Section score is built (E385). Re-routing a section on its own still fails because Freerouting (the outside router) reads copper we hand it as unfinished: cleaning the copper fixed KiCad's view but not Freerouting's (E391 stopped, 0 of 12 sections clean). Next (E393, this cycle): on 3 small cases, find the exact reason Freerouting drops a complete link and a one-line fix; then E389 learns which router setting suits which section.",
+ "plan": "Section score is built (E385). The reason Freerouting (the outside router) called complete copper unfinished is found (E393): it only accepts a wire whose end sits exactly on the pad centre, and ours sat up to a thousandth of a millimetre off; snapping the ends cleared 3 of 5 test sections (13, 29, 22 open down to 0-1). Next: the snap goes into the router code (E394), then the section re-route is retried with sections put back unchanged first (E389 gate: at most 2 open on 8 of 12 sections), then each bad section is re-routed under several settings and scored against the designer's section.",
  "question": "",
  "experiments": [
   "E385",
   "E387",
   "E390",
   "E391",
-  "E393"
+  "E393",
+  "E389"
  ],
  "result": "",
  "owner_note": "",
@@ -88,6 +89,12 @@
    "by": "lead",
    "cycle": "20261105-214106-c1",
    "what": "read: Section score is built (E385). Re-routing a section on its own still fails because Freerouting (the outside router) reads copper we hand it as unfinished: cleaning the copper fixed KiCad's view but not Freerouting's (E391 stopped, 0 of 12 sections clean). Next (E393, this cycle): on 3 small c…"
+  },
+  {
+   "when": "2026-11-05T22:05:22",
+   "by": "lead",
+   "cycle": "20261105-220413-c1",
+   "what": "read: Section score is built (E385). The reason Freerouting (the outside router) called complete copper unfinished is found (E393): it only accepts a wire whose end sits exactly on the pad centre, and ours sat up to a thousandth of a millimetre off; snapping the ends cleared 3 of 5 test sections (1…"
   }
  ]
 }

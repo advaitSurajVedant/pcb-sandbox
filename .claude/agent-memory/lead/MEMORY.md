@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [FR false opens = DSN wire ends 0.3-6 um off pad centre (E393; snap 1 um: 13/29/22 -> 0/1/1) → snap in router/ (E394), count whole boards](plan_fr_pad_centre_snap.md) — 11-05
 - [Trunk false opens only on SMD ends (E392: Aleste TH 0/88, karabas 23/65 wrong layer/off centre) → E394 end fix; check SMD board too](plan_trunk_false_opens_smd_ends.md) — 11-05
 - [Identity window still FR start 12-44 (E391): FR misreads handed copper, not the clip edge → normalizer in router/, identity start 0 gate](plan_identity_arm_exposes_fr_misread.md) — 11-05
 - [Clipped window: strip copper + cut nets (start>lifted) → 0/12 clean (E387, E390) → fix edge connectivity, identity arm (E391)](plan_clip_outline_strip_missing_copper.md) — 11-05

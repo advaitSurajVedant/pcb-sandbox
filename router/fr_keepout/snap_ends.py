@@ -1,0 +1,156 @@
+"""E394: make every wire we hand Freerouting creditable. snap_dsn(text, tol_um=10) -> (text, stats).
+Freerouting credits a wire to a pad only if the wire end is exactly on the pad centre and on a layer the pad has.
+ 1. a wire end within tol_um of a same-net pad or via centre moves onto that centre (1 decimal, um); an end near an
+    earlier free end of the same net joins it (same rule as scripts/e393_snap.py; back parts mirror x).
+ 2. a wire end on a same-net pad (<= 1 um) with no copper on the wire's layer and no same-net via there: a via is added
+    at the pad centre when it fits (clear of other-net pads, wires and vias by the DSN clearance); else that end segment
+    is dropped (2-point wire: the wire; longer path: its end point) so Freerouting routes it.
+Works on DSN text only (um, y as written); the inserted via has the wire's type."""
+import math
+import re
+
+_NET = r'("[^"]+"|[^\s()]+)'
+
+
+def _pads(t):
+    """-> (pads {net: [(x, y, layers, hx, hy)]}, vias {net: [(x, y, r)]}, wires [(net, layer, w, pts)]) in DSN units."""
+    stk = {}
+    for m in re.finditer(r'\(padstack (\S+)((?:.|\n)*?)\n    \)\n', t):
+        body = m.group(2)
+        ext = [0.0, 0.0]
+        for sm in re.finditer(r'\(shape \((circle|rect|path|polygon|oval) (\S+)([^)]*)\)', body):
+            nums = [float(a) for a in sm.group(3).split()]
+            if sm.group(1) == "circle":
+                ext = [max(ext[0], nums[0] / 2)] * 2 if False else [max(ext[0], nums[0] / 2), max(ext[1], nums[0] / 2)]
+            elif sm.group(1) == "rect" and len(nums) >= 4:
+                ext = [max(ext[0], abs(nums[0]), abs(nums[2])), max(ext[1], abs(nums[1]), abs(nums[3]))]
+            else:
+                a = max([abs(n) for n in nums] or [0.0])
+                ext = [max(ext[0], a), max(ext[1], a)]
+        stk[m.group(1).strip('"')] = (set(re.findall(r'\(shape \((?:circle|rect|path|polygon|oval) (\S+)', body)), ext)
+    images = {}
+    for m in re.finditer(r'\(image ("[^"]+"|\S+)((?:.|\n)*?)\n    \)\n', t):
+        pins = {}
+        for p in re.finditer(r'\(pin (\S+)(?: \(rotate [-\d.]+\))? (\S+) ([-\d.]+) ([-\d.]+)\)', m.group(2)):
+            pins[p.group(2)] = (stk.get(p.group(1).strip('"')) or (None, [0.0, 0.0]), float(p.group(3)), float(p.group(4)))
+        images[m.group(1).strip('"')] = pins
+    where = {}
+    for cm in re.finditer(r'\(component ("[^"]+"|\S+)\n((?:\s+\(place .*\n)+)', t):
+        img = cm.group(1).strip('"')
+        for pm in re.finditer(r'\(place (\S+) ([-\d.]+) ([-\d.]+) (front|back) ([-\d.]+)', cm.group(2)):
+            ref, x, y, side, rot = pm.group(1).strip('"'), float(pm.group(2)), float(pm.group(3)), pm.group(4), float(pm.group(5))
+            for pn, ((ly, ext), px, py) in images.get(img, {}).items():
+                a = math.radians(rot)
+                if side == "back":
+                    px, a = -px, -a
+                if rot % 90:
+                    hx = hy = max(ext)
+                elif round(rot / 90.0) % 2:
+                    hx, hy = ext[1], ext[0]
+                else:
+                    hx, hy = ext
+                where[(ref, pn)] = (x + px * math.cos(a) - py * math.sin(a), y + px * math.sin(a) + py * math.cos(a), ly, hx, hy)
+    pads, vias = {}, {}
+    for nm in re.finditer(r'\n    \(net ' + _NET + r'\n\s+\(pins ([^)]*)\)', t):
+        for pin in nm.group(2).split():
+            r, _, p = pin.rpartition("-")
+            if (r, p) in where:
+                pads.setdefault(nm.group(1).strip('"'), []).append(where[(r, p)])
+    for vm in re.finditer(r'\(via ("[^"]+"|\S+)\s+([-\d.]+) ([-\d.]+) \(net ' + _NET + r'\)', t):
+        vias.setdefault(vm.group(4).strip('"'), []).append((float(vm.group(2)), float(vm.group(3)), 0.0))
+    return pads, vias
+
+
+def _seg_d(px, py, a, b):
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    ll = dx * dx + dy * dy
+    u = 0.0 if ll == 0 else max(0.0, min(1.0, ((px - a[0]) * dx + (py - a[1]) * dy) / ll))
+    return math.hypot(px - a[0] - u * dx, py - a[1] - u * dy)
+
+
+def snap_dsn(text, tol_um=10.0):
+    pads, vias = _pads(text)
+    vm = re.search(r'\n    \(via ("[^"]+"|\S+)\)', text)
+    vname = vm.group(1) if vm else None
+    dm = re.search(r'(\d+(?:\.\d+)?):\d+', vname or "")
+    vr = float(dm.group(1)) / 2 if dm else 0.0
+    cm = re.search(r'\(clearance (\d+(?:\.\d+)?)\)', text)
+    clr = float(cm.group(1)) if cm else 200.0
+    allwires = []  # (net, layer, half width, [(x,y)...]) for the clearance test
+    for m in re.finditer(r'\(wire \(path (\S+) ([\d.]+)\s+([-\d.\s]+?)\)\s*\(net ' + _NET, text):
+        v = [float(a) for a in m.group(3).split()]
+        allwires.append((m.group(4).strip('"'), m.group(1), float(m.group(2)) / 2, list(zip(v[0::2], v[1::2]))))
+    seen = {}
+    st = {"ends": 0, "moved": 0, "vias_added": 0, "dropped_wires": 0, "cut_points": 0}
+    added = []  # (net, x, y)
+
+    def via_fits(nn, x, y):
+        if vname is None:
+            return False
+        for n2, ps in pads.items():
+            if n2 == nn:
+                continue
+            for p in ps:
+                dx, dy = max(abs(x - p[0]) - p[3], 0.0), max(abs(y - p[1]) - p[4], 0.0)
+                if math.hypot(dx, dy) < vr + clr:
+                    return False
+        for n2, vs in vias.items():
+            if n2 != nn and any(math.hypot(x - a, y - b) < 2 * vr + clr for a, b, _ in vs):
+                return False
+        if any(n2 != nn and math.hypot(x - a, y - b) < 2 * vr + clr for n2, a, b in added):
+            return False
+        for n2, ly, hw, pts in allwires:
+            if n2 == nn:
+                continue
+            if any(_seg_d(x, y, pts[i], pts[i + 1]) < vr + hw + clr for i in range(len(pts) - 1)):
+                return False
+        return True
+
+    def fix(m):
+        pre, lay, w, pts, net, post = m.group(1), m.group(2), m.group(3), m.group(4), m.group(5), m.group(6)
+        nn = net.strip('"')
+        v = [float(a) for a in pts.split()]
+        if len(v) < 4 or len(v) % 2:
+            return m.group(0)
+        centres = [(p[0], p[1]) for p in pads.get(nn, [])] + [(a, b) for a, b, _ in vias.get(nn, [])]
+        sn = seen.setdefault(nn, [])
+        for i in (0, len(v) - 2):
+            st["ends"] += 1
+            best = min(centres + sn, key=lambda c: math.hypot(c[0] - v[i], c[1] - v[i + 1]), default=None)
+            if best is not None and math.hypot(best[0] - v[i], best[1] - v[i + 1]) <= tol_um:
+                if (v[i], v[i + 1]) != best:
+                    st["moved"] += 1
+                v[i], v[i + 1] = best
+            else:
+                sn.append((v[i], v[i + 1]))
+
+        extra = ""
+
+        def bad(i):  # end on a same-net pad without copper on this layer and no via there
+            x, y = v[i], v[i + 1]
+            if any(math.hypot(a - x, b - y) <= 1.0 for a, b, _ in vias.get(nn, [])) or \
+                    any(n3 == nn and math.hypot(a - x, b - y) <= 1.0 for n3, a, b in added):
+                return False
+            return any(math.hypot(p[0] - x, p[1] - y) <= 1.0 and p[2] and lay not in p[2] for p in pads.get(nn, []))
+        for i in (0, len(v) - 2):
+            if bad(i) and via_fits(nn, v[i], v[i + 1]):
+                added.append((nn, v[i], v[i + 1]))
+                st["vias_added"] += 1
+                extra += "\n    (via %s %.1f %.1f (net %s)%s)" % (vname, v[i], v[i + 1], net, post)
+        if bad(0) or bad(len(v) - 2):
+            if len(v) == 4:
+                st["dropped_wires"] += 1
+                return extra
+            if bad(len(v) - 2):
+                v = v[:-2]
+                st["cut_points"] += 1
+            if bad(0):
+                v = v[2:]
+                st["cut_points"] += 1
+            if len(v) < 4:
+                st["dropped_wires"] += 1
+                return extra
+        return pre + lay + " " + w + "  " + " ".join("%.1f" % a for a in v) + ")(net " + net + ")" + post + ")" + extra
+
+    out = re.sub(r'(\(wire \(path )(\S+) ([\d.]+)\s+([-\d.\s]+?)\)\s*\(net ' + _NET + r'\)((?:\s*\(type \w+\))?)\)', fix, text)
+    return out, st
