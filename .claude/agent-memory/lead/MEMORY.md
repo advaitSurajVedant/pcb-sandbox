@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Trunk false opens only on SMD ends (E392: Aleste TH 0/88, karabas 23/65 wrong layer/off centre) → E394 end fix; check SMD board too](plan_trunk_false_opens_smd_ends.md) — 11-05
 - [Identity window still FR start 12-44 (E391): FR misreads handed copper, not the clip edge → normalizer in router/, identity start 0 gate](plan_identity_arm_exposes_fr_misread.md) — 11-05
 - [Clipped window: strip copper + cut nets (start>lifted) → 0/12 clean (E387, E390) → fix edge connectivity, identity arm (E391)](plan_clip_outline_strip_missing_copper.md) — 11-05
 - [Designer-free critic 2x underfit (E386, E388 .509<.60) → learn FR setting per clipped window from re-route labels (E389)](plan_designer_free_critic_third_try_stop.md) — 11-05

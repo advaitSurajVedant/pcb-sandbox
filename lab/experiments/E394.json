@@ -1,0 +1,47 @@
+{
+ "id": "E394",
+ "title": "Trunk ends Freerouting credits: put each trunk end on its pad's layer and exactly on the pad centre before the handoff",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "If every trunk end sits on a layer its pad has (or gets a via to it) and lands exactly on the pad centre, Freerouting credits those chains and the movable trunks stop costing opens on SMD boards.",
+ "change": "In the core handoff (router/, where v61/v62 trunks are written into the DSN): snap each trunk end within 10 um of a same-net pad onto the pad centre; where the end segment's layer is not on the pad, add a via at the end if one fits legally, else drop that end segment so Freerouting routes it.",
+ "check": "No job: FR 0-pass start count on karabas with fixed trunks vs without: credit >= 18 of the 23 failing chains (now 0); Aleste credit stays >= 177; pcbnew DRC on the handed board adds 0 errors. Step 2 (if met): karabas + Aleste routed once with the fix vs v62 rows, opens and bundle score informational.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E392 found the exact failing ends (SMD layer and off-centre); E091/E103/E119 placed fan-out vias in the plan, this fixes only the written handoff ends of already planned trunks.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-05T21:50:33",
+ "by": "lead",
+ "cycle": "20261105-214933-c1",
+ "similar": [
+  {
+   "id": "E375",
+   "score": 0.37
+  },
+  {
+   "id": "E091",
+   "score": 0.35
+  },
+  {
+   "id": "E329",
+   "score": 0.35
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on karabas-nano, Aleste: on karabas 23 of 65 planned trunk chains get 0 Freerouting credit (start 613 with and without trunks): 13 lay B.Cu onto F-only SMD pads with no via, 10 end 2-6 um off the pad centre; Aleste 88 chains full credit (1642->1465)",
+ "history": [
+  {
+   "when": "2026-11-05T21:50:33",
+   "by": "lead",
+   "cycle": "20261105-214933-c1",
+   "what": "created"
+  }
+ ]
+}
