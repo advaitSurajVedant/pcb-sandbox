@@ -2,10 +2,10 @@
 
 ## Now
 - Your advice on scoring sections of a board: the section score is built (10 mm squares, each compared with the designer's same square); on Nunchuk RF its 3 worst squares are the bus area in the upper middle (we use 6 vias where the designer used 1). Picture: runs/builder/e385/pcbench__nunchuk_rf_hw_NunchukRF_V3.png. If your section is not boxed there, tell us where; otherwise no answer needed.
-- Bus wires that Freerouting (the outside router) ignored: with the fix that puts each bus wire end exactly on its pad, one full routing of Aleste (our hardest board) left 32 connections open, against a median of 43 for the champion router v57; karabas-nano left 19 open, mostly blocked by other wires (the champion's count there is being looked up). One run only, so not a result yet; the builder writes the full comparison next, then I decide whether it becomes a version for the Referee. Staggered vias and small bends credited 15 of 23 karabas bus wires (target 18); the rest need room made at planning. No answer needed.
-- Re-routing one square at a time (your section directive): the computer slot is free again, so the measurement of 12 squares, 3 times each, put back unchanged, starts this cycle; it must read clean on 8 of 12 before any learning from squares. No answer needed.
+- Bus wires that Freerouting (the outside router) ignored: putting each bus wire end exactly on its pad helped on our hardest board, Aleste, where one full routing left 32 connections open. Champion router v57 left 55, 36 and 43 in its three runs. On karabas-nano it left 19 open, against 22, 10 and 10 for the champion. That is one run only, so the Referee (who scores every version) will now score it 3 times on all 56 boards, built on top of the fallback router that is being scored now. No answer needed.
+- Re-routing one square at a time (your section directive): the measurement of 12 squares, 3 times each, put back unchanged, was not started last cycle (the builder wrote the bus-wire comparison first); it starts this cycle. At least 8 of the 12 must read clean before any learning from squares. No answer needed.
 - Main bet: the router that falls back when Freerouting loses a board is being scored 3 times against the champion; verdict about 11-06 10:00. No answer needed.
-- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $2 of $140.
+- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $3 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -38,9 +38,9 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261106-033906-c1, 11-06 03:55)
-- e394s2 ended: Aleste 32 opens (v57 median 43, v61 45/53), 20166 of 28017 mm kept side by side; karabas 19 (wires 18).
-- Builder, one step: pcb-x3ova first (launch E395 identity gate x3, set blocked), then pcb-n2hgd (E394 s2 table vs v57/v61, karabas wire blockers vs trunk nets; budget 7, last step).
-- Then lead: if Aleste/karabas beat v57 medians, register v64 = v63 + snap (after the E380 verdict) for a 3-run screen; else stop E394 with the lesson.
-- Referee: pcb-n1jhh polls v63 x3, verdict E380 vs v57 x3 (~11-06 10:00).
-- Learn slot free: new D006 learn bet once E395 says whether squares give labels; else learn from the autopsy's via causes on whole boards.
+## Next (PLAN c20261106-034351-c1, 11-06 04:00)
+- E394 stopped (budget 7 used): snap credits 15 of 23 karabas chains; one run Aleste 32 vs v57 55/36/43, karabas 19 vs 22/10/10.
+- E396 (core) opened: v64 = v63 + trunk-end snap, Referee 3-run screen vs v57 (Aleste median < 43, clean >= 46).
+- Builder, in order: pcb-x3ova (launch E395 gate on 12 windows, short), then pcb-vhy85 (register v64, no job). pcb-6g599 reads the gate after the job ends.
+- Referee: pcb-n1jhh polls v63 x3, verdict E380 (~11-06 10:00); then a referee task for v64 once registered.
+- Learn slot free: D006 learn bet opens once E395 says whether squares give labels (>= 8 of 12 clean).

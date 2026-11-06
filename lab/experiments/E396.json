@@ -1,0 +1,68 @@
+{
+ "id": "E396",
+ "title": "Trunk-end snap on the fallback router: score v64 = v63 + snap 3 times against the champion",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Putting each planned bus trunk end exactly on its pad (E394) lets Freerouting credit the trunks, so Aleste keeps fewer opens than champion v57 across 3 runs without losing clean boards elsewhere.",
+ "change": "Register version fr-keepout-v64: parent v63 (E380 fallback) with the E394 trunk-end snap and staggered fan-out stubs switched on in its committed settings; no new code.",
+ "check": "Referee 3-run screen on dev-v2 vs v57: clean boards not below v57's 46 of 56, and Aleste median opens below v57's 43; karabas-nano median opens and the bundle score are reported (karabas one-run 19 vs v57 22/10/10 is the risk).",
+ "budget": 2,
+ "why_budget": "1 step to register and check the version's settings, 1 spare for a fix the Referee's first run exposes",
+ "why_new": "E394 measured the snap on one run of 2 boards without a version; this only packages it on v63 for the Referee's 3-run, all-board screen.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-06T03:46:36",
+   "cycle": "20261106-034351-c1",
+   "by": "builder",
+   "note": "register v64 = v63 + trunk-end snap"
+  },
+  {
+   "when": "2026-11-06T03:49:16",
+   "cycle": "20261106-034351-c1",
+   "by": "builder",
+   "note": "registered"
+  }
+ ],
+ "status": "scoring",
+ "versions": [
+  "fr-keepout-v64"
+ ],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-06T03:45:06",
+ "by": "lead",
+ "cycle": "20261106-034351-c1",
+ "similar": [
+  {
+   "id": "E394",
+   "score": 0.42
+  },
+  {
+   "id": "E383",
+   "score": 0.34
+  },
+  {
+   "id": "E375",
+   "score": 0.28
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on Aleste, karabas-nano: one run with the snap: Aleste 32 opens (via 19, wires 3) vs v57 55/36/43; karabas 19 (wires 18) vs v57 22/10/10; snap credits 15 of 23 failing karabas trunk chains",
+ "history": [
+  {
+   "when": "2026-11-06T03:45:06",
+   "by": "lead",
+   "cycle": "20261106-034351-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-11-06T03:49:16",
+   "by": "builder",
+   "cycle": "20261106-034351-c1",
+   "what": "version fr-keepout-v64 registered"
+  }
+ ]
+}

@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Retitled bead kept old exp's body (x3ova E395 title, E389 spec; skipped a cycle) → bd show ready beads, rewrite -d on retitle](plan_retitled_bead_keeps_old_spec.md) — 11-06
 - [Empty job out.log ≠ failed: router/ launchers write rows to own file (e394s2 exit 0) → rg launcher for rows path](plan_empty_job_log_check_rows_file.md) — 11-06
 - [Gate on last budget step lost to a refused launch (E389, slot held by E394 job) → launch near-budget gate first; refused launch ≠ step](plan_gate_starved_by_job_slot.md) — 11-06
 - [FR start count on one window varies run to run (E389 s3 7 vs 10, files overwritten) → gate on median of 3, one file per run](plan_fr_start_count_noisy_median_gate.md) — 11-05
