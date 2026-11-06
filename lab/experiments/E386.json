@@ -25,11 +25,11 @@
    "note": "NO-GO. Held-out Spearman s_vias/s_sbs: hand .427/.177, ridge .471/.301, mlp .483/.291 (gain +.06/+.12, need +.10 both). Worst-3 hit: hand .446, ridge .464, mlp .571 (56 boards). Table runs/builder/e386/table.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The critic's inputs are the part that failed: features from our own copper in a 10 mm window carry little of the designer comparison (train rho .50 = held-out .48, so it underfits, not overfits). On 56 dev boards held out by board, the model beat the hand rule by +.06 on the via part (bar +.10) and +.12 on side by side; worst-3 hit .571 vs hand .446; on the whole score the hand rule (.647) beat b…",
  "created": "2026-11-05T19:15:13",
  "by": "lead",
  "cycle": "20261105-191334-c1",
@@ -61,6 +61,12 @@
    "by": "builder",
    "cycle": "20261105-204026-c1",
    "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
+  },
+  {
+   "when": "2026-11-05T20:47:39",
+   "by": "lead",
+   "cycle": "20261105-204648-c1",
+   "what": "stopped: The critic's inputs are the part that failed: features from our own copper in a 10 mm window carry little of the designer comparison (train rho .50 = held-out .48, so it underfits, not overfits). On 56 dev boards held out by board, the model beat the hand rule by +.06 on the via part (bar…"
   }
  ],
  "card": {
@@ -74,5 +80,6 @@
   "baseline": 0.427,
   "train": 0.504,
   "heldout": 0.483
- }
+ },
+ "ended": "2026-11-05T20:47:39"
 }

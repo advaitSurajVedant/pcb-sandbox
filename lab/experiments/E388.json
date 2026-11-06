@@ -1,0 +1,47 @@
+{
+ "id": "E388",
+ "title": "Designer-free window reference: predict from pads and ratsnest alone how many vias and how much side-by-side mm the designer put in each 10 mm window, learned…",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "E386 showed our own copper says little about how good a window is (train rho .50 = held-out .48). What a window should hold depends on its pads and the connections crossing it, which every board has. A model trained on many designer layouts (the ~200 training boards, not only the 56 dev boards) can predict per window the designer's via count and side-by-side mm from pads, pin rows and ratsnest crossings, better than a plain rule (vias proportional to ratsnest connections crossing the window that change layer side). Our vias against that prediction then stands in for the designer in the section score.",
+ "change": "Step 1 (CPU, no job): a script in scripts/ that cuts every training board's designer layout into 10 mm windows; inputs from pads and ratsnest only (pads, SMD/TH share, pins in pin rows, ratsnest connections crossing the window, those whose two ends are on opposite sides or layers, local pad density, board layer count); labels: the designer's vias and side-by-side mm in the window. Ridge and a small torch MLP vs the plain rule, trained on training boards, tested on the 56 dev-v2 boards (never trained on). Step 2 only on GO: plug the prediction into scripts/section_score.py as the reference when no designer board is given, and compare its window ranking with the real section score on dev boards.",
+ "check": "Held-out dev boards: Spearman per window of predicted vs the designer's vias and side-by-side mm; GO if the model beats the plain rule by >= .10 on vias and reaches rho >= .60 on vias, and the designer-free s_vias (our vias vs predicted) ranks windows with rho >= .60 against the real s_vias; else NO-GO with the numbers.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E386 learned from our routed copper to designer-relative labels on 56 boards; this learns the designer's own window contents from pads and ratsnest only, on the training boards' designer layouts (many more boards), and E272 predicted bundle exits, not window via counts.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-05T20:47:50",
+ "by": "lead",
+ "cycle": "20261105-204648-c1",
+ "similar": [
+  {
+   "id": "E386",
+   "score": 0.59
+  },
+  {
+   "id": "E385",
+   "score": 0.48
+  },
+  {
+   "id": "E387",
+   "score": 0.44
+  }
+ ],
+ "tasks": [],
+ "target": "via on Aleste, PSLab, 120-channel, karabas-nano: 136 opens need a via; we use 368 vias on Aleste where the designer used 1041, and the section score's via part needs the designer's board, which a new board lacks",
+ "history": [
+  {
+   "when": "2026-11-05T20:47:50",
+   "by": "lead",
+   "cycle": "20261105-204648-c1",
+   "what": "created"
+  }
+ ]
+}

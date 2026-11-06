@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Window critic from our copper underfits (E386 +.06 vias, train=held-out) → learn designer window contents from pads (E388)](plan_critic_from_own_copper_underfits.md) — 11-05
 - [Window re-route on whole-board DSN failed 3x (E139, E385 s5 export fix 1/4) → clipped window DSN, gate start count (E387)](plan_window_reroute_needs_clipped_board.md) — 11-05
 - [Window re-route blocker = FR sees 125-216 unrouted nets on our untouched DSN vs KiCad 14 (E385 s4) → check FR start count first](plan_window_blocker_is_fr_dsn_read.md) — 11-05
 - [Plan-choice learning closed (E384: only Aleste no-trunk 5335 mm) → learn bet = window critic without designer (E386)](plan_learn_bet_to_window_critic.md) — 11-05
