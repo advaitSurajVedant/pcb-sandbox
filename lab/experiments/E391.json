@@ -25,11 +25,11 @@
    "note": "normalize copper before DSN export; list false opens; rerun identity and keep arms"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The handover to Freerouting is the part that failed: the copper normalizer (snap, T-joint split, stub drop, ring links) made KiCad see the clipped identity windows nearly closed (open 0-2 on 8 of 11), but Freerouting still starts 12-42 open and leaves complete edge-pad-to-pad/via chains open (Nunchuk w0 XP5-REF1-5); route vs protect type and links change nothing. Identity start 0 on 0 of 11, whol…",
  "created": "2026-11-05T21:22:01",
  "by": "lead",
  "cycle": "20261105-212050-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261105-212050-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-05T21:41:58",
+   "by": "lead",
+   "cycle": "20261105-214106-c1",
+   "what": "stopped: The handover to Freerouting is the part that failed: the copper normalizer (snap, T-joint split, stub drop, ring links) made KiCad see the clipped identity windows nearly closed (open 0-2 on 8 of 11), but Freerouting still starts 12-42 open and leaves complete edge-pad-to-pad/via chains op…"
   }
- ]
+ ],
+ "ended": "2026-11-05T21:41:58"
 }
