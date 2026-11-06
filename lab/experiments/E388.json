@@ -25,11 +25,11 @@
    "note": "NO-GO: vias rho ridge .509 (rule .264/.355), designer-free s_vias rho .533 (<.60); sbs rule .599 beats models"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The inputs are the part that failed: from pads and ratsnest alone (123 training boards, 12,233 windows; 56 dev boards held out), ridge ranked the designer's via count per window at rho .509 vs the plain rule .355 (bar .60), the plain rule won on side-by-side mm (.599 vs .473), and the designer-free via score matched the rule (.533 vs .532). Via count depends on layout choices pads and ratsnest do…",
  "created": "2026-11-05T20:47:50",
  "by": "lead",
  "cycle": "20261105-204648-c1",
@@ -61,6 +61,12 @@
    "by": "builder",
    "cycle": "20261105-210148-c1",
    "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
+  },
+  {
+   "when": "2026-11-05T21:08:54",
+   "by": "lead",
+   "cycle": "20261105-210710-c1",
+   "what": "stopped: The inputs are the part that failed: from pads and ratsnest alone (123 training boards, 12,233 windows; 56 dev boards held out), ridge ranked the designer's via count per window at rho .509 vs the plain rule .355 (bar .60), the plain rule won on side-by-side mm (.599 vs .473), and the desi…"
   }
  ],
  "card": {
@@ -74,5 +80,6 @@
   "baseline": 0.264,
   "train": 0.655,
   "heldout": 0.509
- }
+ },
+ "ended": "2026-11-05T21:08:54"
 }
