@@ -7,6 +7,7 @@ Freerouting credits a wire to a pad only if the wire end is exactly on the pad c
     is dropped (2-point wire: the wire; longer path: its end point) so Freerouting routes it.
 Works on DSN text only (um, y as written); the inserted via has the wire's type."""
 import math
+import os
 import re
 
 _NET = r'("[^"]+"|[^\s()]+)'
@@ -24,6 +25,9 @@ def _pads(t):
                 ext = [max(ext[0], nums[0] / 2)] * 2 if False else [max(ext[0], nums[0] / 2), max(ext[1], nums[0] / 2)]
             elif sm.group(1) == "rect" and len(nums) >= 4:
                 ext = [max(ext[0], abs(nums[0]), abs(nums[2])), max(ext[1], abs(nums[1]), abs(nums[3]))]
+            elif os.environ.get("PCB_E394_FANOUT") == "1" and sm.group(1) in ("polygon", "path") and len(nums) >= 5:
+                xs, ys = nums[1::2], nums[2::2]  # first number is the aperture width; per-axis half extent
+                ext = [max(ext[0], max(abs(a) for a in xs)), max(ext[1], max(abs(a) for a in ys))]
             else:
                 a = max([abs(n) for n in nums] or [0.0])
                 ext = [max(ext[0], a), max(ext[1], a)]
@@ -169,6 +173,61 @@ def snap_dsn(text, tol_um=10.0):
                 return False
         return True
 
+
+    def _rect_d(x, y, p):
+        return math.hypot(max(abs(x - p[0]) - p[3], 0.0), max(abs(y - p[1]) - p[4], 0.0))
+
+    fan_why = {}
+
+    def fanout(nn, lay, w, x, y):
+        """E394 step 3 (env PCB_E394_FANOUT=1): stub on the pad's own layer from the pad centre straight out of the pad row
+        (away from the centroid of pads within 6 mm, along the pad's long axis) to the nearest point where a via fits.
+        -> (layer, (vx, vy)) or None. Stub and the trunk's extension are checked sample by sample (50 um)."""
+        mine = [p for p in pads.get(nn, []) if math.hypot(p[0] - x, p[1] - y) <= 1.0 and p[2]]
+        if not mine or vname is None:
+            return None
+        pd = mine[0]
+        slay = sorted(pd[2])[0]
+        near = [q for ps in pads.values() for q in ps if math.hypot(q[0] - x, q[1] - y) <= 6000.0]
+        if not near:
+            return None
+        cx, cy = sum(q[0] for q in near) / len(near), sum(q[1] for q in near) / len(near)
+        ux, uy = (1.0, 0.0) if pd[3] >= pd[4] else (0.0, 1.0)
+        if (x - cx) * ux + (y - cy) * uy < 0:
+            ux, uy = -ux, -uy
+        hw = float(w) / 2
+        why = fan_why.setdefault((nn, round(x), round(y)), {})
+        for k in range(1, 61):
+            d = 50.0 * k
+            vx, vy = x + ux * d, y + uy * d
+            if d < pd[3] * abs(ux) + pd[4] * abs(uy):
+                continue  # the via must sit beyond the pad end
+            ok = via_fits(nn, vx, vy)
+            if not ok:
+                why["via"] = why.get("via", 0) + 1
+            for j in range(0, k + 1):
+                if not ok:
+                    break
+                sx, sy = x + ux * 50.0 * j, y + uy * 50.0 * j
+                for n2, ps in pads.items():
+                    if n2 != nn and any(_rect_d(sx, sy, q) < hw + clr and (not q[2] or slay in q[2] or lay in q[2]) for q in ps):
+                        ok = False
+                        why["pad"] = why.get("pad", 0) + 1
+                        break
+                if ok and (any(n2 != nn and math.hypot(sx - a, sy - b) < hw + vr + clr for n2, vs in vias.items() for a, b, _ in vs)
+                           or any(n2 != nn and math.hypot(sx - a, sy - b) < hw + vr + clr for n2, a, b in added)):
+                    ok = False
+                    why["svia"] = why.get("svia", 0) + 1
+                if ok:
+                    for n2, ly2, hw2, pts in allwires:
+                        if n2 != nn and ly2 in (slay, lay) and any(_seg_d(sx, sy, pts[i], pts[i + 1]) < hw + hw2 + clr for i in range(len(pts) - 1)):
+                            ok = False
+                            why["wire"] = why.get("wire", 0) + 1
+                            break
+            if ok:
+                return slay, (vx, vy)
+        return None
+
     def fix(m):
         pre, lay, w, pts, net, post = m.group(1), m.group(2), m.group(3), m.group(4), m.group(5), m.group(6)
         nn = net.strip('"')
@@ -195,6 +254,23 @@ def snap_dsn(text, tol_um=10.0):
                     any(n3 == nn and math.hypot(a - x, b - y) <= 1.0 for n3, a, b in added):
                 return False
             return any(math.hypot(p[0] - x, p[1] - y) <= 1.0 and p[2] and lay not in p[2] for p in pads.get(nn, []))
+        fan = os.environ.get("PCB_E394_FANOUT") == "1"
+        for i in (len(v) - 2, 0):  # end first so the start index stays valid
+            if fan and bad(i) and not via_fits(nn, v[i], v[i + 1]):
+                r = fanout(nn, lay, w, v[i], v[i + 1])
+                if r is None:
+                    st["fanout_failed"] = st.get("fanout_failed", 0) + 1
+                    continue
+                slay, (vx, vy) = r
+                added.append((nn, vx, vy))
+                st["fanout"] = st.get("fanout", 0) + 1
+                st.setdefault("stubs", []).append((nn, slay, v[i], v[i + 1], vx, vy, float(w)))
+                extra += "\n    (via %s %.1f %.1f (net %s)%s)" % (vname, vx, vy, net, post)
+                extra += "\n    (wire (path %s %s  %.1f %.1f %.1f %.1f)(net %s)%s)" % (slay, w, v[i], v[i + 1], vx, vy, net, post)
+                if i == 0:
+                    v = [vx, vy] + v
+                else:
+                    v = v + [vx, vy]
         for i in (0, len(v) - 2):
             if bad(i) and via_fits(nn, v[i], v[i + 1]):
                 added.append((nn, v[i], v[i + 1]))
@@ -225,4 +301,5 @@ def snap_dsn(text, tol_um=10.0):
         return pre + lay + " " + w + "  " + " ".join("%.1f" % a for a in v) + ")(net " + net + ")" + post + ")" + extra
 
     out = re.sub(r'(\(wire \(path )(\S+) ([\d.]+)\s+([-\d.\s]+?)\)\s*\(net ' + _NET + r'\)((?:\s*\(type \w+\))?)\)', fix, text)
+    st['fan_why'] = {'%s@%d,%d' % k: v for k, v in fan_why.items()}
     return out, st

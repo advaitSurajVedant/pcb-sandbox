@@ -29,6 +29,12 @@
    "cycle": "20261105-223001-c1",
    "by": "builder",
    "note": "launch 2-board route with trunk end snap"
+  },
+  {
+   "when": "2026-11-05T22:59:07",
+   "cycle": "20261105-224937-c1",
+   "by": "builder",
+   "note": "step 3: fan-out stubs (flag PCB_E394_FANOUT, off): karabas credit 14 of 23 (target 18 not met), Aleste 177 kept, 0 clearance violations (own check)"
   }
  ],
  "status": "running",
