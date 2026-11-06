@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E139 and E385 handed Freerouting the whole board with a window's nets lifted (its read of big nets outside the window fails: 111 vs 34 false opens on Aleste); E267 used our own search. This gives Freerouting a separate small board of the window alone, so nothing outside it is read.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-05T20:49:10",
+   "cycle": "20261105-204648-c1",
+   "by": "builder",
+   "note": "write clipped window DSN, re-try E385's 12 windows"
+  },
+  {
+   "when": "2026-11-05T21:00:32",
+   "cycle": "20261105-204648-c1",
+   "by": "builder",
+   "note": "NO-GO step 1: clipped DSN works end to end (FR 5-25 s, paste back). Start count matches 1/12 (FR counts crossing pins as items: 10-28 vs 9-17 lifted); whole 0/12, all with 11-29 track_dangling: lifted wires' inner stubs between window and window+2mm end loose because FR routes pin-to-pin and never…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

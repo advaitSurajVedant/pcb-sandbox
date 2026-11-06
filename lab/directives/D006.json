@@ -103,7 +103,8 @@
   "E377",
   "E381",
   "E384",
-  "E386"
+  "E386",
+  "E388"
  ],
  "result": "",
  "owner_note": "",
@@ -1055,6 +1056,12 @@
    "by": "lead",
    "cycle": "20261105-191334-c1",
    "what": "read: Learning which plan choice to make has no room left: the last count found no choice that loses 1000 mm on two boards. The learning bet moves to a critic: a small model that scores a routed 10 mm section from our own copper alone, trained on our 57 routed dev boards against the designers' sect…"
+  },
+  {
+   "when": "2026-11-05T20:47:50",
+   "by": "lead",
+   "cycle": "20261105-204648-c1",
+   "what": "experiment E388: Designer-free window reference: predict from pads and ratsnest alone how many vias and how much side-by-side mm the designer put in each 10 mm window, learned…"
   }
  ]
 }

@@ -1,0 +1,271 @@
+"""E387 step 1: re-route one window as a stand-alone small Freerouting board.
+/usr/bin/python3 scripts/window_clip.py run <short> [--n 3]  -> runs/builder/e387/<short>.json ; table -> s1.md
+Clipped board = base board with the window's copper lifted (E385 cut), then everything clipped to window+2 mm:
+pads/vias/tracks outside removed, outline = that box, zones/graphics dropped; a lifted-net wire cut by the box gets a
+1-pin pad of its width on its layer at the cut (fixed pin). DSN export + same rule patches as section_route3.make_dsn.
+Freerouting routes the lifted nets only; new copper is pasted back into the full board (lifted copper removed first).
+"""
+import json, math, os, re, subprocess, sys, time
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import section_route3 as R3  # noqa: E402  (chdir root, imports)
+import pcbnew  # noqa: E402
+import e139_relay as R  # noqa: E402
+import section_score as S  # noqa: E402
+from eval import kicad_py, sexpr  # noqa: E402
+from eval.baselines import freerouting as base  # noqa: E402
+from router.bundle_finish import finish as F  # noqa: E402
+from router.fr_keepout import keepout, rules  # noqa: E402
+
+A, OUT, mm, inside = R3.A, Path("runs/builder/e387"), pcbnew.FromMM, R3.inside
+BAND = 2.0
+OUTSET = 1.5   # outline sits this far outside the cut box so crossing pins clear the edge keepout
+
+
+def tmm(v):
+    return pcbnew.ToMM(v)
+
+
+def clipped_board(lifted, dst, nets, B):
+    """Write the clipped board; returns number of crossing pins."""
+    b = pcbnew.LoadBoard(str(lifted))
+    todo = []
+    for fp in b.GetFootprints():
+        outs, n_all = [], 0
+        for pd in fp.Pads():
+            n_all += 1
+            q = pd.GetPosition()
+            if not inside(tmm(q.x), tmm(q.y), B):
+                outs.append(pd)
+        todo.append((fp, outs, n_all))
+    for fp, outs, n_all in todo:
+        if len(outs) == n_all:
+            b.RemoveNative(fp)
+        else:
+            for pd in outs:
+                fp.Remove(pd)
+    for z in list(b.Zones()):
+        b.RemoveNative(z)
+    for d in list(b.GetDrawings()):
+        b.RemoveNative(d)
+    pins = {}
+    for t in list(b.GetTracks()):
+        cls = t.GetClass()
+        if cls == "PCB_VIA":
+            p = t.GetPosition()
+            if not inside(tmm(p.x), tmm(p.y), B):
+                b.RemoveNative(t)
+        elif cls == "PCB_ARC":
+            if not all(inside(tmm(p.x), tmm(p.y), B) for p in (t.GetStart(), t.GetMid(), t.GetEnd())):
+                b.RemoveNative(t)
+        else:
+            s, e = t.GetStart(), t.GetEnd()
+            seg = (tmm(s.x), tmm(s.y), tmm(e.x), tmm(e.y), 0, 0)
+            c = S.clip(seg, *B)
+            if c is None or math.hypot(c[2] - c[0], c[3] - c[1]) < 1e-4:
+                b.RemoveNative(t)
+                continue
+            for k, (x, y) in enumerate(((c[0], c[1]), (c[2], c[3]))):
+                ox, oy = seg[2 * k], seg[2 * k + 1]
+                if math.hypot(x - ox, y - oy) > 1e-4 and t.GetNetname() in nets:
+                    pins.setdefault((t.GetNetname(), t.GetLayer(), round(x, 2), round(y, 2)), (x, y, t.GetWidth(), t.GetNet()))
+            t.SetStart(pcbnew.VECTOR2I(mm(c[0]), mm(c[1]))); t.SetEnd(pcbnew.VECTOR2I(mm(c[2]), mm(c[3])))
+    for i, ((nn, lay, _, _), (x, y, w, net)) in enumerate(pins.items()):
+        fp = pcbnew.FOOTPRINT(b)
+        fp.SetFPID(pcbnew.LIB_ID("clip", f"XP{i}"))
+        fp.SetReference(f"XP{i}")
+        pd = pcbnew.PAD(fp)
+        pd.SetShape(pcbnew.PAD_SHAPE_CIRCLE); pd.SetAttribute(pcbnew.PAD_ATTRIB_SMD)
+        pd.SetSize(pcbnew.VECTOR2I(w, w)); ls = pcbnew.LSET(); ls.AddLayer(lay); pd.SetLayerSet(ls); pd.SetNumber("1")
+        pd.SetNet(net)
+        fp.Add(pd)
+        fp.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y))); pd.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y)))
+        b.Add(fp)
+    r = pcbnew.PCB_SHAPE(b)
+    r.SetShape(pcbnew.SHAPE_T_RECT); r.SetLayer(pcbnew.Edge_Cuts); r.SetWidth(mm(0.1))
+    r.SetStart(pcbnew.VECTOR2I(mm(B[0] - OUTSET), mm(B[1] - OUTSET))); r.SetEnd(pcbnew.VECTOR2I(mm(B[2] + OUTSET), mm(B[3] + OUTSET)))
+    b.Add(r)
+    pcbnew.SaveBoard(str(dst), b)
+    F._sidecars(lifted, dst)
+    return len(pins)
+
+
+def clip_dsn(cb, work, routed):
+    tree = sexpr.parse_file(cb)
+    minima = keepout.board_minima(Path(cb).with_suffix(".kicad_pro"))
+    dsn = work / "c.dsn"
+    kicad_py.run("export-dsn", cb, dsn)
+    text, _ = keepout.strip_permissive_keepouts(dsn.read_text(), keepout.permissive_zone_polygons(tree))
+    text, _ = keepout.power_layers_to_signal(text)
+    text = text.replace("(type route)", "(type protect)")
+    text = keepout.clamp_dsn(keepout.patch_dsn(text, keepout.netless_items(tree)), minima)
+    text = keepout.inflate_edge_keepouts(text, minima.get("min_copper_edge_clearance", 0))[0]
+    text = rules.apply_board_rules(text, tree, minima)[0]
+    text = re.sub(r'"([^"\n()]*/)"(\w+)""', r'"\1_\2_"', text)
+    text, _ = R.keep_nets(text, set(routed))
+    dsn.write_text(text)
+    return dsn, minima
+
+
+def key(t):
+    a, c = t.GetStart(), t.GetEnd()
+    return (t.GetNetname(), t.GetLayer(), *sorted([(a.x // 3000, a.y // 3000), (c.x // 3000, c.y // 3000)]))
+
+
+def load(p):
+    import gc
+    for _ in range(4):
+        b = pcbnew.LoadBoard(str(p))
+        if hasattr(b, "GetTracks"):
+            return b
+        gc.collect()
+    raise RuntimeError("LoadBoard gave a broken object for " + str(p))
+
+
+def paste(full_lifted, clipped, imp, nets, dst, B):
+    """new copper of `nets` in imp (not in clipped) -> full_lifted."""
+    b = load(full_lifted)
+    cb = load(clipped)
+    ib = load(imp)
+    have = {key(t) for t in cb.GetTracks() if t.GetClass() == "PCB_TRACK"}
+    hv = {(t.GetNetname(), t.GetPosition().x // 150000, t.GetPosition().y // 150000) for t in cb.GetTracks() if t.GetClass() == "PCB_VIA"}
+    n = 0
+    for t in ib.GetTracks():
+        nn = t.GetNetname()
+        net = b.FindNet(nn)
+        if nn not in nets or net is None:
+            continue
+        if t.GetClass() == "PCB_VIA":
+            p = t.GetPosition()
+            if any((nn, p.x // 150000 + i, p.y // 150000 + j) in hv for i in (-1, 0, 1) for j in (-1, 0, 1)):
+                continue
+            v = pcbnew.PCB_VIA(b)
+            v.SetPosition(p); v.SetViaType(t.GetViaType()); v.SetLayerPair(t.TopLayer(), t.BottomLayer())
+            v.SetWidth(t.GetWidth()); v.SetDrill(t.GetDrill()); v.SetNet(net)
+            b.Add(v); n += 1
+        elif t.GetClass() == "PCB_TRACK" and key(t) not in have:
+            v = pcbnew.PCB_TRACK(b)
+            v.SetStart(t.GetStart()); v.SetEnd(t.GetEnd()); v.SetLayer(t.GetLayer()); v.SetWidth(t.GetWidth()); v.SetNet(net)
+            b.Add(v); n += 1
+    pcbnew.SaveBoard(str(dst), b)
+    F._sidecars(full_lifted, dst)
+    return n
+
+
+def fr(dsn, work, fr_s):
+    work = work.resolve()
+    dsn = dsn.resolve()
+    ses = work / "c.ses"
+    if ses.exists():
+        ses.unlink()
+    cmd = [str(base.FREEROUTING), "-de", str(dsn), "-do", str(ses), "-mt", "1",
+           f"--router.job_timeout={base._hms(fr_s)}", "--router.fanout.enabled=false"]
+    with open(work / "fr.log", "w") as lf:
+        try:
+            subprocess.run(cmd, stdout=lf, stderr=subprocess.STDOUT, timeout=fr_s + 20, cwd=work)
+        except subprocess.TimeoutExpired:
+            return None, "killed"
+    m = re.search(r"for (\d+) unrouted", (work / "fr.log").read_text())
+    return ses, (int(m.group(1)) if m else -1)
+
+
+def run_board(short, n, only=None):
+    if only is None:   # one fresh process per window: pcbnew board proxies go stale after several loads
+        for wi in range(n):
+            subprocess.run(["/usr/bin/python3", __file__, "run", short, "--only", str(wi)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            f = OUT / f"{short}_w{wi}.json"
+            print(json.dumps(json.load(open(f))[0]) if f.exists() else f"{short} w{wi} FAILED", flush=True)
+        return
+    name, rd, d, bundles, clear, wins = R3.prep(short)
+    inp = rd / "input.kicad_pcb"
+    W = R3.OUT / "s4work" / short
+    base_b = W / "base.kicad_pcb"
+    bd = F.drc(base_b)
+    bk, bopen = F.vkeys(bd), R3.open_by_net(bd)
+    bb = pcbnew.LoadBoard(str(base_b))
+    zn = {z.GetNetname() for z in bb.Zones() if not z.GetIsRuleArea()}
+    sdd, sb = S.Side(d, clear), S.Side(A.parse_board(base_b), clear)
+    rows = []
+    OUT.mkdir(parents=True, exist_ok=True)
+    for wi, win in enumerate(wins[:n]):
+        if wi != only:
+            continue
+        wb = R3.shrink_box(bb, win)
+        B = [wb[0] - BAND, wb[1] - BAND, wb[2] + BAND, wb[3] + BAND]
+        w = OUT / "work" / short / f"w{wi}"
+        w.mkdir(parents=True, exist_ok=True)
+        t0 = time.monotonic()
+        lifted, cbp, outp = w / "lifted.kicad_pcb", w / "clip.kicad_pcb", w / "out.kicad_pcb"
+        nets = R3.cut(base_b, lifted, wb)["nets"]
+        routed = nets - zn
+        ld = R3.open_by_net(F.drc(lifted))
+        lifted_conn = sum(v - bopen.get(k, 0) for k, v in ld.items() if k in routed and v > bopen.get(k, 0))
+        row = {"board": short, "win": win, "nets": len(nets), "lifted_conn": lifted_conn}
+        o0, s0 = R3.sec(sdd, sb, bundles, win, 0)
+        row["pins"] = clipped_board(lifted, cbp, nets, B)
+        dsn, minima = clip_dsn(cbp, w, routed)
+        ses, cnt = fr(dsn, w, int(max(15, min(30, 6 + 4 * len(nets)))))
+        row["start"] = cnt
+        if ses and ses.exists() and ses.stat().st_size > 0:
+            txt, _ = keepout.clamp_ses(ses.read_text(), minima["min_track_width"])
+            txt, _ = keepout.widen_ses_to_class(txt, dsn.read_text())
+            ses.write_text(txt)
+            imp = w / "imp.kicad_pcb"
+            kicad_py.run("import-ses", cbp, ses, imp)
+            F._sidecars(cbp, imp)
+            json.dump(sorted(routed), open(w / "routed.json", "w"))
+            subprocess.run(["/usr/bin/python3", __file__, "paste", str(lifted), str(cbp), str(imp), str(w / "routed.json"), str(outp)],
+                           check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            row["pasted"] = 1
+            if zn & nets:
+                R3.merge(outp, base_b, zn & nets, outp, wb)
+            subprocess.run(["/usr/bin/python3", __file__, "refill", str(outp)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            dd = F.drc(outp)
+            op = R3.open_by_net(dd)
+            newop = sum(v - bopen.get(k, 0) for k, v in op.items() if v > bopen.get(k, 0))
+            row["left_open"] = newop
+            row["new_drc"] = F.vdelta(F.vkeys(dd), bk)
+            row["whole"] = newop == 0
+            o1, s1 = R3.sec(sdd, S.Side(A.parse_board(outp), clear), bundles, win, newop)
+            row.update(vias=[o0["vias"], o1["vias"]], sbs=[o0["sbs_mm"], o1["sbs_mm"]], score=[s0, s1])
+        else:
+            row["error"] = "no session"
+        row["secs"] = round(time.monotonic() - t0, 1)
+        rows.append(row)
+        print(json.dumps({k: row.get(k) for k in ("board", "lifted_conn", "start", "whole", "left_open", "secs")}), flush=True)
+        json.dump(rows, open(OUT / f"{short}_w{wi}.json", "w"), indent=1)
+
+
+def table():
+    rows = []
+    for s in R3.BOARDS:
+        for wi in range(3):
+            p = OUT / f"{s}_w{wi}.json"
+            if p.exists():
+                rows += json.load(open(p))
+    L = ["| board | window | lifted conn | FR start | pins | whole | left open | new DRC | vias b->a | sbs mm b->a | score b->a | s |", "|---|" * 0 + "---|" * 12]
+    m = g = 0
+    for r in rows:
+        ok_c = r.get("start") == r["lifted_conn"]
+        ok_w = bool(r.get("whole")) and not r.get("new_drc") and r.get("secs", 99) < 60
+        m += ok_c; g += ok_w
+        L.append("| {} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} |".format(
+            r["board"], [round(v) for v in r["win"][:2]], r["lifted_conn"], r.get("start"), r.get("pins"),
+            "y" if r.get("whole") else "n", r.get("left_open", "-"), json.dumps(r.get("new_drc", "-")),
+            "->".join(map(str, r.get("vias", ["-"]))), "->".join(map(str, r.get("sbs", ["-"]))),
+            "->".join(map(str, r.get("score", ["-"]))), r.get("secs")))
+    L.append(f"\nStart count matches: {m} of {len(rows)} (bar 11). Whole, no new DRC, <60 s: {g} of {len(rows)} (bar 8).")
+    (OUT / "s1.md").write_text("\n".join(L) + "\n")
+    print(L[-1])
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "refill":
+        F.refill(sys.argv[2])
+    elif sys.argv[1] == "paste":
+        paste(sys.argv[2], sys.argv[3], sys.argv[4], set(json.load(open(sys.argv[5]))), sys.argv[6], None)
+    elif sys.argv[1] == "table":
+        table()
+    else:
+        run_board(sys.argv[2], int(sys.argv[sys.argv.index("--n") + 1]) if "--n" in sys.argv else 3,
+                  int(sys.argv[sys.argv.index("--only") + 1]) if "--only" in sys.argv else None)
