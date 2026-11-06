@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E389 stopped on budget before its gate ran; this is only the measurement, with E394's snap now in router/, and it gives per-window misread causes",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-06T03:52:47",
+   "cycle": "20261106-035048-c1",
+   "by": "builder",
+   "note": "launch 3-run identity gate"
+  },
+  {
+   "when": "2026-11-06T03:52:53",
+   "cycle": "20261106-035048-c1",
+   "by": "builder",
+   "note": "launched e395-gate3-20261106-035249"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
