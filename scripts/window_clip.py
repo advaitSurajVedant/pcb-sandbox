@@ -19,6 +19,7 @@ from router.fr_keepout import keepout, rules  # noqa: E402
 from router import copper_normalize as CN  # noqa: E402
 
 E391 = os.environ.get("E391", "")   # "keep" = cut nets keep strip copper, zones kept; "ident" = same, nothing lifted
+OWN = os.environ.get("E401OWN") == "1"   # E401 s3: lifted nets' own copper outside B (within C) is carried as fixed
 ARM = "obst" if E391 else os.environ.get("E390", "")   # "" = current arm, "obst" = strip copper kept as fixed obstacles
 A, OUT, mm, inside = R3.A, Path("runs/builder/e401/lift" if os.environ.get("E401") else "runs/builder/e391s2/" + E391 if E391 else "runs/builder/e390/" + (ARM or "cur") if os.environ.get("E390") is not None else "runs/builder/e387"), pcbnew.FromMM, R3.inside
 PINS = []
@@ -38,9 +39,9 @@ def on_edge(x, y, B, tol=0.01):
 
 def clipped_board(lifted, dst, nets, B):
     """Write the clipped board; returns number of crossing pins."""
-    C = [B[0] - OUTSET, B[1] - OUTSET, B[2] + OUTSET, B[3] + OUTSET] if ARM == "obst" else B
+    C = [B[0] - OUTSET, B[1] - OUTSET, B[2] + OUTSET, B[3] + OUTSET] if (ARM == "obst" or OWN) else B
     b = pcbnew.LoadBoard(str(lifted))
-    bx = (lambda t: C) if E391 else (lambda t: C if t.GetNetname() not in nets else B)
+    bx = (lambda t: C) if (E391 or OWN) else (lambda t: C if t.GetNetname() not in nets else B)
     comp = CN.components(b) if E391 else {}
     todo = []
     for fp in b.GetFootprints():
@@ -81,7 +82,7 @@ def clipped_board(lifted, dst, nets, B):
                 if t.GetNetname() in nets:   # stub of a lifted net ending on the box edge: its end is a fixed terminal
                     for k in (0, 1):
                         x, y = seg[2 * k], seg[2 * k + 1]
-                        if on_edge(x, y, C if E391 else B):
+                        if on_edge(x, y, C if (E391 or OWN) else B):
                             pins.setdefault((t.GetNetname(), t.GetLayer(), round(x, 2), round(y, 2)), (x, y, t.GetWidth(), t.GetNet(), comp.get(uid, -1), t.GetLayer()))
                 b.RemoveNative(t)
                 continue

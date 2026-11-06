@@ -17,6 +17,12 @@
    "cycle": "20261106-044426-c1",
    "by": "builder",
    "note": "run lifted re-route of 3 worst squares on 4 v63 boards, measure merged"
+  },
+  {
+   "when": "2026-11-06T05:09:31",
+   "cycle": "20261106-050809-c1",
+   "by": "builder",
+   "note": "carry lifted nets' own kept copper into clip; rerun 12 squares"
   }
  ],
  "status": "running",
