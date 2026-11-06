@@ -5,8 +5,8 @@
 - Main bet: the router that falls back when Freerouting loses a board (v63) is still being scored 3 times; verdict about 11-06 10:00. Its second run left 109 connections open on 10 boards (the champion's older reading: 280) and keeps 71% of the designers' side-by-side bus length (was 48%). One run is not a verdict. No answer needed.
 - Bus wire ends put exactly on their pads (v64 = v63 + that fix) is registered; the Referee scores it 3 times right after v63. No answer needed.
 - Re-routing one square at a time (your section directive): putting 12 lifted squares back unchanged reads clean on 7 of 12 (bar 8). We sorted the 28 connections the router wrongly calls unrouted: not copper pours, but ends that sit slightly off where they should: at the square's edge (10), on vias (8), wires near pads (8), nothing inside (2). The Aleste square fails because our own script copies a file onto itself, a bug. Next: fix that bug and put via ends and square-edge ends exactly on their wires, then measure the 5 failing squares again. No answer needed.
-- Pre-planned bus wires that block crossing wires: counting, for each planned bus run, how many other connections must cross it does point at the blockers, but not cheaply: on karabas-nano, giving back the 30% most-crossed runs (481 of 833 mm) frees 10 of 13 blocked connections; on Aleste, the top 10% (1484 mm) frees 5 of 6. Next: try exactly that cut in one routing run on both boards, and keep it only if blocked connections halve without losing more than a tenth of the side-by-side bus length. No answer needed.
-- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $8 of $140.
+- Pre-planned bus wires that block crossing wires: the switch that gives back the most-crossed planned bus runs is written and tested (karabas-nano keeps 352 of 833 mm, Aleste 2432 of 3916 mm). Next: one routing run on both boards; we keep it only if connections blocked by our bus wires halve without losing more than a tenth of the side-by-side bus length. No answer needed.
+- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $10 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -39,8 +39,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261106-041355-c1, 11-06 04:20)
-- No new directives. E399 step 1: 28 misread window links spread over 4 classes (edge pin 10, via end 8, pad-pad 8, none 2), no pours; Aleste_w2 = SameFileError in merge.
-- Builder: pcb-n38je (E398 write cut switch + launcher, p1, main bet first), then pcb-2u37n (E399 step 2: crash fix + via/edge-pin snap arm, 5 failing windows x3 inline, p2), then pcb-6jbke (E398 launch).
+## Next (PLAN c20261106-041852-c1, 11-06 04:22)
+- No new directives. E398 s2 part 1 done (n38je): cut switch, data/e398_cut.json, router/e398_launch.py (--help checked, starts nothing).
+- Builder: pcb-6jbke (E398 launch, p1, main bet; refused launch while v63 scoring holds the slot = not a step), then pcb-2u37n (E399 step 2, p2).
 - Referee: pcb-n1jhh (v63 verdict, E380), then pcb-b9osd (score v64, E396).
 - Slots full (E380, E396, E398). When E399 reads >= 8 of 12, a window-writer fix exp takes E380's slot after its verdict.
