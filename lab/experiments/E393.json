@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-05T21:51:57",
+   "cycle": "20261105-214933-c1",
+   "by": "builder",
+   "note": "find why FR reads complete handed copper as unrouted; 3 cases"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
