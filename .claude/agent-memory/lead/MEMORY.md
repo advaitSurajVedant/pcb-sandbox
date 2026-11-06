@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Gate on last budget step lost to a refused launch (E389, slot held by E394 job) → launch near-budget gate first; refused launch ≠ step](plan_gate_starved_by_job_slot.md) — 11-06
 - [FR start count on one window varies run to run (E389 s3 7 vs 10, files overwritten) → gate on median of 3, one file per run](plan_fr_start_count_noisy_median_gate.md) — 11-05
 - [FR false opens = DSN wire ends 0.3-6 um off pad centre (E393; snap 1 um: 13/29/22 -> 0/1/1) → snap in router/ (E394), count whole boards](plan_fr_pad_centre_snap.md) — 11-05
 - [Trunk false opens only on SMD ends (E392: Aleste TH 0/88, karabas 23/65 wrong layer/off centre) → E394 end fix; check SMD board too](plan_trunk_false_opens_smd_ends.md) — 11-05

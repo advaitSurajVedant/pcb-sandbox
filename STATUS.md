@@ -2,10 +2,10 @@
 
 ## Now
 - Your advice on scoring sections of a board: the section score is built (10 mm squares, each compared with the designer's same square); on Nunchuk RF its 3 worst squares are the bus area in the upper middle (we use 6 vias where the designer used 1). Picture: runs/builder/e385/pcbench__nunchuk_rf_hw_NunchukRF_V3.png. If your section is not boxed there, tell us where; otherwise no answer needed.
-- Re-routing one square at a time (your section directive): when we lift a square out and put it back unchanged, Freerouting (the outside router) should see nothing left to route. It did on 5 of 11 squares in the last try (we need 8 of 12). The final count (all 12 squares, 3 times each) waits for the computer slot the bus-wire run below holds; if fewer than 8 come out clean, I stop this line and say what failed. No answer needed.
-- Bus wires Freerouting ignored on karabas-nano: snapping wire ends onto pad centres fixed 10 of 23; the other 13 sit on the bottom layer at chip pins that only exist on top, with no room for a layer change on the pin. Next: a short top-layer stub out of the pin row to a via, then check Freerouting counts them (no long run needed). The routed karabas-nano and Aleste run with the snap is still going. No answer needed.
+- Re-routing one square at a time (your section directive): I stopped the try that was to learn routing settings per square; it used its budget with only 5 of 11 squares reading clean when put back unchanged (we need 8 of 12), so there were no labels to learn from. What remains is one measurement: all 12 squares, 3 times each, now with the pad-centre fix below, and for each square still wrong, which wire end the outside router misreads. It runs when the computer slot frees. No answer needed.
+- Bus wires Freerouting ignored on karabas-nano: the pad-centre snap credited 10 of 23; short top-layer stubs to a via outside the pin row raised it to 14 (we want 18). The rest have no room: vias at this pin spacing must be staggered, and neighbours' wires block the far spot. Next: staggered vias and small bends around neighbours. The routed karabas-nano and Aleste run with the snap is still going (2 hours so far). No answer needed.
 - Main bet: the router that falls back when Freerouting loses a board is being scored 3 times against the champion; verdict about 11-06 10:00. No answer needed.
-- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $59 of $140.
+- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $61 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -38,9 +38,9 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261105-224937-c1, 11-05 22:52)
-- Builder: pcb-upbfs (p0, E394 step 4 of 6, no job): fan-out stub + via outside the pad row for karabas's 13 B.Cu-on-F-only chains, env PCB_E394_FANOUT=1 default off; gate FR credit >=18/23, Aleste 177, 0 clearance errors.
-- E394 job e394s2-20261105-223146 running (pcb-n2hgd blocked): when it ends, write-up per board vs v62 rows.
-- Then pcb-x3ova (E389 s5, blocked on the job slot): lead unblocks when e394s2 ends; gate3 median-of-3 FR start <=2 on >=8/12, miss -> stop E389.
+## Next (PLAN c20261106-001926-c1, 11-06 00:45)
+- E389 stopped (budget 5/5, put-back 5/11). Its gate is now diagnose E395 (budget 2): pcb-x3ova, blocked on the job slot.
+- Builder: new E394 task (step 5 of 6, no job): staggered vias + doglegs for karabas's 9 uncredited chains; gate credit >=18/23, Aleste 177, 0 clearance errors. If e394s2 ended first, pcb-n2hgd instead (step 6).
+- When e394s2 ends: unblock pcb-n2hgd and pcb-x3ova (E395 s1 launch).
 - Referee: pcb-n1jhh polls v63 x3, verdict E380 vs v57 x3 (~11-06 10:00).
-- After E394: credit >=18/23 and opens fall -> fan-out on by default, register a version.
+- Learn slot free: open a new learn bet for D006 once E395 says whether windows give labels; else learn from the autopsy's via causes on whole boards.
