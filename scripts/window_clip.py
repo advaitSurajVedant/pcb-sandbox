@@ -243,7 +243,9 @@ def fr(dsn, work, fr_s):
 def run_board(short, n, only=None):
     if only is None:   # one fresh process per window: pcbnew board proxies go stale after several loads
         for wi in range(n):
-            subprocess.run(["/usr/bin/python3", __file__, "run", short, "--only", str(wi)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            ed = OUT / "err"; ed.mkdir(parents=True, exist_ok=True)
+            with open(ed / f"{short}_w{wi}.err", "w") as ef:
+                subprocess.run(["/usr/bin/python3", __file__, "run", short, "--only", str(wi)], stdout=subprocess.DEVNULL, stderr=ef)
             f = OUT / f"{short}_w{wi}.json"
             print(json.dumps(json.load(open(f))[0]) if f.exists() else f"{short} w{wi} FAILED", flush=True)
         return
