@@ -11,9 +11,24 @@
  "why_budget": "1 step to register and check the version's settings, 1 spare for a fix the Referee's first run exposes",
  "why_new": "E394 measured the snap on one run of 2 boards without a version; this only packages it on v63 for the Referee's 3-run, all-board screen.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
- "versions": [],
+ "steps": [
+  {
+   "when": "2026-11-06T03:46:36",
+   "cycle": "20261106-034351-c1",
+   "by": "builder",
+   "note": "register v64 = v63 + trunk-end snap"
+  },
+  {
+   "when": "2026-11-06T03:49:16",
+   "cycle": "20261106-034351-c1",
+   "by": "builder",
+   "note": "registered"
+  }
+ ],
+ "status": "scoring",
+ "versions": [
+  "fr-keepout-v64"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -42,6 +57,12 @@
    "by": "lead",
    "cycle": "20261106-034351-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-06T03:49:16",
+   "by": "builder",
+   "cycle": "20261106-034351-c1",
+   "what": "version fr-keepout-v64 registered"
   }
  ]
 }
