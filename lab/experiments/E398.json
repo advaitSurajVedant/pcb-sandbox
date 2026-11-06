@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E215 moved trunk layers and E383 added via rows; this removes trunk copper where crossers need room, chosen by a plan-time crossing count, no designer data",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-06T04:05:27",
+   "cycle": "20261106-040342-c1",
+   "by": "builder",
+   "note": "Count plan-time crossings per trunk run, rank vs E397 blockers"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
