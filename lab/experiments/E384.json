@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E373 split loss into plan/lay vs Freerouting; this splits the plan/lay part by the choice that decides it, to pick the learning target",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-05T19:12:15",
+   "cycle": "20261105-190853-c1",
+   "by": "builder",
+   "note": "NO-GO: bus-gets-no-trunk is 5335 mm on Aleste but 31 on karabas (P8000/PSLab have no v61 plan to split); lay-short (3048/940 mm) is a lay mechanic, not a plan choice. Table runs/builder/e384/table.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Section score rated emptied window higher; FR 1700+ start violations on untouched DSN (E385 s2) → identity arm + open weight first](plan_section_score_rewards_empty_window.md) — 11-05
 - [Window re-route put back 0/10, 0/26 (E139, E267) → gate harness on put-back rate first (E385 s2)](plan_window_reroute_putback_gate.md) — 11-05
 - [lab.py exp new needs --title (positional = rc 2, grep hid it, E385) → save output to $TMPDIR, echo rc](plan_exp_new_needs_title_flag.md) — 11-05
 - [bd --deps blocks:X inverts a write→launch pair (E383) → bd dep add <launch> <write>, check bd ready](plan_bd_deps_blocks_direction.md) — 11-05
