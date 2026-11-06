@@ -47,6 +47,12 @@
    "cycle": "20261105-195057-c1",
    "by": "builder",
    "note": "s4: window DSN with only lifted nets' connections; retry 12 windows"
+  },
+  {
+   "when": "2026-11-05T20:11:20",
+   "cycle": "20261105-200856-c1",
+   "by": "builder",
+   "note": "find why Freerouting sees 100+ false opens on untouched DSN; fix export"
   }
  ],
  "status": "running",
