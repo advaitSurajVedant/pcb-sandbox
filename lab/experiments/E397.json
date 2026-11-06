@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E217 asked what blocks failed trunks (pads); this asks what blocks the non-trunk nets that the fallback router v63 leaves open, after trunks were handed over",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-06T03:56:21",
+   "cycle": "20261106-035420-c1",
+   "by": "builder",
+   "note": "tally blockers of v63 wires-cause opens: trunk vs FR, designer crossing"
+  },
+  {
+   "when": "2026-11-06T03:57:29",
+   "cycle": "20261106-035420-c1",
+   "by": "builder",
+   "note": "Tally done, runs/builder/e397/tally.md: of 50 wires opens 21 have a core-trunk blocker (2 trunk-only, 19 mixed), 27 FR-only, 2 none. Designer crossed a trunk blocker by layer change on 9 of 21. Next fix: trunk layer/gap on bus nets, not order."
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
