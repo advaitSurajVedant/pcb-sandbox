@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E386 learned from our routed copper to designer-relative labels on 56 boards; this learns the designer's own window contents from pads and ratsnest only, on the training boards' designer layouts (many more boards), and E272 predicted bundle exits, not window via counts.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-05T21:03:43",
+   "cycle": "20261105-210148-c1",
+   "by": "builder",
+   "note": "Cut designer layouts into 10mm windows; pads+ratsnest features; rule vs ridge vs MLP; test on dev-v2"
+  },
+  {
+   "when": "2026-11-05T21:05:51",
+   "cycle": "20261105-210148-c1",
+   "by": "builder",
+   "note": "NO-GO: vias rho ridge .509 (rule .264/.355), designer-free s_vias rho .533 (<.60); sbs rule .599 beats models"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
@@ -42,6 +55,24 @@
    "by": "lead",
    "cycle": "20261105-204648-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-05T21:05:51",
+   "by": "builder",
+   "cycle": "20261105-210148-c1",
+   "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
   }
- ]
+ ],
+ "card": {
+  "task": "Predict, for each 10 mm square of a board, how many vias and how many mm of side-by-side wiring the designer used",
+  "inputs": "Per square: pad count, through-hole share, pins in pin rows, ratsnest lines crossing/entering/passing through, lines whose ends sit on different copper sides, ratsnest length, bundle count, layer count (no copper)",
+  "label": "Designer's vias and side-by-side mm per square on the designer's own board",
+  "data": "123 training boards (12233 squares), tested on 56 dev-v2 boards (14902 squares) never trained on",
+  "metric": "Spearman per square, vias",
+  "baseline_name": "vias ~ ratsnest lines with ends on different copper sides",
+  "why_failed": "Beats the best plain rule (0.355 crossings count) by 0.15 but 0.509 < 0.60; per-board mean only 0.33; via count depends on layout choices pads/ratsnest don't show",
+  "baseline": 0.264,
+  "train": 0.655,
+  "heldout": 0.509
+ }
 }
