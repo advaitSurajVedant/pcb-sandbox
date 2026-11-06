@@ -1,0 +1,47 @@
+{
+ "id": "E391",
+ "title": "Clipped window edge terminals: nets cut by the box edge enter the small board as fixed, connected copper; zone fill copied",
+ "directive": "D015",
+ "line": "",
+ "lever": "finish",
+ "hypothesis": "Freerouting starts with more open connections than we lifted because nets cut by the box edge lose their outside part; it routes those to boundary pins (the pin marks), and the strip marks come from zone fill left out. Keeping the cut nets connected and the fill as fixed copper makes start == lifted and removes most marks.",
+ "change": "scripts/window_clip.py on the E390 obstacle arm: (1) identity arm: clip, lift nothing, Freerouting start must be 0 and new marks 0; (2) for every net crossing the clip box, keep its copper outside the box as fixed wiring of that net (so its pins count as connected) and end lifted wires at the box edge; (3) copy zone fill in the strip as fixed copper; log start vs lifted per window.",
+ "check": "GO if identity arm start 0 and 0 new marks on >= 10 of 11 windows, start == lifted on >= 9 of 11, and whole with no new DRC on >= 8 of 12 windows (same 12 as E390); else NO-GO naming where the marks remain (pin/box/strip/outside).",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E387 lifted the whole box; E390 added strip copper as obstacles. This one fixes the connectivity of cut nets (start > lifted) and zone fill, which neither did.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-05T21:22:01",
+ "by": "lead",
+ "cycle": "20261105-212050-c1",
+ "similar": [
+  {
+   "id": "E390",
+   "score": 0.48
+  },
+  {
+   "id": "E387",
+   "score": 0.38
+  },
+  {
+   "id": "E267",
+   "score": 0.31
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on NunchukRF_V3, Aleste, karabas-nano, PSLab: clipped re-route whole without new DRC on 0 of 12 windows (bar 8); 162 new marks (73 at pins, 61 in the strip); Freerouting starts with up to 15 more open connections than we lift",
+ "history": [
+  {
+   "when": "2026-11-05T21:22:01",
+   "by": "lead",
+   "cycle": "20261105-212050-c1",
+   "what": "created"
+  }
+ ]
+}

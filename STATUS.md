@@ -2,10 +2,10 @@
 
 ## Now
 - Your advice on scoring sections of a board: the section score is built (10 mm squares, each compared with the designer's same square); on Nunchuk RF its 3 worst squares are the bus area in the upper middle (we use 6 vias where the designer used 1). Picture: runs/builder/e385/pcbench__nunchuk_rf_hw_NunchukRF_V3.png. If your section is not boxed there, tell us where; otherwise no answer needed.
-- Re-routing one square at a time: lifting everything in the small separate board fixed the loose wire ends, but 0 of 12 squares came back without new wiring errors (bar 8), so that try is stopped as promised. Likely reason: the small board reaches 1.5 mm past the square and the neighbouring wires in that strip are missing from it, so Freerouting (the outside router) lays wires where real copper sits. Next builder step only measures where the errors fall and tries the small board with those neighbouring wires included (one step). No answer needed.
-- Your training directive (learning bet): re-route each square of a designer's board under 6 router settings and learn which setting suits which square. It needs clean squares to score, so it waits for the step above. No answer needed.
+- Re-routing one square at a time: adding the neighbouring wires to the small separate board halved the new wiring errors (328 to 162 over 11 squares), but still 0 of 12 squares came back clean (bar 8). What is left sits at pins near the square's edge and in the strip around it: wires that cross the edge lose their outside part, so Freerouting (the outside router) thinks they are unconnected and re-routes them; copper pours are not copied either. Next builder step fixes both and first checks that a square with nothing lifted comes back with zero errors (one step). No answer needed.
+- Your training directive (learning bet): re-route each square of a designer's board under 6 router settings and learn which setting suits which square. It runs right after the step above, on whichever version of the small board has fewer errors. No answer needed.
 - Main bet: the fixed router is still being scored 3 times against the champion; verdict about 11-06 10:00. No answer needed.
-- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $46 of $140.
+- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $47 of $140.
 
 
 ## Results (referee)
@@ -39,7 +39,7 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261105-211457-c1, 11-05 21:20)
-- Builder: pcb-4w9fe (p0, E390 diagnose, 1 step: classify new DRC marks inside box / strip / boundary pins on the 12 E387 windows; arm with outside strip copper as fixed obstacles; confirmed if >= 60% of marks in strip/boundary and obstacle arm 8/12 whole with no new DRC), then pcb-x3ova (p1, E389 s1 oracle, depends on 4w9fe; uses the clean arm).
-- E387 stopped: whole-box lift dangling 11-29 -> 0-12 but 0/12 whole without new DRC, 3/12 whole.
+## Next (PLAN c20261105-212050-c1, 11-05 21:25)
+- Builder: pcb-v4nai (p0, E391 s1: identity arm start 0 / 0 marks; cut nets kept connected as fixed outside copper; strip zone fill; GO start==lifted >= 9/11 and whole w/o new DRC >= 8/12), then pcb-x3ova (p1, E389 s1 oracle, depends on v4nai; arm with fewer marks, score windows whole under all 6 settings).
+- E390 stopped: obstacle arm 328 -> 162 marks (pin 73, strip 61), 0/12; start > lifted by up to 15 (cut nets).
 - Referee: pcb-n1jhh polls v63 x3, then verdict E380 vs v57 x3 (~11-06 10:00).
