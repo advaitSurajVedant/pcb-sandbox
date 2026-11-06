@@ -2,7 +2,7 @@
 
 ## Now
 - Your advice on scoring sections of a board: the section score is built (10 mm squares, each compared with the designer's same square); on Nunchuk RF its 3 worst squares are the bus area in the upper middle (we use 6 vias where the designer used 1). Picture: runs/builder/e385/pcbench__nunchuk_rf_hw_NunchukRF_V3.png. If your section is not boxed there, tell us where; otherwise no answer needed.
-- Re-routing one square at a time (your section directive): when we lift a square out and put it back unchanged, Freerouting (the outside router) should see nothing left to route. It did on 5 of 11 squares in the last try (we need 8 of 12), and the count changes from one try to the next. The cause found: one wire ends 21 thousandths of a mm off the side of another wire, which KiCad joins and Freerouting does not. Next builder step fixes that and counts each square 3 times; if it still misses, I stop this line and say so here. If it passes, the real test follows (re-route 60 bad squares under 6 settings). No answer needed.
+- Re-routing one square at a time (your section directive): when we lift a square out and put it back unchanged, Freerouting (the outside router) should see nothing left to route. It did on 5 of 11 squares in the last try (we need 8 of 12). The fix for a wire ending 21 thousandths of a mm off another wire is in, but on the one square tried it changed nothing (10 unrouted before and after). The last step now counts all 12 squares 3 times each; if fewer than 8 come out clean, I stop this line and say what failed here. No answer needed.
 - The karabas-nano and Aleste run with the bottom-side fix is running now; it tells whether Freerouting credits the 13 bus wires it ignored. No answer needed.
 - Main bet: the router that falls back when Freerouting loses a board is being scored 3 times against the champion; verdict about 11-06 10:00. No answer needed.
 - Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $57 of $140.
@@ -38,8 +38,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261105-224051-c1, 11-05 22:40)
-- Builder: pcb-x3ova (p0, E389 step 4 of 5, last harness step): name run-to-run DSN variation, split segment at a wire end on its body (<=25 um), regen 12 windows, gate median-of-3 FR start <=2 on >=8/12. Miss -> stop E389.
+## Next (PLAN c20261105-224609-c1, 11-05 22:46)
+- Builder: pcb-x3ova (p0, E389 step 5 of 5): launch tools/gpu-run e389-gate3 (router/fr_keepout/e389_gate3.py), set bead blocked, judge at poll: median-of-3 FR start <=2 on >=8/12. Miss -> lead stops E389 (s4: PSLab w2 start 10 -> 10 after T-split).
 - E394 job e394s2-20261105-223146 running (pcb-n2hgd blocked); when done: write-up per board vs v62 rows (start count, opens by cause, vias, bundle score, secs).
 - Referee: pcb-n1jhh polls v63 x3, verdict E380 vs v57 x3 (~11-06 10:00).
 - After E394: karabas credit >= 18/23 and opens fall -> register a version; if the 13 still drop -> fan-out-stub experiment.
