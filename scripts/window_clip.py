@@ -17,7 +17,9 @@ from eval.baselines import freerouting as base  # noqa: E402
 from router.bundle_finish import finish as F  # noqa: E402
 from router.fr_keepout import keepout, rules  # noqa: E402
 
-A, OUT, mm, inside = R3.A, Path("runs/builder/e387"), pcbnew.FromMM, R3.inside
+ARM = os.environ.get("E390", "")   # "" = current arm, "obst" = strip copper kept as fixed obstacles
+A, OUT, mm, inside = R3.A, Path("runs/builder/e390/" + (ARM or "cur") if ARM is not None and os.environ.get("E390") is not None else "runs/builder/e387"), pcbnew.FromMM, R3.inside
+PINS = []
 BAND = 2.0
 OUTSET = 1.5   # outline sits this far outside the cut box so crossing pins clear the edge keepout
 
@@ -33,6 +35,7 @@ def on_edge(x, y, B, tol=0.01):
 
 def clipped_board(lifted, dst, nets, B):
     """Write the clipped board; returns number of crossing pins."""
+    C = [B[0] - OUTSET, B[1] - OUTSET, B[2] + OUTSET, B[3] + OUTSET] if ARM == "obst" else B
     b = pcbnew.LoadBoard(str(lifted))
     todo = []
     for fp in b.GetFootprints():
@@ -40,7 +43,7 @@ def clipped_board(lifted, dst, nets, B):
         for pd in fp.Pads():
             n_all += 1
             q = pd.GetPosition()
-            if not inside(tmm(q.x), tmm(q.y), B):
+            if not inside(tmm(q.x), tmm(q.y), C):
                 outs.append(pd)
         todo.append((fp, outs, n_all))
     for fp, outs, n_all in todo:
@@ -58,15 +61,15 @@ def clipped_board(lifted, dst, nets, B):
         cls = t.GetClass()
         if cls == "PCB_VIA":
             p = t.GetPosition()
-            if not inside(tmm(p.x), tmm(p.y), B):
+            if not inside(tmm(p.x), tmm(p.y), C if t.GetNetname() not in nets else B):
                 b.RemoveNative(t)
         elif cls == "PCB_ARC":
-            if not all(inside(tmm(p.x), tmm(p.y), B) for p in (t.GetStart(), t.GetMid(), t.GetEnd())):
+            if not all(inside(tmm(p.x), tmm(p.y), C if t.GetNetname() not in nets else B) for p in (t.GetStart(), t.GetMid(), t.GetEnd())):
                 b.RemoveNative(t)
         else:
             s, e = t.GetStart(), t.GetEnd()
             seg = (tmm(s.x), tmm(s.y), tmm(e.x), tmm(e.y), 0, 0)
-            c = S.clip(seg, *B)
+            c = S.clip(seg, *(C if t.GetNetname() not in nets else B))
             if c is None or math.hypot(c[2] - c[0], c[3] - c[1]) < 1e-4:
                 if t.GetNetname() in nets:   # stub of a lifted net ending on the box edge: its end is a fixed terminal
                     for k in (0, 1):
@@ -80,6 +83,7 @@ def clipped_board(lifted, dst, nets, B):
                 if math.hypot(x - ox, y - oy) > 1e-4 and t.GetNetname() in nets:
                     pins.setdefault((t.GetNetname(), t.GetLayer(), round(x, 2), round(y, 2)), (x, y, t.GetWidth(), t.GetNet()))
             t.SetStart(pcbnew.VECTOR2I(mm(c[0]), mm(c[1]))); t.SetEnd(pcbnew.VECTOR2I(mm(c[2]), mm(c[3])))
+    PINS[:] = [(x, y) for (x, y, w, net) in pins.values()]
     for i, ((nn, lay, _, _), (x, y, w, net)) in enumerate(pins.items()):
         fp = pcbnew.FOOTPRINT(b)
         fp.SetFPID(pcbnew.LIB_ID("clip", f"XP{i}"))
@@ -115,6 +119,33 @@ def clip_dsn(cb, work, routed):
     text, _ = R.keep_nets(text, set(routed))
     dsn.write_text(text)
     return dsn, minima
+
+
+def marks(r):
+    out = []
+    for v in r.get("violations") or []:
+        its = v.get("items") or []
+        if its and its[0].get("pos"):
+            out.append((v["type"], round(its[0]["pos"]["x"], 1), round(its[0]["pos"]["y"], 1), [(i["pos"]["x"], i["pos"]["y"]) for i in its if i.get("pos")]))
+    return out
+
+
+def classify(dd, bd, B, pins):
+    """new marks (type+pos not in base) by place: pin (<0.3 mm of a boundary pin) / box / strip / outside."""
+    old = {(t, x, y) for t, x, y, _ in marks(bd)}
+    res = {"pin": 0, "box": 0, "strip": 0, "outside": 0}
+    for t, x, y, ps in marks(dd):
+        if (t, x, y) in old:
+            continue
+        if any(math.hypot(px - qx, py - qy) < 0.3 for px, py in ps for qx, qy in pins):
+            res["pin"] += 1
+        elif inside(x, y, B):
+            res["box"] += 1
+        elif inside(x, y, [B[0] - OUTSET, B[1] - OUTSET, B[2] + OUTSET, B[3] + OUTSET]):
+            res["strip"] += 1
+        else:
+            res["outside"] += 1
+    return res
 
 
 def key(t):
@@ -235,6 +266,7 @@ def run_board(short, n, only=None):
             newop = sum(v - bopen.get(k, 0) for k, v in op.items() if v > bopen.get(k, 0))
             row["left_open"] = newop
             row["new_drc"] = F.vdelta(F.vkeys(dd), bk)
+            row["where"] = classify(dd, bd, B, list(PINS))
             row["whole"] = newop == 0
             o1, s1 = R3.sec(sdd, S.Side(A.parse_board(outp), clear), bundles, win, newop)
             row.update(vias=[o0["vias"], o1["vias"]], sbs=[o0["sbs_mm"], o1["sbs_mm"]], score=[s0, s1])

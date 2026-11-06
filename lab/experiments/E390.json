@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E387 built and stopped the clipped board; this only measures where its new DRC comes from and tests the one cause the builder named, no new routing idea.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-05T21:17:21",
+   "cycle": "20261105-211457-c1",
+   "by": "builder",
+   "note": "classify new DRC marks by place; add strip-obstacle arm"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
