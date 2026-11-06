@@ -7,7 +7,7 @@
  "hypothesis": "v61's trunk plan keeps each bus on one layer and holds zero vias, so every bus via is added by Freerouting one wire at a time and scatters (karabas 69 of 243 in rows vs designer 126 of 198). If the trunk planner lets a bus change layer as a group where its one-layer corridor is blocked, placing a row of vias across the ribbon and handing them with the trunk as movable copper, more bus vias sit in rows, fewer single-wire vias are needed and side-by-side length holds or grows.",
  "change": "In v63's trunk planner (v61 + fallback): when a bus's corridor on its layer is blocked, allow a group layer change: one via per wire in a row perpendicular to the ribbon at the bus pitch (or staggered when the pitch is too tight), trunk continues on the other layer; vias written into the stored plan and passed to Freerouting as movable copper like the trunks. Arm env flag, off by default. Step 1: code + unit test + plan-only count (buses with a planned row, vias per row) on karabas, P8000, Aleste. Step 2: 3-board job at full budget vs v61/v63 rows. Step 3: version for the Referee if it passes.",
  "check": "On karabas-nano, P8000 and Aleste (full budget, one run): bundle vias in rows (autopsy bundles) rise by >=50% over v61 c3 (karabas 69, P8000 8; Aleste vs v63 median), side-by-side mm not lower than v61 by more than 5% on any board, open connections summed not higher than v61's median. Then a Referee screen.",
- "budget": 4,
+ "budget": 5,
  "why_budget": "",
  "why_new": "E315 laid via rows in our own lane lay, which failed in Freerouting; E103/E121 put vias beside pads. This puts the row inside v61's movable trunks, the first lay that gains in Freerouting, and only where the one-layer corridor is blocked.",
  "bugfix": "",
@@ -29,6 +29,12 @@
    "cycle": "20261105-155808-c1",
    "by": "builder",
    "note": "Step 2: widened planner (ribbon slides sideways to 15 mm): karabas 3->9 buses with a row (76 vias); P8000 and Aleste stay 0 because through-hole pads block both layers. Not launched (needs rows on >=2 of 3 boards)."
+  },
+  {
+   "when": "2026-11-05T16:10:54",
+   "cycle": "20261105-160348-c1",
+   "by": "builder",
+   "note": "Step 3: counted rows on all 56 boards (karabas 76 vias, srambo 66, wavegen 14, 2 small; P8000/Aleste 0); leg-clearance drop added; karabas import check ok (DSN 76 vias, plan 76); launcher gets srambo. Launch refused: uncommitted router changes."
   }
  ],
  "status": "running",
@@ -61,6 +67,12 @@
    "by": "lead",
    "cycle": "20261105-155020-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-05T16:04:25",
+   "by": "lead",
+   "cycle": "20261105-160348-c1",
+   "what": "budget +1: Step 2 was recorded twice in one builder step (16:00 and 16:02), so 3/4 shows 2 real steps; one more step lets the karabas-type boards (where rows fit) be launched and judged"
   }
  ]
 }
