@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E385 measures windows against the designer; this learns to score them without one. E134/E122 learned re-lay picks inside windows, not a critic of finished copper.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-05T20:43:44",
+   "cycle": "20261105-204026-c1",
+   "by": "builder",
+   "note": "dump all windows, train critic vs hand rule"
+  },
+  {
+   "when": "2026-11-05T20:45:28",
+   "cycle": "20261105-204026-c1",
+   "by": "builder",
+   "note": "NO-GO. Held-out Spearman s_vias/s_sbs: hand .427/.177, ridge .471/.301, mlp .483/.291 (gain +.06/+.12, need +.10 both). Worst-3 hit: hand .446, ridge .464, mlp .571 (56 boards). Table runs/builder/e386/table.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
@@ -42,6 +55,24 @@
    "by": "lead",
    "cycle": "20261105-191334-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-05T20:45:28",
+   "by": "builder",
+   "cycle": "20261105-204026-c1",
+   "what": "model card: baseline, baseline_name, data, heldout, inputs, label, metric, task, train, why_failed"
   }
- ]
+ ],
+ "card": {
+  "task": "Predict, for one 10 mm square of a routed board, how its via part and side-by-side part compare with the designer's, from our copper alone",
+  "inputs": "our vias, wire mm, nets crossing, pads, pins in bundle ends, crammed share, gap median and spread, opens, layer mix, our side-by-side mm",
+  "label": "s_vias and s_sbs and whole section score against the designer's same square (E385 formula)",
+  "data": "56 v63 c1 dev-v2 boards, 15067 active 10 mm windows, 5 folds by board; train and held-out on different boards",
+  "metric": "held-out Spearman per window (s_vias, s_sbs) and worst-3 overlap per board",
+  "baseline_name": "hand rule: vias per crossing net + crammed share + opens",
+  "why_failed": "labels are a ratio against one designer layout (noisy, many ties at 1.0); only 56 boards, windows of one board correlate; s_vias gain over rule only +.06",
+  "baseline": 0.427,
+  "train": 0.504,
+  "heldout": 0.483
+ }
 }

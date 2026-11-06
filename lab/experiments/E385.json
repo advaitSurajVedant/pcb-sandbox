@@ -55,11 +55,11 @@
    "note": "find why Freerouting sees 100+ false opens on untouched DSN; fix export"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The section score works (56 boards; the owner's Nunchuk section is among its 3 worst). The refine harness is the part that failed: handing Freerouting the whole board with one window's nets lifted put back 2 of 12 windows whole and 0 of 12 without new DRC marks (s4). Its own read of our untouched boards counts false opens, after the quote-name and T-joint fixes still Aleste 111 vs KiCad 34, karab…",
  "created": "2026-11-05T18:44:15",
  "by": "lead",
  "cycle": "20261105-184238-c1",
@@ -91,6 +91,13 @@
    "by": "lead",
    "cycle": "20261105-200856-c1",
    "what": "budget +2: s4 found the blocker is not the window but Freerouting's read of our DSN: on untouched boards it starts with 125 (Aleste), 216 (karabas-nano), 160 (PSLab) unrouted nets where KiCad finds 14 opens, plus 50 load warnings. One step to find and fix that gap in our export (it also decides any…"
+  },
+  {
+   "when": "2026-11-05T20:41:45",
+   "by": "lead",
+   "cycle": "20261105-204026-c1",
+   "what": "stopped: The section score works (56 boards; the owner's Nunchuk section is among its 3 worst). The refine harness is the part that failed: handing Freerouting the whole board with one window's nets lifted put back 2 of 12 windows whole and 0 of 12 without new DRC marks (s4). Its own read of our un…"
   }
- ]
+ ],
+ "ended": "2026-11-05T20:41:45"
 }

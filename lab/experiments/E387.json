@@ -1,0 +1,47 @@
+{
+ "id": "E387",
+ "title": "Clipped window board: re-route one 10 mm window as a stand-alone small Freerouting board, so Freerouting never reads the whole board",
+ "directive": "D015",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Freerouting fails window re-routes because it reads the whole board and chokes on big nets' wiring outside the window; a clipped board holding only the window (outline = window + 2 mm, its lifted nets with edge crossings as fixed pins, all other copper inside as fixed obstacles) starts with exactly the lifted connections and puts windows back whole in seconds.",
+ "change": "Step 1: scripts/window_clip.py writes the clipped DSN from a routed board and a window box; identity check (FR start count = lifted connections) and arm A (FR frozen settings, 30 s) on E385 s4's 12 windows; paste back, KiCad DRC on the whole board. Step 2: on each board's 3 worst windows (section_score.py) try 3 plan choices (via cost order, layer of the bus, net order) and keep one only if the section score rises with no new DRC. Step 3: whole-board check of the refined boards against v63 c1.",
+ "check": "Step 1 GO: FR start count equals the lifted connections on 11 of 12 windows, and 8 of 12 windows put back whole with no new DRC marks, each under 60 s. Final: refined worst windows cut vias 20% or more and raise side-by-side mm, no new opens or DRC errors on the whole board.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E139 and E385 handed Freerouting the whole board with a window's nets lifted (its read of big nets outside the window fails: 111 vs 34 false opens on Aleste); E267 used our own search. This gives Freerouting a separate small board of the window alone, so nothing outside it is read.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-05T20:41:56",
+ "by": "lead",
+ "cycle": "20261105-204026-c1",
+ "similar": [
+  {
+   "id": "E385",
+   "score": 0.62
+  },
+  {
+   "id": "E134",
+   "score": 0.51
+  },
+  {
+   "id": "E386",
+   "score": 0.45
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on NunchukRF_V3, Aleste, karabas-nano, PSLab: whole-board window re-route put back 2 of 12 windows whole, 0 of 12 DRC-clean (E385 s4); Freerouting reads 111/50/44/5 unrouted on our untouched boards vs KiCad 34/12/10/2, all on big nets outside the window; the 12 worst windows use 6-13 vias where the designer's section bundles more (Nunchuk sbs 0-4.5 of 12.8-26.5 mm)",
+ "history": [
+  {
+   "when": "2026-11-05T20:41:56",
+   "by": "lead",
+   "cycle": "20261105-204026-c1",
+   "what": "created"
+  }
+ ]
+}
