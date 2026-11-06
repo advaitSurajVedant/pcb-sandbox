@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [6 exps gated on FR start count while merged-board rows were whole 9/9 (E385-E400) → tabulate end-result fields first](plan_gate_on_end_result_not_tool_count.md) — 11-06
 - [Offset "0.3-4.6 mm off" was vs designer uncut wire; in clipped DSN 0.000 (E400 s1) → measure in the file the tool reads](plan_offset_measured_against_wrong_reference.md) — 11-06
 - [Bare "&" in bd -d text trips the background-run hook (E399 bead refused) → write "and"](plan_bd_desc_ampersand_blocked.md) — 11-06
 - [Retitled bead kept old exp's body (x3ova E395 title, E389 spec; skipped a cycle) → bd show ready beads, rewrite -d on retitle](plan_retitled_bead_keeps_old_spec.md) — 11-06

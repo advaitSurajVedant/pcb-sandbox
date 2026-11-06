@@ -16,7 +16,8 @@
   "E389",
   "E395",
   "E399",
-  "E400"
+  "E400",
+  "E401"
  ],
  "result": "",
  "owner_note": "",
@@ -116,6 +117,12 @@
    "by": "lead",
    "cycle": "20261106-042946-c1",
    "what": "experiment E400: Where the clipped-window writer puts via and edge-pin ends: measure each misread end's offset, then hand-place them on the designer's wire end"
+  },
+  {
+   "when": "2026-11-06T04:46:23",
+   "by": "lead",
+   "cycle": "20261106-044426-c1",
+   "what": "experiment E401: Section re-route on our own boards: lift the worst-scoring 10 mm squares of v63, re-route each in a clipped window, merge back, measure"
   }
  ]
 }
