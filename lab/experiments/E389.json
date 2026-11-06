@@ -29,6 +29,12 @@
    "cycle": "20261105-223414-c1",
    "by": "builder",
    "note": "list leftover FR items per window, fix U3/U7 cause, rerun gate"
+  },
+  {
+   "when": "2026-11-05T22:42:30",
+   "cycle": "20261105-224051-c1",
+   "by": "builder",
+   "note": "T-junction split in snap_ends, gate on median of 3 runs"
   }
  ],
  "status": "running",
