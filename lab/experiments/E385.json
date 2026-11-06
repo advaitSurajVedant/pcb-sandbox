@@ -1,0 +1,60 @@
+{
+ "id": "E385",
+ "title": "Section score and section refine: score each window of a routed board against the designer's same window, re-route the worst windows alone",
+ "directive": "D015",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "A section score (each window vs the designer's same window: vias, side-by-side bundle mm, wire spacing evenness, opens) finds the worst sections in seconds, and re-routing only those sections with copper outside held fixed improves them far faster than whole-board runs.",
+ "change": "Step 1: scripts/section_score.py tiles a routed board and the designer's board into windows and scores each (vias, side-by-side mm of 8.5 bundles, gap between neighbouring wires and its spread, wire mm, opens), heatmap PNG + JSON. Step 2: a section harness cuts one window (copper outside fixed, wires crossing the edge become fixed end points), re-routes it (Freerouting on the small DSN, and our bundle lay), puts it back, checks DRC. Step 3: refine loop on the 3 worst windows per board, a few plan choices each, keep a choice only if the section score rises. Step 4: whole-board check and a version if it holds.",
+ "check": "On v63 c1 boards Nunchuk, Aleste, karabas-nano, PSLab: refined worst windows cut vias in those windows by 20% or more and raise their side-by-side mm, with no new opens or DRC errors on the whole board, each window trial under 60 s; step 1 must also show the section score ranks the owner's Nunchuk section among the 3 worst and that the summed window gap tracks the whole-board bundle score across dev-v2 boards.",
+ "budget": 6,
+ "why_budget": "",
+ "why_new": "E071 placed parts by schematic block; E142-E269 ripped up wires in a window after the route to close opens. This scores section quality (vias, bundling, spacing) against the designer's same section and refines a section by itself, no whole-board run per trial.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-05T18:45:39",
+   "cycle": "20261105-184238-c1",
+   "by": "builder",
+   "note": "build scripts/section_score.py: per-window score vs designer"
+  },
+  {
+   "when": "2026-11-05T18:48:01",
+   "cycle": "20261105-184238-c1",
+   "by": "builder",
+   "note": "step 1 done: section_score.py, 56 boards"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-05T18:44:15",
+ "by": "lead",
+ "cycle": "20261105-184238-c1",
+ "similar": [
+  {
+   "id": "E071",
+   "score": 0.46
+  },
+  {
+   "id": "E134",
+   "score": 0.34
+  },
+  {
+   "id": "E267",
+   "score": 0.28
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on NunchukRF_V3, Aleste, karabas-nano, PSLab: whole-board numbers hide local losses. Nunchuk (v63 c1) has 2 wire opens and 47 vias vs designer 53, looks close, yet the owner sees one section where the designer bundled and passed under with fewer vias and we used more vias and crammed wires; dev-v2 bundle score 0.483 (17288 of 35808 mm side by side); a whole-board check takes 460 s (Nunchuk) to 10000 s (Aleste)",
+ "history": [
+  {
+   "when": "2026-11-05T18:44:15",
+   "by": "lead",
+   "cycle": "20261105-184238-c1",
+   "what": "created"
+  }
+ ]
+}

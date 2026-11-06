@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [lab.py exp new needs --title (positional = rc 2, grep hid it, E385) → save output to $TMPDIR, echo rc](plan_exp_new_needs_title_flag.md) — 11-05
 - [bd --deps blocks:X inverts a write→launch pair (E383) → bd dep add <launch> <write>, check bd ready](plan_bd_deps_blocks_direction.md) — 11-05
 - [Core scoring for hours → no-job core diagnose on parent rows keeps its builder share (E382)](plan_main_bet_scoring_give_no_job_diagnose.md) — 11-05
 - [Choice learning exhausted (E372 .03, E377 +.02) → learn bet = corridor oracle via v61 trunks (E381); sandbox refuses x=$(...)](plan_learn_choice_headroom_exhausted_corridor_oracle.md) — 11-05
