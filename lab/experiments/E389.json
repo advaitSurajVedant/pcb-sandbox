@@ -35,6 +35,12 @@
    "cycle": "20261105-224051-c1",
    "by": "builder",
    "note": "T-junction split in snap_ends, gate on median of 3 runs"
+  },
+  {
+   "when": "2026-11-05T22:47:33",
+   "cycle": "20261105-224609-c1",
+   "by": "builder",
+   "note": "launch 3-run identity gate"
   }
  ],
  "status": "running",
