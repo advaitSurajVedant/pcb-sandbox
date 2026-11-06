@@ -1,0 +1,47 @@
+{
+ "id": "E398",
+ "title": "Trunks that leave room for crossing nets: cut planned trunk runs where many other nets' pin-to-pin lines cross them",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "A trunk laid before Freerouting blocks nets that must cross it. At plan time, count for each trunk run how many other nets' pin-to-pin lines cross it; handing the most-crossed runs back to Freerouting as plain nets gives crossers room.",
+ "change": "Step 1: crossing count per trunk run on Aleste and karabas-nano and whether the 21 blocker trunks rank on top. Step 2: drop runs above the cut in the trunk plan (env switch in router/), one run each of v64 + cut on both boards.",
+ "check": "Opens blocked by trunks on Aleste + karabas-nano fall from 21 to 10 or fewer, and total opens on the two boards stay at or under v64's run (informational, then Referee).",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E215 moved trunk layers and E383 added via rows; this removes trunk copper where crossers need room, chosen by a plan-time crossing count, no designer data",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-06T04:00:07",
+ "by": "lead",
+ "cycle": "20261106-035851-c1",
+ "similar": [
+  {
+   "id": "E217",
+   "score": 0.46
+  },
+  {
+   "id": "E375",
+   "score": 0.45
+  },
+  {
+   "id": "E383",
+   "score": 0.39
+  }
+ ],
+ "tasks": [],
+ "target": "wires on Aleste, karabas-nano: v63 run 2 leaves 21 opens blocked by our planned trunks (19 with Freerouting wires too); the designer crossed those trunks on another layer on 9 of 21",
+ "history": [
+  {
+   "when": "2026-11-06T04:00:07",
+   "by": "lead",
+   "cycle": "20261106-035851-c1",
+   "what": "created"
+  }
+ ]
+}

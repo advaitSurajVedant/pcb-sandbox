@@ -23,6 +23,12 @@
    "cycle": "20261106-035048-c1",
    "by": "builder",
    "note": "launched e395-gate3-20261106-035249"
+  },
+  {
+   "when": "2026-11-06T04:02:17",
+   "cycle": "20261106-035851-c1",
+   "by": "builder",
+   "note": "read 12-window gate: 7 of 12 at median <=2, NO-GO by one; misread = pad/via links"
   }
  ],
  "status": "running",
