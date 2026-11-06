@@ -19,11 +19,11 @@
    "note": "count FR-open trunk connections at start on 3 boards"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The trunk ends on small surface pads are the part that failed: Aleste's 88 through-hole pad-to-pad chains got full credit (FR start 1642->1465, 0 false opens), but on karabas 23 of 65 chains get 0 credit (613 vs 613): 13 lay a B.Cu wire onto F-only SMD pads with no via (a lay defect), 10 end on F SMD pads 2-6 um off centre (FR false opens, 15% of chains). No T-joints or stubs, so the E391 normali…",
  "created": "2026-11-05T21:30:23",
  "by": "lead",
  "cycle": "20261105-212905-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261105-212905-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-05T21:50:17",
+   "by": "lead",
+   "cycle": "20261105-214933-c1",
+   "what": "stopped: The trunk ends on small surface pads are the part that failed: Aleste's 88 through-hole pad-to-pad chains got full credit (FR start 1642->1465, 0 false opens), but on karabas 23 of 65 chains get 0 credit (613 vs 613): 13 lay a B.Cu wire onto F-only SMD pads with no via (a lay defect), 10 e…"
   }
- ]
+ ],
+ "ended": "2026-11-05T21:50:17"
 }
