@@ -1,0 +1,21 @@
+{
+ "id": "D015",
+ "text": "I think you need to adjust scoring and testing doing a whole board and then scoring it to evualuate is slow and not great. If you are doing bad routing you should be able to take chunks / sections of the board and score those and see if its good or not. Just as an example for nunchuk_rf_hw_NunchukRF_V3 i notice in one section the designer bundled the wires better in one small area and then used less vias to just route under it while ours instead put more vias and tried routing it worse. You need better metrics for partial scoring and also do a better job of partial routing and scoring and refining. You should be able to test sections of a board and score and see if its good or not and make adjustments and figure out how to improve those sections at a small scale. This won't be perfect but its doable. Its all about spacing choosing the right connections ect. Especially on the larger boards where they just seem to have better visual spacing while your design bundles are a lot more crammed and still not as clean.",
+ "when": "2026-11-05T18:14:54",
+ "source": "dashboard",
+ "status": "new",
+ "reading": "",
+ "plan": "",
+ "question": "",
+ "experiments": [],
+ "result": "",
+ "owner_note": "",
+ "history": [
+  {
+   "when": "2026-11-05T18:42:37",
+   "by": "owner",
+   "cycle": "",
+   "what": "from the owner (dashboard)"
+  }
+ ]
+}
