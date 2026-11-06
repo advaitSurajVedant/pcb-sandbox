@@ -1,0 +1,47 @@
+{
+ "id": "E386",
+ "title": "Learned window critic: score a routed section from our own copper alone, so the refine loop can judge boards with no designer layout",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "The section score needs the designer's board, which a new board does not have. A small model that reads only our routed copper and the pads in a 10 mm window can predict that window's via part and side-by-side part well enough to rank windows and re-route trials, better than a plain hand rule.",
+ "change": "Step 1 (no job, CPU): extend scripts/section_score.py to dump every window (not only worst5) at 10 mm for all 57 v63 c1 dev boards: inputs from our copper and pads only (vias, wire mm, nets crossing, pads, pins in pin rows, crammed share, gap spread, opens, layer mix), labels the designer-based parts s_vias and s_sbs and the whole score. Train a small model (torch MLP or numpy ridge) with 5 board folds; compare with a plain hand rule (vias per crossing net + crammed share + opens) on the held-out folds. Model card. Step 2 (only if GO): use the critic to pick the 3 worst windows and to judge E385 re-route trials on boards without the designer layer, against the designer-based score.",
+ "check": "Held-out board folds: Spearman of predicted vs real s_vias and s_sbs per window, model vs hand rule; GO if the model beats the rule by >= .10 on both parts AND its worst 3 windows per board overlap the real worst 3 in >= 50% of boards; else NO-GO with the numbers.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E385 measures windows against the designer; this learns to score them without one. E134/E122 learned re-lay picks inside windows, not a critic of finished copper.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-05T19:15:13",
+ "by": "lead",
+ "cycle": "20261105-191334-c1",
+ "similar": [
+  {
+   "id": "E385",
+   "score": 0.55
+  },
+  {
+   "id": "E134",
+   "score": 0.37
+  },
+  {
+   "id": "E224",
+   "score": 0.35
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on Aleste, karabas-nano, PSLab, NunchukRF_V3: the section score needs the designer's board; v63 c1 PSLab sums a deficit of 79.9 over 563 active windows, Nunchuk's worst 3 windows hold 6 vias where the designer used 1, and no test board has a designer layout to score against",
+ "history": [
+  {
+   "when": "2026-11-05T19:15:13",
+   "by": "lead",
+   "cycle": "20261105-191334-c1",
+   "what": "created"
+  }
+ ]
+}

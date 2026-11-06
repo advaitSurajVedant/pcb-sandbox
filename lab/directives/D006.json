@@ -4,8 +4,8 @@
  "when": "2026-10-24T12:13:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "Train the network with more thought about the data and the training method first, looking at how similar programs (like AlphaChip) learn; the model must cut a measured failure.",
- "plan": "Learning which wires to bundle has no headroom left: the pair model matched the plain rule (.787 vs .767 of the designers' side-by-side length on 26 unseen boards). The loss is now in where the bus trunks run. First step: hand the trunk router the designers' own corridors on 4 boards; only if that keeps 10% more side-by-side length on 2 of them do we train a corridor map on about 800 designer boards.",
+ "reading": "Think hard about the data before the training method, and learn from how similar programs and the designers' boards work, rather than training on whatever runs we happen to have.",
+ "plan": "Learning which plan choice to make has no room left: the last count found no choice that loses 1000 mm on two boards. The learning bet moves to a critic: a small model that scores a routed 10 mm section from our own copper alone, trained on our 57 routed dev boards against the designers' sections, checked on boards it did not train on against a plain hand rule. If it wins, it lets the section refine loop judge boards that have no designer layout. First step this cycle or next.",
  "question": "",
  "experiments": [
   "E076",
@@ -102,7 +102,8 @@
   "E376",
   "E377",
   "E381",
-  "E384"
+  "E384",
+  "E386"
  ],
  "result": "",
  "owner_note": "",
@@ -1042,6 +1043,18 @@
    "by": "lead",
    "cycle": "20261105-183617-c1",
    "what": "experiment E384: Which plan choice still has room for learning on the movable bus trunks: tally the oracle gaps by choice"
+  },
+  {
+   "when": "2026-11-05T19:15:13",
+   "by": "lead",
+   "cycle": "20261105-191334-c1",
+   "what": "experiment E386: Learned window critic: score a routed section from our own copper alone, so the refine loop can judge boards with no designer layout"
+  },
+  {
+   "when": "2026-11-05T19:15:31",
+   "by": "lead",
+   "cycle": "20261105-191334-c1",
+   "what": "read: Learning which plan choice to make has no room left: the last count found no choice that loses 1000 mm on two boards. The learning bet moves to a critic: a small model that scores a routed 10 mm section from our own copper alone, trained on our 57 routed dev boards against the designers' sect…"
   }
  ]
 }

@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Plan-choice learning closed (E384: only Aleste no-trunk 5335 mm) → learn bet = window critic without designer (E386)](plan_learn_bet_to_window_critic.md) — 11-05
 - [Section score rated emptied window higher; FR 1700+ start violations on untouched DSN (E385 s2) → identity arm + open weight first](plan_section_score_rewards_empty_window.md) — 11-05
 - [Window re-route put back 0/10, 0/26 (E139, E267) → gate harness on put-back rate first (E385 s2)](plan_window_reroute_putback_gate.md) — 11-05
 - [lab.py exp new needs --title (positional = rc 2, grep hid it, E385) → save output to $TMPDIR, echo rc](plan_exp_new_needs_title_flag.md) — 11-05

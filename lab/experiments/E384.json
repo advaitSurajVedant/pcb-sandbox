@@ -19,11 +19,11 @@
    "note": "NO-GO: bus-gets-no-trunk is 5335 mm on Aleste but 31 on karabas (P8000/PSLab have no v61 plan to split); lay-short (3048/940 mm) is a lay mechanic, not a plan choice. Table runs/builder/e384/table.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The plan choices are the part with no learning room left: on Aleste the lost designer side-by-side length splits into buses given no trunk 5335 mm, trunks laid short 3048 mm and Freerouting moves 387 mm; on karabas-nano 32, 940 and 306 mm. Only 'no trunk' passes 1000 mm, and on one board only; laid-short is a lay mechanic, not a choice. P8000 and PSLab have no stored v61 plan, so layer per stretc…",
  "created": "2026-11-05T18:38:25",
  "by": "lead",
  "cycle": "20261105-183617-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261105-183617-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-05T19:15:00",
+   "by": "lead",
+   "cycle": "20261105-191334-c1",
+   "what": "stopped: The plan choices are the part with no learning room left: on Aleste the lost designer side-by-side length splits into buses given no trunk 5335 mm, trunks laid short 3048 mm and Freerouting moves 387 mm; on karabas-nano 32, 940 and 306 mm. Only 'no trunk' passes 1000 mm, and on one board o…"
   }
- ]
+ ],
+ "ended": "2026-11-05T19:15:00"
 }
