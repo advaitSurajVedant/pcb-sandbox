@@ -31,11 +31,11 @@
    "note": "read 12-window gate: 7 of 12 at median <=2, NO-GO by one; misread = pad/via links"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The clipped-window DSN writer is the part that still fails after the end snap: 7 of 12 windows put back clean (median Freerouting start <= 2; bar 8). Misreads left: single-pad chains and via-to-pad links Freerouting does not join to handed copper; PSLab w0-w2 medians 8-10; Aleste_w2 produced no result in any run (crash).",
  "created": "2026-11-06T00:34:42",
  "by": "lead",
  "cycle": "20261106-001926-c1",
@@ -67,6 +67,13 @@
    "by": "lead",
    "cycle": "20261106-035420-c1",
    "what": "budget +1: step 2 launched the 3-run gate job; reading it (pcb-6g599, no job) is the step that decides GO; launch slipped one cycle behind v64"
+  },
+  {
+   "when": "2026-11-06T04:04:06",
+   "by": "lead",
+   "cycle": "20261106-040342-c1",
+   "what": "stopped: The clipped-window DSN writer is the part that still fails after the end snap: 7 of 12 windows put back clean (median Freerouting start <= 2; bar 8). Misreads left: single-pad chains and via-to-pad links Freerouting does not join to handed copper; PSLab w0-w2 medians 8-10; Aleste_w2 produc…"
   }
- ]
+ ],
+ "ended": "2026-11-06T04:04:06"
 }
