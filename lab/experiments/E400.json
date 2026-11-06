@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E399 snapped within 10 um and moved nothing; this measures why the ends are mm off and tests an exact hand-placement, not a snap",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-06T04:31:56",
+   "cycle": "20261106-042946-c1",
+   "by": "builder",
+   "note": "measure misread window ends and classify why"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
