@@ -4,7 +4,7 @@
 - Your advice on scoring sections of a board: the section score is built (10 mm squares, each compared with the designer's same square); on Nunchuk RF its 3 worst squares are the bus area in the upper middle (we use 6 vias where the designer used 1). Picture: runs/builder/e385/pcbench__nunchuk_rf_hw_NunchukRF_V3.png. If your section is not boxed there, tell us where; otherwise no answer needed.
 - Main bet: the router that falls back when Freerouting loses a board (v63) is still being scored 3 times; verdict about 11-06 10:00. Its second run left 109 connections open on 10 boards (the champion's older reading: 280) and keeps 71% of the designers' side-by-side bus length (was 48%). One run is not a verdict. No answer needed.
 - Bus wire ends put exactly on their pads (v64 = v63 + that fix) is registered; the Referee scores it 3 times right after v63. No answer needed.
-- Re-routing one square at a time (your section directive): the test that lifts 12 squares and puts them back unchanged, 3 times each, has finished; the builder reads it next. At least 8 of 12 must read clean before any learning from squares. No answer needed.
+- Re-routing one square at a time (your section directive): lifting 12 squares and putting them back unchanged, 3 times each, read clean on 7 of 12 (bar 8). The 5 failures are on PSLab (all 3), Nunchuk RF and one Aleste square that crashed every time. Next: sort each wrongly-unrouted connection by what joins it on the designer's board (a copper pour, a via slightly off its pad, or nothing inside the square), then fix that one thing. No answer needed.
 - What blocks the 50 connections other wires block (counted this cycle): 27 are blocked only by Freerouting's own wires, 21 by our pre-planned bus wires (on Aleste and karabas-nano), and the designer crossed those bus wires on another layer in 9 of 21. Next for the main bet: find which planned bus runs many other nets must cross, and hand those back to Freerouting so crossers get room. No answer needed.
 - Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $6 of $140.
 
@@ -39,8 +39,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261106-035851-c1, 11-06 04:05)
-- No new directives. E397 stopped (tally: 27 FR-only, 21 trunk-blocked, designer crossed 9/21). Opened E398 (core, D014): crossing count per trunk run, cut the most-crossed runs.
-- Builder: pcb-6g599 (E395 gate read; job e395-gate3 done) then pcb-v8lve (E398 step 1, no job).
+## Next (PLAN c20261106-040342-c1, 11-06 04:10)
+- No new directives. E395 stopped (gate 7/12, NO-GO by one; misreads: XP test-point chains, conductionarea, via->pad; Aleste_w2 no result). Opened E399 (diagnose, D015, budget 2): class of each misread link by its designer-board join + Aleste_w2 crash.
+- Builder: pcb-v8lve (E398 step 1, p0, main bet) then pcb-u7h9k (E399 step 1, p1). Both no job.
 - Referee: pcb-n1jhh (v63 verdict, E380), then pcb-b9osd (score v64, E396).
-- Slots full (E380, E396, E398). D006 learn bet opens when E380 closes and E395 says squares give labels (>= 8 of 12 clean).
+- Slots full (E380, E396, E398). Learn bet from squares waits on E399's fix reaching >= 8 of 12 clean.

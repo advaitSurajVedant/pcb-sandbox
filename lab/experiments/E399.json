@@ -1,0 +1,43 @@
+{
+ "id": "E399",
+ "title": "Why 5 clipped windows still read unrouted: sort each misread link by what joins it on the designer board",
+ "directive": "D015",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Most remaining misread links (XPn-1 -> XPm-1 test-point chains, conductionarea -> pad, via -> pad) are joined on the designer board by a copper pour or a via whose end is off the pad, which the clipped DSN drops or misplaces; the rest is the Aleste_w2 crash.",
+ "change": "No router change. For each unrouted link Freerouting lists on the 5 failing windows (all 3 runs, uncapped), record what joins its two ends on the designer board inside the window: pour, via (off-centre distance), wire, or nothing; and find why Aleste_w2 leaves no result.",
+ "check": "A table of misread links by class per window; done when one class covers >= 70% of links (that is the next fix) or the classes are shown to be spread; plus the Aleste_w2 failure reason (log line).",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E395 measured how many windows fail; this sorts the failing links by their designer-board join (pours were never checked) and finds the Aleste_w2 crash.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-06T04:04:20",
+ "by": "lead",
+ "cycle": "20261106-040342-c1",
+ "similar": [
+  {
+   "id": "E395",
+   "score": 0.45
+  },
+  {
+   "id": "E387",
+   "score": 0.25
+  }
+ ],
+ "tasks": [],
+ "target": "via on PSLab, Aleste, NunchukRF_V3: window put-back clean 7 of 12 (bar 8); PSLab w0-w2 Freerouting start 8-10; Aleste_w2 no result in 3 runs",
+ "history": [
+  {
+   "when": "2026-11-06T04:04:20",
+   "by": "lead",
+   "cycle": "20261106-040342-c1",
+   "what": "created"
+  }
+ ]
+}
