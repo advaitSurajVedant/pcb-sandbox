@@ -13,7 +13,8 @@
   "E390",
   "E391",
   "E393",
-  "E389"
+  "E389",
+  "E395"
  ],
  "result": "",
  "owner_note": "",
@@ -95,6 +96,12 @@
    "by": "lead",
    "cycle": "20261105-220413-c1",
    "what": "read: Section score is built (E385). The reason Freerouting (the outside router) called complete copper unfinished is found (E393): it only accepts a wire whose end sits exactly on the pad centre, and ours sat up to a thousandth of a millimetre off; snapping the ends cleared 3 of 5 test sections (1…"
+  },
+  {
+   "when": "2026-11-06T00:34:42",
+   "by": "lead",
+   "cycle": "20261106-001926-c1",
+   "what": "experiment E395: Window put-back with the pad-centre snap: which clipped windows Freerouting still misreads"
   }
  ]
 }

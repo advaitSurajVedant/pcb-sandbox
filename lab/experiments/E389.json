@@ -43,11 +43,11 @@
    "note": "launch 3-run identity gate"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Freerouting's read of handed-over copper is the part that failed: put back unchanged, clipped windows came out clean 5 of 11 (bar 8 of 12) after the back-side pad, normalizer and T-junction fixes; PSLab w2 still starts with 10 unrouted, so per-window settings could not be learned (no labels). The 3-run gate never launched: the one builder job slot was held by the E394 run for the last 2 steps.",
  "created": "2026-11-05T21:09:09",
  "by": "lead",
  "cycle": "20261105-210710-c1",
@@ -85,9 +85,16 @@
    "by": "lead",
    "cycle": "20261105-223414-c1",
    "what": "budget +2: Window harness gate rose 0 -> 7 of 12 after two back-side pad fixes (step 1); the last misreads sit on PSLab U3/U7 and Nunchuk w1. One step to fix them and pass the gate, one for the 60-window oracle that answers D015."
+  },
+  {
+   "when": "2026-11-06T00:34:25",
+   "by": "lead",
+   "cycle": "20261106-001926-c1",
+   "what": "stopped: Freerouting's read of handed-over copper is the part that failed: put back unchanged, clipped windows came out clean 5 of 11 (bar 8 of 12) after the back-side pad, normalizer and T-junction fixes; PSLab w2 still starts with 10 unrouted, so per-window settings could not be learned (no label…"
   }
  ],
  "directives": [
   "D015"
- ]
+ ],
+ "ended": "2026-11-06T00:34:25"
 }

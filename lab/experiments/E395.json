@@ -1,0 +1,47 @@
+{
+ "id": "E395",
+ "title": "Window put-back with the pad-centre snap: which clipped windows Freerouting still misreads",
+ "directive": "D015",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "With E394's pad-centre snap and the T-junction split on, most of the 12 clipped windows put back unchanged read clean to Freerouting; the rest have a nameable misread (a wire end or pad)",
+ "change": "No router change: launch router/fr_keepout/e389_gate3.py when the job slot frees; add a per-window misread list",
+ "check": "Median Freerouting start count per window over 3 runs; >= 8 of 12 at <= 2 means the window harness is usable for section scoring and learning (D015, D006); else the misread list names the next fix",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E389 stopped on budget before its gate ran; this is only the measurement, with E394's snap now in router/, and it gives per-window misread causes",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-06T00:34:42",
+ "by": "lead",
+ "cycle": "20261106-001926-c1",
+ "similar": [
+  {
+   "id": "E387",
+   "score": 0.35
+  },
+  {
+   "id": "E389",
+   "score": 0.23
+  },
+  {
+   "id": "E394",
+   "score": 0.23
+  }
+ ],
+ "tasks": [],
+ "target": "via on NunchukRF_V3, Aleste, PSLab, karabas-nano: 136 opens need a via; window put-back clean 5 of 11 (bar 8 of 12), PSLab w2 start 10",
+ "history": [
+  {
+   "when": "2026-11-06T00:34:42",
+   "by": "lead",
+   "cycle": "20261106-001926-c1",
+   "what": "created"
+  }
+ ]
+}
