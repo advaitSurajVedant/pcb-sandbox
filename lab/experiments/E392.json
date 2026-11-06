@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-05T21:43:32",
+   "cycle": "20261105-214106-c1",
+   "by": "builder",
+   "note": "count FR-open trunk connections at start on 3 boards"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

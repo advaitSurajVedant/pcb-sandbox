@@ -1,0 +1,47 @@
+{
+ "id": "E393",
+ "title": "Why Freerouting reads complete copper as unrouted: isolate on 3 small cases",
+ "directive": "D015",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Freerouting calls a connection open when our exported wire ends do not touch the pad shape it builds (pad on the other side/rotation in the DSN image, padstack missing that layer, or the edge pad not a real component pin), not because the copper is broken",
+ "change": "No router change, no job: on 3 cases (clipped Nunchuk w0 XP5-REF1-5; two false opens on an untouched whole-board DSN, Nunchuk and PSLab) load the DSN in Freerouting with 0 passes, export its session/board, and compare each open pair's wire end with the pad shape FR builds (layer, side, rotation, padstack layers, net)",
+ "check": "Per case: the named reason FR drops the link, and a one-line DSN edit that makes FR call it connected (start count drops); decides the fix for both the window re-route (D015) and the core handoff (E392)",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-05T21:41:58",
+ "by": "lead",
+ "cycle": "20261105-214106-c1",
+ "similar": [
+  {
+   "id": "E306",
+   "score": 0.23
+  },
+  {
+   "id": "E308",
+   "score": 0.23
+  },
+  {
+   "id": "E345",
+   "score": 0.23
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on NunchukRF_V3, PSLab, Aleste, karabas-nano: FR starts 12-42 open on identity clipped windows where KiCad sees 0-2 (E391 s2); 34/10/12 extra opens on untouched whole-board DSNs (E385 s4)",
+ "history": [
+  {
+   "when": "2026-11-05T21:41:58",
+   "by": "lead",
+   "cycle": "20261105-214106-c1",
+   "what": "created"
+  }
+ ]
+}
