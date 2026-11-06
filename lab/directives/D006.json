@@ -104,7 +104,8 @@
   "E381",
   "E384",
   "E386",
-  "E388"
+  "E388",
+  "E389"
  ],
  "result": "",
  "owner_note": "",
@@ -1062,6 +1063,12 @@
    "by": "lead",
    "cycle": "20261105-204648-c1",
    "what": "experiment E388: Designer-free window reference: predict from pads and ratsnest alone how many vias and how much side-by-side mm the designer put in each 10 mm window, learned…"
+  },
+  {
+   "when": "2026-11-05T21:09:09",
+   "by": "lead",
+   "cycle": "20261105-210710-c1",
+   "what": "experiment E389: Per-window routing settings: re-route clipped designer windows under several via costs and layer directions, learn which setting fits from the window's pads"
   }
  ]
 }

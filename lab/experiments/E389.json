@@ -1,0 +1,47 @@
+{
+ "id": "E389",
+ "title": "Per-window routing settings: re-route clipped designer windows under several via costs and layer directions, learn which setting fits from the window's pads",
+ "directive": "D006",
+ "line": "",
+ "lever": "learn",
+ "hypothesis": "A window routed alone is a fast, cheap routing problem (5-25 s). Running it under several settings (via cost, preferred direction per layer) and scoring each against the designer's own copper gives labels that measure the board; if the best setting differs per window by enough, a model from the window's pads and ratsnest can pick it, and the window refine loop (E387) uses the pick.",
+ "change": "Step 1 (oracle, no model): on 10 dev boards, 3 worst + 3 random windows each, lift the designer's copper in the whole clip box, re-route with 6 settings (via cost low/default/high x preferred directions default/swapped), score each with the section score vs the designer's window. Step 2: same on ~120 training boards, fit ridge/GBM on pad+ratsnest features to pick the setting. Step 3: held-out boards, model pick vs best single fixed setting.",
+ "check": "Step 1 GO if best-of-6 per window beats the best single fixed setting by >= .10 mean section score on the 60 windows and the best setting is not the same one on >= 40% of windows; step 3 GO if the model pick beats the best fixed setting by >= .05 on held-out boards; else NO-GO with the numbers.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E386/E388 tried to predict the designer's window content from our copper or from pads (underfit). This learns a choice (which router setting) from labels made by routing each window several ways and scoring against the designer, a new data source; E134/E267 were re-lay engines on our whole board, not settings per clipped window.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-05T21:09:09",
+ "by": "lead",
+ "cycle": "20261105-210710-c1",
+ "similar": [
+  {
+   "id": "E387",
+   "score": 0.54
+  },
+  {
+   "id": "E388",
+   "score": 0.51
+  },
+  {
+   "id": "E386",
+   "score": 0.47
+  }
+ ],
+ "tasks": [],
+ "target": "via on NunchukRF_V3, Aleste, PSLab, karabas-nano: 136 opens need a via; on Nunchuk's worst window we use 6 vias where the designer used 1; Aleste 368 vias vs designer 1041",
+ "history": [
+  {
+   "when": "2026-11-05T21:09:09",
+   "by": "lead",
+   "cycle": "20261105-210710-c1",
+   "what": "created"
+  }
+ ]
+}
