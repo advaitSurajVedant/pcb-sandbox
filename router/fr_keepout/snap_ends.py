@@ -320,6 +320,15 @@ def snap_dsn(text, tol_um=10.0):
         for i in (0, len(v) - 2):
             st["ends"] += 1
             best = min(centres + sn, key=lambda c: math.hypot(c[0] - v[i], c[1] - v[i + 1]), default=None)
+            if os.environ.get("E400PAD") == "1" and not (best is not None and math.hypot(best[0] - v[i], best[1] - v[i + 1]) <= tol_um):
+                # E400 arm P: an end inside a same-net pad's radius moves onto the pad centre
+                pc = [(math.hypot(p[0] - v[i], p[1] - v[i + 1]), p) for p in pads.get(nn, []) if p[3] and p[4]]
+                pc = [(dd, p) for dd, p in pc if dd <= min(p[3], p[4])]
+                if pc:
+                    v[i], v[i + 1] = min(pc, key=lambda a: a[0])[1][:2]
+                    st["moved"] += 1
+                    st["pad_snap"] = st.get("pad_snap", 0) + 1
+                    continue
             if best is not None and math.hypot(best[0] - v[i], best[1] - v[i + 1]) <= tol_um:
                 if (v[i], v[i + 1]) != best:
                     st["moved"] += 1
