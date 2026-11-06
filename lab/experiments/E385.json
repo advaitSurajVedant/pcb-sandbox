@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E071 placed parts by schematic block; E142-E269 ripped up wires in a window after the route to close opens. This scores section quality (vias, bundling, spacing) against the designer's same section and refines a section by itself, no whole-board run per trial.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-05T18:45:39",
+   "cycle": "20261105-184238-c1",
+   "by": "builder",
+   "note": "build scripts/section_score.py: per-window score vs designer"
+  },
+  {
+   "when": "2026-11-05T18:48:01",
+   "cycle": "20261105-184238-c1",
+   "by": "builder",
+   "note": "step 1 done: section_score.py, 56 boards"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
