@@ -83,6 +83,7 @@ class Side:
         self.gaps = gap_samples(b, clearance)
         self.clear = clearance
         self.names = b["nets"]
+        self.pinends = []
 
     def window(self, w, bundles):
         x0, y0, x1, y1 = w
@@ -119,6 +120,14 @@ class Side:
         else:
             g = np.zeros(0)
         r = {"vias": nv, "wire_mm": round(wire, 1), "sbs_mm": round(sbs, 1), "gap_n": int(len(g))}
+        r["nets"] = len(byn)
+        lw = {}
+        for c in cl:
+            lw[int(c[5])] = lw.get(int(c[5]), 0.0) + math.hypot(c[2] - c[0], c[3] - c[1])
+        tot = sum(lw.values()) or 1.0
+        r["lay_share"] = [round(lw.get(k, 0.0) / tot, 3) for k in (0, 1)]
+        r["pads"] = sum(1 for q in self.b["pads"] if x0 <= q[0] <= x1 and y0 <= q[1] <= y1)
+        r["pin_row"] = sum(1 for q in self.pinends if x0 <= q[0] <= x1 and y0 <= q[1] <= y1)
         if len(g):
             r["gap_median"] = round(float(np.median(g)), 3)
             r["gap_spread"] = round(float(np.percentile(g, 75) - np.percentile(g, 25)), 3)
@@ -221,6 +230,7 @@ def run_board(name, rd, suite_dir, outdir, sizes, main_size=10):
         bundles.append({"nets": bd["nets"], "pp": min(bd["pitch_a"], bd["pitch_b"]), "a": bd["a"], "b": bd["b"],
                         "bbox": [min(xs) - 1, min(ys) - 1, max(xs) + 1, max(ys) + 1]})
     so, sd = Side(b, clear), Side(d, clear)
+    so.pinends = [p for bd in found for p in bd["ends_a"] + bd["ends_b"]]
     bb = list(b["bbox"])
     res = {"board": name, "clearance": clear, "formula": FORMULA, "weights": WEIGHTS, "bundle_score": rep.get("score"),
            "opens": len(opens), "sizes": {}}
@@ -292,6 +302,7 @@ def main():
     ap.add_argument("--suite", default="dev-v2-rs2")
     ap.add_argument("--only", default="")
     ap.add_argument("--sizes", default="5,10,20")
+    ap.add_argument("--dump-all", default="", help="write one row per active 10 mm window of every board to this jsonl")
     ap.add_argument("--out", default=str(ROOT / "runs" / "builder" / "e385"))
     a = ap.parse_args()
     out = Path(a.out)
@@ -308,6 +319,11 @@ def main():
             print("FAIL", n, repr(e)[:100])
             continue
         allr.append(r)
+        if a.dump_all:
+            with open(a.dump_all, "a") as fh:
+                for w in r["sizes"]["10"]["all"]:
+                    if w["active"]:
+                        fh.write(json.dumps({"board": n, **w}) + "\n")
         print(n[9:40], r["seconds"], "s", "bundle", r["bundle_score"], "def10", r["sizes"]["10"]["deficit_mean"] if "10" in r["sizes"] else "")
     summ = {"boards": len(allr), "max_seconds": max((r["seconds"] for r in allr), default=0), "spearman": {}}
     for s in sizes:
