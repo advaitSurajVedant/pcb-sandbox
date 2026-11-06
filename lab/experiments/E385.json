@@ -29,6 +29,18 @@
    "cycle": "20261105-184910-c1",
    "by": "builder",
    "note": "step 2: section_route.py harness, 24 trials, 0 of 12 whole (NO-GO); FR cannot finish protected-window re-route"
+  },
+  {
+   "when": "2026-11-05T19:16:40",
+   "cycle": "20261105-191334-c1",
+   "by": "builder",
+   "note": "s3: fix window harness (rules, identity arm, Aleste, size, score opens)"
+  },
+  {
+   "when": "2026-11-05T19:49:40",
+   "cycle": "20261105-191334-c1",
+   "by": "builder",
+   "note": "step 3 NO-GO: identity 12/12, score opens-first ok, window cap ok, rules fixed on 2/4 boards; arm A 0/12 whole: FR spends its pass on the other nets' real opens (Aleste/karabas/PSLab)"
   }
  ],
  "status": "running",

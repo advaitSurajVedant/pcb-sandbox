@@ -140,7 +140,8 @@ def score_window(o, d, nopen):
     s_g = min(1.0, (1 - o["crammed"] + .05) / (1 - d["crammed"] + .05))
     s_w = min(1.0, (d["wire_mm"] + 1) / (o["wire_mm"] + 1))
     s_o = 1.0 / (1 + nopen)
-    sc = WEIGHTS["vias"] * s_v + WEIGHTS["sbs"] * s_s + WEIGHTS["gap"] * s_g + WEIGHTS["wire"] * s_w + WEIGHTS["opens"] * s_o
+    rest = (WEIGHTS["vias"] * s_v + WEIGHTS["sbs"] * s_s + WEIGHTS["gap"] * s_g + WEIGHTS["wire"] * s_w) / max(1e-9, 1 - WEIGHTS["opens"])
+    sc = s_o * rest   # E385 s3: opens first, an opened window always scores below the same window routed whole
     active = max(o["wire_mm"], d["wire_mm"]) >= 3 or o["vias"] or d["vias"]
     return {"score": round(sc, 3), "active": bool(active), "parts": [round(x, 3) for x in (s_v, s_s, s_g, s_w, s_o)]}
 
