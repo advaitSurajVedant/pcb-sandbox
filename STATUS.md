@@ -2,10 +2,10 @@
 
 ## Now
 - Your advice on scoring sections of a board: the section score is built (10 mm squares, each compared with the designer's same square); on Nunchuk RF its 3 worst squares are the bus area in the upper middle (we use 6 vias where the designer used 1). Picture: runs/builder/e385/pcbench__nunchuk_rf_hw_NunchukRF_V3.png. If your section is not boxed there, tell us where; otherwise no answer needed.
-- Found why Freerouting (the outside router) called finished copper unfinished: it only accepts a wire whose end sits exactly on the pad centre, and ours sat up to a thousandth of a millimetre off (KiCad accepts that). Snapping the ends cleared 3 of 5 test squares (13, 29, 22 open down to 0-1); 2 squares keep 10-17 open for a second, smaller reason still being traced. This likely costs whole boards too; the next step counts it. No answer needed.
-- Next builder step puts that snap into the router itself, for the bus copper of the main bet and for square re-routing; then re-routing squares one at a time is retried. Your training directive (learning which router setting suits which square) follows once squares put back unchanged come back clean. No answer needed.
-- Main bet: the router that falls back when Freerouting loses a board is being scored 3 times against the champion; verdict about 11-06 10:00. No answer needed.
-- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $53 of $140.
+- The fix for Freerouting (the outside router) misreading our finished bus copper is now in the router: wire ends move onto the exact pad centre. On the big Aleste board all 177 handed-over bus wires now count; on karabas-nano 10 of 23 do. The other 13 lie on the bottom layer but end on top-only pads packed 0.8 mm apart, where no layer-change hole fits, so they are dropped and Freerouting routes them itself. Finished champion boards were not affected (0 of 502 ends moved). No answer needed.
+- Next: route those two boards once with the fix to see whether open connections fall; and retry re-routing one square at a time, now that the same fix exists (this starts your training directive: learning which router setting suits which square). No answer needed.
+- Main bet: the router that falls back when Freerouting loses a board is being scored 3 times against the champion; verdict about 11-06 10:00. The fix above went into the code while that scoring runs, so the Referee will say which boards ran with it. No answer needed.
+- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $54 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -38,7 +38,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261105-220413-c1, 11-05 22:10)
-- E393 stopped: reason = DSN wire ends 0.3-6 um off pad centre; snap 1 um took 5 windows 13/29/22/42/30 -> 0/1/1/17/10.
-- Builder: pcb-2wfih (p0, E394 s1: snap + wrong-layer ends in router/ shared function; karabas >= 18/23 credited, Aleste >= 177, 0 new DRC; whole-board v57 DSN start count before/after), then pcb-x3ova (p1, E389: identity gate <= 2 open on 8 of 12 windows with snap, else dump leftover pairs; then oracle).
-- Referee: pcb-n1jhh polls v63 x3, then verdict E380 vs v57 x3 (~11-06 10:00).
+## Next (PLAN c20261105-221326-c1, 11-05 22:20)
+- E394 s1: snap_dsn in trunk_fix.apply; FR credit karabas 10/23 (bar 18 missed: 13 B.Cu chains on F-only 0.8 mm SMD, no via fits, dropped), Aleste 177 kept; whole-board v57 export exact.
+- Builder: pcb-x3ova (p0, E389 s1: identity gate with snap_dsn, FR start <= 2 on >= 8 of 12, then oracle), then pcb-n2hgd (p1, E394 s2: karabas + Aleste routed once with snap vs v62 rows; job, set blocked at launch).
+- Referee: pcb-n1jhh polls v63 x3, verdict E380 vs v57 x3 (~11-06 10:00); notes which boards started after the 22:12 snap change.
+- After E394 s2: if karabas opens fall, the 13 layer-defect chains are a fan-out-stub planner experiment (via outside the pad row).
