@@ -7,7 +7,7 @@
  "hypothesis": "If every trunk end sits on a layer its pad has (or gets a via to it) and lands exactly on the pad centre, Freerouting credits those chains and the movable trunks stop costing opens on SMD boards.",
  "change": "In the core handoff (router/, where v61/v62 trunks are written into the DSN): snap each trunk end within 10 um of a same-net pad onto the pad centre; where the end segment's layer is not on the pad, add a via at the end if one fits legally, else drop that end segment so Freerouting routes it.",
  "check": "No job: FR 0-pass start count on karabas with fixed trunks vs without: credit >= 18 of the 23 failing chains (now 0); Aleste credit stays >= 177; pcbnew DRC on the handed board adds 0 errors. Step 2 (if met): karabas + Aleste routed once with the fix vs v62 rows, opens and bundle score informational.",
- "budget": 4,
+ "budget": 6,
  "why_budget": "",
  "why_new": "E392 found the exact failing ends (SMD layer and off-centre); E091/E103/E119 placed fan-out vias in the plan, this fixes only the written handoff ends of already planned trunks.",
  "bugfix": "",
@@ -29,6 +29,12 @@
    "cycle": "20261105-223001-c1",
    "by": "builder",
    "note": "launch 2-board route with trunk end snap"
+  },
+  {
+   "when": "2026-11-05T22:59:07",
+   "cycle": "20261105-224937-c1",
+   "by": "builder",
+   "note": "step 3: fan-out stubs (flag PCB_E394_FANOUT, off): karabas credit 14 of 23 (target 18 not met), Aleste 177 kept, 0 clearance violations (own check)"
   }
  ],
  "status": "running",
@@ -67,6 +73,12 @@
    "by": "lead",
    "cycle": "20261105-223001-c1",
    "what": "budget +2: step 2 wrote the launcher but gpu-run needs it committed (now committed); +1 to launch the 2-board run, +1 to write the opens and trunk-credit table against v62"
+  },
+  {
+   "when": "2026-11-05T22:50:39",
+   "by": "lead",
+   "cycle": "20261105-224937-c1",
+   "what": "budget +2: Step 1 credited 10 of 23 failing karabas chains; the other 13 end on B.Cu at F-only 0.8 mm QFP pads where no pad-centre via fits. A fan-out stub (pad to a via outside the row) is the remaining fix and needs no job; step 2's routed run is still in flight."
   }
  ]
 }
