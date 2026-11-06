@@ -17,8 +17,9 @@ from eval.baselines import freerouting as base  # noqa: E402
 from router.bundle_finish import finish as F  # noqa: E402
 from router.fr_keepout import keepout, rules  # noqa: E402
 
-ARM = os.environ.get("E390", "")   # "" = current arm, "obst" = strip copper kept as fixed obstacles
-A, OUT, mm, inside = R3.A, Path("runs/builder/e390/" + (ARM or "cur") if ARM is not None and os.environ.get("E390") is not None else "runs/builder/e387"), pcbnew.FromMM, R3.inside
+E391 = os.environ.get("E391", "")   # "keep" = cut nets keep strip copper, zones kept; "ident" = same, nothing lifted
+ARM = "obst" if E391 else os.environ.get("E390", "")   # "" = current arm, "obst" = strip copper kept as fixed obstacles
+A, OUT, mm, inside = R3.A, Path("runs/builder/e391/" + E391 if E391 else "runs/builder/e390/" + (ARM or "cur") if os.environ.get("E390") is not None else "runs/builder/e387"), pcbnew.FromMM, R3.inside
 PINS = []
 BAND = 2.0
 OUTSET = 1.5   # outline sits this far outside the cut box so crossing pins clear the edge keepout
@@ -37,6 +38,7 @@ def clipped_board(lifted, dst, nets, B):
     """Write the clipped board; returns number of crossing pins."""
     C = [B[0] - OUTSET, B[1] - OUTSET, B[2] + OUTSET, B[3] + OUTSET] if ARM == "obst" else B
     b = pcbnew.LoadBoard(str(lifted))
+    bx = (lambda t: C) if E391 else (lambda t: C if t.GetNetname() not in nets else B)
     todo = []
     for fp in b.GetFootprints():
         outs, n_all = [], 0
@@ -53,7 +55,8 @@ def clipped_board(lifted, dst, nets, B):
             for pd in outs:
                 fp.Remove(pd)
     for z in list(b.Zones()):
-        b.RemoveNative(z)
+        if not E391:
+            b.RemoveNative(z)
     for d in list(b.GetDrawings()):
         b.RemoveNative(d)
     pins = {}
@@ -61,20 +64,20 @@ def clipped_board(lifted, dst, nets, B):
         cls = t.GetClass()
         if cls == "PCB_VIA":
             p = t.GetPosition()
-            if not inside(tmm(p.x), tmm(p.y), C if t.GetNetname() not in nets else B):
+            if not inside(tmm(p.x), tmm(p.y), bx(t)):
                 b.RemoveNative(t)
         elif cls == "PCB_ARC":
-            if not all(inside(tmm(p.x), tmm(p.y), C if t.GetNetname() not in nets else B) for p in (t.GetStart(), t.GetMid(), t.GetEnd())):
+            if not all(inside(tmm(p.x), tmm(p.y), bx(t)) for p in (t.GetStart(), t.GetMid(), t.GetEnd())):
                 b.RemoveNative(t)
         else:
             s, e = t.GetStart(), t.GetEnd()
             seg = (tmm(s.x), tmm(s.y), tmm(e.x), tmm(e.y), 0, 0)
-            c = S.clip(seg, *(C if t.GetNetname() not in nets else B))
+            c = S.clip(seg, *(bx(t)))
             if c is None or math.hypot(c[2] - c[0], c[3] - c[1]) < 1e-4:
                 if t.GetNetname() in nets:   # stub of a lifted net ending on the box edge: its end is a fixed terminal
                     for k in (0, 1):
                         x, y = seg[2 * k], seg[2 * k + 1]
-                        if on_edge(x, y, B):
+                        if on_edge(x, y, C if E391 else B):
                             pins.setdefault((t.GetNetname(), t.GetLayer(), round(x, 2), round(y, 2)), (x, y, t.GetWidth(), t.GetNet()))
                 b.RemoveNative(t)
                 continue
@@ -238,8 +241,13 @@ def run_board(short, n, only=None):
         t0 = time.monotonic()
         lifted, cbp, outp = w / "lifted.kicad_pcb", w / "clip.kicad_pcb", w / "out.kicad_pcb"
         nets = R3.cut(base_b, lifted, B)["nets"]   # step 2: lift the whole clip box
+        if E391 == "ident":   # lift nothing: clip the unlifted base board, nets still the window's
+            import shutil
+            lifted0 = lifted
+            lifted = w / "ident.kicad_pcb"
+            shutil.copy(base_b, lifted); F._sidecars(base_b, lifted)
         routed = nets - zn
-        ld = R3.open_by_net(F.drc(lifted))
+        ld = R3.open_by_net(F.drc(lifted0 if E391 == "ident" else lifted))
         lifted_conn = sum(v - bopen.get(k, 0) for k, v in ld.items() if k in routed and v > bopen.get(k, 0))
         row = {"board": short, "win": win, "nets": len(nets), "lifted_conn": lifted_conn}
         o0, s0 = R3.sec(sdd, sb, bundles, win, 0)

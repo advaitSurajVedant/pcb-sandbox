@@ -4,13 +4,14 @@
  "when": "2026-11-05T18:14:54",
  "source": "dashboard",
  "status": "planned",
- "reading": "Judging a change only by routing a whole board and scoring the whole board is slow and blunt. You want a score for a section of a board, compared with what the designer did in that same section (vias, how well wires are bundled, how evenly they are spaced, which connections pass where), and a loop that re-routes and refines one section at a time at small scale until it scores well. Your example: on the Nunchuk RF board the designer bundled wires in one small area and passed under it with fewer vias, where we used more vias and routed worse; on larger boards their spacing looks even and ours crammed.",
- "plan": "The section score is built and finds your Nunchuk section among its 3 worst. Re-routing one section as a small separate board now runs end to end, but none of 12 sections came back without new wiring errors. Likely reason: the small board reaches 1.5 mm past the section, and the neighbouring wires in that strip are missing from it, so the outside router lays wires where real copper sits. Next builder step (E390) checks where the errors fall and tries the small board with those neighbouring wires included; the learning step that picks router settings per section waits on it.",
+ "reading": "Score and test a board one section at a time instead of whole-board runs only, and use the section scores to improve sections (re-route a bad section on its own).",
+ "plan": "Section score is built (E385). Re-routing a section as a small separate board still adds wiring errors at its edges (E387, E390: 328 then 162 new marks, 0 of 12 clean). E391 keeps nets cut by the section edge connected and copies the copper pours, one builder step; then E389 learns which router setting suits which section on those small boards.",
  "question": "",
  "experiments": [
   "E385",
   "E387",
-  "E390"
+  "E390",
+  "E391"
  ],
  "result": "",
  "owner_note": "",
@@ -56,6 +57,18 @@
    "by": "lead",
    "cycle": "20261105-211457-c1",
    "what": "read: The section score is built and finds your Nunchuk section among its 3 worst. Re-routing one section as a small separate board now runs end to end, but none of 12 sections came back without new wiring errors. Likely reason: the small board reaches 1.5 mm past the section, and the neighbouring…"
+  },
+  {
+   "when": "2026-11-05T21:22:01",
+   "by": "lead",
+   "cycle": "20261105-212050-c1",
+   "what": "experiment E391: Clipped window edge terminals: nets cut by the box edge enter the small board as fixed, connected copper; zone fill copied"
+  },
+  {
+   "when": "2026-11-05T21:22:19",
+   "by": "lead",
+   "cycle": "20261105-212050-c1",
+   "what": "read: Section score is built (E385). Re-routing a section as a small separate board still adds wiring errors at its edges (E387, E390: 328 then 162 new marks, 0 of 12 clean). E391 keeps nets cut by the section edge connected and copies the copper pours, one builder step; then E389 learns which rout…"
   }
  ]
 }

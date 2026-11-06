@@ -19,11 +19,11 @@
    "note": "classify new DRC marks by place; add strip-obstacle arm"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The clipped board's edge is the part that failed: making the outside-strip tracks, vias and pads fixed obstacles halved the new DRC marks (328 to 162 over 11 windows; strip 173 to 61, box 22 to 3) but 0 of 12 windows came back whole without new marks (bar 8). Left: 73 marks at pins and 61 in the strip; Freerouting starts with more open connections than we lifted (Nunchuk w1 45 vs 30, PSLab w0 35…",
  "created": "2026-11-05T21:16:00",
  "by": "lead",
  "cycle": "20261105-211457-c1",
@@ -41,6 +41,13 @@
    "by": "lead",
    "cycle": "20261105-211457-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-05T21:21:46",
+   "by": "lead",
+   "cycle": "20261105-212050-c1",
+   "what": "stopped: The clipped board's edge is the part that failed: making the outside-strip tracks, vias and pads fixed obstacles halved the new DRC marks (328 to 162 over 11 windows; strip 173 to 61, box 22 to 3) but 0 of 12 windows came back whole without new marks (bar 8). Left: 73 marks at pins and 61…"
   }
- ]
+ ],
+ "ended": "2026-11-05T21:21:46"
 }
