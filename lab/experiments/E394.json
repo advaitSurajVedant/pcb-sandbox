@@ -47,6 +47,12 @@
    "cycle": "20261106-001926-c1",
    "by": "builder",
    "note": "doglegs: karabas credit 15 of 23 (was 14), 1 dogleg only; vias walled; s4.md"
+  },
+  {
+   "when": "2026-11-06T03:42:26",
+   "cycle": "20261106-033906-c1",
+   "by": "builder",
+   "note": "s2: karabas 19 opens (v57 med 10), Aleste 32 (v57 med 43); report runs/builder/e394/s2.md"
   }
  ],
  "status": "running",
