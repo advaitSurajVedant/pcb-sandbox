@@ -1,0 +1,47 @@
+{
+ "id": "E400",
+ "title": "Where the clipped-window writer puts via and edge-pin ends: measure each misread end's offset, then hand-place them on the designer's wire end",
+ "directive": "D015",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The misread ends are placed wrongly by the writer (edge pin not at the wire's crossing of the clip edge, via not at the wire end), so placing them exactly where the designer's copper ends should make Freerouting read the windows complete",
+ "change": "Step 1: per misread link in E399's 15 runs, log the end's position, the clip-edge crossing point of its wire, and the nearest designer wire end on its net; classify why it is off (edge pin at segment end not crossing, via pad offset, wire cut short). Step 2: oracle writer copy that moves each misread end onto the designer's wire end or exact crossing, 3 runs on the 5 failing windows.",
+ "check": "Oracle: median Freerouting start <= 2 on at least 3 of the 5 failing windows (put-back 10 of 12) -> open a writer-fix experiment; else the cause is not end placement",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E399 snapped within 10 um and moved nothing; this measures why the ends are mm off and tests an exact hand-placement, not a snap",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-06T04:30:41",
+ "by": "lead",
+ "cycle": "20261106-042946-c1",
+ "similar": [
+  {
+   "id": "E395",
+   "score": 0.42
+  },
+  {
+   "id": "E399",
+   "score": 0.39
+  },
+  {
+   "id": "E387",
+   "score": 0.25
+  }
+ ],
+ "tasks": [],
+ "target": "via on PSLab, Aleste, NunchukRF_V3: window put-back clean 7 of 12 (bar 8); 48 of 78 misread links are vias (28) or edge pins (20) sitting 0.3-4.6 mm off the designer's wire end",
+ "history": [
+  {
+   "when": "2026-11-06T04:30:41",
+   "by": "lead",
+   "cycle": "20261106-042946-c1",
+   "what": "created"
+  }
+ ]
+}

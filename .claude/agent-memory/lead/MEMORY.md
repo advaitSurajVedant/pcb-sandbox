@@ -16,7 +16,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [Plan-choice learning closed (E384: only Aleste no-trunk 5335 mm) → learn bet = window critic without designer (E386)](plan_learn_bet_to_window_critic.md) — 11-05
 - [Section score rated emptied window higher; FR 1700+ start violations on untouched DSN (E385 s2) → identity arm + open weight first](plan_section_score_rewards_empty_window.md) — 11-05
 - [Window re-route put back 0/10, 0/26 (E139, E267) → gate harness on put-back rate first (E385 s2)](plan_window_reroute_putback_gate.md) — 11-05
-- [lab.py exp new needs --title (positional = rc 2, grep hid it, E385) → save output to $TMPDIR, echo rc](plan_exp_new_needs_title_flag.md) — 11-05
+- [lab.py exp new needs --title (positional = rc 2, E385; idea goes in --hypothesis, no --idea, E400) → save output to $TMPDIR, echo rc](plan_exp_new_needs_title_flag.md) — 11-05
 - [bd --deps blocks:X inverts a write→launch pair (E383) → bd dep add <launch> <write>, check bd ready](plan_bd_deps_blocks_direction.md) — 11-05
 - [Core scoring for hours → no-job core diagnose on parent rows keeps its builder share (E382)](plan_main_bet_scoring_give_no_job_diagnose.md) — 11-05
 - [Choice learning exhausted (E372 .03, E377 +.02) → learn bet = corridor oracle via v61 trunks (E381); sandbox refuses x=$(...)](plan_learn_choice_headroom_exhausted_corridor_oracle.md) — 11-05

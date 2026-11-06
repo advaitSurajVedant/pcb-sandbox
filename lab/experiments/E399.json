@@ -25,11 +25,11 @@
    "note": "diagnose step 2: Aleste_w2 crash fixed; via/boundary-pin snap at 10 um changes nothing, gate not met"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The clipped-window DSN writer's end placement is the part that still fails: 5 failing windows, 3 runs each, start counts unchanged (3, 8, 8, 8, 10); 48 of 78 misread links are vias (28) or boundary pins (20), and they sit 0.3 to 4.6 mm from the designer's wire end, so a 10 um snap moved nothing. Aleste_w2 crash fixed (same-file copy). Put-back still clean 7 of 12 (bar 8).",
  "created": "2026-11-06T04:04:20",
  "by": "lead",
  "cycle": "20261106-040342-c1",
@@ -51,6 +51,13 @@
    "by": "lead",
    "cycle": "20261106-040342-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-06T04:30:24",
+   "by": "lead",
+   "cycle": "20261106-042946-c1",
+   "what": "stopped: The clipped-window DSN writer's end placement is the part that still fails: 5 failing windows, 3 runs each, start counts unchanged (3, 8, 8, 8, 10); 48 of 78 misread links are vias (28) or boundary pins (20), and they sit 0.3 to 4.6 mm from the designer's wire end, so a 10 um snap moved no…"
   }
- ]
+ ],
+ "ended": "2026-11-06T04:30:24"
 }

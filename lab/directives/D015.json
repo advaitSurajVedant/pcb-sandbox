@@ -15,7 +15,8 @@
   "E393",
   "E389",
   "E395",
-  "E399"
+  "E399",
+  "E400"
  ],
  "result": "",
  "owner_note": "",
@@ -109,6 +110,12 @@
    "by": "lead",
    "cycle": "20261106-040342-c1",
    "what": "experiment E399: Why 5 clipped windows still read unrouted: sort each misread link by what joins it on the designer board"
+  },
+  {
+   "when": "2026-11-06T04:30:41",
+   "by": "lead",
+   "cycle": "20261106-042946-c1",
+   "what": "experiment E400: Where the clipped-window writer puts via and edge-pin ends: measure each misread end's offset, then hand-place them on the designer's wire end"
   }
  ]
 }
