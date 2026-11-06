@@ -23,6 +23,18 @@
    "cycle": "20261105-204648-c1",
    "by": "builder",
    "note": "NO-GO step 1: clipped DSN works end to end (FR 5-25 s, paste back). Start count matches 1/12 (FR counts crossing pins as items: 10-28 vs 9-17 lifted); whole 0/12, all with 11-29 track_dangling: lifted wires' inner stubs between window and window+2mm end loose because FR routes pin-to-pin and never…"
+  },
+  {
+   "when": "2026-11-05T21:10:44",
+   "cycle": "20261105-210710-c1",
+   "by": "builder",
+   "note": "lift whole clip box, re-run 12 windows"
+  },
+  {
+   "when": "2026-11-05T21:13:41",
+   "cycle": "20261105-210710-c1",
+   "by": "builder",
+   "note": "NO-GO step 2: lifted the whole clip box + boundary pins at cut stub ends. Dangling gone (0-12 left), but start count equals lifted 1/12 (FR counts each boundary pin as an item: 11-40 vs 13-33), whole 3/12 and all 12 have new shorts/crossings/clearance: the outline sits 1.5 mm beyond the box, so FR…"
   }
  ],
  "status": "running",
