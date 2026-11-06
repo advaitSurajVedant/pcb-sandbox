@@ -19,11 +19,11 @@
    "note": "find why FR reads complete handed copper as unrouted; 3 cases"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The DSN writer is the part that failed: Freerouting credits a fixed wire to a pad only when its end sits exactly on the pad centre, and our wire ends sit 0.3-1 um off (KiCad accepts it). Snapping ends within 1 um of a same-net pad or via centre took FR's start count on 5 clipped windows 13->0, 29->1, 22->1, 42->17, 30->10; karabas's off-centre SMD trunk ends (E392) are the same cause. A second, u…",
  "created": "2026-11-05T21:41:58",
  "by": "lead",
  "cycle": "20261105-214106-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261105-214106-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-05T22:04:59",
+   "by": "lead",
+   "cycle": "20261105-220413-c1",
+   "what": "stopped: The DSN writer is the part that failed: Freerouting credits a fixed wire to a pad only when its end sits exactly on the pad centre, and our wire ends sit 0.3-1 um off (KiCad accepts it). Snapping ends within 1 um of a same-net pad or via centre took FR's start count on 5 clipped windows 13…"
   }
- ]
+ ],
+ "ended": "2026-11-05T22:04:59"
 }

@@ -42,6 +42,15 @@
    "by": "lead",
    "cycle": "20261105-210710-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-05T22:05:22",
+   "by": "lead",
+   "cycle": "20261105-220413-c1",
+   "what": "also carries out D015"
   }
+ ],
+ "directives": [
+  "D015"
  ]
 }
