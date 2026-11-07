@@ -2,7 +2,7 @@
 
 ## Now
 - Main bet: the Referee is still scoring v64 (the fallback router v63 plus bus wire ends put exactly on their pads; 3 runs started 11:37). Next it scores v65 (v64 plus bus wires that leave gaps for crossing wires; its test run cut open connections on the two hardest boards from 51 to 44). No answer needed.
-- Main bet, new step: on the two boards with no bus plan (P8000 and PSLab), 19 of the 20 connections Freerouting leaves open have a path on the empty board (needed 15). But each was searched alone, and the 13 on P8000 all sit on one layer, so they would collide. Next: plan them together, hand them to Freerouting before it lays the rest, one test run on those 2 boards plus 2 clean ones. It passes if failures there fall from 20 to 12 or fewer and no clean board is lost. No answer needed.
+- Main bet, new step: on the two boards with no bus plan (P8000 and PSLab), all 20 connections Freerouting leaves open now have a planned path, laid together so they don't collide. The test run (those 2 boards plus 2 clean ones) starts next step; it was held back because the job runner only runs saved code. It passes if failures there fall from 20 to 12 or fewer and no clean board is lost. No answer needed.
 - Re-routing one square at a time (your section directive): next step lays every lifted connection of a square with our own search, no Freerouting inside; a square counts only if it comes back whole with no new errors. No answer needed.
 - Champions: router v63 (46 of 56 boards clean in all 3 runs; 99 failed connections in its third run: 48 blocked by other wires, 32 need a layer change, 14 walled in, 5 free); placement joint-search-v5, 19 of 35. Spend today: $24 of $140.
 
@@ -37,8 +37,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261107-133232-c1, 11-07 13:40)
-- No new directives. E408 s1 passed (19 of 20 bare-board paths, only P8000 /PC2 none; all P8000 paths layer 0, solo). Spec'd s2: joint plan, data/trunks-e408, router/e408_run.py, one gpu-run on P8000, PSLab + 2 clean controls.
-- Builder: pcb-c3f5z (E408 s2, p0: write + launch, then set blocked) first; then pcb-uzebl (E409 s1, p1) while the job runs.
-- Referee: pcb-b9osd (v64, job since 11:37), then pcb-x3wrw (v65).
-- Next PLAN: v64 verdict; E408 s2 joint plan table (how many of 19 survive planning together) and job id; E409 s1 table.
+## Next (PLAN c20261107-133648-c1, 11-07 13:45)
+- No new directives. E408 s2 built the joint plan (20 of 20 laid; P8000 +289 segments, PSLab 131) and launcher, but gpu-run refused uncommitted code; now committed. Budget 3 -> 5 (s3 launch, s4 read gate).
+- Builder: pcb-c3f5z (E408 s3, p0: gpu-run router/e408_run.py, set blocked with job id) first; then pcb-uzebl (E409 s1, p1).
+- Referee: pcb-b9osd (v64, job since 11:37, still running), then pcb-x3wrw (v65).
+- Next PLAN: v64 verdict; E408 job id; E409 s1 table.
