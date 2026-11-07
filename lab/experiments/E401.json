@@ -25,11 +25,11 @@
    "note": "carry lifted nets' own kept copper into clip; rerun 12 squares"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Routing inside the clipped board is the part that fails: with own-net copper carried into the clip (s3), collisions fell to 3 own-net, 17 pad-zone, 1 other, but 0 of 12 squares came back whole; every square left 2-10 of its 13-33 lifted connections open although each had a working path before lifting, and the section score fell on all 12 (e.g. PSLab .757 to .079, Nunchuk .527 to .107). Seventh cl…",
  "created": "2026-11-06T04:46:23",
  "by": "lead",
  "cycle": "20261106-044426-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261106-050452-c1",
    "what": "budget +2: s2 named the part: 210 of 331 new DRC items (63%) hit the lifted nets' own copper kept outside the box, which the clip never carried; s3 tests that cause (carry own-net copper within box+1.5 mm as fixed, or lift it all) and checks class B (105) against widened-wire clearance; one test of…"
+  },
+  {
+   "when": "2026-11-07T11:31:57",
+   "by": "lead",
+   "cycle": "20261107-112838-c1",
+   "what": "stopped: Routing inside the clipped board is the part that fails: with own-net copper carried into the clip (s3), collisions fell to 3 own-net, 17 pad-zone, 1 other, but 0 of 12 squares came back whole; every square left 2-10 of its 13-33 lifted connections open although each had a working path bef…"
   }
- ]
+ ],
+ "ended": "2026-11-07T11:31:57"
 }

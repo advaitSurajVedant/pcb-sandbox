@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Clip re-route 7 rounds 0/12 (E401 s3) → in-place lift on whole-board DSN after pad snap (E402)](plan_clip_harness_seven_rounds_go_in_place.md) — 11-07
 - [Identity put-back ok but lifted re-route 0/12 clean, FR copper hits kept copper (E401 s1) → sort hits by whose copper first](plan_lifted_paste_collides_kept_copper.md) — 11-06
 - [6 exps gated on FR start count while merged-board rows were whole 9/9 (E385-E400) → tabulate end-result fields first](plan_gate_on_end_result_not_tool_count.md) — 11-06
 - [Offset "0.3-4.6 mm off" was vs designer uncut wire; in clipped DSN 0.000 (E400 s1) → measure in the file the tool reads](plan_offset_measured_against_wrong_reference.md) — 11-06

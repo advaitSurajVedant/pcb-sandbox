@@ -19,13 +19,13 @@
    "note": "add missing-session fallback to fr_keepout, test, register v63"
   }
  ],
- "status": "scoring",
+ "status": "done",
  "versions": [
   "fr-keepout-v63"
  ],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "gain",
+ "result": "dev-v2 e14, 3 runs: clean 46/46/46 = v57 46/46/46, no board gained or lost vs any v57 run, 0 shorts, no T0/T1 failure, Aleste routed in all 3 (no lost board). Aleste opens 34/36/33 (median 34) vs v57 55/36/43 (median 43); karabas-nano 12/14/12 vs 22/10/10. Side-by-side Aleste 21552/21622/21554 mm kept (bar 19000; v57 ~14.5k), vias 557/524/552 vs 585-599. Total opens 109/109/99 vs 154/101/106. Timing: c1 all before the 22:12 E394 snap_dsn edit; c2 Aleste started 17:49 (before), later boards possibly after; c3 all after. Aleste opens agree across c1-c3 so the verdict does not depend on it.",
+ "lesson": "Fallback works: no run lost a board and Aleste kept ~21.5k mm side by side; Aleste via cause 23/24/21 vs 27/25/26 and free 2-4 vs 5-18. Clean count unchanged at 46 so no clean-board gain.",
  "created": "2026-11-05T09:20:53",
  "by": "lead",
  "cycle": "20261105-092014-c1",
@@ -69,6 +69,117 @@
    "by": "builder",
    "cycle": "20261105-092014-c1",
    "what": "version fr-keepout-v63 registered"
+  },
+  {
+   "when": "2026-11-07T11:37:00",
+   "by": "referee",
+   "cycle": "20261107-112838-c1",
+   "what": "verdict gain: dev-v2 e14, 3 runs: clean 46/46/46 = v57 46/46/46, no board gained or lost vs any v57 run, 0 shorts, no T0/T1 failure, Aleste routed in all 3 (no lost board). Aleste opens 34/36/33 (median 34) vs v57 55/36/43 (median 43); karabas-nano 12/14/12 vs 22/10/10. Side-by-side Aleste 21552/21…"
   }
- ]
+ ],
+ "ended": "2026-11-07T11:37:00",
+ "diagnosis": {
+  "run": "fr-keepout@v63-e14-c1",
+  "suite": "dev-v2-rs2",
+  "totals": {
+   "free": 10,
+   "via": 36,
+   "wires": 49,
+   "walled": 14
+  },
+  "opens": 109,
+  "unclean": 10,
+  "boards": {
+   "pcbench__Aleste-520EX_aleste": {
+    "opens": 34,
+    "classes": {
+     "free": 2,
+     "via": 23,
+     "wires": 9,
+     "walled": 0
+    }
+   },
+   "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield": {
+    "opens": 14,
+    "classes": {
+     "free": 4,
+     "via": 1,
+     "wires": 0,
+     "walled": 9
+    }
+   },
+   "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator": {
+    "opens": 14,
+    "classes": {
+     "free": 1,
+     "via": 0,
+     "wires": 13,
+     "walled": 0
+    }
+   },
+   "pcbench__karabas-nano_karabas-nano-revB": {
+    "opens": 12,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 12,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_120-channel-test-board": {
+    "opens": 12,
+    "classes": {
+     "free": 2,
+     "via": 7,
+     "wires": 3,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_BalthazarKeyboard3-keycaps": {
+    "opens": 5,
+    "classes": {
+     "free": 1,
+     "via": 3,
+     "wires": 0,
+     "walled": 1
+    }
+   },
+   "pcbench__kitspace_PSLab": {
+    "opens": 10,
+    "classes": {
+     "free": 0,
+     "via": 1,
+     "wires": 9,
+     "walled": 0
+    }
+   },
+   "pcbench__nunchuk_rf_hw_NunchukRF_V3": {
+    "opens": 2,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 2,
+     "walled": 0
+    }
+   },
+   "pcbench__ponchoeduciaaiot_ponchoeduciaaiot": {
+    "opens": 1,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 1,
+     "walled": 0
+    }
+   },
+   "pcbench__pwm-2420-lus_pwm-2420-lus": {
+    "opens": 5,
+    "classes": {
+     "free": 0,
+     "via": 1,
+     "wires": 0,
+     "walled": 4
+    }
+   }
+  }
+ }
 }

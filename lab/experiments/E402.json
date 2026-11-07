@@ -1,0 +1,47 @@
+{
+ "id": "E402",
+ "title": "Section re-route in place on the whole board: lift one 10 mm square's nets on the whole-board file with the pad-centre snap, all other copper fixed, no clip",
+ "directive": "D015",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The clipped board fails because lifted nets must reconnect at its edge; on the whole-board file with the pad-centre snap (E393/E394), Freerouting no longer misreads our copper, so lifting one square's nets in place and keeping the rest fixed lets it re-route them whole",
+ "change": "Step 1: identity put-back on the whole-board DSN of v63 run-2 boards with the snap (nothing lifted), Freerouting start count, 3 runs, Nunchuk RF and PSLab first, then karabas-nano, Aleste. Step 2 if start median <= 2: lift the nets of the same 12 worst squares as E401 in place, one Freerouting run each, merge, measure",
+ "check": "Step 1: start count median of 3 <= 2 per board. Step 2: per square left open, merged board whole (0 new opens), new DRC, vias, section score before/after; usable if >= 8 of 12 squares whole and clean",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E139/E385 whole-board lifts failed on Freerouting's misread of our wire ends (125-216 phantom unrouted nets), now fixed by the pad-centre snap (E393/E394); the clip rounds E387-E401 failed on the clip edge, which an in-place lift on the whole board does not have",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-07T11:32:06",
+ "by": "lead",
+ "cycle": "20261107-112838-c1",
+ "similar": [
+  {
+   "id": "E401",
+   "score": 0.51
+  },
+  {
+   "id": "E259",
+   "score": 0.42
+  },
+  {
+   "id": "E387",
+   "score": 0.37
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on Nunchuk RF, PSLab, karabas-nano, Aleste: E401 clipped re-route left 2-10 of 13-33 lifted connections open in all 12 squares, 0/12 whole, section score down on all 12",
+ "history": [
+  {
+   "when": "2026-11-07T11:32:06",
+   "by": "lead",
+   "cycle": "20261107-112838-c1",
+   "what": "created"
+  }
+ ]
+}
