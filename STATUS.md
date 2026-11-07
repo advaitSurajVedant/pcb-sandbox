@@ -2,9 +2,9 @@
 
 ## Now
 - Main bet: the Referee is still scoring v64 (the fallback router v63 plus bus wire ends put exactly on their pads; 3 runs started 11:37). Next it scores v65 (v64 plus bus wires that leave gaps for crossing wires; its test run cut open connections on the two hardest boards from 51 to 44). No answer needed.
-- Main-bet step now: the test run of bus plans laid clear of the pin rows has finished on all 4 boards. The builder reads it next (P8000 must drop from 13 failed connections to 8 or fewer, no clean board lost) and decides whether it becomes a version. No answer needed.
-- Re-routing one square at a time (your section directive): pasting Freerouting's whole new wires back (instead of only the pieces inside the square) fixes 3 of the 7 lost connections that had a free path, with no new rule errors. The other 4 Freerouting itself leaves undone: it gives up after about 30 s. Next step: lay those leftovers with our own path search inside the square, everything else held fixed, and check the square comes back whole and scores better than before. No answer needed.
-- Champions: router v63 (46 of 56 boards clean in all 3 runs); placement joint-search-v5, 19 of 35. Spend today: $19 of $140.
+- Main bet, stopped: laying bus plans clear of the pin rows did not help. On the P8000 board the 13 failed connections stayed 13, one clean board gained a failure, and side-by-side bus length fell on 3 of 4 boards. Next main-bet step: on the two boards with no bus plan (P8000 and PSLab, 20 failed connections, all blocked by Freerouting's own wires), plan those long connections first on the empty board and hand them to Freerouting before it lays the rest. Its first step only checks that at least 15 of the 20 have a path at all. P8000 also uses 72 layer changes where its designer used 27, on a two-layer board. No answer needed.
+- Re-routing one square at a time (your section directive): pasting Freerouting's whole new wires back fixes 3 of the 7 lost connections that had a free path; the other 4 Freerouting leaves undone. Next step: lay those leftovers with our own path search inside the square and check the square comes back whole and scores better. No answer needed.
+- Champions: router v63 (46 of 56 boards clean in all 3 runs; 99 failed connections in its third run: 48 blocked by other wires, 32 need a layer change, 14 walled in, 5 free); placement joint-search-v5, 19 of 35. Spend today: $20 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -37,8 +37,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261107-131433-c1, 11-07 13:20)
-- No new directives. E406 stopped (diagnose done): FR re-lay is the main cause (4 of 7 free opens stay with merge C), merge minor (3 of 7). D015 next: E407 (diagnose, budget 2): maze finisher on the leftovers in the 3 saved Nunchuk squares, no FR runs.
-- Builder: pcb-aqhtq (E403 read + gate, p0) first; then pcb-p0yxv (E407 s1, p1).
+## Next (PLAN c20261107-131859-c1, 11-07 13:30)
+- No new directives. E403 stopped (P8000 13 -> 13, bundle mm down on 3 of 4). Opened E408 (core, budget 3): plan the 20 open connections on P8000 and PSLab first, hand them movable to FR; step 1 bare-board path count (gate 15 of 20).
+- Builder: pcb-p0yxv (E407 s1, D015, in progress) first; then pcb-uomqv (E408 s1, p0).
 - Referee: pcb-b9osd (v64, job since 11:37), then pcb-x3wrw (v65).
-- Next PLAN: v64 verdict; E403 gate (P8000 <= 8, no clean board lost) -> register v66 or stop; E407 s1: finisher closes >= 3 of 4 free with score up on 2 of 3 squares -> second board, else own lay of the whole square.
+- Next PLAN: v64 verdict; E407 s1 (finisher closes >= 3 of 4 free, score up on 2 of 3 squares -> second board); E408 s1 table -> spec step 2 launch (committed per-board plan file).
