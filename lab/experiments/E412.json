@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-07T14:08:27",
+   "cycle": "20261107-140501-c1",
+   "by": "builder",
+   "note": "lay 3 nets alone, log stops, read designer copper"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
