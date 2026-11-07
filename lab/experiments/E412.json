@@ -7,7 +7,7 @@
  "hypothesis": "These 3 nets fail at their own pads (the grid/pad check that rejected designer paths near pin rows before), not because of other copper; if they lay on a board with every other net lifted, a box bound or non-neighbour kept copper blocks them instead.",
  "change": "Script only: on NunchukRF, lift every net, lay each of the 3 nets alone with our own search (whole-board box, E410 via rules), log per connection: laid or not, stop reason, distance of the stop from the nearest pad, vias used; then read the designer's copper for the same nets: layers, via count, where they cross squares w0-w2.",
  "check": "Per net: lays alone with all lifted (yes/no) and the stop reason. All 3 fail with stops under 0.25 mm of a pad -> pad/grid check is the part that fails, section re-routing stops, next D015 step measures our vias and side-by-side length vs the designer in the owner's NunchukRF area. Any lays -> name what bounded it in E411 (box or other kept copper).",
- "budget": 1,
+ "budget": 2,
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
@@ -49,6 +49,12 @@
    "by": "lead",
    "cycle": "20261107-140501-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-07T14:13:28",
+   "by": "lead",
+   "cycle": "20261107-141052-c1",
+   "what": "budget +1: s1 showed the 3 nets lay 8/8 on an empty board, so pads are not the bound; one more step holds the E411 board fixed and widens only the search box, to tell box from kept copper before any change"
   }
  ]
 }
