@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E259 and E411 lifted every blocker net in a 10 mm window or square (up to 6 nets, 100-350 items) and lost the lifted nets; this lifts only the single net E414's one-net test names, within 2-5 mm (12-26 items), and re-lays it after the stuck net.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-07T15:45:32",
+   "cycle": "20261107-154332-c1",
+   "by": "builder",
+   "note": "diagnose: lift only named net near stuck wire, lay, re-lay"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
