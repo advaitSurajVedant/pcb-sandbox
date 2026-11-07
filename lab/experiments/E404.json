@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E395/E399/E400 measured clipped windows; this is whole-board raw export with a designer control, never run.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-07T12:48:40",
+   "cycle": "20261107-123942-c1",
+   "by": "builder",
+   "note": "s1: designer raw-export control (Nunchuk 38 vs KiCad 0, PSLab 50 vs 0); classes on Nunchuk end lists; PSLab no list"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
