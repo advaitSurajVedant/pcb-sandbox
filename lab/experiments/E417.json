@@ -1,0 +1,47 @@
+{
+ "id": "E417",
+ "title": "Oracle: cut only the trunk runs that block opens on v63, keep the rest",
+ "directive": "D014",
+ "line": "fr-keepout",
+ "lever": "diagnose",
+ "hypothesis": "Cutting only the runs E416 named as blockers (Aleste 6, karabas 7) closes as many opens as v65 without its length loss; and the blocker set repeats across v63's runs, so a two-pass router (route, find own blockers, cut, re-route) can find it.",
+ "change": "No version. Step 1: env list of run ids to cut in router/ (reuse E398's cut switch), one run each of v63 + cut-list on Aleste and karabas-nano; autopsy v63 c1 and c3 and count how many of E416's blocker runs recur. Step 2: read opens and side-by-side mm.",
+ "check": "opens <= v65 test (Aleste 22, karabas 17) and Aleste side-by-side mm >= v63 mean - 69 (3-run spread), same script as E415/E416; recurrence of blockers across v63 c1-c3 reported. Pass -> two-pass router as core exp when a slot frees.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "Cuts only the runs E416 named, not a ranked share (E398); oracle measure, no version.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-07T15:18:28",
+ "by": "lead",
+ "cycle": "20261107-151551-c1",
+ "similar": [
+  {
+   "id": "E416",
+   "score": 0.53
+  },
+  {
+   "id": "E415",
+   "score": 0.44
+  },
+  {
+   "id": "E397",
+   "score": 0.39
+  }
+ ],
+ "tasks": [],
+ "target": "wires on Aleste, karabas-nano: v63 run 2 has 6 + 13 trunk-blocked opens; v65 cut 185 + 42 runs and closed 5 of 6 / 9 of 13 but lost 2453 mm side-by-side on Aleste (95% on runs that blocked nothing)",
+ "history": [
+  {
+   "when": "2026-11-07T15:18:28",
+   "by": "lead",
+   "cycle": "20261107-151551-c1",
+   "what": "created"
+  }
+ ]
+}

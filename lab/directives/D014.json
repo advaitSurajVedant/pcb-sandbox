@@ -120,7 +120,8 @@
   "E408",
   "E413",
   "E415",
-  "E416"
+  "E416",
+  "E417"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -1054,6 +1055,12 @@
    "by": "lead",
    "cycle": "20261107-151109-c1",
    "what": "experiment E416: Which of v65's dropped trunk runs freed a blocked net and which only cost side-by-side length"
+  },
+  {
+   "when": "2026-11-07T15:18:28",
+   "by": "lead",
+   "cycle": "20261107-151551-c1",
+   "what": "experiment E417: Oracle: cut only the trunk runs that block opens on v63, keep the rest"
   }
  ]
 }

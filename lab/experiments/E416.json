@@ -19,11 +19,11 @@
    "note": "split v65 loss by blocker vs non-blocker dropped runs"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The blanket gap cut is the part that loses length: on Aleste v65 dropped 185 trunk runs (1484 mm) but only 6 (44 mm) blocked a v63 open; the 179 that blocked nothing carry 2347 of the 2481 mm side-by-side loss (95%). The 6 blocker runs closed 5 of 6 trunk-blocked opens. karabas: 35 of 42 dropped runs blocked nothing, no length loss. No plan-time feature separates blockers (crossers 1-8, 1.7-17.3…",
  "created": "2026-11-07T15:12:04",
  "by": "lead",
  "cycle": "20261107-151109-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261107-151109-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-07T15:18:19",
+   "by": "lead",
+   "cycle": "20261107-151551-c1",
+   "what": "stopped: The blanket gap cut is the part that loses length: on Aleste v65 dropped 185 trunk runs (1484 mm) but only 6 (44 mm) blocked a v63 open; the 179 that blocked nothing carry 2347 of the 2481 mm side-by-side loss (95%). The 6 blocker runs closed 5 of 6 trunk-blocked opens. karabas: 35 of 42 d…"
   }
- ]
+ ],
+ "ended": "2026-11-07T15:18:19"
 }
