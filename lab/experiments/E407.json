@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E406 showed FR's re-lay leaves free paths; nothing has tried our own search on the leftovers of a lifted square (E251 ran the finisher on whole-board via opens, not a section)",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-07T13:23:08",
+   "cycle": "20261107-131859-c1",
+   "by": "builder",
+   "note": "Run maze finisher on leftover opens of merge-C Nunchuk squares"
+  },
+  {
+   "when": "2026-11-07T13:25:01",
+   "cycle": "20261107-131859-c1",
+   "by": "builder",
+   "note": "s1 done: free 3 of 4 closed, 0 DRC, score >= pre-lift on 1 of 3; runs/builder/e407/s1.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
