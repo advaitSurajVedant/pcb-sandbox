@@ -1,0 +1,54 @@
+{
+ "id": "E415",
+ "title": "What v65's gap-cut trunks cost in bundle side-by-side length on Aleste and karabas-nano",
+ "directive": "D014",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The gap cuts close opens without losing much side-by-side length (under 10% of v63's kept mm on the two boards); if they lose more, the follow-up narrows the cuts.",
+ "change": "No router change. tools/autopsy.py bundles on runs/builder/e398/s2/work/<board>/routed.kicad_pcb against the v63 c3 routed boards, same input and designer boards.",
+ "check": "Per-bundle table on Aleste and karabas-nano: side-by-side mm v63 c3 vs v65 test, planned trunk mm kept vs cut; total change in mm and score.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E373 measured v61's loss by source; this measures what E398's gap cuts cost in bundle mm on its own test output, before the Referee's verdict, to pick the follow-up (wider gaps or fewer).",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-07T14:56:32",
+   "cycle": "20261107-145203-c1",
+   "by": "builder",
+   "note": "measure bundle side-by-side v65 vs v63"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-07T14:55:12",
+ "by": "lead",
+ "cycle": "20261107-145203-c1",
+ "similar": [
+  {
+   "id": "E334",
+   "score": 0.38
+  },
+  {
+   "id": "E374",
+   "score": 0.37
+  },
+  {
+   "id": "E332",
+   "score": 0.36
+  }
+ ],
+ "tasks": [],
+ "target": "wires on Aleste, karabas-nano: v65 test run cut opens 51->44 but its bundle side-by-side mm was never measured; v63 c3 keeps 25342 of the designers' 35808 mm (score .708)",
+ "history": [
+  {
+   "when": "2026-11-07T14:55:12",
+   "by": "lead",
+   "cycle": "20261107-145203-c1",
+   "what": "created"
+  }
+ ]
+}
