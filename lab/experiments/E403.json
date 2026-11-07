@@ -7,7 +7,7 @@
  "hypothesis": "Freerouting's own wires block the opens on boards with no bus plan; laying the buses first as ribbons, clear of the pin rows (fan-out left to Freerouting), keeps lanes open as it did on Aleste and karabas-nano.",
  "change": "Step 1 (no job): count on every dev-v2 board how many bundles the current trunk planner lays and why each board gets 0 (no bundle, pads block, not in the stored plan file), and how many could carry a trunk that starts clear of each pin row. Step 2: store pad-clear trunk plans for the boards that can carry them and run them on 3 to 4 boards. Step 3: register a version on v63 (or v64/v65, whichever is champion).",
  "check": "Step 1 done when: a per-board table (bundles, layable trunks, mm) and the test boards picked from the all-board count. Step 2 gate (informational, one run): wires-cause opens on the test boards fall by 5 or more against v63 run 3, no board loses clean, time within each board's budget. P8000's bundle score is unreadable (the autopsy reads 0 mm of designer copper from its old file format; the board has 9162 mm), so P8000 is judged by opens.",
- "budget": 4,
+ "budget": 5,
  "why_budget": "",
  "why_new": "E217 found pads block P8000's trunks and E218 added a pad-avoiding rule, but no stored trunk plan reaches any board beyond Aleste and karabas-nano today; E383 was layer changes through via rows, E375 re-planned Aleste only. This one extends the plan to the boards that have none, starting each trunk clear of the pin rows.",
  "bugfix": "",
@@ -61,6 +61,12 @@
    "by": "lead",
    "cycle": "20261107-114542-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-07T12:37:23",
+   "by": "lead",
+   "cycle": "20261107-123650-c1",
+   "what": "budget +1: step 3 wrote plans and launcher but the launch was refused (launcher not yet committed); step 4 launches, step 5 reads the run and registers"
   }
  ]
 }
