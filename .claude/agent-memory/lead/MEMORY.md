@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Builder autopsy.json = JSON + trailing text → raw_decode; read gate rows at PLAN (E408 21 vs 20)](plan_builder_autopsy_json_trailing_text.md) — 11-07
 - [Square oracle: designer copper won't join our outside copper; lay never-laid nets alone with all lifted (E412)](plan_square_oracle_boundary_mismatch.md) — 11-07
 - [Section gate: whole + 0 DRC before score; score rose with a lost open (E407 w0 .108->.181)](plan_section_gate_whole_before_score.md) — 11-07
 - [Blocker split already in E397; autopsy json has no bundle membership → exp similar before a raw tally](plan_blocker_split_already_measured_e397.md) — 11-07
