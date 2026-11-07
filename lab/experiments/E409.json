@@ -17,6 +17,12 @@
    "cycle": "20261107-133648-c1",
    "by": "builder",
    "note": "copy e407_finish to e409_ownlay; lay all lifted nets with own maze search"
+  },
+  {
+   "when": "2026-11-07T13:44:22",
+   "cycle": "20261107-134117-c1",
+   "by": "builder",
+   "note": "diagnose unlaid nets: alone, box, kept copper, via"
   }
  ],
  "status": "running",
