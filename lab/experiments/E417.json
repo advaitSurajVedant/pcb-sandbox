@@ -7,7 +7,7 @@
  "hypothesis": "Cutting only the runs E416 named as blockers (Aleste 6, karabas 7) closes as many opens as v65 without its length loss; and the blocker set repeats across v63's runs, so a two-pass router (route, find own blockers, cut, re-route) can find it.",
  "change": "No version. Step 1: env list of run ids to cut in router/ (reuse E398's cut switch), one run each of v63 + cut-list on Aleste and karabas-nano; autopsy v63 c1 and c3 and count how many of E416's blocker runs recur. Step 2: read opens and side-by-side mm.",
  "check": "opens <= v65 test (Aleste 22, karabas 17) and Aleste side-by-side mm >= v63 mean - 69 (3-run spread), same script as E415/E416; recurrence of blockers across v63 c1-c3 reported. Pass -> two-pass router as core exp when a slot frees.",
- "budget": 2,
+ "budget": 3,
  "why_budget": "",
  "why_new": "Cuts only the runs E416 named, not a ranked share (E398); oracle measure, no version.",
  "bugfix": "",
@@ -55,6 +55,12 @@
    "by": "lead",
    "cycle": "20261107-151551-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-07T15:29:00",
+   "by": "lead",
+   "cycle": "20261107-152734-c1",
+   "what": "budget +1: step 3 reads the cut run's rows; the launch took step 2"
   }
  ]
 }
