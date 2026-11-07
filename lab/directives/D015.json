@@ -18,7 +18,8 @@
   "E399",
   "E400",
   "E401",
-  "E402"
+  "E402",
+  "E404"
  ],
  "result": "",
  "owner_note": "",
@@ -142,6 +143,12 @@
    "by": "lead",
    "cycle": "20261107-120123-c1",
    "what": "read: Section score is built (E385). Re-routing a square needs Freerouting to read our finished board correctly; handed an untouched board it still reads many connections as broken (PSLab 117 vs KiCad 10, E402). Next step: compare the plain KiCad export with each of our preparation steps added one…"
+  },
+  {
+   "when": "2026-11-07T12:32:27",
+   "by": "lead",
+   "cycle": "20261107-123023-c1",
+   "what": "experiment E404: Does Freerouting misread a designer's finished board too? Raw-export control and start-list classes on Nunchuk RF and PSLab"
   }
  ]
 }

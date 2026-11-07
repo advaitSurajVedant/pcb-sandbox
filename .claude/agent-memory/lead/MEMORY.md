@@ -13,7 +13,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [FR start count on one window varies run to run (E389 s3 7 vs 10, files overwritten) → gate on median of 3, one file per run](plan_fr_start_count_noisy_median_gate.md) — 11-05
 - [FR false opens = DSN wire ends 0.3-6 um off pad centre (E393; snap 1 um: 13/29/22 -> 0/1/1) → snap in router/ (E394), count whole boards](plan_fr_pad_centre_snap.md) — 11-05
 - [Trunk false opens only on SMD ends (E392: Aleste TH 0/88, karabas 23/65 wrong layer/off centre) → E394 end fix; check SMD board too](plan_trunk_false_opens_smd_ends.md) — 11-05
-- [Identity still FR start 12-131 (E391, E402 via full clip_dsn chain) → bisect raw KiCad export vs each transform before blaming copper](plan_identity_arm_exposes_fr_misread.md) — 11-07
+- [Identity still FR start 12-131; raw KiCad export too (E402 s2 43 vs 2) → designer-board control before more snap (E404)](plan_identity_arm_exposes_fr_misread.md) — 11-07
 - [Clipped window: strip copper + cut nets (start>lifted) → 0/12 clean (E387, E390) → fix edge connectivity, identity arm (E391)](plan_clip_outline_strip_missing_copper.md) — 11-05
 - [Designer-free critic 2x underfit (E386, E388 .509<.60) → learn FR setting per clipped window from re-route labels (E389)](plan_designer_free_critic_third_try_stop.md) — 11-05
 - [Window critic from our copper underfits (E386 +.06 vias, train=held-out) → learn designer window contents from pads (E388)](plan_critic_from_own_copper_underfits.md) — 11-05
