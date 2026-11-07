@@ -17,6 +17,12 @@
    "cycle": "20261107-145845-c1",
    "by": "builder",
    "note": "lift one kept net at a time on w0-w2"
+  },
+  {
+   "when": "2026-11-07T15:30:01",
+   "cycle": "20261107-152734-c1",
+   "by": "builder",
+   "note": "pair lifts and radius sweep"
   }
  ],
  "status": "running",
