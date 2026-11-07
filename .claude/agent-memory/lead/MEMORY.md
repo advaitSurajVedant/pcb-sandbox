@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Autopsy reads designer copper 0 on old-format boards (P8000 9162 mm) → bundle score unreadable there, gate by opens (E403)](plan_autopsy_old_format_designer_zero.md) — 11-07
 - [Trunk-blocked tally matched by net name, cut nets still counted (E398 gate unmeasurable, opens 51->44) → register version, Referee decides](plan_trunk_blocked_tally_net_name_proxy.md) — 11-07
 - [Clip re-route 7 rounds 0/12 (E401 s3) → in-place lift on whole-board DSN after pad snap (E402)](plan_clip_harness_seven_rounds_go_in_place.md) — 11-07
 - [Identity put-back ok but lifted re-route 0/12 clean, FR copper hits kept copper (E401 s1) → sort hits by whose copper first](plan_lifted_paste_collides_kept_copper.md) — 11-06
