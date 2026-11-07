@@ -126,6 +126,50 @@ def cut_plan(plan, pcb, frac):
     return new, drop
 
 
+def _ends(segs):
+    return {(round(p[0], 2), round(p[1], 2)) for s in segs for p in s}
+
+
+def match_runs(runs, listed):
+    """E417: for each listed run descriptor the best run of `runs` with the same net+layer (endpoint overlap >= 0.5); one run per entry."""
+    got, used = [], set()
+    for e in listed:
+        le = _ends(e['segs'])
+        best = None
+        for i, r in enumerate(runs):
+            if i in used or r['net'] != e['net'] or r['layer'] != e['layer']:
+                continue
+            re_ = _ends(r['segs'])
+            sc = len(le & re_) / max(1, len(le | re_))
+            if sc >= 0.5 and (best is None or sc > best[0]):
+                best = (sc, i)
+        if best:
+            used.add(best[1])
+            got.append(best[1])
+    return got
+
+
+def apply_list(path):
+    """E417: env PCB_E417_CUT=<json> (data/e417_cut.json): drop only the listed blocker runs of the stored plan."""
+    spec = os.environ.get("PCB_E417_CUT")
+    if not spec or path is None:
+        return path
+    cfg = json.load(open(spec))
+    plan = json.load(open(path))
+    ent = cfg.get(plan.get("board_key"))
+    if not ent:
+        return path
+    runs = runs_of(plan['segments'])
+    hit = match_runs(runs, ent['runs'])
+    gone = {j for i in hit for j in runs[i]['idx']}
+    new = dict(plan)
+    new['segments'] = [s for j, s in enumerate(plan['segments']) if j not in gone]
+    out = os.path.join(tempfile.mkdtemp(prefix="e417-"), os.path.basename(path))
+    json.dump(new, open(out, "w"))
+    print("E417 cut: matched %d of %d listed runs, %.0f mm dropped" % (len(hit), len(ent['runs']), sum(runs[i]['len'] for i in hit)), flush=True)
+    return out
+
+
 def apply(path, pcb):
     """Called with the stored plan path; returns a path (the cut plan, or the same path if this board has no cut)."""
     spec = os.environ.get("PCB_E398_CUT")

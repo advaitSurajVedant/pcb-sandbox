@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "Cuts only the runs E416 named, not a ranked share (E398); oracle measure, no version.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-07T15:19:55",
+   "cycle": "20261107-151551-c1",
+   "by": "builder",
+   "note": "add blocker-only trunk cut switch + launcher"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
