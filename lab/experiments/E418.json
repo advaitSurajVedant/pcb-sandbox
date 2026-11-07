@@ -1,0 +1,47 @@
+{
+ "id": "E418",
+ "title": "Smallest local lift on NunchukRF: lift only the named net near the stuck wire, lay the stuck net, then re-lay the lifted net",
+ "directive": "D015",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Lifting only the one named net within 5 mm of the stuck wire, laying the stuck net first and then re-laying the lifted pieces, ends with both nets laid and 0 new DRC for +BATT and NRF_CSN; NRF_SCK needs NRF_MISO and is confirmed by a reverse-order greedy drop.",
+ "change": "No router change. A script on E411's output boards w0-w2: (a) reverse and one random greedy drop order for NRF_SCK, report the minimal lift set each finds; (b) per stuck net, lift its named net(s) within r = 2, 5 mm, lay the stuck net, then re-lay the lifted pieces with our search; write the board and run kicad-cli DRC and connectivity.",
+ "check": "Per square and net: stuck net laid yes/no, lifted net re-laid yes/no, KiCad missing connections vs the untouched board (2), new DRC errors. Pass = +BATT and NRF_CSN laid with the lifted net back and 0 new DRC on at least 2 of 3 squares; SCK minimal set agrees in 2 of 3 orders.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E259 and E411 lifted every blocker net in a 10 mm window or square (up to 6 nets, 100-350 items) and lost the lifted nets; this lifts only the single net E414's one-net test names, within 2-5 mm (12-26 items), and re-lays it after the stuck net.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-07T15:44:23",
+ "by": "lead",
+ "cycle": "20261107-154332-c1",
+ "similar": [
+  {
+   "id": "E414",
+   "score": 0.42
+  },
+  {
+   "id": "E412",
+   "score": 0.41
+  },
+  {
+   "id": "E259",
+   "score": 0.4
+  }
+ ],
+ "tasks": [],
+ "target": "wires on NunchukRF: 3 nets (+BATT, NRF_CSN, NRF_SCK) unlaid on E411 squares w0-w2; E414: one named net lifted within 2-5 mm frees +BATT (GND) and NRF_CSN (CHUK_P_GND); NRF_SCK needs NRF_MISO (+VCC on w2), found by one greedy order only",
+ "history": [
+  {
+   "when": "2026-11-07T15:44:23",
+   "by": "lead",
+   "cycle": "20261107-154332-c1",
+   "what": "created"
+  }
+ ]
+}

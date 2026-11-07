@@ -25,11 +25,11 @@
    "note": "pair lifts and radius sweep"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The wall is one or two named nets, not the whole neighbourhood: on NunchukRF squares w0-w2, lifting GND (or RESET) alone lays +BATT and CHUK_P_GND alone lays NRF_CSN, each within 2 mm of the straight line (12-26 items); pair lifts add nothing. NRF_SCK is the hard one: not laid with 5 named nets lifted, laid with all 36 lifted; greedy drop (alphabetical order only) leaves NRF_MISO (+VCC on w2); sm…",
  "created": "2026-11-07T14:34:19",
  "by": "lead",
  "cycle": "20261107-143123-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261107-150547-c1",
    "what": "budget +1: Single-net lifts named GND (+BATT) and CHUK_P_GND (NRF_CSN) but NRF_SCK's wall is unnamed; one step for pair lifts and a lift-radius sweep that sizes the section D015 asks for"
+  },
+  {
+   "when": "2026-11-07T15:44:15",
+   "by": "lead",
+   "cycle": "20261107-154332-c1",
+   "what": "stopped: The wall is one or two named nets, not the whole neighbourhood: on NunchukRF squares w0-w2, lifting GND (or RESET) alone lays +BATT and CHUK_P_GND alone lays NRF_CSN, each within 2 mm of the straight line (12-26 items); pair lifts add nothing. NRF_SCK is the hard one: not laid with 5 named…"
   }
- ]
+ ],
+ "ended": "2026-11-07T15:44:15"
 }
