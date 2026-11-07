@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E411 re-laid lifted squares and E412 widened the box; this holds E411's output fixed on the whole board and lifts one other net at a time, to name the copper that has to move.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-07T15:02:07",
+   "cycle": "20261107-145845-c1",
+   "by": "builder",
+   "note": "lift one kept net at a time on w0-w2"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
