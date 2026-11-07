@@ -37,11 +37,11 @@
    "note": "s3: plan copper 94-99% gone after Freerouting first pass; reading in runs/builder/e408/s3.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Freerouting dropping the plan is the part that fails: the long-connection plan loaded whole (751 wires) but after Freerouting's first pass only 6% of its mm was left on P8000 (110.7 of 1735.8) and 2% on PSLab, 0.8% at the end. Wires-cause opens 21 vs 20 (bar 12); P8000 opens 18 vs v63 13-14 (5 newly open, not blocked by planned copper), PSLab 7 = 7; P8000 side-by-side mm -10.9%. A movable plan is…",
  "created": "2026-11-07T13:21:58",
  "by": "lead",
  "cycle": "20261107-131859-c1",
@@ -73,6 +73,13 @@
    "by": "lead",
    "cycle": "20261107-133648-c1",
    "what": "budget +2: Step 2 built and committed the joint plan (20 of 20 laid) but gpu-run refuses uncommitted router code, so the launch moved to the next step; one step to launch, one to read the gate."
+  },
+  {
+   "when": "2026-11-07T14:20:30",
+   "by": "lead",
+   "cycle": "20261107-141929-c1",
+   "what": "stopped: Freerouting dropping the plan is the part that fails: the long-connection plan loaded whole (751 wires) but after Freerouting's first pass only 6% of its mm was left on P8000 (110.7 of 1735.8) and 2% on PSLab, 0.8% at the end. Wires-cause opens 21 vs 20 (bar 12); P8000 opens 18 vs v63 13-1…"
   }
- ]
+ ],
+ "ended": "2026-11-07T14:20:30"
 }

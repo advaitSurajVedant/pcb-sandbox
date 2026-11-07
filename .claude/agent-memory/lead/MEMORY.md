@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [fr-wrapper exp needs --bugfix; walled necks scoped to autopsy pins (E413 after E231 hit mppt)](plan_fr_wrapper_lever_needs_bugfix.md) — 11-07
 - [Builder autopsy.json = JSON + trailing text → raw_decode; read gate rows at PLAN (E408 21 vs 20)](plan_builder_autopsy_json_trailing_text.md) — 11-07
 - [Square oracle: designer copper won't join our outside copper; lay never-laid nets alone with all lifted (E412)](plan_square_oracle_boundary_mismatch.md) — 11-07
 - [Section gate: whole + 0 DRC before score; score rose with a lost open (E407 w0 .108->.181)](plan_section_gate_whole_before_score.md) — 11-07
