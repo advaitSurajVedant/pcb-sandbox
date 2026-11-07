@@ -19,11 +19,11 @@
    "note": "Lift Nunchuk squares in place, merge only lifted nets"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Freerouting's re-lay of the lifted nets inside the square is the part that fails, not the merge or the misread: on Nunchuk RF 0 of 3 squares merged whole; KiCad unrouted 6/4/5 vs 2, 0 new DRC; FR ended 13-14 vs its untouched start of 7 (6-7 lifted connections not re-laid in 30 s); section score fell on all 3 (0.108->0.101, 0.176->0.109, 0.223->0.113). Not yet known whether FR ran out of time or h…",
  "created": "2026-11-07T12:52:34",
  "by": "lead",
  "cycle": "20261107-125000-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261107-125000-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-07T13:04:06",
+   "by": "lead",
+   "cycle": "20261107-130254-c1",
+   "what": "stopped: Freerouting's re-lay of the lifted nets inside the square is the part that fails, not the merge or the misread: on Nunchuk RF 0 of 3 squares merged whole; KiCad unrouted 6/4/5 vs 2, 0 new DRC; FR ended 13-14 vs its untouched start of 7 (6-7 lifted connections not re-laid in 30 s); section…"
   }
- ]
+ ],
+ "ended": "2026-11-07T13:04:06"
 }
