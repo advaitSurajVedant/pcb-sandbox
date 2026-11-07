@@ -7,7 +7,7 @@
  "hypothesis": "On boards without a trunk plan the long connections end open because Freerouting lays shorter nets first across their way; planning those connections first (our own search on the bare board, designer's layer per net where known) and handing them over movable, the way v61 hands trunks, leaves them a lane.",
  "change": "Step 1 (no job): for each of the 20 open connections on v63 run 3 (P8000, PSLab), plan a path with our own search on the board with only pads and keep-outs; record found or not, length, vias, layer vs the designer's route of the net. Step 2: store those plans per board in a committed file, hand them movable to Freerouting first through the v61/v63 trunk mechanism, one run on P8000, PSLab plus 2 clean control boards. Step 3: if the gate passes, register a version on the champion.",
  "check": "Step 1 done when: per-connection table, and at least 15 of 20 get a bare-board path (else stop: the plan cannot help). Step 2 gate (informational, one run): wires-cause opens on P8000 + PSLab fall from 20 to 12 or fewer, no control board loses clean, each board within its time budget, bundle side-by-side mm on them not down more than 10%.",
- "budget": 3,
+ "budget": 5,
  "why_budget": "",
  "why_new": "E403 planned bundle trunks clear of pin rows (bundles only, P8000 13 -> 13); E397 measured blockers but changed nothing; E322/E216 handed fixed copper. This plans the specific connections that end open, whether in a bundle or not, and hands them movable, on boards that have no trunk plan.",
  "bugfix": "",
@@ -61,6 +61,12 @@
    "by": "lead",
    "cycle": "20261107-131859-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-07T13:37:20",
+   "by": "lead",
+   "cycle": "20261107-133648-c1",
+   "what": "budget +2: Step 2 built and committed the joint plan (20 of 20 laid) but gpu-run refuses uncommitted router code, so the launch moved to the next step; one step to launch, one to read the gate."
   }
  ]
 }

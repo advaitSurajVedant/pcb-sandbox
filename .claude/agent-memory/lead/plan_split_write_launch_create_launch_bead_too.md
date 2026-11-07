@@ -10,3 +10,7 @@ for a whole cycle while the builder slot was free (found at PLAN 11-05 00:01; pc
 **How to apply:** whenever a spec splits write and launch (see [[plan-referee-slot-booked-use-builder-slot-launch-task]]),
 create both beads at once: `bd dep add <launch> <write>`, check `bd ready`. Give the launch bead extra no-job work
 (gate reader on partial rows) so the step is not empty.
+
+Recurred 11-07 (E408 s2 pcb-c3f5z): I spec'd write + launch in ONE step; gpu-run refuses uncommitted router/ code and
+the driver commits only at step end, so the launch slipped a step and the exp ran over budget (3 -> 5).
+**Rule:** new router/ launcher code and its gpu-run launch are always two builder steps; budget them both up front.

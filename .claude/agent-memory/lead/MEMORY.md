@@ -37,7 +37,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [Stored-plan env bypassed the variant arm: all arms one plan (E365 s3 void) → done-when needs per-arm log from the reading stage](plan_launcher_env_bypasses_variant_arm.md) — 11-05
 - [Lay arm chain inherited designer read E340_ARM=S (E369 gate +.031 not scoreable; v61 trunks clean) → rg arm env, require guard](plan_lay_arm_chain_inherits_designer_read.md) — 11-05
 - [Best-of-K ran serial 6.6x; Aleste gate 900 s < V0 924 s (E369) → spec parallel, gate wall vs V0 own secs](plan_best_of_k_serial_time_gate_below_base.md) — 11-05
-- [Write+launch split: create the launch bead in the same PLAN (E365/E369 idled a cycle 11-04)](plan_split_write_launch_create_launch_bead_too.md) — 11-05
+- [Write+launch split: gpu-run refuses uncommitted code, always 2 steps; launch bead same PLAN (E365/E369, E408 3->5)](plan_split_write_launch_create_launch_bead_too.md) — 11-05
 - [Best-of-K pick by laid mm failed (E369 s1 -7% headstage); E365 rows had rho .33-.82 → check proxy on existing rows at PLAN](plan_best_of_k_proxy_check_on_rows_first.md) — 11-04
 - [Gate copied from another exp's measure (E368 .225 vs builder plain .167; pick +.026 met intent) → gate as plain + X, same script](plan_gate_on_other_measure_rebase.md) — 11-04
 - [Fewer failed legs but less side by side (E364 4277->2922 mm, sbs .205->.174) → gate lay changes on per-pair adjacency (E366)](plan_fewer_fails_less_adjacent.md) — 11-04
