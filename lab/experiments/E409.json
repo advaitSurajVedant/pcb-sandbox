@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E407 kept Freerouting's re-lay and laid only its leftovers; this lifts every net in the square and lays all of them with our own search in a planned order, Freerouting never touches the square, and the gate is square whole first, score only as tie-break",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-07T13:38:30",
+   "cycle": "20261107-133648-c1",
+   "by": "builder",
+   "note": "copy e407_finish to e409_ownlay; lay all lifted nets with own maze search"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
