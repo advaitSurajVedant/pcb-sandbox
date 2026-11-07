@@ -1,0 +1,47 @@
+{
+ "id": "E411",
+ "title": "Section re-route with the blocking neighbours lifted too: grow each NunchukRF square's lift by the kept nets our search hits, re-lay all with via rules and 4 o…",
+ "directive": "D015",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The last unlaid connections in a lifted square are blocked by kept neighbouring wires (E410: 5 of 13 hit kept copper, TX_BOOT/RX_BOOT hit +BATT and the R12 net); lifting those neighbour nets as well and re-laying everything in the best of 4 orders brings the middle square back whole.",
+ "change": "scripts only (extend scripts/e410_section.py): per square, add to the lifted set every kept net whose copper the unlaid nets' paths hit (E410 hits lists), lift their copper inside the square plus 2 mm, re-lay all lifted nets with the E410 hole and edge rules, orders e409/longest/shortest/failed-first plus lifted-neighbours-first, keep the best.",
+ "check": "On NunchukRF w1: open connections after re-lay no more than on the untouched board and 0 new DRC errors (KiCad) = whole; also laid counts for w0, w2 and how many lifted neighbours were lost. Pass if w1 whole and w0+w2 unlaid falls from 9 to 5 or fewer with no neighbour lost.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E259 lifted all blocker nets in a 10 mm window around one open after Freerouting and re-laid with the FR-era finisher in one order (lost a net in 16 of 51); here the lift grows only by the nets our own search hits inside a section square, and re-lays them with the via rules and 5 orders, gated on a whole square",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-07T13:59:14",
+ "by": "lead",
+ "cycle": "20261107-135813-c1",
+ "similar": [
+  {
+   "id": "E409",
+   "score": 0.57
+  },
+  {
+   "id": "E405",
+   "score": 0.46
+  },
+  {
+   "id": "E259",
+   "score": 0.45
+  }
+ ],
+ "tasks": [],
+ "target": "wires on NunchukRF: after E410 our own search leaves 13 connections unlaid on 3 lifted squares (w0 8, w1 3, w2 6... per E410 table: laid 3/11, 10/13, 4/10); 5 of them plus TX_BOOT and RX_BOOT run into kept neighbouring wires (+BATT, the R12 net, BATT_MEASURE, Net-(D2-Pad1))",
+ "history": [
+  {
+   "when": "2026-11-07T13:59:14",
+   "by": "lead",
+   "cycle": "20261107-135813-c1",
+   "what": "created"
+  }
+ ]
+}

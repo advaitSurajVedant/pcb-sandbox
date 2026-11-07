@@ -25,11 +25,11 @@
    "note": "ran scratch section search with via rules + 4 orders on w0..w2; +2 of 15 laid, w1 not whole"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Our own search inside a lifted square is still the part that fails, and via spacing was only a small part of it: with hole-to-hole and via-to-edge rules and 4 retry orders, unlaid fell 15 -> 13 on NunchukRF's 3 squares (w0 3->3 laid, w1 9->10, w2 3->4), not the 8 closed we expected; the middle square is not whole (CHUK_P1_C, TX_BOOT, RX_BOOT left; KiCad opens 6->5); 0 new DRC. Order matters a lot…",
  "created": "2026-11-07T13:51:45",
  "by": "lead",
  "cycle": "20261107-134819-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261107-134819-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-07T13:59:01",
+   "by": "lead",
+   "cycle": "20261107-135813-c1",
+   "what": "stopped: Our own search inside a lifted square is still the part that fails, and via spacing was only a small part of it: with hole-to-hole and via-to-edge rules and 4 retry orders, unlaid fell 15 -> 13 on NunchukRF's 3 squares (w0 3->3 laid, w1 9->10, w2 3->4), not the 8 closed we expected; the mi…"
   }
- ]
+ ],
+ "ended": "2026-11-07T13:59:01"
 }
