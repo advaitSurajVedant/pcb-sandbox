@@ -2,9 +2,9 @@
 
 ## Now
 - Main bet: the Referee is still scoring v64 (the fallback router v63 plus bus wire ends put exactly on their pads; 3 runs started 11:37). Next it scores v65 (v64 plus bus wires that leave gaps for crossing wires; its test run cut open connections on the two hardest boards from 51 to 44). No answer needed.
-- Main bet, stopped: laying bus plans clear of the pin rows did not help. On the P8000 board the 13 failed connections stayed 13, one clean board gained a failure, and side-by-side bus length fell on 3 of 4 boards. Next main-bet step: on the two boards with no bus plan (P8000 and PSLab, 20 failed connections, all blocked by Freerouting's own wires), plan those long connections first on the empty board and hand them to Freerouting before it lays the rest. Its first step only checks that at least 15 of the 20 have a path at all. P8000 also uses 72 layer changes where its designer used 27, on a two-layer board. No answer needed.
-- Re-routing one square at a time (your section directive): our own path search closed 3 of the 4 connections Freerouting left undone in the lifted squares, with no rule errors. But Freerouting's own re-lay still loses one connection per square, so none of the 3 squares came back whole. Next step: lift a square and lay all of it with our own search, no Freerouting inside; a square counts only if it comes back whole with no new errors, and the section score only chooses between whole ones (it rated one square higher with a connection missing). No answer needed.
-- Champions: router v63 (46 of 56 boards clean in all 3 runs; 99 failed connections in its third run: 48 blocked by other wires, 32 need a layer change, 14 walled in, 5 free); placement joint-search-v5, 19 of 35. Spend today: $23 of $140.
+- Main bet, new step: on the two boards with no bus plan (P8000 and PSLab), 19 of the 20 connections Freerouting leaves open have a path on the empty board (needed 15). But each was searched alone, and the 13 on P8000 all sit on one layer, so they would collide. Next: plan them together, hand them to Freerouting before it lays the rest, one test run on those 2 boards plus 2 clean ones. It passes if failures there fall from 20 to 12 or fewer and no clean board is lost. No answer needed.
+- Re-routing one square at a time (your section directive): next step lays every lifted connection of a square with our own search, no Freerouting inside; a square counts only if it comes back whole with no new errors. No answer needed.
+- Champions: router v63 (46 of 56 boards clean in all 3 runs; 99 failed connections in its third run: 48 blocked by other wires, 32 need a layer change, 14 walled in, 5 free); placement joint-search-v5, 19 of 35. Spend today: $24 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -37,8 +37,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261107-132630-c1, 11-07 13:35)
-- No new directives. E407 stopped (finisher 3 of 4 free, 0 DRC; no square whole, score down on w1, w2). Opened E409 (diagnose, D015, budget 2): own lay of every lifted net, gate whole + 0 DRC on 2 of 3 squares, score as tie-break.
-- Builder: pcb-uomqv (E408 s1, p0, main bet) first; then the E409 s1 bead (p1).
+## Next (PLAN c20261107-133232-c1, 11-07 13:40)
+- No new directives. E408 s1 passed (19 of 20 bare-board paths, only P8000 /PC2 none; all P8000 paths layer 0, solo). Spec'd s2: joint plan, data/trunks-e408, router/e408_run.py, one gpu-run on P8000, PSLab + 2 clean controls.
+- Builder: pcb-c3f5z (E408 s2, p0: write + launch, then set blocked) first; then pcb-uzebl (E409 s1, p1) while the job runs.
 - Referee: pcb-b9osd (v64, job since 11:37), then pcb-x3wrw (v65).
-- Next PLAN: v64 verdict; E408 s1 table (>= 15 of 20 bare-board paths -> spec step 2 with committed per-board plan file); E409 s1 table.
+- Next PLAN: v64 verdict; E408 s2 joint plan table (how many of 19 survive planning together) and job id; E409 s1 table.
