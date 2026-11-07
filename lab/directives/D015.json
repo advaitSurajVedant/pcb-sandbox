@@ -5,7 +5,7 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "Score and test a board one section at a time instead of whole-board runs only, and use the section scores to improve sections (re-route a bad section on its own, refine it, check it at small scale).",
- "plan": "Section score is built (E385). Cutting a square out as a small board and re-routing it failed seven times (last: 0 of 12 squares whole, every square scored worse, E401). Now E402: re-route a square in place on the whole board, all other copper fixed; first step checks that Freerouting reads our untouched whole boards correctly since the wire-end fix, then the same 12 squares are lifted and re-routed.",
+ "plan": "Section score is built (E385). Re-routing a square needs Freerouting to read our finished board correctly; handed an untouched board it still reads many connections as broken (PSLab 117 vs KiCad 10, E402). Next step: compare the plain KiCad export with each of our preparation steps added one at a time to find which one causes it; then fix it and lift squares in place.",
  "question": "",
  "experiments": [
   "E385",
@@ -136,6 +136,12 @@
    "by": "lead",
    "cycle": "20261107-112838-c1",
    "what": "read: Section score is built (E385). Cutting a square out as a small board and re-routing it failed seven times (last: 0 of 12 squares whole, every square scored worse, E401). Now E402: re-route a square in place on the whole board, all other copper fixed; first step checks that Freerouting reads o…"
+  },
+  {
+   "when": "2026-11-07T12:03:54",
+   "by": "lead",
+   "cycle": "20261107-120123-c1",
+   "what": "read: Section score is built (E385). Re-routing a square needs Freerouting to read our finished board correctly; handed an untouched board it still reads many connections as broken (PSLab 117 vs KiCad 10, E402). Next step: compare the plain KiCad export with each of our preparation steps added one…"
   }
  ]
 }
