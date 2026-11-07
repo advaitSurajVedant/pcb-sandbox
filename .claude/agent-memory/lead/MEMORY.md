@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Cap full + parent already extended → main-bet oracle as diagnose, no version (E417); one bd create per Bash call](plan_cap_full_oracle_as_diagnose.md) — 11-07
 - [Blockers by single-net lift arms, not by the failed path's hit list (E411 vs E414); exp budget --add N --why](plan_blockers_by_lift_test_not_hit_list.md) — 11-07
 - [Frontier mostly fixed cells but empty board lays → all-lifted control + one-net lifts, not a fixed-cell split (E412→E414)](plan_fixed_border_but_empty_board_lays.md) — 11-07
 - [fr-wrapper exp needs --bugfix; walled necks scoped to autopsy pins (E413 after E231 hit mppt)](plan_fr_wrapper_lever_needs_bugfix.md) — 11-07
