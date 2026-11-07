@@ -25,11 +25,11 @@
    "note": "measure v63 spread over its 3 runs"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The gap cuts are the part that costs length: on Aleste v65's test run kept 19099 mm of the designer's side-by-side length vs v63's 21552-21621 mm over 3 runs (spread 69 mm), a loss of 2453 mm (score .769 -> .682, vias 553-590 -> 721); the 7 worst bundles lose 56-400 mm each where v63 swings <=71. On karabas-nano v65 kept 921 mm vs v63 857-879 (+64 mm, ~3x spread). The cut rule is too broad on Ale…",
  "created": "2026-11-07T14:55:12",
  "by": "lead",
  "cycle": "20261107-145203-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261107-145845-c1",
    "what": "budget +1: s1 compared one short v65 test run with one Referee v63 run (Aleste -11.4%, karabas +7.4%); s2 measures v63's own spread on c1-c3 rows already on disk to tell noise from the trunk gaps, no job"
+  },
+  {
+   "when": "2026-11-07T15:11:45",
+   "by": "lead",
+   "cycle": "20261107-151109-c1",
+   "what": "stopped: The gap cuts are the part that costs length: on Aleste v65's test run kept 19099 mm of the designer's side-by-side length vs v63's 21552-21621 mm over 3 runs (spread 69 mm), a loss of 2453 mm (score .769 -> .682, vias 553-590 -> 721); the 7 worst bundles lose 56-400 mm each where v63 swing…"
   }
- ]
+ ],
+ "ended": "2026-11-07T15:11:45"
 }
