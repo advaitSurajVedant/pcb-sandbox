@@ -1,10 +1,10 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet: the Referee is scoring v64 (the fallback router v63 plus bus wire ends put exactly on their pads; 3 runs started 11:37, still running). Next it scores v65 (v64 plus bus wires that leave gaps for crossing wires; its test run cut open connections on the two hardest boards from 51 to 44). No answer needed.
-- Main-bet step now: the test run of bus plans laid clear of the pin rows used its plans on all 3 finished boards, but the result is mixed (builder's own numbers): Control board and tiny-8088 stay fully connected, srambo_1 now misses 1 connection; wires kept side by side rose on tiny-8088 (1176 to 1417 mm) and fell on Control board (996 to 591) and srambo_1. P8000 (13 failed connections before; the test wants 8 or fewer) is still running. No answer needed.
-- Re-routing one square at a time (your section directive): the first real test failed. On Nunchuk RF we lifted the wires of 3 bad squares one at a time and let Freerouting re-route them: none came back whole (each square lost 2-4 connections, no new rule errors) and every square scored worse than before. Next step: find out why, for each connection it left unmade, whether Freerouting had a free path and stopped (then more time fixes it) or the wires around the square boxed it in (then we lift a wider area or lay the square with our own bus planner). No answer needed.
-- Champions: router v63 (46 of 56 boards clean in all 3 runs); placement joint-search-v5, 19 of 35. Spend today: $17 of $140.
+- Main bet: the Referee is still scoring v64 (the fallback router v63 plus bus wire ends put exactly on their pads; 3 runs started 11:37). Next it scores v65 (v64 plus bus wires that leave gaps for crossing wires; its test run cut open connections on the two hardest boards from 51 to 44). No answer needed.
+- Main-bet step now: the test run of bus plans laid clear of the pin rows has finished on all 4 boards, P8000 included (it had 13 failed connections before; the test wants 8 or fewer). The builder reads it next and decides whether it becomes a version. No answer needed.
+- Re-routing one square at a time (your section directive): we found out why the lifted squares came back broken. It is not time (Freerouting stops by itself after about 30 s, a 300 s limit changes nothing) and not crowding (1 of 10 lost connections is boxed in by other wires). 7 of 10 had a free path: they are long wires that cross the square's edge, and our step that pastes Freerouting's new wires back keeps only the pieces inside the square, so the ends no longer meet. Next step: paste them back with a clean cut at the edge (or take the whole re-routed wire) and recount, using the runs we already have. No answer needed.
+- Champions: router v63 (46 of 56 boards clean in all 3 runs); placement joint-search-v5, 19 of 35. Spend today: $18 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -37,8 +37,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261107-130254-c1, 11-07 13:05)
-- No new directives. E405 stopped (0/3 squares whole, score down on all); D015 now carried by diagnose E406 (time vs room per left connection, FR 30 s vs 300 s).
-- Builder: pcb-wb74t (E406 s1, the only ready task); pcb-aqhtq (E403 s4) stays blocked until job e403-s3 finishes P8000.
+## Next (PLAN c20261107-130946-c1, 11-07 13:12)
+- No new directives. E406 step 1: not time (FR self-stops 26-31 s), not room (wires 1, walled 0); free 7 of 10 on long nets cut by the merge's midpoint-in-box rule. Budget +1 (now 2): step 2 re-merges existing FR outputs (edge cut; whole-net FR copper).
+- Builder: pcb-aqhtq (E403 read, p0, job e403-s3 done) first; then pcb-f9jl2 (E406 s2, p1).
 - Referee: pcb-b9osd (v64, job since 11:37), then pcb-x3wrw (v65).
-- Next PLAN: v64 verdict; reopen pcb-aqhtq when the job ends (main bet gets that step); E406 split decides the section engine (time, wider lift, or our lay).
+- Next PLAN: v64 verdict; E403 gate (P8000 <= 8 opens, no clean board lost); E406 s2 says merge or FR's re-lay -> fix experiment for D015 or own lay of the square.
