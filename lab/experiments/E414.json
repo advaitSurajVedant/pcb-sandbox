@@ -1,0 +1,47 @@
+{
+ "id": "E414",
+ "title": "Which kept net's copper boxes in +BATT, NRF_CSN, NRF_SCK in NunchukRF squares: lift one net at a time",
+ "directive": "D015",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "One or two kept nets (GND or VCC most likely) close the region; lifting that net alone lays most of the 9 connections.",
+ "change": "No router change. A script on E411's output boards w0-w2: a control arm lifting all other nets' tracks and vias (pads kept), then one arm per border net (GND, VCC, CHUK_P1_C, CHUK_P_GND, RESET) lifting only that net; plus the border count of the three nets' own kept stubs.",
+ "check": "Control arm lays 9 of 9 first (else the wall is fixed cells and the next step splits them by source); then a table per connection: which single-net lift lays it, and own-net border cells (0 expected).",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E411 re-laid lifted squares and E412 widened the box; this holds E411's output fixed on the whole board and lifts one other net at a time, to name the copper that has to move.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-07T14:34:19",
+ "by": "lead",
+ "cycle": "20261107-143123-c1",
+ "similar": [
+  {
+   "id": "E412",
+   "score": 0.48
+  },
+  {
+   "id": "E411",
+   "score": 0.32
+  },
+  {
+   "id": "E259",
+   "score": 0.28
+  }
+ ],
+ "tasks": [],
+ "target": "walled on NunchukRF: 3 nets (+BATT, NRF_CSN, NRF_SCK) lay 0 of 9 connections on E411's output boards w0-w2 even on the whole board (E412 s2), yet 8 of 8 on the empty board (E412 s1); border of the closed region: net-less cells 2800-4400, VCC 1400-1900, GND 1200-2200",
+ "history": [
+  {
+   "when": "2026-11-07T14:34:19",
+   "by": "lead",
+   "cycle": "20261107-143123-c1",
+   "what": "created"
+  }
+ ]
+}

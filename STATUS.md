@@ -4,9 +4,9 @@
 - Main bet: the Referee is still scoring v64 (the fallback router v63 plus bus wire ends put exactly on their pads; 3 runs started 11:37). Next it scores v65 (v64 plus bus wires that leave gaps for crossing wires; its test run cut open connections on the two hardest boards from 51 to 44). No answer needed.
 - Main bet: I stopped the test that planned the long open connections first on the two boards with no bus plan. Freerouting threw the plan away: after its first pass only 6% of the planned wire length was left on one board and 2% on the other, and one board ended with 5 more open connections. No answer needed.
 - New fix test: 13 of our 99 failed connections are power pins too tightly packed for the wide power wires we ask for. The designers narrow the wire right at those pins, legally. An earlier try narrowed whole nets on every board and broke the width rule on a third board; this one narrows only the 13 named pins on the two boards that have them, after checking the width against each board's own rules. One of the two boards would then route fully. No answer needed.
-- Re-routing one square at a time (your section directive): next test keeps the board as it was and only lets the search go outside the square, to tell whether room or other nets' wires block the three nets that never lay. No answer needed.
+- Re-routing one square at a time (your section directive): the test showed the search area was not the limit. Even searching the whole board, our search could not lay the three nets (0 of 9 connections), while on an empty board it lays them all. So the wires we keep around them, mostly power and ground, box them in. The next test lifts one neighbouring net at a time to name the copper that has to move. No answer needed.
 - A question for you (a request is in comms/rfc/): two of the 3 open-experiment places are held by experiments that only wait for the Referee. I ask that such experiments stop counting toward the 3. If you don't answer, I keep working inside the cap.
-- Champions: router v63 (46 of 56 boards clean in all 3 runs; 99 failed connections in its third run: 48 blocked by other wires, 32 need a layer change, 14 walled in, 5 free); placement joint-search-v5, 19 of 35. Spend today: $36 of $140.
+- Champions: router v63 (46 of 56 boards clean in all 3 runs; 99 failed connections in its third run: 48 blocked by other wires, 32 need a layer change, 14 walled in, 5 free); placement joint-search-v5, 19 of 35. Spend today: $39 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -39,8 +39,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261107-141929-c1, 11-07 14:19)
-- No new directives. E408 stopped (FR kept 6%/2% of the plan; wires opens 21 vs 20). New E413 (walled necks scoped to ExG 9 + pwm 4 pins, bugfix of DSN export; E231 redo without mppt).
-- Builder: P1 pcb-eini8 [E412] s2 first (D015), then P2 [E413] s1 (switch + ExG/pwm/mppt foreground, DRC width check).
-- Referee: pcb-b9osd (v64, job since 11:37), then pcb-x3wrw (v65).
-- Next PLAN: v64/v65 verdicts -> next core step (main bet owes the builder a step: no core build work while both wait); E412 s2 decides box vs copper.
+## Next (PLAN c20261107-143123-c1, 11-07 14:31)
+- No new directives. E412 stopped (box not the bound: 0/9 on whole board; empty board 8/8). New E414 diagnose (D015, budget 1): lift one kept net at a time on E411 boards, all-lifted control first.
+- Builder: P1 pcb-0imoo [E413] s1 (scoped neck switch, ExG/pwm/mppt, DRC width check), then P2 pcb-28iby [E414] s1.
+- Referee: pcb-b9osd (v64), then pcb-x3wrw (v65).
+- Next PLAN: v64/v65 verdicts -> core follow-up. If verdicts still not in, the next builder step after E413 goes to core (no-job diagnose on v63 run-3 rows: wires 48 opens, P8000 13, karabas 12), not a third side step.
