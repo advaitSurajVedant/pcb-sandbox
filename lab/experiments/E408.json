@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E403 planned bundle trunks clear of pin rows (bundles only, P8000 13 -> 13); E397 measured blockers but changed nothing; E322/E216 handed fixed copper. This plans the specific connections that end open, whether in a bundle or not, and hands them movable, on boards that have no trunk plan.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-07T13:31:03",
+   "cycle": "20261107-132630-c1",
+   "by": "builder",
+   "note": "s1: bare-board path search for 20 opens: 19 of 20 found (only P8000 /PC2 none)"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
