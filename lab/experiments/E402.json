@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E139/E385 whole-board lifts failed on Freerouting's misread of our wire ends (125-216 phantom unrouted nets), now fixed by the pad-centre snap (E393/E394); the clip rounds E387-E401 failed on the clip edge, which an in-place lift on the whole board does not have",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-07T12:00:10",
+   "cycle": "20261107-114542-c1",
+   "by": "builder",
+   "note": "identity put-back, 4 boards x3: gate fails"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
