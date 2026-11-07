@@ -17,6 +17,12 @@
    "cycle": "20261107-130254-c1",
    "by": "builder",
    "note": "FR cap 300 s vs 30 s on 3 Nunchuk squares: same counts, FR stops itself at 26-31 s; 10 new opens: free 7, via 2, wires 1, walled 0. Not time, not room: merge seam. runs/builder/e406/s1.md"
+  },
+  {
+   "when": "2026-11-07T13:13:05",
+   "cycle": "20261107-130946-c1",
+   "by": "builder",
+   "note": "Re-merge on saved FR outputs: B (edge cut + join) and C (whole FR copper) cut free opens 7->4 (w0 2->0, w1 2->1, w2 3 unchanged), no new DRC. Threshold 2 not met: merge is a minor cause, FR re-lay the main one. runs/builder/e406/s2.md"
   }
  ],
  "status": "running",
