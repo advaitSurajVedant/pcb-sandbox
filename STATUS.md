@@ -1,10 +1,10 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet: the Referee is scoring v64 now (the fallback router v63 plus bus wire ends put exactly on their pads; 3 runs started 11:37). Next it scores v65 (v64 plus bus wires that leave gaps for crossing wires; its test run cut open connections on the two hardest boards from 51 to 44). No answer needed.
-- New main-bet step: three boards get no bus plan at all today (P8000, PSLab, 120-channel), and their 22 failed wire connections are all blocked by Freerouting's own wires. The builder first counts, on every board, which buses could be laid clear of the pin rows; then tests the plan on 3 to 4 boards. No answer needed.
-- Re-routing one square at a time (your section directive): the builder checks first that Freerouting reads our untouched whole boards correctly, then lifts each square in place on the whole board. That check runs next. No answer needed.
-- Champions: router v63 (46 of 56 boards clean in all 3 runs, fewer opens on Aleste than v57); placement joint-search-v5, 19 of 35. Spend today: $5 of $140.
+- Main bet: the Referee is scoring v64 (the fallback router v63 plus bus wire ends put exactly on their pads; 3 runs started 11:37). Next it scores v65 (v64 plus bus wires that leave gaps for crossing wires; its test run cut open connections on the two hardest boards from 51 to 44). No answer needed.
+- Main-bet step now: three boards get no bus plan at all (P8000, PSLab, 120-channel), and their 22 failed wire connections are all blocked by Freerouting's own wires. The builder counts, on every board, which buses could be laid clear of the pin rows, then picks 3 to 4 test boards. No answer needed.
+- Re-routing one square at a time (your section directive): the check failed. Freerouting, handed our finished boards untouched, still reads far more connections as broken than KiCad does (PSLab 117 vs 10, Aleste 131 vs 36). The file it read went through our whole preparation chain, so next step compares the plain KiCad export with each preparation step added one at a time, to find whether our preparation or our copper causes it. That runs next cycle. No answer needed.
+- Champions: router v63 (46 of 56 boards clean in all 3 runs, fewer opens on Aleste than v57); placement joint-search-v5, 19 of 35. Spend today: $7 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -37,9 +37,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261107-114542-c1, 11-07 11:55)
-- No new directives. v65 registered (pcb-znmym closed). E403 opened (core: pad-clear trunks on boards with no plan; target wires P8000 13, PSLab 7, 120ch 3; budget 4).
-- Builder: pcb-kyx0z P0 (E402 s1 identity start count), then pcb-7t7fn P1 (E403 s1 per-board trunk count, no job).
-- Referee: pcb-b9osd (v64 job e14-v64-r123-20261107-113733 running), then pcb-x3wrw (v65).
-- Note: autopsy reads P8000 designer copper as 0 mm (old file format; board has 9162 mm): its bundle score is unreadable.
-- Next PLAN: E402 s1 gate; E403 s1 table -> pick test boards; v64 verdict when it lands.
+## Next (PLAN c20261107-120123-c1, 11-07 12:10)
+- No new directives. E402 s1 gate failed (FR start 7/117/30/131 vs KiCad 2/10/14/36, deterministic); its file was the full clip_dsn chain, not a plain export.
+- Builder: pcb-7t7fn P0 (E403 s1 per-board trunk count, no job; main bet's turn), then the new E402 s2 bead P1 (raw export vs each clip_dsn transform, start count per stage; E402 ends after it).
+- Referee: pcb-b9osd (v64 job running), then pcb-x3wrw (v65).
+- Next PLAN: E403 s1 table -> test boards and s2 spec; v64 verdict when it lands.
