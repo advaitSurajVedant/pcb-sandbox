@@ -26,7 +26,8 @@
   "E409",
   "E410",
   "E411",
-  "E412"
+  "E412",
+  "E414"
  ],
  "result": "",
  "owner_note": "",
@@ -240,6 +241,12 @@
    "by": "lead",
    "cycle": "20261107-140501-c1",
    "what": "read: Lifting the neighbouring wires made NunchukRF's squares worse (E411: unlaid 17 -> 25, missing connections 14/8/10 vs 2 untouched). Three nets never lay. Next (E412, next builder step): lay those three alone on an emptied board, log why our search stops, read how the designer ran them. If they…"
+  },
+  {
+   "when": "2026-11-07T14:34:19",
+   "by": "lead",
+   "cycle": "20261107-143123-c1",
+   "what": "experiment E414: Which kept net's copper boxes in +BATT, NRF_CSN, NRF_SCK in NunchukRF squares: lift one net at a time"
   }
  ]
 }

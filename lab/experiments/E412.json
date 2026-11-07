@@ -25,11 +25,11 @@
    "note": "s2: box arms on E411 boards; 0/9 laid in E411 box, whole board, uncapped; closed region, border mostly net-less obstacles then VCC/GND"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The search box is not the part that fails: on E411's output boards (NunchukRF squares w0-w2) our search lays 0 of 9 connections of +BATT, NRF_CSN, NRF_SCK in E411's box, on the whole board and with the 400k expansion cap lifted; the reachable region is closed. Its border is mostly fixed net-less cells (2800-4400 per layer), then VCC (1400-1900) and GND (1200-2200); w0 +BATT is trapped in a 4318-c…",
  "created": "2026-11-07T14:07:14",
  "by": "lead",
  "cycle": "20261107-140501-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261107-141052-c1",
    "what": "budget +1: s1 showed the 3 nets lay 8/8 on an empty board, so pads are not the bound; one more step holds the E411 board fixed and widens only the search box, to tell box from kept copper before any change"
+  },
+  {
+   "when": "2026-11-07T14:34:12",
+   "by": "lead",
+   "cycle": "20261107-143123-c1",
+   "what": "stopped: The search box is not the part that fails: on E411's output boards (NunchukRF squares w0-w2) our search lays 0 of 9 connections of +BATT, NRF_CSN, NRF_SCK in E411's box, on the whole board and with the 400k expansion cap lifted; the reachable region is closed. Its border is mostly fixed ne…"
   }
- ]
+ ],
+ "ended": "2026-11-07T14:34:12"
 }
