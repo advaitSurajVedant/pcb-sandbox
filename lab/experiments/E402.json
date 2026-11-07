@@ -17,6 +17,12 @@
    "cycle": "20261107-114542-c1",
    "by": "builder",
    "note": "identity put-back, 4 boards x3: gate fails"
+  },
+  {
+   "when": "2026-11-07T12:29:01",
+   "cycle": "20261107-121317-c1",
+   "by": "builder",
+   "note": "export bisect: raw export already misreads (43 vs 2, 159 vs 10); no transform changes it, snap lowers it"
   }
  ],
  "status": "running",
