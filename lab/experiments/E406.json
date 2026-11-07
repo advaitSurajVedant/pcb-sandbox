@@ -1,0 +1,54 @@
+{
+ "id": "E406",
+ "title": "Why Freerouting leaves lifted square connections unrouted: cause of each left connection, and 30 s vs 300 s",
+ "directive": "D015",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The lifted connections Freerouting leaves are either a free path it stopped before (time) or walled by the fixed copper around the square (room); which one decides whether the section engine needs more time, a wider lift, or our own lay",
+ "change": "Same 3 Nunchuk squares and merge as E405 (scripts/e405_run.py). Arm A: FR cap 300 s instead of 30 s, 1 thread. For both the 30 s rows (existing) and arm A: on each merged board run the autopsy cause for every connection open beyond the original 2 (free, via, wires with the blocking nets inside or outside the square, walled). Also time the FR passes: when FR's unrouted count stopped falling.",
+ "check": "Table per square and arm: left connections by cause, KiCad unrouted, section score, FR seconds to last improvement. Decides: free share >= half and 300 s re-lays them -> time; wires/walled by fixed copper >= half -> lift more (neighbour nets) or our own lay.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E405 showed the failure but not its cause; this splits time from room with the autopsy causes on the merged board, and E401/E402 never reached a re-lay",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-07T13:08:12",
+   "cycle": "20261107-130254-c1",
+   "by": "builder",
+   "note": "FR cap 300 s vs 30 s on 3 Nunchuk squares: same counts, FR stops itself at 26-31 s; 10 new opens: free 7, via 2, wires 1, walled 0. Not time, not room: merge seam. runs/builder/e406/s1.md"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-07T13:04:06",
+ "by": "lead",
+ "cycle": "20261107-130254-c1",
+ "similar": [
+  {
+   "id": "E405",
+   "score": 0.53
+  },
+  {
+   "id": "E402",
+   "score": 0.39
+  },
+  {
+   "id": "E259",
+   "score": 0.32
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on Nunchuk RF: lifting 3 of its 10 mm squares in place leaves 6-7 lifted connections unrouted each (KiCad 6/4/5 vs 2 before), section score falls 0.108->0.101, 0.176->0.109, 0.223->0.113",
+ "history": [
+  {
+   "when": "2026-11-07T13:04:06",
+   "by": "lead",
+   "cycle": "20261107-130254-c1",
+   "what": "created"
+  }
+ ]
+}
