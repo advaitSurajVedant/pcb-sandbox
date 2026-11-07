@@ -7,7 +7,7 @@
  "hypothesis": "The lifted connections Freerouting leaves are either a free path it stopped before (time) or walled by the fixed copper around the square (room); which one decides whether the section engine needs more time, a wider lift, or our own lay",
  "change": "Same 3 Nunchuk squares and merge as E405 (scripts/e405_run.py). Arm A: FR cap 300 s instead of 30 s, 1 thread. For both the 30 s rows (existing) and arm A: on each merged board run the autopsy cause for every connection open beyond the original 2 (free, via, wires with the blocking nets inside or outside the square, walled). Also time the FR passes: when FR's unrouted count stopped falling.",
  "check": "Table per square and arm: left connections by cause, KiCad unrouted, section score, FR seconds to last improvement. Decides: free share >= half and 300 s re-lays them -> time; wires/walled by fixed copper >= half -> lift more (neighbour nets) or our own lay.",
- "budget": 1,
+ "budget": 2,
  "why_budget": "",
  "why_new": "E405 showed the failure but not its cause; this splits time from room with the autopsy causes on the merged board, and E401/E402 never reached a re-lay",
  "bugfix": "",
@@ -17,6 +17,12 @@
    "cycle": "20261107-130254-c1",
    "by": "builder",
    "note": "FR cap 300 s vs 30 s on 3 Nunchuk squares: same counts, FR stops itself at 26-31 s; 10 new opens: free 7, via 2, wires 1, walled 0. Not time, not room: merge seam. runs/builder/e406/s1.md"
+  },
+  {
+   "when": "2026-11-07T13:13:05",
+   "cycle": "20261107-130946-c1",
+   "by": "builder",
+   "note": "Re-merge on saved FR outputs: B (edge cut + join) and C (whole FR copper) cut free opens 7->4 (w0 2->0, w1 2->1, w2 3 unchanged), no new DRC. Threshold 2 not met: merge is a minor cause, FR re-lay the main one. runs/builder/e406/s2.md"
   }
  ],
  "status": "running",
@@ -49,6 +55,12 @@
    "by": "lead",
    "cycle": "20261107-130254-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-07T13:10:26",
+   "by": "lead",
+   "cycle": "20261107-130946-c1",
+   "what": "budget +1: Step 1 split the 10 new opens: not time (FR stops itself at 26-31 s), not room (1 wires, 0 walled); 7 free on long nets crossing the box edge. Step 2 tests the named cause (merge keeps only FR copper with midpoint inside the box) by re-merging the existing FR outputs with a consistent ed…"
   }
  ]
 }
