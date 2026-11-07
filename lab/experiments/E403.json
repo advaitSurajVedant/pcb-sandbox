@@ -37,11 +37,11 @@
    "note": "Read P8000: 13 opens (v63 13), gate <=8 failed; bundle mm 1805->1187; srambo +1 open. Not a version."
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Planning bus trunks clear of the pin rows is the part that failed to help: pad-clear plans went in on 4 boards but P8000 stayed at 13 opens (12 wires, 1 via; gate 8 or fewer), srambo_1 went 0 -> 1 open, and side-by-side bundle length fell on 3 of 4 boards (P8000 1805 -> 1187 mm, Control 996 -> 591, srambo 867 -> 796; tiny-8088 1176 -> 1417). What blocks P8000's long connections is not the trunks'…",
  "created": "2026-11-07T11:48:22",
  "by": "lead",
  "cycle": "20261107-114542-c1",
@@ -73,6 +73,13 @@
    "by": "lead",
    "cycle": "20261107-123650-c1",
    "what": "budget +1: step 3 wrote plans and launcher but the launch was refused (launcher not yet committed); step 4 launches, step 5 reads the run and registers"
+  },
+  {
+   "when": "2026-11-07T13:21:31",
+   "by": "lead",
+   "cycle": "20261107-131859-c1",
+   "what": "stopped: Planning bus trunks clear of the pin rows is the part that failed to help: pad-clear plans went in on 4 boards but P8000 stayed at 13 opens (12 wires, 1 via; gate 8 or fewer), srambo_1 went 0 -> 1 open, and side-by-side bundle length fell on 3 of 4 boards (P8000 1805 -> 1187 mm, Control 99…"
   }
- ]
+ ],
+ "ended": "2026-11-07T13:21:31"
 }
