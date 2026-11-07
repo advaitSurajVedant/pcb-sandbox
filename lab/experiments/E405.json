@@ -1,0 +1,47 @@
+{
+ "id": "E405",
+ "title": "Section re-route in place, measured from Freerouting's own start reading: lift one 10 mm square's nets on the snapped whole-board file, keep only lifted nets'…",
+ "directive": "D015",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "With Freerouting's start count on the untouched snapped board as zero and a merge that keeps only the lifted nets' copper, lifting one square's nets in place lets Freerouting re-route them whole and the merged board stays as complete as before",
+ "change": "Step 1: Nunchuk RF v63 run-2 board, snapped whole-board DSN (router/ snap of E394). Zero = FR start count on the untouched file (median of 3). For each of the 12 worst squares of E401 on Nunchuk (fewer if Nunchuk has fewer): lift the nets crossing the square (their copper inside the square), all other copper fixed, one FR run (30 s cap as the harness), merge: original board with only the lifted nets' wires replaced from the .ses, all other nets from the original. Count wires FR laid on non-lifted nets (dropped by the merge). Step 2 only if step 1 puts back 8 or more: same on PSLab as information",
+ "check": "Per square: KiCad unrouted on the merged board <= the original's (2), 0 new DRC errors, section score and vias of that square before/after, FR end unrouted minus the zero. Works if 8 of 12 squares merge whole and clean; gain if any of those raises the section score",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E402 gated on FR start <= 2, which E404 showed even the designer's finished boards miss (38, 50 vs KiCad 0); this takes FR's untouched read as zero, drops FR's copper on non-lifted nets and lets KiCad judge the merged board",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-07T12:52:34",
+ "by": "lead",
+ "cycle": "20261107-125000-c1",
+ "similar": [
+  {
+   "id": "E402",
+   "score": 0.73
+  },
+  {
+   "id": "E401",
+   "score": 0.42
+  },
+  {
+   "id": "E259",
+   "score": 0.4
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on Nunchuk RF: the owner's section is among its 3 worst; our v63 board reads 2 open to KiCad, 7 to Freerouting snapped (designer's own board 38)",
+ "history": [
+  {
+   "when": "2026-11-07T12:52:34",
+   "by": "lead",
+   "cycle": "20261107-125000-c1",
+   "what": "created"
+  }
+ ]
+}
