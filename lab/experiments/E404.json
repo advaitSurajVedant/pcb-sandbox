@@ -19,11 +19,11 @@
    "note": "s1: designer raw-export control (Nunchuk 38 vs KiCad 0, PSLab 50 vs 0); classes on Nunchuk end lists; PSLab no list"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Freerouting's reading of a plain KiCad export is the part that fails, not only our copper: on the designer's own finished boards it reads 38 (Nunchuk RF) and 50 (PSLab) open at start where KiCad reads 0, 3 runs identical; ours raw 43 and 159, snapped 7 and 117. Nunchuk end list: designer 4 via-end + 9 pad-to-pad; ours-only 4 sub-pad + 3 via-end. So a section test must take Freerouting's start rea…",
  "created": "2026-11-07T12:32:27",
  "by": "lead",
  "cycle": "20261107-123023-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261107-123023-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-07T12:50:52",
+   "by": "lead",
+   "cycle": "20261107-125000-c1",
+   "what": "stopped: Freerouting's reading of a plain KiCad export is the part that fails, not only our copper: on the designer's own finished boards it reads 38 (Nunchuk RF) and 50 (PSLab) open at start where KiCad reads 0, 3 runs identical; ours raw 43 and 159, snapped 7 and 117. Nunchuk end list: designer 4…"
   }
- ]
+ ],
+ "ended": "2026-11-07T12:50:52"
 }
