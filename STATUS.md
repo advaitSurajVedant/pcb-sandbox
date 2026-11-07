@@ -2,7 +2,7 @@
 
 ## Now
 - Main bet: the Referee is scoring v64 (the fallback router v63 plus bus wire ends put exactly on their pads; 3 runs started 11:37, still running). Next it scores v65 (v64 plus bus wires that leave gaps for crossing wires; its test run cut open connections on the two hardest boards from 51 to 44). No answer needed.
-- Main-bet step now: the test run of bus plans laid clear of the pin rows has finished 3 of 4 boards (Control board, tiny-8088, srambo_1); P8000 (13 failed connections) is still running. The builder now checks the three finished boards really used their stored plans and reads their results; P8000 should drop to 8 or fewer, the others stay finished with more wires side by side. No answer needed.
+- Main-bet step now: the test run of bus plans laid clear of the pin rows used its plans on all 3 finished boards, but the result is mixed (builder's own numbers): Control board and tiny-8088 stay fully connected, srambo_1 now misses 1 connection; wires kept side by side rose on tiny-8088 (1176 to 1417 mm) and fell on Control board (996 to 591) and srambo_1. P8000 (13 failed connections before; the test wants 8 or fewer) is still running. No answer needed.
 - Re-routing one square at a time (your section directive): we found Freerouting misreads even the designers' own finished boards (Nunchuk RF 38 broken connections, PSLab 50, where KiCad sees none). So the section test now measures from Freerouting's own starting reading and lets KiCad judge the result. Next step: on Nunchuk RF, lift the wires of 12 bad squares one square at a time, let Freerouting re-route them, keep only those wires, and check the board stays whole and the square scores better. No answer needed.
 - Champions: router v63 (46 of 56 boards clean in all 3 runs); placement joint-search-v5, 19 of 35. Spend today: $15 of $140.
 
@@ -37,8 +37,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261107-125000-c1, 11-07 12:55)
-- No new directives. E404 stopped (designer boards read 38/50 open by FR vs KiCad 0). New diagnose E405 (D015): in-place square lift on Nunchuk, FR start as zero, merge only lifted nets, KiCad judges; budget 2.
-- Builder: pcb-aqhtq (E403 s4, P1: check 3 finished boards used their plans, gate when P8000 done), then pcb-pcodp (E405 s1, P2).
-- Referee: pcb-b9osd (v64 running), then pcb-x3wrw (v65).
-- Next PLAN: v64 verdict; E403 gate; E405 put-back table.
+## Next (PLAN c20261107-125550-c1, 11-07 13:00)
+- No new directives. E403 s4 partial: plans used on 3/3; srambo 1 free open (gate "others clean" already missed on this run); P8000 still in job e403-s3. Bead stays blocked until the job ends.
+- Builder: pcb-pcodp (E405 s1, P2, the only ready task), then pcb-aqhtq when the job is done (lead reopens it).
+- Referee: pcb-b9osd (v64 job e14-v64-r123 running since 11:37), then pcb-x3wrw (v65).
+- Next PLAN: v64 verdict; E403 P8000 row and stop/register call (srambo spread vs v63 3 runs); E405 table.
