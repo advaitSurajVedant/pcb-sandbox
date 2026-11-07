@@ -5,7 +5,7 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "Score and test a board one section at a time instead of whole-board runs only, and use the section scores to improve sections (re-route a bad section on its own, refine it, check it at small scale), with metrics that also see spacing and bundling.",
- "plan": "Lifting the neighbouring wires made NunchukRF's squares worse (E411: unlaid 17 -> 25, missing connections 14/8/10 vs 2 untouched). Three nets never lay. Next (E412, next builder step): lay those three alone on an emptied board, log why our search stops, read how the designer ran them. If they stop at their own pads, square re-routing ends and the next step scores the owner's NunchukRF section against the designer (vias, side-by-side length).",
+ "plan": "E414 named what walls in the three stuck NunchukRF nets: one other net each (ground for the battery net, the Nunchuk ground for one data line), within 2-5 mm; the clock line needs a data net moved. Next (E418, builder step after the power-pin run): lift only that one net near the stuck wire, lay the stuck net, then lay the lifted net back, and check the section with KiCad. If both lay with no new errors, that becomes the local re-route step.",
  "question": "",
  "experiments": [
   "E385",
@@ -27,7 +27,8 @@
   "E410",
   "E411",
   "E412",
-  "E414"
+  "E414",
+  "E418"
  ],
  "result": "",
  "owner_note": "",
@@ -247,6 +248,18 @@
    "by": "lead",
    "cycle": "20261107-143123-c1",
    "what": "experiment E414: Which kept net's copper boxes in +BATT, NRF_CSN, NRF_SCK in NunchukRF squares: lift one net at a time"
+  },
+  {
+   "when": "2026-11-07T15:44:23",
+   "by": "lead",
+   "cycle": "20261107-154332-c1",
+   "what": "experiment E418: Smallest local lift on NunchukRF: lift only the named net near the stuck wire, lay the stuck net, then re-lay the lifted net"
+  },
+  {
+   "when": "2026-11-07T15:44:32",
+   "by": "lead",
+   "cycle": "20261107-154332-c1",
+   "what": "read: E414 named what walls in the three stuck NunchukRF nets: one other net each (ground for the battery net, the Nunchuk ground for one data line), within 2-5 mm; the clock line needs a data net moved. Next (E418, builder step after the power-pin run): lift only that one net near the stuck wire,…"
   }
  ]
 }
