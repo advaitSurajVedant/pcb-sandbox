@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E259 lifted all blocker nets in a 10 mm window around one open after Freerouting and re-laid with the FR-era finisher in one order (lost a net in 16 of 51); here the lift grows only by the nets our own search hits inside a section square, and re-lays them with the via rules and 5 orders, gated on a whole square",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-07T14:01:20",
+   "cycle": "20261107-135813-c1",
+   "by": "builder",
+   "note": "lift neighbour nets hit by unlaid nets, re-lay in 5 orders on NunchukRF w0-w2"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
