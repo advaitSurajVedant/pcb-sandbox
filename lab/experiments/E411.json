@@ -19,11 +19,11 @@
    "note": "lift neighbour nets hit by unlaid nets, re-lay in 5 orders on NunchukRF w0-w2"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Lifting the kept neighbour wires is the part that fails: on 3 lifted NunchukRF squares, re-laying the hit neighbours with the unlaid nets in 5 orders made it worse: unlaid after 11/6/8 vs E410's 8/3/6 (recount, 17 not 13), KiCad opens 14/8/10 vs 2 on the untouched board, neighbours lost 3/3/2, 0 new DRC. Order mattered only on w1 (12 vs 8 laid). +BATT, NRF_CSN and NRF_SCK stay unlaid with neighbo…",
  "created": "2026-11-07T13:59:14",
  "by": "lead",
  "cycle": "20261107-135813-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261107-135813-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-07T14:07:05",
+   "by": "lead",
+   "cycle": "20261107-140501-c1",
+   "what": "stopped: Lifting the kept neighbour wires is the part that fails: on 3 lifted NunchukRF squares, re-laying the hit neighbours with the unlaid nets in 5 orders made it worse: unlaid after 11/6/8 vs E410's 8/3/6 (recount, 17 not 13), KiCad opens 14/8/10 vs 2 on the untouched board, neighbours lost 3/…"
   }
- ]
+ ],
+ "ended": "2026-11-07T14:07:05"
 }

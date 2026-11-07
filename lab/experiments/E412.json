@@ -1,0 +1,47 @@
+{
+ "id": "E412",
+ "title": "Why our search cannot lay +BATT, NRF_CSN, NRF_SCK in NunchukRF squares: lay each alone with every other net lifted, log its stop reason, and read the designer'…",
+ "directive": "D015",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "These 3 nets fail at their own pads (the grid/pad check that rejected designer paths near pin rows before), not because of other copper; if they lay on a board with every other net lifted, a box bound or non-neighbour kept copper blocks them instead.",
+ "change": "Script only: on NunchukRF, lift every net, lay each of the 3 nets alone with our own search (whole-board box, E410 via rules), log per connection: laid or not, stop reason, distance of the stop from the nearest pad, vias used; then read the designer's copper for the same nets: layers, via count, where they cross squares w0-w2.",
+ "check": "Per net: lays alone with all lifted (yes/no) and the stop reason. All 3 fail with stops under 0.25 mm of a pad -> pad/grid check is the part that fails, section re-routing stops, next D015 step measures our vias and side-by-side length vs the designer in the owner's NunchukRF area. Any lays -> name what bounded it in E411 (box or other kept copper).",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-07T14:07:14",
+ "by": "lead",
+ "cycle": "20261107-140501-c1",
+ "similar": [
+  {
+   "id": "E411",
+   "score": 0.39
+  },
+  {
+   "id": "E259",
+   "score": 0.36
+  },
+  {
+   "id": "E237",
+   "score": 0.3
+  }
+ ],
+ "tasks": [],
+ "target": "walled on NunchukRF: 3 nets (+BATT, NRF_CSN, NRF_SCK) stay unlaid in lifted squares w0-w2 even with their kept neighbours lifted (E411: unlaid 11/6/8, KiCad opens 14/8/10 vs 2 untouched)",
+ "history": [
+  {
+   "when": "2026-11-07T14:07:14",
+   "by": "lead",
+   "cycle": "20261107-140501-c1",
+   "what": "created"
+  }
+ ]
+}
