@@ -25,11 +25,11 @@
    "note": "Re-merge on saved FR outputs: B (edge cut + join) and C (whole FR copper) cut free opens 7->4 (w0 2->0, w1 2->1, w2 3 unchanged), no new DRC. Threshold 2 not met: merge is a minor cause, FR re-lay the main one. runs/builder/e406/s2.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Freerouting's re-lay inside the lifted square is the part that fails, not time or room: FR stops itself at 26-31 s (300 s cap same counts), 10 new opens = free 7, via 2, wires 1, walled 0; keeping FR's whole wires for lifted nets (merge C, no new DRC) cuts free 7->4 (w0 2->0, w1 2->1, w2 3->3), so the merge is ~3 of 7 and FR's own re-lay leaves the other 4 with a free path",
  "created": "2026-11-07T13:04:06",
  "by": "lead",
  "cycle": "20261107-130254-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261107-130946-c1",
    "what": "budget +1: Step 1 split the 10 new opens: not time (FR stops itself at 26-31 s), not room (1 wires, 0 walled); 7 free on long nets crossing the box edge. Step 2 tests the named cause (merge keeps only FR copper with midpoint inside the box) by re-merging the existing FR outputs with a consistent ed…"
+  },
+  {
+   "when": "2026-11-07T13:15:17",
+   "by": "lead",
+   "cycle": "20261107-131433-c1",
+   "what": "stopped: Freerouting's re-lay inside the lifted square is the part that fails, not time or room: FR stops itself at 26-31 s (300 s cap same counts), 10 new opens = free 7, via 2, wires 1, walled 0; keeping FR's whole wires for lifted nets (merge C, no new DRC) cuts free 7->4 (w0 2->0, w1 2->1, w2 3…"
   }
- ]
+ ],
+ "ended": "2026-11-07T13:15:17"
 }

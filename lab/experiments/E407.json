@@ -1,0 +1,47 @@
+{
+ "id": "E407",
+ "title": "Section re-route with our own search after Freerouting: lay the opens Freerouting leaves in a lifted square with the maze finisher",
+ "directive": "D015",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The 4 free opens FR leaves in a lifted square are real free paths our own maze search (router/learn/viaspot/maze_finisher.py) can lay with all other copper fixed; then the section engine is FR re-lay + whole-wire merge + own finisher, and a square comes back whole and better scored",
+ "change": "On the saved E406 merge-C boards (runs/builder/e406, no new FR runs): run the maze finisher only on the connections open beyond the untouched board's 2, inside the square plus 2 mm, other copper fixed, two layers with vias allowed. Re-count with KiCad unrouted, DRC and the section score; autopsy cause of what is still open.",
+ "check": "Per square: opens before/after the finisher, new DRC, section score before lift vs after. Decides: free opens closed >= 3 of 4 with 0 new DRC and score >= before on 2 of 3 squares -> section engine = FR + merge C + finisher, next step runs it on the 3 worst squares of a second board; else the free label is wrong or the finisher fails, and the next step is our own lay of the whole square.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E406 showed FR's re-lay leaves free paths; nothing has tried our own search on the leftovers of a lifted square (E251 ran the finisher on whole-board via opens, not a section)",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-07T13:15:25",
+ "by": "lead",
+ "cycle": "20261107-131433-c1",
+ "similar": [
+  {
+   "id": "E406",
+   "score": 0.52
+  },
+  {
+   "id": "E405",
+   "score": 0.48
+  },
+  {
+   "id": "E402",
+   "score": 0.41
+  }
+ ],
+ "tasks": [],
+ "target": "free and via on Nunchuk RF: after re-laying 3 lifted 10 mm squares with Freerouting and keeping its whole wires (merge C), 10 opens remain (free 4, via 2, wires 4) vs 2 on the untouched board; section score rose only on w0 (0.108->0.181)",
+ "history": [
+  {
+   "when": "2026-11-07T13:15:25",
+   "by": "lead",
+   "cycle": "20261107-131433-c1",
+   "what": "created"
+  }
+ ]
+}

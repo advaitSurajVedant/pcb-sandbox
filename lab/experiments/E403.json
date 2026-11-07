@@ -29,6 +29,12 @@
    "cycle": "20261107-123023-c1",
    "by": "builder",
    "note": "step 3: pad-clear plans on P8000, srambo_1, tiny-8088, Control; one run"
+  },
+  {
+   "when": "2026-11-07T13:17:30",
+   "cycle": "20261107-131433-c1",
+   "by": "builder",
+   "note": "Read P8000: 13 opens (v63 13), gate <=8 failed; bundle mm 1805->1187; srambo +1 open. Not a version."
   }
  ],
  "status": "running",
