@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E409 named three causes; this measures whether two of them are the true causes before a router change, cap full (E396, E398 wait on the Referee)",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-07T13:53:11",
+   "cycle": "20261107-134819-c1",
+   "by": "builder",
+   "note": "Section search with hole-to-hole, edge clearance, retry orders (scratch script)"
+  },
+  {
+   "when": "2026-11-07T13:56:51",
+   "cycle": "20261107-134819-c1",
+   "by": "builder",
+   "note": "ran scratch section search with via rules + 4 orders on w0..w2; +2 of 15 laid, w1 not whole"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
