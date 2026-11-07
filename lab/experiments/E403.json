@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E217 found pads block P8000's trunks and E218 added a pad-avoiding rule, but no stored trunk plan reaches any board beyond Aleste and karabas-nano today; E383 was layer changes through via rows, E375 re-planned Aleste only. This one extends the plan to the boards that have none, starting each trunk clear of the pin rows.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-07T12:04:32",
+   "cycle": "20261107-120123-c1",
+   "by": "builder",
+   "note": "count pad-clear layable bus trunks per board"
+  },
+  {
+   "when": "2026-11-07T12:12:03",
+   "cycle": "20261107-120123-c1",
+   "by": "builder",
+   "note": "step 1 done: table in runs/builder/e403/s1.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
