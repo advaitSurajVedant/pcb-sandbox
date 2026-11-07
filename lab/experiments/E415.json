@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E373 measured v61's loss by source; this measures what E398's gap cuts cost in bundle mm on its own test output, before the Referee's verdict, to pick the follow-up (wider gaps or fewer).",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-07T14:56:32",
+   "cycle": "20261107-145203-c1",
+   "by": "builder",
+   "note": "measure bundle side-by-side v65 vs v63"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
