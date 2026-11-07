@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E402 gated on FR start <= 2, which E404 showed even the designer's finished boards miss (38, 50 vs KiCad 0); this takes FR's untouched read as zero, drops FR's copper on non-lifted nets and lets KiCad judge the merged board",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-07T12:57:13",
+   "cycle": "20261107-125550-c1",
+   "by": "builder",
+   "note": "Lift Nunchuk squares in place, merge only lifted nets"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
