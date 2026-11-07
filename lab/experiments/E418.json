@@ -17,6 +17,12 @@
    "cycle": "20261107-154332-c1",
    "by": "builder",
    "note": "diagnose: lift only named net near stuck wire, lay, re-lay"
+  },
+  {
+   "when": "2026-11-07T15:54:37",
+   "cycle": "20261107-155241-c1",
+   "by": "builder",
+   "note": "re-lay lifted net with via hole spacing + KiCad check"
   }
  ],
  "status": "running",
