@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E405 showed the failure but not its cause; this splits time from room with the autopsy causes on the merged board, and E401/E402 never reached a re-lay",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-07T13:08:12",
+   "cycle": "20261107-130254-c1",
+   "by": "builder",
+   "note": "FR cap 300 s vs 30 s on 3 Nunchuk squares: same counts, FR stops itself at 26-31 s; 10 new opens: free 7, via 2, wires 1, walled 0. Not time, not room: merge seam. runs/builder/e406/s1.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
