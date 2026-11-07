@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E415 measured the total loss; this splits it by whether each dropped run blocked a net, to size a blocker-only cut before the Referee's v65 verdict.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-07T15:13:13",
+   "cycle": "20261107-151109-c1",
+   "by": "builder",
+   "note": "split v65 loss by blocker vs non-blocker dropped runs"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
