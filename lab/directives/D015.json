@@ -5,7 +5,7 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "Score and test a board one section at a time instead of whole-board runs only, and use the section scores to improve sections (re-route a bad section on its own, refine it, check it at small scale), with metrics that also see spacing and bundling.",
- "plan": "Freerouting re-lays a lifted square badly: it stops by itself after about 30 s and leaves 4 of 7 lost connections with a free path even when we keep its whole wires (E406). Next (E407, this cycle): lay those leftovers with our own maze search inside the square, other copper fixed, on the saved Nunchuk runs, and check the square comes back whole with a better section score; if so, run the same section engine on a second board's worst squares.",
+ "plan": "Our own search closes the leftover connections Freerouting leaves in a lifted square (3 of 4), but Freerouting's re-lay still loses one connection per square, so no square came back whole (E407). Next (E409, this cycle or next): lift a square and lay all its connections with our own search, no Freerouting inside it; a square counts only if it comes back whole with no new rule errors, and the section score decides between whole ones. If 2 of 3 come back whole, run it on a second board's worst squares.",
  "question": "",
  "experiments": [
   "E385",
@@ -22,7 +22,8 @@
   "E404",
   "E405",
   "E406",
-  "E407"
+  "E407",
+  "E409"
  ],
  "result": "",
  "owner_note": "",
@@ -188,6 +189,18 @@
    "by": "lead",
    "cycle": "20261107-131433-c1",
    "what": "read: Freerouting re-lays a lifted square badly: it stops by itself after about 30 s and leaves 4 of 7 lost connections with a free path even when we keep its whole wires (E406). Next (E407, this cycle): lay those leftovers with our own maze search inside the square, other copper fixed, on the save…"
+  },
+  {
+   "when": "2026-11-07T13:28:58",
+   "by": "lead",
+   "cycle": "20261107-132630-c1",
+   "what": "experiment E409: Section re-route with only our own search: lift every net of a square and lay them all with the maze finisher, long blocked nets first, no Freerouting inside t…"
+  },
+  {
+   "when": "2026-11-07T13:29:16",
+   "by": "lead",
+   "cycle": "20261107-132630-c1",
+   "what": "read: Our own search closes the leftover connections Freerouting leaves in a lifted square (3 of 4), but Freerouting's re-lay still loses one connection per square, so no square came back whole (E407). Next (E409, this cycle or next): lift a square and lay all its connections with our own search, n…"
   }
  ]
 }
