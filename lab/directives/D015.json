@@ -5,7 +5,7 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "Score and test a board one section at a time instead of whole-board runs only, and use the section scores to improve sections (re-route a bad section on its own, refine it, check it at small scale), with metrics that also see spacing and bundling.",
- "plan": "Our own search closes the leftover connections Freerouting leaves in a lifted square (3 of 4), but Freerouting's re-lay still loses one connection per square, so no square came back whole (E407). Next (E409, this cycle or next): lift a square and lay all its connections with our own search, no Freerouting inside it; a square counts only if it comes back whole with no new rule errors, and the section score decides between whole ones. If 2 of 3 come back whole, run it on a second board's worst squares.",
+ "plan": "Laying a lifted square with only our own search left 15 connections unlaid on NunchukRF's 3 squares: 5 only by the order we lay them, 5 because our vias break the hole-spacing or edge rule, 5 because our kept neighbouring wires sit where the designer's path runs (E409). Now (E410, next builder step): add the via rules and retry orders and check that the middle square comes back whole; then rip up the kept neighbours that block the last 5, then run on a second board.",
  "question": "",
  "experiments": [
   "E385",
@@ -23,7 +23,8 @@
   "E405",
   "E406",
   "E407",
-  "E409"
+  "E409",
+  "E410"
  ],
  "result": "",
  "owner_note": "",
@@ -201,6 +202,18 @@
    "by": "lead",
    "cycle": "20261107-132630-c1",
    "what": "read: Our own search closes the leftover connections Freerouting leaves in a lifted square (3 of 4), but Freerouting's re-lay still loses one connection per square, so no square came back whole (E407). Next (E409, this cycle or next): lift a square and lay all its connections with our own search, n…"
+  },
+  {
+   "when": "2026-11-07T13:51:45",
+   "by": "lead",
+   "cycle": "20261107-134819-c1",
+   "what": "experiment E410: Do E409's causes hold: with via rules and retry order in a scratch section search, do NunchukRF square w1 and the order and via-spacing opens of w0, w2 lay cle…"
+  },
+  {
+   "when": "2026-11-07T13:52:00",
+   "by": "lead",
+   "cycle": "20261107-134819-c1",
+   "what": "read: Laying a lifted square with only our own search left 15 connections unlaid on NunchukRF's 3 squares: 5 only by the order we lay them, 5 because our vias break the hole-spacing or edge rule, 5 because our kept neighbouring wires sit where the designer's path runs (E409). Now (E410, next builde…"
   }
  ]
 }

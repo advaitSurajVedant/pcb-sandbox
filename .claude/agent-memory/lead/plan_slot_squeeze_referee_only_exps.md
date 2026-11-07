@@ -11,3 +11,5 @@ lab.py `exp new` refuses a 4th open non-diagnose experiment (MAX_RUNNING, line ~
 **How to apply:** when a gate for a new experiment can pass in the coming step, give the running core experiment's step a clear end ("this is its last step") so its slot frees next PLAN; don't open a second core experiment while one core version is still scoring; never stop a scoring experiment to free a slot. Builder logging `exp step` twice in one step burns budget: say "log once" in the spec. Related: [[plan-learn-pick-already-best-oracle-gate]].
 
 Follow-up 11-04 06:50: with E327/E329 scoring and the learn exp in the 3rd slot, the main bet got a diagnose exp instead (E345, diagnose doesn't count toward the cap), no job, paired in one builder step with the learn exp's short gpu-run launch so core still gets every other step.
+
+11-07 again: lab.py exp new ENFORCES the cap (rc 2 "3 experiments are open already"). With E396/E398 Referee-only (v63 scoring took ~23 h), D015 fix ran as a --lever diagnose scripts-only test (E410). RFC 2026-11-07-referee-only-exps-hold-slots asks scoring-only exps stop counting. Do not stop the diagnose you might extend before checking the cap.

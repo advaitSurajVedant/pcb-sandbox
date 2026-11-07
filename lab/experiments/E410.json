@@ -1,0 +1,60 @@
+{
+ "id": "E410",
+ "title": "Do E409's causes hold: with via rules and retry order in a scratch section search, do NunchukRF square w1 and the order and via-spacing opens of w0, w2 lay cle…",
+ "directive": "D015",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "If E409's split is right, square w1 comes back whole and 8 of the 10 order and via-spacing opens of w0, w1, w2 close once new vias keep hole-to-hole and the board's edge clearance and failed connections are retried after the rest; if not, the split misnames the cause.",
+ "change": "Scratch script only (scripts/, no router change): copy scripts/e409_diag.py's section search, add a hole-to-hole check for new vias against every hole, the board's min_copper_edge_clearance, and up to 3 retry orders for unlaid connections; run on the 3 lifted squares.",
+ "check": "per square: unlaid before/after by E409 type, new DRC errors vs the untouched board; w1 whole yes/no; rip-up opens (5) out of scope and must stay unlaid",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E409 named three causes; this measures whether two of them are the true causes before a router change, cap full (E396, E398 wait on the Referee)",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-07T13:53:11",
+   "cycle": "20261107-134819-c1",
+   "by": "builder",
+   "note": "Section search with hole-to-hole, edge clearance, retry orders (scratch script)"
+  },
+  {
+   "when": "2026-11-07T13:56:51",
+   "cycle": "20261107-134819-c1",
+   "by": "builder",
+   "note": "ran scratch section search with via rules + 4 orders on w0..w2; +2 of 15 laid, w1 not whole"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-07T13:51:45",
+ "by": "lead",
+ "cycle": "20261107-134819-c1",
+ "similar": [
+  {
+   "id": "E409",
+   "score": 0.4
+  },
+  {
+   "id": "E170",
+   "score": 0.32
+  },
+  {
+   "id": "E407",
+   "score": 0.25
+  }
+ ],
+ "tasks": [],
+ "target": "free and via on NunchukRF: of 15 unlaid connections on 3 lifted squares, 5 fail only by order and 5 by via spacing (hole_to_hole, edge); square w1's 4 opens are all of these two kinds; 0 of 3 squares whole now",
+ "history": [
+  {
+   "when": "2026-11-07T13:51:45",
+   "by": "lead",
+   "cycle": "20261107-134819-c1",
+   "what": "created"
+  }
+ ]
+}

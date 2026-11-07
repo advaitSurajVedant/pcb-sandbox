@@ -2,9 +2,10 @@
 
 ## Now
 - Main bet: the Referee is still scoring v64 (the fallback router v63 plus bus wire ends put exactly on their pads; 3 runs started 11:37). Next it scores v65 (v64 plus bus wires that leave gaps for crossing wires; its test run cut open connections on the two hardest boards from 51 to 44). No answer needed.
-- Main bet, new step: on the two boards with no bus plan (P8000 and PSLab), the 20 connections Freerouting leaves open are now planned together and handed to it; the test run (those 2 boards plus 2 clean ones) started 13:38 and is past the 2 clean ones. It passes if failures there fall from 20 to 12 or fewer and no clean board is lost. No answer needed.
-- Re-routing one square at a time (your section directive): laying every lifted connection of a square with our own search alone also did not bring a square back whole (0 of 3 on NunchukRF; it laid 3 of 11, 9 of 13, 3 of 10). Next step finds out why, per connection: the order we lay them, a search area too small, our neighbouring wires sitting on the designer's path, or our via spacing. That picks the fix. No answer needed.
-- Champions: router v63 (46 of 56 boards clean in all 3 runs; 99 failed connections in its third run: 48 blocked by other wires, 32 need a layer change, 14 walled in, 5 free); placement joint-search-v5, 19 of 35. Spend today: $26 of $140.
+- Main bet: on the two boards with no bus plan (P8000 and PSLab), the 20 connections Freerouting leaves open were planned together and handed to it; the test run (those 2 boards plus 2 clean ones) is past the 2 clean ones. It passes if failures there fall from 20 to 12 or fewer and no clean board is lost. No answer needed.
+- Re-routing one square at a time (your section directive): on NunchukRF's 3 lifted squares our own search left 15 connections unlaid, for three reasons in equal parts: 5 only by the order we lay them, 5 because its vias sit too close to other holes or the edge, 5 because our kept neighbouring wires sit where the designer's path runs. Next step adds the hole-spacing and edge rules and retry orders; it passes if the middle square comes back whole. Then: lift the blocking neighbours too. No answer needed.
+- A question for you (a request is in comms/rfc/): two of the 3 open-experiment places are held by experiments that only wait for the Referee (scoring took 23 hours last time), so the section fix had to run as a measuring step in a scratch script. I ask that such experiments stop counting toward the 3. If you don't answer, I keep working inside the cap.
+- Champions: router v63 (46 of 56 boards clean in all 3 runs; 99 failed connections in its third run: 48 blocked by other wires, 32 need a layer change, 14 walled in, 5 free); placement joint-search-v5, 19 of 35. Spend today: $28 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -37,9 +38,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261107-134117-c1, 11-07 13:50)
-- No new directives. E409 s1: own search alone, 0 of 3 squares whole (laid 3/11, 9/13, 3/10; no new DRC). New pcb-rica5 (E409 s2, last step): per unlaid connection, lays alone? / designer path inside box? / blocked by our kept copper? / lays with whole-board box? / via rule.
-- Builder: pcb-rica5 (E409 s2). pcb-c3f5z (E408 s3 gate read) stays blocked on job e408-s2-20261107-133822 (control, hex done); unblock when it finishes.
-- Referee: pcb-b9osd (v64, job since 11:37, still running), then pcb-x3wrw (v65).
-- No slot for a follow-up to E409 until v64's verdict closes E396.
-- Next PLAN: v64 verdict; E408 gate; E409 s2 split line -> E409 lesson and its follow-up.
+## Next (PLAN c20261107-134819-c1, 11-07 13:55)
+- No new directives. E409 stopped (lesson: 5 order / 5 via spacing / 5 kept copper of 15). E410 (diagnose, D015, budget 1) opened: lab.py refused a finish exp at the cap (E396, E398, E408). RFC 2026-11-07-referee-only-exps-hold-slots.
+- Builder: pcb-4qha5 (E410 s1, scripts only, inline). pcb-c3f5z (E408 s3 gate) blocked on job e408-s2-20261107-133822 (control, hex done); note added: count DRC on the 9 new planned vias.
+- Referee: pcb-b9osd (v64, job since 11:37), then pcb-x3wrw (v65).
+- Next PLAN: E410 result -> rip-up exp when a slot frees; E408 gate; v64 verdict.
