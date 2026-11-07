@@ -25,11 +25,11 @@
    "note": "s1 done: free 3 of 4 closed, 0 DRC, score >= pre-lift on 1 of 3; runs/builder/e407/s1.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The finisher works but Freerouting's re-lay of the square is the part that fails: on 3 lifted Nunchuk squares our maze finisher closed 3 of the 4 free opens Freerouting left (about 1 s each, 0 new DRC), yet no square came back whole (3 opens each vs the untouched board's 2: +BATT via, MISO wires and 5-via hole_to_hole, CHUK_P1_C no path in box) and section score fell on w1 .176->.127 and w2 .223-…",
  "created": "2026-11-07T13:15:25",
  "by": "lead",
  "cycle": "20261107-131433-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261107-131433-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-07T13:28:48",
+   "by": "lead",
+   "cycle": "20261107-132630-c1",
+   "what": "stopped: The finisher works but Freerouting's re-lay of the square is the part that fails: on 3 lifted Nunchuk squares our maze finisher closed 3 of the 4 free opens Freerouting left (about 1 s each, 0 new DRC), yet no square came back whole (3 opens each vs the untouched board's 2: +BATT via, MISO…"
   }
- ]
+ ],
+ "ended": "2026-11-07T13:28:48"
 }

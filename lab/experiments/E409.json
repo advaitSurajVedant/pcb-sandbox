@@ -1,0 +1,47 @@
+{
+ "id": "E409",
+ "title": "Section re-route with only our own search: lift every net of a square and lay them all with the maze finisher, long blocked nets first, no Freerouting inside t…",
+ "directive": "D015",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Freerouting's re-lay is what loses the square (E406, E407); our own search laying all the lifted nets of a square in a planned order, wires-cause nets first, other copper fixed, brings the square back whole, so a section engine can work without Freerouting",
+ "change": "On the saved lifted Nunchuk squares (runs/builder/e406/Nunchuk/w0..w2_t300/lifted.kicad_pcb, no new FR run, no DSN): lay every lifted connection with the maze finisher of scripts/e407_finish.py inside the square plus 2 mm, two layers with vias, board min width 0.2032, hole_to_hole kept; order: the connections open as wires in E407 first, then longest first; one retry with the reverse order if a square is not whole.",
+ "check": "Per square, lexicographic as the goal contract: whole first (opens counted by KiCad no more than the untouched board's 2, same nets), then 0 new DRC, then section score vs pre-lift (score only breaks ties). Decides: whole with 0 new DRC on at least 2 of 3 squares -> section engine = lift plus own lay, next step runs it on the 3 worst squares of a second board and keeps a square only if whole and score not lower; else stop and name which nets the search cannot lay and why (box, vias, order).",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E407 kept Freerouting's re-lay and laid only its leftovers; this lifts every net in the square and lays all of them with our own search in a planned order, Freerouting never touches the square, and the gate is square whole first, score only as tie-break",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-07T13:28:58",
+ "by": "lead",
+ "cycle": "20261107-132630-c1",
+ "similar": [
+  {
+   "id": "E407",
+   "score": 0.72
+  },
+  {
+   "id": "E405",
+   "score": 0.56
+  },
+  {
+   "id": "E406",
+   "score": 0.53
+  }
+ ],
+ "tasks": [],
+ "target": "free and wires on Nunchuk RF: after Freerouting re-lay, merge and our finisher (E407) each of 3 lifted squares has 3 opens vs the untouched board's 2 (MOSI, BOOT0 wires already open); lost: +BATT via, MISO wires (5-via path broke hole_to_hole), CHUK_P1_C free with no path in the box",
+ "history": [
+  {
+   "when": "2026-11-07T13:28:58",
+   "by": "lead",
+   "cycle": "20261107-132630-c1",
+   "what": "created"
+  }
+ ]
+}
