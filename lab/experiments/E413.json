@@ -1,0 +1,47 @@
+{
+ "id": "E413",
+ "title": "Neck only the walled power pins the autopsy names, at the board's own legal width",
+ "directive": "D014",
+ "line": "",
+ "lever": "fr-wrapper",
+ "hypothesis": "E231 cleared walled opens 15->0 by narrowing Power-class nets, but narrowed whole nets on every board whose pitch looked tight, so mppt-2420-hc (no walled opens) got 84 track_width errors. Narrowing only the nets of the autopsy's walled pins, on the boards that have them, and only to a width the board's own DRC accepts, keeps the gain without the errors.",
+ "change": "Behind an off-by-default switch on v63: read a committed per-board list of walled pins (from the v63 run 3 autopsy: ExG 9, pwm 4); for those nets only, give the DSN the narrowest width the board's own DRC passes (the designer's 0.254 ExG / 0.25 pwm, checked by kicad-cli DRC on the board's rules), do not widen them back on import. Every other net and board keeps its DSN byte-identical.",
+ "check": "One run on dev-v2-rs2: walled opens 13 -> at most 3, ExG clean (0 opens, 0 DRC), zero new track_width errors on any board, no board that v63 keeps clean lost; DSN unchanged on every board outside the list.",
+ "budget": 3,
+ "why_budget": "step 1 switch + 3-board foreground check, step 2 launcher + version, step 3 launch/read",
+ "why_new": "E231 changed the whole net class on any board with a tight pitch (hit mppt); this scopes to the autopsy's named walled pins on two boards and checks the width against each board's own DRC before use, and v63 now leaves ExG with only walled opens.",
+ "bugfix": "Our DSN export gives Power-class nets their class width (0.508 ExG, 0.4 pwm) up to 0.25-wide pads at 0.5 pitch, which no wire can leave; the designer's board passes DRC with 0.254/0.25 necks at all 13 such pins (E230 table, runs/builder/e230/table.txt), so the export makes 13 legal connections impossible.",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-07T14:23:06",
+ "by": "lead",
+ "cycle": "20261107-141929-c1",
+ "similar": [
+  {
+   "id": "E231",
+   "score": 0.65
+  },
+  {
+   "id": "E230",
+   "score": 0.38
+  },
+  {
+   "id": "E001",
+   "score": 0.35
+  }
+ ],
+ "tasks": [],
+ "target": "walled on OpenHardwareExG, pwm-2420-lus: v63 run 3 has 13 of 99 opens walled (ExG 9 of 9, pwm 4 of 5); ExG would be clean if they clear",
+ "history": [
+  {
+   "when": "2026-11-07T14:23:06",
+   "by": "lead",
+   "cycle": "20261107-141929-c1",
+   "what": "created"
+  }
+ ]
+}
