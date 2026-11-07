@@ -11,8 +11,15 @@
  "why_budget": "step 1 switch + 3-board foreground check, step 2 launcher + version, step 3 launch/read",
  "why_new": "E231 changed the whole net class on any board with a tight pitch (hit mppt); this scopes to the autopsy's named walled pins on two boards and checks the width against each board's own DRC before use, and v63 now leaves ExG with only walled opens.",
  "bugfix": "Our DSN export gives Power-class nets their class width (0.508 ExG, 0.4 pwm) up to 0.25-wide pads at 0.5 pitch, which no wire can leave; the designer's board passes DRC with 0.254/0.25 necks at all 13 such pins (E230 table, runs/builder/e230/table.txt), so the export makes 13 legal connections impossible.",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-07T14:35:27",
+   "cycle": "20261107-143123-c1",
+   "by": "builder",
+   "note": "add scoped neck switch (env, per-board pin list) and check on ExG, pwm, mppt"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

@@ -21,7 +21,24 @@ _TOK = re.compile(r'"[^"]*"|[^\s()"]+')
 
 
 def enabled() -> bool:
-    return os.environ.get("PCB_NECK_WALLED") == "1"
+    return os.environ.get("PCB_NECK_WALLED") in ("1", "scoped")
+
+
+def scoped_nets(inp) -> set | None:
+    """E413 (PCB_NECK_WALLED=scoped): the committed net list (data/neck_walled_pins.json) for the board at path inp;
+    empty set when the board is not listed (nothing changes); None when the switch is not 'scoped' (E231 behaviour)."""
+    if os.environ.get("PCB_NECK_WALLED") != "scoped":
+        return None
+    import json
+    from pathlib import Path
+    lst = json.loads((Path(__file__).resolve().parents[2] / "data/neck_walled_pins.json").read_text())
+    t = sexpr.parse_file(inp)
+    nn = len(sexpr.children(t, "net"))
+    nf = len([x for x in t if isinstance(x, list) and sexpr.head(x) in ("footprint", "module")])
+    for key, v in lst.items():
+        if not key.startswith("_") and (v["n_nets"], v["n_footprints"]) == (nn, nf):
+            return set(v["nets"])
+    return set()
 
 
 def _half(p) -> tuple[float, float]:
@@ -95,7 +112,7 @@ def _classes(text: str):
     return out
 
 
-def apply(text: str, tree, min_track_mm: float = 0.0) -> tuple[str, dict]:
+def apply(text: str, tree, min_track_mm: float = 0.0, only: set | None = None) -> tuple[str, dict]:
     """-> (DSN text with the walled nets moved to narrow copies of their class, info)."""
     info = {"nets": {}, "narrow_mm": None}
     if "(resolution um" not in text:
@@ -119,6 +136,8 @@ def apply(text: str, tree, min_track_mm: float = 0.0) -> tuple[str, dict]:
     wn = walled_nets(tree, {k.replace("{", "").replace("}", ""): v for k, v in class_w.items()},
                      {k.replace("{", "").replace("}", ""): v for k, v in class_clr.items()})
     hit = {flat[n] for n in wn if n in flat}
+    if only is not None:   # E413: only the committed nets
+        hit = {n for n in hit if n in only}
     if not hit:
         return text, info
     for n in hit:
