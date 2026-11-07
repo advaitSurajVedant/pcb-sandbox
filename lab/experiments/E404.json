@@ -1,0 +1,47 @@
+{
+ "id": "E404",
+ "title": "Does Freerouting misread a designer's finished board too? Raw-export control and start-list classes on Nunchuk RF and PSLab",
+ "directive": "D015",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Either our written copper has ends Freerouting won't join (wire-to-via, sub-pads, pad-to-pad gaps), or Freerouting reads any KiCad export as more open than KiCad (zone-fill connections). A designer-board control separates the two.",
+ "change": "No router change. Raw-export the designer's Nunchuk RF and PSLab boards, read Freerouting's start count; on our two boards (raw and snapped) sort every connection in Freerouting's START unrouted list by class.",
+ "check": "Designer start count near KiCad's (within 3) means our copper is the cause; above 10 means Freerouting's read of KiCad exports is the cause and the section harness must take Freerouting's read of the untouched board as its zero. Class table must sum to the start-list count per board.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E395/E399/E400 measured clipped windows; this is whole-board raw export with a designer control, never run.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-07T12:32:27",
+ "by": "lead",
+ "cycle": "20261107-123023-c1",
+ "similar": [
+  {
+   "id": "E392",
+   "score": 0.33
+  },
+  {
+   "id": "E393",
+   "score": 0.31
+  },
+  {
+   "id": "E399",
+   "score": 0.25
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on Nunchuk RF, PSLab: our v63 routed boards read open at Freerouting start 43 and 159 (raw KiCad export) vs KiCad 2 and 10; after pad snap 7 and 117",
+ "history": [
+  {
+   "when": "2026-11-07T12:32:27",
+   "by": "lead",
+   "cycle": "20261107-123023-c1",
+   "what": "created"
+  }
+ ]
+}

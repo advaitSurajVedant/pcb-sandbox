@@ -25,11 +25,11 @@
    "note": "export bisect: raw export already misreads (43 vs 2, 159 vs 10); no transform changes it, snap lowers it"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The in-place lift never ran: the export it needs is the part that fails. Our routed boards read open to Freerouting already at the raw KiCad export (Nunchuk 43 vs KiCad 2, PSLab 159 vs 10); none of the 9 clip_dsn transforms moves the count; the pad snap lowers it to 7 and 117. Karabas and Aleste not run; no designer-board control yet, and the 5 listed misreads came from the end-of-run list, not t…",
  "created": "2026-11-07T11:32:06",
  "by": "lead",
  "cycle": "20261107-112838-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261107-112838-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-07T12:32:27",
+   "by": "lead",
+   "cycle": "20261107-123023-c1",
+   "what": "stopped: The in-place lift never ran: the export it needs is the part that fails. Our routed boards read open to Freerouting already at the raw KiCad export (Nunchuk 43 vs KiCad 2, PSLab 159 vs 10); none of the 9 clip_dsn transforms moves the count; the pad snap lowers it to 7 and 117. Karabas and…"
   }
- ]
+ ],
+ "ended": "2026-11-07T12:32:27"
 }

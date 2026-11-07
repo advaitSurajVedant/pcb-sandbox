@@ -2,9 +2,9 @@
 
 ## Now
 - Main bet: the Referee is scoring v64 (the fallback router v63 plus bus wire ends put exactly on their pads; 3 runs started 11:37). Next it scores v65 (v64 plus bus wires that leave gaps for crossing wires; its test run cut open connections on the two hardest boards from 51 to 44). No answer needed.
-- Main-bet step now: the count showed two of the three boards with no bus plan (PSLab, 120-channel) have no buses to plan at all, so the test moves to P8000 (13 failed connections) plus three boards that do have many buses and are already finished (srambo_1, tiny-8088, Control board). The next builder step lays those buses clear of the pin rows and runs them once: P8000 should drop to 8 or fewer failed connections, the other three should stay finished and keep more wires side by side. No answer needed.
-- Re-routing one square at a time (your section directive): the check failed. Freerouting, handed our finished boards untouched, still reads far more connections as broken than KiCad does (PSLab 117 vs 10, Aleste 131 vs 36). The builder's next step compares the plain KiCad export with each of our preparation steps added one at a time, to find whether our preparation or our copper causes it; it goes before the bus step. No answer needed.
-- Champions: router v63 (46 of 56 boards clean in all 3 runs, fewer opens on Aleste than v57); placement joint-search-v5, 19 of 35. Spend today: $9 of $140.
+- Main-bet step now (the builder's next step): lay buses clear of the pin rows on P8000 (13 failed connections) and three finished boards with many buses (srambo_1, tiny-8088, Control board), run once. P8000 should drop to 8 or fewer; the other three should stay finished and keep more wires side by side. No answer needed.
+- Re-routing one square at a time (your section directive): our preparation steps are not the problem. Freerouting reads our finished boards as more broken than KiCad does already in KiCad's own plain export (Nunchuk 43 vs 2, PSLab 159 vs 10). The step after the bus step hands Freerouting a designer's finished board the same way: if it misreads those too, the fault is in how Freerouting reads any KiCad export and the section test must measure against Freerouting's own reading; if not, our copper has ends it won't join and we fix those. No answer needed.
+- Champions: router v63 (46 of 56 boards clean in all 3 runs, fewer opens on Aleste than v57); placement joint-search-v5, 19 of 35. Spend today: $11 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -37,8 +37,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261107-121317-c1, 11-07 12:20)
-- No new directives. E403 s1: 405 of 794 bus wires layable pad-clear; PSLab/120-channel have no buses (9 of the 22 target opens out of reach); test boards P8000, srambo_1, tiny-8088, Control_20Board.
-- Builder: pcb-ca6ew P1 (E402 s2 bisect, last step) first, then the new E403 s3 bead P1 (store pad-clear plans in data/trunks, one run on 4 boards; gate P8000 wires opens 13 to 8 or fewer, others clean with more side-by-side mm). E403 has 2 steps left: s3 run, s4 register.
+## Next (PLAN c20261107-123023-c1, 11-07 12:35)
+- No new directives. E402 stopped (lift never ran: raw export already misreads, transforms 0 effect, snap 43->7, 159->117). D015 now carried by E404 (diagnose, budget 1: designer-board control + start-list classes).
+- Builder: pcb-aqhtq P1 (E403 s3, pad-clear plans in data/trunks, one run on 4 boards; gate P8000 wires opens 13 to 8 or fewer) first, then the E404 bead P2.
 - Referee: pcb-b9osd (v64 running), then pcb-x3wrw (v65).
-- Next PLAN: E402 s2 -> stop E402 with lesson; E403 s3 result; v64 verdict.
+- Next PLAN: E403 s3 result -> s4 register; E404 control -> pick fix or new zero for section harness; v64 verdict.
