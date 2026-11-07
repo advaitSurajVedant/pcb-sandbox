@@ -29,10 +29,18 @@
    "cycle": "20261106-050452-c1",
    "by": "builder",
    "note": "launch trunk-cut job e398s2b"
+  },
+  {
+   "when": "2026-11-07T11:43:53",
+   "cycle": "20261107-113825-c1",
+   "by": "builder",
+   "note": "register v65 = v64 + trunk cut"
   }
  ],
- "status": "running",
- "versions": [],
+ "status": "scoring",
+ "versions": [
+  "fr-keepout-v65"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -67,6 +75,18 @@
    "by": "lead",
    "cycle": "20261106-050809-c1",
    "what": "budget +1: the job launched in step 3 (v64 + trunk cut on Aleste and karabas-nano) needs one step to read: autopsy both boards and judge the gate (trunk-blocked opens 19 to 10 or fewer, total opens 51 or fewer, side-by-side mm within 10% of v64)"
+  },
+  {
+   "when": "2026-11-07T11:44:16",
+   "by": "builder",
+   "cycle": "20261107-113825-c1",
+   "what": "version fr-keepout-v65 registered"
+  },
+  {
+   "when": "2026-11-07T11:44:27",
+   "by": "builder",
+   "cycle": "20261107-113825-c1",
+   "what": "version fr-keepout-v65 registered"
   }
  ]
 }

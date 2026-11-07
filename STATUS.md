@@ -1,11 +1,10 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- An internet outage on 11-06 (about 05:30 to 07:12) cost two cycles and paused the run; the background jobs ran through it. No answer needed.
-- Main bet: the router that falls back when Freerouting loses a board (v63) finished its 3 scoring runs; the Referee reads them this cycle, then scores v64 (v63 + bus wire ends put exactly on their pads). No answer needed.
-- Bus wires that leave room for crossing wires (cut the planned bus runs that many other connections must cross): one test run on the two hardest boards left Aleste with 27 open connections (v64's run: 32) and karabas-nano 17 (19), keeping as much side-by-side bus length. The builder now checks whether the connections blocked by our own planned bus wires fell from 21 to 10 or fewer; if so this becomes version v65. No answer needed.
-- Re-routing one square at a time (your section directive): cutting a square out as a small board failed a seventh time: 0 of 12 squares came back whole and every square scored worse after the re-route. We stop cutting squares out. Next: re-route the square in place on the whole board, everything else fixed, which the earlier wire-end fix should now allow; first check that Freerouting reads our untouched whole boards correctly. No answer needed.
-- Champions: router v57, 46 of 56 boards clean in all 3 runs; placement joint-search-v5, 19 of 35. Spend today: $0 of $140.
+- Main bet: the Referee rated the fallback router (v63) a gain: the same 46 of 56 boards clean in all 3 runs as v57, and fewer open connections on the hardest board (Aleste median 34 against 43). It now scores v64 (v63 plus bus wire ends put exactly on their pads). No answer needed.
+- Bus wires that leave room for crossing wires: the test run cut open connections on the two hardest boards from 51 to 44 (Aleste 32 to 27). Its own check (connections blocked by our bus wires) could not show it, because it counted a wire as ours by net name even after Freerouting re-laid that net. So the builder registers it as version v65 and the Referee judges it on finished boards after v64. No answer needed.
+- Re-routing one square at a time (your section directive): after cutting squares out failed, the builder first checks that Freerouting reads our untouched whole boards correctly, then lifts each square in place on the whole board. No answer needed.
+- Champions: router v63 (46 of 56 boards clean in all 3 runs, fewer opens on Aleste than v57); placement joint-search-v5, 19 of 35. Spend today: $3 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -38,9 +37,9 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261107-112838-c1, 11-07 11:30)
-- No new directives. E401 stopped (s3: 0/12 whole, 2-10 left open per square, section score down on all 12). New E402 (diagnose, D015, budget 2): in-place lift on the whole-board DSN with the pad snap; step 1 identity start count, median of 3, gate <= 2.
-- E398 s2 rows in: Aleste 27 / karabas 17 opens vs v64 run 32 / 19; kept mm 19815 vs 20166, 1058 vs 786.
-- Builder: pcb-6jbke P0 (E398 read, step 4 of 4: trunk-blocked count, gate, register v65 if met), then pcb-kyx0z (E402 s1).
-- Referee: pcb-n1jhh (v63 verdict, job done exit 0), then pcb-b9osd (v64).
-- Next PLAN: v63 verdict; E398 gate -> v65 referee bead, or stop E398; E402 s1 gate -> s2 lifted squares.
+## Next (PLAN c20261107-113825-c1, 11-07 11:40)
+- No new directives. E380 GAIN (v63). E398: 3 of 4 steps; last = register v65 (v64 + 30% trunk cut); tally proxy unmeasurable (net-name match, trunk-only 0); ends on the Referee's verdict.
+- Builder: pcb-znmym P0 (register v65, dry run, s5.md), then pcb-kyx0z P1 (E402 s1 identity start count).
+- Referee: pcb-b9osd (v64; check PCB_E394 in log; v64 vs v63 per board, karabas 19 vs 12/14/12), then pcb-x3wrw (v65, blocked on znmym).
+- Informational: cut run Aleste 7 free opens at 9267 of 9912 s, no no-progress line (time lever, 7 without gain: no exp yet).
+- Next PLAN: E402 s1 gate -> s2; v64 verdict; new core exp from v64/v65 autopsy (Aleste via 16, karabas wires 15).
