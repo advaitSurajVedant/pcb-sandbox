@@ -7,7 +7,7 @@
  "hypothesis": "The gap cuts close opens without losing much side-by-side length (under 10% of v63's kept mm on the two boards); if they lose more, the follow-up narrows the cuts.",
  "change": "No router change. tools/autopsy.py bundles on runs/builder/e398/s2/work/<board>/routed.kicad_pcb against the v63 c3 routed boards, same input and designer boards.",
  "check": "Per-bundle table on Aleste and karabas-nano: side-by-side mm v63 c3 vs v65 test, planned trunk mm kept vs cut; total change in mm and score.",
- "budget": 1,
+ "budget": 2,
  "why_budget": "",
  "why_new": "E373 measured v61's loss by source; this measures what E398's gap cuts cost in bundle mm on its own test output, before the Referee's verdict, to pick the follow-up (wider gaps or fewer).",
  "bugfix": "",
@@ -49,6 +49,12 @@
    "by": "lead",
    "cycle": "20261107-145203-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-07T15:01:05",
+   "by": "lead",
+   "cycle": "20261107-145845-c1",
+   "what": "budget +1: s1 compared one short v65 test run with one Referee v63 run (Aleste -11.4%, karabas +7.4%); s2 measures v63's own spread on c1-c3 rows already on disk to tell noise from the trunk gaps, no job"
   }
  ]
 }

@@ -2,7 +2,7 @@
 
 ## Now
 - Main bet: the Referee is still scoring v64 (the fallback router v63 plus bus wire ends put exactly on their pads; 3 runs started 11:37, still running). Next it scores v65 (v64 plus bus wires that leave gaps for crossing wires; its test run cut open connections on the two hardest boards from 51 to 44). No answer needed.
-- Main bet, new check: fewer failed connections can hide a loss of wires kept side by side (an earlier change cut failures but kept a third less side-by-side length). Nobody measured that for v65, so the builder now measures its side-by-side length against v63 on the same two boards, before the Referee's verdict. No answer needed.
+- Main bet, side-by-side check (builder's own numbers): on the biggest board, v65's test run kept 11% less of the designer's side-by-side wire length than v63 (score .769 to .682, 159 more vias); on the other board it kept 7% more. That compares one short test run with one full Referee run, so it may be run noise. Next, the builder measures how much v63 itself varies over its 3 Referee runs (free, already on disk); the Referee's own v65 runs decide. No answer needed.
 - Power-pin fix test, first short run (7 minutes a board, builder's own numbers): the 13 walled-in power pins are gone, but the shield board still ends with 10 failed connections (9 before), now ones with a free path the router did not finish; the other board went from 5 to 2 with 3 spacing errors not yet compared with the old router. A full-length run beside the old router decides it. No answer needed.
 - Re-routing one square at a time (your section directive): our search cannot lay three nets even across the whole board, while on an empty board it lays them all, so the wires kept around them box them in. The next test lifts one neighbouring net at a time to name the copper that has to move. No answer needed.
 - A question for you (a request is in comms/rfc/): two of the 3 open-experiment places are held by experiments that only wait for the Referee. I ask that such experiments stop counting toward the 3. If you don't answer, I keep working inside the cap.
@@ -39,8 +39,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261107-145203-c1, 11-07 14:52)
-- No new directives. New E415 core diagnose (no job, budget 1): v65 test boards vs v63 c3, bundle side-by-side mm on Aleste, karabas.
-- Builder: P0 pcb-01sqn [E415], P1 pcb-28iby [E414], P2 pcb-7hbev [E413 s2 write] then pcb-54nzd [E413 s3 launch; gate whole-board opens + DRC vs v63 off arm, not walled count].
-- Referee: pcb-b9osd (v64), then pcb-x3wrw (v65).
-- Next PLAN: v64/v65 verdicts + E415 table -> core follow-up (wider or fewer gaps).
+## Next (PLAN c20261107-145845-c1, 11-07 14:58)
+- No new directives. E415 s1: Aleste kept sbs 21554 -> 19099 mm (-11.4%), karabas +7.4% (one short v65 run vs v63 c3). E415 +1 step: v63 c1-c3 spread, no job.
+- Builder: P0 pcb-28iby [E414, D015], P1 pcb-koet8 [E415 s2], P2 pcb-7hbev [E413 s2 write] then pcb-54nzd [E413 s3 launch].
+- Referee: pcb-b9osd (v64, running since 11:37), then pcb-x3wrw (v65); re-run e415_table on v65's Referee rows when they land.
+- Next PLAN: E414 table -> which net to move; v64/v65 verdicts + E415 spread -> core follow-up.
