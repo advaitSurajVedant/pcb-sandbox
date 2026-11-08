@@ -7,7 +7,7 @@
  "hypothesis": "The wrapper's fixed 0.264 mm floor is stricter than 120-channel's own rule, so via-class pins cannot leave the pad; E433 lowered it to 0.23 mm in one job: opens 18 to 12, via 13 to 6, wires 3 to 0, 0 mask bridges (free 2 to 6). Taking the floor from each board's own rule fixes a wrapper defect on every board it touches.",
  "change": "Step 1 (no job): find the floor site (router/fr_keepout/__main__.py), list every dev board whose own rule is below 0.264 mm and the floor each would get; write the change and a dry-run launcher. Step 2: same-job screen vs plain v63 on the affected boards at load <=20. Parent v63.",
  "check": "Same job vs plain v63, affected boards: total opens below plain, via-class opens on 120-channel at or below 6, router-quit opens not above plain+2, 0 solder_mask_bridge, no new DRC type, 0 shorts, no clean board lost.",
- "budget": 3,
+ "budget": 4,
  "why_budget": "",
  "why_new": "E433 was a one-seed arm with a hand-set 0.23 mm on one board; this sets the floor from each board's own rule, on every board it touches, as a version. Not the evaluator-side pad-gap request waiting on the owner.",
  "bugfix": "the wrapper imposes a pad-gap floor stricter than the board's own design rule",
@@ -55,6 +55,12 @@
    "by": "lead",
    "cycle": "20261108-134941-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-08T14:05:43",
+   "by": "lead",
+   "cycle": "20261108-140340-c1",
+   "what": "budget +1: Step 1 was logged twice (start and done); the launch and the read of the same-job screen cannot share a step (gpu-run refuses a launcher edited the same step; the job runs about 40-70 min), so the screen needs 2 more steps."
   }
  ]
 }
