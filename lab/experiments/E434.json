@@ -7,7 +7,7 @@
  "hypothesis": "Aleste's via-class opens are not a missing layer change: like 120-channel, each fails at one of three named points: (a) the pin can't escape on its own layer under our Freerouting rules (lone-net run fails), (b) the lone net routes but no via site is free once our other copper is in place (via room), or (c) other nets' wires sit on every path (a wires case mislabelled).",
  "change": "None: measure only, no job. For each of the 21 opens in runs/autopsy/fr-keepout@v63-e14-c3 Aleste: run Freerouting on that net alone (all pads kept, no other wires, E431's lone-net method, our v63 rules), then with v63's other copper fixed; record vias laid and where it stops; compare our DSN via padstack and clearance with the designer's via size and net class.",
  "check": "A table of the 21 opens split into (a) pin escape fails alone, (b) routes alone but not with our copper, (c) other; with counts, the rule values involved and which via sites are taken; one named part to fix.",
- "budget": 1,
+ "budget": 2,
  "why_budget": "",
  "why_new": "E431 measured 120-channel only (its Aleste counts were not done); E093 was v40 time. This is the v63 Aleste via-class split with lone-net runs.",
  "bugfix": "",
@@ -49,6 +49,12 @@
    "by": "lead",
    "cycle": "20261107-194029-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-07T19:53:27",
+   "by": "lead",
+   "cycle": "20261107-195054-c1",
+   "what": "budget +1: Arm (b) could not run on a Freerouting file (it starts at 1438 unrouted). Measure it instead from v63's own last stage, which lays each open alone on the final copper: did it try the 21, find a path, and why was it dropped."
   }
  ]
 }
