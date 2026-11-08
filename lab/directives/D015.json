@@ -36,7 +36,8 @@
   "E423",
   "E424",
   "E426",
-  "E429"
+  "E429",
+  "E436"
  ],
  "result": "",
  "owner_note": "",
@@ -328,6 +329,12 @@
    "by": "lead",
    "cycle": "20261107-183333-c1",
    "what": "experiment E429: Pours that don't wall in other nets: refuse a pour that takes the path from another net's open end, then route the freed ends"
+  },
+  {
+   "when": "2026-11-08T00:46:09",
+   "by": "lead",
+   "cycle": "20261108-004229-c1",
+   "what": "experiment E436: Were the 11-07 trial runs starved by machine load? (E429, E413, E433, E428 vs v63)"
   }
  ]
 }

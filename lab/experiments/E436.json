@@ -1,0 +1,54 @@
+{
+ "id": "E436",
+ "title": "Were the 11-07 trial runs starved by machine load? (E429, E413, E433, E428 vs v63)",
+ "directive": "D015",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The trial arms lost to v63 because the box was saturated, not because of the arms: Freerouting got less CPU per wall-second, so routers hit the clock with paths still open (free class).",
+ "change": "No new routing. Read Freerouting progress at matched wall clock from the trial logs and stage snapshots (PCB_STAGES=1) against v63's referee runs on the same boards; check what else ran during v63's 11-05 job and during the trials (runs/jobs timestamps).",
+ "check": "Per board: opens, free, vias, secs/budget, FR nets routed at the end of the FR stage, trial vs v63. Call 'load' if the FR stage is already behind v63 on boards the arm doesn't touch (120-channel under E429-like arms, or the same stage before the arm acts); 'arm' if FR matched v63 and a later stage lost them.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-08T00:49:16",
+   "cycle": "20261108-004229-c1",
+   "by": "builder",
+   "note": "Compared FR stage 1 and final opens of the 11-07 trials against v63; load vs arm mixed, relaunch plan with same-job control written (runs/builder/e436/s1.md)"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-08T00:46:09",
+ "by": "lead",
+ "cycle": "20261108-004229-c1",
+ "similar": [
+  {
+   "id": "E045",
+   "score": 0.28
+  },
+  {
+   "id": "E323",
+   "score": 0.26
+  },
+  {
+   "id": "E146",
+   "score": 0.23
+  }
+ ],
+ "tasks": [],
+ "target": "free on 120-channel, Aleste, P8000: the combined job's runs have free (router stopped before a path) 48-59 / 11 / 14 vs v63 c3 2 / 2 / 0; 120-channel vias 120-125 vs 236; every run used its whole budget; load 31 of 32 cores with the v64 scoring job alongside",
+ "history": [
+  {
+   "when": "2026-11-08T00:46:09",
+   "by": "lead",
+   "cycle": "20261108-004229-c1",
+   "what": "created"
+  }
+ ]
+}
