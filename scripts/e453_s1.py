@@ -90,6 +90,7 @@ summ = dict(tag=tag, e453=f453, tried=len(chk), nobend=sum(1 for x in rows if x.
             decisions=len(dec), decisions_all_ok=ok_dec, rect_pad_hits=sum(x["rect_hits"] for x in chk),
             shape_pad_hits=sum(x["shape_hits"] for x in chk), e448=st.get("e448"), why=st.get("e448_why"))
 os.makedirs('runs/builder/e453', exist_ok=True)
+summ['e453_why'] = dict(L.E453_WHY)
 json.dump(dict(summary=summ, rows=rows), open(f'runs/builder/e453/{tag}.json', 'w'))
 summ['dbg'] = dict(calls=cur.get('calls'), armed=cur.get('armed_calls'), ex=cur.get('ex'))
 print(json.dumps(summ)[:300], json.dumps(summ['dbg'])[:600])

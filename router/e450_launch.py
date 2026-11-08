@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from router import e436_control_launch as C, e428_launch as L8
 
-BOARDS = {"karabas": L8.SHORT["karabas"]}  # E450: karabas-nano only (120-channel would need a second call)
+BOARDS = dict(L8.SHORT)  # --boards picks keys (comma list); default karabas
 FLOOR = 0.05
 
 
@@ -112,8 +112,10 @@ if __name__ == "__main__":
     ap.add_argument("--frac", type=float, default=1.0)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--tag", default="c1")
+    ap.add_argument("--boards", default="karabas")
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args()
+    BOARDS = {k: BOARDS[k] for k in a.boards.split(",")}
     rec = json.load(open(ROOT / "eval/budget_records/dev-v2-rs2-e14.json"))["boards"]
     jobs = [(k, arm, round(a.frac * rec["pcbench__" + BOARDS[k]]["route_s"]), a.tag, a.seed) for k in BOARDS for arm in ("plain", "bf")]
     if a.dry:
