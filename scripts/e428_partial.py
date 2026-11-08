@@ -4,7 +4,7 @@ import json, subprocess, hashlib, re, os, collections, tempfile
 from pathlib import Path
 W = Path('runs/builder/e428/s2/work')
 OUT = Path('runs/builder/e428/s2')
-B = {'120-channel': 'kitspace_120-channel-test-board', 'P8000': 'P8000_WDC_Emulator_P8000_WDC_Emulator', 'PSLab': 'kitspace_PSLab'}
+B = {'120-channel': 'kitspace_120-channel-test-board', 'P8000': 'P8000_WDC_Emulator_P8000_WDC_Emulator', 'PSLab': 'kitspace_PSLab', 'Aleste': 'Aleste-520EX_aleste', 'karabas': 'karabas-nano_karabas-nano-revB'}
 res = {}
 for lab, n in B.items():
     d = W / (n + '-on')
