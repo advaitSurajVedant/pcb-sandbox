@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "Not E230/E265 again: these are the specific lift-relay misses, 2 are signal nets not power, and each net gets a decision on the next repair.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-07T17:34:07",
+   "cycle": "20261107-172908-c1",
+   "by": "builder",
+   "note": "Table what walls each of 6 misses at the pin"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
