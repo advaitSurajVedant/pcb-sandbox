@@ -35,7 +35,8 @@
   "E422",
   "E423",
   "E424",
-  "E426"
+  "E426",
+  "E429"
  ],
  "result": "",
  "owner_note": "",
@@ -321,6 +322,12 @@
    "by": "lead",
    "cycle": "20261107-175115-c1",
    "what": "experiment E426: Our whole-layer pours on unclean boards: designer's zone or our pick, and how many open ends they seal"
+  },
+  {
+   "when": "2026-11-07T18:36:39",
+   "by": "lead",
+   "cycle": "20261107-183333-c1",
+   "what": "experiment E429: Pours that don't wall in other nets: refuse a pour that takes the path from another net's open end, then route the freed ends"
   }
  ]
 }

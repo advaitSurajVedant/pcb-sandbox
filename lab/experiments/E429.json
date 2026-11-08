@@ -1,0 +1,47 @@
+{
+ "id": "E429",
+ "title": "Pours that don't wall in other nets: refuse a pour that takes the path from another net's open end, then route the freed ends",
+ "directive": "D015",
+ "line": "",
+ "lever": "finish",
+ "hypothesis": "Our last stage (pour.py power_pour) keeps any whole-layer pour that closes one open of its own net, without checking other nets: 8 of 9 pours on v63 run 3's unclean boards are not the designer's and 4 of them seal other nets' open ends. Refusing those pours and giving the freed ends a routing pass closes connections the pour walled in.",
+ "change": "pour.accept also refuses a pour after which any other-net open end loses its grid path (the test in scripts/e426_remove.py); and the freed ends get a routing pass after the pour decision (move the pour before the finisher, or run the own finisher on what is left), off by default behind one env flag",
+ "check": "Whole board, v63 + the change, 3 runs on P8000, Aleste, ponchoeduciaaiot, Balthazar vs v63's 3 stored runs: P8000 opens at or below v63's best run minus 4, no other board above its v63 best, 0 new shorts or DRC errors",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E426 only measured (a diagnose, no router change); this changes pour.py's accept rule and routes the freed ends, judged on whole-board runs",
+ "bugfix": "pour.py accept() keeps a pour that walls in other nets' open ends: E426 removing one pour alone gives 16 other-net open ends a path (P8000 13 from /PC5 B.Cu and Net-(D1-Pad7) F.Cu, Aleste 2, poncho 1); 7 of the 9 pours are signal nets the designer never poured",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-07T18:36:39",
+ "by": "lead",
+ "cycle": "20261107-183333-c1",
+ "similar": [
+  {
+   "id": "E426",
+   "score": 0.67
+  },
+  {
+   "id": "E222",
+   "score": 0.45
+  },
+  {
+   "id": "E422",
+   "score": 0.41
+  }
+ ],
+ "tasks": [],
+ "target": "walled and wires on P8000, Aleste, ponchoeduciaaiot: v63 run 3 has 16 open ends sealed by our own non-designer pours (P8000 13, Aleste 2, poncho 1); pour.py checks only its own net",
+ "history": [
+  {
+   "when": "2026-11-07T18:36:39",
+   "by": "lead",
+   "cycle": "20261107-183333-c1",
+   "what": "created"
+  }
+ ]
+}
