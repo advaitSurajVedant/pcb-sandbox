@@ -1,0 +1,47 @@
+{
+ "id": "E422",
+ "title": "Why six blocked connections have no path even with other wires removed",
+ "directive": "D015",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "These opens are walled by the pin itself (we lay at class width where the designer necked, or join only through a pour), not by other nets' wires, so the right repair is a neck or a pour join, not moving wires.",
+ "change": "No router change: a scripts/ table per net of the autopsy's cause and named wires, the designer's width, via-out and pour use at each pin, the grid cell type that walls it, and a KiCad DRC check of a path at the designer's width.",
+ "check": "6-row table and one outcome per net: (a) class-width neck wall -> repair pass = lift-relay + neck (join E413's scoped necks); (b) designer joins only through a pour -> autopsy label wrong, RFC for a pour cause; (c) edge/keep-out/hole cell not on the designer's board -> finisher grid bug. Decided when every net has one outcome backed by KiCad DRC, not the grid alone.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "Not E230/E265 again: these are the specific lift-relay misses, 2 are signal nets not power, and each net gets a decision on the next repair.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-07T17:31:36",
+ "by": "lead",
+ "cycle": "20261107-172908-c1",
+ "similar": [
+  {
+   "id": "E230",
+   "score": 0.47
+  },
+  {
+   "id": "E343",
+   "score": 0.33
+  },
+  {
+   "id": "E169",
+   "score": 0.32
+  }
+ ],
+ "tasks": [],
+ "target": "wires on PSLab, ponchoeduciaaiot, NunchukRF: 6 of 10 v63 run 3 wires-opens not closed by lift-relay or shove (E420, E421); 4 (poncho GND, PSLab MICout, SDA, SCL) have no finisher-grid path even with all other copper passable",
+ "history": [
+  {
+   "when": "2026-11-07T17:31:36",
+   "by": "lead",
+   "cycle": "20261107-172908-c1",
+   "what": "created"
+  }
+ ]
+}

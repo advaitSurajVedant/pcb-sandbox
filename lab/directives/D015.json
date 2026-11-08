@@ -5,7 +5,7 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "Score and test a board one section at a time instead of whole-board runs only, and use the section scores to improve sections (re-route a bad section on its own, refine it, check it at small scale), with metrics that also see spacing and bundling.",
- "plan": "Lifting a blocking power net and laying it back fixed 4 of 10 of the champion's blocked connections (pass line 5): the lifted net keeps losing its own connections. Next (E421, builder step this cycle): instead of lifting, slide the blocking wire pieces sideways with their ends kept joined, on the 6 connections lifting missed, checked on the whole board with KiCad. 2 or more closed with no new errors makes it a repair pass for the champion.",
+ "plan": "Lifting a blocking net closed 4 of 10 of the champion's blocked connections; sliding wires aside closed 0 of the other 6, because 4 of them have no path even with every other wire removed. Next (E422, builder step this cycle): find what walls each of the 6 in at the pin (too wide a wire where the designer narrowed it, a join only through a copper pour, or a fault in our routing grid), checked against the designer's board and KiCad. The answer picks the repair pass: lift plus narrowing, a pour join, or a grid fix.",
  "question": "",
  "experiments": [
   "E385",
@@ -31,7 +31,8 @@
   "E418",
   "E419",
   "E420",
-  "E421"
+  "E421",
+  "E422"
  ],
  "result": "",
  "owner_note": "",
@@ -287,6 +288,18 @@
    "by": "lead",
    "cycle": "20261107-171532-c1",
    "what": "read: Lifting a blocking power net and laying it back fixed 4 of 10 of the champion's blocked connections (pass line 5): the lifted net keeps losing its own connections. Next (E421, builder step this cycle): instead of lifting, slide the blocking wire pieces sideways with their ends kept joined, on…"
+  },
+  {
+   "when": "2026-11-07T17:31:36",
+   "by": "lead",
+   "cycle": "20261107-172908-c1",
+   "what": "experiment E422: Why six blocked connections have no path even with other wires removed"
+  },
+  {
+   "when": "2026-11-07T17:31:41",
+   "by": "lead",
+   "cycle": "20261107-172908-c1",
+   "what": "read: Lifting a blocking net closed 4 of 10 of the champion's blocked connections; sliding wires aside closed 0 of the other 6, because 4 of them have no path even with every other wire removed. Next (E422, builder step this cycle): find what walls each of the 6 in at the pin (too wide a wire where…"
   }
  ]
 }

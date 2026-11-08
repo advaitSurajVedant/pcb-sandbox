@@ -19,11 +19,11 @@
    "note": "s1: shove oracle on 6 misses"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The shove step is the part that fails, and mostly because there is nothing to shove: 0 of 6 closed (pass line 2). Only NRF_MOSI had a blocked path (5 shoves of 0.06-0.36 mm, but also crosses 4 tracks and 5 vias, 3 segments lacked room). AN4 is blocked by one via. GND (poncho), MICout, SDA, SCL (PSLab) have no path even with every other net's copper passable: the finisher grid walls them in with n…",
  "created": "2026-11-07T17:18:36",
  "by": "lead",
  "cycle": "20261107-171532-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261107-171532-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-07T17:29:49",
+   "by": "lead",
+   "cycle": "20261107-172908-c1",
+   "what": "stopped: The shove step is the part that fails, and mostly because there is nothing to shove: 0 of 6 closed (pass line 2). Only NRF_MOSI had a blocked path (5 shoves of 0.06-0.36 mm, but also crosses 4 tracks and 5 vias, 3 segments lacked room). AN4 is blocked by one via. GND (poncho), MICout, SDA,…"
   }
- ]
+ ],
+ "ended": "2026-11-07T17:29:49"
 }
