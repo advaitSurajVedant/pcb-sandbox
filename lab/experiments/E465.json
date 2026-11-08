@@ -29,6 +29,12 @@
    "cycle": "20261108-143844-c1",
    "by": "builder",
    "note": "crosser table, third arm, pass-1 snapshot check"
+  },
+  {
+   "when": "2026-11-08T14:47:19",
+   "cycle": "20261108-144416-c1",
+   "by": "builder",
+   "note": "step 4: launch 3-arm karabas-nano ribbon job"
   }
  ],
  "status": "running",
