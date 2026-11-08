@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E440 found where (gap, not layer); E398 cuts trunks for crossing nets without measuring how many trunks block each. This splits per open whether one trunk or the ribbon is the unit, before any core version.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-08T04:35:50",
+   "cycle": "20261108-043204-c1",
+   "by": "builder",
+   "note": "split E440 opens by blocker count and gap taken/empty"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
