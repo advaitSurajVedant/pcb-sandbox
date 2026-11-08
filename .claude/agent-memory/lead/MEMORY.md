@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Both slots held for hours → no-job step writes one launcher for 2 exps' arms (E429 r1-r3 + E413, 32 cores); extend budgets at PLAN](plan_slot_queue_combine_launchers.md) — 11-07
 - [Keep v65 scoring: own run cut opens beats E415 length cost; slots busy → P0 no-job core diagnose (E430); v67 lacked referee bead](plan_dont_drop_scoring_on_lower_rank_cost.md) — 11-07
 - [Version registered before its builder gate: referee bead dep on gate launch; both slots busy → no-job write at P0 (E429/E413)](plan_referee_task_waits_on_builder_gate.md) — 11-07
 - [Guard freeing sealed ends needs routing after it: rg route() order + version env first (E426→E429); scoring exps off the cap (RFC ok)](plan_pour_last_stage_needs_reroute.md) — 11-07
