@@ -123,7 +123,8 @@
   "E416",
   "E417",
   "E425",
-  "E437"
+  "E437",
+  "E438"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -1075,6 +1076,12 @@
    "by": "lead",
    "cycle": "20261108-005034-c1",
    "what": "experiment E437: Why the trunk planner plans no trunk for 6484 mm of designer bundles (reason per bundle, 10 boards)"
+  },
+  {
+   "when": "2026-11-08T04:07:56",
+   "by": "lead",
+   "cycle": "20261108-040349-c1",
+   "what": "experiment E438: Why v63 lays planned Aleste trunks short: planned vs laid mm per trunk and the lay check that cut each"
   }
  ]
 }

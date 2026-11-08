@@ -19,11 +19,11 @@
    "note": "tally planner reason per no-trunk bundle"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The stored trunk plan is the part that fails, not a live planner rule: v63 has no live planner, it loads stored v62 plans that exist only for Aleste and karabas-nano (8 of 10 boards get none). E430's 6484 mm was wrong (read the v61 plan folder, missed karabas by name): of 9841 mm designer side-by-side length lost, 3302 mm is no trunk (3162 Aleste nets missing from its v62 plan: dropped_stub 49, k…",
  "created": "2026-11-08T00:54:54",
  "by": "lead",
  "cycle": "20261108-005034-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261108-005034-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-08T04:07:43",
+   "by": "lead",
+   "cycle": "20261108-040349-c1",
+   "what": "stopped: The stored trunk plan is the part that fails, not a live planner rule: v63 has no live planner, it loads stored v62 plans that exist only for Aleste and karabas-nano (8 of 10 boards get none). E430's 6484 mm was wrong (read the v61 plan folder, missed karabas by name): of 9841 mm designer…"
   }
- ]
+ ],
+ "ended": "2026-11-08T04:07:43"
 }
