@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [120-ch "via" opens = mask floor 0.264 blocks pin escape (E431); floor only on 120-ch → pair board+setting before target; follow-up diagnose E432](plan_via_label_was_mask_floor.md) — 11-07
 - [FR lays 0 vias on via-class 2-pin nets, fallback does (E428 s4, v63 too) → off-cap diagnose E431 rules vs room](plan_fr_zero_vias_on_via_class.md) — 11-07
 - [Cause-only gate missed via-class rise (E428 120-ch 7->14); stage 1 routed 7/73 → gate also on total opens + per-stage nets](plan_cause_gate_misses_other_class_rise.md) — 11-07
 - [Null arm field in rows ≠ skipped arm: check work dir for stage files (E428 block_first null, stage1.ses there) → partial read P0](plan_null_row_field_check_work_files.md) — 11-07

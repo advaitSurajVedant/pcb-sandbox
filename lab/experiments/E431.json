@@ -19,11 +19,11 @@
    "note": "count FR vs fallback vias; check rules; lone-net FR run"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The wrapper's mask-clearance floor is the part that fails, on 120-channel only: it lifts the Freerouting clearance to 0.264 mm (pad-to-mask 0.254 + 0.01) against a net class of 0.1778. A lone net (C3, all pads kept, no other wires) cannot leave pin C3-1 at 0.264 (0 wires, 18 passes) and routes at 0.23, 0.20 and 0.15 with 0 vias. So the autopsy's 'needs a via' label there is a pin escape blocked b…",
  "created": "2026-11-07T19:15:46",
  "by": "lead",
  "cycle": "20261107-191357-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261107-191357-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-07T19:24:42",
+   "by": "lead",
+   "cycle": "20261107-192145-c1",
+   "what": "stopped: The wrapper's mask-clearance floor is the part that fails, on 120-channel only: it lifts the Freerouting clearance to 0.264 mm (pad-to-mask 0.254 + 0.01) against a net class of 0.1778. A lone net (C3, all pads kept, no other wires) cannot leave pin C3-1 at 0.264 (0 wires, 18 passes) and ro…"
   }
- ]
+ ],
+ "ended": "2026-11-07T19:24:42"
 }

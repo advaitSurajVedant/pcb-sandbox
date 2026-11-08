@@ -1,0 +1,47 @@
+{
+ "id": "E432",
+ "title": "Does a lower Freerouting gap on 120-channel route the floor-blocked nets without solder-mask errors",
+ "directive": "D016",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "On 120-channel the wrapper's mask floor (0.264 mm vs net class 0.1778) is stricter than KiCad's solder-mask check: v63's fallback copper at the lower gap shows 0 solder_mask_bridge errors, and Freerouting at a lower floor routes the stage-1 leftovers with no new mask-bridge errors.",
+ "change": "None to the router: measure only. Count solder_mask_bridge and all DRC on v63's 120-channel runs; run 120-channel once locally (no job, under 10 min) with the floor at 0.23 and at net class, read opens by cause and DRC by type.",
+ "check": "A table per gap (0.264 v63, 0.23, 0.1778): 120-channel opens, vias, solder_mask_bridge count, other DRC; says whether a scoped retry at a lower gap is worth a fix experiment.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E038 removed the flag on all boards and mask-bridge errors came back; E176 was the planner's margin; E431 found the floor blocks escapes on one net. This measures the DRC cost of a lower gap on the one floor board.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-07T19:25:05",
+ "by": "lead",
+ "cycle": "20261107-192145-c1",
+ "similar": [
+  {
+   "id": "E176",
+   "score": 0.51
+  },
+  {
+   "id": "E007",
+   "score": 0.42
+  },
+  {
+   "id": "E423",
+   "score": 0.26
+  }
+ ],
+ "tasks": [],
+ "target": "via on 120-channel: 25 opens (via 16) in the autopsy run; E431: lone net C3 cannot leave C3-1 at our 0.264 floor, routes at 0.23 with 0 vias; only 120-channel of the 10 unclean boards has a floor",
+ "history": [
+  {
+   "when": "2026-11-07T19:25:05",
+   "by": "lead",
+   "cycle": "20261107-192145-c1",
+   "what": "created"
+  }
+ ]
+}

@@ -11,7 +11,8 @@
   "E427",
   "E428",
   "E430",
-  "E431"
+  "E431",
+  "E432"
  ],
  "result": "",
  "owner_note": "",
@@ -57,6 +58,12 @@
    "by": "lead",
    "cycle": "20261107-191357-c1",
    "what": "experiment E431: Why Freerouting lays no vias on the nets that need a layer change"
+  },
+  {
+   "when": "2026-11-07T19:25:05",
+   "by": "lead",
+   "cycle": "20261107-192145-c1",
+   "what": "experiment E432: Does a lower Freerouting gap on 120-channel route the floor-blocked nets without solder-mask errors"
   }
  ]
 }
