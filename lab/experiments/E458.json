@@ -17,6 +17,12 @@
    "cycle": "20261108-125757-c1",
    "by": "builder",
    "note": "count crossers per planned bus lane, karabas + Aleste"
+  },
+  {
+   "when": "2026-11-08T13:16:36",
+   "cycle": "20261108-131231-c1",
+   "by": "builder",
+   "note": "check protect vs fix on toy DSN; designer crossings of 3 losing buses"
   }
  ],
  "status": "running",
