@@ -23,6 +23,12 @@
    "cycle": "20261107-185549-c1",
    "by": "builder",
    "note": "write combined launcher"
+  },
+  {
+   "when": "2026-11-07T21:37:45",
+   "cycle": "20261107-213540-c1",
+   "by": "builder",
+   "note": "launch combined e429/e413 job"
   }
  ],
  "status": "scoring",

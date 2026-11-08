@@ -35,6 +35,12 @@
    "cycle": "20261107-190824-c1",
    "by": "builder",
    "note": "diagnose stage 1 and via-class opens"
+  },
+  {
+   "when": "2026-11-07T21:40:37",
+   "cycle": "20261107-213540-c1",
+   "by": "builder",
+   "note": "full read of 5 boards: gate fail"
   }
  ],
  "status": "running",
