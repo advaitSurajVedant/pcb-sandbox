@@ -184,3 +184,4 @@ Checked 2026-10-07:
 - No scikit-learn/lightgbm in pyproject (checked 2026-10-26, E145): learn specs say logistic + small MLP in torch on CPU, or trees hand-written in numpy; a tree library needs an RFC. date -u vs local: local = UTC-7, bd defer times are Z.
 
 - lab.py exp budget E<n> --add N --why "..." (not --why-budget, that is for exp new); no "exp task" op to link a bead (11-07).
+- `find` is bfs here: `-newermt "-10 minutes"` fails (needs ISO time); hung checks in specs use `find <dir> -mmin -15 -type f | wc -l` (11-08).
