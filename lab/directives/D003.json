@@ -65,7 +65,8 @@
   "E196",
   "E203",
   "E444",
-  "E445"
+  "E445",
+  "E446"
  ],
  "result": "",
  "owner_note": "",
@@ -555,6 +556,12 @@
    "by": "lead",
    "cycle": "20261108-050600-c1",
    "what": "experiment E445: Which rule picks the designer's pad gap for each bus ribbon on Aleste and karabas-nano"
+  },
+  {
+   "when": "2026-11-08T05:17:24",
+   "by": "lead",
+   "cycle": "20261108-051428-c1",
+   "what": "experiment E446: Where do our bus trunks run where the designer's pass a part's pad gaps, and do designer ribbons share one gap?"
   }
  ]
 }

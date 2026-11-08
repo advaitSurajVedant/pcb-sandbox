@@ -25,11 +25,11 @@
    "note": "result: R2 52% Aleste / 35% karabas vs 29/22 chance; check fails"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "No pin-only rule picks the designer's pad gap well, and the gap pick is not our main miss: R2 (gap nearest the trunk's own pin line) hits 52% Aleste (chance 29%), 35% karabas-nano (chance 22%); R1 fewest crossings and R3 widest gap at chance; R2 moves fix all blockers of only 2 of E441's 74 trunk-moved opens. Our plan passes the designer's part at only 143 of 280 Aleste decisions (there it picks…",
  "created": "2026-11-08T05:07:55",
  "by": "lead",
  "cycle": "20261108-050600-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261108-050600-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-08T05:17:08",
+   "by": "lead",
+   "cycle": "20261108-051428-c1",
+   "what": "stopped: No pin-only rule picks the designer's pad gap well, and the gap pick is not our main miss: R2 (gap nearest the trunk's own pin line) hits 52% Aleste (chance 29%), 35% karabas-nano (chance 22%); R1 fewest crossings and R3 widest gap at chance; R2 moves fix all blockers of only 2 of E441's 7…"
   }
- ]
+ ],
+ "ended": "2026-11-08T05:17:08"
 }
