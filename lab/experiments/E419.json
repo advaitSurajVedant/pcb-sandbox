@@ -11,8 +11,15 @@
  "why_budget": "step 1 both arms on 3 squares, foreground; step 2 one fix or KiCad check of a passing arm",
  "why_new": "E418 cleared the lifted net's space and laid the stuck net first, then the lifted net found no way back; this keeps the old copper as a cost for the stuck net (arm A) or names and lifts the put-back's own blocker (arm B).",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-07T16:01:34",
+   "cycle": "20261107-155743-c1",
+   "by": "builder",
+   "note": "lay stuck+lifted nets together: soft-cost arm and lift-blocker arm"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
