@@ -1,0 +1,54 @@
+{
+ "id": "E456",
+ "title": "Why the plan maker lays no trunk for karabas-nano's J5->U6 bus (and only 15-53% of four others)",
+ "directive": "D002",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Each of the 5 karabas bundles is either never grouped (detection), grouped but chain_trunk returns no_path/short_blocked/pops, or laid then dropped; for J5->U6 a named chain_trunk check rejects even the designer's own ribbon shape.",
+ "change": "No job. Builder reads runs/builder/e375/full/karabas/lay.json (groups, laid, dbg) and router/fr_keepout/chain_trunk.py; per bundle: grouped? which group, chain_trunk return and reason string; for J5->U6, feed the designer's ribbon (from autopsy bundles) as the candidate and log which check rejects it with numbers.",
+ "check": "runs/builder/e456/read.md has a 5-row table (bundle, grouped y/n, group id, chain_trunk return, laid mm) and for J5->U6 the named check + numbers. Stop rule: not grouped -> next version fixes bundle detection; a check rejects the designer shape -> next version fixes that rule; grouped and laid then dropped -> re-check E438.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E375 drop_split classified only Aleste bundles (parts D25, X1...); E438/E455 say karabas buses are never laid but not why. This names the step and the rule for karabas, before a core version.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-08T12:49:36",
+   "cycle": "20261108-124623-c1",
+   "by": "builder",
+   "note": "read karabas bundles: grouped? chain_trunk return, J5->U6 rejecting test"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-08T12:48:19",
+ "by": "lead",
+ "cycle": "20261108-124623-c1",
+ "similar": [
+  {
+   "id": "E455",
+   "score": 0.44
+  },
+  {
+   "id": "E320",
+   "score": 0.4
+  },
+  {
+   "id": "E321",
+   "score": 0.34
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano: planned 0 of 131.9 mm on J5->U6, 15-53% on J6->U2, U1->U2, J5->RN5, RN5->U6 (E455); chain_trunk never laid 928 mm there (E438)",
+ "history": [
+  {
+   "when": "2026-11-08T12:48:19",
+   "by": "lead",
+   "cycle": "20261108-124623-c1",
+   "what": "created"
+  }
+ ]
+}
