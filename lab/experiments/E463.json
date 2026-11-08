@@ -1,0 +1,47 @@
+{
+ "id": "E463",
+ "title": "Karabas-nano bus ribbons that hop layer as a group: keep planned buses through Freerouting pass 1 by stepping the whole ribbon through a via row where a crosse…",
+ "directive": "D002",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Freerouting pass 1 erases karabas-nano's planned bus lanes (E457: J5->U6 108.6 mm at pass-1 input, 0 after) and a one-layer protected lane blocks its crossers (E458). A ribbon that changes layer as a group through a row of vias exactly where the crosser map says a crosser needs its layer, then is kept through pass 1, keeps the planned side-by-side length without blocking crossers, as the designer does (copper on both layers, 5-10 vias).",
+ "change": "Step 1 (no job): trace the top 5 planned karabas sets (J5-RN5, J6-U2, RN5-U6, J5-U6, U1-U2; 745 of 1140 mm) in E462's count-once unit at trunk cache, pass-1 input, after pass 1 and final; list crossers meeting each lane on its layer; say whether the router reads data/trunks-v62 at runtime. Step 2: group hop: per planned ribbon, a via row where crossers need its layer, ribbon kept (protect) in pass 1. Step 3: same-job screen vs plain v63 on karabas-nano. Parent v63.",
+ "check": "Stop at step 1 if under half of the 745 mm is present at pass-1 input (pass 1 is not the eraser). Else after step 3, same job, load <=20: karabas-nano count-once side-by-side mm kept on the planned sets up by >=300 mm vs plain, opens not above plain, 0 shorts, no new DRC type.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E312/E458 kept a fixed one-layer lane (blocks crossers); E444 lifted foreign wires at crossings and measured opens, not kept bus mm. This keeps the ribbon but lets the whole group change layer through a via row at each crossing, and judges by kept bus mm.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-08T13:53:10",
+ "by": "lead",
+ "cycle": "20261108-134941-c1",
+ "similar": [
+  {
+   "id": "E458",
+   "score": 0.45
+  },
+  {
+   "id": "E455",
+   "score": 0.43
+  },
+  {
+   "id": "E457",
+   "score": 0.43
+  }
+ ],
+ "tasks": [],
+ "target": "via and wires on karabas-nano: count-once bus gap 1176 mm on v64, 1140 of it on planned buses (20 sets); Freerouting pass 1 erases the planned lanes (E457), a protected one-layer lane blocks 5/10, 6/10, 47/84 crossers (E458); v64 has 10 opens (via 1, wires 9), 426 vias vs designer 555",
+ "history": [
+  {
+   "when": "2026-11-08T13:53:10",
+   "by": "lead",
+   "cycle": "20261108-134941-c1",
+   "what": "created"
+  }
+ ]
+}

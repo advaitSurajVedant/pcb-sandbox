@@ -74,7 +74,8 @@
   "E459",
   "E460",
   "E461",
-  "E462"
+  "E462",
+  "E463"
  ],
  "result": "",
  "owner_note": "",
@@ -678,6 +679,12 @@
    "by": "lead",
    "cycle": "20261108-134304-c1",
    "what": "experiment E462: Which boards really lose bus length: count each wire once on all boards and split each board's gap by plan coverage"
+  },
+  {
+   "when": "2026-11-08T13:53:10",
+   "by": "lead",
+   "cycle": "20261108-134941-c1",
+   "what": "experiment E463: Karabas-nano bus ribbons that hop layer as a group: keep planned buses through Freerouting pass 1 by stepping the whole ribbon through a via row where a crosse…"
   }
  ]
 }
