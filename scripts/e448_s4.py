@@ -85,6 +85,6 @@ rep = dict(board=board, flag=os.environ.get('PCB_E448', '0'), placed=len(r["plac
            pooled_decisions=len(pooled), pooled_all_trunks_in_gap=ingap, pooled_any_bent=anybent,
            groups_laid=sum(1 for gi in placed if laid_all(gi)), lanes=len(lanes),
            lanes_gap=sum(1 for l in lanes if l.get("gap")), sbs_mm=round(tot, 1), far=far, near=near,
-           samples=far + near, secs=round(time.time() - T0))
-json.dump(rep, open('runs/builder/e448/s4_%s_f%s.json' % (board, rep['flag']), 'w'))
+           samples=far + near, secs=round(time.time() - T0), why=st.get('e448_why'), lead=os.environ.get('PCB_E448_LEAD', '1'))
+json.dump(rep, open('runs/builder/e448/s4_%s_f%s%s.json' % (board, rep['flag'], '' if rep['lead'] == '1' else '_L' + rep['lead']), 'w'))
 print(json.dumps(rep))

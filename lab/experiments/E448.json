@@ -35,6 +35,12 @@
    "cycle": "20261108-071206-c1",
    "by": "builder",
    "note": "lay one trunk per pin gap under tight pool, measure"
+  },
+  {
+   "when": "2026-11-08T07:38:11",
+   "cycle": "20261108-073435-c1",
+   "by": "builder",
+   "note": "step 5: Aleste run, bend-failure table, longer lead-in on karabas"
   }
  ],
  "status": "running",
