@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Keep v65 scoring: own run cut opens beats E415 length cost; slots busy → P0 no-job core diagnose (E430); v67 lacked referee bead](plan_dont_drop_scoring_on_lower_rank_cost.md) — 11-07
 - [Version registered before its builder gate: referee bead dep on gate launch; both slots busy → no-job write at P0 (E429/E413)](plan_referee_task_waits_on_builder_gate.md) — 11-07
 - [Guard freeing sealed ends needs routing after it: rg route() order + version env first (E426→E429); scoring exps off the cap (RFC ok)](plan_pour_last_stage_needs_reroute.md) — 11-07
 - [Oracle handed exact blockers fails gate → stop the finder exp same PLAN (E417 35/18 → E425 stopped); gate vs base's best run](plan_oracle_cut_kills_finder_exp.md) — 11-07
