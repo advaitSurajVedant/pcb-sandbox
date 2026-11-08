@@ -70,7 +70,9 @@
   "E203",
   "E456",
   "E457",
-  "E458"
+  "E458",
+  "E459",
+  "E460"
  ],
  "result": "",
  "owner_note": "",
@@ -650,6 +652,18 @@
    "by": "lead",
    "cycle": "20261108-125757-c1",
    "what": "experiment E458: Which planned bus lanes can be fixed through Freerouting pass 1 without blocking: per lane crossers and planned vs pass-1 mm on karabas-nano and Aleste"
+  },
+  {
+   "when": "2026-11-08T13:22:21",
+   "by": "lead",
+   "cycle": "20261108-131928-c1",
+   "what": "experiment E459: Where Aleste loses its 5806 mm of bus length in the scoring line: per bundle, plan vs lay vs Freerouting pass 1 vs final"
+  },
+  {
+   "when": "2026-11-08T13:22:44",
+   "by": "lead",
+   "cycle": "20261108-131928-c1",
+   "what": "experiment E460: Why the trunk lay search lays no trunk for Aleste's biggest lost buses: the rejecting rule per bundle"
   }
  ]
 }

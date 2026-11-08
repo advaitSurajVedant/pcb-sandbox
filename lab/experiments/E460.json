@@ -1,0 +1,47 @@
+{
+ "id": "E460",
+ "title": "Why the trunk lay search lays no trunk for Aleste's biggest lost buses: the rejecting rule per bundle",
+ "directive": "D002",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "A few rules in chain_trunk (pin-gap entry/width rule as on karabas E447/E453, corridor blocked by an earlier trunk, no room between parts, layer) reject most of Aleste's top-gap bundles; the karabas causes may not be Aleste's",
+ "change": "No router change, no job if possible: re-run the trunk lay search on Aleste's input offline for the top 10 gap bundles (by designer mm minus kept mm, v64 autopsy) with a reason logger: for each, the step and rule that ends the lay (and the mm planned vs designer).",
+ "check": "runs/builder/e460/read.md: table of top 10 Aleste gap bundles x (designer mm, kept mm, laid mm in plan, rejecting rule, where on the board). Stop rule: if one rule ends >=6 of 10, the next core version changes that rule on Aleste with karabas as control; if it is the E447/E453 pin-entry rule, say why E453 did not lift it; if no rule dominates, name the two biggest bundles and their rules.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E437/E438 found the stage (never laid); E440-E453 found causes on karabas-nano only. This asks the rejecting rule per Aleste bundle, which no past experiment measured.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-08T13:22:44",
+ "by": "lead",
+ "cycle": "20261108-131928-c1",
+ "similar": [
+  {
+   "id": "E438",
+   "score": 0.45
+  },
+  {
+   "id": "E459",
+   "score": 0.43
+  },
+  {
+   "id": "E441",
+   "score": 0.41
+  }
+ ],
+ "tasks": [],
+ "target": "wires on Aleste: v64 autopsy keeps 21255 of the designer's 27060 mm side by side (gap 5806 mm, 75% of the 7745 mm suite gap); E438: 4864 mm of Aleste pairs never laid by chain_trunk in the stored v62 plan",
+ "history": [
+  {
+   "when": "2026-11-08T13:22:44",
+   "by": "lead",
+   "cycle": "20261108-131928-c1",
+   "what": "created"
+  }
+ ]
+}

@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Brief autopsy pinned to v40 (Aleste gap 13920 vs 5806 in v64) → rank from newest lineage; read exp similar lessons first (E459 dup)](plan_brief_autopsy_pinned_old_run.md) — 11-08
 - [Stop-rule branch assumed untested Freerouting protect type (E458) → extend diag +1 toy check before version](plan_branch_rests_on_untested_tool_behavior.md) — 11-08
 - [Erasing step also raised 3/5 bundles + E312 failed blanket fix → per-lane crosser count first (E457→E458)](plan_blanket_fix_check_gainers_and_past_fails.md) — 11-08
 - [Diag "planned" column was p2-0.dsn, not the plan (E455→E456): name each column's artifact](plan_check_what_planned_column_measures.md) — 11-08
