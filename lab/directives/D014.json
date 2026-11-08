@@ -126,7 +126,8 @@
   "E437",
   "E438",
   "E440",
-  "E441"
+  "E441",
+  "E442"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -1096,6 +1097,12 @@
    "by": "lead",
    "cycle": "20261108-043204-c1",
    "what": "experiment E441: Is the bus lay's blocker one trunk's gap or the whole ribbon's room for crossings?"
+  },
+  {
+   "when": "2026-11-08T04:41:01",
+   "by": "lead",
+   "cycle": "20261108-043807-c1",
+   "what": "experiment E442: On v65's own run, are karabas-nano's 14 trunk-blocked opens blocked by 1 trunk (cut missed) or 2+ (ribbon room)"
   }
  ]
 }
