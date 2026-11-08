@@ -1,15 +1,15 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Your block-by-block advice: the repeat run (block and plain side by side) is half done. On 120-channel block-first failed 11 connections, plain 12, so it passes there. karabas-nano, the board where it lost badly last time (67 vs 14), is still running. It goes to the Referee only if it also fails no more than plain there; otherwise it stops with the numbers. No answer needed.
+- Your block-by-block advice: the repeat run (block and plain side by side) is half done. On 120-channel block-first failed 11 connections, plain 12, with no rule errors and no shorts in either, so it passes there. On karabas-nano, the board where it lost badly last time (67 vs 14), plain finished at 11:08 and block-first is still routing (alive, due by about 11:40). It goes to the Referee only if it also fails no more than plain there; otherwise it stops with the numbers. No answer needed.
 - Bus wires side by side (main bet): ready to launch, waiting for the machine slot. The fix that keeps, at each pin-row spot, the first entry shape that passes gives the new shape at 113 of 160 spots (old way: 8), none touching a pad; the one spot it seemed to lose was a counting quirk, nothing lost. Its routed test against plain on karabas-nano starts when the block run ends; one step is left, the read. It goes on only if it fails no more connections, has no worse rule errors and keeps more wire side by side; else it stops. No answer needed.
 - Too many trials open: 6 against a limit of 3, because 4 finished versions (v64-v67) wait for the Referee, who scores one at a time. No new trial this cycle. No answer needed.
 - The busy machine: the Referee scores against base runs from a quiet day and logs the load. If a version loses, a same-load re-run of the base would change how we score, so I would ask you first. No answer needed now.
 - Waiting for a free trial slot: the 0.23 mm minimum pad gap on 120-channel (12 failed vs 18 in the same job). No answer needed.
 - Your question, still open (tools change): you approved on 10-28 that our failure check read each board's real pad gap from its project files; replying "A for both" in that request applies it. With no answer, we keep correcting those counts by hand.
-- Your question, still open: which router counts as champion. Records name version 40 (Oct 22); all trials compare with version 63. Name v63 champion (A, my pick), only point the brief at v63 (B), or leave it (C)? With no answer we go on with C. Spend today: $61 of $140.
+- Your question, still open: which router counts as champion. Records name version 40 (Oct 22); all trials compare with version 63. Name v63 champion (A, my pick), only point the brief at v63 (B), or leave it (C)? With no answer we go on with C. Spend today: $62 of $140.
 ## Next
-- Builder (last step of the block trial): rule errors by type on 120-channel now, have the karabas-nano read ready, and read it if the run has ended; when the slot frees, start the bus-wire test with one command (counted in this step, so the bus-wire trial keeps its last step for the read).
+- Builder (last step of the block trial): now, a script that writes the pass/fail table from the run's rows; when karabas-nano lands, run it and register the version or write the stop numbers; then start the bus-wire test with one command. If block-first's files stop changing for 15 minutes after 11:45, call it hung and write what we have.
 - Lead: block trial to the Referee only if karabas-nano fails no more than plain with no worse rule errors, else stop. Entry trial: version only if on karabas-nano opens are no more than plain, rule errors no worse, and side-by-side length up; else stop.
 - Referee: v64 (running), then v65, v66, v67.
 
