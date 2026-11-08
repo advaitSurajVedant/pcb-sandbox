@@ -37,7 +37,8 @@
   "E424",
   "E426",
   "E429",
-  "E436"
+  "E436",
+  "E464"
  ],
  "result": "",
  "owner_note": "",
@@ -335,6 +336,12 @@
    "by": "lead",
    "cycle": "20261108-004229-c1",
    "what": "experiment E436: Were the 11-07 trial runs starved by machine load? (E429, E413, E433, E428 vs v63)"
+  },
+  {
+   "when": "2026-11-08T13:53:20",
+   "by": "lead",
+   "cycle": "20261108-134941-c1",
+   "what": "experiment E464: Freerouting mask floor from each board's own rule: replace the wrapper's fixed 0.264 mm pad-gap floor where the board's rule is smaller"
   }
  ]
 }

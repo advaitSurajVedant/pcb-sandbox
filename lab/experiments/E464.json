@@ -1,0 +1,47 @@
+{
+ "id": "E464",
+ "title": "Freerouting mask floor from each board's own rule: replace the wrapper's fixed 0.264 mm pad-gap floor where the board's rule is smaller",
+ "directive": "D015",
+ "line": "",
+ "lever": "fr-wrapper",
+ "hypothesis": "The wrapper's fixed 0.264 mm floor is stricter than 120-channel's own rule, so via-class pins cannot leave the pad; E433 lowered it to 0.23 mm in one job: opens 18 to 12, via 13 to 6, wires 3 to 0, 0 mask bridges (free 2 to 6). Taking the floor from each board's own rule fixes a wrapper defect on every board it touches.",
+ "change": "Step 1 (no job): find the floor site (router/fr_keepout/__main__.py), list every dev board whose own rule is below 0.264 mm and the floor each would get; write the change and a dry-run launcher. Step 2: same-job screen vs plain v63 on the affected boards at load <=20. Parent v63.",
+ "check": "Same job vs plain v63, affected boards: total opens below plain, via-class opens on 120-channel at or below 6, router-quit opens not above plain+2, 0 solder_mask_bridge, no new DRC type, 0 shorts, no clean board lost.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E433 was a one-seed arm with a hand-set 0.23 mm on one board; this sets the floor from each board's own rule, on every board it touches, as a version. Not the evaluator-side pad-gap request waiting on the owner.",
+ "bugfix": "the wrapper imposes a pad-gap floor stricter than the board's own design rule",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-08T13:53:20",
+ "by": "lead",
+ "cycle": "20261108-134941-c1",
+ "similar": [
+  {
+   "id": "E433",
+   "score": 0.53
+  },
+  {
+   "id": "E176",
+   "score": 0.48
+  },
+  {
+   "id": "E432",
+   "score": 0.45
+  }
+ ],
+ "tasks": [],
+ "target": "via on 120-channel: v63 run c1 12 opens (free 2, via 7, wires 3), 236 vias vs designer 285; plain v63 in E433's job 18 opens (via 13) vs 12 (via 6) at a 0.23 mm floor",
+ "history": [
+  {
+   "when": "2026-11-08T13:53:20",
+   "by": "lead",
+   "cycle": "20261108-134941-c1",
+   "what": "created"
+  }
+ ]
+}

@@ -19,11 +19,11 @@
    "note": "count-once bus gap per board on v64 split by plan coverage"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The count-once split names karabas-nano for the next ribbon trial: counted once per wire set, the suite's bus gap on v64 is 4089 mm (5353 per pair); Aleste 2278 mm (989 on planned buses, 1254 on nets the stored 54-net plan lacks but the current 73-net lay carries), karabas-nano 1176 (1140 planned, top 5 sets 745), srambo_1 537 with no stored plan. E461's 1992 was low (rows keyed by part pair coll…",
  "created": "2026-11-08T13:45:53",
  "by": "lead",
  "cycle": "20261108-134304-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261108-134304-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-08T13:53:00",
+   "by": "lead",
+   "cycle": "20261108-134941-c1",
+   "what": "stopped: The count-once split names karabas-nano for the next ribbon trial: counted once per wire set, the suite's bus gap on v64 is 4089 mm (5353 per pair); Aleste 2278 mm (989 on planned buses, 1254 on nets the stored 54-net plan lacks but the current 73-net lay carries), karabas-nano 1176 (1140…"
   }
- ]
+ ],
+ "ended": "2026-11-08T13:53:00"
 }

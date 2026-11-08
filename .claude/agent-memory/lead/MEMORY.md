@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Diag names board → shape version by older lessons on it (E462→E463 group hop, not E458 lane)](plan_version_shape_from_prior_lesson.md) — 11-08
 - [Accepted RFC only partly applied (count-once bundle 11-03, not in autopsy.py) → E459-E461 chased inflated 5806 mm; grep code](plan_accepted_rfc_check_code_applied.md) — 11-08
 - [Top-N diag answered but top 5 held ~1240 of 5806 mm gap (E460) → sum vs target, then split the whole gap (E461)](plan_topn_diag_sum_vs_target_gap.md) — 11-08
 - [Diag contradicts old lesson + plan read 0 mm by key mismatch (E460 vs E438) → recheck old keying first](plan_diag_contradicts_earlier_lesson_recheck_key.md) — 11-08
