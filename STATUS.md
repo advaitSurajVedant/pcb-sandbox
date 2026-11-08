@@ -3,10 +3,10 @@
 ## Now
 - Your block-by-block advice (route each sheet or area first, then join them): the builder added it to the router (off by default). Its first short trial on one board was worse (56 failed connections against 44), because the first stage, the block-internal connections, got only part of a short time limit and left most of them unrouted. Next it runs at the full time limit on the 5 boards with the most block failures, against the champion's 3 stored runs. It counts as a gain only if failures inside blocks fall from the champion's best 23 to 18 or fewer and failures between blocks do not rise. Results in about 3 hours. No answer needed.
 - Main bet, bus runs that block other wires: removing only the bus runs in a failed connection's way freed nothing (biggest board 35 failed connections against 33 to 36 before; the smaller one 18 against 12 to 14). That test is closed with this lesson; we skip writing down what blocks them now, so the builder's free step goes to your scoring advice instead. No answer needed.
-- Your scoring advice (judge a fix on the part of the board it touches): the fill check is done. Our router's last step floods a whole layer with one net's copper whenever that joins one of its failed connections, and it never asks whether the net is power or whether that fill walls in other nets: 8 of 9 such fills on the unclean boards are not the designer's, and removing each alone gives 16 failed connection ends of other nets a path again (13 on one board, P8000). So we start a fix: refuse a fill that walls in other nets, then route the freed ends. It counts only if P8000 loses 4 or more failed connections against the champion's best run, no board gets worse, and no new errors. Its first builder step is next. No answer needed.
+- Your scoring advice (judge a fix on the part of the board it touches): the fill fix is written. The router now (when switched on) refuses a whole-layer fill that walls in other nets' failed connections; the router's last routing pass already runs after the fill, so the freed ends get routed. Replayed on the champion's stored boards it refuses 4 fills (2 on P8000 freeing 21 ends, 1 on Aleste, 1 on ponchoeduciaaiot) and keeps 2. Next: 3 full runs on those 4 boards, as soon as one of the two job slots frees (both are busy). It counts only if P8000 has 4 or more fewer failed connections than the champion's best run (13), no board gets worse, and no new errors; only then does the Referee score it on all boards. No answer needed.
 - The Referee is still scoring v64 (the fallback router plus bus wire ends put exactly on their pads; 3 runs since 11:37); then v65 (bus wires that leave gaps for crossing wires). No answer needed.
-- Walled power pins (narrower wires at the pin): one builder step, after the fill fix's first step. No answer needed.
-- Champions: router v63 (46 of 56 boards clean in all 3 runs; 99 failed connections in its third run; side-by-side score .708); placement joint-search-v5, 19 of 35. Spend today: $84 of $140.
+- Walled power pins (narrower wires at the pin): the builder writes this step now, while both job slots are busy. No answer needed.
+- Champions: router v63 (46 of 56 boards clean in all 3 runs; 99 failed connections in its third run; side-by-side score .708); placement joint-search-v5, 19 of 35. Spend today: $88 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -39,10 +39,10 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261107-183333-c1, 11-07 18:40)
-- E426 stopped (16 other-net ends sealed by non-designer pours, P8000 13). E429 opened [finish, D015, --bugfix]: pour guard + route freed ends.
-- E428 s2 job e428-20261107-182628 running (pcb-m4gld blocked on it). Gate in-block 18 or fewer, between 27 or fewer, DRC 0.
-- Builder free step: P1 pcb-7xuxq [E429 write + replay on P8000, register], then pcb-gh3ld launch (dep); P2 E413 pair after.
-- Open: E413, E428, E429 (E396, E398 scoring only, RFC accepted 11-07: they don't count). No diagnose open.
-- Referee: pcb-b9osd (v64, job since 11:37), pcb-x3wrw (v65).
-- Next PLAN: poll e428 job, read pcb-m4gld result vs gate; E429 s1 replay table; v64 verdict.
+## Next (PLAN c20261107-184429-c1, 11-07 18:50)
+- E429 s1 done: PCB_POUR_GUARD=1, v66 registered; replay refused P8000 /PC5 (8 ends) + D1-Pad7 (13), Aleste A, poncho R14. Gate base runs/builder/e429/gate_base.json.
+- Both gpu slots busy (e428-20261107-182628, e14-v64 referee) → builder P0 pcb-7hbev [E413 write, no job]; P1 pcb-gh3ld [E429 launch] when a slot frees (refused launch = not a step).
+- Referee pcb-hsb0b [E429 score v66] depends on pcb-gh3ld; start only if gate passes.
+- E428 s2 job running (pcb-m4gld blocked). Gate in-block <=18, between <=27, DRC 0.
+- Open: E413, E428, E429 (E396, E398 scoring only). Referee: pcb-b9osd (v64), pcb-x3wrw (v65), pcb-hsb0b (v66).
+- Next PLAN: poll e428 job, read pcb-m4gld; gh3ld launched?; v64 verdict.
