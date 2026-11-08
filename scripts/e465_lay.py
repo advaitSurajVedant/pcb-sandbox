@@ -24,6 +24,8 @@ board = pcbnew.LoadBoard(INP)
 rb = ap.bundles_only(INP)
 bund = [b for b in rb["list"] if (b["a"], b["b"]) in SETS]
 bund.sort(key=lambda b: SETS.index((b["a"], b["b"])))
+if (len(sys.argv) > 1): bund = [b for b in bund if b['a'] + '-' + b['b'] == sys.argv[1]]
+if (len(sys.argv) > 1): bund = [b for b in bund if b['a'] + '-' + b['b'] == sys.argv[1]]
 pads = list(board.GetPads())
 xs, ys = [], []
 for g in board.GetDrawings():
@@ -63,8 +65,8 @@ def pad_mask(layer, skip):
         if not p.IsOnLayer(layer) or p.GetNetCode() in skip:
             continue
         b = p.GetBoundingBox()
-        i0 = int(math.ceil((tomm(b.GetTop()) - Y0) / G)); j0 = int(math.ceil((tomm(b.GetLeft()) - X0) / G))
-        i1 = int(math.floor((tomm(b.GetBottom()) - Y0) / G)); j1 = int(math.floor((tomm(b.GetRight()) - X0) / G))
+        i0 = int(math.floor((tomm(b.GetTop()) - Y0) / G)); j0 = int(math.floor((tomm(b.GetLeft()) - X0) / G))
+        i1 = int(math.ceil((tomm(b.GetBottom()) - Y0) / G)); j1 = int(math.ceil((tomm(b.GetRight()) - X0) / G))
         m[max(i0, 0):max(i1 + 1, 0), max(j0, 0):max(j1 + 1, 0)] = True
     return m
 
@@ -120,29 +122,96 @@ for b in bund:
                 cand = L.search(obst, Wr, ridx(*s), ridx(*e), 0.5, free, lab)
                 whys[L.SEARCH_WHY[0] if not cand else "found"] += 1
                 if cand:
-                    P = L.simplify([(X0 + c[1] * G, Y0 + c[0] * G) for c in cand], 0.3)
+                    RAW = [(X0 + c[1] * G, Y0 + c[0] * G) for c in cand]
+                    P = L.simplify(RAW, 0.3)
                     ln = sum(math.dist(p, q) for p, q in zip(P, P[1:]))
                     if best is None or ln < best[0]:
-                        best = (ln, lay, P)
+                        best = (ln, lay, P, RAW)
                     done = True; break
             if done: break
     info["searches"] = dict(whys)
     if best is None:
         info["laid"] = False; report.append(info); continue
-    ln, lay, P = best
-    # lane order: nets sorted by source pin position across the ribbon's start direction
-    nx, ny = -(P[1][1] - P[0][1]), P[1][0] - P[0][0]
-    nn = math.hypot(nx, ny) or 1e-9; nx /= nn; ny /= nn
-    order = sorted(range(n), key=lambda i: (b["ends_a"][i][0] - P[0][0]) * nx + (b["ends_a"][i][1] - P[0][1]) * ny)
-    polys = [L.offset_pts(P, (k - (n - 1) / 2) * pe) for k in range(n)]
-    hits = 0; CURSET.clear(); CURSET.update(nets)
-    for k, i in enumerate(order):
-        hits += lane_hits(polys[k], lay, nets[i], [q for kk, q in enumerate(polys) if kk != k])
+    ln, lay, P0, RAW = best
+    nets_names = [board.GetNetInfo().GetNetItem(x).GetNetname() for x in nets]
+    CURSET.clear(); CURSET.update(nets)
+
+    def build(P):
+        nx, ny = -(P[1][1] - P[0][1]), P[1][0] - P[0][0]
+        nn = math.hypot(nx, ny) or 1e-9; nx /= nn; ny /= nn
+        order = sorted(range(n), key=lambda i: (b["ends_a"][i][0] - P[0][0]) * nx + (b["ends_a"][i][1] - P[0][1]) * ny)
+        polys = [L.offset_pts(P, (k - (n - 1) / 2) * pe) for k in range(n)]
+        return order, polys
+
+    def trim(poly, d0, d1):
+        pts = list(poly)
+        for end, d in ((0, d0), (1, d1)):
+            if d <= 0: continue
+            if end: pts.reverse()
+            left = d
+            while len(pts) > 2 and math.dist(pts[0], pts[1]) <= left:
+                left -= math.dist(pts[0], pts[1]); pts.pop(0)
+            L0, L1 = pts[0], pts[1]; sl = math.dist(L0, L1)
+            if sl > left + 0.2:
+                f = left / sl; pts[0] = (L0[0] + (L1[0] - L0[0]) * f, L0[1] + (L1[1] - L0[1]) * f)
+            if end: pts.reverse()
+        return pts
+
+    DBG = []
+
+    def lane_h(poly, net):
+        HD.clear()
+        r = lane_hits(poly, lay, net, [])
+        DBG[:] = list(HD)
+        return r
+
+    def fit(poly, net):
+        """shortest end trims (start first, then end) that minimise this lane's pad hits"""
+        base = lane_h(poly, net)
+        if base == 0:
+            return poly, 0.0, 0
+        best0 = (base, 0.0)
+        for d in [x * 0.25 for x in range(1, 25)]:
+            h = lane_h(trim(poly, d, 0), net)
+            if h < best0[0]:
+                best0 = (h, d)
+            if h == 0:
+                break
+        p1 = trim(poly, best0[1], 0)
+        best1 = (best0[0], 0.0)
+        if best0[0] > 0:
+            for d in [x * 0.25 for x in range(1, 25)]:
+                h = lane_h(trim(p1, 0, d), net)
+                if h < best1[0]:
+                    best1 = (h, d)
+                if h == 0:
+                    break
+        return trim(p1, 0, best1[1]), best0[1] + best1[1], best1[0]
+
+    for tol in (0.3, 0.15, 0.08, 0.0):
+        P = L.simplify(RAW, tol) if tol > 0 else list(RAW)
+        order, polys = build(P)
+        fits = [fit(polys[k], nets[i]) for k, i in enumerate(order)]
+        if sum(f[2] for f in fits) == 0:
+            break
+    info["tol"] = tol
+    info["dbg"] = [(lane_h(f[0], nets[i]), list(DBG)) for f, i in zip(fits, order)]
+    hits = sum(f[2] for f in fits)
+    trimmed = sum(f[1] for f in fits)
+    final = [f[0] for f in fits]
+    HD.clear()
+    # lane-lane and earlier-ribbon clearance
+    for k in range(n):
+        for kk in range(k + 1, n):
+            if cKDTree(L._dense(final[kk])).query(L._dense(final[k]), k=1)[0].min() < w + clr - 0.03: hits += 1
         for q in lanes_by_layer[lay]:
-            if cKDTree(L._dense(q)).query(L._dense(polys[k]), k=1)[0].min() < w + clr - 0.03:
-                hits += 1
+            if cKDTree(L._dense(q)).query(L._dense(final[k]), k=1)[0].min() < w + clr - 0.03: hits += 1
+    polys = final
+    for k, i in enumerate(order):
         for p, q in zip(polys[k], polys[k][1:]):
-            segs.append(dict(net=board.GetNetInfo().GetNetItem(nets[i]).GetNetname(), layer="B.Cu" if lay == pcbnew.B_Cu else "F.Cu", w=w, a=[round(p[0], 4), round(p[1], 4)], b=[round(q[0], 4), round(q[1], 4)]))
+            segs.append(dict(net=nets_names[i], layer="B.Cu" if lay == pcbnew.B_Cu else "F.Cu", w=w, a=[round(p[0], 4), round(p[1], 4)], b=[round(q[0], 4), round(q[1], 4)]))
+    info["trimmed_mm"] = round(trimmed, 2)
+    ln = sum(math.dist(p, q) for p, q in zip(P, P[1:]))
     for q in polys:
         lanes_by_layer[lay].append(q)
         d = L._dense(q)
@@ -168,3 +237,8 @@ tot = sum(v[0] for v in seen.values()); des = sum(v[1] for v in seen.values())
 json.dump(dict(report=report, side_by_side={"%s-%s" % k: v for k, v in seen.items()}, total=round(tot, 1), designer=round(des, 1)), open(OUT + "table.json", "w"), indent=1)
 for i in report: print(i)
 print({"%s-%s" % k: v for k, v in seen.items()}, round(tot, 1), "of", round(des, 1))
+# store under the key the router looks up (trunk_fix.board_key), with board_key inside
+from router.fr_keepout.trunk_fix import board_key
+_k = board_key(INP)
+_d = json.load(open("data/trunks-e465/karabas.json")); _d.update(board_key=_k, board="pcbench__karabas-nano_karabas-nano-revB")
+json.dump(_d, open("data/trunks-e465/%s.json" % _k, "w")); print("store key", _k)

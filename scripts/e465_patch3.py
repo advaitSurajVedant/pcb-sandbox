@@ -1,0 +1,6 @@
+s = open("scripts/e465_lay.py").read()
+s = s.replace("pads = list(board.GetPads())", "if os.environ.get('ONLY'): bund = [b for b in bund if b['a'] + '-' + b['b'] == os.environ['ONLY']]\npads = list(board.GetPads())", 1)
+s = s.replace("        if sum(f[2] for f in fits) == 0: break\n", "        info.setdefault('tolhits', {})[tol] = sum(f[2] for f in fits)\n        if sum(f[2] for f in fits) == 0: break\n", 1)
+s = s.replace("    def lane_h(poly, net):\n        HD.clear()\n        return lane_hits(poly, lay, net, [])", "    DBG = []\n\n    def lane_h(poly, net):\n        HD.clear()\n        r = lane_hits(poly, lay, net, [])\n        DBG[:] = list(HD)\n        return r", 1)
+s = s.replace('    info["tol"] = tol\n', '    info["tol"] = tol\n    info["dbg"] = [(lane_h(f[0], nets[i]), list(DBG)) for f, i in zip(fits, order)]\n', 1)
+open("scripts/e465_lay.py", "w").write(s)
