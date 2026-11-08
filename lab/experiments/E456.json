@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E375 drop_split classified only Aleste bundles (parts D25, X1...); E438/E455 say karabas buses are never laid but not why. This names the step and the rule for karabas, before a core version.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-08T12:49:36",
+   "cycle": "20261108-124623-c1",
+   "by": "builder",
+   "note": "read karabas bundles: grouped? chain_trunk return, J5->U6 rejecting test"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
