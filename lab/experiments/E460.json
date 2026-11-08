@@ -17,6 +17,12 @@
    "cycle": "20261108-131928-c1",
    "by": "builder",
    "note": "offline reason log of chain_trunk on Aleste top 10 gap bundles"
+  },
+  {
+   "when": "2026-11-08T13:33:32",
+   "cycle": "20261108-133026-c1",
+   "by": "builder",
+   "note": "recheck E438 never-laid key; split Aleste top-gap buses plan/pass1/final"
   }
  ],
  "status": "running",
