@@ -25,11 +25,11 @@
    "note": "Fine-grid arm in last-pass replay, 21 rows"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The finisher's grid search is not the knob: on the 5 Aleste via-class opens it could match, a 0.05 mm grid also exhausts on 3 (BLAKS, A0, DIS; 65k-135k expansions, no cap hit) and 2 hit the window cell limit (A9, A8); only 6 of the 21 autopsy via opens matched an open in the final DRC list. Same finding as E265: the autopsy's via path is not legal under the board's real gap (approved RFC 2026-10-…",
  "created": "2026-11-07T19:59:36",
  "by": "lead",
  "cycle": "20261107-195656-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261107-195656-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-07T20:11:18",
+   "by": "lead",
+   "cycle": "20261107-201007-c1",
+   "what": "stopped: The finisher's grid search is not the knob: on the 5 Aleste via-class opens it could match, a 0.05 mm grid also exhausts on 3 (BLAKS, A0, DIS; 65k-135k expansions, no cap hit) and 2 hit the window cell limit (A9, A8); only 6 of the 21 autopsy via opens matched an open in the final DRC list…"
   }
- ]
+ ],
+ "ended": "2026-11-07T20:11:18"
 }

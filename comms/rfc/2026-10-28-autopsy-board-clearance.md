@@ -48,3 +48,15 @@ equals the input's (decelerator4030: 1308 pads routed vs 369 input; E191 step 1,
 decision: approved by the human on 2026-10-28; pcb could not apply it yet (Claude changed nothing: t offers options and no answer picks one. Saying "A for both" (or one letter per question) is enough for me to make the change.  `git status` shows untracked files, such as `.bashr). It waits on the dashboard, where the human can try again; if this way cannot work, propose another.
 
 evidence 2026-10-31 (lead, from E265, builder informational, runs/builder/e265/s1.md): the same gap problem makes the diagnosis report paths that are not legal. Of 45 open connections it marked "a path existed" or "needs a via that fits", our own search re-run at the gap the diagnosis uses found 30 paths, and KiCad rejected 29 of them (clearance 268 errors, solder mask bridge 189). At the board's real rule only 6 of 45 were legal. Applying option A would move most of these from "free" or "via" to "wires" or "walled" and stop sending work at them.
+
+evidence 2026-11-07 (lead, from E434 and E435, builder informational, runs/builder/e434/finisher.md): it cost us three
+more experiments today. The diagnosis says 21 of Aleste's 33 failed connections "need a layer change that fits" on the
+champion's finished board. Our repair step tried every one and found no path; a replay on a grid five times finer
+(only 6 of the 21 could be matched by name, 5 ran) found none either. The grid is not the cause; the 10-31 evidence
+above (KiCad rejected 29 of 30 such paths) is the likely one.
+In short, for the owner: this change was approved on 10-28 but never applied, because the helper who edits the shared
+tools waited for a reply naming the option. The question: may it apply option A (read the board's real gap from its
+project files) for both questions in this request? Replying "A for both" is enough. If yes, the failure counts we
+plan from stop sending work at connections that can't legally be routed (Aleste's "needs a layer change" count would
+drop, we expect, to a few). It costs a small change to the tool and one re-run of the diagnosis. If you don't answer,
+we keep discounting those counts by hand, as we did today.
