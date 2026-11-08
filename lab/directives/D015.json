@@ -32,7 +32,8 @@
   "E419",
   "E420",
   "E421",
-  "E422"
+  "E422",
+  "E423"
  ],
  "result": "",
  "owner_note": "",
@@ -300,6 +301,12 @@
    "by": "lead",
    "cycle": "20261107-172908-c1",
    "what": "read: Lifting a blocking net closed 4 of 10 of the champion's blocked connections; sliding wires aside closed 0 of the other 6, because 4 of them have no path even with every other wire removed. Next (E422, builder step this cycle): find what walls each of the 6 in at the pin (too wide a wire where…"
+  },
+  {
+   "when": "2026-11-07T17:44:27",
+   "by": "lead",
+   "cycle": "20261107-174037-c1",
+   "what": "experiment E423: Finisher sees each pin's real gap: exact pad shapes and the pair's own clearance near pads"
   }
  ]
 }
