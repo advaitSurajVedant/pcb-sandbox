@@ -594,3 +594,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-07 12:29 | referee | ok | 6 | 12/1.1k (184.6k) | 0 | 0 | e4b733a9 | The v64 screen (pcb-b9osd) is still running, so there is nothing to score yet. Run 1 is i… |
 | | logbook | | | | | | f30a87e4 | run history and failures updated |
 
+job-wait e14-v64-r123-20261107-113733 180
