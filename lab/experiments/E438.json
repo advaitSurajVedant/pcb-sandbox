@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E359 tallied lay losses on an older lay arm (legs348); E375/E403 added trunks; none measured v63's stored v62 plans segment by segment",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-08T04:10:07",
+   "cycle": "20261108-040349-c1",
+   "by": "builder",
+   "note": "tally laid-short trunk mm by lay check on Aleste/karabas"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
