@@ -25,11 +25,11 @@
    "note": "re-lay lifted net with via hole spacing + KiCad check"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Putting the lifted net back is the part that fails: on NunchukRF squares w0-w2, lifting one named net near the stuck wire lets the stuck net lay on 3/3 with 0 new DRC (+BATT with GND lifted, NRF_CSN with CHUK_P_GND lifted, after a hole-to-hole via disc), but GND came back whole on 1 of 3 (w0, w2 lose 1-2 of 6/16 re-lays) and CHUK_P_GND on 0 of 3 (0/1 at r=2, 1/2 at r=5); a cheap-via retry changed…",
  "created": "2026-11-07T15:44:23",
  "by": "lead",
  "cycle": "20261107-154332-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261107-154332-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-07T15:58:30",
+   "by": "lead",
+   "cycle": "20261107-155743-c1",
+   "what": "stopped: Putting the lifted net back is the part that fails: on NunchukRF squares w0-w2, lifting one named net near the stuck wire lets the stuck net lay on 3/3 with 0 new DRC (+BATT with GND lifted, NRF_CSN with CHUK_P_GND lifted, after a hole-to-hole via disc), but GND came back whole on 1 of 3 (…"
   }
- ]
+ ],
+ "ended": "2026-11-07T15:58:30"
 }
