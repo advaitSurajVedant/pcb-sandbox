@@ -252,13 +252,16 @@ def _e448_bend(poly, m, T, h):
 E453 = os.environ.get("PCB_E453", "") == "1"  # E453: the gap bend snaps to the real pad gap, runs straight past the pin row, jogs after it
 E453_LEAD0 = os.environ.get("PCB_E453_LEAD0", "1") == "1"  # lead may start at the ribbon end
 E453_WHY = {}
+E453_BEST = os.environ.get("PCB_E453_BEST", "0") == "1"  # per spot: first of variants 2, 1, 0 that passes the check
 E453_MARGIN = 0.3  # mm of lead beyond the pin row's keepout before the jog
 
 
-def _e453_bend(poly, m, T, h, ck, layer, net=None):
+def _e453_bend(poly, m, T, h, ck, layer, net=None, variant=None):
     """Like _e448_bend, but T is slid across the row to the nearest real gap between pads, and the lead runs straight (along
     the ribbon direction) until past the pin row's keepout; the sideways jog is made beyond it. Returns (poly, segs) where segs are
     the segments to check: jog-in, lead, jog-out."""
+    if variant is None:   # 2 = lead may start at the ribbon end and drop vertices inside the lead; 1 = start/end only; 0 = neither
+        variant = 2 if E453_LEAD0 else 0
     best = None
     for i in range(len(poly) - 1):
         a, b = poly[i], poly[i + 1]
@@ -345,14 +348,14 @@ def _e453_bend(poly, m, T, h, ck, layer, net=None):
     cin, cout = at(sin - jog, qlat), at(sout + jog, qlat)
     pre = [pt for k, pt in enumerate(poly) if k <= i and ls(pt) < ls(cin) - 1e-6]
     post = [pt for k, pt in enumerate(poly) if k > i and ls(pt) > ls(cout) + 1e-6]
-    if E453_LEAD0:   # the lead may start at the ribbon's own end (cin/cout on the straight extension of the end segment)
+    if variant >= 1:   # the lead may start at the ribbon's own end (cin/cout on the straight extension of the end segment)
         if not pre and i == 0:
             pre = [cin]
             E453_WHY["lead_from_start"] = E453_WHY.get("lead_from_start", 0) + 1
         if not post and i == len(poly) - 2:
             post = [cout]
             E453_WHY["lead_to_end"] = E453_WHY.get("lead_to_end", 0) + 1
-    if E453_LEAD0:   # mid-ribbon: vertices of segment i that lie inside the lead are dropped; the lead joins the vertex before them
+    if variant >= 2:   # mid-ribbon: vertices of segment i that lie inside the lead are dropped; the lead joins the vertex before them
         if not pre and i > 0:
             pre = list(poly[:i])
             E453_WHY["pre_drop_inside"] = E453_WHY.get("pre_drop_inside", 0) + 1
@@ -494,7 +497,13 @@ def draw_lanes(d, gs, grid, placed, by_id, side_mid, trim=1, stubs=True):
                     L_ = math.hypot(dx_, dy_) or 1
                     sh = (j_ - (cnt_ - 1) / 2) * pitch
                     T = (T[0] - dy_ / L_ * sh, T[1] + dx_ / L_ * sh)
-                    if E453:
+                    if E453 and E453_BEST:
+                        for var_ in (2, 1, 0):
+                            np_, tri = _e453_bend(poly, mid, T, grid.cell * E448_LEAD, ck, p["layer"], net, var_)
+                            if np_ is not None and len(np_) >= 2 and not ck.violations(list(tri), p["layer"], net):
+                                E453_WHY["best_v%d" % var_] = E453_WHY.get("best_v%d" % var_, 0) + 1
+                                break
+                    elif E453:
                         np_, tri = _e453_bend(poly, mid, T, grid.cell * E448_LEAD, ck, p["layer"], net)
                     else:
                         np_, tri = _e448_bend(poly, mid, T, grid.cell * E448_LEAD)

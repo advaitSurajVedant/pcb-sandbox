@@ -56,7 +56,7 @@ def viol(self, poly, layer, net, exempt=()):
                     rect_hits += 1
                     if pd is not None and shape_dist(a_, b_, pd, pcbnew.F_Cu if layer == "F.Cu" else pcbnew.B_Cu) < r:
                         shape_hits += 1
-        rows.append(dict(m=cur["m"], T=cur["T"], net=net, layer=layer, viol=n, rect_hits=rect_hits, shape_hits=shape_hits, own=own,
+        rows.append(dict(var=cur.get('var'), m=cur["m"], T=cur["T"], net=net, layer=layer, viol=n, rect_hits=rect_hits, shape_hits=shape_hits, own=own,
                          tri=[[round(x, 3) for x in q] for q in poly]))
         cur["armed"] = False
     return n
@@ -70,9 +70,9 @@ ob = getattr(L, name)
 
 def bend(*a):
     res = ob(*a)
-    cur.update(armed=res[1] is not None, tri=res[1], m=[round(x, 2) for x in a[1]], T=[round(x, 2) for x in a[2]])
+    cur.update(var=(a[7] if len(a) > 7 else None), armed=res[1] is not None, tri=res[1], m=[round(x, 2) for x in a[1]], T=[round(x, 2) for x in a[2]])
     if res[1] is None:
-        rows.append(dict(m=cur["m"], T=cur["T"], nobend=True))
+        rows.append(dict(var=cur.get('var'), m=cur["m"], T=cur["T"], nobend=True))
     return res
 
 
