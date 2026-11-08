@@ -71,7 +71,8 @@
   "E448",
   "E451",
   "E452",
-  "E453"
+  "E453",
+  "E454"
  ],
  "result": "",
  "owner_note": "",
@@ -597,6 +598,12 @@
    "by": "lead",
    "cycle": "20261108-083652-c1",
    "what": "experiment E453: Bus ribbon enters a chip's pin gaps straight from each pad, bending only past the pin row"
+  },
+  {
+   "when": "2026-11-08T12:36:14",
+   "by": "lead",
+   "cycle": "20261108-123330-c1",
+   "what": "experiment E454: Where karabas-nano loses the designer's side-by-side bus length, stage by stage, in E453's own run"
   }
  ]
 }

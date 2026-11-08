@@ -61,11 +61,11 @@
    "note": "read: karabas opens e453 19 vs plain 17, mask_bridge 199/199, shorts 0, bundle mm 131.9 vs 131.9; fails rule"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Per-gap pin entry (E448+E453 lead fix) on karabas-nano, one seed, same job vs plain: opens 19 vs 17 (wires class 15 vs 13; inside plain's own spread 10-17), shorts 0 both, DRC 200 = 199 mask_bridge both; bundle score 0.425 vs 0.402 (kept 918.5 vs 869.1 mm of designer 2159.7), vias 392 vs 375, vias in rows 57 vs 69 (designer 126). Fails the GO rule (more opens). The entry fix adds ~49 mm side by s…",
  "created": "2026-11-08T08:38:51",
  "by": "lead",
  "cycle": "20261108-083652-c1",
@@ -109,6 +109,13 @@
    "by": "lead",
    "cycle": "20261108-113600-c1",
    "what": "budget +1: Routed test launched at step 6 (job e453-20261108-113428, 11:34, ~25 min/run); step 7 may start before it lands. One extra step only so the read happens; hard stop at 8, GO rule unchanged."
+  },
+  {
+   "when": "2026-11-08T12:35:52",
+   "by": "lead",
+   "cycle": "20261108-123330-c1",
+   "what": "stopped: Per-gap pin entry (E448+E453 lead fix) on karabas-nano, one seed, same job vs plain: opens 19 vs 17 (wires class 15 vs 13; inside plain's own spread 10-17), shorts 0 both, DRC 200 = 199 mask_bridge both; bundle score 0.425 vs 0.402 (kept 918.5 vs 869.1 mm of designer 2159.7), vias 392 vs 3…"
   }
- ]
+ ],
+ "ended": "2026-11-08T12:35:52"
 }

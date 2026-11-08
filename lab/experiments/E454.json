@@ -1,0 +1,54 @@
+{
+ "id": "E454",
+ "title": "Where karabas-nano loses the designer's side-by-side bus length, stage by stage, in E453's own run",
+ "directive": "D003",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Most of the 1241 mm of designer side-by-side length we miss on karabas-nano is already missing at the first snapshot (plan/lay), and the per-gap entry's +49 mm appears early, not late; scoring every stage snapshot of both arms per bundle will show which stage loses it.",
+ "change": "None (measure only). No job: the 22 snapshots exist in runs/builder/e453/c1/work/*/stages/ (01-import to 11-last_pass); add the pre-Freerouting lay if fr-work keeps it. Score each with tools/autopsy.py bundles against runs/fixtures/karabas-nano_karabas-nano-revB/raw.kicad_pcb.",
+ "check": "A table per arm x stage x bundle (kept mm, vias in rows) and one sentence naming the stage with the largest drop in kept mm. Stop rule: if J5->U6 and RN5->U6 are under 20% of the designer's mm already at the first snapshot, the loss is in the plan/lay; then the next core idea goes at those bundles directly (mirrored 2.54/0.5 and 0.8/0.5 pitch, the designer carries them with via rows), not a fourth pin-entry variant.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E430 asked where v63 loses bundle length across boards; this reads E453's own per-stage snapshots on karabas for both arms, to tell whether the pin-entry change was laid then lost, or never laid, and which bundles drive the 1241 mm gap.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-08T12:38:36",
+   "cycle": "20261108-123330-c1",
+   "by": "builder",
+   "note": "score all stage snapshots per bundle, both arms"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-08T12:36:14",
+ "by": "lead",
+ "cycle": "20261108-123330-c1",
+ "similar": [
+  {
+   "id": "E415",
+   "score": 0.38
+  },
+  {
+   "id": "E430",
+   "score": 0.38
+  },
+  {
+   "id": "E310",
+   "score": 0.36
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano: E453 same job opens 19 (wires 15) vs plain 17 (wires 13); bundle score 0.425 vs 0.402, kept 918.5 vs 869.1 of the designer's 2159.7 mm; J5->U6 0 mm in both arms vs designer 131.9",
+ "history": [
+  {
+   "when": "2026-11-08T12:36:14",
+   "by": "lead",
+   "cycle": "20261108-123330-c1",
+   "what": "created"
+  }
+ ]
+}
