@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [gpu-run refuses launchers outside router/|eval/ + uncommitted router/ (E465 s4 lost) → bead: write under router/, launch first; lead reads rows](plan_gpu_run_launcher_under_router_committed.md) — 11-08
 - [Launch blocked by other job in slot (E465 s3 vs E464) → no-job prep: control arm, crosser table, snapshot check; +1 budget](plan_slot_busy_use_step_for_control_arm.md) — 11-08
 - [Builder STOP mixed units (E465 s1 576 count-once vs 889 double) → gate passed 732/889; check both sides same unit](plan_gate_stop_mixed_units.md) — 11-08
 - [lab.py logs a step start+done as 2 (E464 2/3 after s1) → check steps list, `exp budget --add 1 --why`; screens budget 4](plan_step_count_start_done_twice.md) — 11-08
