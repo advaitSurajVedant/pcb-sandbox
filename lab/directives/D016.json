@@ -1,0 +1,35 @@
+{
+ "id": "D016",
+ "text": "Another thing to maybe try or explore is routing by sheet or area maybe taking a section of connections within the same sheet or area and routing those first in groups since that way you can finish and evaluate sections in smaller chunks faster and easier especially when you have control over placement and routing. Like lets say you split a whole board into 5 chunks for power an FPGA signals some regulation muxs and other stuff for each sheet or block or something you place those and route them in their own areas for the most part or however makes sense and then you can do that for each section routing all the internal stuff on the board and then when you do the connections between those blocks or areas you can have changes propgate down so if you have to move a block or component that change propogates but it shouldn't be too bad and i think this might be a easier computational problem at least depending on how good the initial grouping and placement",
+ "when": "2026-11-07T17:51:16",
+ "source": "dashboard",
+ "status": "planned",
+ "reading": "Group the board's connections by schematic sheet or board area (power, FPGA, regulation, muxes...), place each block and route its internal connections in its own area first, checking each block on its own (smaller, faster to finish and score), then route the connections between blocks, letting a block's move propagate to what depends on it. The bet is that this is an easier problem than the whole board at once, if the grouping and placement are good. Two cautions from the past, tried anyway: placing parts by section (E071) showed placement was not the gap on the hard boards; and re-routing one section and putting it back (the section work under D015) kept failing at the put-back step, which a block router reuses.",
+ "plan": "First step this cycle (diagnose E427, one builder step, no long run): split each of the 6 unclean boards into blocks (the schematic sheet where a board has several, Aleste has 6; else area clusters) and count whether the champion's failed connections are inside one block or between blocks, and whether the designer keeps each block's wires inside its area. If most are inside compact blocks on 2+ boards, next a routing experiment: each block's own nets first in its area, then the between-block nets. If most are between blocks, that step targets the between-block nets. Placing whole blocks and propagating moves comes after the routing half shows a gain.",
+ "question": "",
+ "experiments": [
+  "E427"
+ ],
+ "result": "",
+ "owner_note": "",
+ "history": [
+  {
+   "when": "2026-11-07T17:59:12",
+   "by": "owner",
+   "cycle": "",
+   "what": "from the owner (dashboard)"
+  },
+  {
+   "when": "2026-11-07T18:01:36",
+   "by": "lead",
+   "cycle": "20261107-175913-c1",
+   "what": "experiment E427: Blocks by sheet or area on the unclean boards: are the opens inside a block or between blocks?"
+  },
+  {
+   "when": "2026-11-07T18:01:42",
+   "by": "lead",
+   "cycle": "20261107-175913-c1",
+   "what": "read: First step this cycle (diagnose E427, one builder step, no long run): split each of the 6 unclean boards into blocks (the schematic sheet where a board has several, Aleste has 6; else area clusters) and count whether the champion's failed connections are inside one block or between blocks, an…"
+  }
+ ]
+}
