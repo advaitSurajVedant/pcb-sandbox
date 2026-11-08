@@ -19,11 +19,11 @@
    "note": "Read E265 reject rules, measure 4 sealed pockets, scoped near-pad clearance in finisher grid, lay 4 alone with DRC, pour tally"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The finisher's gap rule seals only 1 of the 4 ends: poncho GND (U6-27 pocket 0 -> 738 mm2 with the pair gap near pads, laid with 2 vias, 0 new KiCad DRC, missing 1 -> 0). PSLab MICout, SDA, SCL stay sealed (pockets 0.10-0.56 mm2 unchanged): PSLab is one class at 0.156, so no 0.7 gap applied; our own CH1out track, the CH3out pad and our F.Cu AVdd pour hold those pins. E265's 18 rejects broke clear…",
  "created": "2026-11-07T17:44:27",
  "by": "lead",
  "cycle": "20261107-174037-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261107-174037-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-07T17:53:50",
+   "by": "lead",
+   "cycle": "20261107-175115-c1",
+   "what": "stopped: The finisher's gap rule seals only 1 of the 4 ends: poncho GND (U6-27 pocket 0 -> 738 mm2 with the pair gap near pads, laid with 2 vias, 0 new KiCad DRC, missing 1 -> 0). PSLab MICout, SDA, SCL stay sealed (pockets 0.10-0.56 mm2 unchanged): PSLab is one class at 0.156, so no 0.7 gap applie…"
   }
- ]
+ ],
+ "ended": "2026-11-07T17:53:50"
 }

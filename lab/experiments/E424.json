@@ -1,0 +1,47 @@
+{
+ "id": "E424",
+ "title": "Wire the near-pad pair gap into the finisher: poncho GND and every other sealed end on v63",
+ "directive": "D015",
+ "line": "",
+ "lever": "finish",
+ "hypothesis": "Within 1 mm of an open's end pads, the finisher grid using the pair's own class gap (router/finish/near_pad.py) frees ends sealed only by the 0.7 max-class gap on multi-class boards, so poncho turns clean and other multi-class boards close some opens, with no new DRC",
+ "change": "Step 1: wire near_pad.py into the finisher of a v63 copy (scoped to 1 mm around the two end pads of each open being laid); re-run the finisher on v63 run 3's final boards for all 10 unclean boards; KiCad DRC each laid wire; count opens closed, new DRC, clean boards gained and lost. Step 2 if GO: register the version (v63 + near-pad finisher) for the Referee",
+ "check": "GO for a version: poncho turns clean (0 opens, 0 DRC) or at least 2 of v63 run 3's 99 opens close, with 0 new KiCad DRC errors and no clean board lost; else stop with the count per board",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E423 measured 4 ends alone with near_pad.py not wired in; this wires it into the finisher and counts over all 99 opens with a version as the outcome; E265 changed the gap everywhere (0 legal), this only within 1 mm of end pads",
+ "bugfix": "the finisher's grid applies the largest net-class gap (0.7, effective_clearance) to every net near pads; poncho GND's pair gap is 0.2 (E422, E423 s1)",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-07T17:54:01",
+ "by": "lead",
+ "cycle": "20261107-175115-c1",
+ "similar": [
+  {
+   "id": "E423",
+   "score": 0.61
+  },
+  {
+   "id": "E269",
+   "score": 0.38
+  },
+  {
+   "id": "E265",
+   "score": 0.36
+  }
+ ],
+ "tasks": [],
+ "target": "walled at the pin (finisher grid) on ponchoeduciaaiot and the 10 unclean v63 boards: poncho's only open in v63 run 3 is GND, sealed at U6-27 by the 0.7 max-class gap; laid alone with the pair gap it adds 0 new DRC and KiCad missing goes 1 -> 0",
+ "history": [
+  {
+   "when": "2026-11-07T17:54:01",
+   "by": "lead",
+   "cycle": "20261107-175115-c1",
+   "what": "created"
+  }
+ ]
+}
