@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E431 measured 120-channel only (its Aleste counts were not done); E093 was v40 time. This is the v63 Aleste via-class split with lone-net runs.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-07T19:44:53",
+   "cycle": "20261107-194029-c1",
+   "by": "builder",
+   "note": "lone-net Freerouting runs on Aleste's 21 via-class opens"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
