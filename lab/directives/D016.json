@@ -4,11 +4,12 @@
  "when": "2026-11-07T17:51:16",
  "source": "dashboard",
  "status": "planned",
- "reading": "Group the board's connections by schematic sheet or board area (power, FPGA, regulation, muxes...), place each block and route its internal connections in its own area first, checking each block on its own (smaller, faster to finish and score), then route the connections between blocks, letting a block's move propagate to what depends on it. The bet is that this is an easier problem than the whole board at once, if the grouping and placement are good. Two cautions from the past, tried anyway: placing parts by section (E071) showed placement was not the gap on the hard boards; and re-routing one section and putting it back (the section work under D015) kept failing at the put-back step, which a block router reuses.",
- "plan": "First step this cycle (diagnose E427, one builder step, no long run): split each of the 6 unclean boards into blocks (the schematic sheet where a board has several, Aleste has 6; else area clusters) and count whether the champion's failed connections are inside one block or between blocks, and whether the designer keeps each block's wires inside its area. If most are inside compact blocks on 2+ boards, next a routing experiment: each block's own nets first in its area, then the between-block nets. If most are between blocks, that step targets the between-block nets. Placing whole blocks and propagating moves comes after the routing half shows a gain.",
+ "reading": "Route board by board in blocks, the way designers do: take the connections that stay within one schematic sheet or one area, route those first, then route the connections between blocks; later perhaps place whole blocks and move them as units.",
+ "plan": "The block count (E427) found 45 of 73 router-quit or wire-blocked failed connections inside one block and 28 between, but compact blocks hold only 17, and the biggest counts sit between blocks (P8000 13 of 13). We try the advice as given with a small budget (E428, 3 builder steps): route each block's own connections first on the whole board, then the rest, and watch both numbers: inside-block failures must fall by 5, between-block ones must not rise. First step now: move the block split into the router and a short trial on one board. Placing whole blocks comes after a routing gain.",
  "question": "",
  "experiments": [
-  "E427"
+  "E427",
+  "E428"
  ],
  "result": "",
  "owner_note": "",
@@ -30,6 +31,18 @@
    "by": "lead",
    "cycle": "20261107-175913-c1",
    "what": "read: First step this cycle (diagnose E427, one builder step, no long run): split each of the 6 unclean boards into blocks (the schematic sheet where a board has several, Aleste has 6; else area clusters) and count whether the champion's failed connections are inside one block or between blocks, an…"
+  },
+  {
+   "when": "2026-11-07T18:09:26",
+   "by": "lead",
+   "cycle": "20261107-180530-c1",
+   "what": "experiment E428: Block-first stage order: route each block's own nets first, then the nets between blocks"
+  },
+  {
+   "when": "2026-11-07T18:09:32",
+   "by": "lead",
+   "cycle": "20261107-180530-c1",
+   "what": "read: The block count (E427) found 45 of 73 router-quit or wire-blocked failed connections inside one block and 28 between, but compact blocks hold only 17, and the biggest counts sit between blocks (P8000 13 of 13). We try the advice as given with a small budget (E428, 3 builder steps): route each…"
   }
  ]
 }
