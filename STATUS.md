@@ -1,7 +1,7 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Your block-by-block advice (route each sheet or area first, then join them): the full-time trial on the 5 boards with the most block failures started at 18:26; the biggest board takes about 2.5 hours, so results around 21:30. It counts as a gain only if failures inside blocks fall from the champion's best 23 to 18 or fewer and failures between blocks do not rise. No answer needed.
+- Your block-by-block advice (route each sheet or area first, then join them): the full-time trial on the 5 boards with the most block failures started at 18:26; 3 of the 5 boards are done, the biggest ends around 21:30. While it runs, the builder reads the 3 finished boards (informational only; one, P8000, may have more failed connections than the champion's best, which the read will check). It counts as a gain only if failures inside blocks fall from the champion's best 23 to 18 or fewer and failures between blocks do not rise. No answer needed.
 - What we learned about bus wires running side by side (your advice to route buses as groups): of the side-by-side bus length the designers have and we lose, almost all (96%) is lost in the planning step that decides which buses to lay as ribbons: it skips them or lays them short. The router afterwards loses almost none. On Aleste, the board that holds 86% of the loss, two thirds is inside one sheet; on karabas-nano all of it is between sheets. Planning the skipped Aleste buses was tried before and gained too little, so we decide the next step after the block-by-block results. No answer needed.
 - Your scoring advice (judge a fix on the part of the board it touches): the fill fix (refuse a copper fill that walls in other nets' failed connections) waits for a job slot; both slots are busy (the block-by-block trial and the Referee's scoring). So the builder now writes one launcher that runs its 3 trial runs and the walled-power-pin trial together in one slot, instead of 4 jobs one after another. It counts only if P8000 has 4 or more fewer failed connections than the champion's best run (13), no board gets worse and no new errors. No answer needed.
 - Walled power pins (narrower wires at the pin): runs in that shared job. Counts only if walled failures fall from 13 to 3 or fewer and OpenHardwareExG ends with no failures and no errors. No answer needed.
@@ -39,10 +39,9 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261107-184842-c1, 11-07 19:00)
-- E413 s2 done (launcher router/e413_launch.py, v67 registered). Both gpu slots still busy (e428-20261107-182628 0 rows yet; e14-v64 referee since 11:37).
-- Builder P0 new pcb E430 diagnose bead (no job, core): bundle loss in-block vs between, by stage → runs/builder/e430/s1.md.
-- Then launches when a slot frees: P1 pcb-gh3ld [E429], P2 pcb-54nzd [E413] (refused launch = not a step).
-- Referee: pcb-b9osd (v64, running), pcb-x3wrw (v65), pcb-hsb0b (v66, after gh3ld gate), pcb-3lrjp (v67, after 54nzd gate).
-- Open: E413, E428, E429 (+E430 diagnose; E396, E398 scoring only).
-- Next PLAN: E430 answer → shape E428 s3; poll e428 job (pcb-m4gld gate in-block <=18, between <=27); v64 verdict.
+## Next (PLAN c20261107-190232-c1, 11-07 19:15)
+- Both gpu slots busy (e428 job 3/5 rows: 120-ch 15, P8000 18 vs v63 best 13, PSLab 30; e14-v64 referee since 11:37). Rows' block_first is null but stage1.ses exists: launcher reporting bug only.
+- Builder P0 pcb-cv15z [E428 s3, no job]: partial read of 3 boards (in-block/between vs dry table, DRC, stage-1 s from logs) → runs/builder/e428/s2-partial.md. E428 budget 3→4.
+- Then: pcb-gh3ld [E429+E413 combined launch] when a slot frees; pcb-m4gld (E428 full read) and pcb-54nzd after their jobs.
+- Referee: pcb-b9osd (v64, running), pcb-x3wrw (v65), pcb-hsb0b (v66), pcb-3lrjp (v67).
+- Next PLAN: if the partial read fails P8000/between → plan E428 share or arm B; else wait the full read.

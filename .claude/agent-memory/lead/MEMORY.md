@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Null arm field in rows ≠ skipped arm: check work dir for stage files (E428 block_first null, stage1.ses there) → partial read P0](plan_null_row_field_check_work_files.md) — 11-07
 - [Both slots held for hours → no-job step writes one launcher for 2 exps' arms (E429 r1-r3 + E413, 32 cores); extend budgets at PLAN](plan_slot_queue_combine_launchers.md) — 11-07
 - [Keep v65 scoring: own run cut opens beats E415 length cost; slots busy → P0 no-job core diagnose (E430); v67 lacked referee bead](plan_dont_drop_scoring_on_lower_rank_cost.md) — 11-07
 - [Version registered before its builder gate: referee bead dep on gate launch; both slots busy → no-job write at P0 (E429/E413)](plan_referee_task_waits_on_builder_gate.md) — 11-07
