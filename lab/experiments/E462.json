@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E461 split Aleste only; this is the whole suite on the count-once basis the owner accepted 11-03 (never applied in the tool)",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-08T13:47:24",
+   "cycle": "20261108-134304-c1",
+   "by": "builder",
+   "note": "count-once bus gap per board on v64 split by plan coverage"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
