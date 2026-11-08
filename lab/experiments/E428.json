@@ -29,6 +29,12 @@
    "cycle": "20261107-190232-c1",
    "by": "builder",
    "note": "partial read of 3 finished block-first boards"
+  },
+  {
+   "when": "2026-11-07T19:10:42",
+   "cycle": "20261107-190824-c1",
+   "by": "builder",
+   "note": "diagnose stage 1 and via-class opens"
   }
  ],
  "status": "running",
