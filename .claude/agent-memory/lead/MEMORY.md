@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Builder STOP mixed units (E465 s1 576 count-once vs 889 double) → gate passed 732/889; check both sides same unit](plan_gate_stop_mixed_units.md) — 11-08
 - [lab.py logs a step start+done as 2 (E464 2/3 after s1) → check steps list, `exp budget --add 1 --why`; screens budget 4](plan_step_count_start_done_twice.md) — 11-08
 - [Keep/hop version capped by planned mm (E463 311 of 889) → check plan vs designer first; lay is lever (E465)](plan_keep_needs_planned_mm_first.md) — 11-08
 - [Diag names board → shape version by older lessons on it (E462→E463 group hop, not E458 lane)](plan_version_shape_from_prior_lesson.md) — 11-08

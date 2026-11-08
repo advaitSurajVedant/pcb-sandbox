@@ -23,10 +23,18 @@
    "cycle": "20261108-135643-c1",
    "by": "builder",
    "note": "done: floor site, 2 boards, flagged change, dry-run launcher"
+  },
+  {
+   "when": "2026-11-08T14:14:37",
+   "cycle": "20261108-141107-c1",
+   "by": "builder",
+   "note": "launch same-job pad-gap screen, register version"
   }
  ],
- "status": "running",
- "versions": [],
+ "status": "scoring",
+ "versions": [
+  "fr-padgap-v1"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -61,6 +69,12 @@
    "by": "lead",
    "cycle": "20261108-140340-c1",
    "what": "budget +1: Step 1 was logged twice (start and done); the launch and the read of the same-job screen cannot share a step (gpu-run refuses a launcher edited the same step; the job runs about 40-70 min), so the screen needs 2 more steps."
+  },
+  {
+   "when": "2026-11-08T14:14:54",
+   "by": "builder",
+   "cycle": "20261108-141107-c1",
+   "what": "version fr-padgap-v1 registered"
   }
  ]
 }
