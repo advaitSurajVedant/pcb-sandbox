@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E455 measured only at p2-0.dsn and called that 'planned'; E456 showed the lay keeps J5->U6. This splits cache / snap_ends / pass-1 in / pass-1 out / pass-2 in, on the run's own lineage.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-08T12:55:25",
+   "cycle": "20261108-125200-c1",
+   "by": "builder",
+   "note": "score karabas bus lanes at each stage"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
