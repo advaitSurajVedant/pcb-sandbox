@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E428/E439 measured whether block-first wins (it does not); this measures why it loses, per open, with no new routing.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-08T06:53:05",
+   "cycle": "20261108-064919-c1",
+   "by": "builder",
+   "note": "diagnose extra opens of block-first on karabas/120-channel"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
