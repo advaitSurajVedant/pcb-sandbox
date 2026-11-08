@@ -19,11 +19,11 @@
    "note": "score karabas bus lanes at each stage"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Freerouting pass 1 is the part that erases karabas-nano's planned bus lanes, not the plan, the snap step or the scorer: J5->U6 is 108.6 mm side by side at the trunk cache, after snap_ends and at pass-1 input, 0 mm after pass 1. The lanes go in untyped (movable); pass 1 reroutes SPECIAL 8 wires/54 mm to 4/156 mm, TURBO 8/56 to 4/107, and drops MAGIC. But pass 1 raised side-by-side mm on 3 of 5 bun…",
  "created": "2026-11-08T12:54:15",
  "by": "lead",
  "cycle": "20261108-125200-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261108-125200-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-08T13:01:09",
+   "by": "lead",
+   "cycle": "20261108-125757-c1",
+   "what": "stopped: Freerouting pass 1 is the part that erases karabas-nano's planned bus lanes, not the plan, the snap step or the scorer: J5->U6 is 108.6 mm side by side at the trunk cache, after snap_ends and at pass-1 input, 0 mm after pass 1. The lanes go in untyped (movable); pass 1 reroutes SPECIAL 8 w…"
   }
- ]
+ ],
+ "ended": "2026-11-08T13:01:09"
 }
