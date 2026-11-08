@@ -1,0 +1,47 @@
+{
+ "id": "E451",
+ "title": "Does the designer's own wire into a chip's pad gap pass the spacing check our per-gap bend uses?",
+ "directive": "D003",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "E448's bends die on the chip's own pads (in:pad 63, out:pad 64, trunk 0) because the bend's spacing check is stricter than the board's real rule (older bbox/snap check, not E343's true-shape check), not because our entry shape is wrong.",
+ "change": "No job. Step 1: read whether E448's bend lead-in/out check (scripts/e448_*.py, router bus lay) goes through E343's true-shape pad check (env E343_PADFIX). If not: run the s5 bend table on karabas-nano with the bend check routed through it (bugfix). If it does: take the designer's own segments in the 29 karabas gap decisions and run them through that same check; one row per decision: designer pass/fail and which segment and pad, our bend's failing segment and cause.",
+ "check": "Designer passes at >= 20 of 29 decisions -> our entry shape is the miss (next: enter straight from each pad along the designer's shape). Designer fails at >= 15 of 29 -> our check is stricter than the board (next: fix the check, verify with KiCad DRC 0 new clearance errors). With the E343 check routed in: fully-in-gap rises from 0/29.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E343 fixed the pad check for full designer replay (R .387 to .473) but left pad stops at lane starts in pin rows; E448 added a new bend lead-in/out check at the pin row. This asks whether that bend check uses E343's fix, and whether the designer's own copper at the 29 gap decisions passes it.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-08T08:09:38",
+ "by": "lead",
+ "cycle": "20261108-080723-c1",
+ "similar": [
+  {
+   "id": "E343",
+   "score": 0.35
+  },
+  {
+   "id": "E350",
+   "score": 0.32
+  },
+  {
+   "id": "E345",
+   "score": 0.29
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano, Aleste: per-gap bends fully in gap 0 of 29 on karabas (fail on pads in:63 out:64, trunk 0); bundle score 0.483 (17288 vs designer 35808 mm side by side)",
+ "history": [
+  {
+   "when": "2026-11-08T08:09:38",
+   "by": "lead",
+   "cycle": "20261108-080723-c1",
+   "what": "created"
+  }
+ ]
+}

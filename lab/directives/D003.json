@@ -68,7 +68,9 @@
   "E445",
   "E446",
   "E447",
-  "E448"
+  "E448",
+  "E451",
+  "E452"
  ],
  "result": "",
  "owner_note": "",
@@ -576,6 +578,18 @@
    "by": "lead",
    "cycle": "20261108-052753-c1",
    "what": "experiment E448: Split a bus ribbon into one wire per pin gap where it passes a part, and regroup it after"
+  },
+  {
+   "when": "2026-11-08T08:09:38",
+   "by": "lead",
+   "cycle": "20261108-080723-c1",
+   "what": "experiment E451: Does the designer's own wire into a chip's pad gap pass the spacing check our per-gap bend uses?"
+  },
+  {
+   "when": "2026-11-08T08:09:54",
+   "by": "lead",
+   "cycle": "20261108-080723-c1",
+   "what": "experiment E452: Does the designer's own wire into a chip's pad gap pass the spacing check our per-gap bend uses?"
   }
  ]
 }
