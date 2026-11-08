@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E428/E439 laid block wires first on both layers; E449 found the loss is crossing nets that can't change layer (37 of 60), not stage-1 wires blocking paths (26%). This confines stage-1 to one layer so crossing nets keep the other layer and via room.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-08T07:10:42",
+   "cycle": "20261108-070655-c1",
+   "by": "builder",
+   "note": "count stage-1 nets at the 37 via-cause spots"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
