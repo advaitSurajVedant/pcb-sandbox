@@ -1,7 +1,7 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Your block-by-block advice: the repeat run (block and plain side by side) is half done. On 120-channel block-first failed 11 connections, plain 12, with no rule errors and no shorts in either, so it passes there. On karabas-nano, the board where it lost badly last time (67 vs 14), plain has its routed board (11:13, not yet counted) and block-first is still routing (last file change 11:15, due by about 11:40). It goes to the Referee only if it also fails no more than plain there; otherwise it stops with the numbers. No answer needed.
+- Your block-by-block advice: the repeat run (block and plain side by side) is half done. On 120-channel block-first failed 11 connections, plain 12, with no rule errors and no shorts in either, so it passes there. On karabas-nano, the board where it lost badly last time (67 vs 14), plain has its routed board (11:13, not yet counted) and block-first wrote its routed board at 11:21 and is finishing; its count lands in the next minutes. It goes to the Referee only if it also fails no more than plain there; otherwise it stops with the numbers. No answer needed.
 - Bus wires side by side (main bet): ready to launch, waiting for the machine slot. The fix that keeps, at each pin-row spot, the first entry shape that passes gives the new shape at 113 of 160 spots (old way: 8), none touching a pad; the one spot it seemed to lose was a counting quirk, nothing lost. Its routed test against plain on karabas-nano starts when the block run ends; one step is left, the read. It goes on only if it fails no more connections, has no worse rule errors and keeps more wire side by side; else it stops. No answer needed.
 - Too many trials open: 6 against a limit of 3, because 4 finished versions (v64-v67) wait for the Referee, who scores one at a time. No new trial this cycle. No answer needed.
 - The busy machine: the Referee scores against base runs from a quiet day and logs the load. If a version loses, a same-load re-run of the base would change how we score, so I would ask you first. No answer needed now.
@@ -11,7 +11,7 @@
 ## Next
 - Builder (last step of the block trial): now, a script that writes the pass/fail table from the run's rows; when karabas-nano lands, run it and register the version or write the stop numbers; then start the bus-wire test with one command. If block-first's files stop changing for 15 minutes after 11:45, call it hung and write what we have.
 - Lead: block trial to the Referee only if karabas-nano fails no more than plain with no worse rule errors, else stop. Entry trial: version only if on karabas-nano opens are no more than plain, rule errors no worse, and side-by-side length up; else stop.
-- Referee: v64 (running), then v65, v66, v67.
+- Referee: v64 on its 3rd and last run (runs 1-2 done, about 8 hours each; due about 12:20), then v65, v66, v67.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
