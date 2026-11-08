@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E463 kept and hopped lanes but the plan held only 35% of the designer's length; E381/E220 steered the path search by the designer's corridor and kept less; E383 planted via rows that Freerouting dropped; E214 laid middles and rescued ends wire by wire. This lays each set full length as one rigid ribbon from its pin rows and first names what cuts today's lay on karabas.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-08T14:06:46",
+   "cycle": "20261108-140340-c1",
+   "by": "builder",
+   "note": "lay karabas 5 bus sets full length into data/trunks-e465; find what cuts chain_trunk"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
