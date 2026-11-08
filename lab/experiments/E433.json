@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E432 measured DRC at full budget only for 0.264 and ran 0.23 at 400 s; this is the 0.23 floor at the full v63 budget, 3 runs.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-07T19:38:45",
+   "cycle": "20261107-193538-c1",
+   "by": "builder",
+   "note": "add 0.23 floor arm to launcher"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
