@@ -17,6 +17,12 @@
    "cycle": "20261107-195656-c1",
    "by": "builder",
    "note": "Add per-net reason fields and relaxed arm to e434_finisher replay; 1-net foreground test"
+  },
+  {
+   "when": "2026-11-07T20:06:16",
+   "cycle": "20261107-200324-c1",
+   "by": "builder",
+   "note": "Fine-grid arm in last-pass replay, 21 rows"
   }
  ],
  "status": "running",
