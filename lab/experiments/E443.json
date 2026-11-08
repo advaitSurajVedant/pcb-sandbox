@@ -19,11 +19,11 @@
    "note": "read designer at 12 karabas ribbon crossings"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Designer does not leave gaps at ribbon crossings, it changes layer there: of karabas-nano's 12 wires-class opens blocked by 2+ planned ribbons (v65 own run), the designer moves the ribbon to the other layer with vias near the crossing on 5, puts vias on the crossing net on 3, leaves a gap on 1, goes around on 1, other 2 (3 mm via-proximity test, one run). Only 3 of 12 crossings are forced; in our…",
  "created": "2026-11-08T04:46:05",
  "by": "lead",
  "cycle": "20261108-044426-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261108-044426-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-08T04:51:40",
+   "by": "lead",
+   "cycle": "20261108-045103-c1",
+   "what": "stopped: Designer does not leave gaps at ribbon crossings, it changes layer there: of karabas-nano's 12 wires-class opens blocked by 2+ planned ribbons (v65 own run), the designer moves the ribbon to the other layer with vias near the crossing on 5, puts vias on the crossing net on 3, leaves a gap…"
   }
- ]
+ ],
+ "ended": "2026-11-08T04:51:40"
 }

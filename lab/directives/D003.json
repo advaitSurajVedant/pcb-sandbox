@@ -63,7 +63,8 @@
   "E182",
   "E189",
   "E196",
-  "E203"
+  "E203",
+  "E444"
  ],
  "result": "",
  "owner_note": "",
@@ -541,6 +542,12 @@
    "by": "lead",
    "cycle": "20261028-235523-c1",
    "what": "read: The bus plan (via-free bundles first, layer changes only for what is left) runs beside the plain router on every board and the better legal board is kept. The last scoring was void: the step that picks the better board never wrote it out. That fix is tested on 3 small boards this morning, the…"
+  },
+  {
+   "when": "2026-11-08T04:53:41",
+   "by": "lead",
+   "cycle": "20261108-045103-c1",
+   "what": "experiment E444: Do karabas-nano's 12 ribbon-blocked opens lay when the ribbon steps aside at the crossing, and does a via row fit there"
   }
  ]
 }

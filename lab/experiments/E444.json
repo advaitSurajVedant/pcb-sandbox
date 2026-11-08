@@ -1,0 +1,60 @@
+{
+ "id": "E444",
+ "title": "Do karabas-nano's 12 ribbon-blocked opens lay when the ribbon steps aside at the crossing, and does a via row fit there",
+ "directive": "D003",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "A local ribbon layer hop at the crossing is only worth a version if lifting the ribbon segments near the crossing lets the crossing net lay and a via row fits there.",
+ "change": "No router change. A no-job script on v65's final karabas copper: per open, a window around the crossing; arms lift ribbon nets only, non-ribbon nets only, all foreign copper (control); lay the crossing net alone in each; where ribbon-only lays, test room for a via row on the other layer (straight stretch, no via on a pad, no copper under the row).",
+ "check": "Per open: lays yes/no per arm, row fits yes/no and why. >=6 of 12 lay with ribbon-only and the row fits on most -> core version that hops the ribbon at blocked crossings; else ribbon placement (E440/E441) is the lever.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E353 planned via rows for every bundle by the pins before laying; this measures, on laid copper, a hop only where a crossing net is blocked, at the crossing, with lift arms instead of a hit list",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-08T04:54:57",
+   "cycle": "20261108-045103-c1",
+   "by": "builder",
+   "note": "lift-arm test at 12 crossings"
+  },
+  {
+   "when": "2026-11-08T05:04:37",
+   "cycle": "20261108-045103-c1",
+   "by": "builder",
+   "note": "result written runs/builder/e444/s1.md"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-08T04:53:41",
+ "by": "lead",
+ "cycle": "20261108-045103-c1",
+ "similar": [
+  {
+   "id": "E443",
+   "score": 0.62
+  },
+  {
+   "id": "E353",
+   "score": 0.42
+  },
+  {
+   "id": "E278",
+   "score": 0.37
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano: v65 own run (E398 s2) leaves 15 wires-class opens, 12 blocked by 2+ planned ribbons; at every one our ribbons cross the pad-to-pad line on both layers (1-4 per layer) and other nets add 0-37 more; designer moves the ribbon layer near the crossing on 5 (rough 3 mm test)",
+ "history": [
+  {
+   "when": "2026-11-08T04:53:41",
+   "by": "lead",
+   "cycle": "20261108-045103-c1",
+   "what": "created"
+  }
+ ]
+}
