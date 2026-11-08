@@ -2,15 +2,15 @@
 
 ## Now
 - Your block-by-block advice: on karabas-nano, routing each block's own connections first left 60 more failed connections than the plain router; 37 of them cross blocks and can't change layer. The count is done (informational): at 32 of those 37 spots, block wires sit on both layers where the layer change should go; but none of the 37 is blocked by block wires alone, other wires sit there too, and the board is dense, so this may be just crowding. Next: count the same thing at spots where block-first did change layer (if it is just as high, the 32 means little), and at once route each block's own wires on one layer only and run it beside the plain router. It works only if it fails no more connections than plain and some of the 37 close without a layer change. No answer needed.
-- Bus wires side by side (main bet): where a bus should pass a chip, chips have narrow gaps for one wire each but no opening as wide as the bus, so our planner sends the bus around. Tightening the gap-pooling rule to one chip's pin row kept about half the gain on Aleste (buses with no path 51 to 23 of 102) and almost none on karabas-nano (11 to 10 of 26), informational. On karabas-nano the remaining loss looks like the bus's path across the board, not the gap at a chip. Next step for this trial (its last in budget): lay one wire per gap on Aleste and measure how much stays side by side against the plain planner, the first real measurement of this idea. No answer needed.
+- Bus wires side by side (main bet): last step tried to lay one bus wire through each narrow gap at a chip. On karabas-nano the wire's bend into the gap failed the spacing check at 25 of 29 places, so the idea was never really tested there (side by side 348 mm before, 334 after, informational); the main test board, Aleste, did not run because of a tool rule. I gave the trial one more step, its last: run Aleste, log why the bends fail and try a longer straight run into the gap. If wires still don't get into the gaps, or Aleste keeps no more side by side, we stop it. No answer needed.
 - The busy machine: the plain router lost 6 connections on 120-channel from load alone. The Referee scores v64-v67 now (v64 for about 19 hours) against base runs from a quiet day and logs the load. If a version loses, a same-load re-run of the base would change how we score, so I would ask you first. No answer needed now.
 - Waiting for a free trial slot: the 0.23 mm minimum pad gap on 120-channel (12 failed vs 18 in the same job, no rule errors). No answer needed.
 - Your question, still open (tools change): you approved on 10-28 that our failure check read each board's real pad gap from its project files; replying "A for both" in that request applies it. With no answer, we keep correcting those counts by hand.
-- Your question, still open: which router counts as champion. Records name version 40 (Oct 22); all trials compare with version 63. Name v63 champion (A, my pick), only point the brief at v63 (B), or leave it (C)? With no answer we go on with C. Spend today: $40 of $140.
+- Your question, still open: which router counts as champion. Records name version 40 (Oct 22); all trials compare with version 63. Name v63 champion (A, my pick), only point the brief at v63 (B), or leave it (C)? With no answer we go on with C. Spend today: $42 of $140.
 
 ## Next
-- Builder: the bus trial's per-gap lay (E448 step 4) this step; then the block one-layer run with its control count (E450 step 2).
-- Lead: read the bus report; extend the bus trial once only if laying per gap keeps more side by side, for a routed same-job run. Stop the block trial if its run fails more than plain + 5 or closes none of the 37 without a layer change.
+- Builder: the bus trial's last step (E448 step 5: Aleste run plus bend log) this step; then the block one-layer run with its control count (E450 step 2).
+- Lead: stop the bus trial if no wire gets into its gap after the longer lead-in or Aleste keeps no more side by side. Stop the block trial if its run fails more than plain + 5 or closes none of the 37 without a layer change.
 - Referee: v64, then v65, v66, v67.
 
 ## Results (referee)
@@ -44,9 +44,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261108-070655-c1, 11-08 07:07; detail for agents)
-- This builder step: E450 s1 (pcb-ks7m3, P0, D016, no job): blockers per layer at the 37 via-cause extra opens on karabas bf; under half stage-1 -> stop E450.
-- Then E448 s4 (pcb-1pulv, P1, last of 4): per-gap lay in lanes.py under the tight pool, draw on; Aleste gate via gpu-run, karabas inline. Report laid-in-gap of pooled decisions (179/240, 40/72), plan sbs mm, e447_width far count on 57/22. Neither rises on Aleste -> stop E448. Extend +1 only for a routed same-job run.
-- s3 (informational): tight pool C Aleste 51->23 (gate <=25 met), karabas 11->10 (gate <=8 missed).
-- Queued: E433 pad-gap floor 0.23 mm same-job trial. Open non-diag exps 6 (4 scoring) > cap 3.
-- Referee: pcb-b9osd (v64, in progress), then pcb-x3wrw (v65), pcb-hsb0b (v66), pcb-3lrjp (v67).
+## Next (PLAN c20261108-073435-c1, 11-08 07:35; detail for agents)
+- This builder step: E448 s5 (pcb-1pulv, P0, budget extended to 5, last): gpu-run Aleste off/on first; karabas bend-failure table (25/29 failed clearance) + lead-in 2-4 cells. Stop if fully-in-gap stays 0 or Aleste sbs mm on <= off.
+- Then E450 s2 (pcb-i5f73, P1): base-rate control + one-layer-per-block vs plain v63 same job on karabas.
+- Queued: E433 pad-gap floor 0.23 mm same-job trial. Open non-diag exps 6 (4 scoring) > cap 3: open nothing new.
+- Referee: pcb-b9osd (v64, job e14-v64 running 20 h, heartbeat ok), then pcb-x3wrw (v65), pcb-hsb0b (v66), pcb-3lrjp (v67).

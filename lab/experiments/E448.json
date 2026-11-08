@@ -7,7 +7,7 @@
  "hypothesis": "Our planner lays a ribbon as one band and needs one opening n x pitch wide at a part; pin rows only have narrow gaps that each fit one trunk, so the ribbon swings 20+ mm around the part. Letting the ribbon fan out one trunk per gap at the part and regroup after keeps it on the designer's route.",
  "change": "Step 1 (plan only, no job): log where the corridor search's path goes at the far ribbon decisions (does it reach the part and get refused by the band width at corridor.py:243 / lanes.py:291, or does the search avoid the part before that?). Step 2: change it where the log says: per-gap lanes at a part's pin row (each trunk takes its own gap that fits it), regroup into the band after the part's keepout; behind an env flag. Step 3-4: same-job gate vs plain on Aleste and karabas-nano.",
  "check": "Plan time: far ribbon decisions (scripts/e447_width.py) drop well under half of 57 (Aleste) and 22 (karabas) and the plan's side-by-side mm does not fall vs the base plan. Then routed, same job vs plain control: opens not up, 0 DRC, bundle score up on both boards.",
- "budget": 4,
+ "budget": 5,
  "why_budget": "",
  "why_new": "E381/E220 handed designer corridors to the same one-band lay; E278 laned ribbons but kept one band; E441/E442 cut trunks. This removes the one-band width rule at a part's pin row (E447: 0/57 single wide gaps).",
  "bugfix": "",
@@ -35,6 +35,12 @@
    "cycle": "20261108-071206-c1",
    "by": "builder",
    "note": "lay one trunk per pin gap under tight pool, measure"
+  },
+  {
+   "when": "2026-11-08T07:38:11",
+   "cycle": "20261108-073435-c1",
+   "by": "builder",
+   "note": "step 5: Aleste run, bend-failure table, longer lead-in on karabas"
   }
  ],
  "status": "running",
@@ -67,6 +73,12 @@
    "by": "lead",
    "cycle": "20261108-052753-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-08T07:37:07",
+   "by": "lead",
+   "cycle": "20261108-073435-c1",
+   "what": "budget +1: Gate board Aleste never ran (gpu-run refused uncommitted code); on karabas the per-gap bend failed clearance at 25 of 29 places so per-gap lay is unmeasured, not negative. One step: Aleste off/on + log why bends fail + longer lead-in."
   }
  ]
 }

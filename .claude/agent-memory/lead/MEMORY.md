@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Mechanism never fired at budget (E448 s4 bend 25/29 fail, gate not run) = unmeasured → extend once, hard stop](plan_unmeasured_not_negative_extend_once.md) — 11-08
 - [Proximity count passed on dense board (E450 s1 36/37, 0 alone) → base-rate control + via-free check inside the run step](plan_proximity_count_needs_base_rate.md) — 11-08
 - [Diag done → stop + open follow-up same PLAN, no-job step 1 with stop rule (E449→E450 D016)](plan_diag_done_carry_directive_new_exp.md) — 11-08
 - [One-board gate pass + builder "pool too loose" caveat (E448 s2 5/6 vs ≤5) → tighten + re-gate with sbs mm before launcher](plan_one_board_gate_pass_with_looseness_caveat.md) — 11-08
