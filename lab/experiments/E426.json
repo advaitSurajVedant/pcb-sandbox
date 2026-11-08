@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-07T18:29:59",
+   "cycle": "20261107-182759-c1",
+   "by": "builder",
+   "note": "tabulate pours on open-end layers, remove each, re-run path test"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
