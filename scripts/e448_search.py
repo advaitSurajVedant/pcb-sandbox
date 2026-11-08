@@ -90,11 +90,13 @@ for name, path in INP.items():
         rows.append(row)
     out.append('## %s: far decisions with ribbons of 2+: %d; classes %s; corridors placed %d, left %d; cell %.2f mm'
                % (name, sum(cat.values()), dict(cat), len(r["placed"]), len(r["left"]), grid.cell))
+    npool = sum(1 for pl in r['placed'] if any(grid.capacity(*k) < pl['lanes'] for k in pl['sides']))
+    out.append('  placed decisions relying on pooled sides: %d of %d' % (npool, len(r['placed'])))
     for c in ('A', 'B1', 'B2', 'C'):
         for x in [x for x in rows if x['board'] == name and x['cls'] == c][:5]:
             out.append('  %s %s@%s n=%s %s' % (c, x['net'], x['fp'], x['n'], {k: v for k, v in x.items() if k in (
                 'dnear', 'rad', 'capmax', 'sides_fit', 'sides_all', 'laid', 'why')}))
-tag = sys.argv[1].replace('-', '_') if len(sys.argv) > 1 else 'all'
+tag = (sys.argv[1].replace('-', '_') if len(sys.argv) > 1 else 'all') + '_f' + os.environ.get('PCB_E448', '0')
 json.dump(rows, open('runs/builder/e448/rows_%s.json' % tag, 'w'), indent=0)
 open('runs/builder/e448/s1_%s.md' % tag, 'w').write('\n'.join(out) + '\n')
 print('\n'.join(out)[:3500])

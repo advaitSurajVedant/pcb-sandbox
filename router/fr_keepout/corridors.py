@@ -13,13 +13,22 @@ def _window(kind, layer, sx, sy):
     return [(kind, layer, sx + k, sy) for k in range(-E448_R, E448_R + 1)]
 
 
+def _row(grid, key):
+    """E448: collinear sides within reach blocked by a pad of a part that also blocks `key` (one part's pin row)."""
+    refs = getattr(grid, "refs", {})
+    mine = refs.get(key)
+    if not mine:
+        return [key]
+    return [k for k in _window(*key) if k == key or refs.get(k, set()).intersection(mine)]
+
+
 def room(grid, used, key, need):
     """True when the side, or (E448) the side with its collinear neighbours pooled, has `need` lanes left."""
     if grid.capacity(*key) - used.get(key, 0) >= need:
         return True
     if not E448:
         return False
-    return sum(max(0, grid.capacity(*k) - used.get(k, 0)) for k in _window(*key)) >= need
+    return sum(max(0, grid.capacity(*k) - used.get(k, 0)) for k in _row(grid, key)) >= need
 
 
 def take(grid, used, key, need):
@@ -28,7 +37,7 @@ def take(grid, used, key, need):
     first = min(free, need) if E448 else need
     used[key] = used.get(key, 0) + first
     left = need - first
-    for k in _window(*key) if left > 0 else ():
+    for k in _row(grid, key) if left > 0 else ():
         if k == key:
             continue
         f = max(0, grid.capacity(*k) - used.get(k, 0))
