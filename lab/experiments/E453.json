@@ -23,6 +23,12 @@
    "cycle": "20261108-083652-c1",
    "by": "builder",
    "note": "result: 29/31 decisions fully in gap, 0 pad hits, but nobend 94->128 (30 of 160 pass vs 9); runs/builder/e453/s1.md"
+  },
+  {
+   "when": "2026-11-08T09:42:04",
+   "cycle": "20261108-093500-c1",
+   "by": "builder",
+   "note": "find why 34 more trunks get no bend; log reasons; fix; re-table"
   }
  ],
  "status": "running",

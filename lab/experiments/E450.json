@@ -29,6 +29,12 @@
    "cycle": "20261108-080723-c1",
    "by": "builder",
    "note": "launch one-layer bf run, script 37-spot count"
+  },
+  {
+   "when": "2026-11-08T09:41:44",
+   "cycle": "20261108-093500-c1",
+   "by": "builder",
+   "note": "repeat bf vs plain on karabas seed 1 + 120-channel, same job"
   }
  ],
  "status": "running",
