@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Launcher edited same step → gpu-run refuses (E450 s4 lost) → spec write+dry-run step N, launch step N+1](plan_launcher_edit_one_step_before_launch.md) — 11-08
 - [read.md number was a typo (E450 mask_bridge 19 vs rows 199/199) → check rows.jsonl DRC by type before gate/STATUS](plan_verify_read_md_against_rows.md) — 11-08
 - [Diag check unit ≠ builder unit (E451 bends vs decisions) → map rows, gate on threaded ones (E453)](plan_diag_unit_mismatch_check_rows.md) — 11-08
 - [Closed exp's job still holds builder slot (E448 blocked E450 launch) → spec --stop first; stop dup exps (E452=E451)](plan_stop_closed_exp_jobs_and_dupes.md) — 11-08

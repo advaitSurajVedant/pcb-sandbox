@@ -1,17 +1,17 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Your block-by-block advice: on karabas-nano, routing each block's own wires on one layer first failed 16 connections against 18 for the plain router run beside it, and joined 13 of the 37 problem spots without a layer change (plain: 10). Rule errors were the same in both. That is one board and one try on a busy machine, and 2 connections is within plain's own swing, so this cycle repeats it on a second try of karabas-nano and on 120-channel. If both hold, it goes to the Referee. No answer needed.
-- Bus wires side by side (main bet): the fix works where it is built. Wires now leave each pad straight and turn past the pin row: 29 of 31 gaps pass and pad hits fell from 124 to 0. But 34 more wire groups now get no entry shape at all (94 to 128); they fall back to the old plain ribbon. This step finds why and fixes it, with no routing run; then a routed test against plain. No answer needed.
+- Your block-by-block advice: the repeat run (second try of karabas-nano, plus 120-channel) did not start last cycle: the job tool refuses a launch script edited in the same step, and it is saved now. I gave this trial one more step for that reason only; the run starts first thing this cycle and, if it does not, the trial stops on the first try alone (16 failed vs 18 for plain, within plain's swing). No answer needed.
+- Bus wires side by side (main bet): the fix to the entry shape worked: groups with no entry shape fell from 128 to 36 (the old way had 94), and 80 of 104 pin-row passages now pass where the old way passed 8. Still short of the bar: 2 of those 8 old passing spots are lost and 7 spots touch a pad (the check rejects them, so they fall back to the plain ribbon; no bad copper). This step fixes both without a routing run and writes the test script; the routed test against plain runs next step. No answer needed.
 - Too many trials open: 6 against a limit of 3, because 4 finished versions (v64-v67) wait for the Referee, who scores one at a time (v64 for about 22 hours). No new trial this cycle. No answer needed.
 - The busy machine: the Referee scores against base runs from a quiet day and logs the load. If a version loses, a same-load re-run of the base would change how we score, so I would ask you first. No answer needed now.
 - Waiting for a free trial slot: the 0.23 mm minimum pad gap on 120-channel (12 failed vs 18 in the same job). No answer needed.
 - Your question, still open (tools change): you approved on 10-28 that our failure check read each board's real pad gap from its project files; replying "A for both" in that request applies it. With no answer, we keep correcting those counts by hand.
-- Your question, still open: which router counts as champion. Records name version 40 (Oct 22); all trials compare with version 63. Name v63 champion (A, my pick), only point the brief at v63 (B), or leave it (C)? With no answer we go on with C. Spend today: $52 of $140.
+- Your question, still open: which router counts as champion. Records name version 40 (Oct 22); all trials compare with version 63. Name v63 champion (A, my pick), only point the brief at v63 (B), or leave it (C)? With no answer we go on with C. Spend today: $55 of $140.
 
 ## Next
-- Builder: start the repeat block run (karabas-nano second try + 120-channel, block and plain side by side); while it runs, find why the straight-entry shape is not built for 34 wire groups and fix it (no run).
-- Lead: block trial goes to the Referee only if on both boards it fails no more than plain with no worse rule errors; it stops if any board fails more than plain + 5. Straight entry gets its routed test only if the 9 entries that passed before still pass and the unbuilt count falls back to 94 or below.
+- Builder: launch the repeat block run first (karabas-nano second try + 120-channel, block and plain side by side); then fix the 2 lost entry spots and the 7 pad-touching ones and write the routed-test script (no run).
+- Lead: block trial goes to the Referee only if on both boards it fails no more than plain with no worse rule errors; it stops if any board fails more than plain + 5, or if the run never started. Straight entry gets its routed test only if all 8 old passing spots pass, no spot touches a pad, and the unbuilt count stays at 94 or below.
 - Referee: v64, then v65, v66, v67.
 
 ## Results (referee)
@@ -45,8 +45,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261108-093500-c1, 11-08 09:40; detail for agents)
-- E450 c1 read: bf 16 vs plain 18 opens, via-free 13 vs 10, shorts 0/0, mask_bridge 199/199 (read.md typo '19'). s4 (last, no more extension): c2 job karabas seed 1 + 120-channel, gate per board, version or lesson in-step. If c2 outlasts the step: next PLAN reads rows, stops E450 with the numbers, and if the gate holds opens a version exp (step 1 = register).
-- E453 s1: in-gap 29/31, pad hits 0 (base 124 by model.Checker), nobend 94->128. Next step: nobend reasons + base-9-kept check, re-table, no job. Routed same-job test after.
+## Next (PLAN c20261108-102601-c1, 11-08 10:30; detail for agents)
+- E450 s4 lost: gpu-run refused uncommitted launcher. Budget 5 (tooling-loss extension, HARD STOP). pcb-o2fvb: launch c2 first (karabas seed 1 + 120, same job). Not running by step end -> stop on c1. Else next PLAN reads rows: gate per board, version or lesson.
+- E453 s2: LEAD0 fix nobend 128->36 (base 94), ok decisions 80/104 vs base 8; base kept 6/8 (s1's "9" was 8), 7 pad-hit decisions rejected. Budget 5. pcb-5tk7g (s4): mid-ribbon fix + pad-hit leads + re-table + launcher dry run, no job. s5 = routed same-job test vs plain on karabas.
 - Open non-diag 6 > cap 3 (4 scoring). Queued: E433 pad-gap 0.23 mm.
 - Referee: pcb-b9osd (v64), then pcb-x3wrw (v65), pcb-hsb0b (v66), pcb-3lrjp (v67).

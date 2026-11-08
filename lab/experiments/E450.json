@@ -7,7 +7,7 @@
  "hypothesis": "Block-first loses on karabas-nano because stage-1 in-block wires take both layers at the spots where crossing nets need to change layer; confining stage-1 wires to one layer leaves those via sites free.",
  "change": "Step 1 (no job): for the 37 via-cause extra opens on E439's karabas bf board, read the autopsy rows at the needed via spot: which nets' wires sit there on each layer and whether they are stage-1 in-block nets (stage snapshots PCB_STAGES=1 to confirm they were laid before stage 2). Step 2 (only if stage-1 wires are the majority at those spots): block-first variant where stage 1 routes on one signal layer per block, then the plain run; same job as plain v63, karabas-nano and 120-channel.",
  "check": "Step 1: share of the 37 via-cause opens whose blocking wires include stage-1 nets (stop if under half). Step 2: opens on karabas-nano vs plain v63 in the same job (win if <= plain and via-cause opens fall from 37).",
- "budget": 4,
+ "budget": 5,
  "why_budget": "",
  "why_new": "E428/E439 laid block wires first on both layers; E449 found the loss is crossing nets that can't change layer (37 of 60), not stage-1 wires blocking paths (26%). This confines stage-1 to one layer so crossing nets keep the other layer and via room.",
  "bugfix": "",
@@ -73,6 +73,12 @@
    "by": "lead",
    "cycle": "20261108-080723-c1",
    "what": "budget +1: step 3 launches the karabas same-job run (plain v63 vs one-layer block-first) and writes the 37-spot via-free count while it runs; step 4 reads rows and the count. Control at s2 passed: block wires at 32/37 open spots on both layers vs 3/237 (1%) at vias block-first placed."
+  },
+  {
+   "when": "2026-11-08T10:29:07",
+   "by": "lead",
+   "cycle": "20261108-102601-c1",
+   "what": "budget +1: Step 4 lost to tooling: gpu-run refused the launcher because it was edited in the same step (not committed yet). The confirm run has not run; one step to launch and read it, hard stop after."
   }
  ]
 }
