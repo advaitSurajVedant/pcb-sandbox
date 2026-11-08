@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E091 fanned single lanes out of pads with no ribbon; E448 used a dogleg at the gap mid with a 1-cell lead (fails on the pad row); E451 showed the designer passes by entering straight. This changes the entry shape: straight along the pad axis, bend only past the pin row.",
  "bugfix": "E448's bend check used the pad bounding rectangle, not E343's true-shape test",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-08T08:41:12",
+   "cycle": "20261108-083652-c1",
+   "by": "builder",
+   "note": "straight-entry bend table on karabas-nano"
+  },
+  {
+   "when": "2026-11-08T09:33:29",
+   "cycle": "20261108-083652-c1",
+   "by": "builder",
+   "note": "result: 29/31 decisions fully in gap, 0 pad hits, but nobend 94->128 (30 of 160 pass vs 9); runs/builder/e453/s1.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
