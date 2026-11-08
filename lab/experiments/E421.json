@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E401-E420 all lift a net and relay it; this never removes copper: it moves the blocker's segments sideways and keeps their ends joined, the failure E420 named.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-07T17:21:44",
+   "cycle": "20261107-171532-c1",
+   "by": "builder",
+   "note": "s1: shove oracle on 6 misses"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
