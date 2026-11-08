@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Bead title "after job ends" + in-progress poll bead → builder idled a step (E453 s4) → title "Do now (no job)"](plan_bead_title_wait_word_idles_builder.md) — 11-08
 - [Shape fix kept gains, regressed rejects (E453 pad hits 7->23) → per-decision first-passing variant + join predictor](plan_fix_regression_first_passing_variant.md) — 11-08
 - [Launcher edited same step → gpu-run refuses (E450 s4 lost) → spec write+dry-run step N, launch step N+1](plan_launcher_edit_one_step_before_launch.md) — 11-08
 - [read.md number was a typo (E450 mask_bridge 19 vs rows 199/199) → check rows.jsonl DRC by type before gate/STATUS](plan_verify_read_md_against_rows.md) — 11-08

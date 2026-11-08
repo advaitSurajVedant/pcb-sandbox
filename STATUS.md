@@ -7,9 +7,9 @@
 - The busy machine: the Referee scores against base runs from a quiet day and logs the load. If a version loses, a same-load re-run of the base would change how we score, so I would ask you first. No answer needed now.
 - Waiting for a free trial slot: the 0.23 mm minimum pad gap on 120-channel (12 failed vs 18 in the same job). No answer needed.
 - Your question, still open (tools change): you approved on 10-28 that our failure check read each board's real pad gap from its project files; replying "A for both" in that request applies it. With no answer, we keep correcting those counts by hand.
-- Your question, still open: which router counts as champion. Records name version 40 (Oct 22); all trials compare with version 63. Name v63 champion (A, my pick), only point the brief at v63 (B), or leave it (C)? With no answer we go on with C. Spend today: $57 of $140.
+- Your question, still open: which router counts as champion. Records name version 40 (Oct 22); all trials compare with version 63. Name v63 champion (A, my pick), only point the brief at v63 (B), or leave it (C)? With no answer we go on with C. Spend today: $59 of $140.
 ## Next
-- Builder: the entry fix that keeps the first passing shape at each spot, re-checked without a routing run; then read the block run once it ends; the routed entry test launches only after the block run frees the job slot.
+- Builder: the entry fix that keeps the first passing shape at each spot, re-checked without a routing run. It does not need to wait for the block run (last step the builder idled, thinking it did; I made the task say so). Then read the block run once it ends; the routed entry test launches only after the block run frees the job slot.
 - Lead: block trial to the Referee only if on both boards it fails no more than plain with no worse rule errors, else stop. Entry trial gets its routed test only if all 8 old spots pass, at most 36 groups lack an entry shape, and at most 7 spots touch a pad; else stop.
 - Referee: v64, then v65, v66, v67.
 
@@ -44,7 +44,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261108-104143-c1, 11-08 10:45; detail for agents)
+## Next (PLAN c20261108-104645-c1, 11-08 10:47; detail for agents)
+- Last cycle idle: builder sat on in-progress pcb-o2fvb (job running) and skipped pcb-bejbo (title said "after E450 job ends"). pcb-bejbo retitled "Do now (no job)", P0; both beads noted.
 - E450 c2 job e450-20261108-103035 running (pcb-o2fvb in progress). Builder reads rows at step end if done; gate per board; hard stop (5/5).
 - E453 s3: 8/8 kept, nobend 0, pad-hit decisions 23 (s2 7). Budget 7 (extended once, hard stop). New bead: predictor (s3 pad-hits that passed in s2), per-decision first-passing lead (LEAD0 > s2 > s1 > plain), re-table; gate 8/8, nobend<=36, padhit<=7 -> launcher edit, launch next step after E450 job ends.
 - Open non-diag 6 > cap 3 (4 scoring). Queued: E433 pad-gap 0.23 mm.
