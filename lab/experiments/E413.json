@@ -17,10 +17,18 @@
    "cycle": "20261107-143123-c1",
    "by": "builder",
    "note": "add scoped neck switch (env, per-board pin list) and check on ExG, pwm, mppt"
+  },
+  {
+   "when": "2026-11-07T18:47:09",
+   "cycle": "20261107-184429-c1",
+   "by": "builder",
+   "note": "launcher router/e413_launch.py and version fr-keepout-v67 registered"
   }
  ],
- "status": "running",
- "versions": [],
+ "status": "scoring",
+ "versions": [
+  "fr-keepout-v67"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -49,6 +57,12 @@
    "by": "lead",
    "cycle": "20261107-141929-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-07T18:47:07",
+   "by": "builder",
+   "cycle": "20261107-184429-c1",
+   "what": "version fr-keepout-v67 registered"
   }
  ]
 }
