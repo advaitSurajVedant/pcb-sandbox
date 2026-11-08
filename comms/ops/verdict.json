@@ -1,1 +1,1 @@
-{"cycle": "20261108-150321-c1", "action": "continue", "retry_step": "", "reason": "Valid wait on live jobs e465 (~15:50) and v65; driver job-wait never engages because queued referee beads count as ready (RFC filed).", "human": ""}
+{"cycle": "20261108-150654-c1", "action": "continue", "retry_step": "", "reason": "Valid wait on live jobs e465 and v65; lead chained queued referee beads, nothing_ready() now true so the driver can job-wait.", "human": ""}

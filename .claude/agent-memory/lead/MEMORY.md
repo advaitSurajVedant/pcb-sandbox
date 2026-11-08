@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Idle cycles: queued referee beads keep driver awake → chain with bd deps behind running score bead (11-08)](plan_idle_cycles_chain_referee_queue.md) — 11-08
 - [gpu-run refuses launchers outside router/|eval/ + uncommitted router/ (E465 s4 lost) → bead: write under router/, launch first; lead reads rows](plan_gpu_run_launcher_under_router_committed.md) — 11-08
 - [Launch blocked by other job in slot (E465 s3 vs E464) → no-job prep: control arm, crosser table, snapshot check; +1 budget](plan_slot_busy_use_step_for_control_arm.md) — 11-08
 - [Builder STOP mixed units (E465 s1 576 count-once vs 889 double) → gate passed 732/889; check both sides same unit](plan_gate_stop_mixed_units.md) — 11-08
