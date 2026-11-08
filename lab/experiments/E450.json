@@ -17,6 +17,12 @@
    "cycle": "20261108-070655-c1",
    "by": "builder",
    "note": "count stage-1 nets at the 37 via-cause spots"
+  },
+  {
+   "when": "2026-11-08T08:05:58",
+   "cycle": "20261108-075950-c1",
+   "by": "builder",
+   "note": "control rate at closed via spots; one-layer stage-1 variant behind PCB_E450"
   }
  ],
  "status": "running",
