@@ -19,11 +19,11 @@
    "note": "tabulate pours on open-end layers, remove each, re-run path test"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Our pour step (router/fr_keepout/pour.py) picks any net with an open and never checks net kind or the designer's plan: 8 of 9 pours on v63 run 3's unclean boards are not the designer's (7 signal nets). Removing one pour alone gives 16 other-net open ends a path (P8000 13 from /PC5 B.Cu and Net-(D1-Pad7) F.Cu, Aleste 2, poncho 1), at a cost of 0-2 own-net reopens each. Path test only, not laid wir…",
  "created": "2026-11-07T17:54:27",
  "by": "lead",
  "cycle": "20261107-175115-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261107-175115-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-07T18:34:11",
+   "by": "lead",
+   "cycle": "20261107-183333-c1",
+   "what": "stopped: Our pour step (router/fr_keepout/pour.py) picks any net with an open and never checks net kind or the designer's plan: 8 of 9 pours on v63 run 3's unclean boards are not the designer's (7 signal nets). Removing one pour alone gives 16 other-net open ends a path (P8000 13 from /PC5 B.Cu and…"
   }
- ]
+ ],
+ "ended": "2026-11-07T18:34:11"
 }

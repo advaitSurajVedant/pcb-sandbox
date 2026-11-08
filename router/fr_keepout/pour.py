@@ -77,6 +77,50 @@ def accept(before: tuple, after: tuple) -> bool:
     return len(after[0]) < len(before[0]) and after[1] <= before[1] and after[2] <= before[2]
 
 
+GUARD_PATH = ("free", "via")
+
+
+def guard_on() -> bool:
+    return os.environ.get("PCB_POUR_GUARD") == "1"
+
+
+def _paths(board: Path, input_board: Path) -> dict:
+    """E429: {(net, a, b): class} for the open connections of `board` (autopsy with KiCad connectivity)."""
+    import importlib.util
+    import sys
+    A = sys.modules.get("autopsy")
+    if A is None:
+        sp = importlib.util.spec_from_file_location("autopsy", Path(__file__).resolve().parents[2] / "tools/autopsy.py")
+        A = importlib.util.module_from_spec(sp)
+        sys.modules["autopsy"] = A
+        sp.loader.exec_module(A)
+    r = A.autopsy(str(board), str(input_board), None, crossings_budget=0, kicad=True)
+    return {(o["net"], tuple(o["a"]), tuple(o["b"])): o["class"] for o in r["list"]}
+
+
+def lost_paths(before: dict, after: dict) -> list:
+    """Open ends that had a grid path (free/via) before and are still open, but walled in, after."""
+    return [k for k, c in before.items() if c in GUARD_PATH and k in after and after[k] not in GUARD_PATH]
+
+
+def guard_ok(state: dict, cand: Path, input_board: Path, label: str, info: dict) -> bool:
+    """E429 (PCB_POUR_GUARD=1): refuse a pour after which an open end of another net loses its grid path.
+    state['paths'] caches the autopsy of the current board (set by the caller on a kept pour)."""
+    if not guard_on():
+        return True
+    try:
+        after = _paths(cand, input_board)
+        lost = lost_paths(state["paths"], after)
+    except Exception as e:
+        info.setdefault("errors", []).append(f"guard {label}: {str(e)[:80]}")
+        return True
+    if lost:
+        info.setdefault("refused", []).append(f"{label}: {len(lost)} ends walled in")
+        return False
+    state["paths_new"] = after
+    return True
+
+
 BATCH = 10 # E222: pours tried per refill + DRC; E222_ON=1 -> batched refill (default: one refill + DRC per pour)
 
 
@@ -108,6 +152,12 @@ def power_pour_batched(out, input_board, deadline: float, clock=time.monotonic) 
         except Exception as e:
             info.setdefault("errors", []).append(f"{net}: {str(e)[:80]}")
     state = {"cur": cur, "t_gain": t_gain, "stop": False}
+    if guard_on():
+        try:
+            state["paths"] = _paths(out, input_board)
+        except Exception as e:
+            info.setdefault("errors", []).append(f"guard base: {str(e)[:80]}")
+            os.environ["PCB_POUR_GUARD"] = "0"
 
     def trial(items):
         """items: [(net, layer)]. True when the batch is accepted as a whole (cand holds it)."""
@@ -132,7 +182,7 @@ def power_pour_batched(out, input_board, deadline: float, clock=time.monotonic) 
         except Exception as e:
             info.setdefault("errors", []).append(f"{len(items)} pours: {str(e)[:80]}")
             return False
-        if accept(state["cur"], new):
+        if accept(state["cur"], new) and guard_ok(state, cand, input_board, "+".join(f"{n}@{l}" for n, l in items), info):
             state["new"] = new
             return True
         return False
@@ -153,6 +203,8 @@ def power_pour_batched(out, input_board, deadline: float, clock=time.monotonic) 
         if len(items) == 1:
             cand.replace(out)
             state["cur"] = state["new"]
+            if guard_on():
+                state["paths"] = state["paths_new"]
             state["t_gain"] = clock()
             info["kept"].append(f"{items[0][0]}@{items[0][1]}")
             return list(items)
@@ -190,6 +242,13 @@ def power_pour_single(out, input_board, deadline: float, clock=time.monotonic) -
             shutil.copyfile(input_board.with_suffix(ext), cand.with_suffix(ext))
     pro = input_board.with_suffix(".kicad_pro")
     t_gain = clock()
+    gst: dict = {}
+    if guard_on():
+        try:
+            gst["paths"] = _paths(out, input_board)
+        except Exception as e:
+            info.setdefault("errors", []).append(f"guard base: {str(e)[:80]}")
+            os.environ["PCB_POUR_GUARD"] = "0"
     for net in open_nets(cur[0]):
         if _stalled(t_gain, clock):
             info["stopped"] = "no progress (window)"
@@ -214,9 +273,11 @@ def power_pour_single(out, input_board, deadline: float, clock=time.monotonic) -
             except Exception as e:
                 info.setdefault("errors", []).append(f"{net}/{lay}: {str(e)[:80]}")
                 continue
-            if accept(cur, new):
+            if accept(cur, new) and guard_ok(gst, cand, input_board, f"{net}@{lay}", info):
                 cand.replace(out)
                 cur = new
+                if guard_on():
+                    gst["paths"] = gst["paths_new"]
                 info["kept"].append(f"{net}@{lay}")
                 t_gain = clock()
                 break
