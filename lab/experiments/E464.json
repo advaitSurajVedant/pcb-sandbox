@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E433 was a one-seed arm with a hand-set 0.23 mm on one board; this sets the floor from each board's own rule, on every board it touches, as a version. Not the evaluator-side pad-gap request waiting on the owner.",
  "bugfix": "the wrapper imposes a pad-gap floor stricter than the board's own design rule",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-08T14:01:02",
+   "cycle": "20261108-135643-c1",
+   "by": "builder",
+   "note": "find 0.264 floor site, list boards, write flagged change + dry-run launcher"
+  },
+  {
+   "when": "2026-11-08T14:02:23",
+   "cycle": "20261108-135643-c1",
+   "by": "builder",
+   "note": "done: floor site, 2 boards, flagged change, dry-run launcher"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

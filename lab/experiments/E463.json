@@ -19,11 +19,11 @@
    "note": "trace karabas planned buses plan to final"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The trunk plan's lane length is the part that fails on karabas-nano, not Freerouting's erasing: on the top 5 planned bus sets (designer 889 mm side by side) the trunk cache lays 356 mm, pass-1 input 311 mm, after pass 1 144 mm. Pass 1 erases 167 mm, but 578 mm of the 745 mm gap was never planned (J6-U2 7 of 214 mm, J5-RN5 90 of 242). Keeping every planned lane through pass 1 adds at most 167 mm,…",
  "created": "2026-11-08T13:53:10",
  "by": "lead",
  "cycle": "20261108-134941-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261108-134941-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-08T13:59:39",
+   "by": "lead",
+   "cycle": "20261108-135643-c1",
+   "what": "stopped: The trunk plan's lane length is the part that fails on karabas-nano, not Freerouting's erasing: on the top 5 planned bus sets (designer 889 mm side by side) the trunk cache lays 356 mm, pass-1 input 311 mm, after pass 1 144 mm. Pass 1 erases 167 mm, but 578 mm of the 745 mm gap was never p…"
   }
- ]
+ ],
+ "ended": "2026-11-08T13:59:39"
 }
