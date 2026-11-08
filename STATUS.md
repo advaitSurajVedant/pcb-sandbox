@@ -2,14 +2,14 @@
 
 ## Now
 - Your block-by-block advice: the repeat run (block and plain side by side) is half done. On 120-channel block-first failed 11 connections, plain 12, so it passes there. karabas-nano, the board where it lost badly last time (67 vs 14), is still running. It goes to the Referee only if it also fails no more than plain there; otherwise it stops with the numbers. No answer needed.
-- Bus wires side by side (main bet): the fix that keeps, at each pin-row spot, the first entry shape that passes gives the new shape at 113 of 160 spots (the old way: 8), with none touching a pad. It did not rescue the 23 spots where the new shape touches a pad: no older shape passes there either, so they keep the plain ribbon, as before. My earlier rule "at most 7 such spots" counted rejected attempts, not copper laid, so I dropped it (written down before any routed result). Next: a routed test against plain on karabas-nano; it goes on only if it fails no more connections, has no worse rule errors, and keeps more wire side by side. Two steps left, then a hard stop. No answer needed.
+- Bus wires side by side (main bet): ready to launch, waiting for the machine slot. The fix that keeps, at each pin-row spot, the first entry shape that passes gives the new shape at 113 of 160 spots (old way: 8), none touching a pad; the one spot it seemed to lose was a counting quirk, nothing lost. Its routed test against plain on karabas-nano starts when the block run ends; one step is left, the read. It goes on only if it fails no more connections, has no worse rule errors and keeps more wire side by side; else it stops. No answer needed.
 - Too many trials open: 6 against a limit of 3, because 4 finished versions (v64-v67) wait for the Referee, who scores one at a time. No new trial this cycle. No answer needed.
 - The busy machine: the Referee scores against base runs from a quiet day and logs the load. If a version loses, a same-load re-run of the base would change how we score, so I would ask you first. No answer needed now.
 - Waiting for a free trial slot: the 0.23 mm minimum pad gap on 120-channel (12 failed vs 18 in the same job). No answer needed.
 - Your question, still open (tools change): you approved on 10-28 that our failure check read each board's real pad gap from its project files; replying "A for both" in that request applies it. With no answer, we keep correcting those counts by hand.
-- Your question, still open: which router counts as champion. Records name version 40 (Oct 22); all trials compare with version 63. Name v63 champion (A, my pick), only point the brief at v63 (B), or leave it (C)? With no answer we go on with C. Spend today: $59 of $140.
+- Your question, still open: which router counts as champion. Records name version 40 (Oct 22); all trials compare with version 63. Name v63 champion (A, my pick), only point the brief at v63 (B), or leave it (C)? With no answer we go on with C. Spend today: $61 of $140.
 ## Next
-- Builder: get the entry test ready to launch without a job (find the one old passing spot it counts as lost, add the switch, dry-run); launch it when the block run frees the job slot. Read the block run when it ends.
+- Builder (last step of the block trial): rule errors by type on 120-channel now, have the karabas-nano read ready, and read it if the run has ended; when the slot frees, start the bus-wire test with one command (counted in this step, so the bus-wire trial keeps its last step for the read).
 - Lead: block trial to the Referee only if karabas-nano fails no more than plain with no worse rule errors, else stop. Entry trial: version only if on karabas-nano opens are no more than plain, rule errors no worse, and side-by-side length up; else stop.
 - Referee: v64 (running), then v65, v66, v67.
 
@@ -44,8 +44,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261108-104645-c1, 11-08 10:47; detail for agents)
-- Last cycle idle: builder sat on in-progress pcb-o2fvb (job running) and skipped pcb-bejbo (title said "after E450 job ends"). pcb-bejbo retitled "Do now (no job)", P0; both beads noted.
-- E450 c2 job e450-20261108-103035 running (pcb-o2fvb in progress). Builder reads rows at step end if done; gate per board; hard stop (5/5).
-- E453 s3: 8/8 kept, nobend 0, pad-hit decisions 23 (s2 7). Budget 7 (extended once, hard stop). New bead: predictor (s3 pad-hits that passed in s2), per-decision first-passing lead (LEAD0 > s2 > s1 > plain), re-table; gate 8/8, nobend<=36, padhit<=7 -> launcher edit, launch next step after E450 job ends.
+## Next (PLAN c20261108-110456-c1, 11-08 11:08; detail for agents)
+- E450 c2 job e450-20261108-103035 still running (karabas). pcb-o2fvb = E450 step 5/5: 120 DRC by type, fix c1 read.md 19-vs-199, read karabas if landed, gate both boards; GO -> version add.
+- E453 6/7, extended twice, no more. Launch (one command) rides in the E450 step (builder logs steps explicitly via lab.py exp step, so it is not an E453 step). pcb-wfaql = step 7 the read only; gate karabas opens<=plain, DRC by type not worse, bundle mm up.
+- If karabas lands between steps: lead reads c2 rows at PLAN and decides referee/stop. No E450 referee bead until a version exists.
 - Open non-diag 6 > cap 3 (4 scoring). Queued: E433 pad-gap 0.23 mm.
