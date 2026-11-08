@@ -1,0 +1,47 @@
+{
+ "id": "E431",
+ "title": "Why Freerouting lays no vias on the nets that need a layer change",
+ "directive": "D016",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "On 120-channel the in-block 2-pin header-to-capacitor nets that need a layer change get 0 Freerouting vias in stage 1 and in v63; all their copper comes from the grid fallback. Either the DSN or wrapper rules stop Freerouting from placing a via there (a bug we may fix), or there is no room (congestion), and the same holds for Aleste's 100 via opens.",
+ "change": "None: measure only. Count vias per stage snapshot (Freerouting vs grid fallback) on 120-channel and Aleste; check the via rule and cost the wrapper writes against the pad pitch; run Freerouting on one such net alone in a clipped DSN; also v63 fallback time share and v63 P8000 DRC.",
+ "check": "One named reason with counts: nets affected per board, Freerouting vias vs fallback vias, and whether a lone net gets a via on an empty board (rules bug) or not (congestion).",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-07T19:15:46",
+ "by": "lead",
+ "cycle": "20261107-191357-c1",
+ "similar": [
+  {
+   "id": "E093",
+   "score": 0.35
+  },
+  {
+   "id": "E188",
+   "score": 0.35
+  },
+  {
+   "id": "E128",
+   "score": 0.3
+  }
+ ],
+ "tasks": [],
+ "target": "via on 120-channel, Aleste, PSLab: 136 of 280 opens need a via (Aleste 100, PSLab 14, 120-ch 16); Freerouting placed 0 vias on 120-ch's via-needing in-block nets in stage 1 and in v63; we use 368 vias on Aleste where the designer used 1041",
+ "history": [
+  {
+   "when": "2026-11-07T19:15:46",
+   "by": "lead",
+   "cycle": "20261107-191357-c1",
+   "what": "created"
+  }
+ ]
+}
