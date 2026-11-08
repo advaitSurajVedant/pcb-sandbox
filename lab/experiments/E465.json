@@ -1,0 +1,47 @@
+{
+ "id": "E465",
+ "title": "Karabas-nano bus sets laid full length, pin row to pin row, before any keep or hop",
+ "directive": "D002",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "If the long karabas bus sets (J6-U2, J5-RN5, RN5-U6, J5-U6, U1-U2) are laid as rigid ribbons from pin row to pin row into a new trunk store, the plan holds most of the designer's 889 mm, and keeping them through Freerouting pass 1 with a group layer hop where crossers hold the layer adds over 300 mm side by side without more opens.",
+ "change": "Step 1 (no job): a full-length ribbon lay for these sets into a new store (not data/trunks-v62), reporting per set what stops today's chain_trunk lay and the laid mm and legality. Step 2: one karabas run with the new store plus keep and group hop, beside plain in the same job.",
+ "check": "Step 1 GO only if the new store holds at least 650 of the designer's 889 mm on the 5 sets with no new pad or clearance hits; step 2 passes if side-by-side mm after pass 1 is at least 611 (311+300) and karabas opens are no more than plain's in the same job.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E463 kept and hopped lanes but the plan held only 35% of the designer's length; E381/E220 steered the path search by the designer's corridor and kept less; E383 planted via rows that Freerouting dropped; E214 laid middles and rescued ends wire by wire. This lays each set full length as one rigid ribbon from its pin rows and first names what cuts today's lay on karabas.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-08T13:59:50",
+ "by": "lead",
+ "cycle": "20261108-135643-c1",
+ "similar": [
+  {
+   "id": "E463",
+   "score": 0.61
+  },
+  {
+   "id": "E455",
+   "score": 0.4
+  },
+  {
+   "id": "E383",
+   "score": 0.37
+  }
+ ],
+ "tasks": [],
+ "target": "via and wires on karabas-nano: count-once bus gap 1176 mm on v64; top 5 planned sets designer 889 mm, trunk cache 356, pass-1 input 311, final 144; 578 mm never planned (J6-U2 7 of 214 mm)",
+ "history": [
+  {
+   "when": "2026-11-08T13:59:50",
+   "by": "lead",
+   "cycle": "20261108-135643-c1",
+   "what": "created"
+  }
+ ]
+}

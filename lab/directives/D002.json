@@ -75,7 +75,8 @@
   "E460",
   "E461",
   "E462",
-  "E463"
+  "E463",
+  "E465"
  ],
  "result": "",
  "owner_note": "",
@@ -685,6 +686,12 @@
    "by": "lead",
    "cycle": "20261108-134941-c1",
    "what": "experiment E463: Karabas-nano bus ribbons that hop layer as a group: keep planned buses through Freerouting pass 1 by stepping the whole ribbon through a via row where a crosse…"
+  },
+  {
+   "when": "2026-11-08T13:59:50",
+   "by": "lead",
+   "cycle": "20261108-135643-c1",
+   "what": "experiment E465: Karabas-nano bus sets laid full length, pin row to pin row, before any keep or hop"
   }
  ]
 }
