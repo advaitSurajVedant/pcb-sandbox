@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "Champion lineage (v65 = v64 + cut) boards, not E322's shared-gap lay that E441 measured; karabas, which E441 could not measure.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-08T04:42:49",
+   "cycle": "20261108-043807-c1",
+   "by": "builder",
+   "note": "count trunk blockers per open on v65's own run"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
