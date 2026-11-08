@@ -25,13 +25,13 @@
    "note": "registered"
   }
  ],
- "status": "scoring",
+ "status": "done",
  "versions": [
   "fr-keepout-v64"
  ],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "no-gain",
+ "result": "Clean boards 45/45/45 vs v57 and v63 46/46/46: lost pcbench srambo_1 in all 3 runs, gained none. Aleste opens 35/45/45 (median 45) vs v57 55/36/43 (43) and v63 34/36/33 (34): not below 43. karabas-nano 14/16/16 vs v57 22/10/10 and v63 12/14/12. Total opens 109/129/123 vs v63 109/109/99. Aleste via-class 30/28/28 vs v63 23/24/21 (up), wires 1/12/12 vs 9/8/10; karabas wires 14/15/15 vs v63 12/14/12. Load at start 18/29/35 and end 29/35/45 of 32 cores (v63 runs earlier, quieter), so load may account for part of the run 2-3 worsening; run 1 at load ~18-29 is still no better than v63.",
+ "lesson": "Trunk-end snap on v63 gave no gain: lost a clean board (srambo_1) 3/3, Aleste median 45 vs 43 target, karabas 16 vs v63 12; Aleste via-class opens rose 21-24 to 28-30 (load 18-45 vs v63 quieter, so partly not comparable)",
  "created": "2026-11-06T03:45:06",
  "by": "lead",
  "cycle": "20261106-034351-c1",
@@ -63,6 +63,126 @@
    "by": "builder",
    "cycle": "20261106-034351-c1",
    "what": "version fr-keepout-v64 registered"
+  },
+  {
+   "when": "2026-11-08T12:15:35",
+   "by": "referee",
+   "cycle": "20261108-121335-c1",
+   "what": "verdict no-gain: Clean boards 45/45/45 vs v57 and v63 46/46/46: lost pcbench srambo_1 in all 3 runs, gained none. Aleste opens 35/45/45 (median 45) vs v57 55/36/43 (43) and v63 34/36/33 (34): not below 43. karabas-nano 14/16/16 vs v57 22/10/10 and v63 12/14/12. Total opens 109/129/123 vs v63 109/10…"
   }
- ]
+ ],
+ "ended": "2026-11-08T12:15:35",
+ "diagnosis": {
+  "run": "fr-keepout@v64-e14-c1",
+  "suite": "dev-v2-rs2",
+  "totals": {
+   "free": 8,
+   "via": 42,
+   "wires": 45,
+   "walled": 14
+  },
+  "opens": 109,
+  "unclean": 11,
+  "boards": {
+   "pcbench__Aleste-520EX_aleste": {
+    "opens": 35,
+    "classes": {
+     "free": 4,
+     "via": 30,
+     "wires": 1,
+     "walled": 0
+    }
+   },
+   "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield": {
+    "opens": 11,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 2,
+     "walled": 9
+    }
+   },
+   "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator": {
+    "opens": 14,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 14,
+     "walled": 0
+    }
+   },
+   "pcbench__karabas-nano_karabas-nano-revB": {
+    "opens": 14,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 14,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_120-channel-test-board": {
+    "opens": 12,
+    "classes": {
+     "free": 2,
+     "via": 7,
+     "wires": 3,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_BalthazarKeyboard3-keycaps": {
+    "opens": 5,
+    "classes": {
+     "free": 1,
+     "via": 3,
+     "wires": 0,
+     "walled": 1
+    }
+   },
+   "pcbench__kitspace_PSLab": {
+    "opens": 9,
+    "classes": {
+     "free": 0,
+     "via": 1,
+     "wires": 8,
+     "walled": 0
+    }
+   },
+   "pcbench__nunchuk_rf_hw_NunchukRF_V3": {
+    "opens": 2,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 2,
+     "walled": 0
+    }
+   },
+   "pcbench__ponchoeduciaaiot_ponchoeduciaaiot": {
+    "opens": 1,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 1,
+     "walled": 0
+    }
+   },
+   "pcbench__pwm-2420-lus_pwm-2420-lus": {
+    "opens": 5,
+    "classes": {
+     "free": 0,
+     "via": 1,
+     "wires": 0,
+     "walled": 4
+    }
+   },
+   "pcbench__srambo_1_srambo_1": {
+    "opens": 1,
+    "classes": {
+     "free": 1,
+     "via": 0,
+     "wires": 0,
+     "walled": 0
+    }
+   }
+  }
+ }
 }
