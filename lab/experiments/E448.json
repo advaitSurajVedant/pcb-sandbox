@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E381/E220 handed designer corridors to the same one-band lay; E278 laned ribbons but kept one band; E441/E442 cut trunks. This removes the one-band width rule at a part's pin row (E447: 0/57 single wide gaps).",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-08T05:31:39",
+   "cycle": "20261108-052753-c1",
+   "by": "builder",
+   "note": "log corridor search at far ribbon decisions"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
