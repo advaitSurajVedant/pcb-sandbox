@@ -1,0 +1,47 @@
+{
+ "id": "E440",
+ "title": "Why our shared-gap Aleste bus lay ends 125 open when the designer's bus copper ends 61",
+ "directive": "D014",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Our trunks sit where the designer's bus copper does not (other layer, other gap, no via row), so they wall off crossing nets the designer's bus lets through; a per-open comparison of the two boards names where",
+ "change": "No router change: a script compares E322's trunk arm board and E315's ceiling board on Aleste, per open in E322 that is connected in E315: which of our trunk nets blocks it, whether that trunk net's designer copper uses the same layer and the same pad gap there, and whether the designer has a via row within 2 mm",
+ "check": "Share of the extra opens (E322 minus E315) blocked by trunks on a different layer from the designer's vs same layer different gap vs same place; decides the next core version: layer pick per trunk (first bucket half or more) or gap pick",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E322 and E315 each measured their own arm; nobody compared the two boards open by open to say where our trunk copper differs from the designer's",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-08T04:20:41",
+ "by": "lead",
+ "cycle": "20261108-041914-c1",
+ "similar": [
+  {
+   "id": "E112",
+   "score": 0.44
+  },
+  {
+   "id": "E326",
+   "score": 0.44
+  },
+  {
+   "id": "E397",
+   "score": 0.41
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on Aleste: E322 shared-gap trunk lay kept all 1968 trunk segments but ended 125 open (via 103) vs plain 46; with the designer's bus copper fixed (E315 ceiling) Aleste ends 61 open (via 58, wires 0); we keep 17288 of the designers' 35808 mm side by side (bundle score 0.483)",
+ "history": [
+  {
+   "when": "2026-11-08T04:20:41",
+   "by": "lead",
+   "cycle": "20261108-041914-c1",
+   "what": "created"
+  }
+ ]
+}

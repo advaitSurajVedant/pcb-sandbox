@@ -25,11 +25,11 @@
    "note": "s2: trimmed 5 mm of 5797; 5792 mm never laid by plan maker"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The plan maker's trunk lay search (chain_trunk) is the part that fails, not the clean-up: of 5797 mm designer side-by-side length lost on planned Aleste/karabas-nano pairs, extract() trimming dropped 5 mm (0.1%) and 5792 mm (Aleste 4864, karabas 928) was never laid in the stored v62 plans; 689 mm more was planned then lost after Freerouting (stage not split). Keeping stubs (E333_KEEP_ALL) would n…",
  "created": "2026-11-08T04:07:56",
  "by": "lead",
  "cycle": "20261108-040349-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261108-040349-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-08T04:20:16",
+   "by": "lead",
+   "cycle": "20261108-041914-c1",
+   "what": "stopped: The plan maker's trunk lay search (chain_trunk) is the part that fails, not the clean-up: of 5797 mm designer side-by-side length lost on planned Aleste/karabas-nano pairs, extract() trimming dropped 5 mm (0.1%) and 5792 mm (Aleste 4864, karabas 928) was never laid in the stored v62 plans;…"
   }
- ]
+ ],
+ "ended": "2026-11-08T04:20:16"
 }
