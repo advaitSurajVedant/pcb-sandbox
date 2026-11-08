@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Autopsy via/free label optimistic (E265 29/30 illegal; E435 0.05 mm no path, 6/21 in DRC) → push RFC 10-28 "A for both", no new diagnose](plan_autopsy_via_label_optimistic_check_rfc.md) — 11-07
 - [Write step's 1-net test ruled out the planned arm (E435 cap/via cost) → rewrite launch bead to hinted knob (grid-fine), run local <30 min](plan_diagnose_arm_ruled_out_swap_before_launch.md) — 11-07
 - [Last pass "no path" vs autopsy via path on same copper (E434) → diagnose done-when = per-net reason + relaxed arm (E435)](plan_finisher_no_path_vs_autopsy_path.md) — 11-07
 - [Opens route alone in seconds (E434 17/19) → read v63's last lay-alone stage per open before a "lay first" exp](plan_lone_net_routes_check_last_stage.md) — 11-07
