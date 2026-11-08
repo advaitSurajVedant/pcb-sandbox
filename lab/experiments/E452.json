@@ -12,11 +12,11 @@
  "why_new": "E343/E345 showed designer copper passes the true-shape pad check on full replay; E448 added a new bend lead-in/out check at the pin row that fails 0/29. This asks whether that new check uses E343's fix, and measures the designer's own copper at exactly those 29 gaps.",
  "bugfix": "",
  "steps": [],
- "status": "planned",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Duplicate of E451 (same question, created twice in PLAN 080723); no step run. E451 carries it.",
  "created": "2026-11-08T08:09:54",
  "by": "lead",
  "cycle": "20261108-080723-c1",
@@ -42,6 +42,13 @@
    "by": "lead",
    "cycle": "20261108-080723-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-08T08:14:19",
+   "by": "lead",
+   "cycle": "20261108-081340-c1",
+   "what": "stopped: Duplicate of E451 (same question, created twice in PLAN 080723); no step run. E451 carries it."
   }
- ]
+ ],
+ "ended": "2026-11-08T08:14:19"
 }
