@@ -25,11 +25,11 @@
    "note": "launch e439 launcher via gpu-run"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Time was not why block-first loses (same-job vs plain v63, one seed, rows runs/builder/e439/c1/rows.jsonl). 120-channel: stage 1 had a 438 s limit but quit at 93 s with 66 of 73 in-block connections unrouted (7 routed, same as E428), final 14 opens vs plain 12: those nets do not route in the stage-1 board as built, more time does not help. karabas-nano: stage 1 routed all 57 in-block nets in 9.7…",
  "created": "2026-11-08T04:08:06",
  "by": "lead",
  "cycle": "20261108-040349-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261108-042355-c1",
    "what": "budget +1: launch and read are separate steps under gpu-run (job then poll)"
+  },
+  {
+   "when": "2026-11-08T06:36:12",
+   "by": "lead",
+   "cycle": "20261108-063330-c1",
+   "what": "stopped: Time was not why block-first loses (same-job vs plain v63, one seed, rows runs/builder/e439/c1/rows.jsonl). 120-channel: stage 1 had a 438 s limit but quit at 93 s with 66 of 73 in-block connections unrouted (7 routed, same as E428), final 14 opens vs plain 12: those nets do not route in t…"
   }
- ]
+ ],
+ "ended": "2026-11-08T06:36:12"
 }
