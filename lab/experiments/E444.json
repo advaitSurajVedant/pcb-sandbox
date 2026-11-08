@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E353 planned via rows for every bundle by the pins before laying; this measures, on laid copper, a hop only where a crossing net is blocked, at the crossing, with lift arms instead of a hit list",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-08T04:54:57",
+   "cycle": "20261108-045103-c1",
+   "by": "builder",
+   "note": "lift-arm test at 12 crossings"
+  },
+  {
+   "when": "2026-11-08T05:04:37",
+   "cycle": "20261108-045103-c1",
+   "by": "builder",
+   "note": "result written runs/builder/e444/s1.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
