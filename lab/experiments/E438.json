@@ -17,6 +17,12 @@
    "cycle": "20261108-040349-c1",
    "by": "builder",
    "note": "tally laid-short trunk mm by lay check on Aleste/karabas"
+  },
+  {
+   "when": "2026-11-08T04:18:01",
+   "cycle": "20261108-041222-c1",
+   "by": "builder",
+   "note": "s2: trimmed 5 mm of 5797; 5792 mm never laid by plan maker"
   }
  ],
  "status": "running",
