@@ -28,7 +28,8 @@
   "E411",
   "E412",
   "E414",
-  "E418"
+  "E418",
+  "E419"
  ],
  "result": "",
  "owner_note": "",
@@ -260,6 +261,12 @@
    "by": "lead",
    "cycle": "20261107-154332-c1",
    "what": "read: E414 named what walls in the three stuck NunchukRF nets: one other net each (ground for the battery net, the Nunchuk ground for one data line), within 2-5 mm; the clock line needs a data net moved. Next (E418, builder step after the power-pin run): lift only that one net near the stuck wire,…"
+  },
+  {
+   "when": "2026-11-07T16:00:24",
+   "by": "lead",
+   "cycle": "20261107-155743-c1",
+   "what": "experiment E419: Smallest lifted set that lets both nets lay on NunchukRF: soft-cost stuck path or lift the put-back's own blocker"
   }
  ]
 }
