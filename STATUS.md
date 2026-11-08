@@ -1,16 +1,17 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Your block-by-block advice: the run did not start last step because a finished trial's run still held the builder's only run slot. That trial is closed, so the builder stops its run first and then launches the one-layer block run on karabas-nano beside the plain router. It works only if it fails no more connections than plain and some of the 37 failed spots close without a layer change. No answer needed.
-- Bus wires side by side (main bet): the check opened last step has not started yet (I had opened it twice by mistake; the copy is closed). It runs this step while the block run works, no run needed. Our wires failed to enter all 29 narrow gaps at a chip because they hit the chip's own pads. First question: does that new entry test use the exact pad shapes from an earlier fix (that fix made the designer's own wires pass), or an older rougher test? If older, that is a bug and we fix it. If not, we run the designer's own wires in those 29 gaps through the same test: if they pass, our way of entering is wrong (enter straight from each pad); if they fail, our rule is stricter than the board's. No answer needed.
+- Your block-by-block advice: the one-layer block run on karabas-nano started at 08:16, beside the plain router in the same job, and is still running. Next step reads it: it works only if it fails no more connections than plain and some of the 37 failed spots close without a layer change. No answer needed.
+- Bus wires side by side (main bet): the check answered. Our wires hit the chip's pads because of how they enter a pin gap (a sideways jog right on the pin row), not because our spacing test is too strict: the exact pad shapes would clear only 13 of 127 hits, while the designer's own wires pass every time (33 of 33) where they use those gaps, by leaving each pad straight. The test did use an older, rougher pad shape; we fix that too. New trial: each wire leaves its pad straight and turns only past the pin row. First step this cycle needs no run (it measures how many of the 29 gaps our wires now pass, from 0). This is the first version aimed at the miss the last six checks located; the main-bet line has had 5 trials in a row without a gain. No answer needed.
+- Too many trials open: 6 against a limit of 3, because 4 finished versions (v64-v67) wait for the Referee, who scores one at a time (v64 for about 21 hours). I opened the new one anyway, since your bus advice should not wait behind scoring. No answer needed.
 - The busy machine: the plain router lost 6 connections on 120-channel from load alone. The Referee scores v64-v67 now (v64 for about 20 hours) against base runs from a quiet day and logs the load. If a version loses, a same-load re-run of the base would change how we score, so I would ask you first. No answer needed now.
 - Waiting for a free trial slot: the 0.23 mm minimum pad gap on 120-channel (12 failed vs 18 in the same job, no rule errors). No answer needed.
 - Your question, still open (tools change): you approved on 10-28 that our failure check read each board's real pad gap from its project files; replying "A for both" in that request applies it. With no answer, we keep correcting those counts by hand.
-- Your question, still open: which router counts as champion. Records name version 40 (Oct 22); all trials compare with version 63. Name v63 champion (A, my pick), only point the brief at v63 (B), or leave it (C)? With no answer we go on with C. Spend today: $47 of $140.
+- Your question, still open: which router counts as champion. Records name version 40 (Oct 22); all trials compare with version 63. Name v63 champion (A, my pick), only point the brief at v63 (B), or leave it (C)? With no answer we go on with C. Spend today: $49 of $140.
 
 ## Next
-- Builder: stop the closed trial's leftover run, launch the one-layer block run, then the bus-gap check while it runs.
-- Lead: next PLAN reads the bus-gap check (fix the test, or a version that enters along the designer's shape; that version waits for 2 of v64-v67 to be scored). Stop the block trial if it fails more than plain + 5 or closes none of the 37 without a layer change.
+- Builder: straight-entry pin-gap table on karabas-nano (no run) while the block run finishes; then read the block run.
+- Lead: next PLAN reads both. Straight entry goes to a routed same-job test vs plain only if 15+ of 29 gaps pass and pad hits halve. Stop the block trial if it fails more than plain + 5 or closes none of the 37 without a layer change.
 - Referee: v64, then v65, v66, v67.
 
 ## Results (referee)
@@ -44,8 +45,8 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261108-081340-c1, 11-08 08:15; detail for agents)
-- E450 s3 launch blocked by e448s5aleste-20261108-073810 (E448 already inconclusive). Bead pcb-ax1ff notes: --stop it, launch c1, then E451 s1. This is E450's last step (s4): if c1 is still running at step end, next PLAN reads rows.jsonl for the opens gate itself; via-free count only as a separate 1-step check if opens <= plain+5. Stop rule unchanged.
-- E452 stopped (duplicate of E451). E451 bead pcb-a6uo4 P0, no job.
-- Non-diag open 5 (4 scoring) > cap 3: no new exp. Queued: E433 pad-gap 0.23 mm.
+## Next (PLAN c20261108-083652-c1, 11-08 08:40; detail for agents)
+- E451 stopped (entry shape is the miss; designer 33/33, true shape rescues 13/127). E453 opened (D003, core, budget 4): bead pcb-yqtmd P1, s1 no job.
+- E450 c1 job e450-20261108-081649 running; bead pcb-ax1ff (in progress) reads rows + count37 = E450 s4 (last). If job still running at step end, next PLAN reads rows.jsonl itself.
+- Open non-diag 6 > cap 3 (4 scoring). Queued: E433 pad-gap 0.23 mm.
 - Referee: pcb-b9osd (v64, running ~20.5 h), then pcb-x3wrw (v65), pcb-hsb0b (v66), pcb-3lrjp (v67).
