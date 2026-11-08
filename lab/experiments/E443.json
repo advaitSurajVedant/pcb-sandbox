@@ -1,0 +1,47 @@
+{
+ "id": "E443",
+ "title": "What does the designer do where our ribbons block a crossing net on karabas-nano?",
+ "directive": "D014",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "At the 12 spots where our ribbons block a single crossing net, the designer either leaves a gap in the ribbon, moves the ribbon to another layer as a group through a via row, dives the crosser under it, or routes it around; the count picks the mechanism for the next core version.",
+ "change": "Measure only: per open, is the crossing forced, which layers our ribbon takes there, and what the designer does at the same spot; table and counts.",
+ "check": "Table for all 12 opens with one of the four designer behaviours each, and the counts.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E277 counted bundle-to-bundle crossings across designer boards in general; this reads the 12 spots where our ribbon blocks one crosser on one board and asks what the designer did there.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-08T04:46:05",
+ "by": "lead",
+ "cycle": "20261108-044426-c1",
+ "similar": [
+  {
+   "id": "E353",
+   "score": 0.37
+  },
+  {
+   "id": "E221",
+   "score": 0.36
+  },
+  {
+   "id": "E232",
+   "score": 0.34
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano: v65 own run (E398 s2) leaves 15 wires-class opens, 12 blocked by 2+ planned-trunk nets, 9 by 3+ (E442)",
+ "history": [
+  {
+   "when": "2026-11-08T04:46:05",
+   "by": "lead",
+   "cycle": "20261108-044426-c1",
+   "what": "created"
+  }
+ ]
+}
