@@ -15,7 +15,8 @@
   "E432",
   "E433",
   "E434",
-  "E435"
+  "E435",
+  "E439"
  ],
  "result": "",
  "owner_note": "",
@@ -85,6 +86,12 @@
    "by": "lead",
    "cycle": "20261107-195656-c1",
    "what": "experiment E435: Why v63's last pass finds no path for Aleste's 21 via-class opens when the autopsy finds a via path on the same copper"
+  },
+  {
+   "when": "2026-11-08T04:08:06",
+   "by": "lead",
+   "cycle": "20261108-040349-c1",
+   "what": "experiment E439: Does block-first stage 1 route its in-block nets when its time limit grows with its net count"
   }
  ]
 }
