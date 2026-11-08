@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E373 measured v61 (movable trunks) with no block split; this is v63 and splits the loss by E427's blocks and by v63's stage snapshots to feed E428's stage order.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-07T18:53:16",
+   "cycle": "20261107-184842-c1",
+   "by": "builder",
+   "note": "measure in-block vs between bundle length loss by stage, no jobs"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
