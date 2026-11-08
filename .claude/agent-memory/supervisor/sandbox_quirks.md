@@ -27,6 +27,7 @@ metadata:
   under runs/. The lead wrote a new memory file fine in the same cycle. A one-off so far, so no RFC.
 - A step with subtype "timeout" hit the driver's wall cap of 5400 s. Its record has turns and session_id null, but
   the transcript still exists. Match it by its first timestamp. Background tasks started in that step die with it.
+- `bd defer --until`: "+75m" = 75 months; a bare local datetime is read as UTC. Use ISO UTC with Z, check defer_until.
 - pgrep here sees only the sandbox's own processes. For a job, read the heartbeat: `tools/gpu-run --status <id>`.
 - Bash blocks `f=~/...` (tilde in an assignment). Use the absolute path /home/advait/.claude/projects/... instead.
   The transcript lists every command twice. To list each command once: `grep -o '"command":"[^"]\{0,130\}' <f> | uniq | nl`
