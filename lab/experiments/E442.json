@@ -19,11 +19,11 @@
    "note": "count trunk blockers per open on v65's own run"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Cut tuning is not the fix; ribbon room is. On v65's own run (E398 s2, one run, final copper) karabas-nano's 15 wires-class opens are blocked by 3+ planned-trunk nets 9 times, 2 trunks 3, 1 trunk 2 (one KB7 run, 3 crossers vs cut threshold 4), none 1: lowering the cut frees at most 2 of 15. Aleste has only 4 wires opens (its other 23 are via 16, free 7), so the trunk lay's leftover cost is on kara…",
  "created": "2026-11-08T04:41:01",
  "by": "lead",
  "cycle": "20261108-043807-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261108-043807-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-08T04:44:58",
+   "by": "lead",
+   "cycle": "20261108-044426-c1",
+   "what": "stopped: Cut tuning is not the fix; ribbon room is. On v65's own run (E398 s2, one run, final copper) karabas-nano's 15 wires-class opens are blocked by 3+ planned-trunk nets 9 times, 2 trunks 3, 1 trunk 2 (one KB7 run, 3 crossers vs cut threshold 4), none 1: lowering the cut frees at most 2 of 15.…"
   }
- ]
+ ],
+ "ended": "2026-11-08T04:44:58"
 }
