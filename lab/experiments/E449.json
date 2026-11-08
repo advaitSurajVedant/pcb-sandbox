@@ -19,11 +19,11 @@
    "note": "diagnose extra opens of block-first on karabas/120-channel"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Section-first order is not the main blocker. karabas-nano block-first (same job, one seed) 67 opens vs plain 14; of the 60 extra opens 37 need a layer change that fits (block-first ends with 268 vias vs 400 plain), 20 are wire-blocked with stage-1 in-block nets only 24 of 94 blocker mentions (26%) and 0 blocked by stage-1 wires alone, 3 free; none of the 60 is an in-block net. 120-channel: stage…",
  "created": "2026-11-08T06:36:25",
  "by": "lead",
  "cycle": "20261108-063330-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261108-063330-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-08T07:02:20",
+   "by": "lead",
+   "cycle": "20261108-070038-c1",
+   "what": "stopped: Section-first order is not the main blocker. karabas-nano block-first (same job, one seed) 67 opens vs plain 14; of the 60 extra opens 37 need a layer change that fits (block-first ends with 268 vias vs 400 plain), 20 are wire-blocked with stage-1 in-block nets only 24 of 94 blocker mentio…"
   }
- ]
+ ],
+ "ended": "2026-11-08T07:02:20"
 }

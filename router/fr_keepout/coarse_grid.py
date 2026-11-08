@@ -29,12 +29,13 @@ class CoarseGrid:
         self.nx = max(1, math.ceil((x1 - self.x0) / cell))
         self.ny = max(1, math.ceil((y1 - self.y0) / cell))
         self._blk = {}
+        self.refs = {}   # E448: side key -> refs of the parts whose pads block it
 
     def cell_of(self, x, y):
         return (min(self.nx - 1, max(0, int((x - self.x0) // self.cell))),
                 min(self.ny - 1, max(0, int((y - self.y0) // self.cell))))
 
-    def add_obstacle(self, rect, layers, inflate=0.0):
+    def add_obstacle(self, rect, layers, inflate=0.0, ref=None):
         """rect=(xmin, ymin, xmax, ymax): blocks every cell side it crosses on `layers`."""
         xa, ya, xb, yb = rect[0] - inflate, rect[1] - inflate, rect[2] + inflate, rect[3] + inflate
         c = self.cell
@@ -45,6 +46,8 @@ class CoarseGrid:
             for iy in range(max(0, int((ya - self.y0) // c)), min(self.ny, int((yb - self.y0) // c) + 1)):
                 for l in layers:
                     self._blk.setdefault(("h", l, ix, iy), []).append((ya, yb))
+                    if ref:
+                        self.refs.setdefault(("h", l, ix, iy), set()).add(ref)
         for iy in range(max(0, int((ya - self.y0) // c) - 1), min(self.ny - 1, int((yb - self.y0) // c) + 1)):
             ly = self.y0 + (iy + 1) * c
             if not (ya <= ly <= yb):
@@ -52,6 +55,8 @@ class CoarseGrid:
             for ix in range(max(0, int((xa - self.x0) // c)), min(self.nx, int((xb - self.x0) // c) + 1)):
                 for l in layers:
                     self._blk.setdefault(("v", l, ix, iy), []).append((xa, xb))
+                    if ref:
+                        self.refs.setdefault(("v", l, ix, iy), set()).add(ref)
 
     def add_segment(self, x1, y1, x2, y2, width, layers, inflate=0.0):
         """A track (or board-edge line) as small boxes along it, so diagonals do not block their whole bbox."""
@@ -65,8 +70,9 @@ class CoarseGrid:
     def add_board(self, d, layers, inflate=None):
         """Load every obstacle class of plan_input.load() output: pads, tracks, keepouts, board edge."""
         inf = d["clearance"] if inflate is None else inflate
-        for rect, ly in d["obstacles"]:
-            self.add_obstacle(rect, ly or layers, inf)
+        refs = d.get("obst_ref") or []
+        for i, (rect, ly) in enumerate(d["obstacles"]):
+            self.add_obstacle(rect, ly or layers, inf, refs[i] if i < len(refs) else None)
         for x1, y1, x2, y2, w, ly in d.get("segments", ()):
             if ly in layers:
                 self.add_segment(x1, y1, x2, y2, w, [ly], inf)

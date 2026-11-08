@@ -23,6 +23,12 @@
    "cycle": "20261108-063330-c1",
    "by": "builder",
    "note": "per-gap capacity at pin rows in corridor search behind PCB_E448"
+  },
+  {
+   "when": "2026-11-08T07:03:55",
+   "cycle": "20261108-070038-c1",
+   "by": "builder",
+   "note": "tighten pool to one part's pin row, recount, per-gap lay"
   }
  ],
  "status": "running",
