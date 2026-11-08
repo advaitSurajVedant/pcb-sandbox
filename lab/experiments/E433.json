@@ -1,0 +1,54 @@
+{
+ "id": "E433",
+ "title": "Does a 0.23 mm Freerouting floor cut 120-channel's via opens at the full budget?",
+ "directive": "D016",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "At v63's full budget, the 0.23 floor (E432_FLOOR env, already in the wrapper) gets the floor-blocked nets out of their pins, so 120-channel's via-class opens fall with no new solder-mask errors. Measures only; a fix version follows if it holds.",
+ "change": "None to the router: 3 runs of v63 on 120-channel with E432_FLOOR=0.23, added as an arm to the combined E429/E413 launcher so it shares that job's slot.",
+ "check": "Per run vs v63's 3 scored runs on 120-channel: opens by cause, vias, solder_mask_bridge, other DRC, shorts. Holds if via-class opens are at or below 3 in the median run, total opens below v63's best run, 0 solder_mask_bridge, no new DRC type, 0 shorts.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E432 measured DRC at full budget only for 0.264 and ran 0.23 at 400 s; this is the 0.23 floor at the full v63 budget, 3 runs.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-07T19:38:45",
+   "cycle": "20261107-193538-c1",
+   "by": "builder",
+   "note": "add 0.23 floor arm to launcher"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-07T19:37:04",
+ "by": "lead",
+ "cycle": "20261107-193538-c1",
+ "similar": [
+  {
+   "id": "E432",
+   "score": 0.53
+  },
+  {
+   "id": "E176",
+   "score": 0.46
+  },
+  {
+   "id": "E159",
+   "score": 0.23
+  }
+ ],
+ "tasks": [],
+ "target": "via on 120-channel: v63 run c1 has 12 opens (free 2, via 7, wires 3), 236 vias vs designer 285; Freerouting lays 0 vias on the via-class nets because they cannot leave the pin at the 0.264 floor (E431); E432: 0 solder_mask_bridge at 0.264, 0.23, 0.1778, but its 400 s local runs could not rank opens",
+ "history": [
+  {
+   "when": "2026-11-07T19:37:04",
+   "by": "lead",
+   "cycle": "20261107-193538-c1",
+   "what": "created"
+  }
+ ]
+}

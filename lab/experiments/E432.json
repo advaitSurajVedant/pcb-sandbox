@@ -19,11 +19,11 @@
    "note": "measure DRC/opens at mask floors"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The wrapper's mask floor (0.264 against net class 0.1778) is the part that blocks pin escape on 120-channel, and lowering it costs nothing in solder mask: solder_mask_bridge 0 at 0.264 (v63 3 runs), 0.23 and 0.1778 (local); other DRC unchanged (net class adds 1 dangling track). Opens could not be ranked: local 400 s runs gave 63 (0.23) and 94 (0.1778) vs v63 12 at ~70x the time. Next: a scoped Fr…",
  "created": "2026-11-07T19:25:05",
  "by": "lead",
  "cycle": "20261107-192145-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261107-192145-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-07T19:36:10",
+   "by": "lead",
+   "cycle": "20261107-193538-c1",
+   "what": "stopped: The wrapper's mask floor (0.264 against net class 0.1778) is the part that blocks pin escape on 120-channel, and lowering it costs nothing in solder mask: solder_mask_bridge 0 at 0.264 (v63 3 runs), 0.23 and 0.1778 (local); other DRC unchanged (net class adds 1 dangling track). Opens could…"
   }
- ]
+ ],
+ "ended": "2026-11-07T19:36:10"
 }
