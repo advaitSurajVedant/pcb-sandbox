@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E343 fixed the pad check for full designer replay (R .387 to .473) but left pad stops at lane starts in pin rows; E448 added a new bend lead-in/out check at the pin row. This asks whether that bend check uses E343's fix, and whether the designer's own copper at the 29 gap decisions passes it.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-08T08:16:56",
+   "cycle": "20261108-081340-c1",
+   "by": "builder",
+   "note": "read whether bend check uses E343 true-shape pad check; designer replay at 29 gaps"
+  },
+  {
+   "when": "2026-11-08T08:35:28",
+   "cycle": "20261108-081340-c1",
+   "by": "builder",
+   "note": "s1 done: bend check is old rect, but 114/127 hits real; designer passes 33/33"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
