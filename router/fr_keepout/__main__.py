@@ -784,6 +784,37 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
                 wiring = staged.fixed_wiring(ses1_text)
                 info["staged"]["fixed_items"] = len(wiring.splitlines())
                 text = staged.with_wiring(text, wiring)
+    if os.environ.get("PCB_E428") == "1" and not ses1_text:  # E428 (default off): stage 1 = nets inside one block, whole board; stage 2 = all nets, stage-1 copper kept as normal wires
+        from router.fr_keepout import blockfirst, staged
+        bf = blockfirst.load(inp)
+        info["block_first"] = {"split": bool(bf)}
+        if bf:
+            tok = staged.net_tokens(text)
+            keep = {n for n in bf["intra"] if n in tok}
+            info["block_first"].update({"intra_nets": len(bf["intra"]), "in_dsn": len(keep)})
+            left1, jt1 = base.plan(budget_s, time.monotonic() - t0)
+            share1 = float(os.environ.get("PCB_E428_SHARE", "0.3"))  # stage 1 gets this share of the time left; stage 2 gets the rest
+            if keep and jt1 >= 15:
+                dsn1, ses1 = work / "stage1.dsn", work / "stage1.ses"
+                dsn1.write_text(staged.only_nets(text, keep))
+                cmd1 = [str(base.FREEROUTING), "-de", str(dsn1), "-do", str(ses1), "-mt", str(base.THREADS),
+                        f"--router.job_timeout={base._hms(max(5, int(jt1 * share1)))}"]
+                if NO_FANOUT:
+                    cmd1.append("--router.fanout.enabled=false")
+                t1 = time.monotonic()
+                with open(work / "freerouting-stage1.log", "w") as log:
+                    try:
+                        subprocess.run(cmd1, stdout=log, stderr=subprocess.STDOUT, timeout=left1 * share1, cwd=work)
+                    except subprocess.TimeoutExpired:
+                        info["block_first"]["stage1_killed"] = True
+                info["block_first"]["stage1_s"] = round(time.monotonic() - t1, 1)
+                sc1 = base._SCORE.findall((work / "freerouting-stage1.log").read_text(errors="replace"))
+                if sc1:
+                    info["block_first"]["stage1_unrouted"] = int(sc1[-1][1])
+                if ses1.exists() and ses1.stat().st_size > 0:
+                    wiring = blockfirst.route_wiring(staged.fixed_wiring(ses1.read_text(), to_dsn=True, tokens=tok))
+                    info["block_first"]["wires_kept"] = len(wiring.splitlines())
+                    text = staged.with_wiring(text, wiring)   # normal wires: ses1_text stays empty, so no merge_ses
     if REGIONS and not ses1_text:
         from router.fr_keepout import regions, staged
         pd = regions.pad_dump(inp)

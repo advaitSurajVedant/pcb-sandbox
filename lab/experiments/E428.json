@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "Orders nets by schematic block membership before any wire is laid, in two stages on the whole board; E132, E192 and E362 reordered or re-laid by blocker after a route, E071 placed parts by block, E427 only measured.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-07T18:12:32",
+   "cycle": "20261107-180530-c1",
+   "by": "builder",
+   "note": "block-first stage order switch + dry table"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
