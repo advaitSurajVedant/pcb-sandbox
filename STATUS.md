@@ -7,7 +7,7 @@
 - Your decision of 11-03 to count each wire once in the bus measure is not in the tool yet (only the layer-name part was applied), so the brief's bus line (0.483) is old and double counted. Applying it makes the brief honest; nothing else changes. If you meant only the layer part, say so; with no answer we keep counting by script.
 - Your question, still open (tools change): you approved on 10-28 that our failure check read each board's real pad gap from its project files; replying "A for both" in that request applies it. With no answer, we keep correcting those counts by hand.
 - Your question, still open: which router counts as champion. Records name version 40 (Oct 22); all trials compare with version 63. Name v63 champion (A, my pick), only point the brief at v63 (B), or leave it (C)? With no answer we go on with C.
-- Spend today: $119 of $140 (runs pause until tomorrow once it is spent); no builder step until the bus trial ends, to save the rest for reading it. No answer needed.
+- Spend today: $120 of $140 (runs pause until tomorrow once it is spent); no builder step until the bus trial ends, to save the rest for reading it. No answer needed.
 ## Next
 - Builder: no task until job e465-20261108-145139 ends (~15:50); the reader runs/builder/e465/read_s4.py is written (pcb-e39uw closed).
 - Lead next PLAN after ~15:50: run `python3 runs/builder/e465/read_s4.py` (all arms still "missing" at 15:00, job heartbeat live). Pass for e465 or e465mov -> follow-up exp to register a version (parent v63). Fail -> stop E465, lesson names the part (crossers blocked? pass 1 erased?), then the group hop only if crossers are the cause (E383/E353/E444/E463 hop lessons first).
