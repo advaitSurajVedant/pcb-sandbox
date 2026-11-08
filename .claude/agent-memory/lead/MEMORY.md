@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [gpu-run launches only as bare first-word `tools/gpu-run ...` (E453 s5 exit 70) → quote it in bead; job late → budget +1 read](plan_gpu_run_bare_first_word.md) — 11-08
 - [Bead title "after job ends" + in-progress poll bead → builder idled a step (E453 s4) → title "Do now (no job)"](plan_bead_title_wait_word_idles_builder.md) — 11-08
 - [Shape fix kept gains, regressed rejects (E453 pad hits 7->23) → per-decision first-passing variant + join predictor](plan_fix_regression_first_passing_variant.md) — 11-08
 - [Launcher edited same step → gpu-run refuses (E450 s4 lost) → spec write+dry-run step N, launch step N+1](plan_launcher_edit_one_step_before_launch.md) — 11-08

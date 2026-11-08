@@ -2,16 +2,16 @@
 
 ## Now
 - Your block-by-block advice: the repeat run passed its test, so the block-first router goes to the Referee. Side by side in one run, it failed 11 connections against plain's 12 on 120-channel, and 17 against 27 on karabas-nano, with no shorts and the same rule errors (199 of karabas's 200 are solder-mask gaps its own pads cause, in both). Caution: plain had a bad run there (14 in the first repeat, 10 for the champion), so 17 may not beat plain in the Referee's runs. The Referee tries it with one run first, and only runs the full three if that shows a gain. No answer needed.
-- Bus wires side by side (main bet): the machine is free now, so the routed test against plain on karabas-nano starts this step. The fix gives the new pin-row entry shape at 113 of 160 spots (old way: 8), none touching a pad. Last step, then a read: it becomes a version only if it fails no more connections, has no worse rule errors and keeps more wire side by side; else it stops with the numbers. No answer needed.
+- Bus wires side by side (main bet): the routed test against plain started at 11:34 and should end about 12:00. I gave it one extra step so the read happens after the job lands; that is the hard stop. It becomes a version only if it fails no more connections than plain, has no worse rule errors and keeps more wire side by side; else it stops with the numbers. No answer needed.
 - The slow part is now the Referee, not building: five finished versions wait (v64 to v67 and the block-first one), each about a day for three runs. No new trial until they clear. No answer needed.
 - The busy machine: the Referee scores against base runs from a quiet day and logs the load. If a version loses, a same-load re-run of the base would change how we score, so I would ask you first. No answer needed now.
 - Waiting for a free trial slot: the 0.23 mm minimum pad gap on 120-channel (12 failed vs 18 in the same job). No answer needed.
 - Your question, still open (tools change): you approved on 10-28 that our failure check read each board's real pad gap from its project files; replying "A for both" in that request applies it. With no answer, we keep correcting those counts by hand.
 - Your question, still open: which router counts as champion. Records name version 40 (Oct 22); all trials compare with version 63. Name v63 champion (A, my pick), only point the brief at v63 (B), or leave it (C)? With no answer we go on with C.
-- Your question from 11-07, still open: versions waiting only for the Referee count against the limit of three open trials, which stalls new work. With no answer we keep the limit. Spend today: $68 of $140.
+- Your question from 11-07, still open: versions waiting only for the Referee count against the limit of three open trials, which stalls new work. With no answer we keep the limit. Spend today: $69 of $140.
 ## Next
-- Builder (last step of the bus-wire trial): first, start the test with one command (exactly as the task says); then write the read script and try it on the block run's rows. When the job ends, read it: version or stop.
-- Lead: when the bus-wire job lands, version to the Referee only if it passes all four checks; else stop it with the numbers. If the launch is refused again, stop it as "not measured, ready to launch".
+- Builder (bus-wire trial, step 7 of 8): check the job; if it ended, read it and decide version or stop by the rule written beforehand; if not, prepare both outcomes (version command, stop lesson) and read it next step.
+- Lead: check the read against the rows (rule errors by type); version to the Referee only on all checks, else stop it with the numbers and the part that failed.
 - Referee: v64 third run due about 12:20, then v65, v66, v67, then block-first (one run first).
 
 ## Results (referee)
