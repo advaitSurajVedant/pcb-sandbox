@@ -31,13 +31,13 @@
    "note": "launch same-job pad-gap screen, register version"
   }
  ],
- "status": "scoring",
+ "status": "stopped",
  "versions": [
   "fr-padgap-v1"
  ],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The wrapper's 0.264 mm pad-gap floor is protective, not the 120-channel limit: at the board's own 0.200 mm, Freerouting stage 1 matches plain (29 unrouted) but leaves 200 solder-mask-bridge and 229 clearance errors; legalize then deletes 657 wires (opens 29 -> 133) and later passes recover to 86 vs plain 12. Keep 0.264; 120-channel's 7 via opens need another lever.",
  "created": "2026-11-08T13:53:20",
  "by": "lead",
  "cycle": "20261108-134941-c1",
@@ -75,6 +75,13 @@
    "by": "builder",
    "cycle": "20261108-141107-c1",
    "what": "version fr-padgap-v1 registered"
+  },
+  {
+   "when": "2026-11-08T14:55:20",
+   "by": "lead",
+   "cycle": "20261108-145435-c1",
+   "what": "stopped: The wrapper's 0.264 mm pad-gap floor is protective, not the 120-channel limit: at the board's own 0.200 mm, Freerouting stage 1 matches plain (29 unrouted) but leaves 200 solder-mask-bridge and 229 clearance errors; legalize then deletes 657 wires (opens 29 -> 133) and later passes recover…"
   }
- ]
+ ],
+ "ended": "2026-11-08T14:55:20"
 }
