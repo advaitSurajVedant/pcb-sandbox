@@ -25,11 +25,11 @@
    "note": "launch cut run, check v63 settings"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The cut step fails: removing exactly the v63 run-2 trunk runs that blocked failed connections (6 on Aleste, 13 on karabas-nano) freed nothing: Aleste 35 opens (wires 6) vs 33-36 in v63's runs, karabas-nano 18 (wires 17) vs 12-14. The earlier gain from cutting trunks (v65, 185+42 runs cut) came from room freed in general, not from the runs in a failed connection's way. Not read further (what block…",
  "created": "2026-11-07T15:18:28",
  "by": "lead",
  "cycle": "20261107-151551-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261107-152734-c1",
    "what": "budget +1: step 3 reads the cut run's rows; the launch took step 2"
+  },
+  {
+   "when": "2026-11-07T18:28:45",
+   "by": "lead",
+   "cycle": "20261107-182759-c1",
+   "what": "stopped: The cut step fails: removing exactly the v63 run-2 trunk runs that blocked failed connections (6 on Aleste, 13 on karabas-nano) freed nothing: Aleste 35 opens (wires 6) vs 33-36 in v63's runs, karabas-nano 18 (wires 17) vs 12-14. The earlier gain from cutting trunks (v65, 185+42 runs cut)…"
   }
- ]
+ ],
+ "ended": "2026-11-07T18:28:45"
 }
