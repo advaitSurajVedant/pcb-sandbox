@@ -33,7 +33,9 @@
   "E420",
   "E421",
   "E422",
-  "E423"
+  "E423",
+  "E424",
+  "E426"
  ],
  "result": "",
  "owner_note": "",
@@ -307,6 +309,18 @@
    "by": "lead",
    "cycle": "20261107-174037-c1",
    "what": "experiment E423: Finisher sees each pin's real gap: exact pad shapes and the pair's own clearance near pads"
+  },
+  {
+   "when": "2026-11-07T17:54:01",
+   "by": "lead",
+   "cycle": "20261107-175115-c1",
+   "what": "experiment E424: Wire the near-pad pair gap into the finisher: poncho GND and every other sealed end on v63"
+  },
+  {
+   "when": "2026-11-07T17:54:27",
+   "by": "lead",
+   "cycle": "20261107-175115-c1",
+   "what": "experiment E426: Our whole-layer pours on unclean boards: designer's zone or our pick, and how many open ends they seal"
   }
  ]
 }

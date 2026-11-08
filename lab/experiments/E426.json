@@ -1,0 +1,47 @@
+{
+ "id": "E426",
+ "title": "Our whole-layer pours on unclean boards: designer's zone or our pick, and how many open ends they seal",
+ "directive": "D015",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Some of our pours are not the designer's (the pour stage picks a signal net or a layer the designer kept free), and those pours seal open ends that would have a path without them",
+ "change": "No version, no job. For each pour on a layer that holds an open end's pad in v63 run 3 (all 10 unclean boards; test by pad layer, not by box share): is there a designer zone of that net on that layer (starter or designer board), and which code path in the pour stage chose it; then remove that pour alone and re-run the autopsy path test: how many open ends gain a path",
+ "check": "A table per pour: net, layer, signal or power, designer zone yes/no, chosen by which rule, open ends that gain a path without it. Decides: if non-designer pours seal 5 or more open ends, a pour bugfix experiment; else drop the pour lead with the counts",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-07T17:54:27",
+ "by": "lead",
+ "cycle": "20261107-175115-c1",
+ "similar": [
+  {
+   "id": "E222",
+   "score": 0.41
+  },
+  {
+   "id": "E422",
+   "score": 0.41
+  },
+  {
+   "id": "E181",
+   "score": 0.33
+  }
+ ],
+ "tasks": [],
+ "target": "walled and wires on P8000, OpenHardwareExG, PSLab, ponchoeduciaaiot, Balthazar: v63 run 3 pours a whole layer on 5 nets on 4 unclean boards (3 are signal nets: P8000 Net-(D1-Pad7) F.Cu and /PC5 B.Cu, Balthazar row3 In1.Cu), 72 open-end pads sit on those layers; poncho's BOTTOM Net-(R14-Pad2) pour was missed by the 90% box test",
+ "history": [
+  {
+   "when": "2026-11-07T17:54:27",
+   "by": "lead",
+   "cycle": "20261107-175115-c1",
+   "what": "created"
+  }
+ ]
+}

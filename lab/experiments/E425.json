@@ -1,0 +1,47 @@
+{
+ "id": "E425",
+ "title": "Two-pass trunk router: route, find this run's own blocking trunk runs, cut only those, route again",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "The blockers differ run to run, so the router must find its own: after pass 1, the trunk runs whose copper lies on a failed connection's best path are cut and Freerouting runs again; this frees most trunk-blocked opens while keeping nearly all side-by-side length",
+ "change": "Step 1 (no job): a committed launcher in router/ for v63 + pass 2: after pass 1, name the trunk runs on each failed connection's path (same test as E416), cut them (E398's cut switch with a run-id list), re-run Freerouting on the rest of the time budget; dry-run the naming on v63 c1 and c3 final boards and compare with E416/E417's lists. Step 2, only if E417's gate passes: one run on Aleste and karabas-nano. Step 3: register the version",
+ "check": "Step 1 GO: the dry-run names a blocker list per run and covers at least 4 of 6 (Aleste) and 5 of 7 (karabas) of E416's named blockers on run 2. Step 2 GO for a version: opens <= v65 test (Aleste 22, karabas 17) and Aleste side-by-side mm >= v63 mean - 69, same script as E415/E416. If E417's gate fails, stop after step 1 with its numbers",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E417 cuts a fixed list from run 2; E398/v65 cuts every run near a gap; this finds each run's own blockers inside the router and re-routes, which E417 s1 showed is needed because the lists do not repeat on Aleste",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-07T17:54:19",
+ "by": "lead",
+ "cycle": "20261107-175115-c1",
+ "similar": [
+  {
+   "id": "E417",
+   "score": 0.59
+  },
+  {
+   "id": "E398",
+   "score": 0.46
+  },
+  {
+   "id": "E416",
+   "score": 0.38
+  }
+ ],
+ "tasks": [],
+ "target": "wires on Aleste, karabas-nano: v63 run 2 has 6 + 13 trunk-blocked opens; v65's blanket cut closed 5 of 6 / 9 of 13 but lost 2,481 mm side by side on Aleste, 95% from runs that blocked nothing; stored blocker lists recur 4-5 of 7 on karabas, 0-2 of 6 on Aleste across v63 c1-c3 (E417 s1)",
+ "history": [
+  {
+   "when": "2026-11-07T17:54:19",
+   "by": "lead",
+   "cycle": "20261107-175115-c1",
+   "what": "created"
+  }
+ ]
+}
