@@ -73,7 +73,8 @@
   "E458",
   "E459",
   "E460",
-  "E461"
+  "E461",
+  "E462"
  ],
  "result": "",
  "owner_note": "",
@@ -671,6 +672,12 @@
    "by": "lead",
    "cycle": "20261108-133618-c1",
    "what": "experiment E461: Where Aleste's whole bus gap sits: split the 5806 mm by plan coverage and, on pairs the plan carries, why the two trunks are not side by side"
+  },
+  {
+   "when": "2026-11-08T13:45:53",
+   "by": "lead",
+   "cycle": "20261108-134304-c1",
+   "what": "experiment E462: Which boards really lose bus length: count each wire once on all boards and split each board's gap by plan coverage"
   }
  ]
 }

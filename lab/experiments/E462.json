@@ -1,0 +1,47 @@
+{
+ "id": "E462",
+ "title": "Which boards really lose bus length: count each wire once on all boards and split each board's gap by plan coverage",
+ "directive": "D002",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Counted once per net set, the suite's bus gap is far smaller than 35808-17288 mm and Aleste is not three quarters of it; the board and coverage class (planned/unplanned) with the largest real gap names the next core version",
+ "change": "No router change, no job: generalise scripts/e461_dedup.py to every board of the v64 scoring run (fr-keepout@v64-e14-c3 s0 autopsy bundle_report): designer/ours/kept mm on distinct net sets (each net counted once, in the bundle where the designer keeps most of it), split both/one/none by stored-plan coverage (data/trunks-v62); check whether the 19 nets the current offline lay adds over the stored plan (73 vs 54) include Aleste's D25-D70, D62-D89, D31-D89, D30-X1",
+ "check": "runs/builder/e462/read.md: ranked table per board (old per-pair gap, count-once gap, planned/unplanned share), suite totals old vs once; Aleste row matches E461 (about 1992 mm). Decision rule: if the largest both-planned count-once gap on any board is under 500 mm, the ribbon idea closes and the next core version extends plan coverage (target = the board with the largest unplanned gap); else the next core version lays that board's planned buses as ribbons",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E461 split Aleste only; this is the whole suite on the count-once basis the owner accepted 11-03 (never applied in the tool)",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-08T13:45:53",
+ "by": "lead",
+ "cycle": "20261108-134304-c1",
+ "similar": [
+  {
+   "id": "E461",
+   "score": 0.46
+  },
+  {
+   "id": "E332",
+   "score": 0.32
+  },
+  {
+   "id": "E459",
+   "score": 0.28
+  }
+ ],
+ "tasks": [],
+ "target": "",
+ "history": [
+  {
+   "when": "2026-11-08T13:45:53",
+   "by": "lead",
+   "cycle": "20261108-134304-c1",
+   "what": "created"
+  }
+ ]
+}
