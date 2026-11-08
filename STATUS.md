@@ -8,7 +8,7 @@
 - Your scoring advice (judge a fix on the part of the board it touches): the fill fix (refuse a copper fill that walls in other nets' failed connections) waits for a job slot; both slots are busy (the block-by-block trial and the Referee's scoring). So the builder now writes one launcher that runs its 3 trial runs and the walled-power-pin trial together in one slot, instead of 4 jobs one after another. It counts only if P8000 has 4 or more fewer failed connections than the champion's best run (13), no board gets worse and no new errors. No answer needed.
 - Walled power pins (narrower wires at the pin): runs in that shared job. Counts only if walled failures fall from 13 to 3 or fewer and OpenHardwareExG ends with no failures and no errors. No answer needed.
 - The Referee is still scoring v64 (the fallback router with bus wire ends put exactly on their pads; 3 runs since 11:37), then v65 (bus wires that leave gaps for crossing wires). No answer needed.
-- Champions: router v63 (46 of 56 boards clean in all 3 runs; 99 failed connections in its third run; side-by-side score .708); placement joint-search-v5, 19 of 35. Spend today: $110 of $140.
+- Champions: router v63 (46 of 56 boards clean in all 3 runs; 99 failed connections in its third run; side-by-side score .708); placement joint-search-v5, 19 of 35. Spend today: $112 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.

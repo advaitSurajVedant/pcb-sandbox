@@ -1,1 +1,1 @@
-{"cycle": "20261106-061411-c1", "action": "continue", "retry_step": "", "reason": "API/DNS outage (ENOTFOUND) failed 6 steps from 05:35 to 07:12; it has cleared (this step reached the API), next cycle replans", "human": ""}
+{"cycle": "20261107-201539-c1", "action": "retry", "retry_step": "referee", "reason": "v64 job e14-v64-r123-20261107-113733 is still running (healthy, ~23 h like v63's); do pcb-ycllp now (champions.json dev-v2-rs2 v40 vs v63, no job needed), keep pcb-b9osd in_progress, then stop", "human": ""}
