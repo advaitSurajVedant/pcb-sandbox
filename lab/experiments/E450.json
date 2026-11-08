@@ -23,6 +23,12 @@
    "cycle": "20261108-075950-c1",
    "by": "builder",
    "note": "control rate at closed via spots; one-layer stage-1 variant behind PCB_E450"
+  },
+  {
+   "when": "2026-11-08T08:11:20",
+   "cycle": "20261108-080723-c1",
+   "by": "builder",
+   "note": "launch one-layer bf run, script 37-spot count"
   }
  ],
  "status": "running",
