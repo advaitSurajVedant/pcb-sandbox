@@ -1,0 +1,47 @@
+{
+ "id": "E427",
+ "title": "Blocks by sheet or area on the unclean boards: are the opens inside a block or between blocks?",
+ "directive": "D016",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Designers build a board block by block (one schematic sheet or one chip with its helpers per area). If most of our wires-class and free opens sit inside one block whose parts are compact, routing each block's own nets first, confined to its area, then the between-block nets, should close them and let each block be checked alone and fast; if most opens are between blocks, the hard part is the between-block step.",
+ "change": "No router change. A script splits each unclean board into blocks (schematic sheet from the footprint path's first uuid when the board has more than one sheet, else spatial clusters of footprint centres), and tabulates per board: blocks, parts per block, box area share, nets inside one block vs spanning blocks, v63 run 3 opens by cause inside vs between blocks, and how much of the designer's intra-block copper leaves the block's box.",
+ "check": "GO to a block-first routing step if on 2 or more boards at least half the wires+free opens are inside one block and those blocks' boxes cover under 40% of the board each; if the designer routes block internals mostly outside the box, step 2 is order-only (no area confinement); if most opens are between blocks, step 2 targets the between-block nets.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E071 placed parts by schematic section and found placement was not the gap; this routes by block (internal nets first in their own area, then between blocks) and first measures where the opens sit relative to the blocks.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-07T18:01:36",
+ "by": "lead",
+ "cycle": "20261107-175913-c1",
+ "similar": [
+  {
+   "id": "E397",
+   "score": 0.42
+  },
+  {
+   "id": "E207",
+   "score": 0.38
+  },
+  {
+   "id": "E071",
+   "score": 0.35
+  }
+ ],
+ "tasks": [],
+ "target": "wires and free on Aleste, karabas-nano, PSLab, P8000, OpenHardwareExG, 120-channel: 69 wires + 62 free of 280 opens (dev-v2 autopsy); v63 run 3 has 48 wires + 5 free of 99",
+ "history": [
+  {
+   "when": "2026-11-07T18:01:36",
+   "by": "lead",
+   "cycle": "20261107-175913-c1",
+   "what": "created"
+  }
+ ]
+}
