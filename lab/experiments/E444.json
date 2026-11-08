@@ -25,11 +25,11 @@
    "note": "result written runs/builder/e444/s1.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "A local ribbon hop at blocked crossings does not free karabas-nano's opens: the blockage is not at the crossing. Of 12 ribbon-blocked wires opens on v65's own run, lifting only ribbon copper in a 6 mm window lays 1 (/~{INT}, which also lays with only non-ribbon copper lifted, so not ribbon-caused); lifting all foreign copper there also lays 1; at 10 mm ribbon-only lays 8 but lifts 270-330 segment…",
  "created": "2026-11-08T04:53:41",
  "by": "lead",
  "cycle": "20261108-045103-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261108-045103-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-08T05:07:46",
+   "by": "lead",
+   "cycle": "20261108-050600-c1",
+   "what": "stopped: A local ribbon hop at blocked crossings does not free karabas-nano's opens: the blockage is not at the crossing. Of 12 ribbon-blocked wires opens on v65's own run, lifting only ribbon copper in a 6 mm window lays 1 (/~{INT}, which also lays with only non-ribbon copper lifted, so not ribbon…"
   }
- ]
+ ],
+ "ended": "2026-11-08T05:07:46"
 }

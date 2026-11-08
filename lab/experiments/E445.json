@@ -1,0 +1,60 @@
+{
+ "id": "E445",
+ "title": "Which rule picks the designer's pad gap for each bus ribbon on Aleste and karabas-nano",
+ "directive": "D003",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Our bus lay puts ribbons in other pad gaps than the designer; a simple rule computed from pins and ratsnest alone (fewest straight lines of other nets crossing the gap, nearest the pin-to-pin line, or most room for vias beside it) picks the designer's gap for most trunks, and would move most of the 77 wrong-gap opens.",
+ "change": "No router change, no job. A script over the E322 shared-gap Aleste lay and v65's karabas-nano own run (E398 s2): per trunk net, list candidate pad gaps along its ribbon, the designer's gap, ours, and each rule's pick; per rule the match rate with the designer and how many of E440's 77 wrong-gap opens it would move to the designer's gap.",
+ "check": "Best rule matches the designer on well over half the trunks on both boards and covers most of the 77 -> core version 'pick ribbon gap by that rule' when a scoring slot frees; else the gap choice is not rule-reachable from pins and learning or a different lever is next.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E440/E441 measured that we pick the wrong gap; this tests which rule from pins and ratsnest alone reproduces the designer's gap, on two boards, before any version",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-08T05:09:19",
+   "cycle": "20261108-050600-c1",
+   "by": "builder",
+   "note": "measure pad-gap pick rules vs designer on Aleste and karabas-nano"
+  },
+  {
+   "when": "2026-11-08T05:13:10",
+   "cycle": "20261108-050600-c1",
+   "by": "builder",
+   "note": "result: R2 52% Aleste / 35% karabas vs 29/22 chance; check fails"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-08T05:07:55",
+ "by": "lead",
+ "cycle": "20261108-050600-c1",
+ "similar": [
+  {
+   "id": "E441",
+   "score": 0.56
+  },
+  {
+   "id": "E440",
+   "score": 0.46
+  },
+  {
+   "id": "E443",
+   "score": 0.35
+  }
+ ],
+ "tasks": [],
+ "target": "wires on Aleste, karabas-nano: E440 found 77 of 95 extra Aleste opens blocked by our trunk copper on the designer's layer but in another pad gap; v65 own run leaves karabas 15 wires opens, 12 blocked by 2+ ribbons; E444 showed a local hop frees 1 of 12",
+ "history": [
+  {
+   "when": "2026-11-08T05:07:55",
+   "by": "lead",
+   "cycle": "20261108-050600-c1",
+   "what": "created"
+  }
+ ]
+}

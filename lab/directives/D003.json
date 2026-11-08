@@ -64,7 +64,8 @@
   "E189",
   "E196",
   "E203",
-  "E444"
+  "E444",
+  "E445"
  ],
  "result": "",
  "owner_note": "",
@@ -548,6 +549,12 @@
    "by": "lead",
    "cycle": "20261108-045103-c1",
    "what": "experiment E444: Do karabas-nano's 12 ribbon-blocked opens lay when the ribbon steps aside at the crossing, and does a via row fit there"
+  },
+  {
+   "when": "2026-11-08T05:07:55",
+   "by": "lead",
+   "cycle": "20261108-050600-c1",
+   "what": "experiment E445: Which rule picks the designer's pad gap for each bus ribbon on Aleste and karabas-nano"
   }
  ]
 }
