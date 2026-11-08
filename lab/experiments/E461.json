@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E373 split v61 before E375's re-plan; E438 summed only both-planned pairs and called them never laid; E460 looked only at the top 5 sets. This partitions the whole v64 gap by plan coverage and asks lay adjacency on planned pairs.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-08T13:40:48",
+   "cycle": "20261108-133618-c1",
+   "by": "builder",
+   "note": "split Aleste gap by plan coverage"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
