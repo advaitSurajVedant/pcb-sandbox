@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-07T20:01:02",
+   "cycle": "20261107-195656-c1",
+   "by": "builder",
+   "note": "Add per-net reason fields and relaxed arm to e434_finisher replay; 1-net foreground test"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

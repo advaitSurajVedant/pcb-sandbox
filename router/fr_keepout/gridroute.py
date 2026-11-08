@@ -23,7 +23,7 @@ if pcbnew.Version().split("+")[0] != "9.0.8":  # same pin as eval/kicad_py.py
 MM = 1_000_000
 PADCLR = False  # E193: a pad's own (local) clearance also widens its hole clearance; argument `grid-padclr`
 GRIDX = set()  # pcb-mh3e: {'ARC', 'HOLE', 'MASK'} when argument 10 is `grid-rules` (set in main); never from the environment
-VIA_COST = 25.0   # in grid steps
+VIA_COST = float(os.environ.get("GRID_VIA_COST", 25.0))   # in grid steps (E435: env override for the diagnosis arm only)
 
 
 class _V:
@@ -563,7 +563,8 @@ def main():
     if os.environ.get("GRID_TIMING"):
         print(json.dumps(_ph), file=sys.stderr)
     if found is None:
-        print(json.dumps({"ok": False, "error": "no path", "expanded": expanded, "grid": [W, H, pitch / MM]}))
+        print(json.dumps({"ok": False, "error": "no path", "expanded": expanded, "grid": [W, H, pitch / MM],
+                          "capped": time.monotonic() - t0 > budget, "elapsed": round(time.monotonic() - t0, 1), "via_cost": VIA_COST, "layers": nl}))
         return
     path = [found]
     while path[-1] in parent:

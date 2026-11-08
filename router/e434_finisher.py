@@ -1,7 +1,7 @@
 """E434 step 2: replay v63's last-pass step (router/fr_keepout/last_pass.py) on the saved final Aleste board for the 21 via-class
 opens only. Per open: gridroute path found?, laid, gate verdict (shorts/errors/unconnected vs best), reason. Local, 20 min cap.
 Usage: python3 router/e434_finisher.py  -> runs/builder/e434/b/res.json"""
-import json, shutil, subprocess, sys, time
+import json, os, shutil, subprocess, sys, time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -31,6 +31,8 @@ def score(p):
 best, rep, bbt = score(out)
 print("baseline", best, flush=True)
 want = [o for o in json.load(open(A))["list"] if o["class"] == "via"]
+if len(sys.argv) > 1:   # test arg: one net name -> its first open only
+    want = [o for o in want if o["net"] == sys.argv[1]][:1]
 conns = fallback.connections_pos(rep)
 rows = []
 for o in want:
@@ -45,16 +47,33 @@ for o in want:
     if time.monotonic() - t0 > CAP:
         row["attempted"] = "no"; row["why"] = "replay cap"; rows.append(row); continue
     net, ua, ub = cs[0][:3]
-    t1 = time.monotonic()
-    try:
-        p = subprocess.run(["/usr/bin/python3", str(fallback.GRIDROUTE), str(out), str(cand), net, ua, ub,
-                            str(minima["min_track_width"]), str(minima["min_clearance"]),
-                            str(minima.get("min_copper_edge_clearance", 0.3)), "40"] + extra, capture_output=True, text=True, timeout=80)
-        res = json.loads([ln for ln in p.stdout.splitlines() if ln.startswith("{")][-1])
-    except Exception as e:
-        res = {"ok": False, "error": str(e)[:80]}
-    row["attempted"] = "yes"; row["path"] = bool(res.get("ok")); row["grid_s"] = round(time.monotonic() - t1, 1)
-    row["grid_res"] = {k: v for k, v in res.items() if k in ("ok", "error", "vias", "reason", "note")}
+    def grid(cap_s, via_cost=None):
+        env = dict(os.environ)
+        if via_cost is not None:
+            env["GRID_VIA_COST"] = str(via_cost)
+        t1 = time.monotonic()
+        try:
+            p = subprocess.run(["/usr/bin/python3", str(fallback.GRIDROUTE), str(out), str(cand), net, ua, ub,
+                                str(minima["min_track_width"]), str(minima["min_clearance"]),
+                                str(minima.get("min_copper_edge_clearance", 0.3)), str(cap_s)] + extra,
+                               capture_output=True, text=True, timeout=cap_s * 2 + 40, env=env)
+            r = json.loads([ln for ln in p.stdout.splitlines() if ln.startswith("{")][-1])
+        except Exception as e:
+            r = {"ok": False, "error": str(e)[:80]}
+        r["wall_s"] = round(time.monotonic() - t1, 1)
+        return r
+
+    res = grid(40)
+    keys = ("ok", "error", "vias", "expanded", "capped", "elapsed", "via_cost", "layers", "grid", "wall_s", "segments")
+    row["attempted"] = "yes"; row["path"] = bool(res.get("ok")); row["args"] = extra + ["cap=40", "via_cost=25"]
+    row["reason"] = "path" if res.get("ok") else ("cap hit (40 s)" if res.get("capped") else "search exhausted" if res.get("error") == "no path" else res.get("error"))
+    row["grid_res"] = {k: v for k, v in res.items() if k in keys}
+    if not res.get("ok") and os.environ.get("RELAX", "1") == "1":
+        res2 = grid(200, 8)   # relaxed arm: cap x5, via cost 25 -> 8
+        row["relaxed"] = {"args": extra + ["cap=200", "via_cost=8"], **{k: v for k, v in res2.items() if k in keys},
+                          "reason": "path" if res2.get("ok") else ("cap hit (200 s)" if res2.get("capped") else "search exhausted")}
+        if res2.get("ok"):
+            res = res2; row["path"] = True
     if res.get("ok"):
         kicad_py.run("refill", cand, cand)
         sc, r2, bt = score(cand)
