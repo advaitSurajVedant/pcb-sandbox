@@ -33,6 +33,8 @@ print("baseline", best, flush=True)
 want = [o for o in json.load(open(A))["list"] if o["class"] == "via"]
 if len(sys.argv) > 1:   # test arg: one net name -> its first open only
     want = [o for o in want if o["net"] == sys.argv[1]][:1]
+if os.path.exists('runs/builder/e434/rows.txt'):
+    _a, _b = map(int, open('runs/builder/e434/rows.txt').read().strip().split(':')); want = want[_a:_b]
 conns = fallback.connections_pos(rep)
 rows = []
 for o in want:
@@ -47,7 +49,7 @@ for o in want:
     if time.monotonic() - t0 > CAP:
         row["attempted"] = "no"; row["why"] = "replay cap"; rows.append(row); continue
     net, ua, ub = cs[0][:3]
-    def grid(cap_s, via_cost=None):
+    def grid(cap_s, via_cost=None, more=()):
         env = dict(os.environ)
         if via_cost is not None:
             env["GRID_VIA_COST"] = str(via_cost)
@@ -55,7 +57,7 @@ for o in want:
         try:
             p = subprocess.run(["/usr/bin/python3", str(fallback.GRIDROUTE), str(out), str(cand), net, ua, ub,
                                 str(minima["min_track_width"]), str(minima["min_clearance"]),
-                                str(minima.get("min_copper_edge_clearance", 0.3)), str(cap_s)] + extra,
+                                str(minima.get("min_copper_edge_clearance", 0.3)), str(cap_s)] + extra + list(more),
                                capture_output=True, text=True, timeout=cap_s * 2 + 40, env=env)
             r = json.loads([ln for ln in p.stdout.splitlines() if ln.startswith("{")][-1])
         except Exception as e:
@@ -69,9 +71,9 @@ for o in want:
     row["reason"] = "path" if res.get("ok") else ("cap hit (40 s)" if res.get("capped") else "search exhausted" if res.get("error") == "no path" else res.get("error"))
     row["grid_res"] = {k: v for k, v in res.items() if k in keys}
     if not res.get("ok") and os.environ.get("RELAX", "1") == "1":
-        res2 = grid(200, 8)   # relaxed arm: cap x5, via cost 25 -> 8
-        row["relaxed"] = {"args": extra + ["cap=200", "via_cost=8"], **{k: v for k, v in res2.items() if k in keys},
-                          "reason": "path" if res2.get("ok") else ("cap hit (200 s)" if res2.get("capped") else "search exhausted")}
+        res2 = grid(40, None, ["grid-fine"])   # fine arm: grid-fine (0.05 mm window), cap 40 s, via cost 25
+        row["fine"] = {"args": extra + ["grid-fine", "cap=40", "via_cost=25"], **{k: v for k, v in res2.items() if k in keys},
+                       "reason": "path" if res2.get("ok") else ("cap hit (40 s)" if res2.get("capped") else "window too big (fell back: none)" if res2.get("error") == "window too big" else "search exhausted" if res2.get("error") == "no path" else res2.get("error"))}
         if res2.get("ok"):
             res = res2; row["path"] = True
     if res.get("ok"):
@@ -85,7 +87,7 @@ for o in want:
             conns = fallback.connections_pos(rep)
             shutil.copy(W / "routed.kicad_pro", W / "cand.kicad_pro")
     rows.append(row)
-    json.dump({"baseline": list(best), "rows": rows}, open(W / "res.json", "w"), indent=1)
+    json.dump({"baseline": list(best), "rows": rows}, open(W / ("res%s.json" % open('runs/builder/e434/rows.txt').read().strip().replace(":", "_")), "w"), indent=1)
     print(o["net"], row.get("path"), row.get("laid_kept"), flush=True)
-json.dump({"final": list(best), "rows": rows, "s": round(time.monotonic() - t0)}, open(W / "res.json", "w"), indent=1)
+json.dump({"final": list(best), "rows": rows, "s": round(time.monotonic() - t0)}, open(W / ("res%s.json" % open('runs/builder/e434/rows.txt').read().strip().replace(":", "_")), "w"), indent=1)
 print("done", best)
