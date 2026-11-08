@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E417 cuts a fixed list from run 2; E398/v65 cuts every run near a gap; this finds each run's own blockers inside the router and re-routes, which E417 s1 showed is needed because the lists do not repeat on Aleste",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-07T17:56:53",
+   "cycle": "20261107-175115-c1",
+   "by": "builder",
+   "note": "write two-pass launcher; dry-run blocker naming on v63 c1-c3"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
