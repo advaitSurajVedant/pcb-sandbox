@@ -1,0 +1,47 @@
+{
+ "id": "E441",
+ "title": "Is the bus lay's blocker one trunk's gap or the whole ribbon's room for crossings?",
+ "directive": "D014",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "E440's 77 same-layer-other-gap Aleste opens are blocked mostly by 3+ trunk nets at once and the designer's gap was taken by another of our trunks, so the fix is room for crossings across the ribbon (a ribbon-level plan), not a per-trunk gap choice.",
+ "change": "No router change. A script over runs/builder/e440/T_full.json, E440's rows and E322's trunk gap assignment (and karabas-nano's E322 board if one exists) that splits each blocked open by how many distinct trunk nets block it and whether the designer's gap was empty or held by another trunk in E322's plan.",
+ "check": "Per open: blocker trunk count (1, 2, 3+) and designer gap empty vs taken; decides: mostly 1 blocker and empty gap -> core version picks the gap per trunk; mostly 3+ or taken -> core version plans room for crossings across the ribbon (compare with E398's cut-trunk rule, v65).",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E440 found where (gap, not layer); E398 cuts trunks for crossing nets without measuring how many trunks block each. This splits per open whether one trunk or the ribbon is the unit, before any core version.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-08T04:34:21",
+ "by": "lead",
+ "cycle": "20261108-043204-c1",
+ "similar": [
+  {
+   "id": "E440",
+   "score": 0.54
+  },
+  {
+   "id": "E397",
+   "score": 0.43
+  },
+  {
+   "id": "E217",
+   "score": 0.42
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on Aleste, karabas-nano: E322 shared-gap trunk lay ends 125 open on Aleste (via 103) vs 61 on the E315 designer-bus board; 77 of 95 extra opens are blocked by our trunk copper in another pad gap on the designer's layer",
+ "history": [
+  {
+   "when": "2026-11-08T04:34:21",
+   "by": "lead",
+   "cycle": "20261108-043204-c1",
+   "what": "created"
+  }
+ ]
+}

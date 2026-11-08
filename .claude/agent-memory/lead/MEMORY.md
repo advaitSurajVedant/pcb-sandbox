@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Diagnose said where (E440 gap not layer) but rows list 5-10 blockers → split unit trunk vs ribbon before a version (E441)](plan_diag_where_then_unit_before_version.md) — 11-08
 - [Finished diagnose rows hold causes → stop exp at PLAN, close read bead; check drc_errors key + load note to referee beads (E436/E433)](plan_read_finished_rows_stop_diag_myself.md) — 11-08
 - [Trimming ruled out (E438 5/5797 mm never-laid is chain_trunk) → no-job compare E322 arm vs E315 ceiling boards (E440)](plan_trim_ruled_out_compare_arm_vs_ceiling.md) — 11-08
 - [Builder cause was a remainder + cited missing s1.md (E438 trimming 88%) → spec split step, done-when file exists; reopen blocked bead after job](plan_builder_remainder_as_cause.md) — 11-08
