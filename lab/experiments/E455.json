@@ -1,0 +1,47 @@
+{
+ "id": "E455",
+ "title": "Planned vs laid bus length per bundle on karabas-nano: the trunks in the file handed to Freerouting against the first routed snapshot",
+ "directive": "D003",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "For the biggest-gap bundles (J5->U6, J6->U2, U1->U2, J5->RN5, RN5->U6) the planner never lays a side-by-side trunk (plan mm under 20% of the designer's), rather than Freerouting removing planned trunks.",
+ "change": "None (measure only, no job). Read the trunk wires in runs/builder/e453/c1/work/{plain,e453}-karabas-nano_karabas-nano-revB/fr-work/p2-0.dsn, put them on a board copy (same wire syntax as .ses import) and score with tools/autopsy.py bundles, same measure as the final; compare per bundle with snapshot 01 (E454 table.json).",
+ "check": "Table per arm x bundle: planned mm, laid mm (snapshot 01), designer mm. Stop rule: J5->U6 planned under 20% of 131.9 mm -> plan coverage miss, next core version goes at bundle detection/trunk emission for those bundles; planned at least 80% and laid 0 -> Freerouting removes it, next version goes at how trunks are handed over (fixed vs movable), not the planner.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E454 showed no loss after Freerouting but had no pre-Freerouting copper; E408 measured long-connection plan survival on P8000/PSLab, not karabas bundles. This reads the planned trunks themselves, per bundle, on karabas.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-08T12:42:26",
+ "by": "lead",
+ "cycle": "20261108-124042-c1",
+ "similar": [
+  {
+   "id": "E454",
+   "score": 0.47
+  },
+  {
+   "id": "E438",
+   "score": 0.32
+  },
+  {
+   "id": "E332",
+   "score": 0.29
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano: E453 same job opens 19 vs plain 17; bundle kept 918.5 / 869.1 of 2159.7 mm; J5->U6 0 of 131.9 mm in both arms, J6->U2 gap 192/161, U1->U2 154/152, J5->RN5 138/115 mm",
+ "history": [
+  {
+   "when": "2026-11-08T12:42:26",
+   "by": "lead",
+   "cycle": "20261108-124042-c1",
+   "what": "created"
+  }
+ ]
+}
