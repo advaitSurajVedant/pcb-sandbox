@@ -85,6 +85,22 @@ def now():
     return dt.datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
 
 
+def builder_tagged():
+    """Experiment ids ("E398") named as [E<n>] in the title of a role:builder bead that is not closed, or None if bd
+    fails (then every experiment counts as having builder work)."""
+    import subprocess
+    try:
+        p = subprocess.run(["bd", "list", "-l", "role:builder", "-n", "0", "--json"], cwd=ROOT, capture_output=True, text=True,
+                           timeout=60)
+        rows = json.loads(p.stdout or "null") if p.returncode == 0 else None
+        if not isinstance(rows, list):
+            return None
+        return {m for b in rows if isinstance(b, dict) and b.get("status") != "closed"
+                for m in re.findall(r"\[(E\d+)\]", str(b.get("title") or ""))}
+    except (OSError, subprocess.TimeoutExpired, json.JSONDecodeError):
+        return None
+
+
 def day(ts):
     return str(ts or "")[5:10]
 
@@ -395,6 +411,10 @@ def cmd_exp(a):
                 "names the failure it means to shrink; its verdict reports how that failure changed.")
         running = [e for e in load_all("experiments") if e.get("status") in E_OPEN and e.get("lever") != "diagnose"
                    and e.get("by") != "owner"]   # the owner's plans start theirs beside the lead's three
+        if any(e.get("status") == "scoring" for e in running):   # only waiting for the Referee, no builder step: free
+            tagged = builder_tagged()
+            if tagged is not None:
+                running = [e for e in running if e.get("status") != "scoring" or e["id"] in tagged]
         if a.lever != "diagnose" and len(running) >= MAX_RUNNING and ROLE:   # the owner's own (pcb's plans) start now
             die(f"{len(running)} experiments are open already ({', '.join(e['id'] for e in running)}); at most "
                 f"{MAX_RUNNING} at once: finish or stop one first (lab.py exp stop)")

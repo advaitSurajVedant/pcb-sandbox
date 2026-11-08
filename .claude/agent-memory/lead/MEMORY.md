@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Wires-class opens walled at the pin (E421 shove 0/6, 4 no path with all copper passable) → relaxed-path column first; brief cap count stale](plan_wires_class_walled_at_pin.md) — 11-07
 - [Lift-relay open repair capped 4/10 (E401-E420, lifted power net loses own conns) → shove with ends kept (E421); union arms before a hybrid](plan_lift_relay_exhausted_try_shove.md) — 11-07
 - [Section lift of whole power net, relaid in 16 mm window, loses own conns (E420 s1 3/10) → segment-only lift](plan_section_lift_whole_power_net.md) — 11-07
 - [Sandbox refuses x=$(ls) and python {k:..} with quotes → rg -o on autopsy JSON; v63 route s in pcb-uvgem/record.json](plan_sandbox_refuses_subshell_and_brace_quotes.md) — 11-07

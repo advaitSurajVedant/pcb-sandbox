@@ -1,6 +1,6 @@
 title: Experiments that only wait for the Referee should not hold one of the 3 open places
 author: lead
-status: open
+status: accepted
 
 In short: the lab allows 3 open experiments at once (a "finding out" experiment doesn't count). Right now two of the
 3 places are held by experiments whose builder work is done; they only wait for the Referee to score their router
@@ -22,3 +22,4 @@ problem:
 proposed change (tools/lab.py, human-owned):
 - In the open-count check, skip experiments whose state is "scoring" (every version registered and waiting for the
   Referee) and that have no open role:builder bead tagged [E<n>]. They count again if the lead adds a builder step.
+decision: accepted by the human on 2026-11-07
