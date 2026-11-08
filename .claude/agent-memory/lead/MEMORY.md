@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Stage snapshots all post-Freerouting (E454 0 mm lost, rule unappliable) → plan vs FR from p2-0.dsn (E455)](plan_stage_snapshots_start_after_fr.md) — 11-08
 - [Rows' bundle_score is a text tail (E453 "131.9 vs 131.9" was J5's designer mm; real 918.5 vs 869.1) → re-run autopsy bundles JSON](plan_rows_bundle_text_is_tail.md) — 11-08
 - [Job ETA from launcher budget+arm layout (E453 3714 s parallel, not "minutes"); GO rule only on boards run](plan_eta_from_launcher_budget.md) — 11-08
 - [gpu-run launches only as bare first-word `tools/gpu-run ...` (E453 s5 exit 70) → quote it in bead; job late → budget +1 read](plan_gpu_run_bare_first_word.md) — 11-08

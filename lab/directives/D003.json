@@ -72,7 +72,8 @@
   "E451",
   "E452",
   "E453",
-  "E454"
+  "E454",
+  "E455"
  ],
  "result": "",
  "owner_note": "",
@@ -604,6 +605,12 @@
    "by": "lead",
    "cycle": "20261108-123330-c1",
    "what": "experiment E454: Where karabas-nano loses the designer's side-by-side bus length, stage by stage, in E453's own run"
+  },
+  {
+   "when": "2026-11-08T12:42:26",
+   "by": "lead",
+   "cycle": "20261108-124042-c1",
+   "what": "experiment E455: Planned vs laid bus length per bundle on karabas-nano: the trunks in the file handed to Freerouting against the first routed snapshot"
   }
  ]
 }

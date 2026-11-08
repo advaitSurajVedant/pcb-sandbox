@@ -19,11 +19,11 @@
    "note": "score all stage snapshots per bundle, both arms"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Stage snapshots can't split plan from Freerouting: the board handed to Freerouting has no copper (trunks only in p2-0.dsn), and stages after Freerouting lose 0 mm of bundle length in both arms (plain 998.2->998.2, e453 978.9->978.9; fallback adds 4 non-bundle wires). Stop rule half met: J5->U6 0 of 131.9 mm in both arms (baseline gap, not from E453's change); RN5->U6 47.4/52.0 of 163.5 (29%/32%).…",
  "created": "2026-11-08T12:36:14",
  "by": "lead",
  "cycle": "20261108-123330-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261108-123330-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-08T12:42:25",
+   "by": "lead",
+   "cycle": "20261108-124042-c1",
+   "what": "stopped: Stage snapshots can't split plan from Freerouting: the board handed to Freerouting has no copper (trunks only in p2-0.dsn), and stages after Freerouting lose 0 mm of bundle length in both arms (plain 998.2->998.2, e453 978.9->978.9; fallback adds 4 non-bundle wires). Stop rule half met: J5…"
   }
- ]
+ ],
+ "ended": "2026-11-08T12:42:25"
 }
