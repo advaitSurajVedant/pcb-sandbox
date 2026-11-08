@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Diag contradicts old lesson + plan read 0 mm by key mismatch (E460 vs E438) → recheck old keying first](plan_diag_contradicts_earlier_lesson_recheck_key.md) — 11-08
 - [Brief autopsy pinned to v40 (Aleste gap 13920 vs 5806 in v64) → rank from newest lineage; read exp similar lessons first (E459 dup)](plan_brief_autopsy_pinned_old_run.md) — 11-08
 - [Stop-rule branch assumed untested Freerouting protect type (E458) → extend diag +1 toy check before version](plan_branch_rests_on_untested_tool_behavior.md) — 11-08
 - [Erasing step also raised 3/5 bundles + E312 failed blanket fix → per-lane crosser count first (E457→E458)](plan_blanket_fix_check_gainers_and_past_fails.md) — 11-08
