@@ -1,0 +1,54 @@
+{
+ "id": "E461",
+ "title": "Where Aleste's whole bus gap sits: split the 5806 mm by plan coverage and, on pairs the plan carries, why the two trunks are not side by side",
+ "directive": "D002",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Most of Aleste's 5806 mm gap is on bundle pairs whose nets the plan carries but lays apart (different corridor, layer, or one laid short), not on the unplanned top sets (about 1240 mm, Freerouting alone reaches 72-85% there)",
+ "change": "No router change, no job: for every Aleste bundle pair in the v64 run (fr-keepout@v64-e14-c3 s0), designer mm side by side vs final mm, tagged by plan coverage (both nets in data/trunks-v62 / one / none, net names matched as the bundles name them); for both-planned pairs, plan side-by-side mm and, for the top 10 losers, why the two trunks are not adjacent.",
+ "check": "runs/builder/e461/read.md: gap mm and share by coverage (both/one/none), sums matching 5806 within 5%; for both-planned: plan mm vs final mm, and the reason for the top 10. Stop rule: if >=60% of the gap is on both-planned pairs laid apart, the next core version lays bundle members as one ribbon (8.5); if most is on one/none, the plan's lever on Aleste is small and Freerouting carries the buses (lesson, no version).",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E373 split v61 before E375's re-plan; E438 summed only both-planned pairs and called them never laid; E460 looked only at the top 5 sets. This partitions the whole v64 gap by plan coverage and asks lay adjacency on planned pairs.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-08T13:40:48",
+   "cycle": "20261108-133618-c1",
+   "by": "builder",
+   "note": "split Aleste gap by plan coverage"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-08T13:39:21",
+ "by": "lead",
+ "cycle": "20261108-133618-c1",
+ "similar": [
+  {
+   "id": "E378",
+   "score": 0.46
+  },
+  {
+   "id": "E459",
+   "score": 0.44
+  },
+  {
+   "id": "E332",
+   "score": 0.4
+  }
+ ],
+ "tasks": [],
+ "target": "wires on Aleste: v64 keeps 21255 of the designer's 27060 mm side by side (gap 5806 mm, 75% of the suite's 7745 mm); E460's 5 biggest sets hold only about 1240 mm of it",
+ "history": [
+  {
+   "when": "2026-11-08T13:39:21",
+   "by": "lead",
+   "cycle": "20261108-133618-c1",
+   "what": "created"
+  }
+ ]
+}
