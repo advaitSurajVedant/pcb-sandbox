@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E375 re-planned Aleste's skipped buses only; E217 looked at pads blocking failed trunks; E332 at the extract step on Aleste; E430 measured where the loss is (no trunk vs short) but not why no trunk was planned. This splits the no-trunk loss by planner reason on all 10 unclean boards.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-08T01:00:50",
+   "cycle": "20261108-005801-c1",
+   "by": "builder",
+   "note": "tally planner reason per no-trunk bundle"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
