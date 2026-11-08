@@ -17,7 +17,8 @@
   "E434",
   "E435",
   "E439",
-  "E449"
+  "E449",
+  "E450"
  ],
  "result": "",
  "owner_note": "",
@@ -99,6 +100,12 @@
    "by": "lead",
    "cycle": "20261108-063330-c1",
    "what": "experiment E449: Why section-first routing loses: what blocks the crossing nets on karabas-nano and why 120-channel's in-section nets don't route"
+  },
+  {
+   "when": "2026-11-08T07:02:29",
+   "by": "lead",
+   "cycle": "20261108-070038-c1",
+   "what": "experiment E450: Section-first with each block's own wires on one layer: keep the other layer and via room for the nets that cross blocks"
   }
  ]
 }

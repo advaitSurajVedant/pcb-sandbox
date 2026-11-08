@@ -1,0 +1,47 @@
+{
+ "id": "E450",
+ "title": "Section-first with each block's own wires on one layer: keep the other layer and via room for the nets that cross blocks",
+ "directive": "D016",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Block-first loses on karabas-nano because stage-1 in-block wires take both layers at the spots where crossing nets need to change layer; confining stage-1 wires to one layer leaves those via sites free.",
+ "change": "Step 1 (no job): for the 37 via-cause extra opens on E439's karabas bf board, read the autopsy rows at the needed via spot: which nets' wires sit there on each layer and whether they are stage-1 in-block nets (stage snapshots PCB_STAGES=1 to confirm they were laid before stage 2). Step 2 (only if stage-1 wires are the majority at those spots): block-first variant where stage 1 routes on one signal layer per block, then the plain run; same job as plain v63, karabas-nano and 120-channel.",
+ "check": "Step 1: share of the 37 via-cause opens whose blocking wires include stage-1 nets (stop if under half). Step 2: opens on karabas-nano vs plain v63 in the same job (win if <= plain and via-cause opens fall from 37).",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E428/E439 laid block wires first on both layers; E449 found the loss is crossing nets that can't change layer (37 of 60), not stage-1 wires blocking paths (26%). This confines stage-1 to one layer so crossing nets keep the other layer and via room.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-08T07:02:29",
+ "by": "lead",
+ "cycle": "20261108-070038-c1",
+ "similar": [
+  {
+   "id": "E428",
+   "score": 0.57
+  },
+  {
+   "id": "E449",
+   "score": 0.55
+  },
+  {
+   "id": "E439",
+   "score": 0.47
+  }
+ ],
+ "tasks": [],
+ "target": "via and wires on karabas-nano: block-first 67 opens vs plain 14 in the same job; of 60 extra, 37 need a layer change that fits (268 vias vs plain 400), 20 wire-blocked",
+ "history": [
+  {
+   "when": "2026-11-08T07:02:29",
+   "by": "lead",
+   "cycle": "20261108-070038-c1",
+   "what": "created"
+  }
+ ]
+}
