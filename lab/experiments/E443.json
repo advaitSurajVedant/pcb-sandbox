@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E277 counted bundle-to-bundle crossings across designer boards in general; this reads the 12 spots where our ribbon blocks one crosser on one board and asks what the designer did there.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-08T04:47:16",
+   "cycle": "20261108-044426-c1",
+   "by": "builder",
+   "note": "read designer at 12 karabas ribbon crossings"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
