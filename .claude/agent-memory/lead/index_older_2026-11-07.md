@@ -1,0 +1,32 @@
+# Older lead memory index entries (moved 2026-11-07, the 11-04 lessons E322-E358)
+- [Learn bet moved off the lay: hold only autopsy blocker nets to designer layer via PCB_LAYER_PLAN_FILE (E358 after E357 .23)](plan_learn_target_autopsy_blockers_not_whole_board.md) — 11-04
+- [Ranking step: oracle of the candidate set first, widen to >= .80 (E357 s1 straight axis .54 vs rules .19)](plan_candidate_set_oracle_cap.md) — 11-04
+- [Diagnose says MODEL → learn step 1 scores plain rules on board folds; model only if it beats them by .10 (E357)](plan_learn_rules_first_after_template_fails.md) — 11-04
+- [Builder turn cap after complete result (E352 s3, 3 lay re-runs) → lead stops/closes at PLAN; specs: one full re-run max](plan_builder_turn_cap_close_out_at_plan.md) — 11-04
+- [5th learn oracle hidden by lay (E353 rows on 2 of 40 bundles) → no oracles on the lay; diagnose designers' data (E355) until core passes](plan_learn_bet_blocked_by_lay_measure_data_first.md) — 11-04
+- [Oracle gate "OR rows share" met by construction by both arms (E353) → gate on coverage only; scope oracle to items the lay handles, min set 20](plan_oracle_gate_rows_share_by_construction.md) — 11-04
+- [Ribbon cut its class (18952->4065 mm) but pooled fell: 83% fell back to per-wire, 8x time (E352) → fix why it doesn't apply + cap fallback](plan_mechanism_works_but_fallback_doubles_time.md) — 11-04
+- [Partial fix shifts top class (E350 pads .073->.127; own legs 7970 mm) → stop, fixed arm = base for all arms, open new exp (E352)](plan_partial_fix_shifts_class_stop_open_new.md) — 11-04
+- [Choice oracles near 0 on a lay broken by its mechanics (E347, E349; E351 re-gate +.024/+.019) → learn the next mechanic's new choice (E353)](plan_choice_oracles_hidden_by_lay_mechanics.md) — 11-04
+- [Class table matched pooled gap but 3833 of 6870 "walled" mm sat on a zero-gap board (E348) → read per-board rows before "biggest"](plan_class_table_pooled_sum_hides_per_board.md) — 11-04
+- [Path guide +.018 on own search (E347) → loss is mechanical, trace legs (E348); "plain" SP still had designer layers/vias → plain-rule arm (E349)](plan_guide_no_gain_trace_legs_and_hidden_oracle.md) — 11-04
+- [Core gate met, no slot (E346 P2 .420; 3 slots held) → stop diagnose, learn step's plain arm on new plan = core baseline; open core next PLAN](plan_fold_core_baseline_into_learn_arm.md) — 11-04
+- [Thin oracle gate (E344 designer fan-out +.058 vs bar .05 → model +.03 = plain rule) → gate at ~2x final bar; compare part oracles first](plan_oracle_gate_twice_final_bar.md) — 11-04
+- [Replay gate missed on the harness's own reject rule (E346: 2+ via paths dropped, 7207 mm, vs core "change layer as often as needed") → rg fail( reasons first](plan_replay_rule_contradicts_bet_definition.md) — 11-04
+- [STATUS "47% vs 48%" compared lay-board coverage with dev-v2 bundle score (E345: side-by-side really .230) → same measure, same boards](plan_compare_same_measure_same_boards.md) — 11-04
+- [gpu-run starts scripts by path: E344 trainer died on "from router.learn" (11-04) → `uv run python <path> --help` at PLAN before a launch bead](plan_trainer_start_by_path_before_launch.md) — 11-04
+- [3-exp cap + 2 Referee-only exps left no slot when learn gate passed (E343 F-S .060); stopping a scoring exp drops its versions; core gets a no-cap diagnose (E345)](plan_slot_squeeze_referee_only_exps.md) — 11-04
+- [Equal new errors in model/random/no-spot arms (E339 pwm 2/2/2, karabas 40/40/40) → rip/put-back fails, not model; fix on small boards, gate Aleste](plan_control_arm_same_errors_procedure_fails.md) — 11-04
+- [Brief's WHERE IT FAILS lagged newest autopsy (v40 280 vs v57 101, wires now top); short exp similar missed E245/E249 → summary + full-text similar](plan_brief_autopsy_older_run_check_summary.md) — 11-04
+- [Grid/pad check rejects designer paths 5x (E087..E340: 69% of stops <0.25 mm by pin rows) → fix as core (E343); learn gate read through it = stop, re-measure](plan_grid_rejects_designer_paths_recurring.md) — 11-04
+- [Designer-plan oracle below no plan (E337 0.184 vs 0.252) → lay fails; learn bet moves to the lay (E338 hard follow, not E213's cost)](plan_oracle_fails_on_lay_move_learning_to_lay.md) — 11-04
+- [Choice searches one lever at a time hit the same lay cap (E335, E336 coverage 0.25) → oracle designer's whole plan through the lay first (E337)](plan_oracle_whole_plan_before_choice_search.md) — 11-04
+- [Learn search varies layer/order but loss is lay length (E334: a coded 1.5 mm stop rule) → coverage measure; grep stop params first](plan_learn_search_levers_vs_dominant_loss.md) — 11-04
+- [bd update --notes REPLACES notes (pcb-s0xs7 bar note lost 11-04) → always --append-notes](plan_bd_update_notes_replaces.md) — 11-04
+- [Router-run labels are noise even pass-on (E331 120ch 20 vs 5 same router; via pick lost) → E335 lay-alone reward + headroom gate](plan_router_run_labels_noise_use_plan_alone_reward.md) — 11-04
+- [Plan copper survives FR but plan mm < plain (E333 Control 828 vs 996) → gate on arm > plain; fold passing board into pending version (v61)](plan_handoff_survives_but_plan_below_plain.md) — 11-04
+- [One-run bar inside champion spread (E329 Aleste <=46 vs v57 runs 55/36) → bar = champion median of 3 + side-by-side mm](plan_single_run_bar_inside_champion_spread.md) — 11-04
+- [Count each board's planned segments before a multi-board plan launch (E329 trial: karabas 18/139, P8000 1, PSLab 0 → launch dropped; E332: extract drops stubs, count lay AND extract; E383 via rows 3/104 buses, karabas only → widen; TH boards stay 0 (pins block all layers) → pick test boards from an all-board count)](plan_count_plan_coverage_before_multiboard_launch.md) — 11-04
+- [Version read its trunk plan via global env into gitignored runs/ (E329 v59) → unscoreable; check committed + per-board before Referee; budget --add adds to budget](plan_version_input_must_be_committed_per_board.md) — 11-04
+- [Job script popped PCB_E190 against spec (E331 grid+full pass-off; pick 23/23 vs pass-on 10) → rg env line + log block before judging; +1 rerun](plan_job_script_env_vs_spec.md) — 11-04
+- [Fixed trunks before FR relearned (E216→E322: Aleste 125 vs 46, import 158 vs 73) → 5-min import check first; E329 movable trunks 38 vs 46 open (informational)](plan_fixed_copper_lesson_repeated_e216_e322.md) — 11-04

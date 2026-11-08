@@ -25,11 +25,11 @@
    "note": "lift only blocker segments near line, relay in place, drop dangling vias, retry 7 misses"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Putting the lifted blocker net back whole is the part that fails: lifting only its copper within 5 mm of the open closed 3 of 10 v63 wires-opens with a 16 mm relay window (PSLab PVS3, C23-Pad2, R22-Pad1) and 2 of 10 with a whole-board relay (Nunchuk BOOT0 12.6 s, PSLab PVS3 183 s = 10.6%), union 4 of 10 vs the line 5; 0 new DRC and 0 lost on every kept rung. Every undone rung lost 1-6 of the lift…",
  "created": "2026-11-07T16:17:39",
  "by": "lead",
  "cycle": "20261107-161515-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261107-161515-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-07T17:18:20",
+   "by": "lead",
+   "cycle": "20261107-171532-c1",
+   "what": "stopped: Putting the lifted blocker net back whole is the part that fails: lifting only its copper within 5 mm of the open closed 3 of 10 v63 wires-opens with a 16 mm relay window (PSLab PVS3, C23-Pad2, R22-Pad1) and 2 of 10 with a whole-board relay (Nunchuk BOOT0 12.6 s, PSLab PVS3 183 s = 10.6%),…"
   }
- ]
+ ],
+ "ended": "2026-11-07T17:18:20"
 }
