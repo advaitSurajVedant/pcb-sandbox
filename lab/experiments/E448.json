@@ -43,11 +43,11 @@
    "note": "step 5: Aleste run, bend-failure table, longer lead-in on karabas"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Per-gap lay fails at the pin row itself: on karabas-nano the bend's lead-in/out segments fail the spacing check against pads (in:pad 63, out:pad 64 at lead 1; 31/31 at lead 2), never against another trunk (0); fully in gap 0/29 at both leads. A longer straight lead-in cut more trunk and bent fewer (bent 4->1, nobend 94->132). Side by side 348 -> 334 mm with the flag on. Aleste not measured (job s…",
  "created": "2026-11-08T05:30:20",
  "by": "lead",
  "cycle": "20261108-052753-c1",
@@ -79,6 +79,13 @@
    "by": "lead",
    "cycle": "20261108-073435-c1",
    "what": "budget +1: Gate board Aleste never ran (gpu-run refused uncommitted code); on karabas the per-gap bend failed clearance at 25 of 29 places so per-gap lay is unmeasured, not negative. One step: Aleste off/on + log why bends fail + longer lead-in."
+  },
+  {
+   "when": "2026-11-08T08:03:04",
+   "by": "lead",
+   "cycle": "20261108-075950-c1",
+   "what": "stopped: Per-gap lay fails at the pin row itself: on karabas-nano the bend's lead-in/out segments fail the spacing check against pads (in:pad 63, out:pad 64 at lead 1; 31/31 at lead 2), never against another trunk (0); fully in gap 0/29 at both leads. A longer straight lead-in cut more trunk and be…"
   }
- ]
+ ],
+ "ended": "2026-11-08T08:03:04"
 }
