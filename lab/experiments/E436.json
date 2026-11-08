@@ -17,6 +17,12 @@
    "cycle": "20261108-004229-c1",
    "by": "builder",
    "note": "Compared FR stage 1 and final opens of the 11-07 trials against v63; load vs arm mixed, relaunch plan with same-job control written (runs/builder/e436/s1.md)"
+  },
+  {
+   "when": "2026-11-08T01:00:40",
+   "cycle": "20261108-005801-c1",
+   "by": "builder",
+   "note": "launch same-job control job"
   }
  ],
  "status": "running",
