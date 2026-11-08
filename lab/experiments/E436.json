@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-08T00:49:16",
+   "cycle": "20261108-004229-c1",
+   "by": "builder",
+   "note": "Compared FR stage 1 and final opens of the 11-07 trials against v63; load vs arm mixed, relaunch plan with same-job control written (runs/builder/e436/s1.md)"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
