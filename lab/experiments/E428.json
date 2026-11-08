@@ -43,11 +43,11 @@
    "note": "full read of 5 boards: gate fail"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Block-first order failed its gate on all 5 boards (runs/builder/e428/s5-full.md): the first stage (each block's own nets) routes few of them (120-channel 7 of 73) under its own limit, so in-block wire/free opens rose about 23 instead of falling 5, and between-block opens rose (Aleste +23, karabas +8..10). Totals Aleste 132 vs 34, karabas 62 vs 12. Caveat: runs shared the box with the v64 scoring…",
  "created": "2026-11-07T18:09:26",
  "by": "lead",
  "cycle": "20261107-180530-c1",
@@ -85,6 +85,13 @@
    "by": "lead",
    "cycle": "20261107-190824-c1",
    "what": "budget +2: Job runs to ~21:30; one no-job step to find why stage 1 routes 7 of 73 in-block nets on 120-channel and why layer-change opens doubled (120-ch 7->14, PSLab 1->9), one step for the full 5-board read"
+  },
+  {
+   "when": "2026-11-08T00:45:57",
+   "by": "lead",
+   "cycle": "20261108-004229-c1",
+   "what": "stopped: Block-first order failed its gate on all 5 boards (runs/builder/e428/s5-full.md): the first stage (each block's own nets) routes few of them (120-channel 7 of 73) under its own limit, so in-block wire/free opens rose about 23 instead of falling 5, and between-block opens rose (Aleste +23,…"
   }
- ]
+ ],
+ "ended": "2026-11-08T00:45:57"
 }
