@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Finished diagnose rows hold causes → stop exp at PLAN, close read bead; check drc_errors key + load note to referee beads (E436/E433)](plan_read_finished_rows_stop_diag_myself.md) — 11-08
 - [Trimming ruled out (E438 5/5797 mm never-laid is chain_trunk) → no-job compare E322 arm vs E315 ceiling boards (E440)](plan_trim_ruled_out_compare_arm_vs_ceiling.md) — 11-08
 - [Builder cause was a remainder + cited missing s1.md (E438 trimming 88%) → spec split step, done-when file exists; reopen blocked bead after job](plan_builder_remainder_as_cause.md) — 11-08
 - [Same-job control reversed loaded "arm itself" calls (E436: floor 12 v 18 DRC 0, ExG 9 v 16) → judge arms only vs same-job plain, ask causes](plan_same_job_control_reversed_load_calls.md) — 11-08

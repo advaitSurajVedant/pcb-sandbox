@@ -7,7 +7,7 @@
  "hypothesis": "Block-first lost because stage 1 had a short fixed limit, not because the block order is wrong; with a limit in proportion to its share of nets, stage 1 routes most in-block nets and in-block opens fall.",
  "change": "No new router logic: E428's block-first switch with its stage-1 time limit set to board budget times the in-block share of connections, run beside plain v63 in the same job (same-job control frame of E436) on 120-channel and karabas-nano, one seed.",
  "check": "Per board: stage 1 in-block nets routed (vs 7 of 73), in-block and between-block opens by cause vs same-job plain; 0 new DRC errors. Block order is worth a version only if in-block opens fall by 3 or more with between-block opens not up by more than 2.",
- "budget": 2,
+ "budget": 3,
  "why_budget": "",
  "why_new": "E428 ran block-first with a fixed short stage-1 limit under load and no same-job control; this changes only the stage-1 limit and pairs each arm with plain v63 in one job",
  "bugfix": "",
@@ -49,6 +49,12 @@
    "by": "lead",
    "cycle": "20261108-040349-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-08T04:28:03",
+   "by": "lead",
+   "cycle": "20261108-042355-c1",
+   "what": "budget +1: launch and read are separate steps under gpu-run (job then poll)"
   }
  ]
 }

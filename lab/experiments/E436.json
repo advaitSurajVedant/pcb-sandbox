@@ -25,11 +25,11 @@
    "note": "launch same-job control job"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Machine load, not the arms, made the 11-07 trials lose. In one job (load 31-38 on 32 cores, seed 0) plain v63 did as badly or worse than each arm: 120-channel plain 18 opens (free 2, via 13, wires 3) vs 0.23 mm floor arm 12 (free 6, via 6, wires 0); OpenHardwareExG plain 16 (walled 8) vs neck arm 9 (walled 0); P8000 plain 19 (wires 14) vs pour guard 19 (free 13, wires 1) with Freerouting stage 1…",
  "created": "2026-11-08T00:46:09",
  "by": "lead",
  "cycle": "20261108-004229-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261108-005034-c1",
    "what": "budget +2: Step 1 could not separate load from arm without a same-job control. Two more steps: write a small launcher (P8000 E429 arm, 120-channel E433 0.23 mm arm, each beside a plain v63 control in the same job, 4 runs) and launch it now while the v64 scoring job runs, so both sides share the loa…"
+  },
+  {
+   "when": "2026-11-08T04:25:10",
+   "by": "lead",
+   "cycle": "20261108-042355-c1",
+   "what": "stopped: Machine load, not the arms, made the 11-07 trials lose. In one job (load 31-38 on 32 cores, seed 0) plain v63 did as badly or worse than each arm: 120-channel plain 18 opens (free 2, via 13, wires 3) vs 0.23 mm floor arm 12 (free 6, via 6, wires 0); OpenHardwareExG plain 16 (walled 8) vs n…"
   }
- ]
+ ],
+ "ended": "2026-11-08T04:25:10"
 }

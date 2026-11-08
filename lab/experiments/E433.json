@@ -19,11 +19,11 @@
    "note": "add 0.23 floor arm to launcher"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The wrapper's 0.264 mm mask floor is what blocks 120-channel's via-class pins: lowering it to 0.23 mm cut via opens 13 to 6 and wires 3 to 0 against a plain v63 run in the same job (opens 18 to 12, 0 mask bridges, Freerouting stage 1 CPU 519 s vs 978 s), but router-quit opens rose 2 to 6. One seed; v63 unloaded had 12, so the arm only matches it. Next: a version that sets the floor from the board…",
  "created": "2026-11-07T19:37:04",
  "by": "lead",
  "cycle": "20261107-193538-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261107-193538-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-08T04:25:10",
+   "by": "lead",
+   "cycle": "20261108-042355-c1",
+   "what": "stopped: The wrapper's 0.264 mm mask floor is what blocks 120-channel's via-class pins: lowering it to 0.23 mm cut via opens 13 to 6 and wires 3 to 0 against a plain v63 run in the same job (opens 18 to 12, 0 mask bridges, Freerouting stage 1 CPU 519 s vs 978 s), but router-quit opens rose 2 to 6.…"
   }
- ]
+ ],
+ "ended": "2026-11-08T04:25:10"
 }
