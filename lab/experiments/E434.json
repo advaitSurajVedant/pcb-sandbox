@@ -25,11 +25,11 @@
    "note": "read v63 finisher stage logs/code for Aleste's 21 opens"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The part that fails is the last pass (router/fr_keepout/last_pass.py, gridroute fallback, 40 s per connection): on v63 run 3 Aleste it tried 60, kept 11, rejected 6 (all /FDC, none of the 21) and found no path for 43, which hold all 21 via-class opens; it ended on no progress (3 sweeps, 773 s), not the clock. The autopsy finds a via path on the same final copper, gridroute does not. Freerouting r…",
  "created": "2026-11-07T19:41:34",
  "by": "lead",
  "cycle": "20261107-194029-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261107-195054-c1",
    "what": "budget +1: Arm (b) could not run on a Freerouting file (it starts at 1438 unrouted). Measure it instead from v63's own last stage, which lays each open alone on the final copper: did it try the 21, find a path, and why was it dropped."
+  },
+  {
+   "when": "2026-11-07T19:59:27",
+   "by": "lead",
+   "cycle": "20261107-195656-c1",
+   "what": "stopped: The part that fails is the last pass (router/fr_keepout/last_pass.py, gridroute fallback, 40 s per connection): on v63 run 3 Aleste it tried 60, kept 11, rejected 6 (all /FDC, none of the 21) and found no path for 43, which hold all 21 via-class opens; it ended on no progress (3 sweeps, 77…"
   }
- ]
+ ],
+ "ended": "2026-11-07T19:59:27"
 }

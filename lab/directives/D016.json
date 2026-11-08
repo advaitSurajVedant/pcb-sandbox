@@ -14,7 +14,8 @@
   "E431",
   "E432",
   "E433",
-  "E434"
+  "E434",
+  "E435"
  ],
  "result": "",
  "owner_note": "",
@@ -78,6 +79,12 @@
    "by": "lead",
    "cycle": "20261107-194029-c1",
    "what": "experiment E434: Why Aleste's 21 via-class opens stay open in v63: pin escape, via room or wires"
+  },
+  {
+   "when": "2026-11-07T19:59:36",
+   "by": "lead",
+   "cycle": "20261107-195656-c1",
+   "what": "experiment E435: Why v63's last pass finds no path for Aleste's 21 via-class opens when the autopsy finds a via path on the same copper"
   }
  ]
 }

@@ -1,0 +1,54 @@
+{
+ "id": "E435",
+ "title": "Why v63's last pass finds no path for Aleste's 21 via-class opens when the autopsy finds a via path on the same copper",
+ "directive": "D016",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "gridroute in the last pass fails these 21 for one nameable reason (40 s cap, vias off or too costly in fallback.grid_extra_args, grid pitch or clearance), and a relaxed arm per net shows which knob opens it",
+ "change": "replay router/e434_finisher.py on v63 run 3 Aleste final board, per net: cap hit or grid exhausted, vias tried or placed, the setting used; one relaxed arm (cap x5, lower via cost) on the nets that fail",
+ "check": "21-row table with a reason per net and which relaxed knob, if any, lays it legally (0 new DRC); the lesson names the knob for a fix experiment",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-07T20:01:02",
+   "cycle": "20261107-195656-c1",
+   "by": "builder",
+   "note": "Add per-net reason fields and relaxed arm to e434_finisher replay; 1-net foreground test"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-07T19:59:36",
+ "by": "lead",
+ "cycle": "20261107-195656-c1",
+ "similar": [
+  {
+   "id": "E087",
+   "score": 0.28
+  },
+  {
+   "id": "E188",
+   "score": 0.27
+  },
+  {
+   "id": "E431",
+   "score": 0.27
+  }
+ ],
+ "tasks": [],
+ "target": "via on Aleste: v63 run 3 has 21 of 33 opens labelled via (a via path fits on the final copper per the autopsy); the last pass tried them and found no path for all 21 (60 tried, 11 kept, 43 no path)",
+ "history": [
+  {
+   "when": "2026-11-07T19:59:36",
+   "by": "lead",
+   "cycle": "20261107-195656-c1",
+   "what": "created"
+  }
+ ]
+}
