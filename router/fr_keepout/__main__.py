@@ -715,6 +715,8 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
     clr_floor = 0.0
     if MASK_CLEARANCE:
         clr_floor = keepout.mask_clearance_floor(text, keepout.pad_to_mask_mm(inp))
+        if os.environ.get("PCB_E464") == "1":  # E464 (default off): floor from the board's own rule when below the mask floor
+            clr_floor = keepout.own_rule_floor(text, keepout.pad_to_mask_mm(inp), inp.with_suffix(".kicad_pro"))
         if os.environ.get("E432_FLOOR"):  # E432 measure only: override the floor in mm (0 = net class)
             clr_floor = float(os.environ["E432_FLOOR"])
         info["mask_clearance_floor_mm"] = clr_floor

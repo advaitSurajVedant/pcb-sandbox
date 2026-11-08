@@ -175,6 +175,24 @@ def mask_clearance_floor(text: str, mask_mm: float) -> float:
     return mask_mm + 0.01
 
 
+def own_rule_floor(text: str, mask_mm: float, pro_path) -> float:
+    """E464 (env PCB_E464=1, default off): the floor from the board's own rule instead of mask margin + 0.01 mm.
+    Own rule = the larger of the DSN's smallest untyped clearance (net class, already clamped to min_clearance) and
+    the project's solder_mask_min_width. Used only when it is below the v22 floor; else the v22 floor stays. 0 when v22 gives 0."""
+    import json
+    from pathlib import Path
+    f = mask_clearance_floor(text, mask_mm)
+    if not f:
+        return 0.0
+    c = smallest_untyped_clearance(text) or 0.0
+    try:
+        smw = float(json.loads(Path(pro_path).read_text())["board"]["design_settings"]["rules"].get("solder_mask_min_width") or 0)
+    except (OSError, ValueError, KeyError):
+        smw = 0.0
+    own = max(c, smw)
+    return round(own, 4) if own < f else f
+
+
 _ALL_LAYER_KEEPOUT = re.compile(r'(\(keepout\s+"[^"]*"\s+\(polygon\s+signal\s+\S+\s+)([^()]*)(\))')
 
 
