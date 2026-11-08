@@ -19,11 +19,11 @@
    "note": "Split unclean boards into blocks, count opens inside vs between blocks"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Block split (sheet from path uuid, else part clusters) on v63 run 3's 10 unclean boards: of 73 wires+free opens 45 sit inside one block, 28 between; only 17 inside a compact block (box under 40% of the board). Check passes by the letter on 2 boards (120-channel 4 of 5, poncho 1 of 1 = 5 opens). Where the opens are many they are between blocks (P8000 13 of 13, karabas 6 of 12) or in sheet blocks t…",
  "created": "2026-11-07T18:01:36",
  "by": "lead",
  "cycle": "20261107-175913-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261107-175913-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-07T18:06:38",
+   "by": "lead",
+   "cycle": "20261107-180530-c1",
+   "what": "stopped: Block split (sheet from path uuid, else part clusters) on v63 run 3's 10 unclean boards: of 73 wires+free opens 45 sit inside one block, 28 between; only 17 inside a compact block (box under 40% of the board). Check passes by the letter on 2 boards (120-channel 4 of 5, poncho 1 of 1 = 5 op…"
   }
- ]
+ ],
+ "ended": "2026-11-07T18:06:38"
 }

@@ -12,11 +12,11 @@
  "why_new": "E423 measured 4 ends alone with near_pad.py not wired in; this wires it into the finisher and counts over all 99 opens with a version as the outcome; E265 changed the gap everywhere (0 legal), this only within 1 mm of end pads",
  "bugfix": "the finisher's grid applies the largest net-class gap (0.7, effective_clearance) to every net near pads; poncho GND's pair gap is 0.2 (E422, E423 s1)",
  "steps": [],
- "status": "planned",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Stopped before any step to make room for the owner's block-first directive (D016), not on evidence. Its target stays known from E423: the finisher's near-pad pair gap seals 1 of 4 ends, poncho GND (U6-27 pocket 0 -> 738 mm2), poncho's only open in v63 run 3; walled ends on ExG and pwm are carried by E413 (scoped necks: walled 13 -> 0 in a short run) and E426 (pour tally). Restart it as a one-boar…",
  "created": "2026-11-07T17:54:01",
  "by": "lead",
  "cycle": "20261107-175115-c1",
@@ -42,6 +42,13 @@
    "by": "lead",
    "cycle": "20261107-175115-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-07T18:09:20",
+   "by": "lead",
+   "cycle": "20261107-180530-c1",
+   "what": "stopped: Stopped before any step to make room for the owner's block-first directive (D016), not on evidence. Its target stays known from E423: the finisher's near-pad pair gap seals 1 of 4 ends, poncho GND (U6-27 pocket 0 -> 738 mm2), poncho's only open in v63 run 3; walled ends on ExG and pwm are…"
   }
- ]
+ ],
+ "ended": "2026-11-07T18:09:20"
 }
