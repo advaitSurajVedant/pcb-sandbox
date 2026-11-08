@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E322 and E315 each measured their own arm; nobody compared the two boards open by open to say where our trunk copper differs from the designer's",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-08T04:28:49",
+   "cycle": "20261108-042355-c1",
+   "by": "builder",
+   "note": "compare E322 vs E315 Aleste opens"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
