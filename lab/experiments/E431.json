@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-07T19:18:26",
+   "cycle": "20261107-191357-c1",
+   "by": "builder",
+   "note": "count FR vs fallback vias; check rules; lone-net FR run"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
