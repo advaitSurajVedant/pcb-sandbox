@@ -594,3 +594,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-05 22:40 | referee | ok | 4 | 8/460 (112.4k) | 0 | 0 | fefc1c19 | The v63 screen job (`e14-v63-r123-20261105-092603`, task pcb-n1jhh) is still running, so … |
 | | logbook | | | | | | e6229a40 | run history and failures updated |
 
+near-cap builder 65
