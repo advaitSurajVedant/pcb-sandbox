@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [All-foreign lift at crossing freed 1/12 (E444) → block is ribbon path, not crossing; gap-rule diagnose E445](plan_local_hop_fails_block_is_ribbon_path.md) — 11-08
 - [Designer hops ribbon (E443 B 5/12) but ours has ribbons on both layers at all 12 → lift-arm oracle before a hop version (E444)](plan_hop_needs_free_layer_check_rows.md) — 11-08
 - [Split on side arm's board (E441 E322 lay) ≠ scoring lineage (v65 tally karabas 14, Aleste 2) → re-split on its own run (E442)](plan_split_on_arm_board_recheck_on_scoring_lineage.md) — 11-08
 - [Diagnose said where (E440 gap not layer) but rows list 5-10 blockers → split unit trunk vs ribbon before a version (E441)](plan_diag_where_then_unit_before_version.md) — 11-08
