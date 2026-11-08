@@ -17,6 +17,12 @@
    "cycle": "20261107-161515-c1",
    "by": "builder",
    "note": "run lift ladder with per-rung DRC roll-back on v63 opens"
+  },
+  {
+   "when": "2026-11-07T16:46:09",
+   "cycle": "20261107-164247-c1",
+   "by": "builder",
+   "note": "lift only blocker segments near line, relay in place, drop dangling vias, retry 7 misses"
   }
  ],
  "status": "running",

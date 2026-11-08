@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Section lift of whole power net, relaid in 16 mm window, loses own conns (E420 s1 3/10) → segment-only lift](plan_section_lift_whole_power_net.md) — 11-07
 - [Sandbox refuses x=$(ls) and python {k:..} with quotes → rg -o on autopsy JSON; v63 route s in pcb-uvgem/record.json](plan_sandbox_refuses_subshell_and_brace_quotes.md) — 11-07
 - [Bash sed "\$" + heredoc in one call → "Parser skipped input", nothing ran → Write/Edit for handoff/STATUS](plan_bash_heredoc_dollar_parser_skip.md) — 11-07
 - [Cap full + parent already extended → main-bet oracle as diagnose, no version (E417); one bd create per Bash call](plan_cap_full_oracle_as_diagnose.md) — 11-07
