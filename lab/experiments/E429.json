@@ -17,6 +17,12 @@
    "cycle": "20261107-183333-c1",
    "by": "builder",
    "note": "Check pour order in v63, add PCB_POUR_GUARD flag, replay on P8000, launcher, register"
+  },
+  {
+   "when": "2026-11-07T19:00:46",
+   "cycle": "20261107-185549-c1",
+   "by": "builder",
+   "note": "write combined launcher"
   }
  ],
  "status": "scoring",
