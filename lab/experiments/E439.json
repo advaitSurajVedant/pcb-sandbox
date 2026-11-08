@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E428 ran block-first with a fixed short stage-1 limit under load and no same-job control; this changes only the stage-1 limit and pairs each arm with plain v63 in one job",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-08T04:22:35",
+   "cycle": "20261108-041914-c1",
+   "by": "builder",
+   "note": "write same-job launcher router/e439_launch.py"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
