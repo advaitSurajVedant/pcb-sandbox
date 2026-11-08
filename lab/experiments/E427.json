@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E071 placed parts by schematic section and found placement was not the gap; this routes by block (internal nets first in their own area, then between blocks) and first measures where the opens sit relative to the blocks.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-07T18:03:14",
+   "cycle": "20261107-175913-c1",
+   "by": "builder",
+   "note": "Split unclean boards into blocks, count opens inside vs between blocks"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
