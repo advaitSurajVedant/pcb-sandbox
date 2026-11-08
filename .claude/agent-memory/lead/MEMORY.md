@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Job ETA from launcher budget+arm layout (E453 3714 s parallel, not "minutes"); GO rule only on boards run](plan_eta_from_launcher_budget.md) — 11-08
 - [gpu-run launches only as bare first-word `tools/gpu-run ...` (E453 s5 exit 70) → quote it in bead; job late → budget +1 read](plan_gpu_run_bare_first_word.md) — 11-08
 - [Bead title "after job ends" + in-progress poll bead → builder idled a step (E453 s4) → title "Do now (no job)"](plan_bead_title_wait_word_idles_builder.md) — 11-08
 - [Shape fix kept gains, regressed rejects (E453 pad hits 7->23) → per-decision first-passing variant + join predictor](plan_fix_regression_first_passing_variant.md) — 11-08
