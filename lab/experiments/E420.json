@@ -11,8 +11,15 @@
  "why_budget": "step 1 the three small boards; step 2 P8000 and karabas-nano if step 1 passes",
  "why_new": "E419 ran on E411's re-routed squares (13/8/10 opens) with no roll-back; this runs on the champion's own finished boards, every wires-caused open, with a DRC roll-back per rung and the whole-route time as the yardstick.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-07T16:18:55",
+   "cycle": "20261107-161515-c1",
+   "by": "builder",
+   "note": "run lift ladder with per-rung DRC roll-back on v63 opens"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
