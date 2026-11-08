@@ -19,11 +19,11 @@
    "note": "Table what walls each of 6 misses at the pin"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The finisher's grid at the pin is the part that fails for 4 of 6, not neck widths (0 of 6 neck walls): poncho GND has 0 mm2 free at both pads with the finisher's 0.7 mm gap (largest net class) but 3111 mm2 at its own class gap 0.2, and its other end is sealed by our own whole-layer pour of Net-(R14-Pad2) on BOTTOM where the designer pours GND; PSLab MICout, SDA, SCL have F.Cu pad pockets of 0.1-0…",
  "created": "2026-11-07T17:31:36",
  "by": "lead",
  "cycle": "20261107-172908-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261107-172908-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-07T17:44:04",
+   "by": "lead",
+   "cycle": "20261107-174037-c1",
+   "what": "stopped: The finisher's grid at the pin is the part that fails for 4 of 6, not neck widths (0 of 6 neck walls): poncho GND has 0 mm2 free at both pads with the finisher's 0.7 mm gap (largest net class) but 3111 mm2 at its own class gap 0.2, and its other end is sealed by our own whole-layer pour of…"
   }
- ]
+ ],
+ "ended": "2026-11-07T17:44:04"
 }

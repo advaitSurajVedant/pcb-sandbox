@@ -1,0 +1,54 @@
+{
+ "id": "E423",
+ "title": "Finisher sees each pin's real gap: exact pad shapes and the pair's own clearance near pads",
+ "directive": "D015",
+ "line": "",
+ "lever": "finish",
+ "hypothesis": "The finisher's grid applies the largest net-class gap (0.7) and the mask gap to every cell, so fine-pitch pads seal their own pin; inside a small region around each pad, using exact pad shapes and the pair's own class gap (mask gap only next to another net's mask opening) opens the pocket, and each wire laid there passes KiCad DRC alone",
+ "change": "Step 1: read which DRC rules rejected E265's 12 per-class paths (runs/builder/e265/); measure the 4 sealed ends' pocket at the pair's class gap and the designer's minimum wire-to-pad gap there (and the designer board's DRC at those pins); then change the finisher's blocked-cell test near pads only (router/finish/grouped_vias.py), lay the 4 alone, KiCad DRC each. Step 2: count sealed ends across all v63 run 3 opens on the 10 unclean boards with and without the change, and the opens the finisher then closes with 0 new DRC errors",
+ "check": "Step 1 GO: at least 3 of the 4 sealed ends get a pocket and at least 2 laid wires add 0 KiCad DRC errors alone; else stop with the rule that rejected them. Step 2 GO for a version: the finisher closes at least 5 more of v63 run 3's 99 opens with 0 new DRC errors and no clean board lost",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E265 changed the gap everywhere (per-class gap 12 paths, 0 legal); this changes it only in the pad-escape region with exact pad shapes, keeps the large gap elsewhere, and starts from which rule rejected E265's paths",
+ "bugfix": "the finisher's grid uses the largest net-class gap (0.7) for every net (effective_clearance), sealing poncho GND at 0 mm2 where its class gap 0.2 gives 3111 mm2 (E422)",
+ "steps": [
+  {
+   "when": "2026-11-07T17:46:05",
+   "cycle": "20261107-174037-c1",
+   "by": "builder",
+   "note": "Read E265 reject rules, measure 4 sealed pockets, scoped near-pad clearance in finisher grid, lay 4 alone with DRC, pour tally"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-07T17:44:27",
+ "by": "lead",
+ "cycle": "20261107-174037-c1",
+ "similar": [
+  {
+   "id": "E265",
+   "score": 0.51
+  },
+  {
+   "id": "E269",
+   "score": 0.49
+  },
+  {
+   "id": "E119",
+   "score": 0.31
+  }
+ ],
+ "tasks": [],
+ "target": "walled at the pin (finisher grid) on PSLab, ponchoeduciaaiot: 4 of 6 v63 run 3 opens the section repair could not close are sealed at a pad in the finisher's grid (poncho GND 0 mm2 at gap 0.7 vs 3111 mm2 at its class gap 0.2; PSLab MICout, SDA, SCL pockets 0.1-0.6 mm2) while the designer leaves those pins at our width; E265 found 40 of 64 free+via opens with no finisher path",
+ "history": [
+  {
+   "when": "2026-11-07T17:44:27",
+   "by": "lead",
+   "cycle": "20261107-174037-c1",
+   "what": "created"
+  }
+ ]
+}
