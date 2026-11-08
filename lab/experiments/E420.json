@@ -1,0 +1,47 @@
+{
+ "id": "E420",
+ "title": "Section repair on the champion's real opens: E419 lift ladder with a DRC check and roll-back per rung, timed against the whole route",
+ "directive": "D015",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "A local repair (soft-cost lay, then lift one named blocker net at a time up to 3, undo any rung that adds DRC) closes most wires-caused opens on the champion's boards in seconds, so a board can be fixed and scored by section instead of re-routed whole.",
+ "change": "Builder script only (no router change): run the E419 ladder (scripts/e419_whole.py) on v63 run 3's output boards for every wires-caused open; after each rung run KiCad DRC against the v63 board and undo the rung if it adds any error; record seconds per connection.",
+ "check": "Per board: opens before/after, new DRC (must be 0), connections lost elsewhere (must be 0), KiCad missing not above v63, seconds per repaired connection vs the board's v63 route seconds. Pass: at least half of the 10 opens on the 3 small boards closed with 0 new DRC and each repair under 10% of the board's route time; then step 2 runs P8000 and karabas-nano. Under 3 of 10 closed is the answer that the ladder only works on E411's squares.",
+ "budget": 2,
+ "why_budget": "step 1 the three small boards; step 2 P8000 and karabas-nano if step 1 passes",
+ "why_new": "E419 ran on E411's re-routed squares (13/8/10 opens) with no roll-back; this runs on the champion's own finished boards, every wires-caused open, with a DRC roll-back per rung and the whole-route time as the yardstick.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-07T16:17:39",
+ "by": "lead",
+ "cycle": "20261107-161515-c1",
+ "similar": [
+  {
+   "id": "E401",
+   "score": 0.26
+  },
+  {
+   "id": "E259",
+   "score": 0.23
+  },
+  {
+   "id": "E402",
+   "score": 0.23
+  }
+ ],
+ "tasks": [],
+ "target": "wires on NunchukRF, ponchoeduciaaiot, PSLab (then P8000, karabas-nano): v63 run 3 leaves 2 + 1 + 7 (13 + 12) opens all caused by other nets' wires (NunchukRF NRF_MOSI, BOOT0; poncho GND); E419 closed +BATT and NRF_CSN with 0 new DRC on 2 of 3 squares in 3-21 s each, but kept a rung with 5 new DRC",
+ "history": [
+  {
+   "when": "2026-11-07T16:17:39",
+   "by": "lead",
+   "cycle": "20261107-161515-c1",
+   "what": "created"
+  }
+ ]
+}

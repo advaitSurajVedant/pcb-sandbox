@@ -29,7 +29,8 @@
   "E412",
   "E414",
   "E418",
-  "E419"
+  "E419",
+  "E420"
  ],
  "result": "",
  "owner_note": "",
@@ -267,6 +268,12 @@
    "by": "lead",
    "cycle": "20261107-155743-c1",
    "what": "experiment E419: Smallest lifted set that lets both nets lay on NunchukRF: soft-cost stuck path or lift the put-back's own blocker"
+  },
+  {
+   "when": "2026-11-07T16:17:39",
+   "by": "lead",
+   "cycle": "20261107-161515-c1",
+   "what": "experiment E420: Section repair on the champion's real opens: E419 lift ladder with a DRC check and roll-back per rung, timed against the whole route"
   }
  ]
 }

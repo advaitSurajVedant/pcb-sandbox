@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Sandbox refuses x=$(ls) and python {k:..} with quotes → rg -o on autopsy JSON; v63 route s in pcb-uvgem/record.json](plan_sandbox_refuses_subshell_and_brace_quotes.md) — 11-07
 - [Bash sed "\$" + heredoc in one call → "Parser skipped input", nothing ran → Write/Edit for handoff/STATUS](plan_bash_heredoc_dollar_parser_skip.md) — 11-07
 - [Cap full + parent already extended → main-bet oracle as diagnose, no version (E417); one bd create per Bash call](plan_cap_full_oracle_as_diagnose.md) — 11-07
 - [Blockers by single-net lift arms, not by the failed path's hit list (E411 vs E414); exp budget --add N --why](plan_blockers_by_lift_test_not_hit_list.md) — 11-07

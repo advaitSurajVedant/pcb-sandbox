@@ -19,11 +19,11 @@
    "note": "lay stuck+lifted nets together: soft-cost arm and lift-blocker arm"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The section recipe (lay the stuck net with a soft cost, then lift one named blocker net at a time, up to 3, on the whole board) works where the board is clean around the net: +BATT and NRF_CSN closed with 0 new DRC on w0 and w1 (lifted set 1 and 2, 3-21 s per connection, no other connection lost; opens w0 13->8, w1 8->6). The part that fails is the third rung: on w2 the set-3 +BATT lift left 5 ne…",
  "created": "2026-11-07T16:00:24",
  "by": "lead",
  "cycle": "20261107-155743-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261107-155743-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-07T16:15:57",
+   "by": "lead",
+   "cycle": "20261107-161515-c1",
+   "what": "stopped: The section recipe (lay the stuck net with a soft cost, then lift one named blocker net at a time, up to 3, on the whole board) works where the board is clean around the net: +BATT and NRF_CSN closed with 0 new DRC on w0 and w1 (lifted set 1 and 2, 3-21 s per connection, no other connectio…"
   }
- ]
+ ],
+ "ended": "2026-11-07T16:15:57"
 }
