@@ -1,0 +1,47 @@
+{
+ "id": "E447",
+ "title": "Does our ribbon need one opening as wide as the whole ribbon to pass a part, where the designer threads one wire per pin gap?",
+ "directive": "D003",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Our lane lay offsets every lane from one spine by pitch, so a ribbon passes a part only through a single opening of n x pitch; pin rows have many narrow gaps, never one wide one, so the plan swings 20+ mm around the part.",
+ "change": "No router change. Extend scripts/e446_where.py at plan time (our planned copper, not Freerouting's): at each of the far decisions count (i) a single gap at that part at least our ribbon width (n trunks x pitch + clearance) wide, (ii) at least n gaps each fitting one trunk; for 10 sampled decisions say why the planner did not take the designer's gaps (width rule, obstacle, search cap) from its code or logs.",
+ "check": "If (i) is near 0 and (ii) covers most far decisions on both boards: next is a core version that splits a ribbon at a part into per-gap lanes and regroups after. If (ii) is also small: the trunk width or clearance rule is the miss.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E381/E220 handed designer corridors to the planner (failed); E441/E442 cut trunks; E445/E446 picked gaps. This counts whether the ribbon-as-one-band rule itself forbids threading a pin row.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-08T05:23:57",
+ "by": "lead",
+ "cycle": "20261108-052111-c1",
+ "similar": [
+  {
+   "id": "E446",
+   "score": 0.56
+  },
+  {
+   "id": "E273",
+   "score": 0.34
+  },
+  {
+   "id": "E445",
+   "score": 0.33
+  }
+ ],
+ "tasks": [],
+ "target": "wires on Aleste, karabas-nano: at 137 Aleste / 33 karabas designer gap decisions our plan passes none of, our trunks run far away (65%/85%, median 22/24 mm); designer uses one gap per wire (527/528, 10/14)",
+ "history": [
+  {
+   "when": "2026-11-08T05:23:57",
+   "by": "lead",
+   "cycle": "20261108-052111-c1",
+   "what": "created"
+  }
+ ]
+}

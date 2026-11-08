@@ -66,7 +66,8 @@
   "E203",
   "E444",
   "E445",
-  "E446"
+  "E446",
+  "E447"
  ],
  "result": "",
  "owner_note": "",
@@ -562,6 +563,12 @@
    "by": "lead",
    "cycle": "20261108-051428-c1",
    "what": "experiment E446: Where do our bus trunks run where the designer's pass a part's pad gaps, and do designer ribbons share one gap?"
+  },
+  {
+   "when": "2026-11-08T05:23:57",
+   "by": "lead",
+   "cycle": "20261108-052111-c1",
+   "what": "experiment E447: Does our ribbon need one opening as wide as the whole ribbon to pass a part, where the designer threads one wire per pin gap?"
   }
  ]
 }

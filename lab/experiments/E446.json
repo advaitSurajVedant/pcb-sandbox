@@ -19,11 +19,11 @@
    "note": "tally where our trunks run at designer gap decisions"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The bus trunks' route across the board is the miss, not the gap at a part: at the designer's gap decisions our plan passes none of, our nearest copper of that net is over 8 mm away at 65% on Aleste (89 of 137, median 22 mm) and 85% on karabas-nano (28 of 33, median 24 mm); open field 34%/15%, another part's gaps 1%/0, net missing from plan 0. Designer ribbons put one wire per pin gap (527 of 528…",
  "created": "2026-11-08T05:17:24",
  "by": "lead",
  "cycle": "20261108-051428-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261108-051428-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-08T05:23:49",
+   "by": "lead",
+   "cycle": "20261108-052111-c1",
+   "what": "stopped: The bus trunks' route across the board is the miss, not the gap at a part: at the designer's gap decisions our plan passes none of, our nearest copper of that net is over 8 mm away at 65% on Aleste (89 of 137, median 22 mm) and 85% on karabas-nano (28 of 33, median 24 mm); open field 34%/1…"
   }
- ]
+ ],
+ "ended": "2026-11-08T05:23:49"
 }
