@@ -17,6 +17,12 @@
    "cycle": "20261107-180530-c1",
    "by": "builder",
    "note": "block-first stage order switch + dry table"
+  },
+  {
+   "when": "2026-11-07T18:26:28",
+   "cycle": "20261107-182141-c1",
+   "by": "builder",
+   "note": "launch block-first arm at full budget on 5 boards"
   }
  ],
  "status": "running",
