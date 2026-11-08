@@ -595,3 +595,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-07 11:45 | referee | ok | 3 | 6/536 (70.1k) | 0 | 0 | d2df4843 | The v64 job (e14-v64-r123-20261107-113733) is still running, about 8 minutes in. Its log … |
 | | logbook | | | | | | 51a1e475 | run history and failures updated |
 
+job-wait e14-v64-r123-20261107-113733 180
