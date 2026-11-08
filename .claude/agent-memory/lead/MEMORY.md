@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Brief's WHERE IT FAILS lagged at v40 (Aleste via 100 vs v63 c3 21) → counts from autopsy summary of champion run (E434)](plan_status_count_from_old_version.md) — 11-07
 - [400 s local runs can't rank opens vs full-budget v63 (E432) → cap full: diagnose arm in the pending shared launcher (E433)](plan_short_local_runs_ride_shared_job.md) — 11-07
 - [120-ch "via" opens = mask floor 0.264 blocks pin escape (E431); floor only on 120-ch → pair board+setting before target; follow-up diagnose E432](plan_via_label_was_mask_floor.md) — 11-07
 - [FR lays 0 vias on via-class 2-pin nets, fallback does (E428 s4, v63 too) → off-cap diagnose E431 rules vs room](plan_fr_zero_vias_on_via_class.md) — 11-07
