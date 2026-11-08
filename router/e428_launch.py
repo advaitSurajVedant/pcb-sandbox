@@ -51,7 +51,10 @@ def job(x):
     except Exception as e:
         row.setdefault("status", "scoreerr:" + str(e)[:80])
     try:
-        info = json.loads((wd / "routed.json").read_text()) if (wd / "routed.json").exists() else {}
+        info = {}
+        for ln in (wd / "log.txt").read_text(errors="replace").splitlines():
+            if ln.startswith('{"router"'):
+                info = json.loads(ln)   # the router prints its info as one JSON line in the log; there is no routed.json
         row["block_first"] = info.get("block_first")
     except Exception:
         pass

@@ -23,6 +23,12 @@
    "cycle": "20261107-182141-c1",
    "by": "builder",
    "note": "launch block-first arm at full budget on 5 boards"
+  },
+  {
+   "when": "2026-11-07T19:05:34",
+   "cycle": "20261107-190232-c1",
+   "by": "builder",
+   "note": "partial read of 3 finished block-first boards"
   }
  ],
  "status": "running",
