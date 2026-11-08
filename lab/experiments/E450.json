@@ -37,8 +37,10 @@
    "note": "repeat bf vs plain on karabas seed 1 + 120-channel, same job"
   }
  ],
- "status": "running",
- "versions": [],
+ "status": "scoring",
+ "versions": [
+  "block-one-layer-v1"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -79,6 +81,12 @@
    "by": "lead",
    "cycle": "20261108-102601-c1",
    "what": "budget +1: Step 4 lost to tooling: gpu-run refused the launcher because it was edited in the same step (not committed yet). The confirm run has not run; one step to launch and read it, hard stop after."
+  },
+  {
+   "when": "2026-11-08T11:30:17",
+   "by": "builder",
+   "cycle": "20261108-112617-c1",
+   "what": "version block-one-layer-v1 registered"
   }
  ]
 }
