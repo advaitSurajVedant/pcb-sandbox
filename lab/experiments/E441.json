@@ -19,11 +19,11 @@
    "note": "split E440 opens by blocker count and gap taken/empty"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The bus lay's blocker is ribbon room, not one trunk's gap: of Aleste's 95 extra opens (E322 shared-gap lay vs the designer path), 75 are blocked by trunks and 56 of those by 2 or more trunk nets (37 two, 19 three+); 74 of 75 have a trunk moved into the designer's gap; 16 are blocked only by non-trunk copper, 4 have no designer path. One board (no E322 lay on karabas-nano), final copper (runs/buil…",
  "created": "2026-11-08T04:34:21",
  "by": "lead",
  "cycle": "20261108-043204-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261108-043204-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-08T04:38:40",
+   "by": "lead",
+   "cycle": "20261108-043807-c1",
+   "what": "stopped: The bus lay's blocker is ribbon room, not one trunk's gap: of Aleste's 95 extra opens (E322 shared-gap lay vs the designer path), 75 are blocked by trunks and 56 of those by 2 or more trunk nets (37 two, 19 three+); 74 of 75 have a trunk moved into the designer's gap; 16 are blocked only b…"
   }
- ]
+ ],
+ "ended": "2026-11-08T04:38:40"
 }

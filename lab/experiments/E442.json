@@ -1,0 +1,47 @@
+{
+ "id": "E442",
+ "title": "On v65's own run, are karabas-nano's 14 trunk-blocked opens blocked by 1 trunk (cut missed) or 2+ (ribbon room)",
+ "directive": "D014",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "E441 found Aleste's E322 lay blocked by 2+ trunks at once (56 of 75). If karabas v65 leftovers are mostly 1-trunk blocks, the cut threshold (0.30) missed them; if 2+, the next core version needs room across the whole ribbon or a group layer change.",
+ "change": "Reuse scripts/e441_split.py on runs/builder/e398/s2 karabas and Aleste: trunk copper from the stage snapshot after the trunk lay (stages/), path from autopsy/designer; count trunk nets per open and whether the blocking runs were near the cut list (data/e398_cut.json).",
+ "check": "Table per board: trunk blockers 0/1/2/3+ and cut-adjacent yes/no; decides tune-cut vs ribbon-room for the next core version.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "Champion lineage (v65 = v64 + cut) boards, not E322's shared-gap lay that E441 measured; karabas, which E441 could not measure.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-08T04:41:01",
+ "by": "lead",
+ "cycle": "20261108-043807-c1",
+ "similar": [
+  {
+   "id": "E441",
+   "score": 0.51
+  },
+  {
+   "id": "E416",
+   "score": 0.5
+  },
+  {
+   "id": "E417",
+   "score": 0.5
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano, Aleste: v65 trial run (E398 s2) leaves karabas 17 opens, 15 wires, 14 trunk-blocked; Aleste 27 opens, 2 trunk-blocked",
+ "history": [
+  {
+   "when": "2026-11-08T04:41:01",
+   "by": "lead",
+   "cycle": "20261108-043807-c1",
+   "what": "created"
+  }
+ ]
+}
