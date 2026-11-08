@@ -594,3 +594,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-07 11:37 | referee | ok | 46 | 72/15.3k (1.7M) | 5 | 0 | 040d9f09 | I scored v63 and launched the v64 screen. The v64 job is still running, so there is no v6… |
 | | logbook | | | | | | ce5f919b | run history and failures updated |
 
+job-wait e14-v64-r123-20261107-113733 75
