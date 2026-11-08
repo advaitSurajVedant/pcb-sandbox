@@ -7,7 +7,7 @@
  "hypothesis": "Designers lay each block (schematic sheet, or a cluster of nearby parts) on its own first, then join the blocks. If our router lays the block-internal nets in a first stage on the whole board and only then the between-block nets (stage-1 copper kept, rip-up allowed), the in-block opens fall because no between-block wire has cut through the block yet; the between-block opens show whether that half needs the first slot instead.",
  "change": "One continuous route on the whole-board DSN, no window clip, no lift or put-back: stage 1 routes only nets whose pins all sit in one block (block split from scripts/e427_blocks.py moved into router/), stage 2 routes the rest with stage-1 copper in place. Arm B on compact blocks only (box under 40% of the board: 120-channel, part of Aleste): stage 1 also keeps each block's nets inside its box. Off by default behind a switch; v63 otherwise unchanged.",
  "check": "One run each of v63 and the block-first arm at the same budget on the 5 target boards: in-block wires+free opens fall by at least 5 in total and between-block opens do not rise by more than 2; no new DRC errors; no board v63 keeps clean is lost; Aleste side-by-side mm at least v63 mean minus 69.",
- "budget": 4,
+ "budget": 6,
  "why_budget": "",
  "why_new": "Orders nets by schematic block membership before any wire is laid, in two stages on the whole board; E132, E192 and E362 reordered or re-laid by blocker after a route, E071 placed parts by block, E427 only measured.",
  "bugfix": "",
@@ -67,6 +67,12 @@
    "by": "lead",
    "cycle": "20261107-190232-c1",
    "what": "budget +1: partial read of the 3 finished boards while the 2.5 h Aleste run ends; both job slots busy, so the builder has no launch to do"
+  },
+  {
+   "when": "2026-11-07T19:09:14",
+   "by": "lead",
+   "cycle": "20261107-190824-c1",
+   "what": "budget +2: Job runs to ~21:30; one no-job step to find why stage 1 routes 7 of 73 in-block nets on 120-channel and why layer-change opens doubled (120-ch 7->14, PSLab 1->9), one step for the full 5-board read"
   }
  ]
 }

@@ -1,12 +1,12 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Your block-by-block advice (route each sheet or area first, then join them): the full-time trial on the 5 boards with the most block failures started at 18:26; 3 of the 5 boards are done, the biggest ends around 21:30. While it runs, the builder reads the 3 finished boards (informational only; one, P8000, may have more failed connections than the champion's best, which the read will check). It counts as a gain only if failures inside blocks fall from the champion's best 23 to 18 or fewer and failures between blocks do not rise. No answer needed.
+- Your block-by-block advice (route each sheet or area first, then join them): 3 of the 5 trial boards are done (the biggest ends around 21:30). First read, informational: failures inside blocks fell by about 3 (the gain needs 5 over all 5 boards), failures between blocks did not rise, and P8000's extra failures were a counting difference. But two boards gained failures of another kind, connections that need a layer change (120-channel 7 to 14, PSLab about 1 to 9), and on 120-channel the first stage routed only 7 of its 73 in-block nets. The builder now finds out why, using the finished boards, before the full read. No answer needed.
 - What we learned about bus wires running side by side (your advice to route buses as groups): of the side-by-side bus length the designers have and we lose, almost all (96%) is lost in the planning step that decides which buses to lay as ribbons: it skips them or lays them short. The router afterwards loses almost none. On Aleste, the board that holds 86% of the loss, two thirds is inside one sheet; on karabas-nano all of it is between sheets. Planning the skipped Aleste buses was tried before and gained too little, so we decide the next step after the block-by-block results. No answer needed.
 - Your scoring advice (judge a fix on the part of the board it touches): the fill fix (refuse a copper fill that walls in other nets' failed connections) waits for a job slot; both slots are busy (the block-by-block trial and the Referee's scoring). So the builder now writes one launcher that runs its 3 trial runs and the walled-power-pin trial together in one slot, instead of 4 jobs one after another. It counts only if P8000 has 4 or more fewer failed connections than the champion's best run (13), no board gets worse and no new errors. No answer needed.
 - Walled power pins (narrower wires at the pin): runs in that shared job. Counts only if walled failures fall from 13 to 3 or fewer and OpenHardwareExG ends with no failures and no errors. No answer needed.
 - The Referee is still scoring v64 (the fallback router with bus wire ends put exactly on their pads; 3 runs since 11:37), then v65 (bus wires that leave gaps for crossing wires). No answer needed.
-- Champions: router v63 (46 of 56 boards clean in all 3 runs; 99 failed connections in its third run; side-by-side score .708); placement joint-search-v5, 19 of 35. Spend today: $91 of $140.
+- Champions: router v63 (46 of 56 boards clean in all 3 runs; 99 failed connections in its third run; side-by-side score .708); placement joint-search-v5, 19 of 35. Spend today: $95 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -39,9 +39,9 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261107-190232-c1, 11-07 19:15)
-- Both gpu slots busy (e428 job 3/5 rows: 120-ch 15, P8000 18 vs v63 best 13, PSLab 30; e14-v64 referee since 11:37). Rows' block_first is null but stage1.ses exists: launcher reporting bug only.
-- Builder P0 pcb-cv15z [E428 s3, no job]: partial read of 3 boards (in-block/between vs dry table, DRC, stage-1 s from logs) → runs/builder/e428/s2-partial.md. E428 budget 3→4.
-- Then: pcb-gh3ld [E429+E413 combined launch] when a slot frees; pcb-m4gld (E428 full read) and pcb-54nzd after their jobs.
+## Next (PLAN c20261107-190824-c1, 11-07 19:20)
+- Both gpu slots still busy (e428 job 3/5 boards; e14-v64 referee since 11:37).
+- E428 partial read (s2-partial.md): in-block wires+free about -3 on 3 boards (gate -5 over 5), between OK, P8000 18 was counting (15 vs 13 autopsy). But via-class opens rose (120-ch 7->14, PSLab ~1->9); stage 1 on 120-ch routed 7/73 in-block nets.
+- Builder P0 pcb-pble8 [E428 s4, no job]: why stage 1 routes few nets, where the new via opens come from, P8000 DRC vs v63 -> runs/builder/e428/s4-diag.md. E428 budget 4->6.
+- Then: pcb-gh3ld [E429+E413 launch] when a slot frees; pcb-cu1ep (E428 full read, after the job ~21:30); pcb-54nzd after its job.
 - Referee: pcb-b9osd (v64, running), pcb-x3wrw (v65), pcb-hsb0b (v66), pcb-3lrjp (v67).
-- Next PLAN: if the partial read fails P8000/between → plan E428 share or arm B; else wait the full read.
