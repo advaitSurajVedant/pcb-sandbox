@@ -33,6 +33,11 @@ GRP = [None]
 DIRECT = [False]   # E340: stops of short pin-to-pin groups are not counted (all arms lay them the same way)
 
 
+def _c460(it):
+    import collections
+    return collections.Counter(it)
+
+
 def _stop(kind, pts=None, box=None):
     if not E340_LOG or DIRECT[0]:
         return
@@ -220,7 +225,7 @@ def _line_dil(Dm, ft, fk):
         cov += st
     return cur[P_:-P_, P_:-P_]
 
-def search(obst, Wr, s, e, turn=0.5, free=None, lab=None, guide=None, pen=None):
+def _search_impl(obst, Wr, s, e, turn=0.5, free=None, lab=None, guide=None, pen=None):
     if free is None:
         free = [~binary_dilation(obst, structure=line_elem(d, Wr)) for d in range(8)]
     H, W = obst.shape
@@ -272,6 +277,17 @@ def search(obst, Wr, s, e, turn=0.5, free=None, lab=None, guide=None, pen=None):
         path.append(k[0]); k = prev[k]
     path.append(s)
     return path[::-1]
+
+
+E460_LOG = __import__("os").environ.get("E460_LOG", "") == "1"   # E460: reason log per group (diagnosis only, no behaviour change)
+SWL = []
+
+
+def search(*a, **k):
+    r = _search_impl(*a, **k)
+    if E460_LOG:
+        SWL.append(SEARCH_WHY[0] if r is None else ("short" if len(r) * G < MIN_RUN else "found"))
+    return r
 
 
 def corners(pts_dirs):
@@ -729,6 +745,7 @@ def main():
         LAYS = (pcbnew.B_Cu, pcbnew.F_Cu) if (FLIP_G is not None and g is FLIP_G) else (pcbnew.F_Cu, pcbnew.B_Cu)
         if id(g) in FLIPS365: LAYS = (pcbnew.B_Cu, pcbnew.F_Cu)
         print('group start %.1f s' % (time.time() - T0), file=sys.stderr, flush=True)
+        _d0 = (len(SWL), len(DBG), len(STOPS))
         bs = [bundles[i] for i in g]
         wires = []   # (near_end, far_end)
         cnt = {}
@@ -834,6 +851,8 @@ def main():
                         if done_:
                             break
                 if not plan:
+                    if E460_LOG:
+                        rec.update(r460=dict(dbg=dict(_c460(DBG[_d0[1]:])), stops=STOPS[_d0[2]:][:6]))
                     rec.update(laid=False, why="short_blocked"); groups_out.append(rec); continue
             for k, layer in plan:
                 accepted.setdefault(layer, []).append(dpa[k])
@@ -1102,6 +1121,8 @@ def main():
             if split_res:
                 path, lay, ds, uw, polys, P_, _r = split_res[0], split_res[1], split_res[2], split_res[3], split_res[4], split_res[5], split_res[6]
         if not path:
+            if E460_LOG:
+                rec.update(r460=dict(search=dict(_c460(SWL[_d0[0]:])), dbg=dict(_c460(x.split()[0] for x in DBG[_d0[1]:])), pads=dict(_c460(x for x in DBG[_d0[1]:] if x.startswith("pad"))), stops=[x for x in STOPS[_d0[2]:] if x.get("kind") == "pad"][:6]))
             rec.update(laid=False, why="no_path"); groups_out.append(rec); continue
         other = pcbnew.B_Cu if lay == pcbnew.F_Cu else pcbnew.F_Cu
         rowmatch = None

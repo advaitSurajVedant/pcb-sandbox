@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E437/E438 found the stage (never laid); E440-E453 found causes on karabas-nano only. This asks the rejecting rule per Aleste bundle, which no past experiment measured.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-08T13:24:56",
+   "cycle": "20261108-131928-c1",
+   "by": "builder",
+   "note": "offline reason log of chain_trunk on Aleste top 10 gap bundles"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
