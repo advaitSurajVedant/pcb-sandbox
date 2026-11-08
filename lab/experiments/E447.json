@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E381/E220 handed designer corridors to the planner (failed); E441/E442 cut trunks; E445/E446 picked gaps. This counts whether the ribbon-as-one-band rule itself forbids threading a pin row.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-08T05:25:10",
+   "cycle": "20261108-052111-c1",
+   "by": "builder",
+   "note": "count wide-gap vs per-wire gaps at far decisions"
+  },
+  {
+   "when": "2026-11-08T05:26:39",
+   "cycle": "20261108-052111-c1",
+   "by": "builder",
+   "note": "done: s1.md written"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
