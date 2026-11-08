@@ -17,6 +17,12 @@
    "cycle": "20261108-140340-c1",
    "by": "builder",
    "note": "lay karabas 5 bus sets full length into data/trunks-e465; find what cuts chain_trunk"
+  },
+  {
+   "when": "2026-11-08T14:18:40",
+   "cycle": "20261108-141619-c1",
+   "by": "builder",
+   "note": "fix 13 ribbon hits, write+dry-run karabas launcher"
   }
  ],
  "status": "running",
