@@ -19,11 +19,11 @@
    "note": "compare E322 vs E315 Aleste opens"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The bus lay puts its ribbons in other pad gaps than the designer, not on other layers: of 125 Aleste opens after the E322 shared-gap trunk lay (103 needing a via), 95 route on the E315 designer-bus board (61 open); 77 of those 95 are blocked by our trunk copper on the designer's layer but in another pad gap, 11 by a trunk on another layer, 3 in the same place, 4 have no designer path. One board,…",
  "created": "2026-11-08T04:20:41",
  "by": "lead",
  "cycle": "20261108-041914-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261108-041914-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-08T04:34:11",
+   "by": "lead",
+   "cycle": "20261108-043204-c1",
+   "what": "stopped: The bus lay puts its ribbons in other pad gaps than the designer, not on other layers: of 125 Aleste opens after the E322 shared-gap trunk lay (103 needing a via), 95 route on the E315 designer-bus board (61 open); 77 of those 95 are blocked by our trunk copper on the designer's layer but…"
   }
- ]
+ ],
+ "ended": "2026-11-08T04:34:11"
 }

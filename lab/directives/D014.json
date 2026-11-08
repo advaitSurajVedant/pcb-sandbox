@@ -125,7 +125,8 @@
   "E425",
   "E437",
   "E438",
-  "E440"
+  "E440",
+  "E441"
  ],
  "result": "",
  "owner_note": "pcb 8.5's answer (program.md Direction and How we work (8.5); docs/PCB_BUNDLES.md): the plan-first core is the main bet. A bundle is the wires whose pins sit next to each other at both ends, in the same or mirrored order (tools/autopsy.py bundles); all bundles are planned before any wire, with their paths, layers and via rows (a bundle changes layer as a group, as often as it needs), then laid as ribbons; Freerouting routes only the single wires. Its measure: the bundle score. No C++ port of the whole system: the time is Freerouting (Java) using each board's budget; C++ only for our core's sl…",
@@ -1089,6 +1090,12 @@
    "by": "lead",
    "cycle": "20261108-041914-c1",
    "what": "experiment E440: Why our shared-gap Aleste bus lay ends 125 open when the designer's bus copper ends 61"
+  },
+  {
+   "when": "2026-11-08T04:34:21",
+   "by": "lead",
+   "cycle": "20261108-043204-c1",
+   "what": "experiment E441: Is the bus lay's blocker one trunk's gap or the whole ribbon's room for crossings?"
   }
  ]
 }
