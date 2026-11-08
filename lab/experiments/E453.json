@@ -1,0 +1,47 @@
+{
+ "id": "E453",
+ "title": "Bus ribbon enters a chip's pin gaps straight from each pad, bending only past the pin row",
+ "directive": "D003",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "E448's per-gap lay fails because its dogleg T (1-cell lead ending at gap mid) puts lead-in/out segments on the pad row. Leaving each pad straight along its own axis through its gap, and bending only once clear of the pin row (the designer's shape), lets the ribbon pass the pin row without pad hits.",
+ "change": "Behind an env flag on E448's per-gap lay: each trunk's lead leaves its pad straight along the pad axis until past the pin row's keepout, then bends to join the band; bend check routed through E343's true-shape pad check (bugfix). Step 1 no job: s5 bend table on karabas-nano with the new entry. Steps 2-3: same-job gate vs plain on karabas-nano and Aleste.",
+ "check": "Step 1 (plan time, karabas): fully-in-gap rises from 0 to >=15 of the 29 decisions (or >= half of the decisions the designer threads), pad hits fall from 127 by >= half. Routed, same job vs plain: opens not up, 0 DRC errors, bundle side-by-side mm up on both boards.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E091 fanned single lanes out of pads with no ribbon; E448 used a dogleg at the gap mid with a 1-cell lead (fails on the pad row); E451 showed the designer passes by entering straight. This changes the entry shape: straight along the pad axis, bend only past the pin row.",
+ "bugfix": "E448's bend check used the pad bounding rectangle, not E343's true-shape test",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-08T08:38:51",
+ "by": "lead",
+ "cycle": "20261108-083652-c1",
+ "similar": [
+  {
+   "id": "E452",
+   "score": 0.66
+  },
+  {
+   "id": "E451",
+   "score": 0.63
+  },
+  {
+   "id": "E343",
+   "score": 0.36
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano, Aleste: E448 per-gap bends fully in gap 0 of 29 decisions on karabas (pad hits in 63, out 64; 114 of 127 real by true shape); designer copper passes 33/33 where it threads the same gaps; bundle score 0.483 (17288 vs designer 35808 mm side by side)",
+ "history": [
+  {
+   "when": "2026-11-08T08:38:51",
+   "by": "lead",
+   "cycle": "20261108-083652-c1",
+   "what": "created"
+  }
+ ]
+}

@@ -70,7 +70,8 @@
   "E447",
   "E448",
   "E451",
-  "E452"
+  "E452",
+  "E453"
  ],
  "result": "",
  "owner_note": "",
@@ -590,6 +591,12 @@
    "by": "lead",
    "cycle": "20261108-080723-c1",
    "what": "experiment E452: Does the designer's own wire into a chip's pad gap pass the spacing check our per-gap bend uses?"
+  },
+  {
+   "when": "2026-11-08T08:38:51",
+   "by": "lead",
+   "cycle": "20261108-083652-c1",
+   "what": "experiment E453: Bus ribbon enters a chip's pin gaps straight from each pad, bending only past the pin row"
   }
  ]
 }

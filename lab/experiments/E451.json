@@ -25,11 +25,11 @@
    "note": "s1 done: bend check is old rect, but 114/127 hits real; designer passes 33/33"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Our bend's entry shape is the miss, not the check. E448's bend check is the old pad-rectangle test, but the true-shape check would clear only 13 of 127 pad hits on karabas-nano (114 real). The designer's own copper sits at 33 of 57 rejected bends (20 of 24 bend nets; per-decision count not logged) and clears other pads at >=.197 mm 33/33; 24 bends have no designer copper. Our dogleg T with a 1-ce…",
  "created": "2026-11-08T08:09:38",
  "by": "lead",
  "cycle": "20261108-080723-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261108-080723-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-08T08:38:42",
+   "by": "lead",
+   "cycle": "20261108-083652-c1",
+   "what": "stopped: Our bend's entry shape is the miss, not the check. E448's bend check is the old pad-rectangle test, but the true-shape check would clear only 13 of 127 pad hits on karabas-nano (114 real). The designer's own copper sits at 33 of 57 rejected bends (20 of 24 bend nets; per-decision count not…"
   }
- ]
+ ],
+ "ended": "2026-11-08T08:38:42"
 }
