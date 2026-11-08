@@ -3,7 +3,7 @@ usage: tools/gpu-run e465 uv run python scripts/e465_launch.py [--frac 1.0] [--t
 Arms: plain (E329_PLAN_DIR=data/trunks, as v63); e465 (E329_PLAN_DIR=data/trunks-e465, E329_TRUNK_TYPE=fix = ribbons kept as fixed wires
 through Freerouting pass 1). The group layer hop (via rows) is NOT in the router: E463 stopped at step 1, and E383's via rows are the
 only via-row code (router/fr_keepout/via_row.py, PCB_E383). This arm has no vias in the store. Rows: runs/builder/e465/<tag>/rows.jsonl
-(opens, classes, vias, plus side-by-side mm via tools/autopsy bundles_only for the 5 sets). Exit 1 unless both arms have status ok."""
+(opens, classes, vias, plus side-by-side mm via tools/autopsy bundles_only for the 5 sets). Exit 1 unless all arms have status ok."""
 import argparse, json, os, shutil, subprocess, sys, time
 from multiprocessing import Pool
 from pathlib import Path
@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT))
 from router import e429_launch as L9
 
 B = "karabas-nano_karabas-nano-revB"
-ARMS = ("plain", "e465")
+ARMS = ("plain", "e465", "e465mov")
 SETS = {("J5", "RN5"), ("J6", "U2"), ("RN5", "U6"), ("J5", "U6"), ("U1", "U2")}
 
 
@@ -43,8 +43,8 @@ def job(x):
     env = dict(os.environ, PCB_E190="1", PCB_E329="1", E329_PLAN_DIR=str(ROOT / "data/trunks"), PCB_STAGES="1")
     for k in ("PCB_POUR_GUARD", "E432_FLOOR", "PCB_E464", "E329_TRUNK_TYPE"):
         env.pop(k, None)
-    if arm == "e465":
-        env.update(E329_PLAN_DIR=str(ROOT / "data/trunks-e465"), E329_TRUNK_TYPE="fix")
+    if arm in ("e465", "e465mov"):
+        env.update(E329_PLAN_DIR=str(ROOT / "data/trunks-e465"), E329_TRUNK_TYPE="fix" if arm == "e465" else "normal")
     row = dict(exp="E465", board=B, arm=arm, budget_s=bud, tag=tag)
     out = wd / "routed.kicad_pcb"
     try:
@@ -63,7 +63,13 @@ def job(x):
         row["sbs_final"] = sbs(a, out, wd / "input.kicad_pcb", des)
         st = wd / "stages"
         if st.exists():  # side by side after pass 1 = the first routed snapshot after the trunk stage
-            row["stages"] = [json.loads(l)["stage"] for l in (st / "trace.jsonl").read_text().splitlines() if l.strip()]
+            tr = [json.loads(l) for l in (st / "trace.jsonl").read_text().splitlines() if l.strip()]
+            row["stages"] = [t["stage"] for t in tr]
+            p1 = [t for t in tr if t["stage"] == "import"]  # "import" = board after Freerouting pass 1 is read back, before legalize/retries
+            if p1:
+                row["pass1_file"] = p1[0]["file"]
+                row["pass1_t_s"] = p1[0]["t_s"]
+                row["sbs_pass1"] = sbs(a, st / p1[0]["file"], wd / "input.kicad_pcb", des)
     except Exception as e:
         row["status"] = "scoreerr:" + str(e)[:80]
     return row
@@ -72,23 +78,25 @@ def job(x):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--frac", type=float, default=1.0)
-    ap.add_argument("--tag", default="s3")
+    ap.add_argument("--tag", default="s4")
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args()
     rec = json.load(open(ROOT / "eval/budget_records/dev-v2-rs2-e14.json"))["boards"]
     bud = round(a.frac * rec["pcbench__" + B]["route_s"])
     jobs = [(arm, bud, a.tag, 0) for arm in ARMS]
     if a.dry:
-        print(len(jobs), "board jobs, 2 in parallel")
+        print(len(jobs), "board jobs, 3 in parallel")
         for j in jobs:
-            print(j[0], B, "budget_s", j[1], "env", "E329_PLAN_DIR=data/trunks-e465 E329_TRUNK_TYPE=fix" if j[0] == "e465" else "v63 (data/trunks)")
+            print(j[0], B, "budget_s", j[1], "env", ("E329_PLAN_DIR=data/trunks-e465 E329_TRUNK_TYPE=" + ("fix" if j[0] == "e465" else "normal")) if j[0] != "plain" else "v63 (data/trunks)")
         store = sorted((ROOT / "data/trunks-e465").glob("*.json"))
         print("store files", [f.name for f in store])
+        print("pass-1 snapshot per arm: runs/builder/e465/%s/work/<arm>/stages/NN-import.kicad_pcb (trace.jsonl stage import); rows hold sbs_pass1" % a.tag)
+        print("rows ->", ROOT / "runs/builder/e465" / a.tag / "rows.jsonl")
         sys.exit(0)
     d = ROOT / "runs/builder/e465" / a.tag
     d.mkdir(parents=True, exist_ok=True)
     bad = 0
-    with Pool(2) as p, open(d / "rows.jsonl", "a") as f:
+    with Pool(3) as p, open(d / "rows.jsonl", "a") as f:
         for r in p.imap_unordered(job, jobs, chunksize=1):
             f.write(json.dumps(r) + "\n"); f.flush()
             bad += r.get("status") != "ok"

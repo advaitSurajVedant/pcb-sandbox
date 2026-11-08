@@ -23,6 +23,12 @@
    "cycle": "20261108-141619-c1",
    "by": "builder",
    "note": "fix 13 ribbon hits, write+dry-run karabas launcher"
+  },
+  {
+   "when": "2026-11-08T14:41:35",
+   "cycle": "20261108-143844-c1",
+   "by": "builder",
+   "note": "crosser table, third arm, pass-1 snapshot check"
   }
  ],
  "status": "running",
