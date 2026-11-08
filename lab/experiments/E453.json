@@ -41,6 +41,12 @@
    "cycle": "20261108-104645-c1",
    "by": "builder",
    "note": "s4: per-spot first-passing entry shape, re-table"
+  },
+  {
+   "when": "2026-11-08T11:03:04",
+   "cycle": "20261108-105918-c1",
+   "by": "builder",
+   "note": "s5: name 9th base spot, add PCB_E453_BEST env to entry arm, dry-run, launch if slot free"
   }
  ],
  "status": "running",

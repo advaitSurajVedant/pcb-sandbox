@@ -33,10 +33,10 @@ def share_of(inp):
 
 def make_env(arm, share):
     env = dict(os.environ, PCB_E190="1", PCB_E329="1", E329_PLAN_DIR=str(ROOT / "data/trunks"), PCB_STAGES="1")
-    for v in ("PCB_E428", "PCB_E428_SHARE", "PCB_E450", "PCB_E448", "PCB_E453", "PCB_E453_LEAD0"):
+    for v in ("PCB_E428", "PCB_E428_SHARE", "PCB_E450", "PCB_E448", "PCB_E453", "PCB_E453_LEAD0", "PCB_E453_BEST"):
         env.pop(v, None)
     if arm == "e453":
-        env["PCB_E448"] = "1"; env["PCB_E453"] = "1"; env["PCB_E453_LEAD0"] = "1"
+        env["PCB_E448"] = "1"; env["PCB_E453"] = "1"; env["PCB_E453_LEAD0"] = "1"; env["PCB_E453_BEST"] = "1"
     return env
 
 
@@ -131,7 +131,7 @@ if __name__ == "__main__":
             e = make_env(arm, share or 0)
             print(k, arm, "budget_s", bud, "share", share and round(share, 4), "stage1~s", share and round(share * bud),
                   "argv", " ".join(C.argv_of(Path("<wd>"), Path("<wd>/routed.kicad_pcb"), bud, seed))[:90],
-                  {v: e.get(v) for v in ("PCB_E448", "PCB_E453", "PCB_E453_LEAD0")})
+                  {v: e.get(v) for v in ("PCB_E448", "PCB_E453", "PCB_E453_LEAD0", "PCB_E453_BEST")})
         sys.exit(0)
     bad = 0
     with Pool(len(jobs)) as p:
