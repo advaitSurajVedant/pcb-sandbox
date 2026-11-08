@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E440/E441 measured that we pick the wrong gap; this tests which rule from pins and ratsnest alone reproduces the designer's gap, on two boards, before any version",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-08T05:09:19",
+   "cycle": "20261108-050600-c1",
+   "by": "builder",
+   "note": "measure pad-gap pick rules vs designer on Aleste and karabas-nano"
+  },
+  {
+   "when": "2026-11-08T05:13:10",
+   "cycle": "20261108-050600-c1",
+   "by": "builder",
+   "note": "result: R2 52% Aleste / 35% karabas vs 29/22 chance; check fails"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
