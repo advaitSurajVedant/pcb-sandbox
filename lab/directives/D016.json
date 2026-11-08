@@ -9,7 +9,8 @@
  "question": "",
  "experiments": [
   "E427",
-  "E428"
+  "E428",
+  "E430"
  ],
  "result": "",
  "owner_note": "",
@@ -43,6 +44,12 @@
    "by": "lead",
    "cycle": "20261107-180530-c1",
    "what": "read: The block count (E427) found 45 of 73 router-quit or wire-blocked failed connections inside one block and 28 between, but compact blocks hold only 17, and the biggest counts sit between blocks (P8000 13 of 13). We try the advice as given with a small budget (E428, 3 builder steps): route each…"
+  },
+  {
+   "when": "2026-11-07T18:51:47",
+   "by": "lead",
+   "cycle": "20261107-184842-c1",
+   "what": "experiment E430: Where v63 loses the designer's side-by-side bundle length: inside one block or between blocks, and at which stage"
   }
  ]
 }

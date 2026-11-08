@@ -1,0 +1,54 @@
+{
+ "id": "E430",
+ "title": "Where v63 loses the designer's side-by-side bundle length: inside one block or between blocks, and at which stage",
+ "directive": "D016",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Most of the 18520 mm of designer side-by-side bundle length v63 loses lies in bundles whose both ends sit inside one block (E427 split); if so, the block-first order (E428) should lay those bundles as ribbons in its first stage.",
+ "change": "No router change: a script over v63 run 3's stored boards and stage snapshots on the 10 unclean boards plus Aleste: for each 8.5 bundle, tag in-block or between-block (E427 sheet/cluster split), designer vs our side-by-side mm, and the first stage where our length drops.",
+ "check": "A table: lost side-by-side mm in-block vs between, per board and per stage; decides whether E428's stage 1 should lay bundles first.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E373 measured v61 (movable trunks) with no block split; this is v63 and splits the loss by E427's blocks and by v63's stage snapshots to feed E428's stage order.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-07T18:53:16",
+   "cycle": "20261107-184842-c1",
+   "by": "builder",
+   "note": "measure in-block vs between bundle length loss by stage, no jobs"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-07T18:51:47",
+ "by": "lead",
+ "cycle": "20261107-184842-c1",
+ "similar": [
+  {
+   "id": "E428",
+   "score": 0.54
+  },
+  {
+   "id": "E427",
+   "score": 0.51
+  },
+  {
+   "id": "E374",
+   "score": 0.4
+  }
+ ],
+ "tasks": [],
+ "target": "bundles on Aleste, karabas-nano, PSLab, 120-channel, P8000: designers keep 35808 mm side by side, we keep 17288 (bundle score .483); vias in rows ours 171 of 1246 vs designers' 394 of 1453",
+ "history": [
+  {
+   "when": "2026-11-07T18:51:47",
+   "by": "lead",
+   "cycle": "20261107-184842-c1",
+   "what": "created"
+  }
+ ]
+}
