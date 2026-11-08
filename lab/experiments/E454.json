@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E430 asked where v63 loses bundle length across boards; this reads E453's own per-stage snapshots on karabas for both arms, to tell whether the pin-entry change was laid then lost, or never laid, and which bundles drive the 1241 mm gap.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-08T12:38:36",
+   "cycle": "20261108-123330-c1",
+   "by": "builder",
+   "note": "score all stage snapshots per bundle, both arms"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
