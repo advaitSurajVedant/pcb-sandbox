@@ -11,8 +11,15 @@
  "why_budget": "one no-job step reading saved files",
  "why_new": "Not a third look at where the bus is lost (E457 answered: pass 1). This is the version's first step pulled forward: E312 said fixed lanes block on karabas, E457 says J5->U6 has no crossers; this counts crossers per lane so the version fixes only the right ones. Last diagnose on this bus.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-08T13:03:08",
+   "cycle": "20261108-125757-c1",
+   "by": "builder",
+   "note": "count crossers per planned bus lane, karabas + Aleste"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
