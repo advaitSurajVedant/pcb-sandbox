@@ -1,0 +1,47 @@
+{
+ "id": "E446",
+ "title": "Where do our bus trunks run where the designer's pass a part's pad gaps, and do designer ribbons share one gap?",
+ "directive": "D003",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Our trunk plan misses the designer's corridor, not the gap: it passes the designer's part at 143 of 280 Aleste decisions and 0 of 33 karabas-nano. If most misses are nets we never trunk or trunks on another corridor, the fix is the corridor or coverage, not a gap picker; if designer ribbons use 1-2 gaps each, any picker must decide per ribbon.",
+ "change": "No router change. Extend scripts/e445_gaps.py (no job): (a) for each designer decision our plan does not reach, classify our net: not in our trunk plan / trunk through another part's gaps / trunk that avoids every part (open field) / other; (b) per designer ribbon, count distinct gaps its trunks pass at each part.",
+ "check": "Done when runs/builder/e446/s1.md holds both tallies for Aleste and karabas-nano and names the top category of (a) with its share; decides the next main-bet version: coverage fix if not-a-trunk is over half, corridor fix if another part is over half, per-ribbon picker if ribbons use at most 2 gaps at most parts.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E441 split blockers into one trunk vs whole ribbon on our lay; this asks where OUR trunk goes at the designer's decision points (not a trunk, another part, open field) found by E445, and counts gaps per designer ribbon, which no step measured",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-08T05:17:24",
+ "by": "lead",
+ "cycle": "20261108-051428-c1",
+ "similar": [
+  {
+   "id": "E441",
+   "score": 0.5
+  },
+  {
+   "id": "E445",
+   "score": 0.47
+  },
+  {
+   "id": "E440",
+   "score": 0.4
+  }
+ ],
+ "tasks": [],
+ "target": "wires on Aleste, karabas-nano: E440 found 77 of 95 extra Aleste opens blocked by our trunk copper off the designer's corridor; E445: our plan reaches the designer's part at 143/280 Aleste and 0/33 karabas-nano decisions",
+ "history": [
+  {
+   "when": "2026-11-08T05:17:24",
+   "by": "lead",
+   "cycle": "20261108-051428-c1",
+   "what": "created"
+  }
+ ]
+}
