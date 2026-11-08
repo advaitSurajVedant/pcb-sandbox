@@ -29,6 +29,12 @@
    "cycle": "20261108-070038-c1",
    "by": "builder",
    "note": "tighten pool to one part's pin row, recount, per-gap lay"
+  },
+  {
+   "when": "2026-11-08T07:15:18",
+   "cycle": "20261108-071206-c1",
+   "by": "builder",
+   "note": "lay one trunk per pin gap under tight pool, measure"
   }
  ],
  "status": "running",

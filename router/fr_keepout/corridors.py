@@ -36,6 +36,7 @@ def take(grid, used, key, need):
     free = max(0, grid.capacity(*key) - used.get(key, 0))
     first = min(free, need) if E448 else need
     used[key] = used.get(key, 0) + first
+    alloc = [(key, first)] if first else []
     left = need - first
     for k in _row(grid, key) if left > 0 else ():
         if k == key:
@@ -44,7 +45,9 @@ def take(grid, used, key, need):
         t = min(f, left)
         if t:
             used[k] = used.get(k, 0) + t
+            alloc.append((k, t))
             left -= t
+    return alloc
 
 
 def _ends(g, by_id):
@@ -114,7 +117,10 @@ def place_corridors(groups, grid, rules=None, conns=None, order=None):
             left.append(i)
             continue
         _, layer, sides = best
+        assign = {}
         for k in sides:
-            take(grid, used, k, need)
-        placed.append({"group": i, "layer": layer, "lanes": need, "cells": len(sides) + 1, "sides": sides})
+            al = take(grid, used, k, need)
+            if E448 and al and len(al) > 1:
+                assign[k] = al   # E448: the lanes this side could not hold alone, split over its row's gaps
+        placed.append({"group": i, "layer": layer, "lanes": need, "cells": len(sides) + 1, "sides": sides, "assign": assign})
     return {"placed": placed, "left": left, "used": used}
