@@ -11,9 +11,18 @@
  "why_budget": "",
  "why_new": "E426 only measured (a diagnose, no router change); this changes pour.py's accept rule and routes the freed ends, judged on whole-board runs",
  "bugfix": "pour.py accept() keeps a pour that walls in other nets' open ends: E426 removing one pour alone gives 16 other-net open ends a path (P8000 13 from /PC5 B.Cu and Net-(D1-Pad7) F.Cu, Aleste 2, poncho 1); 7 of the 9 pours are signal nets the designer never poured",
- "steps": [],
- "status": "planned",
- "versions": [],
+ "steps": [
+  {
+   "when": "2026-11-07T18:40:16",
+   "cycle": "20261107-183333-c1",
+   "by": "builder",
+   "note": "Check pour order in v63, add PCB_POUR_GUARD flag, replay on P8000, launcher, register"
+  }
+ ],
+ "status": "scoring",
+ "versions": [
+  "fr-keepout-v66"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -42,6 +51,12 @@
    "by": "lead",
    "cycle": "20261107-183333-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-07T18:42:42",
+   "by": "builder",
+   "cycle": "20261107-183333-c1",
+   "what": "version fr-keepout-v66 registered"
   }
  ]
 }
