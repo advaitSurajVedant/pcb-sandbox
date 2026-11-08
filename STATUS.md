@@ -2,10 +2,11 @@
 
 ## Now
 - Your block-by-block advice (route each sheet or area first, then join them): the builder added it to the router (off by default). Its first short trial on one board was worse (56 failed connections against 44), because the first stage, the block-internal connections, got only part of a short time limit and left most of them unrouted. Next it runs at the full time limit on the 5 boards with the most block failures, against the champion's 3 stored runs. It counts as a gain only if failures inside blocks fall from the champion's best 23 to 18 or fewer and failures between blocks do not rise. Results in about 3 hours. No answer needed.
-- Main bet, bus runs that block other wires: the test that removed only the bus runs standing in a failed connection's way freed nothing (biggest board 35 failed connections against 33 to 36 before; the smaller one worse, 18 against 12 to 14). So the planned second pass (find and remove this run's own blocking bus runs) is dropped: the earlier gain from removing bus runs came from the room it freed in general, not from the runs that touched failed connections. The builder writes down what blocks those connections now. No answer needed.
+- Main bet, bus runs that block other wires: removing only the bus runs in a failed connection's way freed nothing (biggest board 35 failed connections against 33 to 36 before; the smaller one 18 against 12 to 14). That test is closed with this lesson; we skip writing down what blocks them now, so the builder's free step goes to your scoring advice instead. No answer needed.
+- Your scoring advice (judge a fix on the part of the board it touches, not only on a whole-board run): the builder's next step checks our copper fills, which may wall in pins: for each fill of ours on a layer where a failed connection ends, is it the designer's fill or our own pick, and how many failed ends gain a path if it is removed. Five or more means a fill bug fix. No answer needed.
 - The Referee is still scoring v64 (the fallback router plus bus wire ends put exactly on their pads; 3 runs since 11:37); then v65 (bus wires that leave gaps for crossing wires). No answer needed.
-- Copper fills and walled power pins: unchanged, each one builder step, waiting their turn. No answer needed.
-- Champions: router v63 (46 of 56 boards clean in all 3 runs; 99 failed connections in its third run; side-by-side score .708); placement joint-search-v5, 19 of 35. Spend today: $82 of $140.
+- Walled power pins (narrower wires at the pin): one builder step, after the fill check. No answer needed.
+- Champions: router v63 (46 of 56 boards clean in all 3 runs; 99 failed connections in its third run; side-by-side score .708); placement joint-search-v5, 19 of 35. Spend today: $84 of $140.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
@@ -38,9 +39,10 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261107-182141-c1, 11-07 18:21)
-- E417 job ended: blocker-only cut Aleste 35 opens (wires 6), karabas 18 (wires 17); gate 22/17 fails both. E425 stopped (lesson filed), pcb-6cbqo closed. pcb-zelz0 reopened P1 as the read step (blocker table), then stop E417.
-- E428 s2: pcb-m4gld P0, launch arm on only, frac 1.0, 5 boards, base = v63 c1-c3 dry table (in 25/28/23, between 26/24/25). Gate in-block 18 or fewer, between 27 or fewer, DRC 0.
-- Counted open: E413, E428 (E396/E398 scoring; E417/E426 diagnose). Cap has room for 1 once v64/v65 have verdicts.
-- Builder: P0 pcb-m4gld [E428 launch]; P1 pcb-zelz0 [E417 read], pcb-7hyib [E426]; P2 E413 pair. Referee: pcb-b9osd (v64), pcb-x3wrw (v65).
-- Next PLAN: stop E417 with the read's lesson; E428 job state; v64 verdict; E424 poncho fix may restart in the free slot.
+## Next (PLAN c20261107-182759-c1, 11-07 18:28)
+- E417 stopped at PLAN on its gate rows (read step dropped, pcb-zelz0 closed); lesson: the cut freed nothing, v65's gain was general room.
+- E428 s2 job e428-20261107-182628 running (pcb-m4gld blocked on it). Gate in-block 18 or fewer, between 27 or fewer, DRC 0.
+- Builder free step: P0 pcb-7hyib [E426 pour table, D015], then P2 E413 pair (pcb-7hbev write, pcb-54nzd launch).
+- Counted open: E396, E398 (scoring), E413, E428 = 4 of 3; no new exp until v64/v65 verdicts. Diagnose: E426.
+- Referee: pcb-b9osd (v64, job since 11:37), pcb-x3wrw (v65).
+- Next PLAN: E426 table -> pour bugfix exp if 5+ ends sealed; E428 job; v64 verdict.
