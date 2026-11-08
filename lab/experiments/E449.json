@@ -1,0 +1,47 @@
+{
+ "id": "E449",
+ "title": "Why section-first routing loses: what blocks the crossing nets on karabas-nano and why 120-channel's in-section nets don't route",
+ "directive": "D016",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Two separate faults: on karabas-nano the in-section wires laid first take the paths of the nets that cross sections; on 120-channel the stage-1 board is built so its in-section nets cannot route (same 7 of 73 as E428 with 5x more time).",
+ "change": "No router change, no job. (a) tools/autopsy.py on E439's karabas bf routed board: cause of each of the 67 opens and, for wires-blocked ones, whether the blockers are stage-1 in-block nets. (b) 120-channel: re-run only stage 1 locally (under 30 min) from E439's stage files and give each of the 66 unrouted in-block connections a reason (pin walled by a rule such as E431's 0.264 mm mask floor, net missing from the stage DSN, or Freerouting stops with a path).",
+ "check": "Per board, the counts by reason. Decides D016's next trial: if most karabas extra opens are blocked by stage-1 wires, try sections that reserve room for crossing nets; if 120-channel's stage DSN is broken, fix that before judging section order.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E428/E439 measured whether block-first wins (it does not); this measures why it loses, per open, with no new routing.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-08T06:36:25",
+ "by": "lead",
+ "cycle": "20261108-063330-c1",
+ "similar": [
+  {
+   "id": "E439",
+   "score": 0.44
+  },
+  {
+   "id": "E428",
+   "score": 0.39
+  },
+  {
+   "id": "E207",
+   "score": 0.36
+  }
+ ],
+ "tasks": [],
+ "target": "wires and free on karabas-nano, 120-channel: E439 block-first (same job vs plain v63) karabas 67 opens vs 18 after stage 1 routed all 57 in-block nets and kept 206 wires; 120-channel 14 vs 12, stage 1 quit at 93 s of 438 s with 66 of 73 in-block connections unrouted",
+ "history": [
+  {
+   "when": "2026-11-08T06:36:25",
+   "by": "lead",
+   "cycle": "20261108-063330-c1",
+   "what": "created"
+  }
+ ]
+}

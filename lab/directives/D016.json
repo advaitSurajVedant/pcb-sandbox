@@ -16,7 +16,8 @@
   "E433",
   "E434",
   "E435",
-  "E439"
+  "E439",
+  "E449"
  ],
  "result": "",
  "owner_note": "",
@@ -92,6 +93,12 @@
    "by": "lead",
    "cycle": "20261108-040349-c1",
    "what": "experiment E439: Does block-first stage 1 route its in-block nets when its time limit grows with its net count"
+  },
+  {
+   "when": "2026-11-08T06:36:25",
+   "by": "lead",
+   "cycle": "20261108-063330-c1",
+   "what": "experiment E449: Why section-first routing loses: what blocks the crossing nets on karabas-nano and why 120-channel's in-section nets don't route"
   }
  ]
 }

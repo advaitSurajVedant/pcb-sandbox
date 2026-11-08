@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Time-limit hypothesis: check stage secs used vs limit first (E439 93/438 s) → stop at PLAN, per-open diagnose E449](plan_time_hypothesis_check_used_vs_limit.md) — 11-08
 - [Diagnose cause read from code (E447 width rule) → open version exp, step 1 no-job log verifies fix site (E448)](plan_code_read_cause_verify_in_version_step1.md) — 11-08
 - [Located miss (E446 corridor far) but its oracle already failed (E381/E220) → test the planner rule that forbids the designer's shape (E447)](plan_located_miss_vs_failed_oracle_check_rule.md) — 11-08
 - [E445 "ours below chance" was a denominator artifact (36% where we reach the part; karabas never reaches) → corridor diagnose E446](plan_check_denominator_ours_any.md) — 11-08

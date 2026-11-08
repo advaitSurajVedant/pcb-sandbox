@@ -62,7 +62,7 @@ def _astar_pen(grid, used, layer, need, s, t, pen, li, gp):
             continue
         for jx, jy, kind, sx, sy in grid.neighbours(*u):
             key = (kind, layer, sx, sy)
-            if grid.capacity(kind, layer, sx, sy) - used.get(key, 0) < need:
+            if not corridors.room(grid, used, key, need):
                 continue
             v = (jx, jy)
             nd = d + cost(v)
@@ -99,7 +99,7 @@ def _place_steered(groups, grid, conns):
             continue
         _, layer, sides = best
         for k in sides:
-            used[k] = used.get(k, 0) + need
+            corridors.take(grid, used, k, need)
         placed.append({"group": i, "layer": layer, "lanes": need, "cells": len(sides) + 1, "sides": sides})
     return {"placed": placed, "left": left, "used": used}
 
