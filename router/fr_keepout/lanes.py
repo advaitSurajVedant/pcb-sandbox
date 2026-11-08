@@ -352,6 +352,13 @@ def _e453_bend(poly, m, T, h, ck, layer, net=None):
         if not post and i == len(poly) - 2:
             post = [cout]
             E453_WHY["lead_to_end"] = E453_WHY.get("lead_to_end", 0) + 1
+    if E453_LEAD0:   # mid-ribbon: vertices of segment i that lie inside the lead are dropped; the lead joins the vertex before them
+        if not pre and i > 0:
+            pre = list(poly[:i])
+            E453_WHY["pre_drop_inside"] = E453_WHY.get("pre_drop_inside", 0) + 1
+        if not post and i < len(poly) - 2:
+            post = list(poly[i + 2:])
+            E453_WHY["post_drop_inside"] = E453_WHY.get("post_drop_inside", 0) + 1
     if not pre or not post:
         k = ("no_pre_end_seg" if i == 0 else "no_pre_mid") if not pre else ("no_post_end_seg" if i == len(poly) - 2 else "no_post_mid")
         E453_WHY[k] = E453_WHY.get(k, 0) + 1
