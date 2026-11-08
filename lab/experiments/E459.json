@@ -1,0 +1,54 @@
+{
+ "id": "E459",
+ "title": "Where Aleste loses its 5806 mm of bus length in the scoring line: per bundle, plan vs lay vs Freerouting pass 1 vs final",
+ "directive": "D002",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Most of Aleste's remaining gap sits in a few bundles and is lost at one stage (no trunk planned, laid short, or rewritten by Freerouting); E430/E373 split this for v61/v63 run 3 but E375's re-planned trunks gained only +870 mm, so where the re-planned trunks went is unknown",
+ "change": "No router change. Read existing Aleste artifacts of the v63/v64 line (stored trunk plan, trunk cache, p2-0.dsn when kept, final board) through tools/autopsy.py bundles; per bundle: designer mm, planned mm, laid mm, mm in p2-0.dsn (after pass 1), final mm; plus the same for E375's v62 re-planned bundles.",
+ "check": "runs/builder/e459/read.md: top 10 Aleste bundles by gap with mm at each stage. Stop rule: if >=60% of the gap is lost before Freerouting (no trunk or laid short) the next core version targets the plan step on those named bundles; if >=60% is lost in pass 1 or later, it targets the hand-over; else name the two biggest bundles and their stage.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E430/E373 measured v61 and v63 run 3 across boards; this is Aleste only in the v64 line, adds the p2-0.dsn column (E455 lesson: snapshots are post-Freerouting) and asks where E375's v62 re-planned trunks went.",
+ "bugfix": "",
+ "steps": [],
+ "status": "stopped",
+ "versions": [],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "Opened by mistake as a repeat of E437/E438, which already split the stage: Aleste's lost bus length is trunks the lay search (chain_trunk) never laid in the stored v62 plan (4864 mm), not Freerouting. Replaced by an Aleste-only diagnose of why chain_trunk fails there (E440-E453 causes were karabas-nano).",
+ "created": "2026-11-08T13:22:21",
+ "by": "lead",
+ "cycle": "20261108-131928-c1",
+ "similar": [
+  {
+   "id": "E438",
+   "score": 0.54
+  },
+  {
+   "id": "E437",
+   "score": 0.42
+  },
+  {
+   "id": "E373",
+   "score": 0.4
+  }
+ ],
+ "tasks": [],
+ "target": "wires on Aleste: v64 autopsy keeps 21255 of the designer's 27060 mm side by side (gap 5806 mm, 75% of the 7745 mm suite gap; karabas 1303)",
+ "history": [
+  {
+   "when": "2026-11-08T13:22:21",
+   "by": "lead",
+   "cycle": "20261108-131928-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-11-08T13:22:43",
+   "by": "lead",
+   "cycle": "20261108-131928-c1",
+   "what": "stopped: Opened by mistake as a repeat of E437/E438, which already split the stage: Aleste's lost bus length is trunks the lay search (chain_trunk) never laid in the stored v62 plan (4864 mm), not Freerouting. Replaced by an Aleste-only diagnose of why chain_trunk fails there (E440-E453 causes were…"
+  }
+ ],
+ "ended": "2026-11-08T13:22:43"
+}

@@ -25,11 +25,11 @@
    "note": "check protect vs fix on toy DSN; designer crossings of 3 losing buses"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Freerouting pass 1 cannot keep the 3 losing bus lanes without blocking their crossers: protect acts exactly as fix on the toy DSN (same detour, score 999.99 both), so protect-in-pass-1 is E312's per-lane fix with only a pass-2 release; the designer keeps none of the 3 on one layer (copper on both, 5-10 vias) and 5/10, 6/10, 47/84 crossers meet the lane on its own layer. Stake ~375 mm of 35808 des…",
  "created": "2026-11-08T13:01:19",
  "by": "lead",
  "cycle": "20261108-125757-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261108-131231-c1",
    "what": "budget +1: The stop rule chose 'protect lanes in pass 1 only', which rests on what Freerouting does with the protect wire type; E329's toy test covered only fix, shove_fix and untyped (shove_fix acted as fix). One more no-job step checks protect and how the designer crosses the 3 losing buses, befo…"
+  },
+  {
+   "when": "2026-11-08T13:22:12",
+   "by": "lead",
+   "cycle": "20261108-131928-c1",
+   "what": "stopped: Freerouting pass 1 cannot keep the 3 losing bus lanes without blocking their crossers: protect acts exactly as fix on the toy DSN (same detour, score 999.99 both), so protect-in-pass-1 is E312's per-lane fix with only a pass-2 release; the designer keeps none of the 3 on one layer (copper…"
   }
- ]
+ ],
+ "ended": "2026-11-08T13:22:12"
 }
