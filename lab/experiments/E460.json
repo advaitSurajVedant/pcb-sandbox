@@ -25,11 +25,11 @@
    "note": "recheck E438 never-laid key; split Aleste top-gap buses plan/pass1/final"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The trunk lay rule is not what loses Aleste's biggest buses: no single rule ends most failed lay groups (exact pad check ends 6 of 13). The 4 biggest gap sets (D25-D70, D62-D89, D31-D89, D30-X1) have 0 nets in the stored plan (data/trunks-v62 holds 54 nets; the current offline lay lays 73), so Freerouting pass 1 builds them alone and reaches 72-85% of the designer (1775/2083, 1150/1437, 567/800,…",
  "created": "2026-11-08T13:22:44",
  "by": "lead",
  "cycle": "20261108-131928-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261108-131928-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-08T13:39:10",
+   "by": "lead",
+   "cycle": "20261108-133618-c1",
+   "what": "stopped: The trunk lay rule is not what loses Aleste's biggest buses: no single rule ends most failed lay groups (exact pad check ends 6 of 13). The 4 biggest gap sets (D25-D70, D62-D89, D31-D89, D30-X1) have 0 nets in the stored plan (data/trunks-v62 holds 54 nets; the current offline lay lays 73)…"
   }
- ]
+ ],
+ "ended": "2026-11-08T13:39:10"
 }

@@ -72,7 +72,8 @@
   "E457",
   "E458",
   "E459",
-  "E460"
+  "E460",
+  "E461"
  ],
  "result": "",
  "owner_note": "",
@@ -664,6 +665,12 @@
    "by": "lead",
    "cycle": "20261108-131928-c1",
    "what": "experiment E460: Why the trunk lay search lays no trunk for Aleste's biggest lost buses: the rejecting rule per bundle"
+  },
+  {
+   "when": "2026-11-08T13:39:21",
+   "by": "lead",
+   "cycle": "20261108-133618-c1",
+   "what": "experiment E461: Where Aleste's whole bus gap sits: split the 5806 mm by plan coverage and, on pairs the plan carries, why the two trunks are not side by side"
   }
  ]
 }
