@@ -5,7 +5,7 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "Score and test a board one section at a time instead of whole-board runs only, and use the section scores to improve sections (re-route a bad section on its own, refine it, check it at small scale), with metrics that also see spacing and bundling.",
- "plan": "E414 named what walls in the three stuck NunchukRF nets: one other net each (ground for the battery net, the Nunchuk ground for one data line), within 2-5 mm; the clock line needs a data net moved. Next (E418, builder step after the power-pin run): lift only that one net near the stuck wire, lay the stuck net, then lay the lifted net back, and check the section with KiCad. If both lay with no new errors, that becomes the local re-route step.",
+ "plan": "Lifting a blocking power net and laying it back fixed 4 of 10 of the champion's blocked connections (pass line 5): the lifted net keeps losing its own connections. Next (E421, builder step this cycle): instead of lifting, slide the blocking wire pieces sideways with their ends kept joined, on the 6 connections lifting missed, checked on the whole board with KiCad. 2 or more closed with no new errors makes it a repair pass for the champion.",
  "question": "",
  "experiments": [
   "E385",
@@ -30,7 +30,8 @@
   "E414",
   "E418",
   "E419",
-  "E420"
+  "E420",
+  "E421"
  ],
  "result": "",
  "owner_note": "",
@@ -274,6 +275,18 @@
    "by": "lead",
    "cycle": "20261107-161515-c1",
    "what": "experiment E420: Section repair on the champion's real opens: E419 lift ladder with a DRC check and roll-back per rung, timed against the whole route"
+  },
+  {
+   "when": "2026-11-07T17:18:36",
+   "by": "lead",
+   "cycle": "20261107-171532-c1",
+   "what": "experiment E421: Shove, not lift: move the blocking segments sideways with their ends kept, on the 7 opens lift-relay missed"
+  },
+  {
+   "when": "2026-11-07T17:18:44",
+   "by": "lead",
+   "cycle": "20261107-171532-c1",
+   "what": "read: Lifting a blocking power net and laying it back fixed 4 of 10 of the champion's blocked connections (pass line 5): the lifted net keeps losing its own connections. Next (E421, builder step this cycle): instead of lifting, slide the blocking wire pieces sideways with their ends kept joined, on…"
   }
  ]
 }

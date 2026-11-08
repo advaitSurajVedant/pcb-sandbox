@@ -1,0 +1,54 @@
+{
+ "id": "E421",
+ "title": "Shove, not lift: move the blocking segments sideways with their ends kept, on the 7 opens lift-relay missed",
+ "directive": "D015",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Lift-relay fails because the lifted power net does not come back whole. Moving only the blocking segments sideways (parallel shift, neighbour segments stretched to keep the ends joined) keeps the blocker connected by construction, so the open can lay where the room is on the far side of the blocker.",
+ "change": "s1 (no router change): for each of the 7 misses, from the autopsy's blocker list and the stuck net's best failed path, measure the shove each blocking segment needs (mm) for a clearance-legal corridor and whether the far side has that room (no pad, keep-out, other copper); oracle: apply the shoves with ends kept, lay the stuck net with our search, KiCad DRC whole board. s2 only if s1 closes >= 2: time and a second shove ring for the rest.",
+ "check": "Whole-board KiCad: opens closed of the 7 with 0 new DRC and 0 lost connections, each under 10% of v63 route time; pass = >= 2 of 7 (total with E420 s1 >= 5 of 10) -> register a shove finisher version when a slot frees. Also per miss: shove mm needed vs room available.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E401-E420 all lift a net and relay it; this never removes copper: it moves the blocker's segments sideways and keeps their ends joined, the failure E420 named.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-07T17:21:44",
+   "cycle": "20261107-171532-c1",
+   "by": "builder",
+   "note": "s1: shove oracle on 6 misses"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-07T17:18:36",
+ "by": "lead",
+ "cycle": "20261107-171532-c1",
+ "similar": [
+  {
+   "id": "E419",
+   "score": 0.41
+  },
+  {
+   "id": "E259",
+   "score": 0.39
+  },
+  {
+   "id": "E418",
+   "score": 0.36
+  }
+ ],
+ "tasks": [],
+ "target": "wires on NunchukRF, ponchoeduciaaiot, PSLab: 7 of 10 v63 run 3 wires-opens not closed by lift-relay (E420 union 4 of 10 vs line 5): NRF_MOSI, poncho GND, MICout, AN4, SDA, SCL (+1); every undone rung lost 1-6 of the lifted power net's own connections",
+ "history": [
+  {
+   "when": "2026-11-07T17:18:36",
+   "by": "lead",
+   "cycle": "20261107-171532-c1",
+   "what": "created"
+  }
+ ]
+}
