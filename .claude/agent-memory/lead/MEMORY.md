@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Oracle handed exact blockers fails gate → stop the finder exp same PLAN (E417 35/18 → E425 stopped); gate vs base's best run](plan_oracle_cut_kills_finder_exp.md) — 11-07
 - [Exp cap 3 refuses a directive's exp → stop the unstarted overlapping one (E424 for E428); heredoc edit refused → Edit](plan_directive_slot_stop_unstarted_overlap.md) — 11-07
 - [Sheet of a footprint = first uuid of (path); Aleste 6 sheets, PSLab 1; no fd, no for loops (D016/E427)](plan_sheet_blocks_from_path_uuid.md) — 11-07
 - [Partial fix may be a board's only open (E423 1/4 = poncho GND → E424 gate "poncho clean"); one-class boards have no max-gap fault](plan_gap_fix_board_only_open.md) — 11-07

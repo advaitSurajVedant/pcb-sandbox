@@ -19,11 +19,11 @@
    "note": "write two-pass launcher; dry-run blocker naming on v63 c1-c3"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The premise fails at the cut step: E417's oracle cut exactly the v63 run-2 trunk runs that blocked opens and freed nothing. Aleste 35 opens (v63 runs 34/36/33), karabas-nano 18 with 17 wires-blocked (v63 12/14/12), although on karabas the same runs block in all 3 v63 runs (4-5 of 7 within 1 mm). A second pass that finds its own blockers cannot beat an oracle handed them. v65's gain (51->44 opens)…",
  "created": "2026-11-07T17:54:19",
  "by": "lead",
  "cycle": "20261107-175115-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261107-175115-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-07T18:25:06",
+   "by": "lead",
+   "cycle": "20261107-182141-c1",
+   "what": "stopped: The premise fails at the cut step: E417's oracle cut exactly the v63 run-2 trunk runs that blocked opens and freed nothing. Aleste 35 opens (v63 runs 34/36/33), karabas-nano 18 with 17 wires-blocked (v63 12/14/12), although on karabas the same runs block in all 3 v63 runs (4-5 of 7 within…"
   }
- ]
+ ],
+ "ended": "2026-11-07T18:25:06"
 }
