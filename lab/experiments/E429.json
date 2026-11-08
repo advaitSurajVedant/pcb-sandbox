@@ -7,7 +7,7 @@
  "hypothesis": "Our last stage (pour.py power_pour) keeps any whole-layer pour that closes one open of its own net, without checking other nets: 8 of 9 pours on v63 run 3's unclean boards are not the designer's and 4 of them seal other nets' open ends. Refusing those pours and giving the freed ends a routing pass closes connections the pour walled in.",
  "change": "pour.accept also refuses a pour after which any other-net open end loses its grid path (the test in scripts/e426_remove.py); and the freed ends get a routing pass after the pour decision (move the pour before the finisher, or run the own finisher on what is left), off by default behind one env flag",
  "check": "Whole board, v63 + the change, 3 runs on P8000, Aleste, ponchoeduciaaiot, Balthazar vs v63's 3 stored runs: P8000 opens at or below v63's best run minus 4, no other board above its v63 best, 0 new shorts or DRC errors",
- "budget": 3,
+ "budget": 4,
  "why_budget": "",
  "why_new": "E426 only measured (a diagnose, no router change); this changes pour.py's accept rule and routes the freed ends, judged on whole-board runs",
  "bugfix": "pour.py accept() keeps a pour that walls in other nets' open ends: E426 removing one pour alone gives 16 other-net open ends a path (P8000 13 from /PC5 B.Cu and Net-(D1-Pad7) F.Cu, Aleste 2, poncho 1); 7 of the 9 pours are signal nets the designer never poured",
@@ -17,6 +17,12 @@
    "cycle": "20261107-183333-c1",
    "by": "builder",
    "note": "Check pour order in v63, add PCB_POUR_GUARD flag, replay on P8000, launcher, register"
+  },
+  {
+   "when": "2026-11-07T19:00:46",
+   "cycle": "20261107-185549-c1",
+   "by": "builder",
+   "note": "write combined launcher"
   }
  ],
  "status": "scoring",
@@ -57,6 +63,12 @@
    "by": "builder",
    "cycle": "20261107-183333-c1",
    "what": "version fr-keepout-v66 registered"
+  },
+  {
+   "when": "2026-11-07T18:59:22",
+   "by": "lead",
+   "cycle": "20261107-185549-c1",
+   "what": "budget +1: one no-job step writes a launcher that runs E429's 3 runs and E413's arm in one job slot; both slots are held by E428 and Referee scoring"
   }
  ]
 }

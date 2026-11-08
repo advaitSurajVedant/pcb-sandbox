@@ -19,11 +19,11 @@
    "note": "measure in-block vs between bundle length loss by stage, no jobs"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The trunk planning step is where the bundle length is lost, not the router: in v63 run 3's 10 unclean boards we lose 9841 mm of the designers' side-by-side length inside detected 8.5 bundles (measure caps per pair; the 18520 mm in the target counts more). 6484 mm is lost because no trunk was planned and 2986 mm because the trunk was laid short (96% before Freerouting); Freerouting moves 368 mm an…",
  "created": "2026-11-07T18:51:47",
  "by": "lead",
  "cycle": "20261107-184842-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261107-184842-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-07T18:59:03",
+   "by": "lead",
+   "cycle": "20261107-185549-c1",
+   "what": "stopped: The trunk planning step is where the bundle length is lost, not the router: in v63 run 3's 10 unclean boards we lose 9841 mm of the designers' side-by-side length inside detected 8.5 bundles (measure caps per pair; the 18520 mm in the target counts more). 6484 mm is lost because no trunk w…"
   }
- ]
+ ],
+ "ended": "2026-11-07T18:59:03"
 }
