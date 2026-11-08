@@ -1,0 +1,54 @@
+{
+ "id": "E448",
+ "title": "Split a bus ribbon into one wire per pin gap where it passes a part, and regroup it after",
+ "directive": "D003",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Our planner lays a ribbon as one band and needs one opening n x pitch wide at a part; pin rows only have narrow gaps that each fit one trunk, so the ribbon swings 20+ mm around the part. Letting the ribbon fan out one trunk per gap at the part and regroup after keeps it on the designer's route.",
+ "change": "Step 1 (plan only, no job): log where the corridor search's path goes at the far ribbon decisions (does it reach the part and get refused by the band width at corridor.py:243 / lanes.py:291, or does the search avoid the part before that?). Step 2: change it where the log says: per-gap lanes at a part's pin row (each trunk takes its own gap that fits it), regroup into the band after the part's keepout; behind an env flag. Step 3-4: same-job gate vs plain on Aleste and karabas-nano.",
+ "check": "Plan time: far ribbon decisions (scripts/e447_width.py) drop well under half of 57 (Aleste) and 22 (karabas) and the plan's side-by-side mm does not fall vs the base plan. Then routed, same job vs plain control: opens not up, 0 DRC, bundle score up on both boards.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E381/E220 handed designer corridors to the same one-band lay; E278 laned ribbons but kept one band; E441/E442 cut trunks. This removes the one-band width rule at a part's pin row (E447: 0/57 single wide gaps).",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-08T05:31:39",
+   "cycle": "20261108-052753-c1",
+   "by": "builder",
+   "note": "log corridor search at far ribbon decisions"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-08T05:30:20",
+ "by": "lead",
+ "cycle": "20261108-052753-c1",
+ "similar": [
+  {
+   "id": "E447",
+   "score": 0.5
+  },
+  {
+   "id": "E446",
+   "score": 0.47
+  },
+  {
+   "id": "E278",
+   "score": 0.39
+  }
+ ],
+ "tasks": [],
+ "target": "wires on Aleste, karabas-nano: at the designer's gap decisions our ribbons of 2+ trunks run far from the part at 57 (Aleste) and 22 (karabas) decisions; no part has one gap as wide as the ribbon (0/57, 5/22) but all have n one-trunk gaps; bundle score 0.483 (17288 vs designer 35808 mm side by side)",
+ "history": [
+  {
+   "when": "2026-11-08T05:30:20",
+   "by": "lead",
+   "cycle": "20261108-052753-c1",
+   "what": "created"
+  }
+ ]
+}

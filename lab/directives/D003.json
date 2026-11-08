@@ -67,7 +67,8 @@
   "E444",
   "E445",
   "E446",
-  "E447"
+  "E447",
+  "E448"
  ],
  "result": "",
  "owner_note": "",
@@ -569,6 +570,12 @@
    "by": "lead",
    "cycle": "20261108-052111-c1",
    "what": "experiment E447: Does our ribbon need one opening as wide as the whole ribbon to pass a part, where the designer threads one wire per pin gap?"
+  },
+  {
+   "when": "2026-11-08T05:30:20",
+   "by": "lead",
+   "cycle": "20261108-052753-c1",
+   "what": "experiment E448: Split a bus ribbon into one wire per pin gap where it passes a part, and regroup it after"
   }
  ]
 }

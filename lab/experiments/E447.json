@@ -25,11 +25,11 @@
    "note": "done: s1.md written"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The one-band rule forbids threading a pin row: at far ribbon decisions (2+ trunks) no part has one gap as wide as the ribbon (Aleste 0/57, karabas 5/22) but every part has n gaps that each fit one trunk (57/57, 22/22); max gaps 0.94-0.99 mm vs 0.80 needed (Aleste), 0.66-0.84 vs 0.65 (karabas). 7 of 10 sampled misses read as the contiguous-width rule (lane lay offsets all lanes from one spine, lan…",
  "created": "2026-11-08T05:23:57",
  "by": "lead",
  "cycle": "20261108-052111-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261108-052111-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-08T05:30:09",
+   "by": "lead",
+   "cycle": "20261108-052753-c1",
+   "what": "stopped: The one-band rule forbids threading a pin row: at far ribbon decisions (2+ trunks) no part has one gap as wide as the ribbon (Aleste 0/57, karabas 5/22) but every part has n gaps that each fit one trunk (57/57, 22/22); max gaps 0.94-0.99 mm vs 0.80 needed (Aleste), 0.66-0.84 vs 0.65 (karab…"
   }
- ]
+ ],
+ "ended": "2026-11-08T05:30:09"
 }
