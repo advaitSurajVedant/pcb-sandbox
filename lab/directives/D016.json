@@ -1,0 +1,21 @@
+{
+ "id": "D016",
+ "text": "Another thing to maybe try or explore is routing by sheet or area maybe taking a section of connections within the same sheet or area and routing those first in groups since that way you can finish and evaluate sections in smaller chunks faster and easier especially when you have control over placement and routing. Like lets say you split a whole board into 5 chunks for power an FPGA signals some regulation muxs and other stuff for each sheet or block or something you place those and route them in their own areas for the most part or however makes sense and then you can do that for each section routing all the internal stuff on the board and then when you do the connections between those blocks or areas you can have changes propgate down so if you have to move a block or component that change propogates but it shouldn't be too bad and i think this might be a easier computational problem at least depending on how good the initial grouping and placement",
+ "when": "2026-11-07T17:51:16",
+ "source": "dashboard",
+ "status": "new",
+ "reading": "",
+ "plan": "",
+ "question": "",
+ "experiments": [],
+ "result": "",
+ "owner_note": "",
+ "history": [
+  {
+   "when": "2026-11-07T17:59:12",
+   "by": "owner",
+   "cycle": "",
+   "what": "from the owner (dashboard)"
+  }
+ ]
+}
