@@ -715,6 +715,8 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
     clr_floor = 0.0
     if MASK_CLEARANCE:
         clr_floor = keepout.mask_clearance_floor(text, keepout.pad_to_mask_mm(inp))
+        if os.environ.get("E432_FLOOR"):  # E432 measure only: override the floor in mm (0 = net class)
+            clr_floor = float(os.environ["E432_FLOOR"])
         info["mask_clearance_floor_mm"] = clr_floor
         if clr_floor:
             text = keepout.clamp_dsn(text, {**minima, "min_clearance": max(minima.get("min_clearance", 0), clr_floor)})

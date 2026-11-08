@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E038 removed the flag on all boards and mask-bridge errors came back; E176 was the planner's margin; E431 found the floor blocks escapes on one net. This measures the DRC cost of a lower gap on the one floor board.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-07T19:26:22",
+   "cycle": "20261107-192145-c1",
+   "by": "builder",
+   "note": "measure DRC/opens at mask floors"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
