@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E312/E458 kept a fixed one-layer lane (blocks crossers); E444 lifted foreign wires at crossings and measured opens, not kept bus mm. This keeps the ribbon but lets the whole group change layer through a via row at each crossing, and judges by kept bus mm.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-08T13:54:38",
+   "cycle": "20261108-134941-c1",
+   "by": "builder",
+   "note": "trace karabas planned buses plan to final"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
