@@ -7,7 +7,7 @@
  "hypothesis": "The trial arms lost to v63 because the box was saturated, not because of the arms: Freerouting got less CPU per wall-second, so routers hit the clock with paths still open (free class).",
  "change": "No new routing. Read Freerouting progress at matched wall clock from the trial logs and stage snapshots (PCB_STAGES=1) against v63's referee runs on the same boards; check what else ran during v63's 11-05 job and during the trials (runs/jobs timestamps).",
  "check": "Per board: opens, free, vias, secs/budget, FR nets routed at the end of the FR stage, trial vs v63. Call 'load' if the FR stage is already behind v63 on boards the arm doesn't touch (120-channel under E429-like arms, or the same stage before the arm acts); 'arm' if FR matched v63 and a later stage lost them.",
- "budget": 1,
+ "budget": 3,
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
@@ -49,6 +49,12 @@
    "by": "lead",
    "cycle": "20261108-004229-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-08T00:51:51",
+   "by": "lead",
+   "cycle": "20261108-005034-c1",
+   "what": "budget +2: Step 1 could not separate load from arm without a same-job control. Two more steps: write a small launcher (P8000 E429 arm, 120-channel E433 0.23 mm arm, each beside a plain v63 control in the same job, 4 runs) and launch it now while the v64 scoring job runs, so both sides share the loa…"
   }
  ]
 }

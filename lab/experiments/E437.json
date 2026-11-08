@@ -1,0 +1,47 @@
+{
+ "id": "E437",
+ "title": "Why the trunk planner plans no trunk for 6484 mm of designer bundles (reason per bundle, 10 boards)",
+ "directive": "D014",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "One or two planner rules (bundle not detected by the 8.5 test, detected but the planner found no path, planned then dropped at extract, or skipped by a size or length rule) account for most of the 6484 mm, so one fix can target them.",
+ "change": "No routing, no job. Reuse E430's script (runs/builder/e430/) on v63 run 3; for each detected bundle with no planned trunk, record which planner step dropped it and why, per board.",
+ "check": "A table per board and per reason, in mm and bundle count, summing to E430's 6484 mm (within 5%). Name the reason with the most mm and the boards it sits on.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E375 re-planned Aleste's skipped buses only; E217 looked at pads blocking failed trunks; E332 at the extract step on Aleste; E430 measured where the loss is (no trunk vs short) but not why no trunk was planned. This splits the no-trunk loss by planner reason on all 10 unclean boards.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-08T00:54:54",
+ "by": "lead",
+ "cycle": "20261108-005034-c1",
+ "similar": [
+  {
+   "id": "E217",
+   "score": 0.31
+  },
+  {
+   "id": "E332",
+   "score": 0.27
+  },
+  {
+   "id": "E416",
+   "score": 0.26
+  }
+ ],
+ "tasks": [],
+ "target": "core on Aleste, karabas-nano, P8000, PSLab, 120-channel: v63 run 3 loses 9841 mm of the designers' side-by-side bundle length on 10 unclean boards, 6484 mm of it because no trunk was planned (E430 s1 measure); bundle score 0.483",
+ "history": [
+  {
+   "when": "2026-11-08T00:54:54",
+   "by": "lead",
+   "cycle": "20261108-005034-c1",
+   "what": "created"
+  }
+ ]
+}
