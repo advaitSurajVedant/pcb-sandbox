@@ -1,0 +1,54 @@
+{
+ "id": "E458",
+ "title": "Which planned bus lanes can be fixed through Freerouting pass 1 without blocking: per lane crossers and planned vs pass-1 mm on karabas-nano and Aleste",
+ "directive": "D002",
+ "line": "fr-keepout",
+ "lever": "diagnose",
+ "hypothesis": "A few lanes (like J5->U6) have no other-net connection that must cross their footprint and lose their length in pass 1; fixing only those keeps their bus without E312's blocking, while lanes with crossers or that pass 1 lengthens stay movable.",
+ "change": "No new run. Extend scripts/e457_stages.py: on the E453 plain arm's karabas pass-1 input (board.dsn) and output (board.ses), and on E329's Aleste run (movable arm), for each bundle and each lane: segments, number of other-net connections whose straight pin-to-pin line or pass-1 route crosses the lane's footprint on its layer, planned mm vs pass-1-out mm side by side. Write runs/builder/e458/read.md and table.json.",
+ "check": "Stop rule: if at least 2 bundles across both boards have 0 crossers and lose at least half their planned side-by-side mm in pass 1, the next core version fixes only those lanes (per-lane rule) vs movable, same-job plain control, karabas and Aleste. If every losing lane has crossers, fixing repeats E312: the version instead protects lanes in pass 1 only and frees them in pass 2. If no bundle loses mm except J5->U6, no version: record it.",
+ "budget": 1,
+ "why_budget": "one no-job step reading saved files",
+ "why_new": "Not a third look at where the bus is lost (E457 answered: pass 1). This is the version's first step pulled forward: E312 said fixed lanes block on karabas, E457 says J5->U6 has no crossers; this counts crossers per lane so the version fixes only the right ones. Last diagnose on this bus.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-08T13:03:08",
+   "cycle": "20261108-125757-c1",
+   "by": "builder",
+   "note": "count crossers per planned bus lane, karabas + Aleste"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-08T13:01:19",
+ "by": "lead",
+ "cycle": "20261108-125757-c1",
+ "similar": [
+  {
+   "id": "E303",
+   "score": 0.42
+  },
+  {
+   "id": "E310",
+   "score": 0.42
+  },
+  {
+   "id": "E312",
+   "score": 0.42
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano, Aleste: pass 1 erases karabas J5->U6 (108.6 mm planned, 0 after) but raises 3 of 5 bundles (total 502 to 998 mm, designer 2160); E312 found fixed lanes on karabas block or strand 32 of 38 lane nets; E329 found movable lanes gain Aleste +7000 mm",
+ "history": [
+  {
+   "when": "2026-11-08T13:01:19",
+   "by": "lead",
+   "cycle": "20261108-125757-c1",
+   "what": "created"
+  }
+ ]
+}

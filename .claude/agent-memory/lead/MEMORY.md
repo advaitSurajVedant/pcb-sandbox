@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Erasing step also raised 3/5 bundles + E312 failed blanket fix → per-lane crosser count first (E457→E458)](plan_blanket_fix_check_gainers_and_past_fails.md) — 11-08
 - [Diag "planned" column was p2-0.dsn, not the plan (E455→E456): name each column's artifact](plan_check_what_planned_column_measures.md) — 11-08
 - [Prior diagnose may already split the cause; check its board coverage (E375 Aleste-only → E456 karabas)](plan_check_prior_diag_board_coverage.md) — 11-08
 - [Stage snapshots all post-Freerouting (E454 0 mm lost, rule unappliable) → plan vs FR from p2-0.dsn (E455)](plan_stage_snapshots_start_after_fr.md) — 11-08

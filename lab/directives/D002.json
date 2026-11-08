@@ -69,7 +69,8 @@
   "E196",
   "E203",
   "E456",
-  "E457"
+  "E457",
+  "E458"
  ],
  "result": "",
  "owner_note": "",
@@ -643,6 +644,12 @@
    "by": "lead",
    "cycle": "20261108-125200-c1",
    "what": "experiment E457: Which step between the trunk plan and Freerouting's second pass erases karabas-nano's bus lanes"
+  },
+  {
+   "when": "2026-11-08T13:01:19",
+   "by": "lead",
+   "cycle": "20261108-125757-c1",
+   "what": "experiment E458: Which planned bus lanes can be fixed through Freerouting pass 1 without blocking: per lane crossers and planned vs pass-1 mm on karabas-nano and Aleste"
   }
  ]
 }
