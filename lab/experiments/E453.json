@@ -35,6 +35,12 @@
    "cycle": "20261108-102601-c1",
    "by": "builder",
    "note": "result: 8/8 kept, nobend 0, pad-hit decisions 23 (gate fails); launcher e453_launch.py ready; s3.md"
+  },
+  {
+   "when": "2026-11-08T10:48:25",
+   "cycle": "20261108-104645-c1",
+   "by": "builder",
+   "note": "s4: per-spot first-passing entry shape, re-table"
   }
  ],
  "status": "running",
