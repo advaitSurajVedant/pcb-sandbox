@@ -68,7 +68,8 @@
   "E189",
   "E196",
   "E203",
-  "E456"
+  "E456",
+  "E457"
  ],
  "result": "",
  "owner_note": "",
@@ -636,6 +637,12 @@
    "by": "lead",
    "cycle": "20261108-124623-c1",
    "what": "experiment E456: Why the plan maker lays no trunk for karabas-nano's J5->U6 bus (and only 15-53% of four others)"
+  },
+  {
+   "when": "2026-11-08T12:54:15",
+   "by": "lead",
+   "cycle": "20261108-125200-c1",
+   "what": "experiment E457: Which step between the trunk plan and Freerouting's second pass erases karabas-nano's bus lanes"
   }
  ]
 }

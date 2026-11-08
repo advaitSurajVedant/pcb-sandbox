@@ -1,0 +1,47 @@
+{
+ "id": "E457",
+ "title": "Which step between the trunk plan and Freerouting's second pass erases karabas-nano's bus lanes",
+ "directive": "D002",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "One named post-plan step (snap_ends moving/dropping lane ends, or pass-1 Freerouting copper replacing the lanes and kept fixed) turns the planned parallel lanes into non-parallel copper; the side-by-side mm drops at that step, not before.",
+ "change": "No job. Builder takes the plain arm of the E453 karabas run (its own trunk cache hash from that run's log, not E375's lay dir) and scores side-by-side mm per bundle (J5->U6, J6->U2, U1->U2, J5->RN5, RN5->U6, total) at: (i) the trunk cache the run loaded, (ii) after snap_ends, (iii) p1-0.dsn handed to pass 1 (lanes fixed/protect or movable?), (iv) pass-1 output, (v) p2-0.dsn. Method as E455: wires onto a copy of input.kicad_pcb, autopsy bundles_only. No PCB_STAGES snapshots (E454: all post-Freerouting). Fix the MAGIC net-name regex (quoted names).",
+ "check": "runs/builder/e457/read.md: 6x5 table (bundle x stage, mm) + per-net wire counts incl. MAGIC. Stop rule names the version: drop at snap_ends -> core version exempts bundle lanes from snapping; drop at pass 1 (lanes movable and rewritten, or pass-1 copper fixed over them) -> core version keeps bundle lanes through pass 1 (say why karabas differs from E329 Aleste movable-better, or test both arms); lanes intact at p2-0 but scored 0 -> the scorer, not the router.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E455 measured only at p2-0.dsn and called that 'planned'; E456 showed the lay keeps J5->U6. This splits cache / snap_ends / pass-1 in / pass-1 out / pass-2 in, on the run's own lineage.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-08T12:54:15",
+ "by": "lead",
+ "cycle": "20261108-125200-c1",
+ "similar": [
+  {
+   "id": "E455",
+   "score": 0.55
+  },
+  {
+   "id": "E310",
+   "score": 0.33
+  },
+  {
+   "id": "E456",
+   "score": 0.33
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano: J5->U6 laid 108.6 mm side by side by the lay, 0 mm in p2-0.dsn (designer 131.9); RN5->U6 87.4 vs 47-52 mm; bundle score karabas below the 0.483 suite mean",
+ "history": [
+  {
+   "when": "2026-11-08T12:54:15",
+   "by": "lead",
+   "cycle": "20261108-125200-c1",
+   "what": "created"
+  }
+ ]
+}

@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Diag "planned" column was p2-0.dsn, not the plan (E455→E456): name each column's artifact](plan_check_what_planned_column_measures.md) — 11-08
 - [Prior diagnose may already split the cause; check its board coverage (E375 Aleste-only → E456 karabas)](plan_check_prior_diag_board_coverage.md) — 11-08
 - [Stage snapshots all post-Freerouting (E454 0 mm lost, rule unappliable) → plan vs FR from p2-0.dsn (E455)](plan_stage_snapshots_start_after_fr.md) — 11-08
 - [Rows' bundle_score is a text tail (E453 "131.9 vs 131.9" was J5's designer mm; real 918.5 vs 869.1) → re-run autopsy bundles JSON](plan_rows_bundle_text_is_tail.md) — 11-08

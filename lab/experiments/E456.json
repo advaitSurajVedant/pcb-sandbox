@@ -19,11 +19,11 @@
    "note": "read karabas bundles: grouped? chain_trunk return, J5->U6 rejecting test"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The plan maker is not where karabas-nano's worst bus (J5->U6) is lost, which corrects E455: it is grouped (group 14), the lay lays it (3 F.Cu lanes ~54 mm, 108.6 mm side by side alone) and it is in the stored trunk plan, but the board handed to Freerouting's second pass (p2-0.dsn) has 0 mm side by side and more copper on those nets than the plan (SPECIAL 17 fixed wires 156 mm, TURBO 40 wires 107…",
  "created": "2026-11-08T12:48:19",
  "by": "lead",
  "cycle": "20261108-124623-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261108-124623-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-08T12:54:05",
+   "by": "lead",
+   "cycle": "20261108-125200-c1",
+   "what": "stopped: The plan maker is not where karabas-nano's worst bus (J5->U6) is lost, which corrects E455: it is grouped (group 14), the lay lays it (3 F.Cu lanes ~54 mm, 108.6 mm side by side alone) and it is in the stored trunk plan, but the board handed to Freerouting's second pass (p2-0.dsn) has 0 mm…"
   }
- ]
+ ],
+ "ended": "2026-11-08T12:54:05"
 }
