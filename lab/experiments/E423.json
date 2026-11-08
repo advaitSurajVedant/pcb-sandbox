@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E265 changed the gap everywhere (per-class gap 12 paths, 0 legal); this changes it only in the pad-escape region with exact pad shapes, keeps the large gap elsewhere, and starts from which rule rejected E265's paths",
  "bugfix": "the finisher's grid uses the largest net-class gap (0.7) for every net (effective_clearance), sealing poncho GND at 0 mm2 where its class gap 0.2 gives 3111 mm2 (E422)",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-07T17:46:05",
+   "cycle": "20261107-174037-c1",
+   "by": "builder",
+   "note": "Read E265 reject rules, measure 4 sealed pockets, scoped near-pad clearance in finisher grid, lay 4 alone with DRC, pour tally"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
