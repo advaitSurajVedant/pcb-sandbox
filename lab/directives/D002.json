@@ -67,7 +67,8 @@
   "E182",
   "E189",
   "E196",
-  "E203"
+  "E203",
+  "E456"
  ],
  "result": "",
  "owner_note": "",
@@ -629,6 +630,12 @@
    "by": "lead",
    "cycle": "20261028-235523-c1",
    "what": "read: The bus plan (via-free bundles first, layer changes only for what is left) runs beside the plain router on every board and the better legal board is kept. The last scoring was void: the step that picks the better board never wrote it out. That fix is tested on 3 small boards this morning, the…"
+  },
+  {
+   "when": "2026-11-08T12:48:19",
+   "by": "lead",
+   "cycle": "20261108-124623-c1",
+   "what": "experiment E456: Why the plan maker lays no trunk for karabas-nano's J5->U6 bus (and only 15-53% of four others)"
   }
  ]
 }

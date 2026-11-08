@@ -12,11 +12,11 @@
  "why_new": "E454 showed no loss after Freerouting but had no pre-Freerouting copper; E408 measured long-connection plan survival on P8000/PSLab, not karabas bundles. This reads the planned trunks themselves, per bundle, on karabas.",
  "bugfix": "",
  "steps": [],
- "status": "planned",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The plan maker is the part that loses karabas-nano's bus length, not the hand-over to Freerouting: planned vs laid 1002.0 vs 998.2 mm (plain), 986.1 vs 978.9 (E453 arm), Freerouting removes <=7 mm per arm. J5->U6 planned 0 of 131.9 mm in both arms; J6->U2 15%/35%, U1->U2 27-28%, RN5->U6 29-32%, J5->RN5 43-53% of the designer's mm. Plan is an upper bound (p2-0.dsn protect wires may hold pass-1 Fre…",
  "created": "2026-11-08T12:42:26",
  "by": "lead",
  "cycle": "20261108-124042-c1",
@@ -42,6 +42,13 @@
    "by": "lead",
    "cycle": "20261108-124042-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-08T12:48:10",
+   "by": "lead",
+   "cycle": "20261108-124623-c1",
+   "what": "stopped: The plan maker is the part that loses karabas-nano's bus length, not the hand-over to Freerouting: planned vs laid 1002.0 vs 998.2 mm (plain), 986.1 vs 978.9 (E453 arm), Freerouting removes <=7 mm per arm. J5->U6 planned 0 of 131.9 mm in both arms; J6->U2 15%/35%, U1->U2 27-28%, RN5->U6 29…"
   }
- ]
+ ],
+ "ended": "2026-11-08T12:48:10"
 }
