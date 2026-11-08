@@ -95,4 +95,4 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [v57 E327 screen](v57_e327_screen.md) — pcb-4lqg1 CLOSED 11-04: E327 gain, v57 new control; NEXT pcb-s0xs7 (v60/v61 screen)
 - [v61 screen](v61_screen.md) — pcb-s0xs7 launched 11-04 09:51 (job e14-v61-r1-20261104-095103); NEXT poll, autopsy, verdict E329
 - [v61 confirm](v61_confirm.md) — pcb-ghqv3 launched 11-04 18:33 (job e14-v61-r23-20261104-183336); NEXT poll, autopsy, verdict E363
-- [v64 screen](v64_screen.md) — pcb-b9osd launched 11-07 11:37 (job e14-v64-r123-20261107-113733); v63 E380 closed gain; NEXT poll, autopsy, verdict E396
+- [v64 screen](v64_screen.md) — pcb-b9osd CLOSED 11-08 no-gain E396; NEXT pcb-hsb0b (v66), pcb-3lrjp (v67), pcb-rrc9k
