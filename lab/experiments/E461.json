@@ -19,11 +19,11 @@
    "note": "split Aleste gap by plan coverage"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The plan's lever on Aleste is small, and the 5806 mm gap was a double count: 60 pair rows are 20 distinct net sets (the RAM chain's 6 nets counted 15 times = 3036 mm), real gap about 1992 mm. 40% (795 mm, 10 sets) is on nets the stored plan carries, where the plan lays only 30-40% of each run and Freerouting extends it (plan 7351 < final 11614 < designer 15833 mm, nothing lost after Freerouting);…",
  "created": "2026-11-08T13:39:21",
  "by": "lead",
  "cycle": "20261108-133618-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261108-133618-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-08T13:45:41",
+   "by": "lead",
+   "cycle": "20261108-134304-c1",
+   "what": "stopped: The plan's lever on Aleste is small, and the 5806 mm gap was a double count: 60 pair rows are 20 distinct net sets (the RAM chain's 6 nets counted 15 times = 3036 mm), real gap about 1992 mm. 40% (795 mm, 10 sets) is on nets the stored plan carries, where the plan lays only 30-40% of each…"
   }
- ]
+ ],
+ "ended": "2026-11-08T13:45:41"
 }
