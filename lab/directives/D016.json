@@ -13,7 +13,8 @@
   "E430",
   "E431",
   "E432",
-  "E433"
+  "E433",
+  "E434"
  ],
  "result": "",
  "owner_note": "",
@@ -71,6 +72,12 @@
    "by": "lead",
    "cycle": "20261107-193538-c1",
    "what": "experiment E433: Does a 0.23 mm Freerouting floor cut 120-channel's via opens at the full budget?"
+  },
+  {
+   "when": "2026-11-07T19:41:34",
+   "by": "lead",
+   "cycle": "20261107-194029-c1",
+   "what": "experiment E434: Why Aleste's 21 via-class opens stay open in v63: pin escape, via room or wires"
   }
  ]
 }
