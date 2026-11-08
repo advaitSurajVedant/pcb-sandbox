@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E441 split blockers into one trunk vs whole ribbon on our lay; this asks where OUR trunk goes at the designer's decision points (not a trunk, another part, open field) found by E445, and counts gaps per designer ribbon, which no step measured",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-08T05:18:41",
+   "cycle": "20261108-051428-c1",
+   "by": "builder",
+   "note": "tally where our trunks run at designer gap decisions"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
