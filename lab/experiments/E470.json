@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E465 laid the ribbon pin row to pin row with ends 1.5-4 mm outside the rows and no fans; E466-E468 patched those ends; E469 cut the old lay inside the exit areas and joined fans to it (connectors, then re-laid first pieces). This one uses no old lay at all: the ribbon search itself starts and ends at the fan points, so lane order and fan order agree by construction.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-09T01:05:01",
+   "cycle": "20261109-010057-c1",
+   "by": "builder",
+   "note": "dry fit: whole ribbons from fan ends both ends"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
