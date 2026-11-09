@@ -29,6 +29,12 @@
    "cycle": "20261109-004655-c1",
    "by": "builder",
    "note": "step 3: re-fit TH no via, SMD pin-rule side, ribbon re-laid from fan end"
+  },
+  {
+   "when": "2026-11-09T00:58:18",
+   "cycle": "20261109-005431-c1",
+   "by": "builder",
+   "note": "step 4: ribbons re-laid starting at fan ends, dry fit"
   }
  ],
  "status": "running",
