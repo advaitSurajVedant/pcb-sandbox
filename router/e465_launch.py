@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT))
 from router import e429_launch as L9
 
 B = "karabas-nano_karabas-nano-revB"
-ARMS = ("plain", "e465", "e465mov")
+ARMS = ("plain", "e465")
 SETS = {("J5", "RN5"), ("J6", "U2"), ("RN5", "U6"), ("J5", "U6"), ("U1", "U2")}
 
 
@@ -41,10 +41,10 @@ def job(x):
         if (src / ("input." + e)).exists():
             shutil.copy(src / ("input." + e), wd / ("input." + e))
     env = dict(os.environ, PCB_E190="1", PCB_E329="1", E329_PLAN_DIR=str(ROOT / "data/trunks"), PCB_STAGES="1")
-    for k in ("PCB_POUR_GUARD", "E432_FLOOR", "PCB_E464", "E329_TRUNK_TYPE"):
+    for k in ("PCB_POUR_GUARD", "E432_FLOOR", "PCB_E464", "E329_TRUNK_TYPE", "E322_TRUNKS"):
         env.pop(k, None)
-    if arm in ("e465", "e465mov"):
-        env.update(E329_PLAN_DIR=str(ROOT / "data/trunks-e465"), E329_TRUNK_TYPE="fix" if arm == "e465" else "normal")
+    if arm == "e465":  # s7: E322_TRUNKS (explicit plan file) makes trunk_fix merge put the ribbons back after import
+        env.update(E329_PLAN_DIR=str(ROOT / "data/trunks-e465"), E329_TRUNK_TYPE="fix", E322_TRUNKS=str(ROOT / "data/trunks-e465/karabas.json"))
     row = dict(exp="E465", board=B, arm=arm, budget_s=bud, tag=tag)
     out = wd / "routed.kicad_pcb"
     try:
@@ -87,7 +87,7 @@ if __name__ == "__main__":
     if a.dry:
         print(len(jobs), "board jobs, 3 in parallel")
         for j in jobs:
-            print(j[0], B, "budget_s", j[1], "env", ("E329_PLAN_DIR=data/trunks-e465 E329_TRUNK_TYPE=" + ("fix" if j[0] == "e465" else "normal")) if j[0] != "plain" else "v63 (data/trunks)")
+            print(j[0], B, "budget_s", j[1], "env", ("E329_PLAN_DIR=data/trunks-e465 E329_TRUNK_TYPE=" + "fix E322_TRUNKS=data/trunks-e465/karabas.json") if j[0] != "plain" else "v63 (data/trunks)")
         store = sorted((ROOT / "data/trunks-e465").glob("*.json"))
         print("store files", [f.name for f in store])
         print("pass-1 snapshot per arm: runs/builder/e465/%s/work/<arm>/stages/NN-import.kicad_pcb (trace.jsonl stage import); rows hold sbs_pass1" % a.tag)
