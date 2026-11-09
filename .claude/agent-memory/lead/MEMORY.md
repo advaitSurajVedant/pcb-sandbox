@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Chain loops back to earlier part (E472 s2 fans = E467) → designer copper through our gate + designer shape (E473)](plan_chain_loops_back_run_designer_through_gate.md) — 11-09
 - [Dry-fit NO-GO, 2 fixes proposed + pad hits on clean mask (E472 s1) → rows per variant, mask vs gate pad model first](plan_dryfit_nogo_split_variants_and_pad_model.md) — 11-09
 - [Diag GO with free disc ends (E471 6/6) ≠ real fan ends fit → version s1 gate counts real ends free + sequential + post-simplify (E472)](plan_disc_ends_diag_gate_real_ends.md) — 11-09
 - [Patch chain moves failure downstream (E465-E470) → 1-step diagnose: does corridor exist + designer split (E471)](plan_failure_moves_downstream_measure_existence.md) — 11-09

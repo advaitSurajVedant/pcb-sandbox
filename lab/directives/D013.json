@@ -19,7 +19,8 @@
   "E469",
   "E470",
   "E471",
-  "E472"
+  "E472",
+  "E473"
  ],
  "result": "",
  "owner_note": "",
@@ -143,6 +144,12 @@
    "by": "lead",
    "cycle": "20261109-013146-c1",
    "what": "experiment E472: Karabas bus ribbons by one band-wide grid search between the real fan ends, laid one after another"
+  },
+  {
+   "when": "2026-11-09T02:06:57",
+   "by": "lead",
+   "cycle": "20261109-020409-c1",
+   "what": "experiment E473: Karabas buses: does the designer's own copper pass our ribbon gate, and how are its pin fans shaped?"
   }
  ]
 }

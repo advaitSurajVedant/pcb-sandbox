@@ -1,0 +1,54 @@
+{
+ "id": "E473",
+ "title": "Karabas buses: does the designer's own copper pass our ribbon gate, and how are its pin fans shaped?",
+ "directive": "D013",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Either our ribbon gate (clash pairs, pad hit, SMD fit, side-by-side) fails the designer's own bus copper too, so no lay can pass it, or the designer passes it and its fans differ from ours in a measurable way (straight stub before the first bend, fan depth, fan layer vs ribbon layer)",
+ "change": "No router change, no job. Put the designer's 6 karabas bus bundles (fans plus ribbons) through scripts/e472_s2.py's gate functions, one row per bundle, both pad models; measure per pin at U1/U2/U6/RN5/J5/J6 the designer's stub length, fan depth, fan and ribbon layer, and count designer fan-ribbon crossings. Same table for E472 s2 row b.",
+ "check": "Designer passes the gate (clash pairs 0, SMD fit >= 23 of 30, side-by-side >= 650 mm) -> our fan construction is wrong; the stub/depth/layer columns shape the next core version. Designer fails -> the gate is wrong; fix it before any lay.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E468 checked the designer's exits for layer only; E471 measured corridors, not fans. Nobody has put the designer's copper through the E472 gate, which did not exist then, nor measured its fan stub length and depth.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-09T02:08:28",
+   "cycle": "20261109-020409-c1",
+   "by": "builder",
+   "note": "run designer karabas bus copper through E472 gate; fan shape table"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-09T02:06:57",
+ "by": "lead",
+ "cycle": "20261109-020409-c1",
+ "similar": [
+  {
+   "id": "E470",
+   "score": 0.52
+  },
+  {
+   "id": "E471",
+   "score": 0.47
+  },
+  {
+   "id": "E443",
+   "score": 0.37
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano: v64 run 3 has 16 opens (wires 15, free 1); E472 own clash pairs 144, 119 lane-against-fan at U1/U2; SMD fit 0-2 of 30",
+ "history": [
+  {
+   "when": "2026-11-09T02:06:57",
+   "by": "lead",
+   "cycle": "20261109-020409-c1",
+   "what": "created"
+  }
+ ]
+}
