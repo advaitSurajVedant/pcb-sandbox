@@ -17,6 +17,18 @@
    "cycle": "20261109-021255-c1",
    "by": "builder",
    "note": "fix gate pad check; hybrid A/B dry fits"
+  },
+  {
+   "when": "2026-11-09T02:23:57",
+   "cycle": "20261109-022056-c1",
+   "by": "builder",
+   "note": "s2: oracle vs own lane layer per wire, sub-ribbons"
+  },
+  {
+   "when": "2026-11-09T02:29:18",
+   "cycle": "20261109-022056-c1",
+   "by": "builder",
+   "note": "s2 done: oracle layers NO-GO, layer not the part"
   }
  ],
  "status": "running",
