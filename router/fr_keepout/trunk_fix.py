@@ -146,7 +146,8 @@ def apply(text, kept):
             miss += 1
             continue
         from router.fr_keepout import lane_ribbon
-        out.append("    (via %s %s %s (net %s)%s)" % (lane_ribbon._via_name(text, e["dia"]), um(e["x"]), um(-e["y"]), tok, tys))
+        out.append("    (via %s %s %s (net %s)%s)" % (lane_ribbon._via_name(text, e["dia"]), um(e["x"]), um(-e["y"]), tok,
+                                                   tys if "type" not in e else ("" if e["type"] == "normal" else "(type %s)" % e["type"])))  # E478: per-via type
     nv = len(out)
     for e in kept["segments"]:
         tok = toks.get(e["net"])
@@ -185,8 +186,23 @@ def merge(routed, kept_json):
         t.SetNet(net)
         b.Add(t)
         n += 1
+    nvia = 0
+    if os.environ.get("E477_MIXED") == "1":  # E478: fixed planned vias are missing from FR's result too
+        for e in k.get("vias", []):
+            if e.get("type") != "fix":
+                continue
+            net = b.FindNet(e["net"])
+            if net is None:
+                continue
+            v = pcbnew.PCB_VIA(b)
+            v.SetPosition(pcbnew.VECTOR2I(int(round(e["x"] * 1e6)), int(round(e["y"] * 1e6))))
+            v.SetWidth(int(round(e["dia"] * 1e6)))
+            v.SetDrill(int(round(e.get("drill", 0.5) * 1e6)))
+            v.SetNet(net)
+            b.Add(v)
+            nvia += 1
     pcbnew.SaveBoard(str(routed), b)
-    print(json.dumps(dict(merged=n)))
+    print(json.dumps(dict(merged=n, vias=nvia)))
 
 
 if __name__ == "__main__":
