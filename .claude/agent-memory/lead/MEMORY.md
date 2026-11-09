@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [NO-GO on a substitute ≠ NO-GO on the idea (E469 s3 connectors to old ends, not ribbon from fan end) → last step builds it, gate has a "built" column](plan_nogo_on_substitute_mechanism.md) — 11-09
 - [Oracle fit passes, own fit fails (E469 s2 13/22, 1/10: TH vias needless, exit side from old ribbon) → fix construction, gate in new units](plan_oracle_pass_own_fail_check_construction.md) — 11-09
 - [Dry-fit zones = designer bbox too wide (E469 s1 fit 26/26 but 824->426 mm) → zones from pins + pitch math + designer in-zone mm picks gate](plan_dryfit_zone_from_designer_bbox_too_wide.md) — 11-09
 - [Pre-written branch ≠ diag tables (E468 LANE ORDER was via-on-lane in zone) → shape exp from tables, check pitch arithmetic (E469)](plan_prewritten_branch_check_against_data.md) — 11-09
