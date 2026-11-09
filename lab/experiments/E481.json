@@ -25,11 +25,11 @@
    "note": "per-item hit table of fixed bus wires and hop vias"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Diagnose answered (s1-s2, no job): Freerouting saw the planned Aleste bus exactly as merged and kept it fixed; the plan itself is the part that fails. 63 of 124 fixed items hit other planned items (0 pads, edge, keep-outs, no other copper on the empty starter): 30 KK0/KK2 wire pairs on one centreline (E478 moved KK2 from F.Cu onto KK0's layer without re-laning: E477's lanes were stacked by layer)…",
  "created": "2026-11-09T10:00:13",
  "by": "lead",
  "cycle": "20261109-095645-c1",
@@ -67,9 +67,16 @@
    "by": "lead",
    "cycle": "20261109-101307-c1",
    "what": "budget +1: s1 showed positions match and +182 load violations from the fixed bus, but only ~19 are named (12 hole_to_hole, 6 co-located, 1 crossing); s2 splits all 182 per fix item before any version is shaped"
+  },
+  {
+   "when": "2026-11-09T10:25:13",
+   "by": "lead",
+   "cycle": "20261109-102434-c1",
+   "what": "stopped: Diagnose answered (s1-s2, no job): Freerouting saw the planned Aleste bus exactly as merged and kept it fixed; the plan itself is the part that fails. 63 of 124 fixed items hit other planned items (0 pads, edge, keep-outs, no other copper on the empty starter): 30 KK0/KK2 wire pairs on one…"
   }
  ],
  "directives": [
   "D017"
- ]
+ ],
+ "ended": "2026-11-09T10:25:13"
 }

@@ -83,7 +83,8 @@
   "E476",
   "E477",
   "E478",
-  "E481"
+  "E481",
+  "E483"
  ],
  "result": "",
  "owner_note": "",
@@ -747,6 +748,12 @@
    "by": "lead",
    "cycle": "20261109-095645-c1",
    "what": "experiment E481: Did Freerouting see the planned bus where we merged it?"
+  },
+  {
+   "when": "2026-11-09T10:26:37",
+   "by": "lead",
+   "cycle": "20261109-102434-c1",
+   "what": "experiment E483: Aleste clock bus: one lane per net, a pitch apart, with each net's own hop via"
   }
  ]
 }
