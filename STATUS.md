@@ -2,20 +2,20 @@
 
 ## Now
 - Your advice of today on routing order: the test run started at 10:28 (shortest connections first, or one direction at a time, on 5 boards, with two plain-router copies as the yardstick); it ends near 16:35 and is read right after. No answer needed.
-- Bus wires side by side (main bet): giving each wire of the Aleste clock bus its own lane removed all 128 places where the bus hit itself, and every layer-change via fits; but the even spacing pushed 38 wire pieces onto other nets' pads. Next the builder keeps each wire's original path and moves wires apart only where they touch, then checks how the router takes it. This is the third paper step on this bus: the next one either leads to a board run or ends the test. No answer needed.
-- The learning slot stays empty for now on purpose: spend is high today and the two tests above use the builder fully. No answer needed.
+- Bus wires side by side (main bet): the Aleste clock-bus test ended. Our plan put two clock wires on one layer, touching, where the earlier router had them on different layers; neither even spacing (38 wires on other nets' pads) nor small nudges (half the pieces still too close) gave a clean three-wire layout, because a layer-change via is wider than the 0.63 mm wire spacing. Next, before any new layout: measure how the designer's own board lays these three clock wires (layers, via size, via rows, spacing) with the same checker. If the designer passes, its pattern shapes the next try; if it fails too, our checker is wrong. No board run. No answer needed.
+- Karabas pin rows (your advice of 10-28): the designer's layout there already passed our checker (earlier test); the bus work above is the same method and returns to karabas once a layout works on Aleste. No answer needed.
+- The learning slot stays empty for now on purpose: spend is high today. No answer needed.
 - Your decision of 11-03 to count each wire once in the bus measure is still not in the tool, and it has misled two tests. A request asks to apply it: A (my pick) applies it so the brief's bus line is honest; with no answer every bus test counts by the builder's own script.
 - The Referee is the slow part: v66 (the pour guard) is being scored now, then v67 and the block-first router; about a day per version. No answer needed.
 - Your question, still open (tools change): you approved on 10-28 that our failure check read each board's real pad gap from its project files; replying "A for both" in that request applies it. With no answer, we keep correcting those counts by hand.
 - Your question, still open: which router counts as champion. Records name version 40 (Oct 22); all trials compare with version 63. Name v63 champion (A, my pick), only point the brief at v63 (B), or leave it (C)? With no answer we go on with C.
 - Idle check-ins cost money: the cycle driver wakes for scoring tasks queued behind the Referee's running one. Your question (requests folder): may it ignore them? A (my pick) stops it for good; with no answer I keep chaining them by hand.
-- Spend today: $79 of $140; next two builder steps run no board job. No answer needed.
+- Spend today: $81 of $140; the next builder step runs no board job. No answer needed.
 ## Next
-- E483 s1 done: registered check PASSED (self-hits 128->0, hop vias 24/24 fit); bead's extra pad gate FAILED (38/138 wires on other-net pads, KK0 31, KK2 7). Budget +1 -> 5.
-- Builder now: E483 s1b (pcb-h6hxb, P1, no job): pad check of ORIGINAL paths on E478's planned layers first (stop if they hit); else originals + s1's own-lane hop vias + shift only at ~30 overlaps; gates 0 self/pad/same-net loops, then FR load delta <= 13. Any fail -> stop E483, no more paper steps.
-- Then s2 (pcb-qomgd, dep s1b): write router/e483_launch.py + dry-run, no launch. s3 (pcb-rn4d9): bare gpu-run launch. s4 read: B <= A, <= 57, count-once by builder script.
-- E482 job e482-20261109-102809 running (ETA ~16:34); s3 read (pcb-vlizm, P0, deferred to 17:05): per-board table vs both plains + noise band, wires-cause from autopsy JSON, verdict + lesson.
-- Slots: counted 2 (E482, E483; E413/E429/E450 scoring with no builder bead).
+- E483 stopped at s1b (stop rule): KK0/KK2 0 mm apart on one layer, 242/491 pieces too close after minimal shift, 20 loops. Beads qomgd, rn4d9 closed.
+- Builder now: E484 s1 (pcb-aqui4, P1, no job, diagnose, D002): designer KK0/1/2 through unchanged scripts/e483_run481b.py; per stretch layer, pitch, via dia/drill vs our 1.0 mm, row vs stagger; source of 1.0 mm. Call DESIGNER-CLEAN (which fact) or CHECKER-BUG.
+- E482 job e482-20261109-102809 running (ETA ~16:34); s3 read (pcb-vlizm, P0, deferred to 17:05).
+- Slots: counted 1 (E482); E484 diagnose; E413/E429/E450 scoring with no builder bead.
 - Referee: v66 (pcb-hsb0b, running), v67 (pcb-3lrjp), block-one-layer-v1 (pcb-rrc9k), chained by deps.
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.

@@ -84,7 +84,8 @@
   "E477",
   "E478",
   "E481",
-  "E483"
+  "E483",
+  "E484"
  ],
  "result": "",
  "owner_note": "",
@@ -754,6 +755,12 @@
    "by": "lead",
    "cycle": "20261109-102434-c1",
    "what": "experiment E483: Aleste clock bus: one lane per net, a pitch apart, with each net's own hop via"
+  },
+  {
+   "when": "2026-11-09T11:50:45",
+   "by": "lead",
+   "cycle": "20261109-114829-c1",
+   "what": "experiment E484: Aleste clock bus: how does the designer's KK0/KK1/KK2 copper pass the plan checker ours fails (layers, via size, via rows, pitch per stretch)?"
   }
  ]
 }
