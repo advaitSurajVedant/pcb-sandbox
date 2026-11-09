@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Locked bus kept (0->266 mm) but crossers went via-class 29->74, opens 50->95 (E477 s4) → designer crosser-layer table](plan_locked_bus_cost_is_crosser_vias.md) — 11-09
 - [Locked-wire gate "B >= 1.5x A" barely decides (E477 s4) → gate on fix wires in FINAL, opens + noise band, crossers open](plan_fixed_wire_gate_cost_side.md) — 11-09
 - [FR erases plan (E477 s2) + builder proposes fix type → closed by E329/E312/E458; split crossers/empty/dangling first](plan_fr_rips_plan_check_why_before_fix_type.md) — 11-09
 - ["No snapshot, stage not separable" (E477 s1) but fr-work dsn/ses + old PCB_STAGES runs existed → no-job stage trace](plan_no_snapshot_claim_check_fr_work.md) — 11-09
