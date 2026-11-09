@@ -37,11 +37,11 @@
    "note": "step 4: ribbons re-laid starting at fan ends, dry fit"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The join between the per-pin fans and an independently laid ribbon is the part that fails on karabas-nano: the fans alone fit 21 of 22 surface pins (13 before), but any piece from a fan end to the old lay's cut ends 4-12 mm away crosses the neighbours' fans (27 of 32 own clashes, 14 pad hits): fit 3 of 22, pad-hit 55.7 -> 117.9 mm, through-hole 0 of 10, and A0..A5 had fans at one end only. Steps…",
  "created": "2026-11-09T00:36:09",
  "by": "lead",
  "cycle": "20261109-003243-c1",
@@ -67,6 +67,13 @@
    "by": "lead",
    "cycle": "20261109-003243-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-09T01:03:26",
+   "by": "lead",
+   "cycle": "20261109-010057-c1",
+   "what": "stopped: The join between the per-pin fans and an independently laid ribbon is the part that fails on karabas-nano: the fans alone fit 21 of 22 surface pins (13 before), but any piece from a fan end to the old lay's cut ends 4-12 mm away crosses the neighbours' fans (27 of 32 own clashes, 14 pad hi…"
   }
- ]
+ ],
+ "ended": "2026-11-09T01:03:26"
 }

@@ -1,0 +1,54 @@
+{
+ "id": "E470",
+ "title": "Karabas bus ribbons laid whole from the pin fans outward: each bundle's ribbon search starts and ends at its own fan-end points, lane order from the fan order,…",
+ "directive": "D013",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "The bus clashes at the pin rows come from laying the ribbon apart from the fans: a ribbon whose lanes start at the fan ends, in the fans' order, fits the pin rows",
+ "change": "Step 1 (no job, dry fit): for the 5 karabas bundles (J5-RN5, J6-U2, RN5-U6, J5-U6, U1-U2) put per-pin fans at BOTH ends (E469 step 3's fan rule; exit side faces the bundle's other end), then run the E465 ribbon search (scripts/e465_lay.py, router/fr_keepout/lane_ribbon_lay.search) with each bundle's start and end set to its fan-end points, lanes in the fan order, pads, fans and earlier ribbons as obstacles. No segment of the old E465 lay is used. Step 2: if GO, one karabas run beside plain in one job. Step 3: read.",
+ "check": "Step 1 GO: every one of the 17 ribbon nets has fans at both ends and its lane joins both (pins joined = 2 for 17 of 17); old-lay segments used = 0; own clashes 0; surface-pin fit >= 17 of 22; pad-hit all layers <= 55.7 mm; ribbon side-by-side mm >= 650 count-once. Through-hole fit reported, not gating. Step 2/3: karabas opens and bundle score vs plain in the same job.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E465 laid the ribbon pin row to pin row with ends 1.5-4 mm outside the rows and no fans; E466-E468 patched those ends; E469 cut the old lay inside the exit areas and joined fans to it (connectors, then re-laid first pieces). This one uses no old lay at all: the ribbon search itself starts and ends at the fan points, so lane order and fan order agree by construction.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-09T01:05:01",
+   "cycle": "20261109-010057-c1",
+   "by": "builder",
+   "note": "dry fit: whole ribbons from fan ends both ends"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-09T01:03:38",
+ "by": "lead",
+ "cycle": "20261109-010057-c1",
+ "similar": [
+  {
+   "id": "E468",
+   "score": 0.44
+  },
+  {
+   "id": "E467",
+   "score": 0.39
+  },
+  {
+   "id": "E240",
+   "score": 0.37
+  }
+ ],
+ "tasks": [],
+ "target": "via and wires on karabas-nano: v40 autopsy 10 open (9 wires, 1 via), vias 426 vs designer 555; E469 fans alone fit 21 of 22 surface pins, but joining them to the old lay fits 3 of 22 (27 of 32 own clashes, pad-hit 117.9 mm vs 55.7)",
+ "history": [
+  {
+   "when": "2026-11-09T01:03:38",
+   "by": "lead",
+   "cycle": "20261109-010057-c1",
+   "what": "created"
+  }
+ ]
+}
