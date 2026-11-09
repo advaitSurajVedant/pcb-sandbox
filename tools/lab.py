@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The lab's records (pcb 8.0): the owner's directives, the experiments, and each version's map.
+"""The lab's records (pcb 8.0; pcb 8.6: the strategy model: lab.py think): the owner's directives, the experiments, and each version's map.
 
     python3 tools/lab.py brief                       read this first at every PLAN step (about 40 lines)
     python3 tools/lab.py directive list [--all] | show D3
@@ -27,6 +27,8 @@
     python3 tools/lab.py version stages <id>          its stages as JSON, to copy and edit for the next version
     python3 tools/lab.py version show <id> | diff <id> [--vs <id>] | list [--line L]
     python3 tools/lab.py check                        validate every record
+    python3 tools/lab.py think "<why>"                lead: ask for a strategy step (pcb 8.6: the lead's next step
+                                                      runs on Fable 5.2, at most 3 a day)
 
 The records are JSON files under lab/ (git-tracked; the driver commits them with each step). Only this tool writes
 them: never edit them by hand. Directives come only from the owner (pcb adds them from pcb tell and the dashboard).
@@ -820,6 +822,9 @@ def cmd_brief(a):
             exps = ", ".join(f"{x} {next((e.get('status') for e in es if e['id'] == x), '?')}" for x in d.get("experiments") or [])
             print(f"       plan: {one_line(d['plan'], 130)}" + (f" [{exps}]" if exps else " [no experiment yet]"))
     print()
+    for line in strategy_lines():
+        print(line)
+    print()
     run = [e for e in es if e.get("status") in E_OPEN]
     counted = [e for e in run if e.get("lever") != "diagnose" and e.get("by") != "owner"]
     owners = [e for e in run if e.get("lever") != "diagnose" and e.get("by") == "owner"]
@@ -1085,6 +1090,78 @@ def cmd_import(a):
     print(f"imported {n_v} versions and {n_e} experiments from before 8.0")
 
 
+# ------------------------------------------------------------------ pcb 8.6: the strategy model
+STRATEGY_ASKS = LAB / "strategy.jsonl"   # the lead's requests for a strategy step (lab.py think); pcb reads them
+
+
+def strategy_steps():
+    """The lead's steps that pcb ran on the strategy model: (ts, why, the model that did the work) from the step records."""
+    out = []
+    try:
+        lines = (ROOT / "registry/tokens.jsonl").read_text(encoding="utf-8", errors="replace").splitlines()[-3000:]
+    except OSError:
+        return out
+    for line in lines:
+        try:
+            r = json.loads(line)
+        except ValueError:
+            continue
+        if not isinstance(r, dict) or not r.get("model_asked") or r.get("dry_run"):
+            continue
+        bm = r.get("by_model") if isinstance(r.get("by_model"), dict) else {}
+        ran = max(bm, key=lambda k: sum((bm[k] or {}).get(x) or 0 for x in ("inputTokens", "outputTokens", "cacheReadInputTokens",
+                                                                              "cacheCreationInputTokens")), default="")
+        out.append((str(r.get("ts") or ""), str(r.get("strategy_why") or ""), ran, str(r.get("model_asked"))))
+    return out
+
+
+def strategy_lines():
+    steps = strategy_steps()
+    out = ["STRATEGY STEPS (8.6: pcb runs your step on Fable 5.2 when a decision is due; ask for one with lab.py think)"]
+    if steps:
+        ts, why, ran, asked = steps[-1]
+        m = re.match(r"claude-([a-z]+)-(\d+)-(\d+)$", ran or asked or "")
+        on = f"{m.group(1).title()} {m.group(2)}.{m.group(3)}" if m else (ran or asked)
+        today = sum(1 for s in steps if s[0][:10] == now()[:10])
+        out.append(f"  the last: {ts[:16].replace('T', ' ')} on {on}" + (f" ({one_line(why, 120)})" if why else "")
+                   + f"; {today} today")
+    else:
+        out.append("  none yet")
+    last = steps[-1][0] if steps else ""
+    asks = [a for a in jsonl_rows(STRATEGY_ASKS) if str(a.get("ts") or "") > last]
+    for a in asks[-3:]:
+        out.append(f"  asked by the {a.get('by') or '?'} {str(a.get('ts') or '')[:16].replace('T', ' ')}, waiting: "
+                   f"{one_line(a.get('why'), 140)}")
+    return out
+
+
+def jsonl_rows(p):
+    rows = []
+    try:
+        for line in p.read_text(encoding="utf-8", errors="replace").splitlines():
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(r, dict):
+                rows.append(r)
+    except OSError:
+        pass
+    return rows
+
+
+def cmd_think(a):
+    """Ask for a strategy step: pcb runs the lead's next step on the strategy model (at most 3 a day, 3 hours apart)."""
+    why = one_line(" ".join(a.why or []), 400)
+    if not why:
+        die('lab.py think "<the decision that needs it, and why now>"')
+    LAB.mkdir(parents=True, exist_ok=True)
+    with STRATEGY_ASKS.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"ts": now(), "by": ROLE or "owner", "cycle": CYCLE, "why": why}) + "\n")
+    print("asked: pcb runs the lead's next step on the strategy model (Fable 5.2) if today's 3 aren't used; "
+          "lab.py brief shows it waiting until then")
+
+
 # ------------------------------------------------------------------ command line
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="tools/lab.py", description=__doc__.split("\n\n")[0])
@@ -1092,6 +1169,8 @@ def main(argv=None):
     sub.add_parser("brief")
     sub.add_parser("check")
     sub.add_parser("import-history")
+    th = sub.add_parser("think", help="ask for a strategy step (pcb 8.6)")
+    th.add_argument("why", nargs="*")
     d = sub.add_parser("directive")
     d.add_argument("op", choices=["list", "show", "add", "read", "ask", "done", "close", "reopen", "answer"])
     d.add_argument("id", nargs="?")
@@ -1128,7 +1207,7 @@ def main(argv=None):
     if a.cmd == "version" and a.op == "add" and not a.id:
         die("lab.py version add <line>-v<N> ...")
     {"brief": cmd_brief, "check": cmd_check, "import-history": cmd_import, "directive": cmd_directive,
-     "exp": cmd_exp, "version": cmd_version}[a.cmd](a)
+     "exp": cmd_exp, "version": cmd_version, "think": cmd_think}[a.cmd](a)
 
 
 if __name__ == "__main__":

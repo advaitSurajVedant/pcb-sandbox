@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Launch bead behind a read bead goes ready on "not finished, stop" → slot check first + read bead same PLAN (E485 s4)](plan_launch_bead_slot_check_first.md) — 11-09
 - [Corridor GO but 54 crossers (E485 s2) → launcher arm C = designer copper locked, names path vs lock](plan_corridor_go_add_designer_arm.md) — 11-09
 - ["Only if GO" bead goes ready on NO-GO (E485 s1 path not pitch) → respec as fix step, new bead for old content, rechain](plan_gated_bead_respec_on_nogo.md) — 11-09
 - [Designer CLEAN (E484) → shape = old failed E477; why-new names why old result void; s1 corridor+crosser room gate (E485)](plan_designer_clean_reuses_old_shape_why_new.md) — 11-09

@@ -100,10 +100,11 @@ Frozen: the Freerouting step's search settings (retries, passes, windows, trims)
 champion and the fallback until a core version beats it. Retired: the "share a part" groups; a bundle is defined by
 its pins.
 
-## How we work (8.5)
+## How we work (8.6)
 Changed with pcb 8.1 (the diagnosis plan, 2026-10-24; docs/PCB_V81.md), pcb 8.2 (the time plan, 2026-10-25;
-docs/PCB_TIME.md), pcb 8.4 (the via plan, 2026-10-26; docs/PCB_VIAS.md) and pcb 8.5 (the plan-first core, 2026-10-29;
-docs/PCB_BUNDLES.md). The 8.0 rules stand; the new ones are the first seven.
+docs/PCB_TIME.md), pcb 8.4 (the via plan, 2026-10-26; docs/PCB_VIAS.md), pcb 8.5 (the plan-first core, 2026-10-29;
+docs/PCB_BUNDLES.md) and pcb 8.6 (the strategy model, 2026-11-09; docs/PCB_MODELS.md). The 8.0 rules stand; the new
+ones are the first eight.
 - Diagnosis first: every scored run gets an autopsy (tools/autopsy.py: plain code, a few seconds a board). Each open
   connection gets one cause: free (a path existed on one layer: the router stopped before it), via (only through a
   layer change, and a via fits), wires (other nets' wires and vias block every way), walled (pads, keep-outs or the
@@ -133,6 +134,14 @@ docs/PCB_BUNDLES.md). The 8.0 rules stand; the new ones are the first seven.
   loop runs its small set (the target boards and 5 clean ones) all at once, reuses a stage whose input and settings
   haven't changed, and our own code that a profile shows is slow may move to C++ (a small library built with g++ and
   loaded with ctypes: no new package). The Referee's scoring is unchanged.
+- Models (8.6): the builder and the Referee work on Sonnet 5.5, and the lead plans on Opus 5.5. When a decision is due,
+  pcb runs the lead's step on Fable 5.2, the strongest model, as a strategy step: for a new directive, an experiment
+  that ended or used its budget, a slot open for a day, the lead's own request (lab.py think), the owner's (pcb think,
+  the dashboard), and at least every two days. It weighs the evidence, writes its options and its choice
+  (comms/plans/strategy-*.md), and carries them out like a plan, with builder tasks written for a smaller model. At
+  most 3 a day, 3 hours apart, the owner's requests aside. When Fable 5.2 can't run (its share of the plan's weekly
+  usage is used, a Claude Code too old for it, an error), the step runs on Opus 5.5 and pcb waits before it tries
+  Fable again.
 - Step snapshots: from 8.1 on, a router keeps the board after each of its stages when it runs with PCB_STAGES=1, so the
   autopsy shows which stage loses which connections.
 - Learning: a model learns from labels that measure the board (the autopsy's causes; the partial score, "live
@@ -272,3 +281,12 @@ The plan-first core; these need no request:
   Installing g++, if it is missing, is the owner's.
 - The fast loop's small set, run all at once, and saved stages reused in the builder's runs; the Referee's scoring is
   unchanged.
+
+## Approved by you (2026-11-09, 8.6)
+The strategy model; these need no request:
+- The lead's step runs on Fable 5.2 (claude-fable-5-2) when a decision is due, as How we work (8.6) says; the builder,
+  the Referee and the supervisor keep their models.
+- At most 3 strategy steps a day, 3 hours apart (your requests aside). Each may spend up to 2.5 times the lead's
+  list-price cap (up to $15); it counts in the day's budget like any step. pcb think off turns them off.
+- Fable usage draws on the plan's weekly limit (Fable models at most half of it); when that share is used, or Fable 5.2
+  can't run for another reason, the step runs on Opus 5.5.

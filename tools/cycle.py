@@ -64,6 +64,51 @@ EVENTS_ON = [True]  # off for --dry-run
 
 MAX_TURNS = {"lead": 60, "referee": 80, "builder": 60, "supervisor": 30}
 BUDGET_USD = {"lead": 6, "referee": 8, "builder": 8, "supervisor": 3}  # list-price estimate cap, a runaway guard
+
+# pcb 8.6: the strategy model. A plan step "lead:PLAN@<model>" runs the lead on that model (pcb picks Fable 5.2 when a
+# decision is due: program.md, How we work (8.6)). Its list-price cap is the role's times STRATEGY_BUDGET_X; when that
+# model can't run the step (its usage limit, a refusal, an error before any work), the step runs again at once on the
+# role's own model, and pcb waits before it asks for the strategy model again (STATE/strategy-fallback.json).
+STRATEGY_BUDGET_X = 2.5
+STRATEGY_FALLBACK = os.environ.get("PCB_STRATEGY_FALLBACK") or "opus"
+STRATEGY_PROMPT = ("STRATEGY ({why}). This step runs on {model_word}, the strongest model, because a decision is due: "
+                   "follow the STRATEGY steps in your brief, then the PLAN steps. Cycle {cycle}.")
+STRATEGY_FALLBACK_PROMPT = ("STRATEGY ({why}). The strategy model couldn't run this step ({reason}), so it runs on your "
+                            "usual model; any partial changes are in the last commit (git show --stat HEAD). Follow the "
+                            "STRATEGY steps in your brief, then the PLAN steps. Cycle {cycle}.")
+
+
+def model_word(model):
+    m = re.match(r"claude-([a-z]+)-(\d+)-(\d+)$", model or "")
+    return f"{m.group(1).title()} {m.group(2)}.{m.group(3)}" if m else (model or "")
+
+
+def strategy_failed(res, text, limited):
+    """True when the model, not the work, stopped the step: a usage limit, a refusal, or an error before any real work
+    (an unknown model, a Claude Code too old for it, an overloaded model)."""
+    if limited:
+        return True
+    if re.search(r"refus", f"{res.get('subtype') or ''} {res.get('stop_reason') or ''}", re.I):
+        return True
+    return bool(res.get("is_error")) and (res.get("num_turns") or 0) <= 3
+
+
+def strategy_reason(res, text, limited):
+    if limited:
+        return "its usage limit is reached"
+    t = " ".join(str(text or "").split())
+    m = re.search(r"not_found_error[^.]{0,80}|model[^.]{0,80}(?:not found|not available|does not exist|invalid|unknown)"
+                  r"|refus\w*[^.]{0,60}|overloaded[^.]{0,40}|API Error[^.]{0,120}", t, re.I)
+    return m.group(0)[:160].strip(' "') if m else f"{res.get('subtype') or 'an error'} after {res.get('num_turns') or 0} turns"
+
+
+def strategy_backoff(model, reason, wait_s):
+    try:
+        STATE.mkdir(parents=True, exist_ok=True)
+        (STATE / "strategy-fallback.json").write_text(json.dumps(
+            {"ts": now(), "model": model, "reason": reason, "until": time.time() + max(3600, int(wait_s))}) + "\n")
+    except OSError:
+        pass
 PROMPTS = {
     "lead:PLAN": "PLAN. Follow the PLAN steps in your brief. Cycle {cycle}.",
     "lead:REVIEW": "REVIEW. Follow the REVIEW steps in your brief. Cycle {cycle}.",
@@ -450,6 +495,7 @@ def limit_wait_seconds(text, default_min):
 
 
 def run_step(step, cycle_id, args, retry=False, note="", **fields):
+    step, _, model = step.partition("@")   # pcb 8.6: "lead:PLAN@<model>" runs this step on the strategy model
     role = step.partition(":")[0]
     if role not in OWN["roles"]:
         raise SystemExit(f"unknown role in plan: {role}")
@@ -457,6 +503,10 @@ def run_step(step, cycle_id, args, retry=False, note="", **fields):
         prompt = TASK_PROMPT.format(task=args.task, cycle=cycle_id)
     else:
         prompt = (PROMPTS.get(step) or PROMPTS[role]).format(cycle=cycle_id, **fields)
+    if role == "lead" and not args.task and (model or fields.get("strategy_fallback")):
+        why = os.environ.get("PCB_STRATEGY_WHY") or "a decision is due"
+        prompt = (STRATEGY_PROMPT.format(why=why, model_word=model_word(model), cycle=cycle_id) if model else
+                  STRATEGY_FALLBACK_PROMPT.format(why=why, reason=fields["strategy_fallback"], cycle=cycle_id))
     if retry:
         prompt = RETRY_NOTE + prompt
     if note:
@@ -464,6 +514,9 @@ def run_step(step, cycle_id, args, retry=False, note="", **fields):
     cmd = [CLAUDE, "-p", prompt, "--agent", role, "--output-format", "json",
            "--permission-mode", args.permission_mode,
            "--max-turns", str(MAX_TURNS.get(role, 40)), "--max-budget-usd", str(BUDGET_USD.get(role, 5))]
+    if model:
+        cmd[-1] = str(round(BUDGET_USD.get(role, 5) * STRATEGY_BUDGET_X, 2))
+        cmd += ["--model", model, "--fallback-model", STRATEGY_FALLBACK]
     t0 = time.time()
     stderr, rc = "", 0
     base = git("rev-parse", "HEAD").stdout.strip()
@@ -500,7 +553,9 @@ def run_step(step, cycle_id, args, retry=False, note="", **fields):
               "turns": res.get("num_turns"), "wall_s": round(time.time() - t0, 1),
               "tokens": tot, "by_model": by_model, "cost_usd_list_price": res.get("total_cost_usd"),
               "files_changed": changed, "incidents": len(incidents), "dry_run": args.dry_run,
-              "summary": str(res.get("result") or "")[:400]}
+              "summary": str(res.get("result") or "")[:400], "model_asked": model or None,
+              "strategy_why": (os.environ.get("PCB_STRATEGY_WHY") or None) if model or fields.get("strategy_fallback") else None,
+              "strategy_fallback": fields.get("strategy_fallback")}
     jappend(TOKENS, record)
     if not args.no_commit and not args.dry_run:
         tag = "[limited]" if limited else ("[error]" if res.get("is_error") else "")
@@ -508,7 +563,15 @@ def run_step(step, cycle_id, args, retry=False, note="", **fields):
     print(f"[{cycle_id}] {step}: {res.get('subtype')} turns={res.get('num_turns')} "
           f"in={tot['input']} out={tot['output']} cache_read={tot['cache_read']} "
           f"files={changed} incidents={len(incidents)} | {record['summary'][:90]!r}", flush=True)
-    return ("limited" if limited else "error" if res.get("is_error") else "ok"), text, record
+    status = "limited" if limited else "error" if res.get("is_error") else "ok"
+    if model and status != "ok" and not args.dry_run and strategy_failed(res, text, limited):
+        reason = strategy_reason(res, text, limited)
+        strategy_backoff(model, reason, limit_wait_seconds(text, 720) if limited else 6 * 3600)
+        event("strategy_fallback", cycle=cycle_id, step=step, model=model, reason=reason)
+        print(f"  {model_word(model)} couldn't run {step} ({reason}); running it on the role's own model", flush=True)
+        fields = {k: v for k, v in fields.items() if k != "strategy_fallback"}
+        return run_step(step, cycle_id, args, retry=retry, note=note, strategy_fallback=reason, **fields)
+    return status, text, record
 
 
 def selftest_failure():
@@ -747,7 +810,7 @@ def main(argv=None):
                 if health["problems"] or health["breaker"]:
                     verdict = supervise(cycle_id, health, args)
                     step = verdict.get("retry_step", "")
-                    if verdict["action"] == "retry" and step in plan and step != "supervisor":
+                    if verdict["action"] == "retry" and step in [s.partition("@")[0] for s in plan] and step != "supervisor":
                         note = (f"Your previous attempt in this cycle failed; the supervisor's report is in comms/ops/ "
                                 f"(cycle {cycle_id}): {verdict['reason']}.")
                         _, _, rec = run_step(step, cycle_id, args, note=note)

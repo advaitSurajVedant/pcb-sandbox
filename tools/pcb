@@ -23,6 +23,8 @@ case "$(head -c 8192 "$0" 2> /dev/null | tr -dc '\r' | head -c 1)" in ?*) _t="${
 #   pcb advice          your directives and where they stand; pcb advice close|reopen|answer D<n> [".."]
 #   pcb budget [$|off]  today's spend at list price and its limit ($140 a day unless you change it); the cycles
 #                       wait for midnight once it is used up
+#   pcb think [".."]    the strategy steps (pcb 8.6): the lead's step on Fable 5.2 when a decision is due; with words,
+#                       the next one is yours to ask ("rethink the bus plan"); pcb think off|on
 #   pcb login           log Claude Code in again when its login expired (it opens here; over SSH: ssh -t); the
 #                       cycles wait for it instead of pausing, and go on by themselves once you're logged in
 #   pcb autopsy [what]  why each connection is still open on the boards that aren't clean, in the background (pcb
@@ -56,7 +58,7 @@ set -uo pipefail
 
 KIT_VERSION=8       # internal kit number (the repository's START_HERE.md marker); shown as kit 7.1
 KIT_LABEL="7.1"
-RUNSH_REV="8.5"     # run.sh itself (the kit in the repository stays at KIT_VERSION)
+RUNSH_REV="8.6"     # run.sh itself (the kit in the repository stays at KIT_VERSION)
 KICAD_VER="10.0.6"
 KICAD_TAR="kicad-${KICAD_VER}-x86_64-lite.AppImage.tar"
 KICAD_MIRRORS=("https://kicad-downloads.s3.cern.ch/appimage/stable" "https://mirrors.mit.edu/kicad/appimage/stable"
@@ -2273,6 +2275,7 @@ apply_decisions() {   # carry out answered requests and commit them; only while 
   busy || v83_apply       # 8.3: eval/VERSION reads the release you approved (e13), once
   busy || v84_apply       # 8.4: the via plan (bundles, layers and vias), once
   busy || v85_apply       # 8.5: the plan-first core (bundles from the pins, planned, then laid), once
+  busy || v86_apply       # 8.6: the strategy model (the lead's step on Fable 5.2 when a decision is due), once
   apply_replies
   apply_messages
   for d in "$STATE"/decisions/*.env; do
@@ -3138,7 +3141,7 @@ run_driver() {   # run_driver <cycle.py args...>: the cycle driver under the wat
   return 124
 }
 cmd_loop() {   # runs inside the tmux session that pcb start creates
-  local n="${1:-}" done_n=0 rc crashes=0 stalls=0 tail_txt src logpos=0
+  local n="${1:-}" done_n=0 rc crashes=0 stalls=0 tail_txt src logpos=0 plan why
   cd "$ROOT" || exit 1
   mkdir -p runs/logs
   exec > >(tee -a "$LOG") 2>&1
@@ -3167,11 +3170,21 @@ cmd_loop() {   # runs inside the tmux session that pcb start creates
     stash_leftovers "before cycle $((done_n + 1))" || { drop_lock; setstate "paused: couldn't set aside uncommitted changes (git stash failed)"; break; }
     reap_lost_jobs
     printf '%s start\n' "$(date '+%F %T')" >> "$STATE/cycles.log"
-    setstate "running cycle $( [[ -n "$n" ]] && echo "$((done_n + 1)) of $n" || echo "$(cycles_today) of today's $(cap_per_day)")"
+    plan="$(cycle_plan)"; why=""
+    if [[ -f "$V86_DONE" && ( "$plan" == lead:PLAN || "$plan" == lead:PLAN,* ) ]] && why="$(strategy_py due 2> /dev/null)" && [[ -n "$why" ]]; then
+      plan="lead:PLAN@$STRATEGY_MODEL${plan#lead:PLAN}"   # 8.6: the lead's step on the strategy model
+      strategy_py mark "$why"; rm -f "$STRATEGY_PENDING"
+      event strategy model "$STRATEGY_MODEL" why "$why"
+    else
+      why=""
+    fi
+    setstate "running cycle $( [[ -n "$n" ]] && echo "$((done_n + 1)) of $n" || echo "$(cycles_today) of today's $(cap_per_day)")$( [[ -n "$why" ]] && echo "; the lead's step on $(strategy_word): $why")"
     # shellcheck disable=SC2086  # PCB_CYCLE_ARGS: extra driver options (tests use --pause 0)
     logpos="$(stat -c %s "$LOG" 2> /dev/null || echo 0)"
-    run_driver --cycles 1 --plan "$(cycle_plan)" ${PCB_CYCLE_ARGS:-}
+    export PCB_STRATEGY_WHY="$why"
+    run_driver --cycles 1 --plan "$plan" ${PCB_CYCLE_ARGS:-}
     rc=$?
+    unset PCB_STRATEGY_WHY
     drop_lock
     done_n=$((done_n + 1))
     [[ -f "$V81_DONE" ]] && autopsy_start new > /dev/null 2>&1   # 8.1: the runs this cycle scored, in the background
@@ -3647,7 +3660,8 @@ PLANS=("2026-10-14|clean_plan.md|clean-boards|the clean-boards plan|docs/PCB_CLE
        "2026-10-24-v81|v81_plan.md|v81|the diagnosis plan|docs/PCB_V81.md"
        "2026-10-25-v82|v82_plan.md|v82|the time plan|docs/PCB_TIME.md"
        "2026-10-26-v84|v84_plan.md|v84|the via plan|docs/PCB_VIAS.md"
-       "2026-10-29-v85|v85_plan.md|v85|the plan-first core|docs/PCB_BUNDLES.md")
+       "2026-10-29-v85|v85_plan.md|v85|the plan-first core|docs/PCB_BUNDLES.md"
+       "2026-11-09-v86|v86_plan.md|v86|the strategy model|docs/PCB_MODELS.md")
 plan_field() { local -a f; IFS='|' read -r -a f <<< "$1"; printf '%s' "${f[$2]}"; }
 plan_done() { [[ -f "$STATE/approach-$1.done" ]]; }
 approach_done() { local p; for p in "${PLANS[@]}"; do plan_done "$(plan_field "$p" 0)" || return 1; done; return 0; }
@@ -4356,6 +4370,268 @@ v85_apply() {   # the caller holds the pcb lock, or no cycle runs
   say "  pcb 8.5 is in: the plan-first core (docs/PCB_BUNDLES.md): bundles found from the pins and planned before routing, the bundle score in the autopsy, three experiments"
   autopsy_start champion > /dev/null 2>&1 || true
 }
+# ------------------------------------------------------------------ 8.6: the strategy model
+# What changed and why: docs/PCB_MODELS.md. The lead plans on Opus 5.5; when a decision is due, pcb runs its step on
+# Fable 5.2 (the plan step "lead:PLAN@claude-fable-5-2"; tools/cycle.py runs it with --model, and again at once on the
+# lead's own model when Fable can't). Due, in this order: your request (pcb think "..", the dashboard), a new directive,
+# the lead's request (lab.py think), an experiment that ended or used its budget, fewer than 3 open for a day, two days
+# without one; at most PCB_STRATEGY_PER_DAY (3) a day, PCB_STRATEGY_GAP_H (3) hours apart, your requests aside. Records:
+# $STATE/strategy.json (the steps pcb ran, off/on), strategy-asks.jsonl (yours), strategy-fallback.json (cycle.py's).
+V86_DONE="$STATE/v86.done"
+STRATEGY_MODEL="${PCB_STRATEGY_MODEL:-claude-fable-5-2}"
+STRATEGY_MIN_CLAUDE="2.1.321"           # the first Claude Code that knows Fable 5.2
+STRATEGY_PENDING="$STATE/strategy-ask.pending"
+strategy_word() { sed -E 's/^claude-([a-z]+)-([0-9]+)-([0-9]+)$/\u\1 \2.\3/' <<< "$STRATEGY_MODEL"; }
+strategy_py() {   # strategy_py due|status|json|mark <why>|ask <why>|off|on
+  python3 - "$ROOT" "$STATE" "$STRATEGY_MODEL" "$STRATEGY_MIN_CLAUDE" "$("$CLAUDE" --version 2> /dev/null | head -n 1)" "$@" << 'PY'
+import datetime as dt
+import glob
+import json
+import os
+import re
+import sys
+import time
+
+root, state, model, minver, cver, cmd = sys.argv[1:7]
+args = sys.argv[7:]
+ST = os.path.join(state, "strategy.json")
+ASKS = os.path.join(state, "strategy-asks.jsonl")
+FALLBACK = os.path.join(state, "strategy-fallback.json")
+PER_DAY = int(os.environ.get("PCB_STRATEGY_PER_DAY") or 3)
+GAP_H = float(os.environ.get("PCB_STRATEGY_GAP_H") or 3)
+now = time.time()
+
+
+def load(p, default):
+    try:
+        with open(p, encoding="utf-8") as fh:
+            v = json.load(fh)
+        return v if isinstance(v, type(default)) else default
+    except (OSError, ValueError):
+        return default
+
+
+def rows(p):
+    out = []
+    try:
+        with open(p, encoding="utf-8", errors="replace") as fh:
+            for line in fh:
+                try:
+                    r = json.loads(line)
+                except ValueError:
+                    continue
+                if isinstance(r, dict):
+                    out.append(r)
+    except OSError:
+        pass
+    return out
+
+
+def epoch(ts):
+    for s in (str(ts or ""), str(ts or "")[:19]):
+        try:
+            return dt.datetime.fromisoformat(s).timestamp()
+        except ValueError:
+            pass
+    return 0.0
+
+
+def word(m):
+    x = re.match(r"claude-([a-z]+)-(\d+)-(\d+)$", m or "")
+    return f"{x.group(1).title()} {x.group(2)}.{x.group(3)}" if x else (m or "")
+
+
+def short(s, n):
+    s = " ".join(str(s or "").split())
+    return s if len(s) <= n else s[:n - 1].rstrip() + "…"
+
+
+def save(st):
+    st["model"], st["per_day"], st["gap_h"] = model, PER_DAY, GAP_H
+    st["steps"] = st.get("steps", [])[-300:]
+    tmp = ST + ".new"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(st, fh, indent=1)
+    os.replace(tmp, ST)
+
+
+def vtuple(s):
+    m = re.search(r"(\d+)\.(\d+)\.(\d+)", s or "")
+    return tuple(int(x) for x in m.groups()) if m else None
+
+
+def hm(t):
+    return dt.datetime.fromtimestamp(t).strftime("%b %-d %H:%M")
+
+
+def lab(kind):
+    out = []
+    for f in sorted(glob.glob(os.path.join(root, "lab", kind, "*.json"))):
+        try:
+            with open(f, encoding="utf-8") as fh:
+                r = json.load(fh)
+            if isinstance(r, dict) and r.get("id"):
+                out.append(r)
+        except (OSError, ValueError):
+            pass
+    return out
+
+
+def decide(st):
+    """(due, why): whether the lead's next step runs on the strategy model, and why (or why not)."""
+    steps = st.get("steps", [])
+    last = epoch(steps[-1]["ts"]) if steps else 0.0
+    if st.get("off") or os.environ.get("PCB_STRATEGY") == "off":
+        return False, "none: they are off (pcb think on turns them on)"
+    try:
+        cyc = open(os.path.join(root, "tools/cycle.py"), encoding="utf-8").read()
+    except OSError:
+        cyc = ""
+    if "pcb 8.6: the strategy model" not in cyc:
+        return False, "none: tools/cycle.py doesn't have 8.6's change (it was changed by hand?), so every step keeps its model"
+    have, need = vtuple(cver), vtuple(minver)
+    if have and need and have < need:
+        return False, (f"none until Claude Code is updated: {'.'.join(map(str, have))} is older than {minver}, which "
+                       f"{word(model)} needs (run claude update on the PC)")
+    owner = [a for a in rows(ASKS) if epoch(a.get("ts")) > last]
+    if owner:
+        w = short(owner[-1].get("why"), 160)
+        return True, ("you asked for one from the dashboard" if w in ("", "asked from the dashboard") else "you asked: " + w)
+    fb = load(FALLBACK, {})
+    if (fb.get("until") or 0) > now and epoch(fb.get("ts")) >= last - 60:
+        return False, (f"not before {hm(fb['until'])}: {word(fb.get('model') or model)} couldn't run the last one "
+                       f"({short(fb.get('reason'), 100)})")
+    today = dt.date.today().isoformat()
+    n_today = sum(1 for s in steps if s.get("day") == today)
+    if n_today >= PER_DAY:
+        return False, f"tomorrow at the earliest (today's {PER_DAY} are used)"
+    if now - last < GAP_H * 3600:
+        return False, f"not before {hm(last + GAP_H * 3600)} ({GAP_H:g} hours apart), and only when a decision is due"
+    if not steps:
+        return True, "a first strategy review on " + word(model) + " (pcb 8.6)"
+    ds = lab("directives")
+    new = [d for d in ds if (d.get("status") or "new") == "new"]
+    if new:
+        d = new[0]
+        return True, f"your new directive {d['id']}: \"{short(d.get('text'), 90)}\""
+    lead = [a for a in rows(os.path.join(root, "lab", "strategy.jsonl")) if epoch(a.get("ts")) > last]
+    if lead:
+        return True, f"the {lead[-1].get('by') or 'lead'} asked: " + short(lead[-1].get("why"), 160)
+    es = lab("experiments")
+    ended = [e for e in es if e.get("lever") != "diagnose" and epoch(e.get("ended")) > last
+             and e.get("status") not in ("planned", "running", "scoring")]
+    if ended:
+        e = ended[-1]
+        more = f" ({len(ended) - 1} more ended too)" if len(ended) > 1 else ""
+        what = short(e.get("lesson") or e.get("result") or e.get("verdict") or e.get("status"), 110)
+        return True, f"{e['id']} ended: {what}{more}; what next"
+    for e in es:
+        steps_e = e.get("steps") or []
+        if e.get("status") in ("planned", "running") and e.get("budget") and len(steps_e) >= int(e["budget"]) \
+                and epoch(steps_e[-1].get("when")) > last:
+            return True, f"{e['id']} used its budget ({len(steps_e)} of {e['budget']} builder steps): extend, change or stop it"
+    counted = [e for e in es if e.get("status") in ("planned", "running", "scoring") and e.get("lever") != "diagnose"
+               and e.get("by") != "owner"]
+    if len(counted) < 3 and now - last > 24 * 3600:
+        return True, f"room for a new experiment ({len(counted)} of 3 open) for a day"
+    if now - last > 48 * 3600:
+        return True, "two days without a strategy step"
+    return False, "when a decision is due (none is now)"
+
+
+st = load(ST, {})
+if cmd == "due":
+    due, why = decide(st)
+    if due:
+        print(why)
+elif cmd == "mark":
+    why = " ".join(args)
+    st.setdefault("steps", []).append({"ts": dt.datetime.now().isoformat(timespec="milliseconds"),
+                                       "day": dt.date.today().isoformat(), "why": why, "model": model})
+    save(st)
+elif cmd in ("off", "on"):
+    st["off"] = cmd == "off"
+    save(st)
+elif cmd == "ask":
+    why = short(" ".join(args), 400) or "from the dashboard"
+    with open(ASKS, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"ts": dt.datetime.now().isoformat(timespec="milliseconds"), "by": "owner", "why": why}) + "\n")
+elif cmd == "json":   # for the dashboard
+    due, why = decide(st)
+    steps = st.get("steps", [])
+    today = dt.date.today().isoformat()
+    owner = [x for x in rows(ASKS) if epoch(x.get("ts")) > (epoch(steps[-1]["ts"]) if steps else 0.0)]
+    print(json.dumps({"model": word(model), "on": not st.get("off"), "today": sum(1 for s in steps if s.get("day") == today),
+                      "per_day": PER_DAY, "gap_h": GAP_H, "due": due, "why": why,
+                      "asked": short(owner[-1].get("why"), 200) if owner else "",
+                      "last": {"ts": epoch(steps[-1]["ts"]), "why": short(steps[-1].get("why"), 300)} if steps else None}))
+elif cmd == "status":
+    due, why = decide(st)
+    steps = st.get("steps", [])
+    today = dt.date.today().isoformat()
+    print(f"Strategy steps: the lead's step on {word(model)} when a decision is due "
+          f"(at most {PER_DAY} a day, {GAP_H:g} hours apart; your requests aside).")
+    print(f"  now: {'off' if st.get('off') else 'on'}; {sum(1 for s in steps if s.get('day') == today)} today")
+    recs = [r for r in rows(os.path.join(root, "registry/tokens.jsonl")) if r.get("model_asked") or r.get("strategy_fallback")]
+    for s in steps[-5:]:
+        t = epoch(s["ts"])
+        ran = ""
+        for r in recs:
+            if epoch(r.get("ts")) >= t - 5:   # a step record's time has whole seconds
+                bm = r.get("by_model") if isinstance(r.get("by_model"), dict) else {}
+                main = max(bm, key=lambda k: sum((bm[k] or {}).get(x) or 0 for x in ("inputTokens", "outputTokens",
+                           "cacheReadInputTokens", "cacheCreationInputTokens")), default="")
+                if r.get("strategy_fallback"):
+                    ran = f"; ran on {word(main) or 'the usual model'} ({short(r['strategy_fallback'], 80)})"
+                    break
+                ran = f"; ran on {word(main)}" if main else ""
+                if not r.get("limited") and not r.get("is_error"):
+                    break
+        print(f"  {hm(t)}: {short(s.get('why'), 140)}{ran}")
+    if not steps:
+        print("  none yet")
+    print("  next: " + (f"at the next cycle ({why})" if due else why))
+PY
+}
+cmd_think() {   # pcb think [".." | off | on | status | json]
+  [[ -d "$ROOT/lab" ]] || die "No sandbox with the lab's records at $ROOT."
+  mkdir -p "$STATE"
+  case "${1:-status}" in
+    status) strategy_py status ;;
+    json) strategy_py json ;;
+    off) strategy_py off; event strategy off; say "Strategy steps are off: the lead plans on its usual model (pcb think on turns them on)." ;;
+    on) strategy_py on; event strategy on; say "Strategy steps are on."; strategy_py status | tail -n 1 ;;
+    *)
+      strategy_py ask "$*"; touch "$STRATEGY_PENDING"; event strategy asked by owner why "$*"
+      if strategy_py status | tail -n 1 | grep -q '^  next: at the next cycle'; then
+        say "Asked: the lead's next step runs on $(strategy_word) and starts from your words: $*"
+        loop_alive || say "The cycles aren't running: pcb start runs it."
+      else
+        say "Saved. The next strategy step: $(strategy_py status | tail -n 1 | sed 's/^  next: //')"
+      fi ;;
+  esac
+}
+V86_PATCH_OUT="$STATE/v86-patch.txt"
+v86_apply() {   # the caller holds the pcb lock, or no cycle runs
+  [[ -f "$V86_DONE" ]] && return 0
+  [[ -f "$V85_DONE" ]] && lab_on || return 0
+  busy && return 0
+  approach_apply
+  plan_done 2026-11-09-v86 || return 0
+  local f
+  cd "$ROOT" || return 0
+  embedded v86_patch.py > "$STATE/v86_patch.py" && [[ -s "$STATE/v86_patch.py" ]] || { warn "  couldn't write 8.6's patch; pcb tries again before the next cycle"; return 0; }
+  python3 "$STATE/v86_patch.py" "$ROOT" > "$V86_PATCH_OUT" 2>&1 \
+    || warn "  pcb 8.6: some files weren't as expected, so part of 8.6 stays off: $(grep 'not changed' "$V86_PATCH_OUT" | tr '\n' ' ')"
+  for f in tools/cycle.py tools/lab.py .claude/agents/lead.md; do
+    [[ -e "$f" ]] && g add -- "$f"
+  done
+  g diff --cached --quiet || g commit -q -m "human: pcb 8.6: the strategy model: the lead's step runs on Fable 5.2 when a decision is due (tools/cycle.py: lead:PLAN@<model>, falling back to the lead's own model; lab.py think; the lead's STRATEGY steps)"
+  touch "$V86_DONE"
+  event v86 applied plan "the strategy model" files "$(tr '\n' ' ' < "$V86_PATCH_OUT")"
+  say "  pcb 8.6 is in: the lead's step runs on $(strategy_word) when a decision is due (docs/PCB_MODELS.md; pcb think)"
+  strategy_py status | tail -n 1
+}
 # ------------------------------------------------------------------ the day's spend (8.0)
 BUDGET_FILE="$STATE/budget"   # your daily limit in dollars at list price, or "off"; 140 until you change it
 budget_get() { local b; b="$(tr -d ' \n' < "$BUDGET_FILE" 2> /dev/null)"; printf '%s' "${b:-${PCB_DAY_BUDGET:-140}}"; }
@@ -4419,7 +4695,8 @@ waiting_owner() {
     | sed -E 's/^[[:space:]>*_-]*WAITING FOR OWNER:[*_[:space:]]*//I' | cut -c1-300
 }
 human_input_pending() {
-  compgen -G "$MESSAGES/*.env" > /dev/null || compgen -G "$REPLIES/*.env" > /dev/null || compgen -G "$STATE/decisions/*.env" > /dev/null
+  compgen -G "$MESSAGES/*.env" > /dev/null || compgen -G "$REPLIES/*.env" > /dev/null || compgen -G "$STATE/decisions/*.env" > /dev/null \
+    || [[ -f "$STRATEGY_PENDING" ]]   # 8.6: you asked for a strategy step
 }
 idle_cycle() {   # idle_cycle <cycle id>: neither the builder nor the Referee changed more than a handoff note in it
   jq -rs --arg c "$1" '[.[] | select((.cycle // "") == $c and ((.role // "") == "builder" or (.role // "") == "referee"))
@@ -4488,6 +4765,7 @@ main() {
     advice) cmd_advice "$@" ;;
     budget) cmd_budget "$@" ;;
     login) cmd_login "$@" ;;
+    think) cmd_think "$@" ;;
     autopsy) cmd_autopsy "$@" ;;
     approach) cmd_approach "$@" ;;
     log) less +G "$LOG" ;;
@@ -10329,7 +10607,27 @@ SLUG = re.sub(r"[^A-Za-z0-9]", "-", str(ROOT))
 TRANSCRIPTS = Path(os.environ.get("PCB_TRANSCRIPTS") or Path.home() / ".claude/projects" / SLUG)
 HOLDOUT_PRIV = Path.home() / ".local/state/pcb/holdout"
 TMUX_SOCKET = os.environ.get("PCB_TMUX_SOCKET") or "pcb"
-REV = "8.5"
+REV = "8.6"
+
+
+def model_word(m):
+    """claude-fable-5-2 -> Fable 5.2 (8.6)."""
+    x = re.match(r"claude-([a-z]+)-(\d+)-(\d+)$", str(m or ""))
+    return f"{x.group(1).title()} {x.group(2)}.{x.group(3)}" if x else str(m or "")
+
+
+def main_model(r):
+    """The model that did a step's work: the one with the most tokens in its record."""
+    bm = r.get("by_model") if isinstance(r.get("by_model"), dict) else {}
+    return max(bm, key=lambda k: sum(as_num((bm[k] or {}).get(x)) or 0 for x in ("inputTokens", "outputTokens", "cacheReadInputTokens",
+                                                                               "cacheCreationInputTokens")), default="")
+
+
+def strategy_on(r):
+    """The model a strategy step ran on (8.6), or "" for an ordinary step."""
+    if not (r.get("model_asked") or r.get("strategy_fallback")):
+        return ""
+    return model_word(main_model(r)) or model_word(r.get("model_asked")) or "its usual model"
 GIT_ENV = dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_TERMINAL_PROMPT="0")
 
 # ------------------------------------------------------------------ small helpers
@@ -10667,7 +10965,9 @@ def claude_steps():
                 cap = None
         steps.append({"pid": row["pid"], "role": role, "kind": kind, "step": step_name(role, prompt) if kind == "step" else "apply",
                       "cycle": env.get("PCB_CYCLE", ""), "start": row["start"], "elapsed_s": max(0, int(time.time() - row["start"])),
-                      "turn_cap": cap, "prompt": short(prompt, 400)})
+                      "turn_cap": cap, "prompt": short(prompt, 400),
+                      "model": argv[argv.index("--model") + 1] if "--model" in argv and argv.index("--model") + 1 < len(argv) else "",
+                      "strategy": prompt.startswith("STRATEGY")})
     return sorted(steps, key=lambda s: s["start"])
 
 
@@ -11618,7 +11918,8 @@ def live():
             "narration": {"text": lt["text"], "t": lt["t"]} if lt else None,
             "waiting_on": {"name": wt["name"], "text": wt["text"], "t": wt["t"]} if wt else None,
             "tools": ent["tools"] if ent else {}, "files": len(ent["files"]) if ent else 0,
-            "procs": sorted(groups.values(), key=lambda g: -g["cpu"]), "prompt": s["prompt"]})
+            "procs": sorted(groups.values(), key=lambda g: -g["cpu"]), "prompt": s["prompt"],
+            "on": model_word(s.get("model")) if s.get("model") else "", "strategy": bool(s.get("strategy"))})
     for j in jobs_:
         if j["running"] or (j["end"] and now - j["end"] < 1800) or (j["lost"] and now - j["log_mtime"] < 1800):
             acts.append({"id": f"job:{j['id']}", "kind": "job", "role": j["owner"], "title": j["title"], "job": j,
@@ -11659,11 +11960,11 @@ def live():
                                  "end": ts_of(r.get("ts")) or 0, "wall_s": as_num(r.get("wall_s")),
                                  "turns": as_num(r.get("turns")), "subtype": sval(r.get("subtype"), 60),
                                  "summary": short(r.get("summary"), 400), "sid": sval(r.get("session_id"), 100) or "",
-                                 "retries": len(rs) - 1})
+                                 "retries": len(rs) - 1, "on": strategy_on(r), "why": short(r.get("strategy_why"), 300)})
             elif nm == running_step:
                 a = next(a for a in acts if a["kind"] == "agent" and a["step"] == nm)
                 pipeline.append({"step": nm, "role": a["role"], "status": "running", "start": a["start"],
-                                 "turns": a["turns"], "sid": a["sid"]})
+                                 "turns": a["turns"], "sid": a["sid"], "on": a.get("on") or "", "strategy": a.get("strategy")})
             elif nm in order:
                 pipeline.append({"step": nm, "role": nm.split(":")[0], "status": "pending"})
     plan_summary = next((short(r.get("summary"), 1200) for r in reversed(crecs) if r.get("step") == "lead:PLAN"), "")
@@ -11676,7 +11977,9 @@ def live():
     if agent:
         mode = "running"
         role = agent["role"]
-        if agent["step"] == "lead:PLAN":
+        if agent["step"] == "lead:PLAN" and agent.get("strategy"):
+            headline = "The lead is rethinking the strategy" + (f" on {agent['on']}" if agent.get("on") else "")
+        elif agent["step"] == "lead:PLAN":
             headline = "The lead is planning this cycle's work"
         elif agent["step"] == "lead:REVIEW":
             headline = "The lead is reviewing what this cycle produced"
@@ -12367,7 +12670,8 @@ def history():
             "incidents": as_num(r.get("incidents")) or 0, "cost": as_num(r.get("cost_usd_list_price")) or 0,
             "sid": sval(r.get("session_id"), 100) or "",
             "tokens": sum(as_num(tok.get(k)) or 0 for k in ("input", "output", "cache_write")),
-            "cache_read": as_num(tok.get("cache_read")) or 0, "summary": short(r.get("summary"), 400)})
+            "cache_read": as_num(tok.get("cache_read")) or 0, "summary": short(r.get("summary"), 400),
+            "on": strategy_on(r), "why": short(r.get("strategy_why"), 300)})
     usage, days = {}, {}
     for r in recs:
         day = str(r.get("ts") or "")[:10]
@@ -18309,6 +18613,9 @@ def control(body):
         if not (ROOT / "STOP").exists():
             raise ValueError("No pause is pending.")
         args, what = ["stop", "cancel"], "keep going (pcb stop cancel)"
+    elif act == "think":
+        text = " ".join(str(body.get("text") or "").split())[:300] or "asked from the dashboard"
+        args, what = ["think", text], "a strategy step at the next cycle (pcb think)"
     elif act == "resume":
         if loop_on or busy:
             raise ValueError("It's already running.")
@@ -18321,13 +18628,16 @@ def control(body):
                              "ssh -t remotepc pcb login (it logs you in and starts the cycles).")
         args, what = ["start"], "start the cycles (pcb start)"
     else:
-        raise ValueError("action must be pause, keep_going or resume")
+        raise ValueError("action must be pause, keep_going, resume or think")
     with open(HERE / "actions.log", "a") as log:
         log.write(f"\n[{datetime.now():%m-%d %H:%M:%S}] {what}\n")
     out = open(HERE / "control.log", "w")
     p = subprocess.Popen([PCB, *args], cwd=ROOT, stdout=out, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
                          start_new_session=True, env=dict(os.environ, PCB_NONINTERACTIVE="1"))
     CONTROL.update(action=act, ts=time.time(), proc=p)
+    if act == "think":
+        with _cache_lock:
+            _cache.pop(("strategy",), None)
     refresh_after(p, (("requests",), ("live",), ("loop_alive",)))
     return {"ok": True}
 
@@ -18602,7 +18912,9 @@ def log_view():
         how = "usage limit" if r.get("limited") else ("stopped: " + sval(r.get("subtype"), 40) if r.get("is_error") else "done")
         cost = as_num(r.get("cost_usd_list_price")) or 0
         items.append({"ts": ts_of(r.get("ts")), "who": sval(r.get("role"), 20), "kind": "step", "cycle": sval(r.get("cycle"), 60),
-                      "text": short(f"{STEP_NAME_PLAIN.get(r.get('step'), r.get('step'))} {how} ({r.get('turns') or 0} turns, "
+                      "text": short(f"{STEP_NAME_PLAIN.get(r.get('step'), r.get('step'))}"
+                                    f"{(' on ' + strategy_on(r) + ' (strategy: ' + short(r.get('strategy_why'), 160) + ')') if strategy_on(r) else ''}"
+                                    f" {how} ({r.get('turns') or 0} turns, "
                                     f"{as_num(r.get('files_changed')) or 0} files, ${cost:.2f}): {r.get('summary') or ''}", 500)})
     for kind in ("directives", "experiments"):
         for rec in lab_records(kind):
@@ -18638,7 +18950,8 @@ def v8_now():
     stop = lv["loop"]["stop_requested"]
     acts = []
     for a in lv.get("activities") or []:
-        x = {k: a.get(k) for k in ("id", "kind", "role", "step", "cycle", "start", "elapsed_s", "turns", "turn_cap", "title")}
+        x = {k: a.get(k) for k in ("id", "kind", "role", "step", "cycle", "start", "elapsed_s", "turns", "turn_cap", "title", "on",
+                                   "strategy")}
         t = a.get("task") if isinstance(a.get("task"), dict) else None
         x["task"] = {"id": t.get("id"), "title": short(t.get("title"), 200)} if t else None
         n = a.get("narration") if isinstance(a.get("narration"), dict) else None
@@ -18654,7 +18967,17 @@ def v8_now():
             "kicker": lv["kicker"], "today": lv["today"], "cycle": lv["cycle"], "pipeline": lv["pipeline"],
             "loop": lv["loop"], "control": control_state(lv, stop), "activities": acts,
             "requests_open": lv["requests_open"], "decisions_pending": lv["decisions_pending"],
-            "evaluator": lv["evaluator"], "budget": budget_state(), "lab": (ROOT / "tools/lab.py").exists()}
+            "evaluator": lv["evaluator"], "budget": budget_state(), "lab": (ROOT / "tools/lab.py").exists(),
+            "strategy": cached(("strategy",), 20.0, strategy_state)}
+
+
+def strategy_state():
+    """8.6: the strategy steps (pcb think json): on or off, today's count, the last one, whether the next cycle has one."""
+    try:
+        v = json.loads(sh([PCB, "think", "json"], 30) or "null")
+        return v if isinstance(v, dict) else None
+    except ValueError:
+        return None
 
 
 def advice_post(body):
@@ -24029,6 +24352,10 @@ details[open] > summary::before { content: "▾ "; }
 .lead { display: grid; grid-template-columns: 74px 1fr; gap: 3px 10px; font-size: 13.5px; }
 .lead .k { color: var(--ink-3); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; padding-top: 2px; }
 .steps5 { display: flex; align-items: center; gap: 0; margin: 2px 0; }
+.stratline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; font-size: 12.5px; color: var(--ink-3); }
+.stratline:empty { display: none; }
+.stratline b { color: var(--ink-2); font-weight: 600; }
+.stratline .chipbtn { padding: 3px 10px; font-size: 12px; }
 .steps5 .s { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--ink-4); white-space: nowrap; }
 .steps5 .s i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--ink-4); }
 .steps5 .s.on { color: var(--ink-2); } .steps5 .s.on i { background: var(--good); border-color: var(--good); }
@@ -24246,6 +24573,7 @@ details[open] > summary::before { content: "▾ "; }
       <div class="sub" id="herosub"></div>
       <div class="pipe" id="pipe"></div>
       <div class="col" id="acts"></div>
+      <div class="stratline" id="stratline"></div>
     </section>
     <div class="grid2">
       <div class="col">
@@ -24546,15 +24874,16 @@ function renderHero() {
   const ps = N.pipeline || [];
   ps.forEach((p, i) => {
     if (i) pipe.append(el("span", "sep", "→"));
-    const s = el("span", "pstep " + (p.status || "pending")); s.append(el("i"), el("span", null, STEPW[p.step] || p.step));
-    s.title = p.summary || ""; pipe.append(s);
+    const s = el("span", "pstep " + (p.status || "pending")); s.append(el("i"), el("span", null, (STEPW[p.step] || p.step) + (p.on ? " · " + p.on : "")));
+    s.title = (p.why ? "Strategy step: " + p.why + "\n" : "") + (p.summary || ""); pipe.append(s);
   });
   if (ps.length) pipe.append(el("span", "note", N.cycle ? " cycle " + N.cycle : ""));
+  renderStrategy();
   const acts = $("acts"); acts.textContent = "";
   for (const a of N.activities || []) {
     const box = el("div", "act"); box.style.borderLeftColor = ROLEC[a.role] || "var(--ink-4)";
     if (a.kind === "agent" || a.kind === "apply") {
-      const h = el("div", "row"); h.append(el("span", "who", (ROLE[a.role] || a.role || "") + " · " + (STEPW[a.step] || a.step || "")));
+      const h = el("div", "row"); h.append(el("span", "who", (ROLE[a.role] || a.role || "") + " · " + (STEPW[a.step] || a.step || "") + (a.on ? " · " + a.on : (a.strategy ? " · strategy" : ""))));
       if (a.start) { const t = el("span", "note"); t.dataset.since = a.start; t.dataset.suffix = " in"; t.textContent = dur(nowS() - a.start) + " in"; h.append(t); }
       if (a.turns) h.append(el("span", "note", `${a.turns}${a.turn_cap ? " of " + a.turn_cap : ""} turns`));
       box.append(h);
@@ -24570,6 +24899,27 @@ function renderHero() {
       } else if (j.last) box.append(el("div", "narr", j.last));
     } else continue;
     acts.append(box);
+  }
+}
+function renderStrategy() {   // 8.6: the lead's step on Fable 5.2 when a decision is due
+  const box = $("stratline"); box.textContent = "";
+  const g = N.strategy; if (!g || !N.lab) return;
+  const b = (t) => el("b", null, t);
+  if (!g.on) { box.append(el("span", null, `Strategy steps on ${g.model} are off (pcb think on).`)); return; }
+  const sp = el("span");
+  if (g.asked) sp.append(document.createTextNode("Your request waits for the next cycle: "), b(`the lead's step on ${g.model}`), document.createTextNode(` (${g.asked}).`));
+  else if (g.due) sp.append(document.createTextNode("The next cycle's plan runs on "), b(g.model), document.createTextNode(`: ${g.why}.`));
+  else {
+    sp.append(document.createTextNode("Strategy steps on "), b(g.model), document.createTextNode(`: ${g.today} of ${g.per_day} today`));
+    if (g.last) sp.append(document.createTextNode(`; the last ${when(g.last.ts)} (${g.last.why})`));
+    sp.append(document.createTextNode(`. Next: ${g.why}.`));
+  }
+  box.append(sp);
+  if (!g.asked) {
+    const k = el("button", "chipbtn", "Ask for one"); k.type = "button";
+    k.title = `The lead's next step runs on ${g.model} and rethinks the strategy (pcb think)`;
+    k.onclick = async () => { k.disabled = true; try { await post("/api/control", {action: "think"}); } catch (e) { showErr(e.message); } setTimeout(refreshNow, 1500); };
+    box.append(k);
   }
 }
 function renderBudget() {
@@ -30440,4 +30790,423 @@ The 8.4 experiment "Bundle and layer plan before routing" is folded into the cor
  "tasks": []
 }
 #==> END v85_seeds.json
+#==> BEGIN v86_patch.py
+"""pcb 8.6, the strategy model: patches tools/cycle.py, tools/lab.py and .claude/agents/lead.md in place, so the changes
+you approved since (RFCs) stay. python3 v86_patch.py <repo> [cycle|lab|lead ...]; prints one line per file; exit 1 if a
+file isn't as pcb expects (that file is left as it was, and its part of 8.6 stays off)."""
+import re
+import sys
+from pathlib import Path
+
+MARK = "pcb 8.6: the strategy model"
+
+
+class Miss(Exception):
+    pass
+
+
+def rep(t, a, b, count=1):
+    n = t.count(a)
+    if n != count:
+        raise Miss(f"expected {count} of {a[:70]!r}, found {n}")
+    return t.replace(a, b)
+
+
+# ------------------------------------------------------------------ tools/cycle.py
+CYCLE_CONSTS = r'''
+# pcb 8.6: the strategy model. A plan step "lead:PLAN@<model>" runs the lead on that model (pcb picks Fable 5.2 when a
+# decision is due: program.md, How we work (8.6)). Its list-price cap is the role's times STRATEGY_BUDGET_X; when that
+# model can't run the step (its usage limit, a refusal, an error before any work), the step runs again at once on the
+# role's own model, and pcb waits before it asks for the strategy model again (STATE/strategy-fallback.json).
+STRATEGY_BUDGET_X = 2.5
+STRATEGY_FALLBACK = os.environ.get("PCB_STRATEGY_FALLBACK") or "opus"
+STRATEGY_PROMPT = ("STRATEGY ({why}). This step runs on {model_word}, the strongest model, because a decision is due: "
+                   "follow the STRATEGY steps in your brief, then the PLAN steps. Cycle {cycle}.")
+STRATEGY_FALLBACK_PROMPT = ("STRATEGY ({why}). The strategy model couldn't run this step ({reason}), so it runs on your "
+                            "usual model; any partial changes are in the last commit (git show --stat HEAD). Follow the "
+                            "STRATEGY steps in your brief, then the PLAN steps. Cycle {cycle}.")
+
+
+def model_word(model):
+    m = re.match(r"claude-([a-z]+)-(\d+)-(\d+)$", model or "")
+    return f"{m.group(1).title()} {m.group(2)}.{m.group(3)}" if m else (model or "")
+
+
+def strategy_failed(res, text, limited):
+    """True when the model, not the work, stopped the step: a usage limit, a refusal, or an error before any real work
+    (an unknown model, a Claude Code too old for it, an overloaded model)."""
+    if limited:
+        return True
+    if re.search(r"refus", f"{res.get('subtype') or ''} {res.get('stop_reason') or ''}", re.I):
+        return True
+    return bool(res.get("is_error")) and (res.get("num_turns") or 0) <= 3
+
+
+def strategy_reason(res, text, limited):
+    if limited:
+        return "its usage limit is reached"
+    t = " ".join(str(text or "").split())
+    m = re.search(r"not_found_error[^.]{0,80}|model[^.]{0,80}(?:not found|not available|does not exist|invalid|unknown)"
+                  r"|refus\w*[^.]{0,60}|overloaded[^.]{0,40}|API Error[^.]{0,120}", t, re.I)
+    return m.group(0)[:160].strip(' "') if m else f"{res.get('subtype') or 'an error'} after {res.get('num_turns') or 0} turns"
+
+
+def strategy_backoff(model, reason, wait_s):
+    try:
+        STATE.mkdir(parents=True, exist_ok=True)
+        (STATE / "strategy-fallback.json").write_text(json.dumps(
+            {"ts": now(), "model": model, "reason": reason, "until": time.time() + max(3600, int(wait_s))}) + "\n")
+    except OSError:
+        pass
+'''
+
+
+def patch_cycle(t):
+    if MARK in t:
+        return t, False
+    m = re.search(r"^BUDGET_USD = \{.*\n", t, re.M)
+    if not m:
+        raise Miss("no BUDGET_USD line")
+    t = t[:m.end()] + CYCLE_CONSTS + t[m.end():]
+    t = rep(t, '''def run_step(step, cycle_id, args, retry=False, note="", **fields):
+    role = step.partition(":")[0]
+''', '''def run_step(step, cycle_id, args, retry=False, note="", **fields):
+    step, _, model = step.partition("@")   # pcb 8.6: "lead:PLAN@<model>" runs this step on the strategy model
+    role = step.partition(":")[0]
+''')
+    t = rep(t, '''    if retry:
+        prompt = RETRY_NOTE + prompt
+''', '''    if role == "lead" and not args.task and (model or fields.get("strategy_fallback")):
+        why = os.environ.get("PCB_STRATEGY_WHY") or "a decision is due"
+        prompt = (STRATEGY_PROMPT.format(why=why, model_word=model_word(model), cycle=cycle_id) if model else
+                  STRATEGY_FALLBACK_PROMPT.format(why=why, reason=fields["strategy_fallback"], cycle=cycle_id))
+    if retry:
+        prompt = RETRY_NOTE + prompt
+''')
+    t = rep(t, '''           "--max-turns", str(MAX_TURNS.get(role, 40)), "--max-budget-usd", str(BUDGET_USD.get(role, 5))]
+''', '''           "--max-turns", str(MAX_TURNS.get(role, 40)), "--max-budget-usd", str(BUDGET_USD.get(role, 5))]
+    if model:
+        cmd[-1] = str(round(BUDGET_USD.get(role, 5) * STRATEGY_BUDGET_X, 2))
+        cmd += ["--model", model, "--fallback-model", STRATEGY_FALLBACK]
+''')
+    t = rep(t, '''              "summary": str(res.get("result") or "")[:400]}
+''', '''              "summary": str(res.get("result") or "")[:400], "model_asked": model or None,
+              "strategy_why": (os.environ.get("PCB_STRATEGY_WHY") or None) if model or fields.get("strategy_fallback") else None,
+              "strategy_fallback": fields.get("strategy_fallback")}
+''')
+    t = rep(t, '''    return ("limited" if limited else "error" if res.get("is_error") else "ok"), text, record
+''', '''    status = "limited" if limited else "error" if res.get("is_error") else "ok"
+    if model and status != "ok" and not args.dry_run and strategy_failed(res, text, limited):
+        reason = strategy_reason(res, text, limited)
+        strategy_backoff(model, reason, limit_wait_seconds(text, 720) if limited else 6 * 3600)
+        event("strategy_fallback", cycle=cycle_id, step=step, model=model, reason=reason)
+        print(f"  {model_word(model)} couldn't run {step} ({reason}); running it on the role's own model", flush=True)
+        fields = {k: v for k, v in fields.items() if k != "strategy_fallback"}
+        return run_step(step, cycle_id, args, retry=retry, note=note, strategy_fallback=reason, **fields)
+    return status, text, record
+''')
+    t = rep(t, '''if verdict["action"] == "retry" and step in plan and step != "supervisor":''',
+            '''if verdict["action"] == "retry" and step in [s.partition("@")[0] for s in plan] and step != "supervisor":''')
+    for need in ("import json", "import re", "import time", "\nSTATE = ", "\ndef now(", "\ndef event(", "\ndef limit_wait_seconds("):
+        if need not in t:
+            raise Miss(f"cycle.py has no {need.strip()!r}")
+    return t, True
+
+
+# ------------------------------------------------------------------ tools/lab.py
+LAB_THINK = r'''
+
+# ------------------------------------------------------------------ pcb 8.6: the strategy model
+STRATEGY_ASKS = LAB / "strategy.jsonl"   # the lead's requests for a strategy step (lab.py think); pcb reads them
+
+
+def strategy_steps():
+    """The lead's steps that pcb ran on the strategy model: (ts, why, the model that did the work) from the step records."""
+    out = []
+    try:
+        lines = (ROOT / "registry/tokens.jsonl").read_text(encoding="utf-8", errors="replace").splitlines()[-3000:]
+    except OSError:
+        return out
+    for line in lines:
+        try:
+            r = json.loads(line)
+        except ValueError:
+            continue
+        if not isinstance(r, dict) or not r.get("model_asked") or r.get("dry_run"):
+            continue
+        bm = r.get("by_model") if isinstance(r.get("by_model"), dict) else {}
+        ran = max(bm, key=lambda k: sum((bm[k] or {}).get(x) or 0 for x in ("inputTokens", "outputTokens", "cacheReadInputTokens",
+                                                                              "cacheCreationInputTokens")), default="")
+        out.append((str(r.get("ts") or ""), str(r.get("strategy_why") or ""), ran, str(r.get("model_asked"))))
+    return out
+
+
+def strategy_lines():
+    steps = strategy_steps()
+    out = ["STRATEGY STEPS (8.6: pcb runs your step on Fable 5.2 when a decision is due; ask for one with lab.py think)"]
+    if steps:
+        ts, why, ran, asked = steps[-1]
+        m = re.match(r"claude-([a-z]+)-(\d+)-(\d+)$", ran or asked or "")
+        on = f"{m.group(1).title()} {m.group(2)}.{m.group(3)}" if m else (ran or asked)
+        today = sum(1 for s in steps if s[0][:10] == now()[:10])
+        out.append(f"  the last: {ts[:16].replace('T', ' ')} on {on}" + (f" ({one_line(why, 120)})" if why else "")
+                   + f"; {today} today")
+    else:
+        out.append("  none yet")
+    last = steps[-1][0] if steps else ""
+    asks = [a for a in jsonl_rows(STRATEGY_ASKS) if str(a.get("ts") or "") > last]
+    for a in asks[-3:]:
+        out.append(f"  asked by the {a.get('by') or '?'} {str(a.get('ts') or '')[:16].replace('T', ' ')}, waiting: "
+                   f"{one_line(a.get('why'), 140)}")
+    return out
+
+
+def jsonl_rows(p):
+    rows = []
+    try:
+        for line in p.read_text(encoding="utf-8", errors="replace").splitlines():
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(r, dict):
+                rows.append(r)
+    except OSError:
+        pass
+    return rows
+
+
+def cmd_think(a):
+    """Ask for a strategy step: pcb runs the lead's next step on the strategy model (at most 3 a day, 3 hours apart)."""
+    why = one_line(" ".join(a.why or []), 400)
+    if not why:
+        die('lab.py think "<the decision that needs it, and why now>"')
+    LAB.mkdir(parents=True, exist_ok=True)
+    with STRATEGY_ASKS.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"ts": now(), "by": ROLE or "owner", "cycle": CYCLE, "why": why}) + "\n")
+    print("asked: pcb runs the lead's next step on the strategy model (Fable 5.2) if today's 3 aren't used; "
+          "lab.py brief shows it waiting until then")
+'''
+
+
+def patch_lab(t):
+    if MARK in t:
+        return t, False
+    t = rep(t, '''    python3 tools/lab.py check                        validate every record
+''', '''    python3 tools/lab.py check                        validate every record
+    python3 tools/lab.py think "<why>"                lead: ask for a strategy step (pcb 8.6: the lead's next step
+                                                      runs on Fable 5.2, at most 3 a day)
+''')
+    t = rep(t, '''# ------------------------------------------------------------------ command line
+def main(argv=None):''', LAB_THINK.lstrip("\n") + '''
+
+# ------------------------------------------------------------------ command line
+def main(argv=None):''')
+    t = rep(t, '''    sub.add_parser("import-history")
+''', '''    sub.add_parser("import-history")
+    th = sub.add_parser("think", help="ask for a strategy step (pcb 8.6)")
+    th.add_argument("why", nargs="*")
+''')
+    t = rep(t, '''     "exp": cmd_exp, "version": cmd_version}[a.cmd](a)''',
+            '''     "exp": cmd_exp, "version": cmd_version, "think": cmd_think}[a.cmd](a)''')
+    # the brief: the strategy steps after the owner's directives
+    m = re.search(r'\n    print\(\)\n    run = \[e for e in es if e\.get\("status"\) in E_OPEN\]\n', t)
+    if not m:
+        raise Miss("the brief's open-experiments part")
+    t = t[:m.start()] + '\n    print()\n    for line in strategy_lines():\n        print(line)' + t[m.start():]
+    for need in ("\ndef one_line(", "\ndef now(", "\ndef die("):
+        if need not in t:
+            raise Miss(f"lab.py has no {need.strip()!r}")
+    t = t.replace('"""The lab\'s records (pcb 8.0)', f'"""The lab\'s records (pcb 8.0; {MARK}: lab.py think)', 1)
+    if MARK not in t:
+        raise Miss("lab.py's first line")
+    return t, True
+
+
+# ------------------------------------------------------------------ .claude/agents/lead.md
+LEAD_STRATEGY = '''STRATEGY (a prompt that starts with STRATEGY; pcb 8.6): pcb runs this step on its strongest model, Fable 5.2, because a
+decision is due; the prompt says which (a new directive, an experiment that ended or used its budget, room for a new
+experiment, a request for one, two days without one). You lead the other models: the builder and the Referee carry out
+what you decide, so spend this step on thinking first, then do the PLAN steps.
+1. Read what PLAN step 1 names, the lessons of the experiments that ended since the last strategy step (`python3
+   tools/lab.py exp list --all`), the newest comms/plans/strategy-*.md, and program.md's Direction.
+2. Write comms/plans/strategy-<date>-<hhmm>.md, at most 60 lines, for the owner first: what the evidence says, with the
+   numbers; three to five options, at least one that changes the approach rather than a setting, each with the failure
+   it attacks, why it could work, its cheapest test and what it costs; the one you pick and why; what result would
+   change your mind; which experiments should stop.
+3. Then PLAN steps 2 to 5 carry it out: directives; experiments started, redirected, extended or stopped (each with its
+   lesson); builder tasks written for a fresh agent on a smaller model: the goal, the exact inputs, the steps, what
+   done means, and what not to do.
+In a normal PLAN, when a decision needs more thought than the step has (a main bet that keeps missing its milestones,
+two results that contradict each other, a directive you can't see how to carry out), ask for one: `python3
+tools/lab.py think "<the decision, and why now>"`. pcb runs the next lead step on Fable 5.2 (at most 3 a day).
+
+'''
+
+
+def patch_lead(t):
+    if "STRATEGY (a prompt that starts with STRATEGY" in t:
+        return t, False
+    i = t.find("\nEscalate goal-contract")
+    if i < 0:
+        raise Miss("lead.md's 'Escalate goal-contract' paragraph")
+    t = t[:i + 1] + LEAD_STRATEGY + t[i + 1:]
+    t = re.sub(r"(description: Research director of the PCB routing sandbox) \(pcb 8\.\d+\)", r"\1 (pcb 8.6)", t, count=1)
+    return t, True
+
+
+FILES = {"cycle": ("tools/cycle.py", patch_cycle), "lab": ("tools/lab.py", patch_lab), "lead": (".claude/agents/lead.md", patch_lead)}
+
+
+def main():
+    root = Path(sys.argv[1])
+    which = sys.argv[2:] or list(FILES)
+    bad = 0
+    for k in which:
+        rel, fn = FILES[k]
+        p = root / rel
+        try:
+            t = p.read_text(encoding="utf-8")
+            new, changed = fn(t)
+        except (OSError, Miss) as e:
+            print(f"{rel}: not changed ({e})")
+            bad = 1
+            continue
+        if changed:
+            tmp = p.with_name(p.name + ".pcb-new")
+            tmp.write_text(new, encoding="utf-8")
+            tmp.chmod(p.stat().st_mode)
+            tmp.replace(p)
+            print(f"{rel}: patched")
+        else:
+            print(f"{rel}: already in")
+    sys.exit(bad)
+
+
+if __name__ == "__main__":
+    main()
+#==> END v86_patch.py
+#==> BEGIN v86_plan.md
+@@@ program: How we work
+## How we work (8.6)
+Changed with pcb 8.1 (the diagnosis plan, 2026-10-24; docs/PCB_V81.md), pcb 8.2 (the time plan, 2026-10-25;
+docs/PCB_TIME.md), pcb 8.4 (the via plan, 2026-10-26; docs/PCB_VIAS.md), pcb 8.5 (the plan-first core, 2026-10-29;
+docs/PCB_BUNDLES.md) and pcb 8.6 (the strategy model, 2026-11-09; docs/PCB_MODELS.md). The 8.0 rules stand; the new
+ones are the first eight.
+- Diagnosis first: every scored run gets an autopsy (tools/autopsy.py: plain code, a few seconds a board). Each open
+  connection gets one cause: free (a path existed on one layer: the router stopped before it), via (only through a
+  layer change, and a via fits), wires (other nets' wires and vias block every way), walled (pads, keep-outs or the
+  edge wall it in at its width). With them: our vias against the designer's, how many connections cross and how many
+  crossings a split onto two layers leaves, the runtime against the cap. The lead's brief shows it (WHERE IT FAILS);
+  the owner's dashboard draws it (Diagnosis).
+- Every experiment names its target: the cause and the boards it attacks, with the numbers now. Its verdict reports
+  that cause before and after (lab.py exp verdict --diagnosis), and its lesson names the part that failed, with the
+  numbers. When nobody can say which part fails, the first experiment is a diagnose experiment: it measures, it
+  doesn't fix (budget 1 or 2; it doesn't count against the 3 open).
+- Time: a board gets time in proportion to its size (Goal contract), and a router uses it: every time limit inside it is
+  a share of the board's budget, never a fixed number of seconds, and a loop stops when it stops making progress (no
+  fewer open connections over its last two rounds), not on the clock. An open connection with a free path on a board
+  that stopped before its budget is the router quitting early; one on a board that used all of it is time: both are
+  targets (--lever time). Not enough time is not the limit we work on now.
+- Bundles, layers and vias: a designer decides before routing which wires run together and where they change layer,
+  and so does our core (8.5). A bundle is the wires whose pins sit next to each other at both ends, in the same or
+  mirrored order: wires that start together and stay together, never wires from different places gathered on the way.
+  It is planned and laid as one ribbon from its pins; when it must pass another route it changes layer as a group,
+  through a row of vias, as many times as it needs. The order test (8.4) says which connections between two parts keep
+  their order (side by side on one layer) and which cross. The autopsy reports per board the bundle score (the share
+  of the designer's side-by-side length we keep, bundle by bundle), the bundles' vias in rows, how many connections we
+  and the designer kept on one layer, our vias on nets one layer could carry, and signal wire on the designer's plane
+  layers. These are targets like the four causes (--lever core or layers), and a diagnosis, never a gain by
+  themselves. Freerouting's via cost, preferred directions and which layers carry signals are not frozen.
+- Speed (8.5): each board's time stays as the time plan set it; what gets faster is each answer. The builder's fast
+  loop runs its small set (the target boards and 5 clean ones) all at once, reuses a stage whose input and settings
+  haven't changed, and our own code that a profile shows is slow may move to C++ (a small library built with g++ and
+  loaded with ctypes: no new package). The Referee's scoring is unchanged.
+- Models (8.6): the builder and the Referee work on Sonnet 5.5, and the lead plans on Opus 5.5. When a decision is due,
+  pcb runs the lead's step on Fable 5.2, the strongest model, as a strategy step: for a new directive, an experiment
+  that ended or used its budget, a slot open for a day, the lead's own request (lab.py think), the owner's (pcb think,
+  the dashboard), and at least every two days. It weighs the evidence, writes its options and its choice
+  (comms/plans/strategy-*.md), and carries them out like a plan, with builder tasks written for a smaller model. At
+  most 3 a day, 3 hours apart, the owner's requests aside. When Fable 5.2 can't run (its share of the plan's weekly
+  usage is used, a Claude Code too old for it, an error), the step runs on Opus 5.5 and pcb waits before it tries
+  Fable again.
+- Step snapshots: from 8.1 on, a router keeps the board after each of its stages when it runs with PCB_STAGES=1, so the
+  autopsy shows which stage loses which connections.
+- Learning: a model learns from labels that measure the board (the autopsy's causes; the partial score, "live
+  connections": the connections done plus the open ones that still have room, over all; the bundle score; the
+  designers' boards), not only whether a run came out clean. Its check compares it with a plain baseline on boards it
+  didn't train on, and it gets a model card (lab.py exp card): what it predicts, from what, the data, the baseline,
+  train and held-out numbers, and why it falls short.
+- Directives: every message from the owner (pcb tell, the dashboard) is a directive in lab/directives/. The lead answers
+  each new one at its next PLAN with its reading and its plan, whose first step runs that cycle or the next. No role
+  parks, defers or narrows a directive or queues it behind other work. The lead may ask one question when one is
+  unclear, and marks it done with the evidence; only the owner closes it.
+- Experiments: all work is an experiment in tools/lab.py: one idea, the change, the check, a budget of 2 to 6 builder
+  steps. An idea close to a past one is refused unless it says what is different. An experiment ends with the Referee's
+  verdict or a stop, and a one-line lesson. No plateau windows, park clauses or method lines.
+- Versions: every version is registered with its map (its stages, loops, settings and parent); the dashboard draws it
+  and what changed.
+- A gain, against its parent and the line's champion on the same suite and release: at least 2 more boards clean in
+  every run (or 1 more large board), no board lost that was clean in every run, no T0 or T1 failure added. At equal clean
+  boards, a better structure score (two of its numbers better, none worse) is a step forward. The Referee screens with
+  one run and confirms a gain with 2 more. The autopsy is a diagnosis, never a score: it doesn't decide a gain.
+- Promotion and the hidden test: as approved on 2026-10-16 (provisional champions; at most 4 hidden-test runs a month).
+  No autopsy, snapshot or model ever reads the hidden test's boards.
+- The scorer is frozen: no evaluator release, suite change or re-measuring unless the owner asks or a scorer bug makes a
+  board count wrongly.
+- Spend: pcb paces the day (pcb budget: $140 a day at list price unless the owner changes it); when it is used up, the
+  cycles wait for midnight. Steps stay lean: the lead reads the brief, the handoffs and what they point to.
+- Never idle: with nothing open, the lead starts the next bet of Direction. "WAITING FOR OWNER:" only when every open
+  experiment is blocked on the owner.
+- None of this needs the owner's approval beyond "Needs your approval".
+@@@ program: Approved by you (2026-11-09, 8.6)
+## Approved by you (2026-11-09, 8.6)
+The strategy model; these need no request:
+- The lead's step runs on Fable 5.2 (claude-fable-5-2) when a decision is due, as How we work (8.6) says; the builder,
+  the Referee and the supervisor keep their models.
+- At most 3 strategy steps a day, 3 hours apart (your requests aside). Each may spend up to 2.5 times the lead's
+  list-price cap (up to $15); it counts in the day's budget like any step. pcb think off turns them off.
+- Fable usage draws on the plan's weekly limit (Fable models at most half of it); when that share is used, or Fable 5.2
+  can't run for another reason, the step runs on Opus 5.5.
+@@@ doc: docs/PCB_MODELS.md
+# pcb 8.6: the strategy model (approved 2026-11-09)
+
+## What you asked
+Use Fable 5.2 when the work needs it: for the harder decisions, thinking of new strategies and new ideas, as the leader
+of the other models.
+
+## What changed
+- The builder and the Referee stay on Sonnet 5.5 and the lead on Opus 5.5 for its routine plans.
+- When a decision is due, pcb runs the lead's step on Fable 5.2 (claude-fable-5-2, released 2026-11-09). The prompt
+  starts with STRATEGY and says why. The lead's brief has a STRATEGY part: read the evidence and the lessons since the
+  last strategy step, write comms/plans/strategy-<date>-<hhmm>.md (what the numbers say, three to five options with
+  at least one that changes the approach, the pick, what would change it, what to stop), then carry it out with the
+  PLAN steps, writing the builder's tasks for a smaller model.
+- Due, in this order: your request (pcb think "<why>", or the dashboard's button); a new directive of yours; the
+  lead's request (lab.py think "<why>"); an experiment that ended (a diagnosis aside); an experiment that used its
+  budget; fewer than 3 experiments open for a day; two days without one. The first cycle after pcb 8.6 starts with a
+  strategy review.
+- Limits: at most 3 a day, 3 hours apart; your requests aside (PCB_STRATEGY_PER_DAY and PCB_STRATEGY_GAP_H change
+  them). A strategy step may spend up to 2.5 times the lead's cap at list price, and counts in the day's budget.
+- Fall back: tools/cycle.py runs the step with --fallback-model opus. If Fable 5.2 can't run it (the Fable share of the
+  plan's weekly limit is used, a refusal, an error before any work, a Claude Code older than 2.1.321), the step runs
+  again at once on Opus with the same STRATEGY prompt, and pcb waits until the limit resets (or 6 hours) before it
+  asks for Fable again. The dashboard and pcb think say what happened.
+
+## How to use it
+- pcb think: the last strategy steps, which model ran them, and when the next one comes.
+- pcb think "<what you want rethought>": the lead's next step runs on Fable 5.2, whatever today's count.
+- pcb think off | on.
+- The dashboard: the Now tab says when a step runs on Fable 5.2 and why, and has a button to ask for one.
+
+## Why not every step
+Fable models draw on the plan's weekly usage faster than other models, and on Max at most half of the weekly limit can
+go to them. The decisions are where a stronger model pays off; most steps are bookkeeping and code, where Opus and
+Sonnet do well.
+
+## Sources
+- Claude Fable 5.2 model page: https://platform.claude.com/docs/en/models/fable-5-2/overview
+- Introducing Claude Fable 5.2: https://www.anthropic.com/claude-fable-and-mythos-5-2
+- Fable models on your plan: https://support.claude.com/en/articles/15424964-claude-fable-5-promotional-access
+#==> END v86_plan.md
 __PCB_EMBEDDED_DATA__
