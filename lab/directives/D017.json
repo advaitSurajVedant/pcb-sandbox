@@ -1,0 +1,21 @@
+{
+ "id": "D017",
+ "text": "I'm not sure about the routing order you have now but maybe you can try routing the components that have nets closest to each other since they have the smallest amount of options on how to route while components that are farther apart have a lot more ways that can get to each other. Another thing is to route directions at a time since routes in parallel won't cross so nets that have close to the same average angle or direction can be routed sequnetially and you can group all the nets into on of a couple different angle groups and try routing each group first. Also how much control does the LLM have over the path of the route in exterme cases it hshould be able to control where the routes go.",
+ "when": "2026-11-09T09:38:47",
+ "source": "dashboard",
+ "status": "new",
+ "reading": "",
+ "plan": "",
+ "question": "",
+ "experiments": [],
+ "result": "",
+ "owner_note": "",
+ "history": [
+  {
+   "when": "2026-11-09T09:56:45",
+   "by": "owner",
+   "cycle": "",
+   "what": "from the owner (dashboard)"
+  }
+ ]
+}
