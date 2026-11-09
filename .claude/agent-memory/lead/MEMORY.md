@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Diag "match" answered but 163/182 load violations unnamed (E481 s1) → +1 per-item split, chain behind directive step](plan_match_call_unsplit_violations.md) — 11-09
 - [Weak diag on directive idea → still try small (E479→E482); order only via --fr-staged; fr-wrapper lever refused](plan_weak_diag_directive_try_staged.md) — 11-09
 - [exp new "tried before" list may still create the exp (E479+dup E480); directive read overwrites reading/plan](plan_exp_new_refusal_still_creates.md) — 11-09
 - [Locked plan erased 3rd time (E478 s3 7/100 wires, legalize shorts 170 v 36) → stage table by coords + import-clash split before new shape](plan_locked_plan_erased_third_time_stage_split.md) — 11-09

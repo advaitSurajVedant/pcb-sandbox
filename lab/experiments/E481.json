@@ -7,7 +7,7 @@
  "hypothesis": "Freerouting's copper crosses the planned bus because the fixed items it read are not where the plan is merged after it (offset, flip, layer or net mismatch), or because this DSN's fix syntax differs from E458's toy and Freerouting ignored them.",
  "change": "None (measure, no job). On E478 s3 arm B Aleste fr-work: board.dsn fix items vs 01-import plan copper by coordinates and layer; Freerouting log warnings and fixed-item count; for the 13 crossing tracks, are they in board.ses and do they cross the DSN fix positions or only the merged ones.",
  "check": "One call: positions match (Freerouting ignored fix: name the syntax difference vs E458's toy) or positions differ (merge/convert lays the plan where Freerouting never saw it: name the offset or mapping). Either is a bug fix allowed on the frozen step.",
- "budget": 1,
+ "budget": 2,
  "why_budget": "",
  "why_new": "E458 checked fix on a toy DSN; E478 s4 found the merged bus clashing at import. Nobody checked whether Freerouting's fixed items sit where the bus is merged afterwards (coordinates, layers, nets) on the real E478 run.",
  "bugfix": "",
@@ -55,6 +55,12 @@
    "by": "lead",
    "cycle": "20261109-095645-c1",
    "what": "also carries out D017"
+  },
+  {
+   "when": "2026-11-09T10:14:58",
+   "by": "lead",
+   "cycle": "20261109-101307-c1",
+   "what": "budget +1: s1 showed positions match and +182 load violations from the fixed bus, but only ~19 are named (12 hole_to_hole, 6 co-located, 1 crossing); s2 splits all 182 per fix item before any version is shaped"
   }
  ],
  "directives": [
