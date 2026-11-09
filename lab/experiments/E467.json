@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E271/E274 planned escape ribbons that Freerouting had to adopt; E465 laid ribbons that end short on the far layer. This one keeps the ribbon on the pad layer to the designer's own hop points, measured in E466, and lays the stubs itself.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-09T00:07:11",
+   "cycle": "20261109-000239-c1",
+   "by": "builder",
+   "note": "dry-fit pad-layer ribbon ends on karabas"
+  },
+  {
+   "when": "2026-11-09T00:10:45",
+   "cycle": "20261109-000239-c1",
+   "by": "builder",
+   "note": "STOP result in runs/builder/e467/s1.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
