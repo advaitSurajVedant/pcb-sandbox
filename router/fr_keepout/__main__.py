@@ -949,7 +949,7 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
                 legalize.LOCKED.update(_lk.locked_keys(work))
                 rb_info["locked_segments"] = len(legalize.LOCKED)
             rb_info["merged"] = ribbon.merge_back(out, work)
-        if os.environ.get("E322_TRUNKS") and os.environ.get("E329_TRUNK_TYPE", "fix") == "fix":  # movable trunks (E329) are already in FR's result
+        if os.environ.get("E322_TRUNKS") and (os.environ.get("E329_TRUNK_TYPE", "fix") == "fix" or os.environ.get("E477_MIXED") == "1"):  # movable trunks (E329) are already in FR's result
             _r = subprocess.run([ribbon.PY, "-m", "router.fr_keepout.trunk_fix", "merge", str(out), os.environ["E322_TRUNKS"]],
                                 capture_output=True, text=True, timeout=120)
             info["trunks_merged"] = _r.stdout.strip()[-80:]
