@@ -23,6 +23,12 @@
    "cycle": "20261109-024950-c1",
    "by": "builder",
    "note": "s1 done: H 22/24 clash 6 sbs 83.4/76.0 (gate misses RN5-U6 by 4mm); C control 2.5/1.5"
+  },
+  {
+   "when": "2026-11-09T03:06:10",
+   "cycle": "20261109-030211-c1",
+   "by": "builder",
+   "note": "s2: karabas pin-to-pin router mode + launcher dry-run"
   }
  ],
  "status": "running",
