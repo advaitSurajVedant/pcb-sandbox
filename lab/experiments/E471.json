@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "Measures whether a corridor exists (grid search with true clearance, designer split points), not another pin-row-end patch; E447/E448 measured gaps at the pin row, not the corridor between fans.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-09T01:27:32",
+   "cycle": "20261109-012330-c1",
+   "by": "builder",
+   "note": "grid A* corridor + designer split diagnosis on karabas entries"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
