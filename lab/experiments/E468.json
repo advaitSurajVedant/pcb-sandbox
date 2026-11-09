@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "Runs the control that E466 and E467 never ran: the designer's own end copper laid against our lanes, with a designer-on-designer base rate; measures, no new end shape.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-09T00:22:05",
+   "cycle": "20261109-001841-c1",
+   "by": "builder",
+   "note": "measure designer pin exits on our karabas lay"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
