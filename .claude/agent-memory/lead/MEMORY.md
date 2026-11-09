@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Brief "3 of 3 open" all scoring ≠ full: exp new skips scoring exps w/o builder bead (11-07 RFC in code) → open core exp (E467)](plan_slot_full_check_scoring_free_rule.md) — 11-09
 - [Ribbon mm at import hid ends 1-4.5 mm short of pins (E465 777→63) → step-1 gate counts loose ends + pad layer](plan_ribbon_mm_at_import_check_pin_joins.md) — 11-08
 - [Stop rule built on wrong cause (E465 s8 clash vs 25 dangling ends) → spend last step on real cause, not stop](plan_stop_rule_cause_moved_spend_last_step.md) — 11-08
 - [Gate passed at import but legalize/reroute erased (E465 s7 777→310→94→63) → split removals + LOCKED dry-run before launch](plan_gate_passed_at_stage_but_later_stage_erases.md) — 11-08

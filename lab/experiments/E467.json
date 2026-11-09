@@ -1,0 +1,60 @@
+{
+ "id": "E467",
+ "title": "Karabas bus ribbons that stay on the pad layer near fine-pitch pins and change layer far out",
+ "directive": "D002",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "The designer keeps these buses on the pad layer (F.Cu) from the pin row out to spread-out vias several mm away; if our lay does the same (start at the pin row with stubs, F.Cu out to the designer's hop points, vias only where lanes fan to >=1.2 mm pitch) and lays back-layer stubs to the through-hole pins, the ends join their pins and the ribbons survive cleanup.",
+ "change": "In the ribbon lay (E465's lay code): drop the 1.5-4 mm start offset and lay the pin stubs; for sets whose pins are front-layer SMD, lay the ribbon on F.Cu from the pin row to the designer's first layer-change point on those nets, fan lanes to >=1.2 mm pitch there and place one via per lane; B.Cu stubs to J5/J6 through-hole pads; no Freerouting setting changes.",
+ "check": "Step 1 (no job, dry fit on the locked board): GO if >=20 of the 26 SMD ends join their pad on F.Cu with a via spot that fits, >=10 of 12 J5/J6 stubs fit, <=5 loose ends and >=600 of 889 planned mm at import. Run step: passes if karabas side-by-side bus mm after cleanup is >=400 (E465: 63) and karabas opens are no more than plain's in the same job.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E271/E274 planned escape ribbons that Freerouting had to adopt; E465 laid ribbons that end short on the far layer. This one keeps the ribbon on the pad layer to the designer's own hop points, measured in E466, and lays the stubs itself.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-09T00:07:11",
+   "cycle": "20261109-000239-c1",
+   "by": "builder",
+   "note": "dry-fit pad-layer ribbon ends on karabas"
+  },
+  {
+   "when": "2026-11-09T00:10:45",
+   "cycle": "20261109-000239-c1",
+   "by": "builder",
+   "note": "STOP result in runs/builder/e467/s1.md"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-09T00:05:35",
+ "by": "lead",
+ "cycle": "20261109-000239-c1",
+ "similar": [
+  {
+   "id": "E131",
+   "score": 0.47
+  },
+  {
+   "id": "E130",
+   "score": 0.44
+  },
+  {
+   "id": "E271",
+   "score": 0.4
+  }
+ ],
+ "tasks": [],
+ "target": "via and wires on karabas-nano: E465 laid 777 of the designer's 889 mm of bus ribbons at import, but 38 ends stopped 0.9-4.5 mm short of their pins (26 back-layer ends at front-layer fine-pitch pads on U2/U1/U6/RN5, 12 at J5/J6 through-hole pins), so only 63 mm survived; a via row at the pins fits 0 of 20 ends (lanes 0.45 mm apart)",
+ "history": [
+  {
+   "when": "2026-11-09T00:05:35",
+   "by": "lead",
+   "cycle": "20261109-000239-c1",
+   "what": "created"
+  }
+ ]
+}
