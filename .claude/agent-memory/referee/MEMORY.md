@@ -96,4 +96,4 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [v61 screen](v61_screen.md) — pcb-s0xs7 launched 11-04 09:51 (job e14-v61-r1-20261104-095103); NEXT poll, autopsy, verdict E329
 - [v61 confirm](v61_confirm.md) — pcb-ghqv3 launched 11-04 18:33 (job e14-v61-r23-20261104-183336); NEXT poll, autopsy, verdict E363
 - [v64 screen](v64_screen.md) — pcb-b9osd CLOSED 11-08 no-gain E396; NEXT pcb-hsb0b (v66), pcb-3lrjp (v67), pcb-rrc9k
-- [v65 screen](v65_screen.md) — pcb-x3wrw launched 11-08 12:18 (job e14-v65-r123-20261108-121835); NEXT poll, autopsy, verdict E398
+- [v65 screen](v65_screen.md) — pcb-x3wrw CLOSED 11-08: v65 broken (missing data file, 6 boards crashed); check error flags first; NEXT pcb-hsb0b

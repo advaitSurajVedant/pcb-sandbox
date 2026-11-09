@@ -37,13 +37,13 @@
    "note": "register v65 = v64 + trunk cut"
   }
  ],
- "status": "scoring",
+ "status": "done",
  "versions": [
   "fr-keepout-v65"
  ],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "broken",
+ "result": "6 boards (Aleste, karabas-nano, kitspace Control Board, tiny-8088, srambo_1, P8000) crashed in all 3 runs at candidate start (FileNotFoundError data/e398_cut.json in the scoring worktree runs/wt/e14-v65; file exists in the main tree, so it was not in the version's pinned commit). Clean 43/43/43 vs v63 46 and v64 45; lost Control Board, tiny-8088 (and srambo_1 vs v63), gained none. Aleste and karabas never ran, so the targeted cause (trunk blockers) was not measured. Autopsy opens 44-46 are an artefact of the missing boards. Load 44-54/32.",
+ "lesson": "The cut spec data/e398_cut.json was not committed with the version, so the trunk cut never ran; a new data file must be inside the registered commit. Re-register v65 with the file and rescore.",
  "created": "2026-11-06T04:00:07",
  "by": "lead",
  "cycle": "20261106-035851-c1",
@@ -87,6 +87,90 @@
    "by": "builder",
    "cycle": "20261107-113825-c1",
    "what": "version fr-keepout-v65 registered"
+  },
+  {
+   "when": "2026-11-08T23:48:32",
+   "by": "referee",
+   "cycle": "20261108-234158-c1",
+   "what": "verdict broken: 6 boards (Aleste, karabas-nano, kitspace Control Board, tiny-8088, srambo_1, P8000) crashed in all 3 runs at candidate start (FileNotFoundError data/e398_cut.json in the scoring worktree runs/wt/e14-v65; file exists in the main tree, so it was not in the version's pinned commit). Cl…"
   }
- ]
+ ],
+ "ended": "2026-11-08T23:48:32",
+ "diagnosis": {
+  "run": "fr-keepout@v65-e14-c1",
+  "suite": "dev-v2-rs2",
+  "totals": {
+   "free": 5,
+   "via": 13,
+   "wires": 13,
+   "walled": 13
+  },
+  "opens": 44,
+  "unclean": 7,
+  "boards": {
+   "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield": {
+    "opens": 11,
+    "classes": {
+     "free": 2,
+     "via": 1,
+     "wires": 0,
+     "walled": 8
+    }
+   },
+   "pcbench__kitspace_120-channel-test-board": {
+    "opens": 12,
+    "classes": {
+     "free": 2,
+     "via": 7,
+     "wires": 3,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_BalthazarKeyboard3-keycaps": {
+    "opens": 5,
+    "classes": {
+     "free": 1,
+     "via": 3,
+     "wires": 0,
+     "walled": 1
+    }
+   },
+   "pcbench__kitspace_PSLab": {
+    "opens": 8,
+    "classes": {
+     "free": 0,
+     "via": 1,
+     "wires": 7,
+     "walled": 0
+    }
+   },
+   "pcbench__nunchuk_rf_hw_NunchukRF_V3": {
+    "opens": 2,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 2,
+     "walled": 0
+    }
+   },
+   "pcbench__ponchoeduciaaiot_ponchoeduciaaiot": {
+    "opens": 1,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 1,
+     "walled": 0
+    }
+   },
+   "pcbench__pwm-2420-lus_pwm-2420-lus": {
+    "opens": 5,
+    "classes": {
+     "free": 0,
+     "via": 1,
+     "wires": 0,
+     "walled": 4
+    }
+   }
+  }
+ }
 }
