@@ -5,7 +5,7 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "Lay karabas-nano's buses at the chips on the left side by side, as the designer did",
- "plan": "E475 stopped (at most 21 mm gain); E476 measures the real count-once gap left on karabas's J5-RN5, RN5-U6, J6-U2 beside every other board, then the next core version goes where the gap is",
+ "plan": "E476 found karabas holds the second largest planned bus gap (962 of 992 mm lost side by side, J5-RN5, J6-U2, J5-U6). E477, first step this cycle (no board run): trace those three buses and the two larger ones on Aleste and Control_20Board from plan to finished board, to find the step that loses them; the version after fixes that step on all five.",
  "question": "",
  "experiments": [
   "E197",
@@ -23,7 +23,8 @@
   "E473",
   "E474",
   "E475",
-  "E476"
+  "E476",
+  "E477"
  ],
  "result": "",
  "owner_note": "",
@@ -171,6 +172,12 @@
    "by": "lead",
    "cycle": "20261109-031653-c1",
    "what": "read: E475 stopped (at most 21 mm gain); E476 measures the real count-once gap left on karabas's J5-RN5, RN5-U6, J6-U2 beside every other board, then the next core version goes where the gap is"
+  },
+  {
+   "when": "2026-11-09T03:28:38",
+   "by": "lead",
+   "cycle": "20261109-032459-c1",
+   "what": "read: E476 found karabas holds the second largest planned bus gap (962 of 992 mm lost side by side, J5-RN5, J6-U2, J5-U6). E477, first step this cycle (no board run): trace those three buses and the two larger ones on Aleste and Control_20Board from plan to finished board, to find the step that los…"
   }
  ]
 }

@@ -5,7 +5,7 @@
  "source": "before 8.0",
  "status": "planned",
  "reading": "Route the way people do: wires in parallel buses with no small gaps between them, which cuts repair cost and lets whole sections move together.",
- "plan": "The bus plan (via-free bundles first, layer changes only for what is left) runs beside the plain router on every board and the better legal board is kept. The last scoring was void: the step that picks the better board never wrote it out. That fix is tested on 3 small boards this morning, then the Referee scores it from about 15:00 UTC (E203).",
+ "plan": "E476 measured the real bus gap, each wire pair once: 5252 mm on 56 boards, 61% on nets our plan carries. E477 (main bet) takes the five largest planned buses (Aleste clock bus, Control_20Board serial bus, three on karabas-nano), finds which step loses their side-by-side length (first step this cycle, no board run), then fixes that step.",
  "question": "",
  "experiments": [
   "E059",
@@ -80,7 +80,8 @@
   "E466",
   "E467",
   "E468",
-  "E476"
+  "E476",
+  "E477"
  ],
  "result": "",
  "owner_note": "",
@@ -720,6 +721,18 @@
    "by": "lead",
    "cycle": "20261109-031653-c1",
    "what": "experiment E476: Where is the real bus gap: count-once side-by-side loss per board and bundle on v64"
+  },
+  {
+   "when": "2026-11-09T03:28:08",
+   "by": "lead",
+   "cycle": "20261109-032459-c1",
+   "what": "experiment E477: Keep the longest planned buses side by side: trace where the plan's bus mm is lost, then fix that stage"
+  },
+  {
+   "when": "2026-11-09T03:28:38",
+   "by": "lead",
+   "cycle": "20261109-032459-c1",
+   "what": "read: E476 measured the real bus gap, each wire pair once: 5252 mm on 56 boards, 61% on nets our plan carries. E477 (main bet) takes the five largest planned buses (Aleste clock bus, Control_20Board serial bus, three on karabas-nano), finds which step loses their side-by-side length (first step thi…"
   }
  ]
 }

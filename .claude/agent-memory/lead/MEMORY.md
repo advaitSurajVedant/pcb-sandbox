@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- ["Planned gap" = nets in plan, not laid side by side (E476 Aleste KK2 other layer) → sum data/trunks per net+layer before exp](plan_planned_gap_check_plan_file_per_layer.md) — 11-09
 - [Summed gate parts identical after asymmetric change (E475 s2 75.7=75.7) → per-bundle-id recount first in launch bead](plan_identical_pair_numbers_recount_before_launch.md) — 11-09
 - [Gate missed absolute bar by 4 mm, no fail branch fired (E475 s1 76/80) → read plain's mm on same bundles (46/32), go only for bundles beating plain](plan_gate_miss_absolute_check_plain_baseline.md) — 11-09
 - ["Fans are the part" measured on E472's fans only (E474 s4 72 clash) → fan-less pin-to-pin hug row + E213 control (E475)](plan_part_fails_on_substitute_run_fanless_control.md) — 11-09

@@ -1,0 +1,56 @@
+{
+ "id": "E477",
+ "title": "Keep the longest planned buses side by side: trace where the plan's bus mm is lost, then fix that stage",
+ "directive": "D002",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "On the biggest planned bus gaps the plan already lays a good share of the designer's side-by-side length, and one stage (lay adjacency, import, Freerouting or cleanup) loses most of it; fixing that one stage on these bundles keeps >=2x today's pair-mm.",
+ "change": "Step 1 (no job): scripts/e477_trace.py runs E476's count-once pair-mm test on 5 bundles (Aleste D65-D79, Control RC3-RC4, karabas J5-RN5, J6-U2, J5-U6) on three artifacts: the plan segments (data/trunks), the import snapshot / p2-0.dsn, the final v64 run 3 board; plus a designer geometry check (are the nets one long parallel run, layers). Step 2+: a version that fixes the stage the table names, shaped at the next PLAN.",
+ "check": "Step 1 decides: plan pair-mm vs final pair-mm per bundle. Plan ~ final (within 20%): the plan never lays them side by side, lever is the lay. Plan >= 2x final: erased downstream, lever is keeping. Version gate: pair-mm on the 5 bundles >= 2x v64 run 3 (count-once, builder's own script) with no new opens or DRC on the 3 boards.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E336 extended the old lay (before E403's pad-clear A*) in lay-only runs and judged whole boards; this traces the current plan's copper per bundle through each stage in the count-once unit, on the bundles E476 ranks largest.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-09T03:28:08",
+ "by": "lead",
+ "cycle": "20261109-032459-c1",
+ "similar": [
+  {
+   "id": "E378",
+   "score": 0.38
+  },
+  {
+   "id": "E455",
+   "score": 0.38
+  },
+  {
+   "id": "E461",
+   "score": 0.35
+  }
+ ],
+ "tasks": [],
+ "target": "wires on Aleste, Control_20Board, karabas-nano: count-once bus gap (E476, v64 run 3) Aleste D65-D79 clock bus designer 661 / ours 44 pair-mm, Control_20Board RC3-RC4 designer 673 / ours 90, karabas J5-RN5 242/46 and J6-U2 214/37; the plan holds ~220 mm per wire on Aleste (KK2 on the other layer) and ~133 on Control",
+ "history": [
+  {
+   "when": "2026-11-09T03:28:08",
+   "by": "lead",
+   "cycle": "20261109-032459-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-11-09T03:28:38",
+   "by": "lead",
+   "cycle": "20261109-032459-c1",
+   "what": "also carries out D013"
+  }
+ ],
+ "directives": [
+  "D013"
+ ]
+}
