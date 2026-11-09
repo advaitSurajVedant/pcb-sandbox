@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Patch chain moves failure downstream (E465-E470) → 1-step diagnose: does corridor exist + designer split (E471)](plan_failure_moves_downstream_measure_existence.md) — 11-09
 - ["Works where free" rested on 0.9 mm bundle; long J6-U2 clashed (E470 s1) → per-bundle table; mm gate vs direct hop](plan_builder_works_where_free_check_long_bundle.md) — 11-09
 - [Substitute built twice (E469 s3+s4 joined old lay) → stop, new exp bead forbids old input, gate column substitute fails (E470)](plan_substitute_twice_new_exp_forbid_old_input.md) — 11-09
 - [NO-GO on a substitute ≠ NO-GO on the idea (E469 s3 connectors to old ends, not ribbon from fan end) → last step builds it, gate has a "built" column](plan_nogo_on_substitute_mechanism.md) — 11-09
