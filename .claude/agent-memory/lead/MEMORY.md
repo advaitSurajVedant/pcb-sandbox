@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Designer CLEAN (E484) → shape = old failed E477; why-new names why old result void; s1 corridor+crosser room gate (E485)](plan_designer_clean_reuses_old_shape_why_new.md) — 11-09
 - [3 plan layouts failed on one bus (E483 s1b) → designer copper through SAME checker, via size/stagger/layers, before a 4th shape (E484)](plan_layout_fails_measure_designer_same_checker.md) — 11-09
 - [Builder follow-up bead as role:lead + old next bead unblocked (E483 s1b) → relabel, respec, dep chain; pad check on planned layers](plan_builder_followup_bead_relabel_and_chain.md) — 11-09
 - [Multi-hour job: read bead now with bd --defer ETA+30m; next launch bead deps on prep + read (E482/E483)](plan_long_job_defer_read_bead.md) — 11-09

@@ -1,0 +1,47 @@
+{
+ "id": "E485",
+ "title": "Aleste clock bus as the designer lays it: one layer end to end, >=0.9 mm pitch, vias only at the bus ends; crossers change layer, not the bus",
+ "directive": "D002",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Our clock bus fails on its own geometry (0.63 mm pitch, 24 mid-bus hop vias), not on the checker: the designer's KK0/KK1/KK2 on one layer at 0.9-1.27 mm with end vias only passes it (E484). A plan of that shape passes the checker, survives legalize, and keeps the bus side by side in the final board without raising Aleste opens against a same-job plain router.",
+ "change": "Planner change for the clock bus (KK0/KK1/KK2): pick a corridor on one layer wide enough for 3 wires at >=0.9 mm pitch, no mid-bus vias; fan from the pins to the lane at the ends with staggered vias only there; nets crossing the corridor get the layer change. Designer copper is a reference row only, never the input.",
+ "check": "Step 1 (no job): our plan through unchanged scripts/e483_run481b.py: 0 self-hits, 0 pad hits; per stretch free corridor width vs 2.84 mm needed; count of planned crossers with/without other-layer room at the crossing; source of the 0.63 pitch named. Step 3 (job, Aleste, same-job plain control): bus mm side by side in the FINAL board (not import) >= 50% of planned, opens B <= A + noise band, crossers open counted apart.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E477 locked this same bus and crossers cost vias (opens 50->95), but E484 shows E477's bus itself was illegal (0.63 mm pitch, KK0/KK2 0 mm apart, 128 self-hits), so its crosser cost was measured on a broken bus. E478/E483 hopped the bus mid-stretch; this keeps the bus on one layer with no mid-bus vias at the designer's pitch, and gates on corridor width and crosser room before a job.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-09T11:57:21",
+ "by": "lead",
+ "cycle": "20261109-115531-c1",
+ "similar": [
+  {
+   "id": "E478",
+   "score": 0.55
+  },
+  {
+   "id": "E484",
+   "score": 0.53
+  },
+  {
+   "id": "E315",
+   "score": 0.36
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on Aleste: plain v65 opens 57 (v40: 170, via 100, wires 33); our planned clock bus hits itself 128 times at 0.63 mm pitch with 24 mid-bus vias, designer's 0; bundle score 0.483 (17288 of 35808 mm)",
+ "history": [
+  {
+   "when": "2026-11-09T11:57:21",
+   "by": "lead",
+   "cycle": "20261109-115531-c1",
+   "what": "created"
+  }
+ ]
+}

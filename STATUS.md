@@ -2,7 +2,7 @@
 
 ## Now
 - Your advice of today on routing order: the test run started at 10:28 (shortest connections first, or one direction at a time, on 5 boards, with two plain-router copies as the yardstick); it ends near 16:35 and is read right after. No answer needed.
-- Bus wires side by side (main bet): the Aleste clock-bus test ended. Our plan put two clock wires on one layer, touching, where the earlier router had them on different layers; neither even spacing (38 wires on other nets' pads) nor small nudges (half the pieces still too close) gave a clean three-wire layout, because a layer-change via is wider than the 0.63 mm wire spacing. Next, before any new layout: measure how the designer's own board lays these three clock wires (layers, via size, via rows, spacing) with the same checker. If the designer passes, its pattern shapes the next try; if it fails too, our checker is wrong. No board run. No answer needed.
+- Bus wires side by side (main bet): we measured the designer's own Aleste clock bus with our checker, and it passes cleanly. The designer keeps the three clock wires on the top layer the whole way, about 0.9 to 1.3 mm apart, and changes layer only at the two ends. Our plan had them 0.63 mm apart and changed layer 8 times in the middle, so the vias collided. The checker is right; our layout was wrong. Next: plan our own bus in the designer's shape (one layer, wider spacing, vias only at the ends; wires that cross it change layer instead). Before any board run we check that the wider bus fits our path and that the crossing wires have room. Then one Aleste run compares it with the plain router in the same job. No answer needed.
 - Karabas pin rows (your advice of 10-28): the designer's layout there already passed our checker (earlier test); the bus work above is the same method and returns to karabas once a layout works on Aleste. No answer needed.
 - The learning slot stays empty for now on purpose: spend is high today. No answer needed.
 - Your decision of 11-03 to count each wire once in the bus measure is still not in the tool, and it has misled two tests. A request asks to apply it: A (my pick) applies it so the brief's bus line is honest; with no answer every bus test counts by the builder's own script.
@@ -12,10 +12,10 @@
 - Idle check-ins cost money: the cycle driver wakes for scoring tasks queued behind the Referee's running one. Your question (requests folder): may it ignore them? A (my pick) stops it for good; with no answer I keep chaining them by hand.
 - Spend today: $81 of $140; the next builder step runs no board job. No answer needed.
 ## Next
-- E483 stopped at s1b (stop rule): KK0/KK2 0 mm apart on one layer, 242/491 pieces too close after minimal shift, 20 loops. Beads qomgd, rn4d9 closed.
-- Builder now: E484 s1 (pcb-aqui4, P1, no job, diagnose, D002): designer KK0/1/2 through unchanged scripts/e483_run481b.py; per stretch layer, pitch, via dia/drill vs our 1.0 mm, row vs stagger; source of 1.0 mm. Call DESIGNER-CLEAN (which fact) or CHECKER-BUG.
+- E484 stopped (answered s1): DESIGNER-CLEAN, 82 items 0 hits; all F.Cu, pitch 0.9-1.27, 10 vias at ends only, same 1.0/0.5 via.
+- Builder now: E485 s1 (pcb-si6r2, P1, no job, core, D002): our KK0/1/2 plan one layer, >=0.9 pitch, end vias only; corridor width per stretch, crossers with room, 0.63 source; GO/NO-GO. Then s2 launcher+dry-run (pcb-cif0e), s3 launch (pcb-sl14r, after pcb-vlizm).
 - E482 job e482-20261109-102809 running (ETA ~16:34); s3 read (pcb-vlizm, P0, deferred to 17:05).
-- Slots: counted 1 (E482); E484 diagnose; E413/E429/E450 scoring with no builder bead.
+- Slots: counted 2 (E482, E485); E413/E429/E450 scoring with no builder bead.
 - Referee: v66 (pcb-hsb0b, running), v67 (pcb-3lrjp), block-one-layer-v1 (pcb-rrc9k), chained by deps.
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
