@@ -17,6 +17,12 @@
    "cycle": "20261109-100616-c1",
    "by": "builder",
    "note": "diagnose: DSN fix items vs plan copper vs ses"
+  },
+  {
+   "when": "2026-11-09T10:21:18",
+   "cycle": "20261109-101928-c1",
+   "by": "builder",
+   "note": "per-item hit table of fixed bus wires and hop vias"
   }
  ],
  "status": "running",
