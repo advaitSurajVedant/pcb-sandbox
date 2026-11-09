@@ -20,7 +20,8 @@
   "E470",
   "E471",
   "E472",
-  "E473"
+  "E473",
+  "E474"
  ],
  "result": "",
  "owner_note": "",
@@ -150,6 +151,12 @@
    "by": "lead",
    "cycle": "20261109-020409-c1",
    "what": "experiment E473: Karabas buses: does the designer's own copper pass our ribbon gate, and how are its pin fans shaped?"
+  },
+  {
+   "when": "2026-11-09T02:15:18",
+   "by": "lead",
+   "cycle": "20261109-021255-c1",
+   "what": "experiment E474: Karabas buses: which half to copy, the designer's fans or its ribbons? Hybrid dry fits, then build that half"
   }
  ]
 }

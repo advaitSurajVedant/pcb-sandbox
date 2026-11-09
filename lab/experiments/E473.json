@@ -19,11 +19,11 @@
    "note": "run designer karabas bus copper through E472 gate; fan shape table"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Diagnose answered: the designer's own karabas bus copper PASSES the E472 gate (clash pairs 0, side-by-side 844.6 mm, SMD fan fit 23-26/30), so the gate's clash column is sound and our construction is what fails. Our row b's 144 clashes split lane-lane 52, fan-fan 40, fan-lane 27, so fans against ribbons is under a fifth; the earlier 'fans at U1/U2' reading was wrong. Fan differences: designer fan…",
  "created": "2026-11-09T02:06:57",
  "by": "lead",
  "cycle": "20261109-020409-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261109-020409-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-09T02:15:17",
+   "by": "lead",
+   "cycle": "20261109-021255-c1",
+   "what": "stopped: Diagnose answered: the designer's own karabas bus copper PASSES the E472 gate (clash pairs 0, side-by-side 844.6 mm, SMD fan fit 23-26/30), so the gate's clash column is sound and our construction is what fails. Our row b's 144 clashes split lane-lane 52, fan-fan 40, fan-lane 27, so fans a…"
   }
- ]
+ ],
+ "ended": "2026-11-09T02:15:17"
 }
