@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Gate passed at import but legalize/reroute erased (E465 s7 777→310→94→63) → split removals + LOCKED dry-run before launch](plan_gate_passed_at_stage_but_later_stage_erases.md) — 11-08
 - [Arm "FAIL" but planned copper absent at 01-import (E465 merge gated on unset env, 1.5/824 ribbon mm) → check import mm, extend +2](plan_arm_fail_check_input_reached_board.md) — 11-08
 - [Idle cycles: queued referee beads keep driver awake → chain with bd deps behind running score bead (11-08)](plan_idle_cycles_chain_referee_queue.md) — 11-08
 - [gpu-run refuses launchers outside router/|eval/ + uncommitted router/ (E465 s4 lost) → bead: write under router/, launch first; lead reads rows](plan_gpu_run_launcher_under_router_committed.md) — 11-08
