@@ -7,7 +7,7 @@
  "hypothesis": "Our clock bus fails on its own geometry (0.63 mm pitch, 24 mid-bus hop vias), not on the checker: the designer's KK0/KK1/KK2 on one layer at 0.9-1.27 mm with end vias only passes it (E484). A plan of that shape passes the checker, survives legalize, and keeps the bus side by side in the final board without raising Aleste opens against a same-job plain router.",
  "change": "Planner change for the clock bus (KK0/KK1/KK2): pick a corridor on one layer wide enough for 3 wires at >=0.9 mm pitch, no mid-bus vias; fan from the pins to the lane at the ends with staggered vias only there; nets crossing the corridor get the layer change. Designer copper is a reference row only, never the input.",
  "check": "Step 1 (no job): our plan through unchanged scripts/e483_run481b.py: 0 self-hits, 0 pad hits; per stretch free corridor width vs 2.84 mm needed; count of planned crossers with/without other-layer room at the crossing; source of the 0.63 pitch named. Step 3 (job, Aleste, same-job plain control): bus mm side by side in the FINAL board (not import) >= 50% of planned, opens B <= A + noise band, crossers open counted apart.",
- "budget": 4,
+ "budget": 5,
  "why_budget": "",
  "why_new": "E477 locked this same bus and crossers cost vias (opens 50->95), but E484 shows E477's bus itself was illegal (0.63 mm pitch, KK0/KK2 0 mm apart, 128 self-hits), so its crosser cost was measured on a broken bus. E478/E483 hopped the bus mid-stretch; this keeps the bus on one layer with no mid-bus vias at the designer's pitch, and gates on corridor width and crosser room before a job.",
  "bugfix": "",
@@ -49,6 +49,12 @@
    "by": "lead",
    "cycle": "20261109-115531-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-09T12:08:21",
+   "by": "lead",
+   "cycle": "20261109-120544-c1",
+   "what": "budget +1: s1 found the failing part was the path (old single-wire route over pad rows), not the pitch; one extra no-job step searches a corridor before the launcher, so the read is step 5"
   }
  ]
 }
