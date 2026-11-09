@@ -771,13 +771,14 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
         if keep and jt1 >= 15:
             dsn1, ses1 = work / "stage1.dsn", work / "stage1.ses"
             dsn1.write_text(staged.only_nets(text, keep))
+            sh1 = float(os.environ.get("E482_STAGE1_SHARE", "0")) or 1 / 3  # E482: stage-1 time share (default a third)
             cmd1 = [str(base.FREEROUTING), "-de", str(dsn1), "-do", str(ses1), "-mt", str(base.THREADS),
-                    f"--router.job_timeout={base._hms(int(jt1 / 3))}"]
+                    f"--router.job_timeout={base._hms(int(jt1 * sh1))}"]
             if NO_FANOUT:
                 cmd1.append("--router.fanout.enabled=false")
             with open(work / "freerouting-stage1.log", "w") as log:
                 try:
-                    subprocess.run(cmd1, stdout=log, stderr=subprocess.STDOUT, timeout=left1 / 3, cwd=work)
+                    subprocess.run(cmd1, stdout=log, stderr=subprocess.STDOUT, timeout=left1 * sh1, cwd=work)
                 except subprocess.TimeoutExpired:
                     info["staged"]["stage1_killed"] = True
             sc1 = base._SCORE.findall((work / "freerouting-stage1.log").read_text(errors="replace"))

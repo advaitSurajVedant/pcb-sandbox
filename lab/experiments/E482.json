@@ -11,8 +11,15 @@
  "why_budget": "s1 no job: net groups + launcher dry run; s2 launch; s3 read rows and autopsy wires counts.",
  "why_new": "E479 only measured; pcb-foii staged bundle nets (not short or angle groups) on mppt only. This stages by the owner's two orders on the wire-blocked boards with a same-job control.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-09T10:16:22",
+   "cycle": "20261109-101307-c1",
+   "by": "builder",
+   "note": "net groups + launcher dry run"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
