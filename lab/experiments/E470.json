@@ -17,6 +17,12 @@
    "cycle": "20261109-010057-c1",
    "by": "builder",
    "note": "dry fit: whole ribbons from fan ends both ends"
+  },
+  {
+   "when": "2026-11-09T01:17:18",
+   "cycle": "20261109-011338-c1",
+   "by": "builder",
+   "note": "step 2 dry fit: free-side exits, shared pin rows, no TH fans"
   }
  ],
  "status": "running",
