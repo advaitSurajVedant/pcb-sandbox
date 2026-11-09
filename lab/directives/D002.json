@@ -81,7 +81,8 @@
   "E467",
   "E468",
   "E476",
-  "E477"
+  "E477",
+  "E478"
  ],
  "result": "",
  "owner_note": "",
@@ -733,6 +734,12 @@
    "by": "lead",
    "cycle": "20261109-032459-c1",
    "what": "read: E476 measured the real bus gap, each wire pair once: 5252 mm on 56 boards, 61% on nets our plan carries. E477 (main bet) takes the five largest planned buses (Aleste clock bus, Control_20Board serial bus, three on karabas-nano), finds which step loses their side-by-side length (first step thi…"
+  },
+  {
+   "when": "2026-11-09T06:48:41",
+   "by": "lead",
+   "cycle": "20261109-064623-c1",
+   "what": "experiment E478: Aleste clock bus kept on one layer per stretch, hopping as a group under the crossing wires"
   }
  ]
 }
