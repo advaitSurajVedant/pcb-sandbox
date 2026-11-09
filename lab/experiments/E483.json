@@ -17,6 +17,12 @@
    "cycle": "20261109-102956-c1",
    "by": "builder",
    "note": "one lane per bus net + self-hit and hop-fit gates"
+  },
+  {
+   "when": "2026-11-09T10:40:02",
+   "cycle": "20261109-103655-c1",
+   "by": "builder",
+   "note": "s1b: pad check of original paths on E478 layers, then minimal-shift plan"
   }
  ],
  "status": "running",
