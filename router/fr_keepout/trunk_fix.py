@@ -153,9 +153,10 @@ def apply(text, kept):
         if not tok:
             miss += 1
             continue
+        sty = tys if "type" not in e else ("" if e["type"] == "normal" else "(type %s)" % e["type"])  # E477: per-wire type (default: the global one)
         out.append("    (wire (path %s %d  %s %s  %s %s)(net %s)%s)" % (
             ribbon_standin.dsn_layer(text, e["layer"]), int(round(e["w"] * 1000)), um(e["a"][0]), um(-e["a"][1]),
-            um(e["b"][0]), um(-e["b"][1]), tok, tys))
+            um(e["b"][0]), um(-e["b"][1]), tok, sty))
     res = staged.with_wiring(text, "\n".join(out) + "\n")
     info = dict(wires=len(out) - nv, vias=nv, no_net_token=miss)
     if os.environ.get("PCB_E394", "1") != "0":  # E394: ends exactly on pad centres, no end on a pad without its layer (default on)
@@ -165,11 +166,14 @@ def apply(text, kept):
 
 
 def merge(routed, kept_json):
+    import os
     import pcbnew
     b = pcbnew.LoadBoard(str(routed))
     k = json.load(open(kept_json))
     n = 0
     for e in k["segments"]:
+        if os.environ.get("E477_MIXED") == "1" and e.get("type") != "fix":  # E477: only the wires sent fixed are missing from FR's result
+            continue
         net = b.FindNet(e["net"])
         if net is None:
             continue
