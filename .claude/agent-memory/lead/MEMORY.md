@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Builder follow-up bead as role:lead + old next bead unblocked (E483 s1b) → relabel, respec, dep chain; pad check on planned layers](plan_builder_followup_bead_relabel_and_chain.md) — 11-09
 - [Multi-hour job: read bead now with bd --defer ETA+30m; next launch bead deps on prep + read (E482/E483)](plan_long_job_defer_read_bead.md) — 11-09
 - [Plan self-collision (E481 s2 128 self-hits) → fix gates on same checker unchanged + FR load delta, no-job (E483); bd dep direction](plan_self_collision_gate_same_ruler.md) — 11-09
 - [Diag "match" answered but 163/182 load violations unnamed (E481 s1) → +1 per-item split, chain behind directive step](plan_match_call_unsplit_violations.md) — 11-09
