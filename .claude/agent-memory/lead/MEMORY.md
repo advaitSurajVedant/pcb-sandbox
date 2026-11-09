@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Stop rule built on wrong cause (E465 s8 clash vs 25 dangling ends) → spend last step on real cause, not stop](plan_stop_rule_cause_moved_spend_last_step.md) — 11-08
 - [Gate passed at import but legalize/reroute erased (E465 s7 777→310→94→63) → split removals + LOCKED dry-run before launch](plan_gate_passed_at_stage_but_later_stage_erases.md) — 11-08
 - [Arm "FAIL" but planned copper absent at 01-import (E465 merge gated on unset env, 1.5/824 ribbon mm) → check import mm, extend +2](plan_arm_fail_check_input_reached_board.md) — 11-08
 - [Idle cycles: queued referee beads keep driver awake → chain with bd deps behind running score bead (11-08)](plan_idle_cycles_chain_referee_queue.md) — 11-08
