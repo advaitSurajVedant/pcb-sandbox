@@ -19,11 +19,11 @@
    "note": "designer KK0/1/2 through unchanged checker: 0 hits; all F.Cu, no mid-bus vias, pitch 0.9-1.27"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Diagnose answered in 1 step (no job): the designer's Aleste clock bus passes the unchanged checker scripts/e483_run481b.py, so the checker is not the bug and our bus layout is the part that fails. Designer KK0/KK1/KK2: 82 items (72 wires, 10 vias), 0 self-hits, 0 pad/edge/keepout hits; all three on F.Cu end to end, centre pitch 0.9-1.27 mm (KK0-KK2 1.8-2.84), 10 vias only at the two bus ends, sta…",
  "created": "2026-11-09T11:50:45",
  "by": "lead",
  "cycle": "20261109-114829-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261109-114829-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-09T11:57:07",
+   "by": "lead",
+   "cycle": "20261109-115531-c1",
+   "what": "stopped: Diagnose answered in 1 step (no job): the designer's Aleste clock bus passes the unchanged checker scripts/e483_run481b.py, so the checker is not the bug and our bus layout is the part that fails. Designer KK0/KK1/KK2: 82 items (72 wires, 10 vias), 0 self-hits, 0 pad/edge/keepout hits; all…"
   }
- ]
+ ],
+ "ended": "2026-11-09T11:57:07"
 }

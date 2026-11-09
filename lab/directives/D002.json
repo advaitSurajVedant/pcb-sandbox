@@ -85,7 +85,8 @@
   "E478",
   "E481",
   "E483",
-  "E484"
+  "E484",
+  "E485"
  ],
  "result": "",
  "owner_note": "",
@@ -761,6 +762,12 @@
    "by": "lead",
    "cycle": "20261109-114829-c1",
    "what": "experiment E484: Aleste clock bus: how does the designer's KK0/KK1/KK2 copper pass the plan checker ours fails (layers, via size, via rows, pitch per stretch)?"
+  },
+  {
+   "when": "2026-11-09T11:57:21",
+   "by": "lead",
+   "cycle": "20261109-115531-c1",
+   "what": "experiment E485: Aleste clock bus as the designer lays it: one layer end to end, >=0.9 mm pitch, vias only at the bus ends; crossers change layer, not the bus"
   }
  ]
 }
