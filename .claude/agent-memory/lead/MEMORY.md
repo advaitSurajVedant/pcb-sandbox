@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- ["Fans are the part" measured on E472's fans only (E474 s4 72 clash) → fan-less pin-to-pin hug row + E213 control (E475)](plan_part_fails_on_substitute_run_fanless_control.md) — 11-09
 - [Stop rule tripped but its reason refuted (E474 s3 hug 21/24, 0 clash) → extend once for the untested half: our fans + hug](plan_stop_rule_trigger_vs_reason.md) — 11-09
 - [Oracle NO-GO ran on our known-bad half (E474 s2 designer layers + our fans, 10/24 laid) → clean oracle + control rows (s3)](plan_oracle_contaminated_by_known_bad_half.md) — 11-09
 - [Both halves fail separately (E474 s1 LL 52, FF 40) → per-half gate + ORACLE layer row, per-wire sub-ribbons (s2)](plan_hybrid_split_both_halves_oracle_layer.md) — 11-09

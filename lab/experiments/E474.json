@@ -43,11 +43,11 @@
    "note": "s4: mid-route vias + own fans hug lanes"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The E472 fan construction is the part that fails on karabas-nano, not the lane search: per-wire A* with a hug bonus (0.5) between the designer's fixed fans laid 21/24 with 0 lane clashes and kept J5-RN5 111 / RN5-U6 109 mm side by side (plain 10/8); the same search between our E472 fans laid 20/24 with 72 clash pairs, 40 fan-fan (the same 40 as s1, present before any lane is laid). Mid-route vias…",
  "created": "2026-11-09T02:15:18",
  "by": "lead",
  "cycle": "20261109-021255-c1",
@@ -79,6 +79,13 @@
    "by": "lead",
    "cycle": "20261109-024059-c1",
    "what": "budget +1: Hard stop extension. Log counts s2 twice (start+done): 3 real steps used. s3 row 2 (per-wire A* + hug, designer fans fixed) laid 21/24 with 0 lane clashes and x11 side-by-side vs plain; not E213 (lane weight 1-20 failed there with our own ends: the difference is the ends, not the weight)…"
+  },
+  {
+   "when": "2026-11-09T02:52:08",
+   "by": "lead",
+   "cycle": "20261109-024950-c1",
+   "what": "stopped: The E472 fan construction is the part that fails on karabas-nano, not the lane search: per-wire A* with a hug bonus (0.5) between the designer's fixed fans laid 21/24 with 0 lane clashes and kept J5-RN5 111 / RN5-U6 109 mm side by side (plain 10/8); the same search between our E472 fans la…"
   }
- ]
+ ],
+ "ended": "2026-11-09T02:52:08"
 }
