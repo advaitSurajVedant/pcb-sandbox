@@ -47,6 +47,12 @@
    "cycle": "20261108-234158-c1",
    "by": "builder",
    "note": "s8: split removals, locked legalize trial -> STOP"
+  },
+  {
+   "when": "2026-11-08T23:53:22",
+   "cycle": "20261108-234922-c1",
+   "by": "builder",
+   "note": "step 7: join 25 loose ribbon ends, re-run locked legalize"
   }
  ],
  "status": "running",
