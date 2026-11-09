@@ -18,7 +18,8 @@
   "E213",
   "E469",
   "E470",
-  "E471"
+  "E471",
+  "E472"
  ],
  "result": "",
  "owner_note": "",
@@ -136,6 +137,12 @@
    "by": "lead",
    "cycle": "20261109-012330-c1",
    "what": "experiment E471: Karabas bus ribbons: does a clean ribbon-wide corridor exist between the fan ends, and does the designer's bus stay together there?"
+  },
+  {
+   "when": "2026-11-09T01:33:38",
+   "by": "lead",
+   "cycle": "20261109-013146-c1",
+   "what": "experiment E472: Karabas bus ribbons by one band-wide grid search between the real fan ends, laid one after another"
   }
  ]
 }

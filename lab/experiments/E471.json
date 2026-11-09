@@ -19,11 +19,11 @@
    "note": "grid A* corridor + designer split diagnosis on karabas entries"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Diagnose answered: a clean ribbon-wide corridor (0.05 mm grid A*, true clearance + half band width) exists on 6 of 6 karabas bus entries on both layers, path 0.9-1.0x straight (J6-U2 21 mm, RN5-U6 63, J5-U6 73, U1-U2 4-net 21), so E470's ribbon search (1-2 of 25-40 tries, tol-0.3 simplify cutting pads 562.5 mm) was the weak part, not the board. The designer keeps the full bus together on 5 of 6 (…",
  "created": "2026-11-09T01:26:17",
  "by": "lead",
  "cycle": "20261109-012330-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261109-012330-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-09T01:33:25",
+   "by": "lead",
+   "cycle": "20261109-013146-c1",
+   "what": "stopped: Diagnose answered: a clean ribbon-wide corridor (0.05 mm grid A*, true clearance + half band width) exists on 6 of 6 karabas bus entries on both layers, path 0.9-1.0x straight (J6-U2 21 mm, RN5-U6 63, J5-U6 73, U1-U2 4-net 21), so E470's ribbon search (1-2 of 25-40 tries, tol-0.3 simplify…"
   }
- ]
+ ],
+ "ended": "2026-11-09T01:33:25"
 }
