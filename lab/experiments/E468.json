@@ -1,0 +1,47 @@
+{
+ "id": "E468",
+ "title": "Karabas bus ends: lanes or end shape? Designer's pin exits laid beside our ribbons",
+ "directive": "D002",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The karabas ribbon ends fail because our lanes (E465 lay) sit in the designer's escape zone in front of the pins, not because of the end shape; the designer's own pad-to-via/hop copper will not fit beside our lanes but fits beside the designer's.",
+ "change": "No router change. Put the designer's end copper (pad to first via or hop, per net, for the 38 ends at U2/U1/U6/RN5/J5/J6) onto the E465 lay and onto the designer's own lanes; count fits per pin group; list which of our ribbons sit in each part's escape zone (mm); measure lateral via pitch, via size per bundle and J5/J6 approach direction.",
+ "check": "Per-pin-group table: designer ends on our lanes vs on designer lanes (base rate, expect ~26/26 SMD, ~12/12 TH). If designer-on-ours fits <=13 of 26 SMD while base >=24, the failing part is lane positions/lay order; if designer-on-ours >=20 of 26, the failing part is the end shape.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "Runs the control that E466 and E467 never ran: the designer's own end copper laid against our lanes, with a designer-on-designer base rate; measures, no new end shape.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-09T00:20:44",
+ "by": "lead",
+ "cycle": "20261109-001841-c1",
+ "similar": [
+  {
+   "id": "E466",
+   "score": 0.38
+  },
+  {
+   "id": "E465",
+   "score": 0.36
+  },
+  {
+   "id": "E457",
+   "score": 0.34
+  }
+ ],
+ "tasks": [],
+ "target": "via and wires on karabas-nano: E465 laid 777 of the designer's 889 mm of bus ribbons at import but its ends fail; E467 whole-bundle fans fit 6 of 26 SMD and 1 of 12 TH ends (gate 20/10); 10 opens (via 1, wires 9), vias 426 vs designer 555",
+ "history": [
+  {
+   "when": "2026-11-09T00:20:44",
+   "by": "lead",
+   "cycle": "20261109-001841-c1",
+   "what": "created"
+  }
+ ]
+}
