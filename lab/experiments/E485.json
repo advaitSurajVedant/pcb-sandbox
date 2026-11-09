@@ -23,6 +23,12 @@
    "cycle": "20261109-120544-c1",
    "by": "builder",
    "note": "s2: corridor search on pads+edge+keepout; checker 0/471 on F.Cu and B.Cu; designer is two-layer"
+  },
+  {
+   "when": "2026-11-09T12:23:28",
+   "cycle": "20261109-121949-c1",
+   "by": "builder",
+   "note": "s3: A/B/C Aleste launcher + dry-run"
   }
  ],
  "status": "running",
