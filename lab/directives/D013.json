@@ -17,7 +17,8 @@
   "E207",
   "E213",
   "E469",
-  "E470"
+  "E470",
+  "E471"
  ],
  "result": "",
  "owner_note": "",
@@ -129,6 +130,12 @@
    "by": "lead",
    "cycle": "20261109-010057-c1",
    "what": "experiment E470: Karabas bus ribbons laid whole from the pin fans outward: each bundle's ribbon search starts and ends at its own fan-end points, lane order from the fan order,…"
+  },
+  {
+   "when": "2026-11-09T01:26:17",
+   "by": "lead",
+   "cycle": "20261109-012330-c1",
+   "what": "experiment E471: Karabas bus ribbons: does a clean ribbon-wide corridor exist between the fan ends, and does the designer's bus stay together there?"
   }
  ]
 }

@@ -25,11 +25,11 @@
    "note": "step 2 dry fit: free-side exits, shared pin rows, no TH fans"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The ribbon search between the fan ends is the part that fails on karabas-nano, not the pin-row ends any more: free-side exits built all 6 entries (24 of 24 rows joined 2, was 3 of 6 built), but the fan-end-to-fan-end search found a path in only 1-2 of 25-40 tries per bundle (end_blocked/exhausted) and its simplified path (tol 0.3) cuts pads: 4 of 6 ribbons run through foreign pads 10-100 mm each,…",
  "created": "2026-11-09T01:03:38",
  "by": "lead",
  "cycle": "20261109-010057-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261109-010057-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-09T01:26:08",
+   "by": "lead",
+   "cycle": "20261109-012330-c1",
+   "what": "stopped: The ribbon search between the fan ends is the part that fails on karabas-nano, not the pin-row ends any more: free-side exits built all 6 entries (24 of 24 rows joined 2, was 3 of 6 built), but the fan-end-to-fan-end search found a path in only 1-2 of 25-40 tries per bundle (end_blocked/ex…"
   }
- ]
+ ],
+ "ended": "2026-11-09T01:26:08"
 }

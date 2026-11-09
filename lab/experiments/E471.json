@@ -1,0 +1,47 @@
+{
+ "id": "E471",
+ "title": "Karabas bus ribbons: does a clean ribbon-wide corridor exist between the fan ends, and does the designer's bus stay together there?",
+ "directive": "D013",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "E470's ribbon search failed (1-2 of 25-40 tries, pad-hit 562 mm). Either the search is bad (a clean corridor exists that a proper grid search finds) or there is no ribbon-wide corridor and the designer splits the bus there too.",
+ "change": "No router change, no job. Script on E470 s2's fan ends (lay2) and the designer board: per entry, (1) pad/keepout occupancy grid at 0.05 mm inflated by clearance + half ribbon width, A* fan end to fan end on each layer and with one via row, path length and pad-hit mm 0 by construction, no simplification; (2) the designer's side-by-side mm between the same fan ends counted once, the max lanes apart and where the bus splits.",
+ "check": "runs/builder/e471/s1.md table of the 6 entries: corridor found y/n per layer, our A* mm vs designer mm, designer kept-together share between fans. Rule: corridor found on >=4 of 6 -> the next core version replaces the ribbon search with this grid search; designer splits on >=4 of 6 -> karabas ribbons are not the lever, move the main bet to the board with the largest count-once gap on the newest run.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "Measures whether a corridor exists (grid search with true clearance, designer split points), not another pin-row-end patch; E447/E448 measured gaps at the pin row, not the corridor between fans.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-09T01:26:17",
+ "by": "lead",
+ "cycle": "20261109-012330-c1",
+ "similar": [
+  {
+   "id": "E089",
+   "score": 0.38
+  },
+  {
+   "id": "E090",
+   "score": 0.38
+  },
+  {
+   "id": "E106",
+   "score": 0.37
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano: E470 s2 ribbon search 1-2 of 25-40 tries per bundle, pad-hit 562.5 mm, 285 clash pairs; v40 10 open (9 wires, 1 via)",
+ "history": [
+  {
+   "when": "2026-11-09T01:26:17",
+   "by": "lead",
+   "cycle": "20261109-012330-c1",
+   "what": "created"
+  }
+ ]
+}
