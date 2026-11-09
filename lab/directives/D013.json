@@ -4,8 +4,8 @@
  "when": "2026-10-28T13:00:22",
  "source": "dashboard",
  "status": "planned",
- "reading": "On karabas-nano, wires should leave each long pin row (chip edges, connectors) side by side and stay parallel as the designer's do, accepting up to about 15% more length on those nets, so later wires are no longer blocked; you listed five ideas to try in order.",
- "plan": "The designer's own layer-change spots did not help: offered on the 38 blocked nets and the nets in their way, they made karabas-nano worse (41 open connections on average, 54 with random spots nearby, against 22 before), and blocked wires fell only from about 15 to 11. Together with the three earlier tests that laid ribbons before the outside router, this says: whatever we fix in place before that router makes karabas worse. So idea 5 now goes into our own router: each bundle's wires are laid one at a time on both layers, and each wire's cost is its length plus a charge for every bend, every layer change and every step away from the wire beside it, with layer changes only behind the pin row (your idea 1). It is the next builder step after the bundle-learning data (first step this cycle or the next); it must lay at least 70 of the 87 planned wires with no new rule errors and keep 60% of the designer's side-by-side length before a full route is tried.",
+ "reading": "Lay karabas-nano's buses at the chips on the left side by side, as the designer did",
+ "plan": "E475 stopped (at most 21 mm gain); E476 measures the real count-once gap left on karabas's J5-RN5, RN5-U6, J6-U2 beside every other board, then the next core version goes where the gap is",
  "question": "",
  "experiments": [
   "E197",
@@ -22,7 +22,8 @@
   "E472",
   "E473",
   "E474",
-  "E475"
+  "E475",
+  "E476"
  ],
  "result": "",
  "owner_note": "",
@@ -164,6 +165,12 @@
    "by": "lead",
    "cycle": "20261109-024950-c1",
    "what": "experiment E475: Karabas buses laid pin to pin, one wire at a time with the hug bonus, no separate fan stage"
+  },
+  {
+   "when": "2026-11-09T03:21:11",
+   "by": "lead",
+   "cycle": "20261109-031653-c1",
+   "what": "read: E475 stopped (at most 21 mm gain); E476 measures the real count-once gap left on karabas's J5-RN5, RN5-U6, J6-U2 beside every other board, then the next core version goes where the gap is"
   }
  ]
 }

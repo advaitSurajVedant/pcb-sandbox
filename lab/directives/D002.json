@@ -79,7 +79,8 @@
   "E465",
   "E466",
   "E467",
-  "E468"
+  "E468",
+  "E476"
  ],
  "result": "",
  "owner_note": "",
@@ -713,6 +714,12 @@
    "by": "lead",
    "cycle": "20261109-001841-c1",
    "what": "experiment E468: Karabas bus ends: lanes or end shape? Designer's pin exits laid beside our ribbons"
+  },
+  {
+   "when": "2026-11-09T03:19:16",
+   "by": "lead",
+   "cycle": "20261109-031653-c1",
+   "what": "experiment E476: Where is the real bus gap: count-once side-by-side loss per board and bundle on v64"
   }
  ]
 }

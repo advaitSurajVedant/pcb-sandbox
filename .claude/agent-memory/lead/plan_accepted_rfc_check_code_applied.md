@@ -9,3 +9,5 @@ Before targeting a number the brief prints, check that any accepted RFC about ho
 **Why:** E459-E461 and the STATUS "three quarters of the shortfall" claim rested on the inflated sum; E255 had already measured count-once (0.457) on 10-30.
 
 **How to apply:** at PLAN, grep `^status|^decision` in RFCs STATUS cites as open, and for accepted ones grep the code path. Inflated measure → builder counts in script (E462) and a [human] line asks to apply it. See [[plan-topn-diag-sum-vs-target-gap]].
+
+Second incident (11-09, E475): bundles still credits shared nets to several bundle ids (karabas /KB5-7: J5-RN5 and RN5-U6 both 75.7 mm; J5-RN5 holds 23.7 mm copper), so the s2 gate "151 mm" was really <=99. Rule: every core bead's gate counts side-by-side mm by the builder's own script, each wire once, by bundle id; never the tool's summary or per-bundle line. Identical pair numbers = this bug. RFC 2026-11-09-apply-count-once-bundle-score asks to apply it.

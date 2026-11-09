@@ -1,0 +1,56 @@
+{
+ "id": "E476",
+ "title": "Where is the real bus gap: count-once side-by-side loss per board and bundle on v64",
+ "directive": "D002",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Counted once per wire, the side-by-side gap to the designers sits on a few boards and bundles other than karabas's two left-side buses, and most of it is on nets our plan does carry (so a plan-first version has a lever there).",
+ "change": "No router change. A builder script reads the v64 run-3 boards and the designers' boards, assigns each wire's side-by-side length once (to the bundle where the designer keeps the most), and splits each board's gap into nets the trunk plan carries and nets it does not.",
+ "check": "runs/builder/e476/read.md: a table of every unclean or gap board: designer mm, ours mm, gap mm (count-once), share on planned nets, top 3 bundles by gap with their nets; totals must reconcile with Aleste's known count-once gap (about 1992 mm, E461) within 10%. Decision rule: the next core version targets the board+bundles holding the largest planned-net gap; if under 30% of the total gap is on planned nets, the next core step widens the plan's net coverage instead.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E461 split only Aleste and E463 only karabas; this ranks all boards count-once by bundle id, from the plan's and designers' own wires, not the tool's per-pair lines that double counted twice.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-09T03:19:16",
+ "by": "lead",
+ "cycle": "20261109-031653-c1",
+ "similar": [
+  {
+   "id": "E461",
+   "score": 0.52
+  },
+  {
+   "id": "E255",
+   "score": 0.46
+  },
+  {
+   "id": "E334",
+   "score": 0.45
+  }
+ ],
+ "tasks": [],
+ "target": "wires on Aleste, karabas-nano, PSLab, 120-channel-test: brief's bundle score 0.483 is double counted (Aleste gap 5806 mm read vs about 1992 real; E475 151 mm read vs at most 99 real); the real per-board gap is unknown",
+ "history": [
+  {
+   "when": "2026-11-09T03:19:16",
+   "by": "lead",
+   "cycle": "20261109-031653-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-11-09T03:21:11",
+   "by": "lead",
+   "cycle": "20261109-031653-c1",
+   "what": "also carries out D013"
+  }
+ ],
+ "directives": [
+  "D013"
+ ]
+}

@@ -32,7 +32,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [lab.py logs a step start+done as 2 (E464 2/3 after s1) → check steps list, `exp budget --add 1 --why`; screens budget 4](plan_step_count_start_done_twice.md) — 11-08
 - [Keep/hop version capped by planned mm (E463 311 of 889) → check plan vs designer first; lay is lever (E465)](plan_keep_needs_planned_mm_first.md) — 11-08
 - [Diag names board → shape version by older lessons on it (E462→E463 group hop, not E458 lane)](plan_version_shape_from_prior_lesson.md) — 11-08
-- [Accepted RFC only partly applied (count-once bundle 11-03, not in autopsy.py) → E459-E461 chased inflated 5806 mm; grep code](plan_accepted_rfc_check_code_applied.md) — 11-08
+- [Accepted RFC only partly applied (count-once 11-03): E459-E461 5806 mm and E475 151 mm both false → gate by own script](plan_accepted_rfc_check_code_applied.md) — 11-09
 - [Top-N diag answered but top 5 held ~1240 of 5806 mm gap (E460) → sum vs target, then split the whole gap (E461)](plan_topn_diag_sum_vs_target_gap.md) — 11-08
 - [Diag contradicts old lesson + plan read 0 mm by key mismatch (E460 vs E438) → recheck old keying first](plan_diag_contradicts_earlier_lesson_recheck_key.md) — 11-08
 - [Brief autopsy pinned to v40 (Aleste gap 13920 vs 5806 in v64) → rank from newest lineage; read exp similar lessons first (E459 dup)](plan_brief_autopsy_pinned_old_run.md) — 11-08
