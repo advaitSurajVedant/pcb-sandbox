@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-09T10:01:55",
+   "cycle": "20261109-095645-c1",
+   "by": "builder",
+   "note": "measure route order and length/angle of wire-blocked opens"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
