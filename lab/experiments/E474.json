@@ -7,7 +7,7 @@
  "hypothesis": "One half of our bus construction (pin fans or ribbon search/layer choice) carries most of the 144 clashes; designer fans + our ribbon search, and our fans + designer ribbons, show which; copying the designer's shape on that half (F.Cu fans, late drop to B.Cu, long J5 fans, mixed layers on J5/RN5) brings clashes to 0 and side-by-side >= 650 mm",
  "change": "Step 1 (no job): fix the gate's whole-pin pad check with the existing true-shape pad code (E343: scripts/e343_patch2.py, scripts/p0_pad_shapes.py) and cut designer copper to the bundle span; re-run designer through it. Then two hybrid dry fits: (A) designer fans fixed + E472 grid ribbon search between designer fan ends; (B) E472 row b fans + designer lanes. Step 2: build only the half step 1 names. Steps 3-4: job vs plain in the same job.",
  "check": "Step 1: designer whole-pin fit >= 27/30 with clash 0 (if not, report the clearance value the gate uses, don't chase shapes); clash pairs by kind for A and B. Step 2 GO: own clash 0, side-by-side >= 650 mm count-once, J5-RN5 >= 150 and RN5-U6 >= 100 mm. Steps 3-4: karabas opens and count-once bundle mm vs plain in the same job.",
- "budget": 4,
+ "budget": 5,
  "why_budget": "",
  "why_new": "E465-E472 each built a whole construction of our own; none tested a hybrid of designer copper with our search. E473 gave the designer's per-chip fans and lanes as tagged copper (fans.json), so each half can be swapped in alone to find which one fails.",
  "bugfix": "",
@@ -35,6 +35,12 @@
    "cycle": "20261109-023043-c1",
    "by": "builder",
    "note": "s3: clean oracle rows 1-3; hug per-wire best 21/24, gate not met"
+  },
+  {
+   "when": "2026-11-09T02:45:12",
+   "cycle": "20261109-024059-c1",
+   "by": "builder",
+   "note": "s4: mid-route vias + own fans hug lanes"
   }
  ],
  "status": "running",
@@ -67,6 +73,12 @@
    "by": "lead",
    "cycle": "20261109-021255-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-09T02:43:04",
+   "by": "lead",
+   "cycle": "20261109-024059-c1",
+   "what": "budget +1: Hard stop extension. Log counts s2 twice (start+done): 3 real steps used. s3 row 2 (per-wire A* + hug, designer fans fixed) laid 21/24 with 0 lane clashes and x11 side-by-side vs plain; not E213 (lane weight 1-20 failed there with our own ends: the difference is the ends, not the weight)…"
   }
  ]
 }
