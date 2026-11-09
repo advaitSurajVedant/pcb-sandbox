@@ -29,6 +29,12 @@
    "cycle": "20261109-030211-c1",
    "by": "builder",
    "note": "s2: karabas pin-to-pin router mode + launcher dry-run"
+  },
+  {
+   "when": "2026-11-09T03:14:34",
+   "cycle": "20261109-031117-c1",
+   "by": "builder",
+   "note": "s3: recount per-pair sbs, launch karabas e475 vs plain"
   }
  ],
  "status": "running",
