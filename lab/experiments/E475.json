@@ -7,7 +7,7 @@
  "hypothesis": "The hug search that laid 21/24 bus wires clean between the designer's fans also lays them clean from the pins themselves, so no fan construction is needed; E472's fans were the failing substitute, not the part.",
  "change": "Step 1 (no job, dry fit, scripts/): reuse E474 s3 row 2's per-wire A* + hug bonus 0.5 (scripts/e474_s3.py), but start and end each of the 24 bus wires at its own pad, with no fans fixed (E472 and designer fans both removed); lay in pin order along each row, outer pins first. Control row on the same pins in the same script: E213's k*distance lane cost (k=5) instead of the hug bonus. Report per row: laid /24, clash pairs (true pads, clearance 0.2), loose ends, sbs J5-RN5 and RN5-U6 (s4 ceilings 242.3/163.5). Step 2 only if step 1 passes: mode in router/core, launcher dry-run (karabas beside plain in one job). Step 3: launch.",
  "check": "Step 1 gate: hug row laid >= 21/24, clash pairs <= 10, J5-RN5 >= 80 mm and RN5-U6 >= 80 mm. Pass -> step 2. Fail with clashes at the pin ends -> fans are the part, main bet leaves karabas. Fail with sbs near the control (E213's 19%) -> the designer's fans did the hugging.",
- "budget": 4,
+ "budget": 5,
  "why_budget": "",
  "why_new": "Two differences: no fan stage at all (E472/E474 fixed pre-built fans and those fans clashed with each other); and the hug bonus that pulled x11 in E474 s3, which E213 (k*distance lane cost from the pins, 74/87 laid, 19% beside) never ran. A control row runs E213's cost on the same pins.",
  "bugfix": "",
@@ -67,6 +67,12 @@
    "by": "lead",
    "cycle": "20261109-030211-c1",
    "what": "budget +1: builder logged s1 start and done as two steps; s1 gate missed RN5-U6 by 4 mm (76 vs 80) but neither written fail branch fired (0 pin-end clashes; control 2.5/1.5) and plain v64 c3 keeps only 46.1/31.5 mm on J5-RN5/RN5-U6, so step 2 (router mode) + step 3 (launch) go ahead"
+  },
+  {
+   "when": "2026-11-09T03:13:18",
+   "by": "lead",
+   "cycle": "20261109-031117-c1",
+   "what": "budget +1: s2 start and done log as 2 steps; launch s3 needs one step, rows read by lead at PLAN"
   }
  ]
 }

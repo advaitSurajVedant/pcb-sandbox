@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Summed gate parts identical after asymmetric change (E475 s2 75.7=75.7) → per-bundle-id recount first in launch bead](plan_identical_pair_numbers_recount_before_launch.md) — 11-09
 - [Gate missed absolute bar by 4 mm, no fail branch fired (E475 s1 76/80) → read plain's mm on same bundles (46/32), go only for bundles beating plain](plan_gate_miss_absolute_check_plain_baseline.md) — 11-09
 - ["Fans are the part" measured on E472's fans only (E474 s4 72 clash) → fan-less pin-to-pin hug row + E213 control (E475)](plan_part_fails_on_substitute_run_fanless_control.md) — 11-09
 - [Stop rule tripped but its reason refuted (E474 s3 hug 21/24, 0 clash) → extend once for the untested half: our fans + hug](plan_stop_rule_trigger_vs_reason.md) — 11-09
