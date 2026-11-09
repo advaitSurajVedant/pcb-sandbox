@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E350 gave the old lane search the check's pad model; E470 ran that same lane search between fan ends. This one replaces the search: one band-wide grid A* (proved by E471 to find all 6 corridors), from the fixed real fan ends with a taper where they are blocked, ribbons laid in sequence as obstacles, and no unchecked simplify.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-09T01:34:59",
+   "cycle": "20261109-013146-c1",
+   "by": "builder",
+   "note": "dry-fit grid ribbons from real fan ends"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
