@@ -1,0 +1,47 @@
+{
+ "id": "E474",
+ "title": "Karabas buses: which half to copy, the designer's fans or its ribbons? Hybrid dry fits, then build that half",
+ "directive": "D013",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "One half of our bus construction (pin fans or ribbon search/layer choice) carries most of the 144 clashes; designer fans + our ribbon search, and our fans + designer ribbons, show which; copying the designer's shape on that half (F.Cu fans, late drop to B.Cu, long J5 fans, mixed layers on J5/RN5) brings clashes to 0 and side-by-side >= 650 mm",
+ "change": "Step 1 (no job): fix the gate's whole-pin pad check with the existing true-shape pad code (E343: scripts/e343_patch2.py, scripts/p0_pad_shapes.py) and cut designer copper to the bundle span; re-run designer through it. Then two hybrid dry fits: (A) designer fans fixed + E472 grid ribbon search between designer fan ends; (B) E472 row b fans + designer lanes. Step 2: build only the half step 1 names. Steps 3-4: job vs plain in the same job.",
+ "check": "Step 1: designer whole-pin fit >= 27/30 with clash 0 (if not, report the clearance value the gate uses, don't chase shapes); clash pairs by kind for A and B. Step 2 GO: own clash 0, side-by-side >= 650 mm count-once, J5-RN5 >= 150 and RN5-U6 >= 100 mm. Steps 3-4: karabas opens and count-once bundle mm vs plain in the same job.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E465-E472 each built a whole construction of our own; none tested a hybrid of designer copper with our search. E473 gave the designer's per-chip fans and lanes as tagged copper (fans.json), so each half can be swapped in alone to find which one fails.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-09T02:15:18",
+ "by": "lead",
+ "cycle": "20261109-021255-c1",
+ "similar": [
+  {
+   "id": "E470",
+   "score": 0.53
+  },
+  {
+   "id": "E473",
+   "score": 0.5
+  },
+  {
+   "id": "E472",
+   "score": 0.37
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano: v64 run 3 has 16 opens (wires 15); our E472 row b lay has 144 own clash pairs (lane-lane 52, fan-fan 40, fan-lane 27) where the designer's copper has 0; side by side 387.6 of 844.6 mm, J5-RN5 15 of 242 and RN5-U6 9 of 164",
+ "history": [
+  {
+   "when": "2026-11-09T02:15:18",
+   "by": "lead",
+   "cycle": "20261109-021255-c1",
+   "what": "created"
+  }
+ ]
+}
