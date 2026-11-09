@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Weak diag on directive idea → still try small (E479→E482); order only via --fr-staged; fr-wrapper lever refused](plan_weak_diag_directive_try_staged.md) — 11-09
 - [exp new "tried before" list may still create the exp (E479+dup E480); directive read overwrites reading/plan](plan_exp_new_refusal_still_creates.md) — 11-09
 - [Locked plan erased 3rd time (E478 s3 7/100 wires, legalize shorts 170 v 36) → stage table by coords + import-clash split before new shape](plan_locked_plan_erased_third_time_stage_split.md) — 11-09
 - [Paper gate on plain's crossers (E478 s1 72%<80%) = substitute → drop bar, fix hop rows off pads, run same-job](plan_paper_gate_on_plain_crossers.md) — 11-09

@@ -4,13 +4,14 @@
  "when": "2026-11-09T09:38:47",
  "source": "dashboard",
  "status": "planned",
- "reading": "Three things. (1) Route the parts whose connections are shortest first: they have the fewest ways to go, while far-apart parts have many. (2) Route by direction: give each net an average angle, sort nets into a few angle groups, and route one group at a time, since parallel wires don't cross. (3) A question: how much control does the AI have over where a wire goes; in extreme cases it should be able to place a route itself. Honest answer to (3): today the AI places routes only as planned copper fixed before the main router (Freerouting) runs, and three times running (tests E465, E477, E478) that planned copper was deleted by our clean-up after it, so the control is real on paper but does not survive yet.",
- "plan": "(1) and (2): we have never tested the routing order (nothing similar in 478 past tests). Freerouting picks its own order now; first step (this cycle, no board run) states that order from the code and log, and measures on the latest failures whether wire-blocked connections are short ones blocked by longer nets, and whether blockers run at another angle; on the designers' boards, whether same-direction nets cross less. If either holds for 60% or more, the next test (E479 step 2 or a follow-up) routes in that order on those boards against the plain router in the same run. (3): test E481, next cycle, checks why our planned copper clashes with Freerouting's wires (did Freerouting see it where we put it); fixing that is what gives the AI real control over a path.",
+ "reading": "Three things. (1) Route the parts whose connections are shortest first: they have the fewest ways to go, while far-apart parts have many. (2) Route by direction: give each net an average angle, sort nets into a few angle groups, and route one group at a time, since parallel wires don't cross. (3) A question: how much control does the AI have over where a wire goes; in extreme cases it should be able to place a route itself. Honest answer to (3): today the AI places routes only as planned copper fixed before the main router (Freerouting) runs, and three tests running (E465, E477, E478) saw our clean-up delete that copper, so the control is real on paper but does not survive yet.",
+ "plan": "Measured first (E479, no board run): our main router has no order of ours, and it ignores the order nets are listed in; of 26 connections blocked by other wires, 42% are blocked mostly by longer nets and 62% by nets at another angle, close to what chance gives, so the evidence is weak. We try both orders anyway, small (E482, 3 steps): route the chosen group alone first, fix its wires, then route the rest, on the 5 boards with these blocks, against the plain router in the same run. First step next builder step after E481 (no board run): build the two groups and dry-run the launcher. (3) E481 checks why our planned copper clashes with the main router's wires; fixing that gives the AI real control over a path.",
  "question": "",
  "experiments": [
   "E479",
   "E480",
-  "E481"
+  "E481",
+  "E482"
  ],
  "result": "",
  "owner_note": "",
@@ -50,6 +51,18 @@
    "by": "lead",
    "cycle": "20261109-095645-c1",
    "what": "read: (1) and (2): we have never tested the routing order (nothing similar in 478 past tests). Freerouting picks its own order now; first step (this cycle, no board run) states that order from the code and log, and measures on the latest failures whether wire-blocked connections are short ones bloc…"
+  },
+  {
+   "when": "2026-11-09T10:07:32",
+   "by": "lead",
+   "cycle": "20261109-100616-c1",
+   "what": "experiment E482: Route in stages by D017's order: shortest connections first, or one direction group at a time, against plain in the same job"
+  },
+  {
+   "when": "2026-11-09T10:07:45",
+   "by": "lead",
+   "cycle": "20261109-100616-c1",
+   "what": "read: Measured first (E479, no board run): our main router has no order of ours, and it ignores the order nets are listed in; of 26 connections blocked by other wires, 42% are blocked mostly by longer nets and 62% by nets at another angle, close to what chance gives, so the evidence is weak. We try…"
   }
  ]
 }
