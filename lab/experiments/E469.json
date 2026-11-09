@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E353/E276/E135/E466 put a via row at the ribbon end or beside the pad row with lanes still under the pins; E467 fanned the whole bundle to via pitch in front of the pins. This one removes the ribbon from the exit area entirely and anchors the far-layer ribbon at the stub + first-via distance, per pin; no lane runs between vias (1.0 mm pitch minus 0.8 mm via leaves 0.2 mm, no lane fits).",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-09T00:37:27",
+   "cycle": "20261109-003243-c1",
+   "by": "builder",
+   "note": "dry fit: cut ribbon out of exit zones + 26 pin vias"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
