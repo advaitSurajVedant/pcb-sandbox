@@ -1,0 +1,47 @@
+{
+ "id": "E475",
+ "title": "Karabas buses laid pin to pin, one wire at a time with the hug bonus, no separate fan stage",
+ "directive": "D013",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "The hug search that laid 21/24 bus wires clean between the designer's fans also lays them clean from the pins themselves, so no fan construction is needed; E472's fans were the failing substitute, not the part.",
+ "change": "Step 1 (no job, dry fit, scripts/): reuse E474 s3 row 2's per-wire A* + hug bonus 0.5 (scripts/e474_s3.py), but start and end each of the 24 bus wires at its own pad, with no fans fixed (E472 and designer fans both removed); lay in pin order along each row, outer pins first. Control row on the same pins in the same script: E213's k*distance lane cost (k=5) instead of the hug bonus. Report per row: laid /24, clash pairs (true pads, clearance 0.2), loose ends, sbs J5-RN5 and RN5-U6 (s4 ceilings 242.3/163.5). Step 2 only if step 1 passes: mode in router/core, launcher dry-run (karabas beside plain in one job). Step 3: launch.",
+ "check": "Step 1 gate: hug row laid >= 21/24, clash pairs <= 10, J5-RN5 >= 80 mm and RN5-U6 >= 80 mm. Pass -> step 2. Fail with clashes at the pin ends -> fans are the part, main bet leaves karabas. Fail with sbs near the control (E213's 19%) -> the designer's fans did the hugging.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "Two differences: no fan stage at all (E472/E474 fixed pre-built fans and those fans clashed with each other); and the hug bonus that pulled x11 in E474 s3, which E213 (k*distance lane cost from the pins, 74/87 laid, 19% beside) never ran. A control row runs E213's cost on the same pins.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-09T02:52:22",
+ "by": "lead",
+ "cycle": "20261109-024950-c1",
+ "similar": [
+  {
+   "id": "E474",
+   "score": 0.45
+  },
+  {
+   "id": "E470",
+   "score": 0.43
+  },
+  {
+   "id": "E473",
+   "score": 0.34
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano: v64 run 3 has 16 opens (wires 15); E474 s4 our E472 fans + hug lanes 20/24 laid, 72 clash pairs (fan-fan 40); designer fans + hug lanes 21/24, 0 clashes, J5-RN5 111 / RN5-U6 109 mm",
+ "history": [
+  {
+   "when": "2026-11-09T02:52:22",
+   "by": "lead",
+   "cycle": "20261109-024950-c1",
+   "what": "created"
+  }
+ ]
+}
