@@ -16,7 +16,8 @@
   "E205",
   "E207",
   "E213",
-  "E469"
+  "E469",
+  "E470"
  ],
  "result": "",
  "owner_note": "",
@@ -122,6 +123,12 @@
    "by": "lead",
    "cycle": "20261109-003243-c1",
    "what": "experiment E469: Karabas bus ribbons stop at each chip's exit area: per pin a short pad-layer stub and one via; the far-layer ribbon starts at that via row, none runs under the…"
+  },
+  {
+   "when": "2026-11-09T01:03:38",
+   "by": "lead",
+   "cycle": "20261109-010057-c1",
+   "what": "experiment E470: Karabas bus ribbons laid whole from the pin fans outward: each bundle's ribbon search starts and ends at its own fan-end points, lane order from the fan order,…"
   }
  ]
 }
