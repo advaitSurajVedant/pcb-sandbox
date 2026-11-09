@@ -17,6 +17,12 @@
    "cycle": "20261109-115531-c1",
    "by": "builder",
    "note": "s1: plan KK0-2 one layer >=0.9 pitch, end vias only; corridor + crossers check"
+  },
+  {
+   "when": "2026-11-09T12:18:23",
+   "cycle": "20261109-120544-c1",
+   "by": "builder",
+   "note": "s2: corridor search on pads+edge+keepout; checker 0/471 on F.Cu and B.Cu; designer is two-layer"
   }
  ],
  "status": "running",
