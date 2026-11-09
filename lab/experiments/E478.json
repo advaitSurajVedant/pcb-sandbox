@@ -23,6 +23,12 @@
    "cycle": "20261109-065344-c1",
    "by": "builder",
    "note": "s2 pad-free hop plan 8/8 fit, plan file, launcher, dry-run"
+  },
+  {
+   "when": "2026-11-09T07:02:58",
+   "cycle": "20261109-070125-c1",
+   "by": "builder",
+   "note": "launch A plain vs B plan on Aleste; write s4 reader"
   }
  ],
  "status": "running",
