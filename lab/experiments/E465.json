@@ -41,6 +41,12 @@
    "cycle": "20261108-211748-c1",
    "by": "builder",
    "note": "set E322_TRUNKS for fix arm, local import run, dry-run"
+  },
+  {
+   "when": "2026-11-08T23:46:22",
+   "cycle": "20261108-234158-c1",
+   "by": "builder",
+   "note": "s8: split removals, locked legalize trial -> STOP"
   }
  ],
  "status": "running",
