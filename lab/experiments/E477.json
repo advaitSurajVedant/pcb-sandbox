@@ -35,6 +35,18 @@
    "cycle": "20261109-034748-c1",
    "by": "builder",
    "note": "launch s4 selective-fix job"
+  },
+  {
+   "when": "2026-11-09T06:41:28",
+   "cycle": "20261109-063730-c1",
+   "by": "builder",
+   "note": "s5: unit check, noise band, designer crosser-layer table"
+  },
+  {
+   "when": "2026-11-09T06:44:50",
+   "cycle": "20261109-063730-c1",
+   "by": "builder",
+   "note": "s5 done"
   }
  ],
  "status": "running",
