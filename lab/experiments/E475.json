@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "Two differences: no fan stage at all (E472/E474 fixed pre-built fans and those fans clashed with each other); and the hug bonus that pulled x11 in E474 s3, which E213 (k*distance lane cost from the pins, 74/87 laid, 19% beside) never ran. A control row runs E213's cost on the same pins.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-09T02:54:37",
+   "cycle": "20261109-024950-c1",
+   "by": "builder",
+   "note": "pin-to-pin bus dry fit, hug vs E213 control"
+  },
+  {
+   "when": "2026-11-09T03:00:41",
+   "cycle": "20261109-024950-c1",
+   "by": "builder",
+   "note": "s1 done: H 22/24 clash 6 sbs 83.4/76.0 (gate misses RN5-U6 by 4mm); C control 2.5/1.5"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
