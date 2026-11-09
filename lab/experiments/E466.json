@@ -19,11 +19,11 @@
    "note": "diagnose: table A lay stop rule for 38 loose ends, table B designer pin-end vias, dry fit"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The ribbon lay's pin-row ends are the part that fails, and a via row at the pins can't fix them: the lay starts each ribbon 1.5-4 mm outside the pin row by design and lays no stub, then fit() trims; a 0.8 mm via needs 0.6 mm to the next lane but lanes are 0.45 mm apart, so 0 of 20 SMD ends fit a via at the ribbon end (34 track, 10 pad, 3 via hits; 6 of 26 matched no same-net pad). The designer pu…",
  "created": "2026-11-08T23:58:28",
  "by": "lead",
  "cycle": "20261108-235613-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261108-235613-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-09T00:05:21",
+   "by": "lead",
+   "cycle": "20261109-000239-c1",
+   "what": "stopped: The ribbon lay's pin-row ends are the part that fails, and a via row at the pins can't fix them: the lay starts each ribbon 1.5-4 mm outside the pin row by design and lays no stub, then fit() trims; a 0.8 mm via needs 0.6 mm to the next lane but lanes are 0.45 mm apart, so 0 of 20 SMD ends…"
   }
- ]
+ ],
+ "ended": "2026-11-09T00:05:21"
 }
