@@ -17,6 +17,12 @@
    "cycle": "20261109-032459-c1",
    "by": "builder",
    "note": "trace 5 buses plan vs final count-once pair-mm"
+  },
+  {
+   "when": "2026-11-09T03:36:05",
+   "cycle": "20261109-033236-c1",
+   "by": "builder",
+   "note": "locate stage erasing planned buses from kept run files"
   }
  ],
  "status": "running",
