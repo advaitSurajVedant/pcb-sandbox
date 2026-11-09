@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E471/E220/E381 measured corridors; E473 ran the designer through the gate on karabas only. This runs the designer's Aleste clock bus through E483's own checker and measures via size, stagger and per-net layers, the facts the three failed Aleste layouts rest on.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-09T11:53:49",
+   "cycle": "20261109-114829-c1",
+   "by": "builder",
+   "note": "designer KK0/1/2 through unchanged checker: 0 hits; all F.Cu, no mid-bus vias, pitch 0.9-1.27"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
