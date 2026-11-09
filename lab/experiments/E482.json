@@ -17,6 +17,12 @@
    "cycle": "20261109-101307-c1",
    "by": "builder",
    "note": "net groups + launcher dry run"
+  },
+  {
+   "when": "2026-11-09T10:28:07",
+   "cycle": "20261109-102434-c1",
+   "by": "builder",
+   "note": "s2: launch staged-order job (3 arms + 2 plain, 5 boards)"
   }
  ],
  "status": "running",

@@ -1,0 +1,47 @@
+{
+ "id": "E483",
+ "title": "Aleste clock bus: one lane per net, a pitch apart, with each net's own hop via",
+ "directive": "D002",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "E478's bus failed because two of its three nets were drawn on one centreline and their hop vias on one point, not because the board has no room. With one lane per net a pitch apart and each net's hop via at its own spot, the plan has no self-hits, Freerouting loads it with no extra violations, keeps it, and the crossers pass on the free layer.",
+ "change": "Same layer-per-stretch and hop positions as E478 s2's plan (scripts/e478_s2.py); only the transverse lane assignment changes: one centreline per net offset by the pitch, hop row vias one per net at its own offset.",
+ "check": "s1 (no job): scripts/e481_s2.py unchanged on the new plan gives 0 plan-vs-plan pairs (was 128) and E478 s2's hop dry fit passes all rows at the new positions. s2 (no job): Freerouting load count with plan minus without <= 13 (was +182). Fail any -> stop. s3 same-job A plain vs B lane plan on Aleste; s4 read: B opens <= A and <= 57, no new shorts, bus kept side by side (autopsy.py bundles JSON, count-once), crosser vias down.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E478 changed layers per stretch and kept E477's lane geometry, in which KK0 and KK2 share one centreline; this keeps E478's layers and hop places and changes only the lane each net gets (one per net, pitch apart, own hop via). E315 laid lanes from our router's copper; E103 put vias at pads.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-09T10:26:37",
+ "by": "lead",
+ "cycle": "20261109-102434-c1",
+ "similar": [
+  {
+   "id": "E465",
+   "score": 0.27
+  },
+  {
+   "id": "E305",
+   "score": 0.26
+  },
+  {
+   "id": "E478",
+   "score": 0.26
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on Aleste: E478 B's planned bus (100 wires, 24 hop vias) collides with itself: 128 plan-vs-plan hits (35 wire-wire, 30 of them KK0 on KK2's centreline; 75 via-on-wire; 12 hole-hole; 6 KK0/KK2 vias at one point), +182 Freerouting load violations, 93 of 100 wires lost; Aleste opens plain 57",
+ "history": [
+  {
+   "when": "2026-11-09T10:26:37",
+   "by": "lead",
+   "cycle": "20261109-102434-c1",
+   "what": "created"
+  }
+ ]
+}
