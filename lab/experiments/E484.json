@@ -1,0 +1,54 @@
+{
+ "id": "E484",
+ "title": "Aleste clock bus: how does the designer's KK0/KK1/KK2 copper pass the plan checker ours fails (layers, via size, via rows, pitch per stretch)?",
+ "directive": "D002",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Our bus plan fails on a fact we never measured on the designer's board: the designer either uses smaller vias, staggers hop vias, or keeps the three clock nets on different layers where ours share one. Or the checker's via/clearance model is wrong and even the designer fails it.",
+ "change": "No router change, no job. Run the designer's KK0/KK1/KK2 copper through the unchanged checker scripts/e483_run481b.py and tabulate per stretch: layer of each net, via pad/drill on these nets vs our 1.0 mm, vias in a row vs staggered, centre-to-centre pitch; also where the 1.0 mm via comes from (board rule or our padstack).",
+ "check": "Designer plan-vs-plan hits on the same checker. 0 hits -> name which of {smaller via, stagger, per-net layers} the table shows; that is the next core version's shape. >0 hits -> the checker's via/clearance model is the bug to fix before any new plan shape.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E471/E220/E381 measured corridors; E473 ran the designer through the gate on karabas only. This runs the designer's Aleste clock bus through E483's own checker and measures via size, stagger and per-net layers, the facts the three failed Aleste layouts rest on.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-09T11:53:49",
+   "cycle": "20261109-114829-c1",
+   "by": "builder",
+   "note": "designer KK0/1/2 through unchanged checker: 0 hits; all F.Cu, no mid-bus vias, pitch 0.9-1.27"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-09T11:50:45",
+ "by": "lead",
+ "cycle": "20261109-114829-c1",
+ "similar": [
+  {
+   "id": "E478",
+   "score": 0.41
+  },
+  {
+   "id": "E466",
+   "score": 0.28
+  },
+  {
+   "id": "E112",
+   "score": 0.26
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on Aleste: our planned clock bus (100 wires, 24 hop vias) hits itself 128 times at 0.63 mm pitch with 1.0 mm hop vias; 3 lane layouts failed (E478, E483 s1, s1b); Aleste opens plain 57; vias 368 vs designer 1041",
+ "history": [
+  {
+   "when": "2026-11-09T11:50:45",
+   "by": "lead",
+   "cycle": "20261109-114829-c1",
+   "what": "created"
+  }
+ ]
+}

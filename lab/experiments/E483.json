@@ -25,11 +25,11 @@
    "note": "s1b: pad check of original paths on E478 layers, then minimal-shift plan"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The bus layout on one layer per stretch is the part that fails: E478 put Aleste clock nets KK0 and KK2 (on different layers in v64) on one layer 0 mm apart (35 wire pairs, 75 via-on-wire, 6 co-located hop vias). At 0.63 mm pitch a 1.0 mm hop via needs 0.9 mm from every neighbour, so a uniform lane pitch (s1) put 38 of 138 wires on other nets' pads and a minimal-shift pass from the original paths…",
  "created": "2026-11-09T10:26:37",
  "by": "lead",
  "cycle": "20261109-102434-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261109-103655-c1",
    "what": "budget +1: s1 passed its registered check (0 self-hits, 24/24 hop vias fit) but the uniform offset put 38 wires on other-net pads; one extra no-job step (s1b) keeps the original paths and separates only at overlaps before the load check"
+  },
+  {
+   "when": "2026-11-09T11:50:32",
+   "by": "lead",
+   "cycle": "20261109-114829-c1",
+   "what": "stopped: The bus layout on one layer per stretch is the part that fails: E478 put Aleste clock nets KK0 and KK2 (on different layers in v64) on one layer 0 mm apart (35 wire pairs, 75 via-on-wire, 6 co-located hop vias). At 0.63 mm pitch a 1.0 mm hop via needs 0.9 mm from every neighbour, so a unif…"
   }
- ]
+ ],
+ "ended": "2026-11-09T11:50:32"
 }
