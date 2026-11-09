@@ -15,7 +15,8 @@
   "E202",
   "E205",
   "E207",
-  "E213"
+  "E213",
+  "E469"
  ],
  "result": "",
  "owner_note": "",
@@ -115,6 +116,12 @@
    "by": "lead",
    "cycle": "20261029-120209-c1",
    "what": "read: The designer's own layer-change spots did not help: offered on the 38 blocked nets and the nets in their way, they made karabas-nano worse (41 open connections on average, 54 with random spots nearby, against 22 before), and blocked wires fell only from about 15 to 11. Together with the three…"
+  },
+  {
+   "when": "2026-11-09T00:36:09",
+   "by": "lead",
+   "cycle": "20261109-003243-c1",
+   "what": "experiment E469: Karabas bus ribbons stop at each chip's exit area: per pin a short pad-layer stub and one via; the far-layer ribbon starts at that via row, none runs under the…"
   }
  ]
 }

@@ -25,11 +25,11 @@
    "note": "s2: designer layers per zone + hop dry fit"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Layer is not what blocks the bus exits on karabas-nano; the ribbon lanes inside the chips' exit areas are. Our E465 lay already runs on the far layer at U2/U1/U6 (0 mm on the pad layer); moving the rest (59 mm at RN5/J5/J6) left the designer's exits at 15/26 SMD and 8/12 TH (gate 20/9, alone 26/26, 12/12). 8 of 11 SMD misses are the designer's 0.8 mm exit vias landing on our 0.45 mm-pitch lanes i…",
  "created": "2026-11-09T00:20:44",
  "by": "lead",
  "cycle": "20261109-001841-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261109-001841-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-09T00:35:44",
+   "by": "lead",
+   "cycle": "20261109-003243-c1",
+   "what": "stopped: Layer is not what blocks the bus exits on karabas-nano; the ribbon lanes inside the chips' exit areas are. Our E465 lay already runs on the far layer at U2/U1/U6 (0 mm on the pad layer); moving the rest (59 mm at RN5/J5/J6) left the designer's exits at 15/26 SMD and 8/12 TH (gate 20/9, alo…"
   }
- ]
+ ],
+ "ended": "2026-11-09T00:35:44"
 }

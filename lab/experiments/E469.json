@@ -1,0 +1,47 @@
+{
+ "id": "E469",
+ "title": "Karabas bus ribbons stop at each chip's exit area: per pin a short pad-layer stub and one via; the far-layer ribbon starts at that via row, none runs under the…",
+ "directive": "D013",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "The designer's exits fit beside our bus lay once no ribbon runs inside the exit areas: the misses are our lanes under the designer's exit vias, not the layer",
+ "change": "Step 1 (no job, dry fit on the E465 lay): cut every ribbon piece inside each exit area (do not move it), lay the designer's exits, count fit; then add the 26 pin vias at the designer's first-via spots and count again; report via size, clearance and lane pitch used, and which end shape fits. Step 2 (no job): if step 1 passes, the lay computes its own exit areas and via spots from the pins (not the designer's), same counts. Steps 3-4: one karabas run with that lay beside plain in the same job.",
+ "check": "Step 1 GO if, with the in-zone ribbon cut and the 26 pin vias placed, the designer's exits fit at least 20 of 26 surface-pin ends and 9 of 12 through-hole ends, with 0 new other-net pad hits, and ribbon side-by-side mm (count-once, scripts/e468_s2.py's own count, now 824) stays at least 650. NO-GO means other ribbons of the lay, not the ends, fill the exit areas: then the planner must keep all ribbons out of exit areas. Step 3 passes if karabas opens are no more than plain's in the same job and side-by-side mm rises.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E353/E276/E135/E466 put a via row at the ribbon end or beside the pad row with lanes still under the pins; E467 fanned the whole bundle to via pitch in front of the pins. This one removes the ribbon from the exit area entirely and anchors the far-layer ribbon at the stub + first-via distance, per pin; no lane runs between vias (1.0 mm pitch minus 0.8 mm via leaves 0.2 mm, no lane fits).",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-09T00:36:09",
+ "by": "lead",
+ "cycle": "20261109-003243-c1",
+ "similar": [
+  {
+   "id": "E118",
+   "score": 0.47
+  },
+  {
+   "id": "E468",
+   "score": 0.36
+  },
+  {
+   "id": "E236",
+   "score": 0.32
+  }
+ ],
+ "tasks": [],
+ "target": "via and wires on karabas-nano: v40 autopsy 10 open (9 wires, 1 via), vias 426 vs designer 555; E465 lay holds 824 mm of the designer's 889 mm bus but its ends fail: designer exits fit 15/26 SMD, 8/12 TH beside it (alone 26/26, 12/12); 8 of 11 misses are designer 0.8 mm exit vias on our 0.45 mm lanes inside the exit area; with pin vias 10/26, 5/12",
+ "history": [
+  {
+   "when": "2026-11-09T00:36:09",
+   "by": "lead",
+   "cycle": "20261109-003243-c1",
+   "what": "created"
+  }
+ ]
+}

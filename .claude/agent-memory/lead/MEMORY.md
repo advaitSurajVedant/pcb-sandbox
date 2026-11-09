@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Pre-written branch ≠ diag tables (E468 LANE ORDER was via-on-lane in zone) → shape exp from tables, check pitch arithmetic (E469)](plan_prewritten_branch_check_against_data.md) — 11-09
 - [MIXED diag call + hint predicts version under gate (E468 s1 15/26) → last diag step measures the splitting fact (layer in zone)](plan_mixed_call_measure_discriminator_first.md) — 11-09
 - [Two dry-fit fails, control row skipped both times (E467) → diagnose designer-on-ours vs base rate (E468) before a 3rd shape](plan_two_dryfit_fails_run_skipped_control.md) — 11-09
 - [STOP from patching ends alone, not the idea (E467 s1) → keep exp, next step measures designer via pattern first](plan_stop_on_patch_not_idea_measure_designer_pattern.md) — 11-09
