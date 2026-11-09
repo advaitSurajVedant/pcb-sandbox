@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E353 planted via rows mid-path at the leader (27 rows had no place) and E394 snapped ends within 10 um; neither measured where the designer's own via rows and pad-layer stubs sit at the pin rows on karabas, nor which of our lay rules ends same-layer ribbons 1-4 mm early.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-08T23:59:49",
+   "cycle": "20261108-235613-c1",
+   "by": "builder",
+   "note": "diagnose: table A lay stop rule for 38 loose ends, table B designer pin-end vias, dry fit"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
