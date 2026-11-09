@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [FR erases plan (E477 s2) + builder proposes fix type → closed by E329/E312/E458; split crossers/empty/dangling first](plan_fr_rips_plan_check_why_before_fix_type.md) — 11-09
 - ["No snapshot, stage not separable" (E477 s1) but fr-work dsn/ses + old PCB_STAGES runs existed → no-job stage trace](plan_no_snapshot_claim_check_fr_work.md) — 11-09
 - ["Planned gap" = nets in plan, not laid side by side (E476 Aleste KK2 other layer) → sum data/trunks per net+layer before exp](plan_planned_gap_check_plan_file_per_layer.md) — 11-09
 - [Summed gate parts identical after asymmetric change (E475 s2 75.7=75.7) → per-bundle-id recount first in launch bead](plan_identical_pair_numbers_recount_before_launch.md) — 11-09
