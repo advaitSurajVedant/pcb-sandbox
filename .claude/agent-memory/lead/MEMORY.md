@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Oracle NO-GO ran on our known-bad half (E474 s2 designer layers + our fans, 10/24 laid) → clean oracle + control rows (s3)](plan_oracle_contaminated_by_known_bad_half.md) — 11-09
 - [Both halves fail separately (E474 s1 LL 52, FF 40) → per-half gate + ORACLE layer row, per-wire sub-ribbons (s2)](plan_hybrid_split_both_halves_oracle_layer.md) — 11-09
 - [Designer passes gate, our clashes split lane 52/fan 40/fan-lane 27 (E473) → hybrid half-swap dry fits first (E474)](plan_designer_passes_swap_halves.md) — 11-09
 - [Chain loops back to earlier part (E472 s2 fans = E467) → designer copper through our gate + designer shape (E473)](plan_chain_loops_back_run_designer_through_gate.md) — 11-09
