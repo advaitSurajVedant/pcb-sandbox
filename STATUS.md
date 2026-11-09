@@ -2,7 +2,7 @@
 
 ## Now
 - Your advice of today on routing order: the test run started at 10:28 (shortest connections first, or one direction at a time, on 5 boards, with two plain-router copies as the yardstick); it ends near 16:35 and is read right after. No answer needed.
-- Bus wires side by side (main bet): the designer's Aleste clock bus (three wires on the top layer, 0.9 to 1.3 mm apart, layer changes only at the ends) passes our checker. Our first copy of that shape did not: we laid it along the path an earlier run had found for a single wire, and that path runs over rows of pins; in two stretches a pin cluster blocks it and sliding the bus sideways can't clear it. So the spacing was fine; the path was wrong. Next (no board run): search a wider path around those pin clusters, and check it with the same checker, alongside the designer's path as a yardstick. The count of crossing wires with room to change layer is only a guide now, since it was measured on a board already packed with wires; the paired Aleste run against the plain router decides that. That run waits for the routing-order test to free the machine (about 16:35). No answer needed.
+- Bus wires side by side (main bet): we found a path for the Aleste clock bus (three wires, 224 mm, one layer, no layer changes) that clears every pin; the checker finds 0 problems. Correction: the designer's bus is not one layer; it runs round the board edge on both layers with layer changes at the ends. Ours cuts diagonally across the board, so 54 other wires must change layer to cross it. Next (no board run): prepare one Aleste run with three copies: the plain router, plain plus our bus, and plain plus the designer's own bus. If the designer's bus also costs connections, holding any bus in place is the problem; if only ours does, the path is. It runs after the routing-order test frees the machine (about 16:35). No answer needed.
 - Karabas pin rows (your advice of 10-28): the designer's layout there already passed our checker (earlier test); the bus work above is the same method and returns to karabas once a layout works on Aleste. No answer needed.
 - The learning slot stays empty for now on purpose: spend is high today. No answer needed.
 - Your decision of 11-03 to count each wire once in the bus measure is still not in the tool, and it has misled two tests. A request asks to apply it: A (my pick) applies it so the brief's bus line is honest; with no answer every bus test counts by the builder's own script.
@@ -10,13 +10,14 @@
 - Your question, still open (tools change): you approved on 10-28 that our failure check read each board's real pad gap from its project files; replying "A for both" in that request applies it. With no answer, we keep correcting those counts by hand.
 - Your question, still open: which router counts as champion. Records name version 40 (Oct 22); all trials compare with version 63. Name v63 champion (A, my pick), only point the brief at v63 (B), or leave it (C)? With no answer we go on with C.
 - Idle check-ins cost money: the cycle driver wakes for scoring tasks queued behind the Referee's running one. Your question (requests folder): may it ignore them? A (my pick) stops it for good; with no answer I keep chaining them by hand.
-- Spend today: $86 of $140; the next builder step runs no board job. No answer needed.
+- Spend today: $89 of $140; the next builder step runs no board job. No answer needed.
 ## Next
-- E485 s1 NO-GO: lane on v64 KK1 single-wire path, 37/108 wires hit pads; x~199 and 201-222 no shift fits; 0.63 came from v64 copper. Crossers 36/57 no room on packed v64 board: bar dropped (substitute). Budget 4->5.
-- Builder now: E485 s2 (pcb-cif0e, P1, no job): corridor search around pad clusters, gate = unchanged checker 0 hits incl. fans; rows (a) designer centreline width, (b) designer centreline + our construction. Then s3 launcher+dry-run (pcb-cdwuq), s4 launch (pcb-sl14r, after pcb-vlizm), s5 read.
+- E485 s2 GO: corridor 224 mm F.Cu, 0 hits on 471 items, 0 vias; designer KK is 2-layer round the edge (corrects E484). 54 crossers on F.
+- Builder now: E485 s3 (pcb-cdwuq, P1, no job): launcher arms A plain / B our bus / C designer bus locked, dry-run, planned mm count-once, import mm + vias, crosser names. s4 launch (pcb-sl14r, after pcb-vlizm), s5 read.
 - E482 job e482-20261109-102809 running (ETA ~16:34); s3 read (pcb-vlizm, P0, deferred to 17:05).
-- Slots: counted 2 (E482, E485); E413/E429/E450 scoring with no builder bead. No new directives (D017 carried by E482).
+- Slots: counted 2 (E482, E485); E413/E429/E450 scoring. No new directives (D017 carried by E482).
 - Referee: v66 (pcb-hsb0b, running), v67 (pcb-3lrjp), block-one-layer-v1 (pcb-rrc9k), chained by deps.
+
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
 - Own-search finisher v2 (v1 + a round at the board's own gap on a finer grid; E269) under e14 on dev-v2-rs2, one run (Referee pcb-hqkz): gain: clean 46 = v1 46 = v40 46, 0 lost, 0 gained, T0/T1 0; opens 111 vs v1 128; mean T2 .9957 vs .9951; DRC sum 1 vs 1. Autopsy: free 20, via 34, wires 43, walled 14. Champion unchanged.
@@ -48,6 +49,3 @@
 - tidy-small (parked): its numbers are the builder's (informational) until e12 is live. The Referee's rule reads the median board per size band, so a tidy change must act on most boards of a band and move 2 numbers at once; every change tried moved one (vias; side by side). Ours already bends less than many designers on small boards (straightening: 11 closer, 12 further). A single via price for every board lost 3 clean small boards. The scorer's "wires side by side" at 1.25 x the minimum gap is 0 on 24 of 56 designers' boards, so the line measured at 3 x (width + clearance); renders: runs/builder/tidy-small-v1/step4/.
 - Cost (REVIEW c20261023-081143-c1, last day, list price, not a bill): $135.87 over 128 sessions; lead 62 $78.11 (about $1.3 a plan or review), Referee 32 $39.01 (top: one-off scorer steps $2.4-4.2), builder 31 $17.12. No new scripting task (lead steps already follow playbooks).
 
-## Next (PLAN c20261108-135643-c1, 11-08 14:10; detail for agents)
-- E463 stopped at s1: top-5 karabas sets designer 889, cache 356, pass-1 in 311, after 144; pass 1 erases 167, 578 never planned. E465 core (D002) opened: full-length rigid ribbon lay into a new store, s1 GO/STOP; E381/E220 corridor oracles kept less, so s1 must name what cuts chain_trunk.
-- E464 fr-wrapper (D015) s1 first (main bet ran last step). Count-once RFC still unapplied in autopsy.py.
