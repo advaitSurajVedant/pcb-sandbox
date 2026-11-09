@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Corridor GO but 54 crossers (E485 s2) → launcher arm C = designer copper locked, names path vs lock](plan_corridor_go_add_designer_arm.md) — 11-09
 - ["Only if GO" bead goes ready on NO-GO (E485 s1 path not pitch) → respec as fix step, new bead for old content, rechain](plan_gated_bead_respec_on_nogo.md) — 11-09
 - [Designer CLEAN (E484) → shape = old failed E477; why-new names why old result void; s1 corridor+crosser room gate (E485)](plan_designer_clean_reuses_old_shape_why_new.md) — 11-09
 - [3 plan layouts failed on one bus (E483 s1b) → designer copper through SAME checker, via size/stagger/layers, before a 4th shape (E484)](plan_layout_fails_measure_designer_same_checker.md) — 11-09
