@@ -599,3 +599,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-08 10:58 | referee | ok | 2 | 4/359 (50.9k) | 0 | 0 | 1675f8531 | The v64 job is still running, so I'm stopping here. The task is pcb-b9osd, the screen of … |
 | | logbook | | | | | | b7bdb6220 | run history and failures updated |
 
+job-wait e14-v65-r123-20261108-121835 130
