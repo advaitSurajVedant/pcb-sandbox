@@ -23,6 +23,12 @@
    "cycle": "20261109-003929-c1",
    "by": "builder",
    "note": "step 2: exit areas from own pins, fan via rows, dry fit"
+  },
+  {
+   "when": "2026-11-09T00:49:54",
+   "cycle": "20261109-004655-c1",
+   "by": "builder",
+   "note": "step 3: re-fit TH no via, SMD pin-rule side, ribbon re-laid from fan end"
   }
  ],
  "status": "running",
