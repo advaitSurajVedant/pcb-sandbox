@@ -1,0 +1,54 @@
+{
+ "id": "E479",
+ "title": "Routing order: do short connections or crossing directions explain the wire-blocked opens?",
+ "directive": "D017",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Opens blocked by other nets' wires are mostly short connections blocked by longer nets' wires, and the blockers mostly run at a different angle; if so, routing tightest-first and by direction groups (the owner's D017) would free them.",
+ "change": "None (measure). Step 1, no job: state the order our pipeline and Freerouting route connections in now (code + log); for every wires-cause open in the newest autopsy (v65 run, and v64 run 3 for Aleste) compare its pin distance and angle with the blocking wires' nets; same tally on the designer's boards: how often nets in the same 4-way angle group cross vs different groups.",
+ "check": "Two shares decide the follow-up: (a) share of wires-opens whose blockers are longer nets (short-first helps if >= 60%), (b) share whose blockers sit in another angle group (direction groups help if >= 60%, and the designer's same-group crossings are rarer than cross-group ones). Either at >= 60% opens a version that orders by it, with a same-job plain control.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-09T10:01:55",
+   "cycle": "20261109-095645-c1",
+   "by": "builder",
+   "note": "measure route order and length/angle of wire-blocked opens"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-09T09:59:53",
+ "by": "lead",
+ "cycle": "20261109-095645-c1",
+ "similar": [
+  {
+   "id": "E198",
+   "score": 0.34
+  },
+  {
+   "id": "E207",
+   "score": 0.34
+  },
+  {
+   "id": "E397",
+   "score": 0.33
+  }
+ ],
+ "tasks": [],
+ "target": "wires on PSLab, 120-channel, ExG, nunchuk, ponchoeduciaaiot (v65 run: 16 of 46 opens blocked by other nets' wires, PSLab 8) and Aleste (v40 run: 33 of 170)",
+ "history": [
+  {
+   "when": "2026-11-09T09:59:53",
+   "by": "lead",
+   "cycle": "20261109-095645-c1",
+   "what": "created"
+  }
+ ]
+}

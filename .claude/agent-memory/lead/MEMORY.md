@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [exp new "tried before" list may still create the exp (E479+dup E480); directive read overwrites reading/plan](plan_exp_new_refusal_still_creates.md) — 11-09
 - [Locked plan erased 3rd time (E478 s3 7/100 wires, legalize shorts 170 v 36) → stage table by coords + import-clash split before new shape](plan_locked_plan_erased_third_time_stage_split.md) — 11-09
 - [Paper gate on plain's crossers (E478 s1 72%<80%) = substitute → drop bar, fix hop rows off pads, run same-job](plan_paper_gate_on_plain_crossers.md) — 11-09
 - [Locked bus kept but opens 50->95 (E477): plan split bus over 2 layers, crossers needed vias → shared layer per stretch (E478)](plan_locked_bus_cost_is_crosser_vias.md) — 11-09

@@ -82,7 +82,8 @@
   "E468",
   "E476",
   "E477",
-  "E478"
+  "E478",
+  "E481"
  ],
  "result": "",
  "owner_note": "",
@@ -740,6 +741,12 @@
    "by": "lead",
    "cycle": "20261109-064623-c1",
    "what": "experiment E478: Aleste clock bus kept on one layer per stretch, hopping as a group under the crossing wires"
+  },
+  {
+   "when": "2026-11-09T10:00:13",
+   "by": "lead",
+   "cycle": "20261109-095645-c1",
+   "what": "experiment E481: Did Freerouting see the planned bus where we merged it?"
   }
  ]
 }

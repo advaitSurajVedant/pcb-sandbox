@@ -1,0 +1,54 @@
+{
+ "id": "E480",
+ "title": "Routing order: do short connections or crossing directions explain the wire-blocked opens?",
+ "directive": "D017",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Opens blocked by other nets' wires are mostly short connections blocked by longer nets' wires, and the blockers mostly run at a different angle; if so, routing tightest-first and by direction groups (the owner's D017) would free them.",
+ "change": "None (measure). Step 1, no job: state the order our pipeline and Freerouting route connections in now (code + log); for every wires-cause open in the newest autopsy (v65 run, and v64 run 3 for Aleste) compare its pin distance and angle with the blocking wires' nets; same tally on the designer's boards: how often nets in the same 4-way angle group cross vs different groups.",
+ "check": "Two shares decide the follow-up: (a) share of wires-opens whose blockers are longer nets (short-first helps if >= 60%), (b) share whose blockers sit in another angle group (direction groups help if >= 60%, and the designer's same-group crossings are rarer than cross-group ones). Either at >= 60% opens a version that orders by it, with a same-job plain control.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E397 asked whose copper blocks (ours vs Freerouting's); E198/E207 were karabas ribbons and via sites. None measured the routing ORDER: length and angle of each blocked connection against its blockers, nor same- vs cross-direction crossings on designer boards.",
+ "bugfix": "",
+ "steps": [],
+ "status": "stopped",
+ "versions": [],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "Duplicate of E479 created by a repeated command (lead error); no work done, E479 carries D017's order test.",
+ "created": "2026-11-09T10:00:01",
+ "by": "lead",
+ "cycle": "20261109-095645-c1",
+ "similar": [
+  {
+   "id": "E479",
+   "score": 1.0
+  },
+  {
+   "id": "E207",
+   "score": 0.35
+  },
+  {
+   "id": "E198",
+   "score": 0.34
+  }
+ ],
+ "tasks": [],
+ "target": "wires on PSLab, 120-channel, ExG, nunchuk, ponchoeduciaaiot (v65 run: 16 of 46 opens blocked by other nets' wires, PSLab 8) and Aleste (v40 run: 33 of 170)",
+ "history": [
+  {
+   "when": "2026-11-09T10:00:01",
+   "by": "lead",
+   "cycle": "20261109-095645-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-11-09T10:00:12",
+   "by": "lead",
+   "cycle": "20261109-095645-c1",
+   "what": "stopped: Duplicate of E479 created by a repeated command (lead error); no work done, E479 carries D017's order test."
+  }
+ ],
+ "ended": "2026-11-09T10:00:12"
+}
