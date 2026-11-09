@@ -595,3 +595,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-08 13:18 | referee | ok | 3 | 6/376 (85.9k) | 0 | 0 | 1fb68735d | The v65 screen (pcb-x3wrw) is still running, and there is nothing to score yet. It starte… |
 | | logbook | | | | | | 5fd5d3140 | run history and failures updated |
 
+near-cap builder 64
