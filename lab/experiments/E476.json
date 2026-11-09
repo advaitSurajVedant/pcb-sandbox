@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E461 split only Aleste and E463 only karabas; this ranks all boards count-once by bundle id, from the plan's and designers' own wires, not the tool's per-pair lines that double counted twice.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-09T03:21:56",
+   "cycle": "20261109-031653-c1",
+   "by": "builder",
+   "note": "count-once gap script"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
