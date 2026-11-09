@@ -37,11 +37,11 @@
    "note": "s3: recount per-pair sbs, launch karabas e475 vs plain"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The pin-to-pin hug plan's reach is the part that fails on karabas-nano: its 6 fixed bus wires cover only the short J5-RN5 run (3 segments, 23.7 mm of copper); RN5-U6 (69 segments, 239 mm) gets almost nothing, so the true side-by-side sum is at most about 99 mm against plain's 77.6 (gain at most about 21 mm). The s2 gate pass of 151.4 mm was autopsy.py bundles giving one pair's 75.7 mm under two b…",
  "created": "2026-11-09T02:52:22",
  "by": "lead",
  "cycle": "20261109-024950-c1",
@@ -79,6 +79,13 @@
    "by": "lead",
    "cycle": "20261109-031117-c1",
    "what": "budget +1: s2 start and done log as 2 steps; launch s3 needs one step, rows read by lead at PLAN"
+  },
+  {
+   "when": "2026-11-09T03:19:05",
+   "by": "lead",
+   "cycle": "20261109-031653-c1",
+   "what": "stopped: The pin-to-pin hug plan's reach is the part that fails on karabas-nano: its 6 fixed bus wires cover only the short J5-RN5 run (3 segments, 23.7 mm of copper); RN5-U6 (69 segments, 239 mm) gets almost nothing, so the true side-by-side sum is at most about 99 mm against plain's 77.6 (gain at…"
   }
- ]
+ ],
+ "ended": "2026-11-09T03:19:05"
 }
