@@ -19,11 +19,11 @@
    "note": "count-once gap script"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Diagnose answered (count-once pair-mm, v64 run 3, 56 boards): bus gap 5252 pair-mm, 3221 (61%) on nets the plan carries; largest planned gaps Aleste 1122 (D65-D79 clock bus KK0-2: designer 661, ours 44), karabas 962 (J5-RN5 196, J6-U2 176, J5-U6 132), Control_20Board 593 (RC3-RC4 E_STOP/RXD/TXD: designer 673, ours 90). 'Planned' only means the nets are in the plan: the lead's read of the plan fil…",
  "created": "2026-11-09T03:19:16",
  "by": "lead",
  "cycle": "20261109-031653-c1",
@@ -55,9 +55,16 @@
    "by": "lead",
    "cycle": "20261109-031653-c1",
    "what": "also carries out D013"
+  },
+  {
+   "when": "2026-11-09T03:27:54",
+   "by": "lead",
+   "cycle": "20261109-032459-c1",
+   "what": "stopped: Diagnose answered (count-once pair-mm, v64 run 3, 56 boards): bus gap 5252 pair-mm, 3221 (61%) on nets the plan carries; largest planned gaps Aleste 1122 (D65-D79 clock bus KK0-2: designer 661, ours 44), karabas 962 (J5-RN5 196, J6-U2 176, J5-U6 132), Control_20Board 593 (RC3-RC4 E_STOP/RX…"
   }
  ],
  "directives": [
   "D013"
- ]
+ ],
+ "ended": "2026-11-09T03:27:54"
 }
