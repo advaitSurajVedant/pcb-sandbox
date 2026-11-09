@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E142 held in-order signals on one layer for their whole length, board-wide, before Freerouting (opens rose: needed vias). This holds one 3-wire bus on one shared layer per stretch and moves it as a group through a via row where the crossers change side; E477 split the bus over both layers. E349 replayed learned layers on designer paths, not a per-stretch group hop.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-09T06:50:23",
+   "cycle": "20261109-064623-c1",
+   "by": "builder",
+   "note": "s1 per-stretch layer plan + hop dry fit, no job"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
