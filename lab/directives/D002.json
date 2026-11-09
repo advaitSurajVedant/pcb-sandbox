@@ -78,7 +78,8 @@
   "E463",
   "E465",
   "E466",
-  "E467"
+  "E467",
+  "E468"
  ],
  "result": "",
  "owner_note": "",
@@ -706,6 +707,12 @@
    "by": "lead",
    "cycle": "20261109-000239-c1",
    "what": "experiment E467: Karabas bus ribbons that stay on the pad layer near fine-pitch pins and change layer far out"
+  },
+  {
+   "when": "2026-11-09T00:20:44",
+   "by": "lead",
+   "cycle": "20261109-001841-c1",
+   "what": "experiment E468: Karabas bus ends: lanes or end shape? Designer's pin exits laid beside our ribbons"
   }
  ]
 }

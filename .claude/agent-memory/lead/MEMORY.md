@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Two dry-fit fails, control row skipped both times (E467) → diagnose designer-on-ours vs base rate (E468) before a 3rd shape](plan_two_dryfit_fails_run_skipped_control.md) — 11-09
 - [STOP from patching ends alone, not the idea (E467 s1) → keep exp, next step measures designer via pattern first](plan_stop_on_patch_not_idea_measure_designer_pattern.md) — 11-09
 - [Brief "3 of 3 open" all scoring ≠ full: exp new skips scoring exps w/o builder bead (11-07 RFC in code) → open core exp (E467)](plan_slot_full_check_scoring_free_rule.md) — 11-09
 - [Ribbon mm at import hid ends 1-4.5 mm short of pins (E465 777→63) → step-1 gate counts loose ends + pad layer](plan_ribbon_mm_at_import_check_pin_joins.md) — 11-08

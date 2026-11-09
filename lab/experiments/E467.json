@@ -37,11 +37,11 @@
    "note": "STOP result in runs/builder/e467/s2.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The whole-bundle fan is the part that fails, and the space in front of the pins is why: fanned per part (lanes straight out in pin order, vias in 2 staggered rows, H 2.5-6 mm) it fit 6 of 26 SMD ends and 1 of 12 TH (gate 20/10). U2's fan vias hit C27/RN1 pads and other ribbons (8 of 12 via spots); U6/RN5/U1 lanes hit ribbons the E465 lay already put in front of those pins (/MAGIC, /KB5, /KB6, /D3…",
  "created": "2026-11-09T00:05:35",
  "by": "lead",
  "cycle": "20261109-000239-c1",
@@ -67,6 +67,13 @@
    "by": "lead",
    "cycle": "20261109-000239-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-09T00:20:33",
+   "by": "lead",
+   "cycle": "20261109-001841-c1",
+   "what": "stopped: The whole-bundle fan is the part that fails, and the space in front of the pins is why: fanned per part (lanes straight out in pin order, vias in 2 staggered rows, H 2.5-6 mm) it fit 6 of 26 SMD ends and 1 of 12 TH (gate 20/10). U2's fan vias hit C27/RN1 pads and other ribbons (8 of 12 via…"
   }
- ]
+ ],
+ "ended": "2026-11-09T00:20:33"
 }
