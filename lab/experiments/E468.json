@@ -17,6 +17,12 @@
    "cycle": "20261109-001841-c1",
    "by": "builder",
    "note": "measure designer pin exits on our karabas lay"
+  },
+  {
+   "when": "2026-11-09T00:29:07",
+   "cycle": "20261109-002537-c1",
+   "by": "builder",
+   "note": "s2: designer layers per zone + hop dry fit"
   }
  ],
  "status": "running",
