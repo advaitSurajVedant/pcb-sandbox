@@ -29,6 +29,12 @@
    "cycle": "20261109-022056-c1",
    "by": "builder",
    "note": "s2 done: oracle layers NO-GO, layer not the part"
+  },
+  {
+   "when": "2026-11-09T02:38:50",
+   "cycle": "20261109-023043-c1",
+   "by": "builder",
+   "note": "s3: clean oracle rows 1-3; hug per-wire best 21/24, gate not met"
   }
  ],
  "status": "running",
