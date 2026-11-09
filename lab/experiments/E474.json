@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E465-E472 each built a whole construction of our own; none tested a hybrid of designer copper with our search. E473 gave the designer's per-chip fans and lanes as tagged copper (fans.json), so each half can be swapped in alone to find which one fails.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-09T02:16:31",
+   "cycle": "20261109-021255-c1",
+   "by": "builder",
+   "note": "fix gate pad check; hybrid A/B dry fits"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
