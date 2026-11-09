@@ -1,0 +1,47 @@
+{
+ "id": "E466",
+ "title": "How karabas-nano's bus ribbons should end at their pin rows: our lay's stop rule vs the designer's pin-end geometry",
+ "directive": "D002",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Two things stop the ribbon short: a lay rule (pad clearance or courtyard margin) that ends even same-layer ribbons early (U6, RN5 F.Cu ends), and no via geometry tried that fits by fine-pitch pins; the designer's own pin-end geometry on the same nets shows one that fits our lane spacing.",
+ "change": "One no-job builder step, no router change: table A, for each of the 38 ends, the lay rule and margin that stopped it (from the lay code) and its distance to the pad; table B, for the same nets on the designer's karabas board, layer at the pad, stub length on the pad layer, first via distance from the pad centre, via spacing and stagger (one or two rows), via size vs ours, and whether the wires run side by side within 2 mm of the pad row.",
+ "check": "GO for a core version if one via geometry (size, stagger, distance from pads) taken from the designer fits our lane spacing for at least 20 of the 26 SMD ends, with no pad or clearance hit in a dry placement; else STOP naming which pin rows cannot take it, and the next version targets only the lay's stop margin and the 12 J5/J6 through-hole stubs.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E353 planted via rows mid-path at the leader (27 rows had no place) and E394 snapped ends within 10 um; neither measured where the designer's own via rows and pad-layer stubs sit at the pin rows on karabas, nor which of our lay rules ends same-layer ribbons 1-4 mm early.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-08T23:58:28",
+ "by": "lead",
+ "cycle": "20261108-235613-c1",
+ "similar": [
+  {
+   "id": "E133",
+   "score": 0.36
+  },
+  {
+   "id": "E345",
+   "score": 0.35
+  },
+  {
+   "id": "E271",
+   "score": 0.32
+  }
+ ],
+ "tasks": [],
+ "target": "via and wires on karabas-nano: E465's planned ribbons left 38 ends 0.9-4.5 mm short of their pins (U2 14, U1 4, U6 8, RN5 4, J5 9, J6 3); 26 need a layer change at 0.5 mm-pitch SMD pads; legalize then cut 777 planned mm to 310",
+ "history": [
+  {
+   "when": "2026-11-08T23:58:28",
+   "by": "lead",
+   "cycle": "20261108-235613-c1",
+   "what": "created"
+  }
+ ]
+}

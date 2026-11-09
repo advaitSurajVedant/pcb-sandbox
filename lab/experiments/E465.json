@@ -55,11 +55,11 @@
    "note": "step 7: join 25 loose ribbon ends, re-run locked legalize"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The ribbon lay's pin-row ends are the part that fails on karabas-nano, not cleanup's clash rules: the plan laid 777 of the designer's 889 mm at import, legalize kept 310 (50 of 98 ribbon pieces removed as a dangling cascade from 25 unjoined pieces), then 94 and 63 mm after Freerouting. All 38 loose ends stop 0.9-4.5 mm short of their pins: 26 are B.Cu ribbon ends aimed at F.Cu fine-pitch SMD pads…",
  "created": "2026-11-08T13:59:50",
  "by": "lead",
  "cycle": "20261108-135643-c1",
@@ -97,6 +97,13 @@
    "by": "lead",
    "cycle": "20261108-211748-c1",
    "what": "budget +2: Gate never tested: fixed ribbons skipped the put-back at import (merge gated on E322_TRUNKS, unset under E329_PLAN_DIR), 1.5 of 696 mm reached the board. One fix+dry-run step, one launch step (fix arm + plain only); s6 diagnosis step not yet logged. Hard stop after."
+  },
+  {
+   "when": "2026-11-08T23:56:42",
+   "by": "lead",
+   "cycle": "20261108-235613-c1",
+   "what": "stopped: The ribbon lay's pin-row ends are the part that fails on karabas-nano, not cleanup's clash rules: the plan laid 777 of the designer's 889 mm at import, legalize kept 310 (50 of 98 ribbon pieces removed as a dangling cascade from 25 unjoined pieces), then 94 and 63 mm after Freerouting. All…"
   }
- ]
+ ],
+ "ended": "2026-11-08T23:56:42"
 }

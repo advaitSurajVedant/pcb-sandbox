@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Ribbon mm at import hid ends 1-4.5 mm short of pins (E465 777→63) → step-1 gate counts loose ends + pad layer](plan_ribbon_mm_at_import_check_pin_joins.md) — 11-08
 - [Stop rule built on wrong cause (E465 s8 clash vs 25 dangling ends) → spend last step on real cause, not stop](plan_stop_rule_cause_moved_spend_last_step.md) — 11-08
 - [Gate passed at import but legalize/reroute erased (E465 s7 777→310→94→63) → split removals + LOCKED dry-run before launch](plan_gate_passed_at_stage_but_later_stage_erases.md) — 11-08
 - [Arm "FAIL" but planned copper absent at 01-import (E465 merge gated on unset env, 1.5/824 ribbon mm) → check import mm, extend +2](plan_arm_fail_check_input_reached_board.md) — 11-08
