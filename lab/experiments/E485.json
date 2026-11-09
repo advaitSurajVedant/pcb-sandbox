@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E477 locked this same bus and crossers cost vias (opens 50->95), but E484 shows E477's bus itself was illegal (0.63 mm pitch, KK0/KK2 0 mm apart, 128 self-hits), so its crosser cost was measured on a broken bus. E478/E483 hopped the bus mid-stretch; this keeps the bus on one layer with no mid-bus vias at the designer's pitch, and gates on corridor width and crosser room before a job.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-09T12:00:02",
+   "cycle": "20261109-115531-c1",
+   "by": "builder",
+   "note": "s1: plan KK0-2 one layer >=0.9 pitch, end vias only; corridor + crossers check"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
