@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E458 checked fix on a toy DSN; E478 s4 found the merged bus clashing at import. Nobody checked whether Freerouting's fixed items sit where the bus is merged afterwards (coordinates, layers, nets) on the real E478 run.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-09T10:10:03",
+   "cycle": "20261109-100616-c1",
+   "by": "builder",
+   "note": "diagnose: DSN fix items vs plan copper vs ses"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
