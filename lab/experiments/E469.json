@@ -17,6 +17,12 @@
    "cycle": "20261109-003243-c1",
    "by": "builder",
    "note": "dry fit: cut ribbon out of exit zones + 26 pin vias"
+  },
+  {
+   "when": "2026-11-09T00:42:32",
+   "cycle": "20261109-003929-c1",
+   "by": "builder",
+   "note": "step 2: exit areas from own pins, fan via rows, dry fit"
   }
  ],
  "status": "running",
