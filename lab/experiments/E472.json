@@ -17,6 +17,12 @@
    "cycle": "20261109-013146-c1",
    "by": "builder",
    "note": "dry-fit grid ribbons from real fan ends"
+  },
+  {
+   "when": "2026-11-09T01:55:56",
+   "cycle": "20261109-015218-c1",
+   "by": "builder",
+   "note": "step 2: pad model, flip/turn-aware rows"
   }
  ],
  "status": "running",
