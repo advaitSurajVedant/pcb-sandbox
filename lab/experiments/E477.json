@@ -29,6 +29,12 @@
    "cycle": "20261109-034007-c1",
    "by": "builder",
    "note": "ses lane occupancy per planned bundle + s4 launcher"
+  },
+  {
+   "when": "2026-11-09T03:51:50",
+   "cycle": "20261109-034748-c1",
+   "by": "builder",
+   "note": "launch s4 selective-fix job"
   }
  ],
  "status": "running",
