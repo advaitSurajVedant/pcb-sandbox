@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E468 checked the designer's exits for layer only; E471 measured corridors, not fans. Nobody has put the designer's copper through the E472 gate, which did not exist then, nor measured its fan stub length and depth.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-09T02:08:28",
+   "cycle": "20261109-020409-c1",
+   "by": "builder",
+   "note": "run designer karabas bus copper through E472 gate; fan shape table"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
