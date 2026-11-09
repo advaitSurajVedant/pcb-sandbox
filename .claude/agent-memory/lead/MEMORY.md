@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Paper gate on plain's crossers (E478 s1 72%<80%) = substitute → drop bar, fix hop rows off pads, run same-job](plan_paper_gate_on_plain_crossers.md) — 11-09
 - [Locked bus kept but opens 50->95 (E477): plan split bus over 2 layers, crossers needed vias → shared layer per stretch (E478)](plan_locked_bus_cost_is_crosser_vias.md) — 11-09
 - [Locked-wire gate "B >= 1.5x A" barely decides (E477 s4) → gate on fix wires in FINAL, opens + noise band, crossers open](plan_fixed_wire_gate_cost_side.md) — 11-09
 - [FR erases plan (E477 s2) + builder proposes fix type → closed by E329/E312/E458; split crossers/empty/dangling first](plan_fr_rips_plan_check_why_before_fix_type.md) — 11-09
