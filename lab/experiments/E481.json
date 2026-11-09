@@ -1,0 +1,56 @@
+{
+ "id": "E481",
+ "title": "Did Freerouting see the planned bus where we merged it?",
+ "directive": "D002",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Freerouting's copper crosses the planned bus because the fixed items it read are not where the plan is merged after it (offset, flip, layer or net mismatch), or because this DSN's fix syntax differs from E458's toy and Freerouting ignored them.",
+ "change": "None (measure, no job). On E478 s3 arm B Aleste fr-work: board.dsn fix items vs 01-import plan copper by coordinates and layer; Freerouting log warnings and fixed-item count; for the 13 crossing tracks, are they in board.ses and do they cross the DSN fix positions or only the merged ones.",
+ "check": "One call: positions match (Freerouting ignored fix: name the syntax difference vs E458's toy) or positions differ (merge/convert lays the plan where Freerouting never saw it: name the offset or mapping). Either is a bug fix allowed on the frozen step.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E458 checked fix on a toy DSN; E478 s4 found the merged bus clashing at import. Nobody checked whether Freerouting's fixed items sit where the bus is merged afterwards (coordinates, layers, nets) on the real E478 run.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-09T10:00:13",
+ "by": "lead",
+ "cycle": "20261109-095645-c1",
+ "similar": [
+  {
+   "id": "E306",
+   "score": 0.36
+  },
+  {
+   "id": "E147",
+   "score": 0.25
+  },
+  {
+   "id": "E329",
+   "score": 0.25
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on Aleste: E478 B lost 93 of 100 planned bus wires and 24 of 24 hop vias; 66 of 73 import shorts on the bus, 13 track crossings with Freerouting copper",
+ "history": [
+  {
+   "when": "2026-11-09T10:00:13",
+   "by": "lead",
+   "cycle": "20261109-095645-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-11-09T10:00:23",
+   "by": "lead",
+   "cycle": "20261109-095645-c1",
+   "what": "also carries out D017"
+  }
+ ],
+ "directives": [
+  "D017"
+ ]
+}

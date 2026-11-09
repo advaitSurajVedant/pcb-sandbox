@@ -3,11 +3,15 @@
  "text": "I'm not sure about the routing order you have now but maybe you can try routing the components that have nets closest to each other since they have the smallest amount of options on how to route while components that are farther apart have a lot more ways that can get to each other. Another thing is to route directions at a time since routes in parallel won't cross so nets that have close to the same average angle or direction can be routed sequnetially and you can group all the nets into on of a couple different angle groups and try routing each group first. Also how much control does the LLM have over the path of the route in exterme cases it hshould be able to control where the routes go.",
  "when": "2026-11-09T09:38:47",
  "source": "dashboard",
- "status": "new",
- "reading": "",
- "plan": "",
+ "status": "planned",
+ "reading": "Three things. (1) Route the parts whose connections are shortest first: they have the fewest ways to go, while far-apart parts have many. (2) Route by direction: give each net an average angle, sort nets into a few angle groups, and route one group at a time, since parallel wires don't cross. (3) A question: how much control does the AI have over where a wire goes; in extreme cases it should be able to place a route itself. Honest answer to (3): today the AI places routes only as planned copper fixed before the main router (Freerouting) runs, and three times running (tests E465, E477, E478) that planned copper was deleted by our clean-up after it, so the control is real on paper but does not survive yet.",
+ "plan": "(1) and (2): we have never tested the routing order (nothing similar in 478 past tests). Freerouting picks its own order now; first step (this cycle, no board run) states that order from the code and log, and measures on the latest failures whether wire-blocked connections are short ones blocked by longer nets, and whether blockers run at another angle; on the designers' boards, whether same-direction nets cross less. If either holds for 60% or more, the next test (E479 step 2 or a follow-up) routes in that order on those boards against the plain router in the same run. (3): test E481, next cycle, checks why our planned copper clashes with Freerouting's wires (did Freerouting see it where we put it); fixing that is what gives the AI real control over a path.",
  "question": "",
- "experiments": [],
+ "experiments": [
+  "E479",
+  "E480",
+  "E481"
+ ],
  "result": "",
  "owner_note": "",
  "history": [
@@ -16,6 +20,36 @@
    "by": "owner",
    "cycle": "",
    "what": "from the owner (dashboard)"
+  },
+  {
+   "when": "2026-11-09T09:59:53",
+   "by": "lead",
+   "cycle": "20261109-095645-c1",
+   "what": "experiment E479: Routing order: do short connections or crossing directions explain the wire-blocked opens?"
+  },
+  {
+   "when": "2026-11-09T10:00:01",
+   "by": "lead",
+   "cycle": "20261109-095645-c1",
+   "what": "experiment E480: Routing order: do short connections or crossing directions explain the wire-blocked opens?"
+  },
+  {
+   "when": "2026-11-09T10:00:23",
+   "by": "lead",
+   "cycle": "20261109-095645-c1",
+   "what": "read: (1) and (2): we have never tested the routing order (nothing similar in 478 past tests). Freerouting picks its own order now; first step (this cycle, no board run) states that order from the code and log, and measures on the latest failures whether wire-blocked connections are short ones bloc…"
+  },
+  {
+   "when": "2026-11-09T10:00:23",
+   "by": "lead",
+   "cycle": "20261109-095645-c1",
+   "what": "read: E481 carries part (3): why planned (AI-placed) copper does not survive."
+  },
+  {
+   "when": "2026-11-09T10:00:30",
+   "by": "lead",
+   "cycle": "20261109-095645-c1",
+   "what": "read: (1) and (2): we have never tested the routing order (nothing similar in 478 past tests). Freerouting picks its own order now; first step (this cycle, no board run) states that order from the code and log, and measures on the latest failures whether wire-blocked connections are short ones bloc…"
   }
  ]
 }

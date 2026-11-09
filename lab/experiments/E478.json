@@ -37,11 +37,11 @@
    "note": "s4: stage table of plan copper survival + a/b split"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The plan merge-to-legalize hand-off is the part that fails on Aleste: all 100 planned bus wires (661.6 mm) and 24 hop vias were on the board at import, legalize kept 42 wires / 3 vias (148.4 mm), dangling clean-up left 7 / 0 (4.8 mm). At import the bus itself clashed: 66 of 73 shorts, all 13 track crossings and 12 hole-to-hole touch the bus (elsewhere B 7 vs plain A 11). Open fact, not yet a caus…",
  "created": "2026-11-09T06:48:41",
  "by": "lead",
  "cycle": "20261109-064623-c1",
@@ -67,6 +67,13 @@
    "by": "lead",
    "cycle": "20261109-064623-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-09T09:59:46",
+   "by": "lead",
+   "cycle": "20261109-095645-c1",
+   "what": "stopped: The plan merge-to-legalize hand-off is the part that fails on Aleste: all 100 planned bus wires (661.6 mm) and 24 hop vias were on the board at import, legalize kept 42 wires / 3 vias (148.4 mm), dangling clean-up left 7 / 0 (4.8 mm). At import the bus itself clashed: 66 of 73 shorts, all…"
   }
- ]
+ ],
+ "ended": "2026-11-09T09:59:46"
 }
