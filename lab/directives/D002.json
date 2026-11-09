@@ -76,7 +76,8 @@
   "E461",
   "E462",
   "E463",
-  "E465"
+  "E465",
+  "E466"
  ],
  "result": "",
  "owner_note": "",
@@ -692,6 +693,12 @@
    "by": "lead",
    "cycle": "20261108-135643-c1",
    "what": "experiment E465: Karabas-nano bus sets laid full length, pin row to pin row, before any keep or hop"
+  },
+  {
+   "when": "2026-11-08T23:58:28",
+   "by": "lead",
+   "cycle": "20261108-235613-c1",
+   "what": "experiment E466: How karabas-nano's bus ribbons should end at their pin rows: our lay's stop rule vs the designer's pin-end geometry"
   }
  ]
 }
