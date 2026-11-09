@@ -1,0 +1,47 @@
+{
+ "id": "E478",
+ "title": "Aleste clock bus kept on one layer per stretch, hopping as a group under the crossing wires",
+ "directive": "D002",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "E477 locked the bus split over two layers (KK0, KK1 on B.Cu, KK2 on F.Cu), so every crossing wire met copper on both layers and needed a via. If all three bus wires sit on the same layer at every point, and the bus changes layer together through a 3-via row only where the crossing wires switch side, the bus stays side by side and the crossers pass on the free layer without vias, as the designer's do (74 of 93 with no via near the bus).",
+ "change": "Plan file for Aleste D65-D79 (KK0-KK2): same path as E477's plan, layer per stretch for the whole bus, stretches picked against the crossers' layers in our plain final (A), hop = 3-via row; locked like E477 arm B.",
+ "check": "Step 1 (no job): crossings ordered along the lane with their layer; fewest stretches covering >=80% of crossers on the opposite layer, hops <= 8 (designer 3-4 per net); each hop's 3-via row dry-fits (pads, keep-outs, clearance); the planner rule that put KK2 on F.Cu named. Fail any -> stop. Then same-job A (plain) vs B (per-stretch bus): Aleste opens B <= A and <= 57, crosser via-class opens <= A, bus pair-mm by count-once script >= 240, no new DRC type.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E142 held in-order signals on one layer for their whole length, board-wide, before Freerouting (opens rose: needed vias). This holds one 3-wire bus on one shared layer per stretch and moves it as a group through a via row where the crossers change side; E477 split the bus over both layers. E349 replayed learned layers on designer paths, not a per-stretch group hop.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-09T06:48:41",
+ "by": "lead",
+ "cycle": "20261109-064623-c1",
+ "similar": [
+  {
+   "id": "E142",
+   "score": 0.33
+  },
+  {
+   "id": "E383",
+   "score": 0.33
+  },
+  {
+   "id": "E463",
+   "score": 0.33
+  }
+ ],
+ "tasks": [],
+ "target": "via on Aleste: locked split bus (E477 B) 95 opens vs 50 plain, crossers open 82 vs 41, via-class 29 -> 74; designer: 74 of 93 crossers cross on the other layer with no via near the bus, bus hops 3-4 vias per net; bundle score 0.483",
+ "history": [
+  {
+   "when": "2026-11-09T06:48:41",
+   "by": "lead",
+   "cycle": "20261109-064623-c1",
+   "what": "created"
+  }
+ ]
+}

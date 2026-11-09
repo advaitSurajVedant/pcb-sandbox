@@ -49,11 +49,11 @@
    "note": "s5 done"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Locking the plan's clock bus as it stands is the part that fails: on Aleste the bus stayed side by side (D65-D79 pair-mm 0 -> 266, 76/76 fixed wires survive) but opens went 50 -> 95 and crossers open 41 -> 82, via-class 29 -> 74. Cause: the plan split the bus over two layers (KK0, KK1 on B.Cu, KK2 on F.Cu), so every crossing wire meets copper on both layers and needs a via (26 of 30 crosser opens…",
  "created": "2026-11-09T03:28:08",
  "by": "lead",
  "cycle": "20261109-032459-c1",
@@ -91,9 +91,16 @@
    "by": "lead",
    "cycle": "20261109-034748-c1",
    "what": "budget +1: s3 had to split the cause first with no job (Aleste lane empty 54%, karabas lanes taken by crossers 77-79%); s4 launches the selective-fix test, s5 reads it"
+  },
+  {
+   "when": "2026-11-09T06:46:45",
+   "by": "lead",
+   "cycle": "20261109-064623-c1",
+   "what": "stopped: Locking the plan's clock bus as it stands is the part that fails: on Aleste the bus stayed side by side (D65-D79 pair-mm 0 -> 266, 76/76 fixed wires survive) but opens went 50 -> 95 and crossers open 41 -> 82, via-class 29 -> 74. Cause: the plan split the bus over two layers (KK0, KK1 on B…"
   }
  ],
  "directives": [
   "D013"
- ]
+ ],
+ "ended": "2026-11-09T06:46:45"
 }
