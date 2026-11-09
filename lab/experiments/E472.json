@@ -25,11 +25,11 @@
    "note": "step 2: pad model, flip/turn-aware rows"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The pin fans at the chip ends are the part that fails, the same part E467 named: eight experiments since E465 (lanes, join, search, corridor, corners) have come back to it. In step 2 the turn-aware search cut tight corners from 1-8 to 0-2 per bundle and lane pad hits to about 0 (matched Euclid pad model; the pad figure is 22.5 mm or less, not the blocker), yet own clash pairs stayed 144 (step 1:…",
  "created": "2026-11-09T01:33:38",
  "by": "lead",
  "cycle": "20261109-013146-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261109-013146-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-09T02:06:48",
+   "by": "lead",
+   "cycle": "20261109-020409-c1",
+   "what": "stopped: The pin fans at the chip ends are the part that fails, the same part E467 named: eight experiments since E465 (lanes, join, search, corridor, corners) have come back to it. In step 2 the turn-aware search cut tight corners from 1-8 to 0-2 per bundle and lane pad hits to about 0 (matched Eu…"
   }
- ]
+ ],
+ "ended": "2026-11-09T02:06:48"
 }
