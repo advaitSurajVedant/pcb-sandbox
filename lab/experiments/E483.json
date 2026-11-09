@@ -7,7 +7,7 @@
  "hypothesis": "E478's bus failed because two of its three nets were drawn on one centreline and their hop vias on one point, not because the board has no room. With one lane per net a pitch apart and each net's hop via at its own spot, the plan has no self-hits, Freerouting loads it with no extra violations, keeps it, and the crossers pass on the free layer.",
  "change": "Same layer-per-stretch and hop positions as E478 s2's plan (scripts/e478_s2.py); only the transverse lane assignment changes: one centreline per net offset by the pitch, hop row vias one per net at its own offset.",
  "check": "s1 (no job): scripts/e481_s2.py unchanged on the new plan gives 0 plan-vs-plan pairs (was 128) and E478 s2's hop dry fit passes all rows at the new positions. s2 (no job): Freerouting load count with plan minus without <= 13 (was +182). Fail any -> stop. s3 same-job A plain vs B lane plan on Aleste; s4 read: B opens <= A and <= 57, no new shorts, bus kept side by side (autopsy.py bundles JSON, count-once), crosser vias down.",
- "budget": 4,
+ "budget": 5,
  "why_budget": "",
  "why_new": "E478 changed layers per stretch and kept E477's lane geometry, in which KK0 and KK2 share one centreline; this keeps E478's layers and hop places and changes only the lane each net gets (one per net, pitch apart, own hop via). E315 laid lanes from our router's copper; E103 put vias at pads.",
  "bugfix": "",
@@ -17,6 +17,12 @@
    "cycle": "20261109-102956-c1",
    "by": "builder",
    "note": "one lane per bus net + self-hit and hop-fit gates"
+  },
+  {
+   "when": "2026-11-09T10:40:02",
+   "cycle": "20261109-103655-c1",
+   "by": "builder",
+   "note": "s1b: pad check of original paths on E478 layers, then minimal-shift plan"
   }
  ],
  "status": "running",
@@ -49,6 +55,12 @@
    "by": "lead",
    "cycle": "20261109-102434-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-09T10:38:39",
+   "by": "lead",
+   "cycle": "20261109-103655-c1",
+   "what": "budget +1: s1 passed its registered check (0 self-hits, 24/24 hop vias fit) but the uniform offset put 38 wires on other-net pads; one extra no-job step (s1b) keeps the original paths and separates only at overlaps before the load check"
   }
  ]
 }
