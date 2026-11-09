@@ -19,11 +19,11 @@
    "note": "measure route order and length/angle of wire-blocked opens"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Diagnose answered (s1, no job, 26 wires-opens with a known blocker on 5 boards, v65 run + v64 run 3 Aleste): only 42% are blocked mostly by longer nets (short-first bar 60% fails) and 62% by another angle group, below the 75% a random 4-group split gives, so neither order is supported by the blockers. Our pipeline sets no main-router order (only the late rip-up step is short-first), and Freerouti…",
  "created": "2026-11-09T09:59:53",
  "by": "lead",
  "cycle": "20261109-095645-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261109-095645-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-09T10:07:24",
+   "by": "lead",
+   "cycle": "20261109-100616-c1",
+   "what": "stopped: Diagnose answered (s1, no job, 26 wires-opens with a known blocker on 5 boards, v65 run + v64 run 3 Aleste): only 42% are blocked mostly by longer nets (short-first bar 60% fails) and 62% by another angle group, below the 75% a random 4-group split gives, so neither order is supported by t…"
   }
- ]
+ ],
+ "ended": "2026-11-09T10:07:24"
 }
