@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E336 extended the old lay (before E403's pad-clear A*) in lay-only runs and judged whole boards; this traces the current plan's copper per bundle through each stage in the count-once unit, on the bundles E476 ranks largest.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-09T03:29:47",
+   "cycle": "20261109-032459-c1",
+   "by": "builder",
+   "note": "trace 5 buses plan vs final count-once pair-mm"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
