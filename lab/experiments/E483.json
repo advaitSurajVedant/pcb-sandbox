@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E478 changed layers per stretch and kept E477's lane geometry, in which KK0 and KK2 share one centreline; this keeps E478's layers and hop places and changes only the lane each net gets (one per net, pitch apart, own hop via). E315 laid lanes from our router's copper; E103 put vias at pads.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-09T10:33:37",
+   "cycle": "20261109-102956-c1",
+   "by": "builder",
+   "note": "one lane per bus net + self-hit and hop-fit gates"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
