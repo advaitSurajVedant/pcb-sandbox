@@ -595,3 +595,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-08 13:56 | referee | ok | 4 | 6/339 (86.2k) | 0 | 0 | c86037bd3 | The v65 job is still running (it started 12:18, so it's about 1.6 hours in), and nothing … |
 | | logbook | | | | | | 950fee6a4 | run history and failures updated |
 
+job-wait e482-20261109-102809 128
