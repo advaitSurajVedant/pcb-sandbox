@@ -1,0 +1,16 @@
+---
+name: plan-defer-relative-misparsed-and-scoring-crash-repeat
+description: E488 s3 read bead "deferred +100m" landed at 2035-03-09 (parked); launcher scoring crashed again on double JSON like E485 → poll job, undefer, respec, ask think when main bet ends
+metadata:
+  type: feedback
+---
+At PLAN, always `bd show` the deferred read bead: E488's "+100m" defer was stored as 2035-03-09, i.e. parked for years.
+The karabas job had finished; its launcher scoring crashed again (`json.loads` on autopsy's two JSON objects) — second time
+after E485, but each arm's autopsy.json was fine (raw_decode).
+
+**Why:** a parked read bead plus a crashed scorer looks like "job still running" and idles the main bet.
+
+**How to apply:** use an absolute time for `bd update --defer` (check it with bd show), or skip deferral and gate by
+`bd dep` alone; clear with `--defer ""`. Every launch bead: dry-run the scoring branch on an existing routed board. When
+the main bet's last in-budget step is the read, ask `lab.py think` in the same PLAN so the strategy step has the result.
+Related: [[plan-launcher-scoring-crash-rescore-offline]], [[plan-long-job-defer-read-bead]].

@@ -35,6 +35,12 @@
    "cycle": "20261109-230234-c1",
    "by": "builder",
    "note": "s2: karabas job e488-20261109-230636 launched; 2-layer rule sweep 27 runs: best overlap 21%, 0 vias (symmetric costs); rule plan data/trunks-e488-rule written"
+  },
+  {
+   "when": "2026-11-10T00:06:46",
+   "cycle": "20261110-000322-c1",
+   "by": "builder",
+   "note": "s3: parse karabas arms, hold check, non-bus opens"
   }
  ],
  "status": "running",
