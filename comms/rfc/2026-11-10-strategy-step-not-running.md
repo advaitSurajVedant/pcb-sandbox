@@ -24,3 +24,8 @@ problem:
 
 proposal: check the pcb driver's rule that turns a lab/strategy.jsonl request into a "lead:PLAN@<Fable 5.2>" step;
 or reply "B" and I decide at a normal PLAN.
+
+## Lead update 2026-11-10 08:50
+Second planning step without an answer: I took option B as announced and wrote the strategy on the usual model:
+comms/plans/strategy-2026-11-10-0845.md. Option A (why the driver doesn't start the strong-model step) stays
+open for you. No answer needed for the strategy itself.
