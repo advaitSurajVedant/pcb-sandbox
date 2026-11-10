@@ -25,11 +25,11 @@
    "note": "CALL TAKEN-F (weak): corridor O has 861 mm/91 nets (F 421, B 440), P 1041; P crossers go under on other layer (104 B v KK-F, 35 F v KK-B); KK in corridor 57 mm already at 01-import, so loss is inside FR. report runs/builder/e496/s1.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Diagnose answered in 1 builder step (counter shows 2: logging quirk), no job. Call TAKEN-F, weak: in arm O's final, our KK0-2 bus corridor holds 861 mm of 91 other nets (F.Cu 421, B.Cu 440); the designer-seeded arm P's holds 1041 mm, and P's crossers go on the layer opposite KK (104 mm B under F-KK, 35 mm F over B-KK). NOT TAKEN ruled out. Our KK is already down to 57 of about 700 mm at the first…",
  "created": "2026-11-10T06:53:07",
  "by": "lead",
  "cycle": "20261110-065015-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261110-065015-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-10T07:10:42",
+   "by": "lead",
+   "cycle": "20261110-070717-c1",
+   "what": "stopped: Diagnose answered in 1 builder step (counter shows 2: logging quirk), no job. Call TAKEN-F, weak: in arm O's final, our KK0-2 bus corridor holds 861 mm of 91 other nets (F.Cu 421, B.Cu 440); the designer-seeded arm P's holds 1041 mm, and P's crossers go on the layer opposite KK (104 mm B u…"
   }
- ]
+ ],
+ "ended": "2026-11-10T07:10:42"
 }

@@ -1,0 +1,47 @@
+{
+ "id": "E497",
+ "title": "120-channel: lay the straight same-row capacitor links on the layer the 0-crossing split gives them",
+ "directive": "D012",
+ "line": "",
+ "lever": "layers",
+ "hypothesis": "Freerouting picks layers that make these parallel straight links cross; a per-net layer handed to it from the 0-crossing split lets each link run straight on one layer, so the via and wires opens close.",
+ "change": "Step 1 (no job): for each of the 12 open nets, which layer its straight line is free on in v65's final, whether its pins reach that layer without a via, and a toy proof that Freerouting keeps a per-net layer given by the chosen mechanism (DSN per-class layer rule, preferred direction, or a fixed seed). Step 2: 120-channel only, one job, plain v assigned arm.",
+ "check": "Step 2, same job: assigned arm opens on 120-channel <= 6 (from 12) with no new opens on other nets, vias not above plain's; step 1 must show FR honours the mechanism on the toy or the exp stops.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E080 split whole nets on 3 boards and 120-channel kept 224 crossings on one layer; here the split is per connection on one board where the autopsy says 0 crossings remain, and step 1 first proves Freerouting keeps the layer (E080/E142/E145 failed at FR not honouring a hold).",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-10T07:10:50",
+ "by": "lead",
+ "cycle": "20261110-070717-c1",
+ "similar": [
+  {
+   "id": "E142",
+   "score": 0.35
+  },
+  {
+   "id": "E080",
+   "score": 0.34
+  },
+  {
+   "id": "E145",
+   "score": 0.3
+  }
+ ],
+ "tasks": [],
+ "target": "via and wires on 120-channel-test-board: v65 run 3 has 12 opens (via 7, wires 3, free 2), all straight same-y links 15-20 mm between capacitor rows at 2.54 mm pitch; a 2-layer split leaves 0 crossings, yet we use 236 vias (54 needless) v designer 285; runtime 1274 s",
+ "history": [
+  {
+   "when": "2026-11-10T07:10:50",
+   "by": "lead",
+   "cycle": "20261110-070717-c1",
+   "what": "created"
+  }
+ ]
+}

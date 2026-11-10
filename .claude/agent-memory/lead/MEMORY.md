@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Diag chain ended on a board missing from newest autopsy (Aleste absent v65) → check board still unclean; next = 120-ch layers (E497)](plan_diag_chain_end_check_board_still_fails.md) — 11-10
 - [Toy diag gives a rule (E495 length out, LAYER = observation) → test rule on real board files, 1-step no-job + stop branch (E496)](plan_toy_rule_test_on_real_board_files.md) — 11-10
 - [Diag CALL word contradicts its table (E494 GAP, 0 gaps) → lesson from numbers; toy DSN needs crosser + P shape check (E495)](plan_diag_label_vs_report_toy_needs_crosser.md) — 11-10
 - [Stage located, mechanism not (E493 IN DSN NOT IN SES) → 1-step no-job split DANGLING/CHOPPED/SELF-CLASH (E494); protect idea closed](plan_stage_located_split_mechanism.md) — 11-10

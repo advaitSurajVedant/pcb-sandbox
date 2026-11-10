@@ -37,7 +37,8 @@
   "E259",
   "E265",
   "E267",
-  "E269"
+  "E269",
+  "E497"
  ],
  "result": "",
  "owner_note": "pcb 8.4's via plan (program.md, How we work (8.4); docs/PCB_VIAS.md): the autopsy's order test says which connections between two parts can run side by side on one layer with no via (a bundle) and which must change layer; it counts how many we and the designer kept on one layer, our vias on nets one layer could carry against the designer's, and signal wire on the designer's plane layers. Freerouting's via cost, directions and signal layers are unfrozen. Three experiments start: our bundle and layer plan, planes and via cost, and which signals the designers bundle.",
@@ -275,6 +276,12 @@
    "by": "lead",
    "cycle": "20261031-051028-c1",
    "what": "read: Moving other wires out of the way after the route does not help: inside a small window, even with every wire in its way removed, the open connection itself has no legal path on 13 of 26 tries (E267, stopped), so the leftovers are walled by pads, not by wires. Two steps now. (1) E268, the main…"
+  },
+  {
+   "when": "2026-11-10T07:10:50",
+   "by": "lead",
+   "cycle": "20261110-070717-c1",
+   "what": "experiment E497: 120-channel: lay the straight same-row capacitor links on the layer the 0-crossing split gives them"
   }
  ]
 }
