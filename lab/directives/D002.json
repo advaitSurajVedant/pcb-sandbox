@@ -95,7 +95,8 @@
   "E491",
   "E492",
   "E493",
-  "E494"
+  "E494",
+  "E495"
  ],
  "result": "",
  "owner_note": "",
@@ -831,6 +832,12 @@
    "by": "lead",
    "cycle": "20261110-063508-c1",
    "what": "experiment E494: Why Freerouting drops our planned Aleste bus but keeps the designer's: dangling ends, chopped pieces or clashes"
+  },
+  {
+   "when": "2026-11-10T06:43:50",
+   "by": "lead",
+   "cycle": "20261110-064149-c1",
+   "what": "experiment E495: Is piece length why Freerouting drops our planned Aleste bus? (P's bus shape, toy with crosser, merged count)"
   }
  ]
 }

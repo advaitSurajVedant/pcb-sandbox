@@ -1,0 +1,47 @@
+{
+ "id": "E495",
+ "title": "Is piece length why Freerouting drops our planned Aleste bus? (P's bus shape, toy with crosser, merged count)",
+ "directive": "D002",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Freerouting rips our planned KK0-2 bus because it arrives as 157 short pieces per net; the designer's bus (18-28 long pieces) survives the same passes.",
+ "change": "No router change. s1 (no Aleste job): read P's KK0-2 wires from P's DSN (layers, vias, pieces, mm); merge O's KK chains into maximal straight segments and count pieces; toy DSN with a 2-3 net bus plus one perpendicular net that must cross it, same pads and path, arms chopped (~150 pieces) vs merged-long, run tools/freerouting, read bus mm in each SES. s2 only if toy = LONG KEPT and merged count is near P's: one Aleste Freerouting run on the merged O plan.",
+ "check": "s1 call: LONG KEPT (toy keeps long, drops chopped) / BOTH KEPT (length is not it) / BOTH DROPPED (toy too easy or crosser wrong) / LAYER (P's bus is not all F.Cu or has vias, so layer not length differs). s2: Aleste KK mm in SES for O-merged vs O 0 and P 325 mm; KEPT if >= 150 mm.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E494 cleared the plan's geometry (no gaps, ends on pads, no clash); this tests piece length/count and the bus's layers as Freerouting's drop criterion, with a toy that has a crossing net.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-10T06:43:50",
+ "by": "lead",
+ "cycle": "20261110-064149-c1",
+ "similar": [
+  {
+   "id": "E494",
+   "score": 0.51
+  },
+  {
+   "id": "E481",
+   "score": 0.44
+  },
+  {
+   "id": "E329",
+   "score": 0.3
+  }
+ ],
+ "tasks": [],
+ "target": "via and wires on Aleste: our planned KK0-2 bus reaches board.dsn whole and clean (157 pieces/net, all F.Cu, 0 clashes, ends on pads) and Freerouting returns ~0 of it, while the designer's bus by the same path keeps 325 mm (E493, E494)",
+ "history": [
+  {
+   "when": "2026-11-10T06:43:50",
+   "by": "lead",
+   "cycle": "20261110-064149-c1",
+   "what": "created"
+  }
+ ]
+}

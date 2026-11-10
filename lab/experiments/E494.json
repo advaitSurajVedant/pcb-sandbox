@@ -19,11 +19,11 @@
    "note": "classify why FR drops planned bus: pieces/ends, self-clash, log"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Diagnose answered in 1 step (no job), mechanism still unnamed. Ruled out on Aleste arm O: the planned KK0-2 chains are unbroken (0 piece gaps), end inside their own pads (0.05 mm), clash with nothing (0 of 2363 plan pairs or pads within 0.2 mm), all F.Cu, 157 pieces/net (max 7.7 mm) vs the designer arm P's 18-28. Freerouting start (1438 v 1434 unrouted) and pass-1 violations (179 v 179) are the s…",
  "created": "2026-11-10T06:38:03",
  "by": "lead",
  "cycle": "20261110-063508-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261110-063508-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-10T06:43:40",
+   "by": "lead",
+   "cycle": "20261110-064149-c1",
+   "what": "stopped: Diagnose answered in 1 step (no job), mechanism still unnamed. Ruled out on Aleste arm O: the planned KK0-2 chains are unbroken (0 piece gaps), end inside their own pads (0.05 mm), clash with nothing (0 of 2363 plan pairs or pads within 0.2 mm), all F.Cu, 157 pieces/net (max 7.7 mm) vs the…"
   }
- ]
+ ],
+ "ended": "2026-11-10T06:43:40"
 }

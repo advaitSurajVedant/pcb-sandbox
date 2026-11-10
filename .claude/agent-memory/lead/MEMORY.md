@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Diag CALL word contradicts its table (E494 GAP, 0 gaps) → lesson from numbers; toy DSN needs crosser + P shape check (E495)](plan_diag_label_vs_report_toy_needs_crosser.md) — 11-10
 - [Stage located, mechanism not (E493 IN DSN NOT IN SES) → 1-step no-job split DANGLING/CHOPPED/SELF-CLASH (E494); protect idea closed](plan_stage_located_split_mechanism.md) — 11-10
 - [Diag IMPORT LOSS unlocated, whole plan gone, designer seed kept (E493 s1) → +1 no-job DSN/SES/import + path; no fix before strategy](plan_import_loss_whole_plan_locate_stage.md) — 11-10
 - [Coverage guessed from import measure, plan file had all 3 nets (E492 O) → 1-step count plan v pcbnew v measure (E493)](plan_wrong_coverage_guess_check_count_vs_plan.md) — 11-10
