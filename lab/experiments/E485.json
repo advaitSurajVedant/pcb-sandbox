@@ -49,11 +49,11 @@
    "note": "s6: near/far split of B's extra opens, lesson, stop"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Our one-layer F.Cu clock bus on Aleste, locked, survived whole (456.8/456.8 mm, 1 via) but cost +12 opens (B 50 vs plain A 38, via-class 44 vs 20). The part that fails is the bus's place on the board: all 12 extra opens are connections that must cross its corridor (near 22 vs 10, far 28 vs 28; only 1 ends in it); its 53 planned crossers are not the mechanism (9 among opens). Arm C (designer's bus…",
  "created": "2026-11-09T11:57:21",
  "by": "lead",
  "cycle": "20261109-115531-c1",
@@ -97,9 +97,16 @@
    "by": "lead",
    "cycle": "20261109-192334-c1",
    "what": "budget +1: The run finished, but the launcher's own scoring crashed on every arm (the autopsy tool prints two JSON objects). The table, gate and call need an offline re-score first, with no relaunch: s5 re-scores and writes the table, s6 makes the call and writes the lesson."
+  },
+  {
+   "when": "2026-11-09T19:36:31",
+   "by": "lead",
+   "cycle": "20261109-193610-c1",
+   "what": "stopped: Our one-layer F.Cu clock bus on Aleste, locked, survived whole (456.8/456.8 mm, 1 via) but cost +12 opens (B 50 vs plain A 38, via-class 44 vs 20). The part that fails is the bus's place on the board: all 12 extra opens are connections that must cross its corridor (near 22 vs 10, far 28 vs…"
   }
  ],
  "directives": [
   "D017"
- ]
+ ],
+ "ended": "2026-11-09T19:36:31"
 }
