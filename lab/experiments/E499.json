@@ -19,11 +19,11 @@
    "note": "diagnose Aleste missing in v65 runs"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Launch fault, not a routing loss: v65 crashed within 1 s on 6 of 58 boards in run c1 (Aleste, Control_20Board, P8000, karabas-nano-revB, srambo_1, tiny-8088) and on Aleste in all 3 runs: its scoring worktree lacked data/e398_cut.json (env PCB_E398_CUT points into the tree). v65's autopsy (46 opens on 7 boards) is void as a baseline. No rescore: parent v64 was no-gain and the Referee takes about a…",
  "created": "2026-11-10T08:42:56",
  "by": "lead",
  "cycle": "20261110-083945-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261110-083945-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-10T08:59:34",
+   "by": "lead",
+   "cycle": "20261110-085441-c1",
+   "what": "stopped: Launch fault, not a routing loss: v65 crashed within 1 s on 6 of 58 boards in run c1 (Aleste, Control_20Board, P8000, karabas-nano-revB, srambo_1, tiny-8088) and on Aleste in all 3 runs: its scoring worktree lacked data/e398_cut.json (env PCB_E398_CUT points into the tree). v65's autopsy (…"
   }
- ]
+ ],
+ "ended": "2026-11-10T08:59:34"
 }

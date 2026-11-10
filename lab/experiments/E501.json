@@ -1,0 +1,54 @@
+{
+ "id": "E501",
+ "title": "Aleste via opens on the champion: our own two-layer search lays each via-cause open of v63 with a via it picks, on the stored boards",
+ "directive": "D012",
+ "line": "",
+ "lever": "finish",
+ "hypothesis": "Most of v63's Aleste via opens have a legal layer change our own maze search can find; E251 found one for 27 of v40's 100 with 0 new shorts or DRC, but that was never tried on the champion's board",
+ "change": "Step 1 (no job): run router/learn/viaspot/maze_finisher.py (E251's plain arm, no model spots) on the stored routed boards runs/eval/fr-keepout@v63-e14-c1..c3/dev-v2-rs2/pcbench__Aleste-520EX_aleste/s0; report per run: via opens closed and kept, new shorts and DRC by KiCad, time, autopsy after. Also say whether v63 already runs this finisher. Step 2 (only if step 1 keeps 6 or more per run with 0 new shorts and DRC errors): version v63 + the finisher after Freerouting, 4-board same-job check (Aleste, PSLab, 120-channel, karabas-nano) vs plain v63",
+ "check": "Step 1: via-cause opens on Aleste closed and kept with 0 new shorts and 0 new DRC, per run (go at 6 or more of 21-24). Step 2: total opens per board at or below same-job plain v63, no board worse, DRC not worse",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E251 ran this search on v40's board (100 via opens left by a different router); the champion v63 leaves 21-24 at other spots, and E251's lesson blamed the model spot, not the search. No model, no Freerouting window (E249/E339 failed there): our own search only, and it ends in a version if it keeps opens",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-10T09:02:16",
+   "cycle": "20261110-085441-c1",
+   "by": "builder",
+   "note": "run own finisher on v63 stored Aleste c1-c3"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-10T09:00:33",
+ "by": "lead",
+ "cycle": "20261110-085441-c1",
+ "similar": [
+  {
+   "id": "E251",
+   "score": 0.39
+  },
+  {
+   "id": "E424",
+   "score": 0.37
+  },
+  {
+   "id": "E252",
+   "score": 0.36
+  }
+ ],
+ "tasks": [],
+ "target": "via on Aleste: champion v63 runs c1-c3 leave 33-36 opens, 21-24 of them via-cause (wires 8-10, free 2-4); vias 524-557 vs the designer's 1041",
+ "history": [
+  {
+   "when": "2026-11-10T09:00:33",
+   "by": "lead",
+   "cycle": "20261110-085441-c1",
+   "what": "created"
+  }
+ ]
+}

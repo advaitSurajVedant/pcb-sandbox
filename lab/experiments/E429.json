@@ -31,13 +31,13 @@
    "note": "launch combined e429/e413 job"
   }
  ],
- "status": "scoring",
+ "status": "stopped",
  "versions": [
   "fr-keepout-v66"
  ],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The pour guard is the part that failed its own gate: in the builder's 4-board gate (runs/builder/e429 r1-r3 vs v63) P8000 stayed at 18-19 opens against v63's best 13 (needed 9 or fewer) and Aleste got worse (55-57 vs 33-36); Balthazar 5-6 vs 5. Load was high (E436: not separable), but no arm beat plain on the target board. Not scored; v66 withdrawn.",
  "created": "2026-11-07T18:36:39",
  "by": "lead",
  "cycle": "20261107-183333-c1",
@@ -75,6 +75,13 @@
    "by": "lead",
    "cycle": "20261107-185549-c1",
    "what": "budget +1: one no-job step writes a launcher that runs E429's 3 runs and E413's arm in one job slot; both slots are held by E428 and Referee scoring"
+  },
+  {
+   "when": "2026-11-10T08:59:34",
+   "by": "lead",
+   "cycle": "20261110-085441-c1",
+   "what": "stopped: The pour guard is the part that failed its own gate: in the builder's 4-board gate (runs/builder/e429 r1-r3 vs v63) P8000 stayed at 18-19 opens against v63's best 13 (needed 9 or fewer) and Aleste got worse (55-57 vs 33-36); Balthazar 5-6 vs 5. Load was high (E436: not separable), but no a…"
   }
- ]
+ ],
+ "ended": "2026-11-10T08:59:34"
 }
