@@ -37,11 +37,11 @@
    "note": "s4: non-KK opens, DRC, settings, near/far, designer layer"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Holding the designer's whole KK0-2 clock-bus copper (72 segs, 10 vias, 575.7 mm, kept 100% to FINAL) on Aleste left 31 opens vs 45/45 for two plain copies in the same job (non-bus nets 31 vs 44/43); DRC equal (0 shorts, 0 clearance, +1 dangling stub); via-cause opens 27->9, wires-cause 12->17; +170 vias on non-crossing nets. Our own one-layer bus held the same way (E485 B) left 50 vs its plain 38…",
  "created": "2026-11-09T19:42:41",
  "by": "lead",
  "cycle": "20261109-194015-c1",
@@ -73,9 +73,16 @@
    "by": "lead",
    "cycle": "20261109-194015-c1",
    "what": "also carries out D017"
+  },
+  {
+   "when": "2026-11-09T22:55:25",
+   "by": "lead",
+   "cycle": "20261109-225258-c1",
+   "what": "stopped: Holding the designer's whole KK0-2 clock-bus copper (72 segs, 10 vias, 575.7 mm, kept 100% to FINAL) on Aleste left 31 opens vs 45/45 for two plain copies in the same job (non-bus nets 31 vs 44/43); DRC equal (0 shorts, 0 clearance, +1 dangling stub); via-cause opens 27->9, wires-cause 12-…"
   }
  ],
  "directives": [
   "D017"
- ]
+ ],
+ "ended": "2026-11-09T22:55:25"
 }
