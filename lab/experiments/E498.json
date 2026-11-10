@@ -7,7 +7,7 @@
  "hypothesis": "The capacitor-row region needs one layer and via plan for all its links, not a patch for the failing ones: the designer closes every link there with 285 vias, so his per-link layer and via spot, held for the whole region, closes the region; a simple rule read from his pattern does nearly as well.",
  "change": "s1 (no job): from E497's arm A and B boards and the designer's board, two tables: (a) for the 13 links that opened in B, where plain put their vias and wires and which held link's vias or B.Cu run now sits there; (b) for every link in the capacitor-row region, the designer's layer, via count and via spot (in the pad, beside it, which side of the row). s2 (one job, same-job arms): plain / designer's layer and via pattern held for the whole region / our rule read from table b. s3 reads it.",
  "check": "Total opens on the whole board, same job: the rule arm closes at least 6 of plain's 12 with no more than plain's total opens on other nets, vias <= 285, DRC errors 0; the designer arm shows whether the region can close at all. Gate on total board opens, not on held links (the part E497's gate let through).",
- "budget": 3,
+ "budget": 5,
  "why_budget": "",
  "why_new": "E497 held only the 12 failing links and left their neighbours to the router; the neighbours then opened. This plans a layer and via spot for every link in the region, adds a designer-pattern oracle arm, and gates on total board opens.",
  "bugfix": "",
@@ -55,6 +55,12 @@
    "by": "lead",
    "cycle": "20261110-075912-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-10T08:08:27",
+   "by": "lead",
+   "cycle": "20261110-080518-c1",
+   "what": "budget +2: s1 was logged twice (counter 2/3 after one step); gpu-run refuses an uncommitted launcher, so s2 builds + dry-runs, s3 launches, s4 reads"
   }
  ]
 }

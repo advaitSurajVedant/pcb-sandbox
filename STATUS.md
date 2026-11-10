@@ -1,23 +1,20 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Your advice on routing order (11-09) is done, all three parts tried against plain router copies in the same run: shortest first 80 open v 77 and 83 (noise); one direction group at a time 172 (worse); our own planned bus placed first on Aleste 47 v plain 46, while the designer's bus given as movable wires reached 36. The outside router (Freerouting) drops our plan in its first pass. I marked it done; you close or reopen it. No answer needed.
-- Bus line paused for the strategy review: four quick checks (no new runs) show our bus is gone in the router's first pass, and other wires sit in its place later. Another check would not change the decision. No answer needed.
-- 120-channel test board (12 open short straight links between capacitor rows, part of your advice on when to use vias): handing 11 of them to the bottom layer closed all 12 targeted links, but 13 neighbouring links in the same rows then failed (13 open v 12 for the plain router, vias 220 v 236). Lesson: patching only the failing links moves the failure next door. Next test plans the layer and via spot of every link in those rows at once, copying the designer's pattern, judged on the whole board's open count. No answer needed.
-- Odd fact for the strategy review: Aleste, the board all the bus work was done on, is missing from the newest scored router's failure report (50 boards, 7 unclean). It is either finished or did not run. No answer needed.
-- The Referee is the slow part: v66 (the pour guard) is being scored now, then v67 and the block-first router; about a day per version. No answer needed.
-- Thank you for applying "count each wire once" to the bus measure (11-10). The brief's bus line now uses it: the designers keep 35808 mm of their bus wires side by side, we keep 17288 mm (score 0.48). No answer needed.
-- The deeper review of what to try next (asked for at 00:05) has not run yet; the bus line waits on it. No answer needed.
-- Your question, still open (tools change): you approved on 10-28 that our failure check read each board's real pad gap from its project files; replying "A for both" in that request applies it. With no answer, we keep correcting those counts by hand.
-- Your question, still open: which router counts as champion. Records name version 40 (Oct 22); all trials compare with version 63. Name v63 champion (A, my pick), only point the brief at v63 (B), or leave it (C)? With no answer we go on with C.
-- Idle check-ins cost money: the cycle driver wakes for scoring tasks queued behind the Referee's running one. Your question (requests folder): may it ignore them? A (my pick) stops it for good; with no answer I keep chaining them by hand.
+- Your question (new, requests folder): the deeper review on the strongest model, asked for at 00:05 so the main line (planned wire bundles) can pick its next direction, has not run in 8 hours and nothing logs why. A (my pick): check why the driver doesn't start it. B: tell me to decide on the usual model. With no answer I wait two more planning steps, then do B.
+- Your advice on routing order (11-09) is done (shortest first: noise; one direction at a time: worse; our bus first: no gain, the designer's bus first: 36 v 46 open). You close or reopen it. No answer needed.
+- 120-channel test board (your advice on when to use vias): the designer runs all 60 short capacitor-row links on the bottom layer with a via at each pad, 0 open. Our patch of only the 12 failing links moved the failure to 13 neighbours. Now: one run with three copies (plain router; the designer's exact pattern held for all 60 links; our rule copied from it), judged on the whole board's open count. Build step next, then launch, then read (about 20 minutes of running). No answer needed.
+- Odd fact for the review: Aleste, the board all the bus work used, is missing from the newest scored router's failure report. No answer needed.
+- The Referee is the slow part: v66 (pour guard) being scored, then v67 and the block-first router; about a day each. No answer needed.
+- Your question, still open (tools change): our failure check reading each board's real pad gap (approved 10-28); reply "A for both" in that request. With no answer, we correct those counts by hand.
+- Your question, still open: which router is champion: v63 (A, my pick), point the brief at v63 only (B), or leave v40 (C)? With no answer, C.
+- Your question, still open: may the driver ignore scoring tasks queued behind the Referee's running one (saves idle check-ins)? A (my pick); with no answer I chain them by hand.
 ## Next
 - v65 autopsy (plan from it, not brief's v40 280): 46 opens/7 boards (free 6, via 12, wires 16, walled 12; ExG 13, 120-ch 12, PSLab 9), only 2 inside designer bundles. Aleste absent from all 3 runs (v65 e14 "broken" in evaluated.txt).
-- Bus-seed chain E491-E496 stopped (informational): Aleste one job A 46 / P 36 / O 47; O plan whole in DSN, 57 of ~700 mm KK at FR 01-import; length ruled out; P bus two-layer 3-4 vias/net, O F.Cu only; E496 TAKEN-F weak (O corridor 861 mm/91 nets, F 421 B 440; P 1041). No 5th diag (SES frame map) before strategy.
-- E497 stopped (lesson: hold works 11/11, failure moves to 13 neighbours, 9 via). Now: E498 [layers, D012] s1 = pcb-11kxz, no job: table A (what blocks B's 13 new opens: held pad vias / B.Cu runs / other), table B (designer's layer + via spot for every capacitor-row link) -> rule for s2. s2 one job: plain / designer pattern held for whole region / our rule; gate total board opens.
-- Next PLAN: read E498 s1 CALL; spec s2 launch (arms dry-run fixed-item count). E498 is not the core slot, so it does not wait on strategy.
-- Strategy step asked 11-10 00:05 not run in 7 lead steps (driver matter; not re-asked). Inputs: seed gain 36 v 46, 2 of 46 v65 opens in designer bundles, Aleste missing from v65, E497 result. Core slot empty until then.
-- Referee: v66 (pcb-hsb0b, running), v67 (pcb-3lrjp), block-one-layer-v1 (pcb-rrc9k), chained by deps.
+- E498 [layers, D012] budget 5 (+2: s1 logged twice; 2-step launch). s1 done: designer 60 links all B.Cu, 2-3 vias, 89/135 in pad. Chain: pcb-3um86 build+dry (D/R seeds, 0 fixed, seed DRC 0) -> pcb-vl4x0 launch (defers read +40m) -> pcb-027no read: GO R<=A-6 / GAP / NO; opens in- and out-of-region; D fails = HOLD-CANNOT-COPY-DESIGNER (feeds strategy).
+- Bus-seed chain E491-E496 stopped: Aleste one job A 46 / P 36 / O 47; FR drops our plan at import pass. No 5th diag before strategy.
+- Strategy: RFC 2026-11-10-strategy-step-not-running. If no answer by 2 more PLANs, write comms/plans/strategy-* myself (inputs: seed gain 36 v 46, 2 of 46 v65 opens in designer bundles, Aleste missing from v65, E497/E498).
+- Referee: v66 (pcb-hsb0b running), v67 (pcb-3lrjp), block-one-layer-v1 (pcb-rrc9k), chained.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
