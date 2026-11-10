@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E455/E438 measured planned vs laid trunk mm for the old trunk planner; this is the E492 launcher plan file (all three nets, 0 dropped wires in the import log) whose import count disagrees with the plan: an accounting question on one file, not a planner change.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-10T06:25:38",
+   "cycle": "20261110-062251-c1",
+   "by": "builder",
+   "note": "count KK0-2 copper with pcbnew at import and FINAL vs plan vs measure"
+  },
+  {
+   "when": "2026-11-10T06:26:48",
+   "cycle": "20261110-062251-c1",
+   "by": "builder",
+   "note": "call: IMPORT LOSS (plan KK0/KK2 absent from first snapshot, pcbnew = measure)"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
