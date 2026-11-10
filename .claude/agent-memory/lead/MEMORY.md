@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Blind rule missed overlap proxy (E488 s1 22% v 70%) → write its route as held plan anyway; real test held arm vs plain](plan_blind_rule_overlap_proxy_write_plan_anyway.md) — 11-09
 - [Held oracle won: cross-job band ≥7 + env attribution, then blind-rule step 1 (E487→E488)](plan_held_oracle_gain_band_and_rule.md) — 11-09
 - [Oracle arm beats plain (E487 C 31 v 45/45) → non-held-net opens, DRC, settings, via spot before version](plan_oracle_win_check_prerouted_nets_drc.md) — 11-09
 - [Control arm's lock lost (E485 C 432.6->43.5) → strip its call branches, stage-trace diagnose E486 before new shape](plan_control_arm_lock_lost_void_call.md) — 11-09
