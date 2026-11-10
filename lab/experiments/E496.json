@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E489-E495 located the loss inside the outside router and ruled out gaps, clashes, export and piece length; none counted which nets occupy the bus corridor in the O final v the P final.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-10T06:54:23",
+   "cycle": "20261110-065015-c1",
+   "by": "builder",
+   "note": "count nets in O's KK corridor, O v P, no job"
+  },
+  {
+   "when": "2026-11-10T06:59:41",
+   "cycle": "20261110-065015-c1",
+   "by": "builder",
+   "note": "CALL TAKEN-F (weak): corridor O has 861 mm/91 nets (F 421, B 440), P 1041; P crossers go under on other layer (104 B v KK-F, 35 F v KK-B); KK in corridor 57 mm already at 01-import, so loss is inside FR. report runs/builder/e496/s1.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
