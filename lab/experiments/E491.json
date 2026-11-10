@@ -11,8 +11,15 @@
  "why_budget": "s1 write+dry-run launcher, s2 launch, s3 read the rows",
  "why_new": "E490 ruled out settings and via placement; this isolates lock vs plan geometry vs run noise with a movable-plan arm and a repeat arm, and logs fallback waste. No new router shape.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-10T00:26:49",
+   "cycle": "20261110-002134-c1",
+   "by": "builder",
+   "note": "write+dry-run e491 launcher"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
