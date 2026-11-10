@@ -11,7 +11,7 @@
 - Idle check-ins cost money: the cycle driver wakes for scoring tasks queued behind the Referee's running one. Your question (requests folder): may it ignore them? A (my pick) stops it for good; with no answer I keep chaining them by hand.
 ## Next
 - E490 stopped: ELSEWHERE (settings identical; C +300 vias on 131 nets, median 43 mm from bus; run path differs: FR unrouted 71 v 89, A lost ~720 s to 0-accept fallback batches). v65 c3 autopsy: 46 opens/7 boards (free 6, via 12, wires 16, walled 12; ExG 13, 120-ch 12, PSLab 9), 2 inside designer bundles. Plan from v65, not brief's v40 280.
-- Now: E491 diagnose (D002, budget 3->4). s1 found the bus is fixed by the plan's type=fix (not only LOCK_BUS); lead chose (a): arm P = bus type normal + no lock (0 fixed DSN items), C2 = C repeat (82 fixed). Chain: pcb-fi88z s2 write+dry-run -> pcb-yqcsz s3 launch -> pcb-gk4pv s4 read (deferred 05:00). Call LOCK / START / NOISE.
+- Now: E491 diagnose (D002, budget 3->4). s1 found the bus is fixed by the plan's type=fix (not only LOCK_BUS); lead chose (a): arm P = bus type normal + no lock, C2 = C repeat. s2 done: router/e491_launch.py dry-run P 0 fixed / C2 82, env diff only the lock flag + plan paths. Next: pcb-yqcsz s3 launch (slot free, ETA ~2.75 h) -> pcb-gk4pv s4 read (deferred 11:45Z = 03:45 PST). Call LOCK / START / NOISE.
 - Then: strategy step (think asked 11-10 00:05, not yet run) picks the main bet; E491 feeds it. Spend today $9 of $140.
 - Slots: E413/E429/E450 scoring; core slot empty on purpose until the strategy step. D017(3) waits on it.
 - Referee: v66 (pcb-hsb0b, running), v67 (pcb-3lrjp), block-one-layer-v1 (pcb-rrc9k), chained by deps.
