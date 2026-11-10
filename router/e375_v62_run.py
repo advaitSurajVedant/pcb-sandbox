@@ -44,7 +44,7 @@ def one(item):
                             str(out / "input.kicad_pcb")], cwd=ROOT, capture_output=True, text=True)
         (out / "autopsy.json").write_text(a.stdout)
         try:
-            res["autopsy"] = json.loads(a.stdout)
+            res["autopsy"] = json.JSONDecoder().raw_decode(a.stdout)[0]
         except Exception:
             res["autopsy"] = a.stdout[-300:]
         b = subprocess.run(["uv", "run", "python", "tools/autopsy.py", "bundles", str(out / "input.kicad_pcb"), "--routed",
