@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Toy diag gives a rule (E495 length out, LAYER = observation) → test rule on real board files, 1-step no-job + stop branch (E496)](plan_toy_rule_test_on_real_board_files.md) — 11-10
 - [Diag CALL word contradicts its table (E494 GAP, 0 gaps) → lesson from numbers; toy DSN needs crosser + P shape check (E495)](plan_diag_label_vs_report_toy_needs_crosser.md) — 11-10
 - [Stage located, mechanism not (E493 IN DSN NOT IN SES) → 1-step no-job split DANGLING/CHOPPED/SELF-CLASH (E494); protect idea closed](plan_stage_located_split_mechanism.md) — 11-10
 - [Diag IMPORT LOSS unlocated, whole plan gone, designer seed kept (E493 s1) → +1 no-job DSN/SES/import + path; no fix before strategy](plan_import_loss_whole_plan_locate_stage.md) — 11-10

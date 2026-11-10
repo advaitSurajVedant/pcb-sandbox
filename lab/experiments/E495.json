@@ -25,11 +25,11 @@
    "note": "s1 done: LAYER; length irrelevant in toy; O merged 21 vs P 18-28; P uses B.Cu + vias"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Diagnose answered in 1 step (no Aleste job). Piece length ruled out: toy 3-net 40 mm bus kept 40.1 mm x3 in both chopped (151 pc) and long (5 pc) arms with no conflict and with the crosser free to go under on B.Cu; 0 kept in both when B.Cu was walled. O merges to 21 pieces/net, inside P's 18-28. Observed, not tested: the designer's KK bus is two-layer (F12/B6, F13/B13, F20/B8; 3-4 vias/net, 361-3…",
  "created": "2026-11-10T06:43:50",
  "by": "lead",
  "cycle": "20261110-064149-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261110-064149-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-10T06:52:45",
+   "by": "lead",
+   "cycle": "20261110-065015-c1",
+   "what": "stopped: Diagnose answered in 1 step (no Aleste job). Piece length ruled out: toy 3-net 40 mm bus kept 40.1 mm x3 in both chopped (151 pc) and long (5 pc) arms with no conflict and with the crosser free to go under on B.Cu; 0 kept in both when B.Cu was walled. O merges to 21 pieces/net, inside P's…"
   }
- ]
+ ],
+ "ended": "2026-11-10T06:52:45"
 }

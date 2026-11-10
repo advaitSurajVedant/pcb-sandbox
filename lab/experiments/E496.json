@@ -1,0 +1,60 @@
+{
+ "id": "E496",
+ "title": "Aleste: which nets take the room of our planned bus in the final board",
+ "directive": "D002",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Toy rule from E495: the outside router keeps a movable wire while no net needs its room. Then in E492 arm O other nets sit in our F.Cu bus corridor at the end, while in arm P they cross the designer bus where it is on the other layer.",
+ "change": "None. Measure only, from E492 arm O and P files (board.dsn, final SES or routed board, router snapshots). No Aleste job.",
+ "check": "Corridor is arm O planned KK0-2 F.Cu path plus or minus 1.5 pitch. Count other nets final wires (nets, mm, crossing or along) per layer in O; same corridor points in P with the layer of the designer KK there; the O snapshot pass where KK mm first drops below half and which nets gained corridor wire in it. Calls: TAKEN-F, B-BLOCKED, NOT TAKEN.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E489-E495 located the loss inside the outside router and ruled out gaps, clashes, export and piece length; none counted which nets occupy the bus corridor in the O final v the P final.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-10T06:54:23",
+   "cycle": "20261110-065015-c1",
+   "by": "builder",
+   "note": "count nets in O's KK corridor, O v P, no job"
+  },
+  {
+   "when": "2026-11-10T06:59:41",
+   "cycle": "20261110-065015-c1",
+   "by": "builder",
+   "note": "CALL TAKEN-F (weak): corridor O has 861 mm/91 nets (F 421, B 440), P 1041; P crossers go under on other layer (104 B v KK-F, 35 F v KK-B); KK in corridor 57 mm already at 01-import, so loss is inside FR. report runs/builder/e496/s1.md"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-10T06:53:07",
+ "by": "lead",
+ "cycle": "20261110-065015-c1",
+ "similar": [
+  {
+   "id": "E493",
+   "score": 0.36
+  },
+  {
+   "id": "E086",
+   "score": 0.31
+  },
+  {
+   "id": "E114",
+   "score": 0.31
+  }
+ ],
+ "tasks": [],
+ "target": "via and wires on Aleste: our planned KK0-2 bus (230-236 mm per net, F.Cu only, whole and clean in board.dsn) comes back about 0 mm; the designer two-layer bus by the same path keeps 325 mm; seeded designer bus 36 opens v plain 46 (E492)",
+ "history": [
+  {
+   "when": "2026-11-10T06:53:07",
+   "by": "lead",
+   "cycle": "20261110-065015-c1",
+   "what": "created"
+  }
+ ]
+}
