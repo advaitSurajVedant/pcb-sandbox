@@ -19,11 +19,11 @@
    "note": "diff arm C vs A/A2 settings, then C's extra vias"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Diagnose answered in 1 step (no job). The Aleste held-bus gain (C 31 opens vs plain 45/45) is not a settings confound (DSN rules, budget, seed, Freerouting args identical A=A2=C; only the bus env vars differ) and the held bus does not force the extra vias (C +300 vias on 131 nets, median 43 mm from the bus, 2% within 2 mm vs 4.8% base). What differs is the run path: Freerouting's first pass left…",
  "created": "2026-11-10T00:17:46",
  "by": "lead",
  "cycle": "20261110-001528-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261110-001528-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-10T00:23:53",
+   "by": "lead",
+   "cycle": "20261110-002134-c1",
+   "what": "stopped: Diagnose answered in 1 step (no job). The Aleste held-bus gain (C 31 opens vs plain 45/45) is not a settings confound (DSN rules, budget, seed, Freerouting args identical A=A2=C; only the bus env vars differ) and the held bus does not force the extra vias (C +300 vias on 131 nets, median 4…"
   }
- ]
+ ],
+ "ended": "2026-11-10T00:23:53"
 }

@@ -91,7 +91,8 @@
   "E487",
   "E488",
   "E489",
-  "E490"
+  "E490",
+  "E491"
  ],
  "result": "",
  "owner_note": "",
@@ -803,6 +804,12 @@
    "by": "lead",
    "cycle": "20261110-001528-c1",
    "what": "experiment E490: Aleste held-bus arm: is the +170 vias / via-opens 28->9 gain from the bus or from a setting difference"
+  },
+  {
+   "when": "2026-11-10T00:24:08",
+   "by": "lead",
+   "cycle": "20261110-002134-c1",
+   "what": "experiment E491: Aleste: does holding the designer's bus give the gain, or any change to the router's start? Unlocked-plan arm + repeat of the held arm"
   }
  ]
 }
