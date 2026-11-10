@@ -3,7 +3,7 @@
 ## Now
 - Your advice on routing order (11-09) is done, all three parts tried against plain router copies in the same run: shortest first 80 open v 77 and 83 (noise); one direction group at a time 172 (worse); our own planned bus placed first on Aleste 47 v plain 46, while the designer's bus given as movable wires reached 36. The outside router (Freerouting) drops our plan in its first pass. I marked it done; you close or reopen it. No answer needed.
 - Bus line paused for the strategy review: four quick checks (no new runs) show our bus is gone in the router's first pass, and other wires sit in its place later. Another check would not change the decision. No answer needed.
-- New small test (3 builder steps): the 120-channel test board has 12 open links, all short straight lines between rows of capacitors. A split of its wires over the two copper layers exists with no crossings, yet they stay open. First step, no run: check each link has a free layer, and that the router keeps a layer we hand it. No answer needed.
+- 120-channel test board (12 open short straight links between capacitor rows): the first check found no free layer for any of them, but it looked at the router's own unplanned wires, so it can't say a planned split has no room. The outside router does keep a layer we hand it (small test, through-hole pads). I gave the test one more step (now 4): next, prove that on surface pads, then one real run, plain against layers handed over. No answer needed.
 - Odd fact for the strategy review: Aleste, the board all the bus work was done on, is missing from the newest scored router's failure report (50 boards, 7 unclean). It is either finished or did not run. No answer needed.
 - The Referee is the slow part: v66 (the pour guard) is being scored now, then v67 and the block-first router; about a day per version. No answer needed.
 - Your decision of 11-03 to count each wire once in the bus measure is still not in the tool. A request asks to apply it: A (my pick) applies it so the brief's bus line is honest; with no answer every bus test counts by the builder's own script.
@@ -13,7 +13,8 @@
 ## Next
 - v65 autopsy (plan from it, not brief's v40 280): 46 opens/7 boards (free 6, via 12, wires 16, walled 12; ExG 13, 120-ch 12, PSLab 9), only 2 inside designer bundles. Aleste absent from all 3 runs (v65 e14 "broken" in evaluated.txt).
 - Bus-seed chain E491-E496 stopped (informational): Aleste one job A 46 / P 36 / O 47; O plan whole in DSN, 57 of ~700 mm KK at FR 01-import; length ruled out; P bus two-layer 3-4 vias/net, O F.Cu only; E496 TAKEN-F weak (O corridor 861 mm/91 nets, F 421 B 440; P 1041). No 5th diag (SES frame map) before strategy.
-- Now: E497 [layers, D012] budget 3, s1 pcb-eg17p (P0, no job): 12 opens per-net free layer + TH/SMD, C74/C75 time check, toy proof FR keeps a handed layer. Calls GO / NO-ROOM / FR-IGNORES. s2 = 120-ch one job plain v assigned, gate opens <= 6.
+- Now: E497 [layers, D012] budget 3->4. s1: NO-ROOM weak (0/12 straight free on v65 final, blockers unplanned), FR keeps use_layer/protected seed 3/3 on TH toy; all 12 SMD-F both ends. s3 pcb-akcfm (P0): SMD toy gate -> split csv incl. crossers (VIA-ROOM RISK if >8 on B or >49 vias) -> dry-run -> launch 2 arms. s4 pcb-dnwz5 deferred 16:50Z: KEPT-AND-CLOSED / KEPT-NO-ROOM / NOT-KEPT.
+- For strategy (time lever): C74/C75 "free" opens; 120-ch stopped at 1274 of 1454 s, retry skipped (needed 1692 s).
 - Strategy step asked 11-10 00:05 not run in 5 lead steps (driver matter; not re-asked). Inputs: seed gain 36 v 46, 2 of 46 v65 opens in designer bundles, Aleste missing from v65. Core slot empty until then.
 - Referee: v66 (pcb-hsb0b, running), v67 (pcb-3lrjp), block-one-layer-v1 (pcb-rrc9k), chained by deps.
 
