@@ -37,10 +37,21 @@ def seg_key(c):
     return (str(ly[1]), min(pa, pb), max(pa, pb))
 
 
+LOCKED_VIAS: set = set()  # E487 (E487_LOCK_BUS=1): (x, y) rounded to 3 decimals of locked bus vias
+
+
+def via_key(c):
+    if sexpr.head(c) != "via":
+        return None
+    a = geom.xy(c, "at")
+    return None if a is None else (round(a[0], 3), round(a[1], 3))
+
+
 def locked_uuids(tree) -> set:
-    if not LOCKED:
+    if not LOCKED and not LOCKED_VIAS:
         return set()
-    return {u for c in tree if (k := seg_key(c)) in LOCKED and (u := geom.uuid_of(c))}
+    return {u for c in tree if (u := geom.uuid_of(c)) and ((seg_key(c) in LOCKED if LOCKED else False)
+                                                          or (via_key(c) in LOCKED_VIAS if LOCKED_VIAS else False))}
 
 
 def _uuids(tree) -> set[str]:

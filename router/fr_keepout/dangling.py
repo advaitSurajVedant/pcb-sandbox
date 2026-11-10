@@ -14,6 +14,8 @@ from eval import drc, geom, metrics, sexpr
 
 TYPES = ("track_dangling", "via_dangling")
 MAX_ROUNDS = 15
+EXEMPT_SEGS: set = set()  # E487: legalize.seg_key of locked bus segments: never deleted as dangling
+EXEMPT_VIAS: set = set()  # E487: legalize.via_key of locked bus vias
 EST_S = 15.0  # a DRC round on a large board
 
 
@@ -70,6 +72,10 @@ def clean(out, rules_input, input_board, deadline: float, clock=time.monotonic, 
                     if it.get("uuid") and it.get("pos"):
                         pos[it["uuid"]] = (float(it["pos"]["x"]), float(it["pos"]["y"]))
         kill = named - in_uuids - protected
+        if EXEMPT_SEGS or EXEMPT_VIAS:  # E487: the locked bus copper stays, whatever its loose ends
+            from router.fr_keepout import legalize as _lg
+            kill -= {u for c in geom.copper(sexpr.parse_file(out)) if (u := geom.uuid_of(c)) in kill
+                     and (_lg.seg_key(c) in EXEMPT_SEGS or _lg.via_key(c) in EXEMPT_VIAS)}
         cuts = {}
         if lane_keys:  # E293: a lane segment is cut back to its last joint, never deleted past a joint
             cuts = _lane_cuts(out, kill, pos, lane_keys, info)

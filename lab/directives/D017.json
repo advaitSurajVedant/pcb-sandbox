@@ -5,7 +5,7 @@
  "source": "dashboard",
  "status": "planned",
  "reading": "Three things. (1) Route the parts whose connections are shortest first: they have the fewest ways to go, while far-apart parts have many. (2) Route by direction: give each net an average angle, sort nets into a few angle groups, and route one group at a time, since parallel wires don't cross. (3) A question: how much control does the AI have over where a wire goes; in extreme cases it should be able to place a route itself. Honest answer to (3): today the AI places routes only as planned copper fixed before the main router (Freerouting) runs; until now our clean-up or the router's own clash rules removed most of it, so the control is real on paper but has not yet survived to a finished board.",
- "plan": "(1) and (2) were tried (5 boards, two plain-router copies in the same run as the yardstick): shortest-first ended with 80 open connections against 77 and 83 for the plain copies, which is noise; direction-first ended with 172, worse, because its first group took half the nets and left the rest no room. So routing order does not free the wire-blocked connections; I won't spend more on order unless you see a different way. (3): on Aleste the AI placed the clock bus itself and held it in place: our own bus layout survived to the finished board whole, but the board ended with 12 more open connections than the plain router (50 against 38), mostly ones that needed a layer change. The designer's own bus, held the same way, was removed by a later stage, so we can't yet tell whether holding any bus costs or only our layout does. First step now: find which stage removed the designer's held bus, from the finished run's files (no new run).",
+ "plan": "(1) and (2) were tried (5 boards, two plain-router copies in the same run as the yardstick): shortest-first ended with 80 open connections against 77 and 83 for the plain copies, which is noise; direction-first ended with 172, worse, because its first group took half the nets and left the rest no room. So routing order does not free the wire-blocked connections; I won't spend more on order unless you see a different way. (3): on Aleste the AI placed the clock bus itself and held it: our own layout survived whole but the board ended with 12 more open connections than the plain router (50 against 38), mostly ones that needed a layer change. The designer's bus, held the same way, was deleted by our clean-up step that removes loose wire ends (held wires were not exempt). Next: exempt held wires from that clean-up, check offline that the designer's bus then survives, and rerun it against the plain router, to learn whether holding any bus costs or only where we put ours.",
  "question": "",
  "experiments": [
   "E479",
@@ -13,7 +13,8 @@
   "E481",
   "E482",
   "E485",
-  "E486"
+  "E486",
+  "E487"
  ],
  "result": "",
  "owner_note": "",
@@ -76,6 +77,12 @@
    "when": "2026-11-09T19:32:11",
    "by": "lead",
    "cycle": "20261109-192944-c1",
+   "what": "read: (1) and (2) were tried (5 boards, two plain-router copies in the same run as the yardstick): shortest-first ended with 80 open connections against 77 and 83 for the plain copies, which is noise; direction-first ended with 172, worse, because its first group took half the nets and left the res…"
+  },
+  {
+   "when": "2026-11-09T19:43:06",
+   "by": "lead",
+   "cycle": "20261109-194015-c1",
    "what": "read: (1) and (2) were tried (5 boards, two plain-router copies in the same run as the yardstick): shortest-first ended with 80 open connections against 77 and 83 for the plain copies, which is noise; direction-first ended with 172, worse, because its first group took half the nets and left the res…"
   }
  ]

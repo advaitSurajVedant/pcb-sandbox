@@ -87,7 +87,8 @@
   "E483",
   "E484",
   "E485",
-  "E486"
+  "E486",
+  "E487"
  ],
  "result": "",
  "owner_note": "",
@@ -775,6 +776,12 @@
    "by": "lead",
    "cycle": "20261109-192944-c1",
    "what": "experiment E486: Aleste: why the designer's locked clock bus vanished after legalize while ours held"
+  },
+  {
+   "when": "2026-11-09T19:42:41",
+   "by": "lead",
+   "cycle": "20261109-194015-c1",
+   "what": "experiment E487: Aleste: the designer's clock bus held to the finished board (exempt from loose-end cleanup); does its place cost fewer extra opens than ours?"
   }
  ]
 }
