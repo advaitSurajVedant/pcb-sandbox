@@ -7,7 +7,7 @@
  "hypothesis": "Our plan's KK0 and KK2 wires (~230 mm each in the plan file) are either missing from the imported board or present but missed by the bus measure (net-name match or wire definition); which one decides whether our planner's 0 gain is a plan-shape result or an accounting bug.",
  "change": "No code change, no job: count KK0/KK1/KK2 copper mm per layer in runs/builder/e492/O/stages/01-import.kicad_pcb and FINAL with pcbnew, against the plan file runs/builder/e492/plans/O/1efb10c525127ea8.json and the bus measure's numbers (35/340/29 at import).",
  "check": "Call one of: MEASURE BUG (pcbnew finds >=200 mm of KK0 and KK2 at import, measure says 35/29: name the line that misses them), IMPORT LOSS (pcbnew finds <100 mm: name the step or filter that drops them), PLAN ELSEWHERE (wires present but on other nets/coords than the designer bus: say where). Plus arm O's 47 opens split by cause vs P's 36.",
- "budget": 1,
+ "budget": 2,
  "why_budget": "",
  "why_new": "E455/E438 measured planned vs laid trunk mm for the old trunk planner; this is the E492 launcher plan file (all three nets, 0 dropped wires in the import log) whose import count disagrees with the plan: an accounting question on one file, not a planner change.",
  "bugfix": "",
@@ -23,6 +23,18 @@
    "cycle": "20261110-062251-c1",
    "by": "builder",
    "note": "call: IMPORT LOSS (plan KK0/KK2 absent from first snapshot, pcbnew = measure)"
+  },
+  {
+   "when": "2026-11-10T06:31:47",
+   "cycle": "20261110-062822-c1",
+   "by": "builder",
+   "note": "locate stage dropping arm O plan wires"
+  },
+  {
+   "when": "2026-11-10T06:33:31",
+   "cycle": "20261110-062822-c1",
+   "by": "builder",
+   "note": "call: IN DSN NOT IN SES (plan wires intact in DSN, Freerouting drops movable seed; path same)"
   }
  ],
  "status": "running",
@@ -55,6 +67,12 @@
    "by": "lead",
    "cycle": "20261110-062251-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-10T06:30:34",
+   "by": "lead",
+   "cycle": "20261110-062822-c1",
+   "what": "budget +1: Step 1 made the call (IMPORT LOSS: the whole plan, 1 of 10309 tracks at plan coordinates) but not where; one no-job step names the stage (DSN, SES or import) and why P's designer seed survives, so the strategy step decides on a located failure"
   }
  ]
 }
