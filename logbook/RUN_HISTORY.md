@@ -595,3 +595,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-08 14:15 | referee | ok | 6 | 12/1.1k (187.7k) | 0 | 0 | 0d7f49c33 | v65 (the pcb-x3wrw job) is still running, so nothing is ready to score and I'm stopping t… |
 | | logbook | | | | | | 7f0604a02 | run history and failures updated |
 
+job-wait e485-20261109-163730 165
