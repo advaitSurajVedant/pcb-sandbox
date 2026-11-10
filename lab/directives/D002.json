@@ -93,7 +93,8 @@
   "E489",
   "E490",
   "E491",
-  "E492"
+  "E492",
+  "E493"
  ],
  "result": "",
  "owner_note": "",
@@ -817,6 +818,12 @@
    "by": "lead",
    "cycle": "20261110-032125-c1",
    "what": "experiment E492: Aleste, one job: is the bus-seed gain real (plain vs designer bus movable vs our own bus movable)?"
+  },
+  {
+   "when": "2026-11-10T06:23:49",
+   "by": "lead",
+   "cycle": "20261110-062251-c1",
+   "what": "experiment E493: Aleste arm O: are our planned KK0/KK2 bus wires on the imported board, and is the bus measure right?"
   }
  ]
 }
