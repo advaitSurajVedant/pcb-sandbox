@@ -7,7 +7,7 @@
  "hypothesis": "The designer's held bus frees connections because of a measurable property of its route (which region it runs through, how many other connections must cross it, how it splits over layers and where its vias sit) that a blind rule can pick from pins and pads; and holding the designer's bus also lowers opens on karabas.",
  "change": "s1 (no job): table designer KK0-2 vs E485 B's bus vs E381's corridor oracle on Aleste per stretch (layer, region, vias, crossers, pad density); state one blind rule and test it picks the designer's route; dry-run karabas launcher A/A2/C with designer J5/J6 bus copper held (E487_LOCK_BUS). s2 launch karabas. s3 read.",
  "check": "s1: the rule, run blind on Aleste, puts >=70% of KK0-2 length within 3 mm of the designer's route and crosses <= the designer's crosser count + 10%; else name the property not found. s3: karabas C opens <= min(A,A2) - max(|A-A2|+2, 3), DRC shorts/clearance not above A, designer bus mm at FINAL >= 90% of import; else the Aleste gain does not carry over.",
- "budget": 4,
+ "budget": 6,
  "why_budget": "",
  "why_new": "E220/E381 gave designer corridors to our trunks and failed; E487 held the designer's exact copper (layers, vias) and gained 7-14 opens. This names which part of that copper the gain comes from (route region vs layer split vs via spots) and tests a second board, instead of steering trunks along a corridor.",
  "bugfix": "",
@@ -23,6 +23,18 @@
    "cycle": "20261109-225258-c1",
    "by": "builder",
    "note": "s1: Aleste table (designer 2-layer edge route vs B one-layer; 3% overlap), blind 1-layer crossing rule failed (best 22% overlap), karabas held-bus plan+launcher dry ok"
+  },
+  {
+   "when": "2026-11-09T23:06:33",
+   "cycle": "20261109-230234-c1",
+   "by": "builder",
+   "note": "s2: launch karabas held-bus job; two-layer blind rule sweep on Aleste"
+  },
+  {
+   "when": "2026-11-09T23:08:23",
+   "cycle": "20261109-230234-c1",
+   "by": "builder",
+   "note": "s2: karabas job e488-20261109-230636 launched; 2-layer rule sweep 27 runs: best overlap 21%, 0 vias (symmetric costs); rule plan data/trunks-e488-rule written"
   }
  ],
  "status": "running",
@@ -55,6 +67,12 @@
    "by": "lead",
    "cycle": "20261109-225258-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-09T23:04:44",
+   "by": "lead",
+   "cycle": "20261109-230234-c1",
+   "what": "budget +2: s1 logged as 2 steps (start+done); need s2 karabas launch + two-layer pad-cost rule, s3 karabas read, then Aleste rule-held arm launcher/launch/read"
   }
  ]
 }
