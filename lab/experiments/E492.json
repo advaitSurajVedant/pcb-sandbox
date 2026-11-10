@@ -11,8 +11,15 @@
  "why_budget": "gpu-run refuses a launcher written the same step: s1 write + dry-run, s2 launch, s3 read and call.",
  "why_new": "E363/v61 seeded our own trunks suite-wide with no in-job plain arm (median 119 > 106, Aleste crashed); E491 had no in-job plain arm. This runs plain, designer seed and own seed in ONE job on one board, separating run path, seed and our plan.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-10T03:26:36",
+   "cycle": "20261110-032125-c1",
+   "by": "builder",
+   "note": "wrote router/e492_launch.py, dry-run 0 fixed items per arm, env differs only in plan"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
