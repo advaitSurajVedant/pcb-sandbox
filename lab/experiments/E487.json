@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E485's arm C never reached FINAL: the dangling stage erased it (E486), so the designer-placement comparison was never made. This reruns only that arm, exempt from the cleanup, after an offline check that the exemption holds and the bus is really connected; B's answer is reused, not rerun.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-09T19:51:56",
+   "cycle": "20261109-194015-c1",
+   "by": "builder",
+   "note": "s1 no-job check: gaps are real (legalize cut), fixed by E487_LOCK_BUS lock; replays 72/72, 55/55 kept; launcher dry-run ok"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

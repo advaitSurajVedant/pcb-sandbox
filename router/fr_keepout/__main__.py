@@ -866,6 +866,19 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
             text, info["trunks"] = trunk_fix.apply(text, json.loads(Path(_tpl).read_text()))
         else:
             info["trunks"] = "no plan for this board"
+        if _tpl and os.environ.get("E487_LOCK_BUS") == "1":  # E487: the plan's fix-type copper wins legalize clashes and is exempt from dangling clean-up
+            from router.fr_keepout import dangling as _dg
+            _pl = json.loads(Path(_tpl).read_text())
+            for _s in _pl.get("segments", []):
+                if _s.get("type") == "fix":
+                    _pa, _pb = (round(_s["a"][0], 3), round(_s["a"][1], 3)), (round(_s["b"][0], 3), round(_s["b"][1], 3))
+                    legalize.LOCKED.add((_s["layer"], min(_pa, _pb), max(_pa, _pb)))
+            for _v in _pl.get("vias", []):
+                if _v.get("type") == "fix":
+                    legalize.LOCKED_VIAS.add((round(_v["at"][0], 3), round(_v["at"][1], 3)) if "at" in _v else (round(_v["x"], 3), round(_v["y"], 3)))
+            _dg.EXEMPT_SEGS.update(legalize.LOCKED)
+            _dg.EXEMPT_VIAS.update(legalize.LOCKED_VIAS)
+            print("E487 bus lock: %d segs %d vias" % (len(legalize.LOCKED), len(legalize.LOCKED_VIAS)), flush=True)
         print("E329 trunk plan:", (Path(_tpl).name + " " + str(info["trunks"])) if _tpl else "none", flush=True)
     if os.environ.get("E201_NETS_FILE"):  # E201 (default off): only the nets listed in this file stay in the network; the rest are plain obstacles
         from router.fr_keepout import staged as _st201
