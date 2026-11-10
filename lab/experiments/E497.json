@@ -37,11 +37,11 @@
    "note": "s4 call: hold KEPT 11/11 on B.Cu, all 11 links closed (0/12 open on split) but 13 NEW opens on neighbouring nets (9 via,4 wires) so total 13 v 12; vias 220 v 236, DRC 0/0; runs/builder/e497/s4.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The per-link layer hold works, but holding only the failing links moves the failure to their neighbours. In one job on 120-channel: plain 12 opens/236 vias; with 11 links held on B.Cu all 11 stayed straight on B.Cu and all 12 targeted links closed (12 -> 0), but 13 neighbouring capacitor-row links opened (9 via, 4 wires; disjoint from plain's 12; same x columns 65/84/90/97 mm). Net 13 v 12 opens,…",
  "created": "2026-11-10T07:10:50",
  "by": "lead",
  "cycle": "20261110-070717-c1",
@@ -73,6 +73,13 @@
    "by": "lead",
    "cycle": "20261110-071538-c1",
    "what": "budget +1: extend by 1 (3->4): s1's NO-ROOM was measured on plain's final board (router's own unplanned wires), not on a planned split; the layer-keep proof ran on through-hole pads only, so s3 gates on an SMD toy, a per-link split table and a dry-run before launching; s4 reads the one job. Not a G…"
+  },
+  {
+   "when": "2026-11-10T08:00:42",
+   "by": "lead",
+   "cycle": "20261110-075912-c1",
+   "what": "stopped: The per-link layer hold works, but holding only the failing links moves the failure to their neighbours. In one job on 120-channel: plain 12 opens/236 vias; with 11 links held on B.Cu all 11 stayed straight on B.Cu and all 12 targeted links closed (12 -> 0), but 13 neighbouring capacitor-r…"
   }
- ]
+ ],
+ "ended": "2026-11-10T08:00:42"
 }

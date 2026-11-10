@@ -1,0 +1,47 @@
+{
+ "id": "E498",
+ "title": "120-channel: plan the layer and via spot of every capacitor-row link in the region at once, from the designer's pattern",
+ "directive": "D012",
+ "line": "",
+ "lever": "layers",
+ "hypothesis": "The capacitor-row region needs one layer and via plan for all its links, not a patch for the failing ones: the designer closes every link there with 285 vias, so his per-link layer and via spot, held for the whole region, closes the region; a simple rule read from his pattern does nearly as well.",
+ "change": "s1 (no job): from E497's arm A and B boards and the designer's board, two tables: (a) for the 13 links that opened in B, where plain put their vias and wires and which held link's vias or B.Cu run now sits there; (b) for every link in the capacitor-row region, the designer's layer, via count and via spot (in the pad, beside it, which side of the row). s2 (one job, same-job arms): plain / designer's layer and via pattern held for the whole region / our rule read from table b. s3 reads it.",
+ "check": "Total opens on the whole board, same job: the rule arm closes at least 6 of plain's 12 with no more than plain's total opens on other nets, vias <= 285, DRC errors 0; the designer arm shows whether the region can close at all. Gate on total board opens, not on held links (the part E497's gate let through).",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E497 held only the 12 failing links and left their neighbours to the router; the neighbours then opened. This plans a layer and via spot for every link in the region, adds a designer-pattern oracle arm, and gates on total board opens.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-10T08:00:56",
+ "by": "lead",
+ "cycle": "20261110-075912-c1",
+ "similar": [
+  {
+   "id": "E497",
+   "score": 0.47
+  },
+  {
+   "id": "E399",
+   "score": 0.28
+  },
+  {
+   "id": "E349",
+   "score": 0.22
+  }
+ ],
+ "tasks": [],
+ "target": "via and wires on 120-channel-test-board: v65 run 3 has 12 opens (via 7, wires 3, free 2); E497 held 11 of them on B.Cu and closed all 12 targeted links, but 13 neighbouring capacitor-row links opened (via 9, wires 4): 13 v 12 opens, vias 220 v 236, designer 285 with 0 opens",
+ "history": [
+  {
+   "when": "2026-11-10T08:00:56",
+   "by": "lead",
+   "cycle": "20261110-075912-c1",
+   "what": "created"
+  }
+ ]
+}
