@@ -595,3 +595,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-08 14:57 | referee | ok | 3 | 6/573 (85.7k) | 0 | 0 | 9ac4c71d7 | The v65 job (pcb-x3wrw, E398) is still running. I changed nothing, so there is no verdict… |
 | | logbook | | | | | | 7ce985f66 | run history and failures updated |
 
+job-wait e487-20261109-195637 165
