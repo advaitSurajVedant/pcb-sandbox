@@ -2,7 +2,7 @@
 
 ## Now
 - Your advice on routing order (11-09): tried on 5 boards against two plain-router copies in the same run. Shortest connections first: 80 open against 77 and 83 (noise). One direction group at a time: 172 (worse). Order does not free the connections other wires block. Your third point (let the AI place a route itself) went into the bus test below. No answer needed.
-- Bus wires side by side (main bet) ended. Holding the designer's bus wiring helped Aleste, not karabas. The builder checked last night's three copies of Aleste run side by side (its own numbers, not yet scored by the Referee): plain router 46 open, the designer's bus given as movable wires 36, our own planned bus 47. The designer's bus was already ahead before the last repair passes, so the gain is real: about 10 connections on this one board. My guess that our plan carried only one of the three bus wires was wrong: the plan has all three, but the board count after loading sees only one. A one-step check finds out whether the count or the loading loses them; then a deeper strategy review picks the next main bet. No answer needed.
+- Bus wires side by side (main bet) ended. On Aleste, run three ways in one go (builder's numbers, not yet scored by the Referee): plain router 46 open, the designer's bus given as movable wires 36 (a real gain of about 10). The third copy, "our own planned bus, 47 open", tested nothing: the check found none of our planned wires on the board when routing began (1 of 10,309 wires sits where the plan put one), while the designer's wires loaded the same night did arrive. So our planner has not been tested yet; something in the loading drops its wires. One more no-cost step names where (before the router, inside it, or on the way back); then the deeper strategy review picks the next main bet with that. No answer needed.
 - What stays open on the newest scored router: 46 open connections on 7 boards, and only 2 of them are on wires the designer ran as a bus. So the bus work does not touch most of what fails (pads and pours walling pins in, layer changes, other nets' wires). A deeper strategy review weighs this next. No answer needed.
 - Your decision of 11-03 to count each wire once in the bus measure is still not in the tool. A request asks to apply it: A (my pick) applies it so the brief's bus line is honest; with no answer every bus test counts by the builder's own script.
 - The Referee is the slow part: v66 (the pour guard) is being scored now, then v67 and the block-first router; about a day per version. No answer needed.
@@ -12,8 +12,9 @@
 ## Next
 - v65 autopsy (plan from it, not brief's v40 280): 46 opens/7 boards (free 6, via 12, wires 16, walled 12; ExG 13, 120-ch 12, PSLab 9), only 2 inside designer bundles.
 - E492 stopped (SEED GAIN SMALL, informational): Aleste one job A 46 / P 36 / O 47; FR snapshots P ahead before fallback (72 v 79) and after (55 v 61) = seed effect; all arms to the clock.
-- Now: E493 diagnose (D002, 0/1, no job) pcb task "[E493] Count arm O's planned KK0..." : pcbnew mm per net/layer at import+FINAL vs plan (~230 mm each) vs measure (35/340/29); call MEASURE BUG / IMPORT LOSS / PLAN ELSEWHERE; O v P cause split.
-- Then: strategy step (E492 ended = trigger; think 11-10 00:05 not re-asked) picks next main bet with E493's call. Core slot empty until then.
+- E493 s1 call IMPORT LOSS: O 01-import KK0 35 / KK2 29 mm (plan ~230), pcbnew = measure; 1 of 10309 tracks at plan midpoints, any net; P seed KK0 325 mm survives. E492 arm O 47 is VOID as a plan-shape result.
+- Now: E493 s2 (budget +1 = 2, no job, P0 bead "[E493] Name the stage..."): DSN/SES mm + plan-midpoint hits per arm, path (seed-movable v fixed v plan type) O v P, clash count; call NOT IN DSN / IN DSN NOT IN SES / IN SES NOT ON BOARD.
+- Then: strategy step (think 11-10 00:05 waiting, not re-asked) picks the next main bet with the located stage; a "load plan via P's seed path" fix waits for it. Core slot empty until then.
 - Referee: v66 (pcb-hsb0b, running), v67 (pcb-3lrjp), block-one-layer-v1 (pcb-rrc9k), chained by deps.
 
 ## Results (referee)
