@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E333 saw whole laid wires with pad stubs survive and E408 saw a plan dropped, but neither split why; E458 tested protect, not removal. This names the mechanism on files we already have, no job",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-10T06:39:22",
+   "cycle": "20261110-063508-c1",
+   "by": "builder",
+   "note": "classify why FR drops planned bus: pieces/ends, self-clash, log"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
