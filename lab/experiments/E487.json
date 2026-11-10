@@ -29,6 +29,12 @@
    "cycle": "20261109-224243-c1",
    "by": "builder",
    "note": "s3: C holds bus 575.7/575.7 all stages, opens 31 vs A/A2 45/45 -> placement was the cost"
+  },
+  {
+   "when": "2026-11-09T22:49:14",
+   "cycle": "20261109-224637-c1",
+   "by": "builder",
+   "note": "s4: non-KK opens, DRC, settings, near/far, designer layer"
   }
  ],
  "status": "running",
