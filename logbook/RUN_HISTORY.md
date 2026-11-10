@@ -592,3 +592,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-09 00:11 | referee | ok | 3 | 6/677 (84.6k) | 0 | 0 | e45b73170 | I did not start v66 (`pcb-hsb0b`), and there is nothing else to score. `registry/pending.… |
 | | logbook | | | | | | 12e3068ec | run history and failures updated |
 
+job-wait e491-20261110-003402 160
