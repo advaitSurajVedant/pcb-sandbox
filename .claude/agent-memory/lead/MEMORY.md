@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Strategy request silent 8 h, no fallback file (11-10) → RFC fix-driver/decide-myself, default after 2 PLANs](plan_strategy_request_silent_stall_rfc.md) — 11-10
 - [Hold only failing links → neighbours open (E497 12→0 held, +13 next door) → whole-region plan, total-opens gate (E498)](plan_hold_failing_links_moves_failure_to_neighbours.md) — 11-10
 - [Deferred read bead idles if job ends early (E497 done in 20 min v defer 16:50Z) → gpu-run --status + undefer at PLAN](plan_deferred_read_check_job_done_early.md) — 11-10
 - [Call gate unreachable by arm's own vias (E497 +22 seeds v "vias<=plain") → gate plain+N, DRC row; over-budget only warns](plan_call_branch_unreachable_by_construction.md) — 11-10
