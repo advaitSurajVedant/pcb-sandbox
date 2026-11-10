@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "First split of where a held bus frees or costs other nets, across the two boards that disagree; E124/E127 moved bundles after routing, this measures held copper before routing",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-10T00:12:20",
+   "cycle": "20261110-000902-c1",
+   "by": "builder",
+   "note": "split freed/lost connections of held bus, Aleste vs karabas"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
