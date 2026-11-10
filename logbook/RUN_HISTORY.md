@@ -592,3 +592,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-09 02:40 | referee | ok | 15 | 28/4.5k (542.7k) | 0 | 0 | be661d50d | I did not start scoring v66, and nothing was scored this step. `pcb-hsb0b` is still in pr… |
 | | logbook | | | | | | 3fe0d4775 | run history and failures updated |
 
+job-wait e498-20261110-081619 22
