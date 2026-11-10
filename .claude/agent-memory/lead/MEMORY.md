@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Toy layer-keep proof on TH pads, real nets SMD-F (E497 s1) → SMD gate inside launch step, split csv w/ crossers, +1 not-a-GO](plan_toy_proof_on_wrong_pad_type.md) — 11-10
 - [Diag chain ended on a board missing from newest autopsy (Aleste absent v65) → check board still unclean; next = 120-ch layers (E497)](plan_diag_chain_end_check_board_still_fails.md) — 11-10
 - [Toy diag gives a rule (E495 length out, LAYER = observation) → test rule on real board files, 1-step no-job + stop branch (E496)](plan_toy_rule_test_on_real_board_files.md) — 11-10
 - [Diag CALL word contradicts its table (E494 GAP, 0 gaps) → lesson from numbers; toy DSN needs crosser + P shape check (E495)](plan_diag_label_vs_report_toy_needs_crosser.md) — 11-10
