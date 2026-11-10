@@ -7,7 +7,7 @@
  "hypothesis": "Our clock bus fails on its own geometry (0.63 mm pitch, 24 mid-bus hop vias), not on the checker: the designer's KK0/KK1/KK2 on one layer at 0.9-1.27 mm with end vias only passes it (E484). A plan of that shape passes the checker, survives legalize, and keeps the bus side by side in the final board without raising Aleste opens against a same-job plain router.",
  "change": "Planner change for the clock bus (KK0/KK1/KK2): pick a corridor on one layer wide enough for 3 wires at >=0.9 mm pitch, no mid-bus vias; fan from the pins to the lane at the ends with staggered vias only there; nets crossing the corridor get the layer change. Designer copper is a reference row only, never the input.",
  "check": "Step 1 (no job): our plan through unchanged scripts/e483_run481b.py: 0 self-hits, 0 pad hits; per stretch free corridor width vs 2.84 mm needed; count of planned crossers with/without other-layer room at the crossing; source of the 0.63 pitch named. Step 3 (job, Aleste, same-job plain control): bus mm side by side in the FINAL board (not import) >= 50% of planned, opens B <= A + noise band, crossers open counted apart.",
- "budget": 5,
+ "budget": 6,
  "why_budget": "",
  "why_new": "E477 locked this same bus and crossers cost vias (opens 50->95), but E484 shows E477's bus itself was illegal (0.63 mm pitch, KK0/KK2 0 mm apart, 128 self-hits), so its crosser cost was measured on a broken bus. E478/E483 hopped the bus mid-stretch; this keeps the bus on one layer with no mid-bus vias at the designer's pitch, and gates on corridor width and crosser room before a job.",
  "bugfix": "",
@@ -35,6 +35,12 @@
    "cycle": "20261109-163519-c1",
    "by": "builder",
    "note": "s4: launched Aleste A/B/C job with bare gpu-run"
+  },
+  {
+   "when": "2026-11-09T19:28:19",
+   "cycle": "20261109-192334-c1",
+   "by": "builder",
+   "note": "s5: offline rescore A38/B50/C35; B bus kept 100%, C bus lost; table in s5.md"
   }
  ],
  "status": "running",
@@ -79,6 +85,12 @@
    "by": "lead",
    "cycle": "20261109-163519-c1",
    "what": "also carries out D017"
+  },
+  {
+   "when": "2026-11-09T19:25:50",
+   "by": "lead",
+   "cycle": "20261109-192334-c1",
+   "what": "budget +1: The run finished, but the launcher's own scoring crashed on every arm (the autopsy tool prints two JSON objects). The table, gate and call need an offline re-score first, with no relaunch: s5 re-scores and writes the table, s6 makes the call and writes the lesson."
   }
  ],
  "directives": [
