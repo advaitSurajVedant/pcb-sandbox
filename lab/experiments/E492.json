@@ -23,6 +23,12 @@
    "cycle": "20261110-032806-c1",
    "by": "builder",
    "note": "launched 3-arm Aleste job e492-20261110-032943"
+  },
+  {
+   "when": "2026-11-10T06:21:15",
+   "cycle": "20261110-061502-c1",
+   "by": "builder",
+   "note": "read 3-arm job: A46 P36 O47; SEED GAIN SMALL; FR snapshot P leads 72v79 pre-fallback; O plan has all 3 nets, measure discrepancy"
   }
  ],
  "status": "running",

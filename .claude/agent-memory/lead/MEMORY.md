@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Result between pre-registered branches (E492 A 46 P 36 v P<=33) → add gap branch + FR-snapshot fallback check before read bead](plan_prereg_call_gap_branch_fallback_effect.md) — 11-10
 - [START call on cross-job plain (E491, 720 s fallback gap) → same-job plain/designer/own arms (E492); bd --deps blocks: is backwards](plan_crossjob_baseline_same_job_arms.md) — 11-10
 - [Seeded designer bus unlocked = held (E491 P 30 v C2 29 v plain 45) → START = lock not needed, own seed untested; 3rd scoring crash](plan_seed_vs_lock_start_call_scope.md) — 11-10
 - [Unlock arm = drop flag, but plan type=fix still fixed bus (E491 s1) → dry-run fixed-item count per arm in write step](plan_unlock_arm_check_fixed_items.md) — 11-10
