@@ -23,6 +23,18 @@
    "cycle": "20261110-062251-c1",
    "by": "builder",
    "note": "call: IMPORT LOSS (plan KK0/KK2 absent from first snapshot, pcbnew = measure)"
+  },
+  {
+   "when": "2026-11-10T06:31:47",
+   "cycle": "20261110-062822-c1",
+   "by": "builder",
+   "note": "locate stage dropping arm O plan wires"
+  },
+  {
+   "when": "2026-11-10T06:33:31",
+   "cycle": "20261110-062822-c1",
+   "by": "builder",
+   "note": "call: IN DSN NOT IN SES (plan wires intact in DSN, Freerouting drops movable seed; path same)"
   }
  ],
  "status": "running",
