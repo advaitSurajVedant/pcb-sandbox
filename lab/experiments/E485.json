@@ -41,6 +41,12 @@
    "cycle": "20261109-192334-c1",
    "by": "builder",
    "note": "s5: offline rescore A38/B50/C35; B bus kept 100%, C bus lost; table in s5.md"
+  },
+  {
+   "when": "2026-11-09T19:33:49",
+   "cycle": "20261109-192944-c1",
+   "by": "builder",
+   "note": "s6: near/far split of B's extra opens, lesson, stop"
   }
  ],
  "status": "running",
