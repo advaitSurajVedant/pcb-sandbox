@@ -23,6 +23,18 @@
    "cycle": "20261109-225258-c1",
    "by": "builder",
    "note": "s1: Aleste table (designer 2-layer edge route vs B one-layer; 3% overlap), blind 1-layer crossing rule failed (best 22% overlap), karabas held-bus plan+launcher dry ok"
+  },
+  {
+   "when": "2026-11-09T23:06:33",
+   "cycle": "20261109-230234-c1",
+   "by": "builder",
+   "note": "s2: launch karabas held-bus job; two-layer blind rule sweep on Aleste"
+  },
+  {
+   "when": "2026-11-09T23:08:23",
+   "cycle": "20261109-230234-c1",
+   "by": "builder",
+   "note": "s2: karabas job e488-20261109-230636 launched; 2-layer rule sweep 27 runs: best overlap 21%, 0 vias (symmetric costs); rule plan data/trunks-e488-rule written"
   }
  ],
  "status": "running",
