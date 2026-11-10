@@ -592,3 +592,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-09 00:32 | referee | ok | 3 | 6/512 (86.8k) | 0 | 0 | cd68a6b4c | Nothing for me to score this step, so I'm stopping. - **pcb-hsb0b (v66, the pour guard):*… |
 | | logbook | | | | | | 47f0343e6 | run history and failures updated |
 
+job-wait e492-20261110-032943 164
