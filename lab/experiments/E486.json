@@ -12,11 +12,11 @@
  "why_new": "E291 found stub cleanup erasing a lane on another run; E478/E481 traced our own bus. This traces the designer's legal bus (E484 passes the checker), which was locked the same way as B yet erased, on E485's finished job; no job needed.",
  "bugfix": "",
  "steps": [],
- "status": "planned",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Diagnose answered in 1 step (no job): the dangling stage is the part that erased the designer's locked Aleste clock bus. Its clean() deletes DRC track_dangling/via_dangling items not from the input board for up to 15 rounds, and locked lanes are not exempt (--lane-keep-connected and --dangling-keep-connected were off in E485). Arm C kept 55/55 KK wires and 10/10 vias from 02-legalize through 07-f…",
  "created": "2026-11-09T19:31:58",
  "by": "lead",
  "cycle": "20261109-192944-c1",
@@ -48,9 +48,16 @@
    "by": "lead",
    "cycle": "20261109-192944-c1",
    "what": "also carries out D017"
+  },
+  {
+   "when": "2026-11-09T19:40:55",
+   "by": "lead",
+   "cycle": "20261109-194015-c1",
+   "what": "stopped: Diagnose answered in 1 step (no job): the dangling stage is the part that erased the designer's locked Aleste clock bus. Its clean() deletes DRC track_dangling/via_dangling items not from the input board for up to 15 rounds, and locked lanes are not exempt (--lane-keep-connected and --dang…"
   }
  ],
  "directives": [
   "D017"
- ]
+ ],
+ "ended": "2026-11-09T19:40:55"
 }

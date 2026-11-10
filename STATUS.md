@@ -2,7 +2,7 @@
 
 ## Now
 - Your advice of today on routing order: tried on 5 boards, with two copies of the plain router in the same run as the yardstick. Shortest connections first ended with 80 open connections against 77 and 83 for the plain copies, which is within the noise. One direction group at a time ended with 172, worse: its first group took half the nets and left the rest no room. So the routing order does not free the connections that other wires block. I won't spend more on order unless you see a different way to do it. Your third point, letting the AI place a route itself, goes on in the bus test below. No answer needed.
-- Bus wires side by side (main bet), Aleste test closed (builder's numbers, informational): our own clock bus, held in place, survives whole to the finished board (457 mm side by side, 1 via), but the board ends with 50 open connections against 38 for the plain router. All 12 extra ones are connections that must cross the bus's path and could not change layer to do it; away from the bus both runs leave the same 28 open. So holding a bus works; where we put it, on one layer across the board's middle, is what costs. The designer's bus, held the same way, was removed by a later stage of our pipeline, so we can't yet compare. Next (from saved files, no new run): find which stage removed it. No answer needed.
+- Bus wires side by side (main bet), Aleste (builder's numbers, informational): our own clock bus, held in place, survives whole to the finished board (457 mm, 1 via), but the board ends with 50 open connections against 38 for the plain router; all 12 extra ones must cross the bus's path and could not change layer. The designer's bus, held the same way, was deleted by our clean-up step that removes loose wire ends, because held wires were not exempt from it. Next: exempt them, check from saved files that the designer's bus then survives, then rerun it against the plain router. That tells whether holding any bus costs, or only where we put ours. No answer needed.
 - Karabas pin rows (your advice of 10-28): the designer's layout there already passed our checker; the bus work above is the same method and returns to karabas once a layout works on Aleste. No answer needed.
 - The learning slot stays empty for now on purpose: spend is high today ($98 of $140). No answer needed.
 - Your decision of 11-03 to count each wire once in the bus measure is still not in the tool, and it has misled two tests. A request asks to apply it: A (my pick) applies it so the brief's bus line is honest; with no answer every bus test counts by the builder's own script.
@@ -11,12 +11,11 @@
 - Your question, still open: which router counts as champion. Records name version 40 (Oct 22); all trials compare with version 63. Name v63 champion (A, my pick), only point the brief at v63 (B), or leave it (C)? With no answer we go on with C.
 - Idle check-ins cost money: the cycle driver wakes for scoring tasks queued behind the Referee's running one. Your question (requests folder): may it ignore them? A (my pick) stops it for good; with no answer I keep chaining them by hand.
 ## Next
-- E485 stopped (s6.md): B 50 vs A 38; +12 all near corridor (near 22 v 10, far 28 v 28), all via-class, crossings not ends; crossers 9/53 not it; C void (lock lost after legalize 432.6 -> 43.5 mm).
-- Now: pcb-pdzax (E486 diagnose s1, no job): which stage drops C's locked KK bus; B as control.
-- After E486: core version where the locked bus leaves crossers a layer (bus on inner/other layer than crossers' via need, or designer's corridor via C if E486 fix is small). Do NOT open it before E486's call.
-- Slots: E413/E429/E450 scoring (3/3); E486 diagnose (not counted). D017 part (3) on E486.
+- E486 stopped: dangling clean() erased C's locked KK bus (55->22 wires, 10->3 vias at 08-dangling); lane flags were off.
+- Now: E487 s1 (pcb-p1mff, no job, P0): C's KK connectivity at 07-fr-ripup, the 143 mm legalize loss, clean() replay with exemption, launcher A,A2,C dry-run. Real gaps -> lock whole KK0-2 net copper (E315 style).
+- Then s2 launch (bare tools/gpu-run), s3 read: C KK mm FINAL >= 90% of 575.7 else void; C vs A/A2 band; near/far around C's own corridor.
+- Slots: E413/E429/E450 scoring (3/3) + E487 core (allowed, scoring exps don't count). D002, D017(3) on E487.
 - Referee: v66 (pcb-hsb0b, running), v67 (pcb-3lrjp), block-one-layer-v1 (pcb-rrc9k), chained by deps.
-
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
 - Own-search finisher v2 (v1 + a round at the board's own gap on a finer grid; E269) under e14 on dev-v2-rs2, one run (Referee pcb-hqkz): gain: clean 46 = v1 46 = v40 46, 0 lost, 0 gained, T0/T1 0; opens 111 vs v1 128; mean T2 .9957 vs .9951; DRC sum 1 vs 1. Autopsy: free 20, via 34, wires 43, walled 14. Champion unchanged.

@@ -1,0 +1,56 @@
+{
+ "id": "E487",
+ "title": "Aleste: the designer's clock bus held to the finished board (exempt from loose-end cleanup); does its place cost fewer extra opens than ours?",
+ "directive": "D002",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "The +12 opens come from where our bus sits (one layer across the middle), not from holding a bus at all: the designer's KK0-2 copper, held to FINAL, ends within the plain noise band of the same-job plain router.",
+ "change": "Rerun E485 arm C (designer's KK0-2 copper locked) with the locked bus exempt from dangling clean() (--lane-keep-connected or the minimal equivalent), after a no-job check that the exemption holds and that the bus is truly connected; if the ends are real gaps, lock the designer's whole KK0-2 net copper (as E315 did for 116 nets) instead of the bus stretch.",
+ "check": "s1 (no job): on C's 07-fr-ripup snapshot, KK0-2 unconnected count; which 17 segs/143 mm legalize removed and why; replay clean() with the flag: 55/55 wires 10/10 vias kept; launcher --arms A,A2,C dry-run. s2 launch. s3 read: C's KK mm at FINAL >= 90% of import (575.7) else void; C opens vs A and A2 (noise band = |A-A2|, plus 2), near/far split around C's own corridor, KK-net opens in C. C <= A+band -> placement is the lever (plan our bus where/how the designer does); C ~ B (50) -> holding any bus there costs, try soft locks.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E485's arm C never reached FINAL: the dangling stage erased it (E486), so the designer-placement comparison was never made. This reruns only that arm, exempt from the cleanup, after an offline check that the exemption holds and the bus is really connected; B's answer is reused, not rerun.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-09T19:42:41",
+ "by": "lead",
+ "cycle": "20261109-194015-c1",
+ "similar": [
+  {
+   "id": "E485",
+   "score": 0.4
+  },
+  {
+   "id": "E478",
+   "score": 0.38
+  },
+  {
+   "id": "E484",
+   "score": 0.3
+  }
+ ],
+ "tasks": [],
+ "target": "via and wires on Aleste: our locked one-layer KK0-2 bus kept whole (456.8 mm) but opens 50 vs plain 38, all 12 extra are via-class crossings of its corridor; the designer's two-layer bus arm was erased by the dangling stage (55->22 wires, 10->3 vias), so its cost is unmeasured",
+ "history": [
+  {
+   "when": "2026-11-09T19:42:41",
+   "by": "lead",
+   "cycle": "20261109-194015-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-11-09T19:43:06",
+   "by": "lead",
+   "cycle": "20261109-194015-c1",
+   "what": "also carries out D017"
+  }
+ ],
+ "directives": [
+  "D017"
+ ]
+}
