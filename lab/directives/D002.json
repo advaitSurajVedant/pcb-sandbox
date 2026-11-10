@@ -90,7 +90,8 @@
   "E486",
   "E487",
   "E488",
-  "E489"
+  "E489",
+  "E490"
  ],
  "result": "",
  "owner_note": "",
@@ -796,6 +797,12 @@
    "by": "lead",
    "cycle": "20261110-000902-c1",
    "what": "experiment E489: Held designer bus: where the freed and lost connections sit (Aleste gain vs karabas loss), and how many opens lie on designer bundles"
+  },
+  {
+   "when": "2026-11-10T00:17:46",
+   "by": "lead",
+   "cycle": "20261110-001528-c1",
+   "what": "experiment E490: Aleste held-bus arm: is the +170 vias / via-opens 28->9 gain from the bus or from a setting difference"
   }
  ]
 }

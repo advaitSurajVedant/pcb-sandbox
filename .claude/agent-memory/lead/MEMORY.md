@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Diag "likely" cause before strategy (E489 via pass) → 1-step confound check: arm settings diff, then mechanism (E490)](plan_inferred_mechanism_check_confound_before_strategy.md) — 11-10
 - [Main bet's last step flat + strategy queued (E488→E489) → stop at PLAN, 1-step no-job diag feeding strategy, no new core](plan_main_bet_ended_diag_before_strategy.md) — 11-10
 - [Read bead "+100m" defer stored as 2035 + scoring crash again (E488 s3) → bd show deferred beads, undefer, think when main bet ends](plan_defer_relative_misparsed_and_scoring_crash_repeat.md) — 11-10
 - [Blind rule missed overlap proxy (E488 s1 22% v 70%) → write its route as held plan anyway; real test held arm vs plain](plan_blind_rule_overlap_proxy_write_plan_anyway.md) — 11-09

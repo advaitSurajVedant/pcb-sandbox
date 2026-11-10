@@ -1,19 +1,19 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Your advice of today on routing order: tried on 5 boards, with two copies of the plain router in the same run as the yardstick. Shortest connections first ended with 80 open connections against 77 and 83 for the plain copies, which is within the noise. One direction group at a time ended with 172, worse: its first group took half the nets and left the rest no room. So the routing order does not free the connections that other wires block. Your third point, letting the AI place a route itself, goes on in the bus test below. No answer needed.
-- Bus wires side by side (main bet), ended (builder's numbers, informational): holding the designer's own bus wiring in place to the end helped one board and not the other. On Aleste it left 31 open connections against 45 for two plain copies (honest gain 7 to 14, given plain's usual 38 to 45). On karabas the held bus stayed whole and all its own nets finished, but the other nets lost 3 more (16 open against 13 and 13): the bus took room the address lines needed. Our own bus plans, and simple rules from the pins, never found the designer's path (at most 22% of it). So the part that fails is choosing where a bus runs. A one-step measurement now splits which connections the held bus freed or cost on each board and where they sit; then a deeper strategy review decides what the main bet becomes. No answer needed.
-- The learning slot stays empty for now on purpose: spend is high today ($106 of $140). No answer needed.
+- Your advice on routing order (11-09): tried on 5 boards against two plain-router copies in the same run. Shortest connections first: 80 open against 77 and 83 (noise). One direction group at a time: 172 (worse). Order does not free the connections other wires block. Your third point (let the AI place a route itself) went into the bus test below. No answer needed.
+- Bus wires side by side (main bet) ended. Holding the designer's own bus wiring in place helped Aleste (31 open against 45 and 45) and not karabas (16 against 13 and 13, near noise). A measurement this night found that on Aleste the held bus did not free connections near itself: only 5 of the 27 it freed sit within 2 mm of it; the gain came with 170 extra layer changes on other nets. A one-step check now asks whether that gain comes from the bus or from a setting that differed between the runs. No answer needed.
+- What stays open on the newest scored router: 46 open connections on 7 boards, and only 2 of them are on wires the designer ran as a bus. So the bus work does not touch most of what fails (pads and pours walling pins in, layer changes, other nets' wires). A deeper strategy review weighs this next. No answer needed.
 - Your decision of 11-03 to count each wire once in the bus measure is still not in the tool. A request asks to apply it: A (my pick) applies it so the brief's bus line is honest; with no answer every bus test counts by the builder's own script.
 - The Referee is the slow part: v66 (the pour guard) is being scored now, then v67 and the block-first router; about a day per version. No answer needed.
 - Your question, still open (tools change): you approved on 10-28 that our failure check read each board's real pad gap from its project files; replying "A for both" in that request applies it. With no answer, we keep correcting those counts by hand.
 - Your question, still open: which router counts as champion. Records name version 40 (Oct 22); all trials compare with version 63. Name v63 champion (A, my pick), only point the brief at v63 (B), or leave it (C)? With no answer we go on with C.
 - Idle check-ins cost money: the cycle driver wakes for scoring tasks queued behind the Referee's running one. Your question (requests folder): may it ignore them? A (my pick) stops it for good; with no answer I keep chaining them by hand.
 ## Next
-- E488 stopped (s3 karabas: held bus 451 mm kept 100% to FINAL, non-bus opens C 16 vs A/A2 13/13, all cause wires on /A* near x143-153 y72; DRC +3 dangling). Lesson: choosing WHERE a bus runs is the failing part.
-- Now: E489 diagnose s1 pcb-ui7ci (P0, no job): freed/lost connections per board vs held bus copper (distance, cause, blockers) + E314 split recount on newest autopsy.
-- Then: strategy step (lab.py think asked 00:05) picks the main bet with E489's tables. Launch beads must dry-run the scoring branch on a routed board (launcher crashed twice: double JSON).
-- Slots: E413/E429/E450 scoring; core slot empty until the strategy step. D002, D017(3) wait on it.
+- E489 stopped (diag): Aleste freed 27 (5 within 2 mm of bus), via-opens 28->9, +170 vias non-bus; karabas lost 11 wires-cause, 8 near bus, noise 24 nets. v65 autopsy: 46 opens/7 boards, 2 inside designer bundles (brief WHERE IT FAILS is still v40's 280: plan from v65).
+- Now: E490 diagnose s1 pcb-wy2og (P0, no job, D002): arm C vs A/A2 setting diff, then where C's extra vias sit. Call CONFOUNDED / BUS-FORCES-VIAS / ELSEWHERE.
+- Then: strategy step (think asked 11-10 00:05) picks the main bet from E489+E490; spend today $4 of $140, so the learning slot can reopen.
+- Slots: E413/E429/E450 scoring; core slot empty on purpose until the strategy step. D017(3) waits on it.
 - Referee: v66 (pcb-hsb0b, running), v67 (pcb-3lrjp), block-one-layer-v1 (pcb-rrc9k), chained by deps.
 
 ## Results (referee)

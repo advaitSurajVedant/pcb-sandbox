@@ -19,11 +19,11 @@
    "note": "split freed/lost connections of held bus, Aleste vs karabas"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Diagnose answered in 1 step (no job). Aleste: the held designer bus does not free nets by leaving its corridor empty: only 5 of 27 freed connections sit within 2 mm of it; plain's via-cause opens fall 28 to 9 mostly elsewhere (Gate Array, CPU, RAM), with +170 vias on other nets, so the gain is the via pass, not the bus; it also costs 18 new opens, 8 beside the bus. karabas: 11 lost, all wires-cau…",
  "created": "2026-11-10T00:09:57",
  "by": "lead",
  "cycle": "20261110-000902-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261110-000902-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-10T00:16:00",
+   "by": "lead",
+   "cycle": "20261110-001528-c1",
+   "what": "stopped: Diagnose answered in 1 step (no job). Aleste: the held designer bus does not free nets by leaving its corridor empty: only 5 of 27 freed connections sit within 2 mm of it; plain's via-cause opens fall 28 to 9 mostly elsewhere (Gate Array, CPU, RAM), with +170 vias on other nets, so the gai…"
   }
- ]
+ ],
+ "ended": "2026-11-10T00:16:00"
 }
