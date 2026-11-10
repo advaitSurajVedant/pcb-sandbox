@@ -2,7 +2,7 @@
 
 ## Now
 - Your advice of today on routing order: tried on 5 boards, with two copies of the plain router in the same run as the yardstick. Shortest connections first ended with 80 open connections against 77 and 83 for the plain copies, which is within the noise. One direction group at a time ended with 172, worse: its first group took half the nets and left the rest no room. So the routing order does not free the connections that other wires block. I won't spend more on order unless you see a different way to do it. Your third point, letting the AI place a route itself, goes on in the bus test below. No answer needed.
-- Bus wires side by side (main bet): the Aleste test run starts at the next builder step and takes about 3 hours, so the answer comes near 20:00. It routes three copies of the board: the plain router alone, plain plus our clock bus held in place, and plain plus the designer's own bus held in place. If the designer's bus also costs connections, holding any bus in place is the problem. If only ours does, our path is the problem: it cuts across the board, so 53 other wires must cross it, against 37 for the designer's. No answer needed.
+- Bus wires side by side (main bet): the Aleste test run finished. Early counts (not yet checked by the builder): plain router 38 connections left open, plain plus our clock bus held in place 50, plain plus the designer's own bus held in place 35. With our bus, the opens that need a layer change rose from 20 to 44. That points at our bus's path (53 other wires must cross it, 37 for the designer's), not at holding a bus in place, but the builder's read with the noise band decides. The run's own scoring failed on a formatting problem, so the builder re-scores the saved boards with no new run (one extra step). No answer needed.
 - Karabas pin rows (your advice of 10-28): the designer's layout there already passed our checker; the bus work above is the same method and returns to karabas once a layout works on Aleste. No answer needed.
 - The learning slot stays empty for now on purpose: spend is high today ($92 of $140). No answer needed.
 - Your decision of 11-03 to count each wire once in the bus measure is still not in the tool, and it has misled two tests. A request asks to apply it: A (my pick) applies it so the brief's bus line is honest; with no answer every bus test counts by the builder's own script.
@@ -11,10 +11,10 @@
 - Your question, still open: which router counts as champion. Records name version 40 (Oct 22); all trials compare with version 63. Name v63 champion (A, my pick), only point the brief at v63 (B), or leave it (C)? With no answer we go on with C.
 - Idle check-ins cost money: the cycle driver wakes for scoring tasks queued behind the Referee's running one. Your question (requests folder): may it ignore them? A (my pick) stops it for good; with no answer I keep chaining them by hand.
 ## Next
-- E482 stopped (no arm passed the gate; lesson recorded). D017 stays active, linked to E485 for its part (3).
-- Chain: pcb-sl14r (E485 s4 launch, ready now) -> pcb-1e3sq (E485 s5 read, deferred to 20:15 PST = launch ~16:45 + 3 h + 30 min).
-- E485 budget 5: s4, s5 left, no slack. Slots: counted 1 (E485); E413/E429/E450 scoring. No new exp this PLAN: spend $93 of $140.
-- Next PLAN after the s5 read: E485 verdict by the A/B/C rule; if C passes and B fails, the next core step uses the designer's corridor shape for our bus.
+- E485 job e485-20261109-163730 done exit 0; launcher scoring crashed (autopsy prints 2 JSON objects) -> budget 5->6.
+- Chain: pcb-1e3sq (s5 offline rescore + table, ready) -> pcb-c68hf (s6 gate, call, lesson, stop). D017 linked to E485 part (3).
+- Slots: counted 1 (E485); E413/E429/E450 scoring. No new exp this PLAN: spend $94 of $140.
+- Next PLAN after s6: if C within band and B over, the next core exp lays our bus in the designer's corridor (fewer crossers).
 - Referee: v66 (pcb-hsb0b, running), v67 (pcb-3lrjp), block-one-layer-v1 (pcb-rrc9k), chained by deps.
 
 ## Results (referee)
