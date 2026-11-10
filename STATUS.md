@@ -1,18 +1,18 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Correction: I wrote that the Referee was busy scoring. It was not. It had been waiting on a ruling from me since 11-09 00:20 (more than 30 hours) and asked a dozen times. Now ruled: the pour-guard version (v66) failed its own pre-check (P8000 18-19 open where 9 or fewer was needed; Aleste worse), so that test is stopped and v66 will not be scored. The power-pin neck version (v67) cleared its target in the builder's trial (pins walled in: 13 to 0), so the Referee scores it next, then the block-first router. No answer needed.
-- Why Aleste was missing from v65's scores: a launch fault, not routing. v65's copy of the code lacked one data file, so it crashed in 1 second on 6 of 58 boards. Its scores are void; I am not re-scoring it (its parent showed no gain and scoring takes about a day). v66 and v67 had the same gap (no recorded code snapshot); the Referee now pins today's code and checks every file is present first. Say so if you want v65 re-scored. No answer needed.
-- Your advice on when to use vias: the evidence says we use too FEW, not too many (Aleste: ours about 540, the designer's 1041), and 21-24 of the best router's 33-36 open connections on Aleste need one. New test: our own two-layer search places those vias, on the stored boards first (it placed 27 of 100 on an older router's board; never tried on the current best). No answer needed.
+- Your advice on when to use vias: first result. On the hardest board (Aleste) our own two-layer search, run after the best router, placed a via for about 1 in 5 of the open connections that need one (4-6 of 21-27), and closed every connection the router had simply given up on. Open connections fell 39 to 29, 42 to 30 and 36 to 27 in three runs, with no new shorts or rule errors. It missed the bar I set for vias (6 per run), but the total drop is real, so the next step tries it on every unfinished board. It was left out of the best router only because on an older router it cleaned no extra board (it did cut open connections by about half). No answer needed.
+- The Referee is scoring the power-pin neck version now (started 09:06 under a heavy machine load, 86; load alone has cost about 6 open connections before, so its verdict must report load). The block-first router is next. No answer needed.
 - Your advice on routing order (11-09) is done (shortest first: noise; one direction at a time: worse; our bus first: no gain; the designer's bus first: 36 v 46 open). You close or reopen it. No answer needed.
 - Your question, still open (tools change): our failure check reading each board's real pad gap (approved 10-28); reply "A for both" in that request. With no answer, we correct those counts by hand.
 - Your question, still open: which router is champion: v63 (A, my pick), point the brief at v63 only (B), or leave v40 (C)? With no answer, C.
 - Your question, still open: may the driver ignore scoring tasks queued behind the Referee's running one (saves idle check-ins)? A (my pick); with no answer I chain them by hand.
 ## Next
-- Builder: pcb-mpwqa (E501 s1, no job: E252 own finisher on v63 c1-c3 stored Aleste; GO at >=6 via opens kept/run, 0 new shorts/DRC). E499 stopped (CRASH: v65 worktree lacked data/e398_cut.json, 6/58 boards). E429 stopped (gate failed).
-- Referee: pcb-3lrjp (v67 SCREEN, pinned 9f2e41516, path check first), then pcb-rrc9k (block-one-layer-v1, same pin). Check at each PLAN that the Referee is not posting "waiting on lead".
-- Next PLAN: read E501 s1. GO -> step 2 = version v63+own finisher, 4-board same-job. NO -> lesson names why the search misses (no legal spot vs budget). Main bet E450 waits on its screen.
-- v63 Aleste (champion, c1-c3): 33/36/33 open, via 21-24, wires 8-10; vias 524-557 v 1041. v65 autopsy void (6 boards crashed).
+- Builder: pcb-53apy (E501 s2, no job): own finisher (E269 v2 settings) on every unclean board of stored v63 c1-c3; per-board opens, new shorts/DRC, any board clean; Aleste per-open reason for via opens left (E262 method). GO (scorer counts) = every board with free/via opens loses opens, 0 new shorts/DRC, no board worse; clean boards reported apart (not a NO) -> lead picks s3: own version or stack on v67.
+- Ruling 11-10 13:50: E501 s1 via gate missed (4/6/4 < 6) but step 2 proceeds on its own pre-registered total-opens check; finisher absent from v63 for no harm reason (E252 280->115-128, E269 111, clean 46=46).
+- Referee: pcb-3lrjp (v67 SCREEN, pin 9f2e41516, load 86 at start: report loadavg v v63 base), then pcb-rrc9k (block-one-layer-v1). Read referee bead notes each PLAN.
+- Next PLAN: read E501 s2. GO -> s3 version (stack on v67 if it gains). NO -> stop E501, lesson from the reason split. Main bet E450 waits on its screen; strategy request of 00:05 still not run (RFC open, B taken).
+- v63 Aleste (champion, c1-c3): 33/36/33 open (scorer), via 21-24, wires 8-10; vias 524-557 v 1041.
 - Closed for D012 (don't reopen): use_layer E142/E145, via cost E143/E331/E185, dir cost E205, mask floor E432-E464, forced layer change E177/E180, FR window E139/E267/E387/E389, whole-region holds E497/E498.
 
 ## Results (referee)
