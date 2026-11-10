@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-10T08:52:43",
+   "cycle": "20261110-084620-c1",
+   "by": "builder",
+   "note": "diagnose Aleste missing in v65 runs"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
