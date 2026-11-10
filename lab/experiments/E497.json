@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E080 split whole nets on 3 boards and 120-channel kept 224 crossings on one layer; here the split is per connection on one board where the autopsy says 0 crossings remain, and step 1 first proves Freerouting keeps the layer (E080/E142/E145 failed at FR not honouring a hold).",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-10T07:12:20",
+   "cycle": "20261110-070717-c1",
+   "by": "builder",
+   "note": "s1: per-net free layer table for 120-ch opens + toy FR layer-keep proof"
+  },
+  {
+   "when": "2026-11-10T07:14:22",
+   "cycle": "20261110-070717-c1",
+   "by": "builder",
+   "note": "s1 call NO-ROOM (0/12 straight free layer on v65 final, weak: wires unplanned); FR keeps layer on toy (use_layer, protect seed 3/3); runs/builder/e497/s1.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
