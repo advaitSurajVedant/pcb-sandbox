@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E489 placed the freed opens away from the bus but only inferred the via pass; this checks arm settings for a confound and measures the vias, not the opens",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-10T00:19:13",
+   "cycle": "20261110-001528-c1",
+   "by": "builder",
+   "note": "diff arm C vs A/A2 settings, then C's extra vias"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
