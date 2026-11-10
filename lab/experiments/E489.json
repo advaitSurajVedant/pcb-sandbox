@@ -1,0 +1,54 @@
+{
+ "id": "E489",
+ "title": "Held designer bus: where the freed and lost connections sit (Aleste gain vs karabas loss), and how many opens lie on designer bundles",
+ "directive": "D002",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The held bus helps when it leaves a congested corridor free (Aleste) and hurts when it takes one other nets need (karabas); and the opens a plan-first core could touch are a minority of all opens",
+ "change": "None to the router. Offline script over the finished arms of jobs E487 (Aleste) and E488 (karabas) and the newest scored autopsy",
+ "check": "Table 1, per board: connections open in plain and closed in C, and open in C and closed in plain, each with net, plain cause, distance to the held bus copper (mm), and whether the designer routes it inside a bundle. Table 2, the 6 WHERE IT FAILS boards: opens on nets that belong to a designer bundle vs not, by cause",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "First split of where a held bus frees or costs other nets, across the two boards that disagree; E124/E127 moved bundles after routing, this measures held copper before routing",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-10T00:12:20",
+   "cycle": "20261110-000902-c1",
+   "by": "builder",
+   "note": "split freed/lost connections of held bus, Aleste vs karabas"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-10T00:09:57",
+ "by": "lead",
+ "cycle": "20261110-000902-c1",
+ "similar": [
+  {
+   "id": "E488",
+   "score": 0.34
+  },
+  {
+   "id": "E314",
+   "score": 0.25
+  },
+  {
+   "id": "E460",
+   "score": 0.24
+  }
+ ],
+ "tasks": [],
+ "target": "via and wires on Aleste, karabas-nano: held designer bus Aleste 31 vs 45/45 plain, karabas non-bus 16 vs 13/13; Aleste 170 opens (via 100, wires 33)",
+ "history": [
+  {
+   "when": "2026-11-10T00:09:57",
+   "by": "lead",
+   "cycle": "20261110-000902-c1",
+   "what": "created"
+  }
+ ]
+}

@@ -89,7 +89,8 @@
   "E485",
   "E486",
   "E487",
-  "E488"
+  "E488",
+  "E489"
  ],
  "result": "",
  "owner_note": "",
@@ -789,6 +790,12 @@
    "by": "lead",
    "cycle": "20261109-225258-c1",
    "what": "experiment E488: Held designer bus: name what a planner can copy (Aleste, no job), then check the gain on karabas (designer J5/J6 bus held vs 2 plain)"
+  },
+  {
+   "when": "2026-11-10T00:09:57",
+   "by": "lead",
+   "cycle": "20261110-000902-c1",
+   "what": "experiment E489: Held designer bus: where the freed and lost connections sit (Aleste gain vs karabas loss), and how many opens lie on designer bundles"
   }
  ]
 }
