@@ -37,11 +37,11 @@
    "note": "read two-arm boards, call LOCK/START/NOISE, parse fix"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Diagnose answered (4 steps, 1 job): on Aleste the designer's KK0-2 clock bus seeded as MOVABLE wires (P, type normal) left 30 opens, the held repeat C2 29, held C 31 (E487), so the lock is not the part that gives the gain; the router kept only 64 of 575.7 mm side by side in P, so it is not the bus staying parallel either. Caveat that blocks a stronger claim: plain 45/45 comes from E487's job, whi…",
  "created": "2026-11-10T00:24:08",
  "by": "lead",
  "cycle": "20261110-002134-c1",
@@ -73,6 +73,13 @@
    "by": "lead",
    "cycle": "20261110-002845-c1",
    "what": "budget +1: s1 found the bus is fixed by the plan's type=fix, not only by LOCK_BUS; choice (a) needs s2 write+dry-run, s3 launch (gpu-run refuses a launcher written the same step), s4 read"
+  },
+  {
+   "when": "2026-11-10T03:23:53",
+   "by": "lead",
+   "cycle": "20261110-032125-c1",
+   "what": "stopped: Diagnose answered (4 steps, 1 job): on Aleste the designer's KK0-2 clock bus seeded as MOVABLE wires (P, type normal) left 30 opens, the held repeat C2 29, held C 31 (E487), so the lock is not the part that gives the gain; the router kept only 64 of 575.7 mm side by side in P, so it is not…"
   }
- ]
+ ],
+ "ended": "2026-11-10T03:23:53"
 }

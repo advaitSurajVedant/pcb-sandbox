@@ -1,0 +1,54 @@
+{
+ "id": "E492",
+ "title": "Aleste, one job: is the bus-seed gain real (plain vs designer bus movable vs our own bus movable)?",
+ "directive": "D002",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "E491's 30 vs 45 opens compared arms from different jobs; plain's job lost ~720 s to fallback. Run plain, designer seed and our own seed in one job: if plain lands near 30 the gain is run path; if not, the seed is real and the own-plan arm says whether our planner can supply it.",
+ "change": "No router change. Reuse router/e491_launch.py (raw_decode fix in) with 3 arms on Aleste: A plain (no seed), P designer KK0-2 bus type normal (E491 P repeat), O our one-layer F.Cu clock bus from E485 (runs/builder/e485/plans/B) type normal. Log fallback batches, fallback_s, wasted_s, fr_unrouted per arm.",
+ "check": "Opens per arm, band 7: plain <= 37 -> RUN PATH (seed gain void); plain >= 40 and P <= 33 -> SEED REAL; then O <= 33 -> OWN PLAN WORKS, O >= 40 -> name the part (side-by-side mm kept, vias on bus nets, dead/erased). Dry-run must show 0 fixed items in every arm.",
+ "budget": 3,
+ "why_budget": "gpu-run refuses a launcher written the same step: s1 write + dry-run, s2 launch, s3 read and call.",
+ "why_new": "E363/v61 seeded our own trunks suite-wide with no in-job plain arm (median 119 > 106, Aleste crashed); E491 had no in-job plain arm. This runs plain, designer seed and own seed in ONE job on one board, separating run path, seed and our plan.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-10T03:26:36",
+   "cycle": "20261110-032125-c1",
+   "by": "builder",
+   "note": "wrote router/e492_launch.py, dry-run 0 fixed items per arm, env differs only in plan"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-10T03:24:04",
+ "by": "lead",
+ "cycle": "20261110-032125-c1",
+ "similar": [
+  {
+   "id": "E491",
+   "score": 0.34
+  },
+  {
+   "id": "E490",
+   "score": 0.28
+  },
+  {
+   "id": "E487",
+   "score": 0.23
+  }
+ ],
+ "tasks": [],
+ "target": "via and wires on Aleste: E491 seeded arms 30/29 opens (via 22/13, wires 2/12) vs plain 45/45 from another job (fr_unrouted 89 v 71/72); v65 has 46 opens on 7 boards",
+ "history": [
+  {
+   "when": "2026-11-10T03:24:04",
+   "by": "lead",
+   "cycle": "20261110-032125-c1",
+   "what": "created"
+  }
+ ]
+}

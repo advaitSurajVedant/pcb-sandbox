@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [START call on cross-job plain (E491, 720 s fallback gap) → same-job plain/designer/own arms (E492); bd --deps blocks: is backwards](plan_crossjob_baseline_same_job_arms.md) — 11-10
 - [Seeded designer bus unlocked = held (E491 P 30 v C2 29 v plain 45) → START = lock not needed, own seed untested; 3rd scoring crash](plan_seed_vs_lock_start_call_scope.md) — 11-10
 - [Unlock arm = drop flag, but plan type=fix still fixed bus (E491 s1) → dry-run fixed-item count per arm in write step](plan_unlock_arm_check_fixed_items.md) — 11-10
 - [Confound diag ELSEWHERE + run-path diff (E490 720 s wasted) → unlocked-plan + repeat arms, log fallback (E491); don't re-log think](plan_confound_runpath_control_arms.md) — 11-10
