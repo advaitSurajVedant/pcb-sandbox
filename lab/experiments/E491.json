@@ -7,7 +7,7 @@
  "hypothesis": "E487's held bus (C 31 opens vs plain 45/45) comes from the lock, not from a different start; if so the same plan unlocked (P) stays near 45 and a repeat of C (C2) stays near 31.",
  "change": "No router change. One job on Aleste with two arms of router/e487_launch.py: P = arm C's exact plan and env minus E487_LOCK_BUS (bus planned, movable); C2 = arm C repeated. Log per arm fallback batches tried/accepted and seconds.",
  "check": "Opens per arm vs C 31 and A/A2 45. P near C (within 7) -> the gain is the plan/start, not holding; P near A -> the lock matters; C2 more than 7 from 31 -> E487's win was noise. Also: wasted 0-accept fallback seconds per arm.",
- "budget": 3,
+ "budget": 4,
  "why_budget": "s1 write+dry-run launcher, s2 launch, s3 read the rows",
  "why_new": "E490 ruled out settings and via placement; this isolates lock vs plan geometry vs run noise with a movable-plan arm and a repeat arm, and logs fallback waste. No new router shape.",
  "bugfix": "",
@@ -49,6 +49,12 @@
    "by": "lead",
    "cycle": "20261110-002134-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-10T00:29:28",
+   "by": "lead",
+   "cycle": "20261110-002845-c1",
+   "what": "budget +1: s1 found the bus is fixed by the plan's type=fix, not only by LOCK_BUS; choice (a) needs s2 write+dry-run, s3 launch (gpu-run refuses a launcher written the same step), s4 read"
   }
  ]
 }
