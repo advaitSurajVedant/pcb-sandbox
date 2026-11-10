@@ -35,6 +35,12 @@
    "cycle": "20261110-081509-c1",
    "by": "builder",
    "note": "launch 3-arm job"
+  },
+  {
+   "when": "2026-11-10T08:45:02",
+   "cycle": "20261110-083945-c1",
+   "by": "builder",
+   "note": "s4 read: A12 D23 R13 -> NO, HOLD-CANNOT-COPY-DESIGNER"
   }
  ],
  "status": "running",
