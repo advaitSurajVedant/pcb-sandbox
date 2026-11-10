@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E497 held only the 12 failing links and left their neighbours to the router; the neighbours then opened. This plans a layer and via spot for every link in the region, adds a designer-pattern oracle arm, and gates on total board opens.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-10T08:02:26",
+   "cycle": "20261110-075912-c1",
+   "by": "builder",
+   "note": "s1: per-link tables (A: what blocks 13 new opens; B: designer layer/via pattern), no job"
+  },
+  {
+   "when": "2026-11-10T08:03:52",
+   "cycle": "20261110-075912-c1",
+   "by": "builder",
+   "note": "s1 done: tables in runs/builder/e498/s1.md; CALL OTHER 5 / RUN 4 / VIA 4; rule: all 60 on B.Cu, via per pad"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
