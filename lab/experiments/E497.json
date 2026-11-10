@@ -29,6 +29,12 @@
    "cycle": "20261110-071538-c1",
    "by": "builder",
    "note": "s3: SMD gate protected seed 3/3 (use_layer fails on SMD); split = 11 of 12 straight on B.Cu, 22 vias, VIA-ROOM RISK, C74 plain, 0 crossers; dry-run ok; launch blocked until launcher is committed (next step)"
+  },
+  {
+   "when": "2026-11-10T07:57:28",
+   "cycle": "20261110-075440-c1",
+   "by": "builder",
+   "note": "s4 call: hold KEPT 11/11 on B.Cu, all 11 links closed (0/12 open on split) but 13 NEW opens on neighbouring nets (9 via,4 wires) so total 13 v 12; vias 220 v 236, DRC 0/0; runs/builder/e497/s4.md"
   }
  ],
  "status": "running",

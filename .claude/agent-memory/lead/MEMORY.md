@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Deferred read bead idles if job ends early (E497 done in 20 min v defer 16:50Z) → gpu-run --status + undefer at PLAN](plan_deferred_read_check_job_done_early.md) — 11-10
 - [Call gate unreachable by arm's own vias (E497 +22 seeds v "vias<=plain") → gate plain+N, DRC row; over-budget only warns](plan_call_branch_unreachable_by_construction.md) — 11-10
 - [Toy layer-keep proof on TH pads, real nets SMD-F (E497 s1) → SMD gate inside launch step, split csv w/ crossers, +1 not-a-GO](plan_toy_proof_on_wrong_pad_type.md) — 11-10
 - [Diag chain ended on a board missing from newest autopsy (Aleste absent v65) → check board still unclean; next = 120-ch layers (E497)](plan_diag_chain_end_check_board_still_fails.md) — 11-10
