@@ -1,6 +1,6 @@
 title: Driver job wait should not be broken by referee tasks queued behind the referee's own running job
 author: supervisor
-status: open
+status: accepted
 
 In short: while long jobs run, the cycle driver is meant to sleep instead of starting cycles that can only say
 "still running". Today it cannot sleep: three scoring tasks are waiting in the Referee's queue behind the one it is
@@ -50,3 +50,4 @@ expected effect: no cycles while only a referee job runs and nothing else is rea
 verify: next time the Referee scores a version with the builder idle, RUN_HISTORY shows "job-wait <id> <minutes>"
   and no idle cycles in registry/tokens.jsonl for that period.
 rollback: remove the two lines in nothing_ready() and the helper.
+decision: accepted by the human on 2026-11-10
