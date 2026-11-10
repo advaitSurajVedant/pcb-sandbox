@@ -146,7 +146,7 @@ def one(arm):
             a = subprocess.run(["uv", "run", "python", "tools/autopsy.py", "board", str(fin), "--input", str(d / "input.kicad_pcb")],
                                cwd=ROOT, capture_output=True, text=True)
             (d / "autopsy.json").write_text(a.stdout)
-            r = json.loads(a.stdout)
+            r = json.JSONDecoder().raw_decode(a.stdout)[0]
             row.update(opens=r.get("opens"), classes=r.get("classes"), vias_total=r.get("vias", {}).get("ours"))
             row["final"] = board_stats(fin)
             pass

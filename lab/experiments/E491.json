@@ -29,6 +29,12 @@
    "cycle": "20261110-003240-c1",
    "by": "builder",
    "note": "s3: launch Aleste two-arm job"
+  },
+  {
+   "when": "2026-11-10T03:19:00",
+   "cycle": "20261110-031525-c1",
+   "by": "builder",
+   "note": "read two-arm boards, call LOCK/START/NOISE, parse fix"
   }
  ],
  "status": "running",
