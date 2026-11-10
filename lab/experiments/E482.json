@@ -31,11 +31,11 @@
    "note": "s3: read staged-order job, table + call (no arm wins)"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The staged split (route one group alone, fix its wires, then route the rest) is the part that fails: on 5 boards total opens PLAINa 77, PLAINb 83, SHORT-first 80, ANGLE-group-first 172; shorts 0 everywhere. Shortest-first stays inside the plain-vs-plain noise (Aleste gap 5; wire-blocked opens 22 vs 24/23). Angle-first hurts where its first group is large (120-channel took 124 nets, share 0.5: 52…",
  "created": "2026-11-09T10:07:32",
  "by": "lead",
  "cycle": "20261109-100616-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261109-100616-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-09T16:35:47",
+   "by": "lead",
+   "cycle": "20261109-163519-c1",
+   "what": "stopped: The staged split (route one group alone, fix its wires, then route the rest) is the part that fails: on 5 boards total opens PLAINa 77, PLAINb 83, SHORT-first 80, ANGLE-group-first 172; shorts 0 everywhere. Shortest-first stays inside the plain-vs-plain noise (Aleste gap 5; wire-blocked op…"
   }
- ]
+ ],
+ "ended": "2026-11-09T16:35:47"
 }

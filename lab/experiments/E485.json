@@ -29,6 +29,12 @@
    "cycle": "20261109-121949-c1",
    "by": "builder",
    "note": "s3: A/B/C Aleste launcher + dry-run"
+  },
+  {
+   "when": "2026-11-09T16:37:31",
+   "cycle": "20261109-163519-c1",
+   "by": "builder",
+   "note": "s4: launched Aleste A/B/C job with bare gpu-run"
   }
  ],
  "status": "running",
@@ -67,6 +73,15 @@
    "by": "lead",
    "cycle": "20261109-120544-c1",
    "what": "budget +1: s1 found the failing part was the path (old single-wire route over pad rows), not the pitch; one extra no-job step searches a corridor before the launcher, so the read is step 5"
+  },
+  {
+   "when": "2026-11-09T16:35:56",
+   "by": "lead",
+   "cycle": "20261109-163519-c1",
+   "what": "also carries out D017"
   }
+ ],
+ "directives": [
+  "D017"
  ]
 }
