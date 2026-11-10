@@ -1,10 +1,8 @@
-import json
-import sys
-
-r = json.loads(open(sys.argv[1]).readline())
-t = r["tiers"]
-print(list(t)[:20])
-d = t.get("detail", {})
-print({k: v for k, v in d.items() if not isinstance(v, (list, dict))})
-print({k: t[k] for k in t if k.startswith("T")})
-print(r.get("board"), (r.get("router") or {}).get("routed"), r.get("routed"))
+import json,sys
+t=open(sys.argv[1]).read()
+o,i=json.JSONDecoder().raw_decode(t)
+print(len(t),i,list(o)[:30])
+for k,v in o.items():
+    if isinstance(v,list) and v: print(k,len(v),json.dumps(v[0])[:300])
+    elif not isinstance(v,(list,dict)): print(k,v)
+    elif isinstance(v,dict): print(k,list(v)[:12])

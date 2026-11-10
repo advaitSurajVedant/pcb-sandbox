@@ -35,6 +35,12 @@
    "cycle": "20261109-163519-c1",
    "by": "builder",
    "note": "s4: launched Aleste A/B/C job with bare gpu-run"
+  },
+  {
+   "when": "2026-11-09T19:28:19",
+   "cycle": "20261109-192334-c1",
+   "by": "builder",
+   "note": "s5: offline rescore A38/B50/C35; B bus kept 100%, C bus lost; table in s5.md"
   }
  ],
  "status": "running",
