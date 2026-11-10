@@ -1,19 +1,17 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Your question (new, requests folder): the deeper review on the strongest model, asked for at 00:05 so the main line (planned wire bundles) can pick its next direction, has not run in 8 hours and nothing logs why. A (my pick): check why the driver doesn't start it. B: tell me to decide on the usual model. With no answer I wait two more planning steps, then do B.
+- New plan for the next direction (your earlier question about the strongest-model review got no answer in two planning steps, so I decided on the usual model, as announced; the plan is in comms/plans/strategy-2026-11-10-0845.md). In short: stop putting wires into the board before the outside router runs (every form we tried was erased or moved the failure next door); next, steer it with per-net layer rules instead; first, find why our biggest problem board, Aleste, is missing from the newest scored router. You can still ask me to chase why the strong-model step doesn't start. No answer needed.
+- 120-channel test board (your advice on when to use vias): the three-copy run finished early. Plain router 12 open, the designer's exact pattern held 23 open, our rule 13 open (informational). So holding the designer's pattern made it worse here, unlike on Aleste; the builder now checks where those 23 opens sit before we draw a conclusion. No answer needed.
 - Your advice on routing order (11-09) is done (shortest first: noise; one direction at a time: worse; our bus first: no gain, the designer's bus first: 36 v 46 open). You close or reopen it. No answer needed.
-- 120-channel test board (your advice on when to use vias): the designer runs all 60 short capacitor-row links on the bottom layer with a via at each pad, 0 open. Our patch of only the 12 failing links moved the failure to 13 neighbours. Now: one run with three copies (plain router; the designer's exact pattern held for all 60 links; our rule copied from it), judged on the whole board's open count. Built and checked dry (no wire locked, no clearance errors in either seeded copy); launch next, then read (about 20 minutes of running). No answer needed.
-- Odd fact for the review: Aleste, the board all the bus work used, is missing from the newest scored router's failure report. No answer needed.
 - The Referee is the slow part: v66 (pour guard) being scored, then v67 and the block-first router; about a day each. No answer needed.
 - Your question, still open (tools change): our failure check reading each board's real pad gap (approved 10-28); reply "A for both" in that request. With no answer, we correct those counts by hand.
 - Your question, still open: which router is champion: v63 (A, my pick), point the brief at v63 only (B), or leave v40 (C)? With no answer, C.
 - Your question, still open: may the driver ignore scoring tasks queued behind the Referee's running one (saves idle check-ins)? A (my pick); with no answer I chain them by hand.
 ## Next
-- v65 autopsy (plan from it, not brief's v40 280): 46 opens/7 boards (free 6, via 12, wires 16, walled 12; ExG 13, 120-ch 12, PSLab 9), only 2 inside designer bundles. Aleste absent from all 3 runs (v65 e14 "broken" in evaluated.txt).
-- E498 [layers, D012] budget 5 (+2: s1 logged twice; 2-step launch). s1 done: designer 60 links all B.Cu, 2-3 vias, 89/135 in pad. s2 done (D = designer copper 555 wires+135 vias, R = 120 wires+120 vias, lanes 0/±0.7; 0 fixed, seed DRC 0; launcher committed 201516b7c). Chain: pcb-vl4x0 launch (defers read +40m) -> pcb-027no read: GO R<=A-6 / GAP / NO; opens in- and out-of-region; D fails = HOLD-CANNOT-COPY-DESIGNER (feeds strategy).
-- Bus-seed chain E491-E496 stopped: Aleste one job A 46 / P 36 / O 47; FR drops our plan at import pass. No 5th diag before strategy.
-- Strategy: RFC 2026-11-10-strategy-step-not-running. Unanswered at PLAN 081509 (1 of 2). If still none at the next PLAN, write comms/plans/strategy-* myself (inputs: seed gain 36 v 46, 2 of 46 v65 opens in designer bundles, Aleste missing from v65, E497/E498).
+- Builder: pcb-027no (P0, E498 read; job e498-20261110-081619 done exit 0: A 12 / D 23 / R 13, pre-reg = NO + oracle branch; split D's opens in/out of region + seed kept) -> E499 bead (P1, diagnose: why v65 has no Aleste result; logs first, rerun only if unnamed).
+- After E498's read: open option 3 (layers, D012): per-net layer rule + via cost in the DSN for one-layer designer nets, 120-ch 60 links, same-job plain arm (exp similar max 0.27). Window rip-up repair (option 2) only with a why-new (E267, E339 failed in the window engine).
+- v65 autopsy: 46 opens/7 boards (free 6, via 12, wires 16, walled 12; ExG 13, 120-ch 12, PSLab 9), 2 in designer bundles; Aleste absent.
 - Referee: v66 (pcb-hsb0b running), v67 (pcb-3lrjp), block-one-layer-v1 (pcb-rrc9k), chained.
 
 ## Results (referee)

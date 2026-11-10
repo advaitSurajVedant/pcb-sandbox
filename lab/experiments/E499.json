@@ -1,0 +1,47 @@
+{
+ "id": "E499",
+ "title": "Why Aleste is missing from v65's scored runs (broken in all 3)",
+ "directive": "",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "v65 fails on Aleste through a crash, timeout or import fault, not a routing loss; finding it tells whether v65 is better than v40 or just measured on fewer boards",
+ "change": "None: read logs of v65's Aleste runs, rerun v65 on Aleste alone offline if the logs do not name the fault",
+ "check": "Names the stage and error that removed Aleste (CRASH / TIMEOUT / IMPORT / SCORING), with log lines; if rerun, Aleste's open count under v65 (informational)",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-10T08:42:56",
+ "by": "lead",
+ "cycle": "20261110-083945-c1",
+ "similar": [
+  {
+   "id": "E442",
+   "score": 0.28
+  },
+  {
+   "id": "E379",
+   "score": 0.24
+  },
+  {
+   "id": "E416",
+   "score": 0.24
+  }
+ ],
+ "tasks": [],
+ "target": "free, via and wires on Aleste: v40 has 170 of its 280 opens there (via 100); v65 has no Aleste result in runs e14-c1..c3, so v65's 46 opens omit the biggest failure",
+ "history": [
+  {
+   "when": "2026-11-10T08:42:56",
+   "by": "lead",
+   "cycle": "20261110-083945-c1",
+   "what": "created"
+  }
+ ]
+}
