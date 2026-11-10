@@ -43,11 +43,11 @@
    "note": "s4 read: A12 D23 R13 -> NO, HOLD-CANNOT-COPY-DESIGNER"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Holding a whole region's links before Freerouting is the part that fails on 120-channel, not which pattern is held: in one job plain 12 open, the designer's exact 60-link pattern held 23 (wires-blocked 12), our layer rule 13; all opens inside the capacitor-row region, none next door, DRC 0, vias 236/219/204 v designer 285. Opposite sign to Aleste's seeded designer clock bus (30-36 v 45-46). Wheth…",
  "created": "2026-11-10T08:00:56",
  "by": "lead",
  "cycle": "20261110-075912-c1",
@@ -79,6 +79,13 @@
    "by": "lead",
    "cycle": "20261110-080518-c1",
    "what": "budget +2: s1 was logged twice (counter 2/3 after one step); gpu-run refuses an uncommitted launcher, so s2 builds + dry-runs, s3 launches, s4 reads"
+  },
+  {
+   "when": "2026-11-10T08:49:56",
+   "by": "lead",
+   "cycle": "20261110-084620-c1",
+   "what": "stopped: Holding a whole region's links before Freerouting is the part that fails on 120-channel, not which pattern is held: in one job plain 12 open, the designer's exact 60-link pattern held 23 (wires-blocked 12), our layer rule 13; all opens inside the capacitor-row region, none next door, DRC 0…"
   }
- ]
+ ],
+ "ended": "2026-11-10T08:49:56"
 }

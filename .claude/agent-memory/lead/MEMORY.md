@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Option "untried, similar 0.27" was E142/E145/E331 by mechanism → similar w/ setting words + read lessons; E500 stopped unrun](plan_strategy_option_repeat_check_mechanism_words.md) — 11-10
 - [Strategy pick recycled failed idea (window rip-up = E267/E339) → exp similar per option before Pick](plan_strategy_options_run_similar_first.md) — 11-10
 - [Strategy request silent 8 h, no fallback file (11-10) → RFC fix-driver/decide-myself, default after 2 PLANs](plan_strategy_request_silent_stall_rfc.md) — 11-10
 - [Hold only failing links → neighbours open (E497 12→0 held, +13 next door) → whole-region plan, total-opens gate (E498)](plan_hold_failing_links_moves_failure_to_neighbours.md) — 11-10
