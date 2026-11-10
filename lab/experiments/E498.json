@@ -23,6 +23,12 @@
    "cycle": "20261110-075912-c1",
    "by": "builder",
    "note": "s1 done: tables in runs/builder/e498/s1.md; CALL OTHER 5 / RUN 4 / VIA 4; rule: all 60 on B.Cu, via per pad"
+  },
+  {
+   "when": "2026-11-10T08:09:53",
+   "cycle": "20261110-080518-c1",
+   "by": "builder",
+   "note": "build 3-arm launcher + dry run"
   }
  ],
  "status": "running",
