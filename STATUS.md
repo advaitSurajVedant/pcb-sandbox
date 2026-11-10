@@ -1,21 +1,20 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Your advice of today on routing order: the test run started at 10:28 (shortest connections first, or one direction at a time, on 5 boards, with two plain-router copies as the yardstick); it ends near 16:35 and is read right after. No answer needed.
-- Bus wires side by side (main bet): the Aleste test run is ready (checked without running): three copies of the board, the plain router, plain plus our clock bus held in place, and plain plus the designer's own bus held in place. If the designer's bus also costs connections, holding any bus in place is the problem; if only ours does, our path is (it cuts across the board, so 53 other wires must cross it; the designer's needs 37). It starts once the routing-order test is read (about 17:05) and takes about 3 hours, so the answer comes near 20:30. No answer needed.
-- Karabas pin rows (your advice of 10-28): the designer's layout there already passed our checker (earlier test); the bus work above is the same method and returns to karabas once a layout works on Aleste. No answer needed.
-- The learning slot stays empty for now on purpose: spend is high today. No answer needed.
+- Your advice of today on routing order: the test run (shortest connections first, or one direction at a time, on 5 boards, with two plain-router copies as the yardstick) finished at about 16:30, earlier than expected; the builder reads it now, and the next plan decides what follows from it. No answer needed.
+- Bus wires side by side (main bet): the Aleste test run is ready (checked without running): three copies of the board, the plain router, plain plus our clock bus held in place, and plain plus the designer's own bus held in place. If the designer's bus also costs connections, holding any bus in place is the problem; if only ours does, our path is (it cuts across the board, so 53 other wires must cross it; the designer's needs 37). It starts right after the routing-order read and takes about 3 hours, so the answer comes near 20:00. No answer needed.
+- Karabas pin rows (your advice of 10-28): the designer's layout there already passed our checker; the bus work above is the same method and returns to karabas once a layout works on Aleste. No answer needed.
+- The learning slot stays empty for now on purpose: spend is high today ($92 of $140). No answer needed.
 - Your decision of 11-03 to count each wire once in the bus measure is still not in the tool, and it has misled two tests. A request asks to apply it: A (my pick) applies it so the brief's bus line is honest; with no answer every bus test counts by the builder's own script.
 - The Referee is the slow part: v66 (the pour guard) is being scored now, then v67 and the block-first router; about a day per version. No answer needed.
 - Your question, still open (tools change): you approved on 10-28 that our failure check read each board's real pad gap from its project files; replying "A for both" in that request applies it. With no answer, we keep correcting those counts by hand.
 - Your question, still open: which router counts as champion. Records name version 40 (Oct 22); all trials compare with version 63. Name v63 champion (A, my pick), only point the brief at v63 (B), or leave it (C)? With no answer we go on with C.
 - Idle check-ins cost money: the cycle driver wakes for scoring tasks queued behind the Referee's running one. Your question (requests folder): may it ignore them? A (my pick) stops it for good; with no answer I keep chaining them by hand.
-- Spend is high today; the builder waits (no work queued) until the routing-order test ends, rather than paying for idle steps. No answer needed.
 ## Next
-- E485 s3 done: router/e485_launch.py dry-run ok; planned count-once mm A 165.8 / B 456.8 / C 575.7; checker 0 hits B, C; crossers 53 B / 37 C.
-- Chain: pcb-vlizm (E482 s3 read, P0, deferred 17:05) -> pcb-sl14r (E485 s4 launch; checks slot free first) -> pcb-1e3sq (E485 s5 read, deferred 20:30; gate + A/B/C decision rule in spec).
-- E482 job e482-20261109-102809 running (ETA ~16:34). E485 budget 5: s4, s5 left, no slack.
-- Slots: counted 2 (E482, E485); E413/E429/E450 scoring. No new directives (D017 carried by E482).
+- E482 job e482-20261109-102809 finished exit=0 (~16:30); pcb-vlizm (s3 read, P0) undeferred, note added: rows = JSON list at end of out.log, boards + autopsy under runs/builder/e482/<arm>/<board>/.
+- Chain: pcb-vlizm -> pcb-sl14r (E485 s4 launch; checks slot free first) -> pcb-1e3sq (E485 s5 read, deferred; gate + A/B/C rule in spec).
+- Next PLAN: E482 verdict/lesson; if an arm wins by the gate, version it for D017; if not, D017's next step from the per-board table (it stays active).
+- E485 budget 5: s4, s5 left, no slack. Slots: counted 2 (E482, E485); E413/E429/E450 scoring.
 - Referee: v66 (pcb-hsb0b, running), v67 (pcb-3lrjp), block-one-layer-v1 (pcb-rrc9k), chained by deps.
 
 ## Results (referee)

@@ -11,3 +11,5 @@ When a builder job runs for hours (E482, ~6 h, 11-09), create the read bead at o
 queued before the slot frees is refused ([[plan-slot-busy-use-step-for-control-arm]]).
 **How to apply:** also have the prep step before a launch write + dry-run the launcher, so the launch step is a bare
 `tools/gpu-run` call ([[plan-launcher-edit-one-step-before-launch]]).
+
+Update 11-09 (E482): the job finished ~35 min before the bead's defer. At PLAN, run `tools/gpu-run --status` first; if finished, `bd undefer <read bead>` and note where the rows actually live (E482 had no rows.jsonl: JSON list at end of out.log + per-arm autopsy.json under runs/builder/<exp>/).

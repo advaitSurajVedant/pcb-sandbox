@@ -23,6 +23,12 @@
    "cycle": "20261109-102434-c1",
    "by": "builder",
    "note": "s2: launch staged-order job (3 arms + 2 plain, 5 boards)"
+  },
+  {
+   "when": "2026-11-09T16:33:54",
+   "cycle": "20261109-163129-c1",
+   "by": "builder",
+   "note": "s3: read staged-order job, table + call (no arm wins)"
   }
  ],
  "status": "running",
