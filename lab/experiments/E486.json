@@ -1,0 +1,56 @@
+{
+ "id": "E486",
+ "title": "Aleste: why the designer's locked clock bus vanished after legalize while ours held",
+ "directive": "D002",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Something between 02-legalize and FINAL removes C's bus: its 10 vias or wire ends are not carried as fixed into Freerouting's dsn, or a later cleanup (dangling-stub, E291) deletes them; B survives because it has 1 via and no loose ends.",
+ "change": "No change; measure from E485's fr-work dsn/ses and stage snapshots on disk.",
+ "check": "One table for C (and B as control): KK0-2 wires and vias as typed in the dsn Freerouting read (fix or not, count); present in the .ses (count, by coordinates); first snapshot after 02-legalize where they drop (by coordinates, not mm); which stage/step drops them and its log line. Call: the named stage and the rule that drops them.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E291 found stub cleanup erasing a lane on another run; E478/E481 traced our own bus. This traces the designer's legal bus (E484 passes the checker), which was locked the same way as B yet erased, on E485's finished job; no job needed.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-09T19:31:58",
+ "by": "lead",
+ "cycle": "20261109-192944-c1",
+ "similar": [
+  {
+   "id": "E147",
+   "score": 0.31
+  },
+  {
+   "id": "E128",
+   "score": 0.28
+  },
+  {
+   "id": "E081",
+   "score": 0.27
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on Aleste: E485 arm C locked the designer's KK0-2 bus (575.7 mm at import, 432.6 at 02-legalize) but FINAL kept 43.5 mm and 3 of 10 vias; arm B's locked bus (1 via) kept 456.8/456.8",
+ "history": [
+  {
+   "when": "2026-11-09T19:31:58",
+   "by": "lead",
+   "cycle": "20261109-192944-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-11-09T19:32:11",
+   "by": "lead",
+   "cycle": "20261109-192944-c1",
+   "what": "also carries out D017"
+  }
+ ],
+ "directives": [
+  "D017"
+ ]
+}

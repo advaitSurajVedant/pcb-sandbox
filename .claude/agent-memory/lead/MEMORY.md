@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Control arm's lock lost (E485 C 432.6->43.5) → strip its call branches, stage-trace diagnose E486 before new shape](plan_control_arm_lock_lost_void_call.md) — 11-09
 - [Job done but launcher scoring crashed (E485: autopsy 2 JSON objs) → undefer read, offline rescore step +1 budget, no relaunch](plan_launcher_scoring_crash_rescore_offline.md) — 11-09
 - [Launch bead behind a read bead goes ready on "not finished, stop" → slot check first + read bead same PLAN (E485 s4)](plan_launch_bead_slot_check_first.md) — 11-09
 - [Corridor GO but 54 crossers (E485 s2) → launcher arm C = designer copper locked, names path vs lock](plan_corridor_go_add_designer_arm.md) — 11-09

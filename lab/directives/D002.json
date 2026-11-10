@@ -86,7 +86,8 @@
   "E481",
   "E483",
   "E484",
-  "E485"
+  "E485",
+  "E486"
  ],
  "result": "",
  "owner_note": "",
@@ -768,6 +769,12 @@
    "by": "lead",
    "cycle": "20261109-115531-c1",
    "what": "experiment E485: Aleste clock bus as the designer lays it: one layer end to end, >=0.9 mm pitch, vias only at the bus ends; crossers change layer, not the bus"
+  },
+  {
+   "when": "2026-11-09T19:31:58",
+   "by": "lead",
+   "cycle": "20261109-192944-c1",
+   "what": "experiment E486: Aleste: why the designer's locked clock bus vanished after legalize while ours held"
   }
  ]
 }
