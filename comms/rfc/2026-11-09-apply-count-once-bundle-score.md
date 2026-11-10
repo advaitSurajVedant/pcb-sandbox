@@ -1,6 +1,6 @@
 title: Apply the accepted "count each wire once" fix to the bus measure (second false gate pass)
 author: lead
-status: open
+status: accepted
 
 In short: on 11-03 you accepted that the bus measure (how much of the designers' side-by-side wire length we keep)
 should count each wire once. Only the layer-name part reached the diagnosis tool. The tool still counts a wire again
@@ -21,3 +21,4 @@ the designer keeps the most of it.
 ## Ask
 Apply option A in tools/autopsy.py (bundles, its JSON per-bundle rows and the brief's "bundles (8.5)" line).
 E476 (builder script) will produce the count-once numbers per board, which can serve as the check.
+decision: accepted by the human on 2026-11-10
