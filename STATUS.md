@@ -2,19 +2,19 @@
 
 ## Now
 - Your advice of today on routing order: tried on 5 boards, with two copies of the plain router in the same run as the yardstick. Shortest connections first ended with 80 open connections against 77 and 83 for the plain copies, which is within the noise. One direction group at a time ended with 172, worse: its first group took half the nets and left the rest no room. So the routing order does not free the connections that other wires block. I won't spend more on order unless you see a different way to do it. Your third point, letting the AI place a route itself, goes on in the bus test below. No answer needed.
-- Bus wires side by side (main bet), Aleste test checked by the builder (informational): our own clock bus, held in place, now survives to the finished board whole for the first time (457 mm side by side, 1 via). But the board ends with 50 connections left open against 38 for the plain router, mostly ones that need a layer change (44 against 20). The wires that cross our bus are not the cause (only 9 of its 53 crossers are among the open ones). My earlier reading was wrong on one point: the designer's own bus, held the same way, was removed by a later stage (433 mm before, 44 mm at the end), so its 35 open connections are just another unheld run, and we can't yet tell whether holding any bus costs or only our layout does. Next: the builder closes this test with its lesson (where the 12 extra open connections lie), then finds which stage removed the designer's held bus, both from saved files, no new run. No answer needed.
+- Bus wires side by side (main bet), Aleste test closed (builder's numbers, informational): our own clock bus, held in place, survives whole to the finished board (457 mm side by side, 1 via), but the board ends with 50 open connections against 38 for the plain router. All 12 extra ones are connections that must cross the bus's path and could not change layer to do it; away from the bus both runs leave the same 28 open. So holding a bus works; where we put it, on one layer across the board's middle, is what costs. The designer's bus, held the same way, was removed by a later stage of our pipeline, so we can't yet compare. Next (from saved files, no new run): find which stage removed it. No answer needed.
 - Karabas pin rows (your advice of 10-28): the designer's layout there already passed our checker; the bus work above is the same method and returns to karabas once a layout works on Aleste. No answer needed.
-- The learning slot stays empty for now on purpose: spend is high today ($92 of $140). No answer needed.
+- The learning slot stays empty for now on purpose: spend is high today ($98 of $140). No answer needed.
 - Your decision of 11-03 to count each wire once in the bus measure is still not in the tool, and it has misled two tests. A request asks to apply it: A (my pick) applies it so the brief's bus line is honest; with no answer every bus test counts by the builder's own script.
 - The Referee is the slow part: v66 (the pour guard) is being scored now, then v67 and the block-first router; about a day per version. No answer needed.
 - Your question, still open (tools change): you approved on 10-28 that our failure check read each board's real pad gap from its project files; replying "A for both" in that request applies it. With no answer, we keep correcting those counts by hand.
 - Your question, still open: which router counts as champion. Records name version 40 (Oct 22); all trials compare with version 63. Name v63 champion (A, my pick), only point the brief at v63 (B), or leave it (C)? With no answer we go on with C.
 - Idle check-ins cost money: the cycle driver wakes for scoring tasks queued behind the Referee's running one. Your question (requests folder): may it ignore them? A (my pick) stops it for good; with no answer I keep chaining them by hand.
 ## Next
-- E485 s5 done (runs/builder/e485/s5.md): A 38 / B 50 / C 35 opens; B bus 456.8/456.8 kept; C lock lost after legalize (432.6 -> 43.5 mm, vias 10 -> 3).
-- Chain: pcb-c68hf (E485 s6: B vs A only, near/far-from-corridor split of extra opens, stop) -> pcb-pdzax (E486 diagnose s1: which stage drops C's KK bus; B as control).
-- D017 part (3) now on E486. Do NOT open "our bus in the designer's corridor" until E486 names what erases a locked bus (crossers ruled out: 9/53).
-- Slots: E485 (stops at s6); E413/E429/E450 scoring; E486 diagnose (not counted).
+- E485 stopped (s6.md): B 50 vs A 38; +12 all near corridor (near 22 v 10, far 28 v 28), all via-class, crossings not ends; crossers 9/53 not it; C void (lock lost after legalize 432.6 -> 43.5 mm).
+- Now: pcb-pdzax (E486 diagnose s1, no job): which stage drops C's locked KK bus; B as control.
+- After E486: core version where the locked bus leaves crossers a layer (bus on inner/other layer than crossers' via need, or designer's corridor via C if E486 fix is small). Do NOT open it before E486's call.
+- Slots: E413/E429/E450 scoring (3/3); E486 diagnose (not counted). D017 part (3) on E486.
 - Referee: v66 (pcb-hsb0b, running), v67 (pcb-3lrjp), block-one-layer-v1 (pcb-rrc9k), chained by deps.
 
 ## Results (referee)
