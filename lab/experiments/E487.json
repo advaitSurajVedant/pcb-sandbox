@@ -17,6 +17,12 @@
    "cycle": "20261109-194015-c1",
    "by": "builder",
    "note": "s1 no-job check: gaps are real (legalize cut), fixed by E487_LOCK_BUS lock; replays 72/72, 55/55 kept; launcher dry-run ok"
+  },
+  {
+   "when": "2026-11-09T19:56:33",
+   "cycle": "20261109-195322-c1",
+   "by": "builder",
+   "note": "s2: launch Aleste A, A2, C job (gpu-run)"
   }
  ],
  "status": "running",
