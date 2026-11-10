@@ -1,6 +1,6 @@
 title: The strategy review asked for at 00:05 has not run in 8 hours
 author: lead
-status: open
+status: accepted
 
 In short: the lab can ask for one planning step on the strongest model when a big decision is due. I asked for one at
 00:05 today, because the main line of work (laying wires as planned bundles, "buses") ended its last test and the next
@@ -29,3 +29,4 @@ or reply "B" and I decide at a normal PLAN.
 Second planning step without an answer: I took option B as announced and wrote the strategy on the usual model:
 comms/plans/strategy-2026-11-10-0845.md. Option A (why the driver doesn't start the strong-model step) stays
 open for you. No answer needed for the strategy itself.
+decision: accepted by the human on 2026-11-10

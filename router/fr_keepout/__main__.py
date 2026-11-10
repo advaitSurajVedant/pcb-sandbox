@@ -122,20 +122,27 @@ def route(inp, out, budget_s: float, seed: int = 0) -> dict:
         info["e161"] = e161.hybrid(inp, out, budget_s, seed, t0, info, _e161_plan)
     if bundle_step.ENABLED:
         info["bundle_finish"] = bundle_step.finish_after(out, inp, t0, budget_s)
-    if os.environ.get("PCB_OWN_FINISHER") == "1" and Path(out).exists():   # E252 (default off): last stage, round 1 of our two-layer search on the opens left; a wire stays only if batch DRC shows 0 new shorts and 0 new errors; clean boards untouched
+    _after = os.environ.get("PCB_FINISHER_ORDER") == "after"   # E501: finisher runs after the last pass (as pre-checked), on a slice taken off the end of the last pass
+    if os.environ.get("PCB_OWN_FINISHER") == "1" and Path(out).exists() and not _after:   # E252 (default off): last stage, round 1 of our two-layer search on the opens left; a wire stays only if batch DRC shows 0 new shorts and 0 new errors; clean boards untouched
         info["own_finisher"] = _own_finish(out, inp, budget_s)
         snaps.snap(out, "own_finisher")
     if os.environ.get("PCB_E190") == "1" and Path(out).exists():   # E190 (default off): last stage, free-path connections added back one at a time; kept only if shorts and errors do not rise and opens fall
         try:
             from . import last_pass
-            info["e190"] = last_pass.last_pass(out, inp, t0 + budget_s - 3.0, extra_args=["grid-rules", "grid-net-width", "grid-legal"])
+            info["e190"] = last_pass.last_pass(out, inp, t0 + budget_s - 3.0 - (_FIN_SLICE * budget_s if _after else 0.0), extra_args=["grid-rules", "grid-net-width", "grid-legal"])
         except Exception as e:  # optional pass: never lose the routed board to it
             info["e190"] = {"error": f"{type(e).__name__}: {str(e)[:150]}"}
         snaps.snap(out, "last_pass")
+    if os.environ.get("PCB_OWN_FINISHER") == "1" and _after and Path(out).exists():   # E501: the slice is 12% of the budget (the finisher used at most 66 s of 608 in s2)
+        info["own_finisher"] = _own_finish(out, inp, budget_s, cap_s=_FIN_SLICE * budget_s)
+        snaps.snap(out, "own_finisher")
     return info
 
 
-def _own_finish(out, inp, budget_s: float) -> dict:
+_FIN_SLICE = 0.12
+
+
+def _own_finish(out, inp, budget_s: float, cap_s: float | None = None) -> dict:
     """E252: the own-search finisher on a board that still has opens; extra time = PCB_OWN_FINISHER_SHARE (default 0.5) of the board's budget."""
     try:
         from router.finish import own_finisher as of
@@ -144,7 +151,7 @@ def _own_finish(out, inp, budget_s: float) -> dict:
             return {"skipped": "no opens"}
         work = Path(out).resolve().parent / "own-finisher"
         work.mkdir(parents=True, exist_ok=True)
-        res = of.finish(out, inp, work, rounds=1, budget_s=budget_s * float(os.environ.get("PCB_OWN_FINISHER_SHARE", "0.5")), opens=opens,
+        res = of.finish(out, inp, work, rounds=1, budget_s=cap_s if cap_s is not None else budget_s * float(os.environ.get("PCB_OWN_FINISHER_SHARE", "0.5")), opens=opens,
                      r4=os.environ.get("PCB_FINISHER_R4", "0") == "1")
         fin = Path(res.get("final", ""))
         if res.get("new_shorts", 1) == 0 and res.get("new_drc", 1) == 0 and fin.is_file() and fin.resolve() != Path(out).resolve() \
