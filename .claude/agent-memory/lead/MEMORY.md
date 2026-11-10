@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Unlock arm = drop flag, but plan type=fix still fixed bus (E491 s1) → dry-run fixed-item count per arm in write step](plan_unlock_arm_check_fixed_items.md) — 11-10
 - [Confound diag ELSEWHERE + run-path diff (E490 720 s wasted) → unlocked-plan + repeat arms, log fallback (E491); don't re-log think](plan_confound_runpath_control_arms.md) — 11-10
 - [Diag "likely" cause before strategy (E489 via pass) → 1-step confound check: arm settings diff, then mechanism (E490)](plan_inferred_mechanism_check_confound_before_strategy.md) — 11-10
 - [Main bet's last step flat + strategy queued (E488→E489) → stop at PLAN, 1-step no-job diag feeding strategy, no new core](plan_main_bet_ended_diag_before_strategy.md) — 11-10
