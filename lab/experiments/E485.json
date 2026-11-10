@@ -29,6 +29,12 @@
    "cycle": "20261109-121949-c1",
    "by": "builder",
    "note": "s3: A/B/C Aleste launcher + dry-run"
+  },
+  {
+   "when": "2026-11-09T16:37:31",
+   "cycle": "20261109-163519-c1",
+   "by": "builder",
+   "note": "s4: launched Aleste A/B/C job with bare gpu-run"
   }
  ],
  "status": "running",
