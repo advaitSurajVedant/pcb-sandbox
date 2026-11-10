@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Coverage guessed from import measure, plan file had all 3 nets (E492 O) → 1-step count plan v pcbnew v measure (E493)](plan_wrong_coverage_guess_check_count_vs_plan.md) — 11-10
 - [Result between pre-registered branches (E492 A 46 P 36 v P<=33) → add gap branch + FR-snapshot fallback check before read bead](plan_prereg_call_gap_branch_fallback_effect.md) — 11-10
 - [START call on cross-job plain (E491, 720 s fallback gap) → same-job plain/designer/own arms (E492); bd --deps blocks: is backwards](plan_crossjob_baseline_same_job_arms.md) — 11-10
 - [Seeded designer bus unlocked = held (E491 P 30 v C2 29 v plain 45) → START = lock not needed, own seed untested; 3rd scoring crash](plan_seed_vs_lock_start_call_scope.md) — 11-10

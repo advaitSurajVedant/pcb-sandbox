@@ -31,11 +31,11 @@
    "note": "read 3-arm job: A46 P36 O47; SEED GAIN SMALL; FR snapshot P leads 72v79 pre-fallback; O plan has all 3 nets, measure discrepancy"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Diagnose answered (3 steps, 1 job, informational): on Aleste in one job, plain 46 opens (reproduces old 45/45, fr_unrouted 89), designer's KK0-2 bus seeded as movable wires 36, our own planned bus 47. Call SEED GAIN SMALL: gap 10 over the 7 noise band. FR snapshots show P ahead before the fallback batches (72 v 79 unrouted) and after (55 v 61), so the gain is the seed, not fallback waste (A 378 s…",
  "created": "2026-11-10T03:24:04",
  "by": "lead",
  "cycle": "20261110-032125-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261110-032125-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-10T06:23:27",
+   "by": "lead",
+   "cycle": "20261110-062251-c1",
+   "what": "stopped: Diagnose answered (3 steps, 1 job, informational): on Aleste in one job, plain 46 opens (reproduces old 45/45, fr_unrouted 89), designer's KK0-2 bus seeded as movable wires 36, our own planned bus 47. Call SEED GAIN SMALL: gap 10 over the 7 noise band. FR snapshots show P ahead before the…"
   }
- ]
+ ],
+ "ended": "2026-11-10T06:23:27"
 }
