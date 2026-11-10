@@ -12,7 +12,7 @@
 ## Next
 - E490 stopped: ELSEWHERE (settings identical; C +300 vias on 131 nets, median 43 mm from bus; run path differs: FR unrouted 71 v 89, A lost ~720 s to 0-accept fallback batches). v65 c3 autopsy: 46 opens/7 boards (free 6, via 12, wires 16, walled 12; ExG 13, 120-ch 12, PSLab 9), 2 inside designer bundles. Plan from v65, not brief's v40 280.
 - E491 stopped (START, informational): P designer bus movable 30, C2 held 29, C 31; plain 45/45 is CROSS-JOB (E487 lost ~720 s fallback, fr_unrouted 89 v 71/72) -> confound. raw_decode fix in 6 launchers.
-- Now: E492 diagnose (D002, 0/3): one job, 3 arms on Aleste: A plain, P designer bus movable, O our E485 one-layer bus movable. Call: A<=37 RUN PATH; A>=40 & P<=33 SEED REAL; O<=33 own plan works, O>=40 name the part. s1 pcb-i5eht (write+dry-run, 0 fixed items per arm), s2 pcb-hzfby (launch, deps s1). Prior: E363/v61 own movable trunks suite median 119 > 106.
+- Now: E492 diagnose (D002, 1/3): one job, 3 arms on Aleste: A plain, P designer bus movable, O our E485 one-layer bus movable. Call: A<=37 RUN PATH; A>=40 & P<=33 SEED REAL; O<=33 own plan works, O>=40 name the part. s1 done (router/e492_launch.py; 0 fixed items per arm; env differs only in plan; A = E487's plain, same base plan with 166 mm old movable KK copper). s2 pcb-hzfby launch (ready, ~2.7 h), s3 pcb-wvang read+call (deps s2, deferred to 11-10 07:00). Prior: E363/v61 own movable trunks suite median 119 > 106.
 - Then: strategy step (think asked 11-10 00:05, not fired in 5 lead steps; not re-asked) picks the main bet with E492's answer. Core slot empty on purpose until then. D017(3) waits on it.
 - Referee: v66 (pcb-hsb0b, running), v67 (pcb-3lrjp), block-one-layer-v1 (pcb-rrc9k), chained by deps.
 
