@@ -1,0 +1,54 @@
+{
+ "id": "E490",
+ "title": "Aleste held-bus arm: is the +170 vias / via-opens 28->9 gain from the bus or from a setting difference",
+ "directive": "D002",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "E487/E488's Aleste gain (31 vs 45/45 opens) came with +170 vias on non-bus nets and plain's via-cause opens falling 28 to 9 far from the bus (E489). Either arm C differs from A/A2 in a Freerouting setting or launcher branch (a confound), or the held one-layer bus forces other nets to change layer where they cross it.",
+ "change": "None (measurement only, no job): diff arm configs and fr-work dsn headers A vs A2 vs C; per-net via counts A vs C on the 27 freed nets and the 28 plain via-cause opens; held bus layers; distance of C's new vias to the bus.",
+ "check": "Table 1: every setting/branch that differs between C and A/A2 (empty = clean). Table 2: per-net vias A vs C for freed nets, by layer, distance to the bus. Call: CONFOUNDED (a setting differs), BUS-FORCES-VIAS (new vias cluster where nets cross the bus layer), or ELSEWHERE.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E489 placed the freed opens away from the bus but only inferred the via pass; this checks arm settings for a confound and measures the vias, not the opens",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-10T00:19:13",
+   "cycle": "20261110-001528-c1",
+   "by": "builder",
+   "note": "diff arm C vs A/A2 settings, then C's extra vias"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-10T00:17:46",
+ "by": "lead",
+ "cycle": "20261110-001528-c1",
+ "similar": [
+  {
+   "id": "E489",
+   "score": 0.39
+  },
+  {
+   "id": "E488",
+   "score": 0.37
+  },
+  {
+   "id": "E103",
+   "score": 0.31
+  }
+ ],
+ "tasks": [],
+ "target": "via on Aleste: held designer bus arm C 31 opens vs 45/45 plain; plain via-cause opens 28 -> 9 with +170 vias on non-bus nets, only 5 of 27 freed within 2 mm of the bus (E489)",
+ "history": [
+  {
+   "when": "2026-11-10T00:17:46",
+   "by": "lead",
+   "cycle": "20261110-001528-c1",
+   "what": "created"
+  }
+ ]
+}
