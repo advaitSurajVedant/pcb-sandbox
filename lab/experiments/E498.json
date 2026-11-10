@@ -29,6 +29,12 @@
    "cycle": "20261110-080518-c1",
    "by": "builder",
    "note": "build 3-arm launcher + dry run"
+  },
+  {
+   "when": "2026-11-10T08:16:18",
+   "cycle": "20261110-081509-c1",
+   "by": "builder",
+   "note": "launch 3-arm job"
   }
  ],
  "status": "running",
