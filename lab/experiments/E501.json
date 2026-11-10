@@ -17,6 +17,12 @@
    "cycle": "20261110-085441-c1",
    "by": "builder",
    "note": "run own finisher on v63 stored Aleste c1-c3"
+  },
+  {
+   "when": "2026-11-10T13:53:58",
+   "cycle": "20261110-134748-c1",
+   "by": "builder",
+   "note": "s2: own finisher v2 on unclean v63 boards c1-c3"
   }
  ],
  "status": "running",

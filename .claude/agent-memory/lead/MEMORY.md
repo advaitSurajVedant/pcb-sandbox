@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Sub-cause gate missed but total opens -25% (E501 s1) → ask why known-gain stage absent from champion, offline all-board step](plan_gate_on_subcause_vs_version_check.md) — 11-10
 - [Referee blocked 30 h on my ruling while STATUS said "scoring" (v66 gate failed, commit '') → read referee bead notes each PLAN](plan_referee_blocked_on_lead_check_bead_notes.md) — 11-10
 - [Option "untried, similar 0.27" was E142/E145/E331 by mechanism → similar w/ setting words + read lessons; E500 stopped unrun](plan_strategy_option_repeat_check_mechanism_words.md) — 11-10
 - [Strategy pick recycled failed idea (window rip-up = E267/E339) → exp similar per option before Pick](plan_strategy_options_run_similar_first.md) — 11-10
