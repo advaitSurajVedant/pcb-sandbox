@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E251 ran this search on v40's board (100 via opens left by a different router); the champion v63 leaves 21-24 at other spots, and E251's lesson blamed the model spot, not the search. No model, no Freerouting window (E249/E339 failed there): our own search only, and it ends in a version if it keeps opens",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-10T09:02:16",
+   "cycle": "20261110-085441-c1",
+   "by": "builder",
+   "note": "run own finisher on v63 stored Aleste c1-c3"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
