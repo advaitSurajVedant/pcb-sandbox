@@ -1,0 +1,47 @@
+{
+ "id": "E494",
+ "title": "Why Freerouting drops our planned Aleste bus but keeps the designer's: dangling ends, chopped pieces or clashes",
+ "directive": "D002",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Freerouting removes our planned KK0-2 bus wires before routing because they are dangling or chopped into ~1.5 mm pieces whose ends don't meet (tail removal), not because they clash; the designer's long pad-to-pad segments survive the same path",
+ "change": "None to the router. Measure on E492's existing files: plan ends on pads and piece-to-piece gaps (O v P), Freerouting's item counts at read v pass 1, and only if those don't decide, a seconds-long toy DSN with four wire shapes",
+ "check": "Pre-registered call: DANGLING (plan ends miss the net's pads; toy dangling wires vanish, pad-to-pad survive) / CHOPPED (piece ends don't coincide; toy chopped vanish, long survive) / CLASH (wires present at pass 1, removed by routing) / GAP (none fits)",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E333 saw whole laid wires with pad stubs survive and E408 saw a plan dropped, but neither split why; E458 tested protect, not removal. This names the mechanism on files we already have, no job",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-10T06:38:03",
+ "by": "lead",
+ "cycle": "20261110-063508-c1",
+ "similar": [
+  {
+   "id": "E481",
+   "score": 0.28
+  },
+  {
+   "id": "E306",
+   "score": 0.26
+  },
+  {
+   "id": "E493",
+   "score": 0.26
+  }
+ ],
+ "tasks": [],
+ "target": "via and wires on Aleste: our planned KK0/KK2 bus reaches board.dsn whole (157 pieces/net, ~230 mm) and Freerouting returns 0 of it (KK0 35, KK2 29 mm), while the designer's bus by the same path keeps 325 mm (E493)",
+ "history": [
+  {
+   "when": "2026-11-10T06:38:03",
+   "by": "lead",
+   "cycle": "20261110-063508-c1",
+   "what": "created"
+  }
+ ]
+}

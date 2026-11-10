@@ -37,11 +37,11 @@
    "note": "call: IN DSN NOT IN SES (plan wires intact in DSN, Freerouting drops movable seed; path same)"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Diagnose answered (2 steps, no job): the planned KK bus is lost INSIDE Freerouting, not in export or import. Arm O's plan reaches board.dsn whole (157 segs/net, ~230 mm, 157/157 midpoints hit) and Freerouting's board.ses keeps 0 of it (KK0 35, KK2 29 mm); 01-import equals the SES. P's designer seed enters by the identical movable (untyped wire) path and keeps 325 mm. Visible difference is shape:…",
  "created": "2026-11-10T06:23:49",
  "by": "lead",
  "cycle": "20261110-062251-c1",
@@ -73,6 +73,13 @@
    "by": "lead",
    "cycle": "20261110-062822-c1",
    "what": "budget +1: Step 1 made the call (IMPORT LOSS: the whole plan, 1 of 10309 tracks at plan coordinates) but not where; one no-job step names the stage (DSN, SES or import) and why P's designer seed survives, so the strategy step decides on a located failure"
+  },
+  {
+   "when": "2026-11-10T06:37:54",
+   "by": "lead",
+   "cycle": "20261110-063508-c1",
+   "what": "stopped: Diagnose answered (2 steps, no job): the planned KK bus is lost INSIDE Freerouting, not in export or import. Arm O's plan reaches board.dsn whole (157 segs/net, ~230 mm, 157/157 midpoints hit) and Freerouting's board.ses keeps 0 of it (KK0 35, KK2 29 mm); 01-import equals the SES. P's desi…"
   }
- ]
+ ],
+ "ended": "2026-11-10T06:37:54"
 }
