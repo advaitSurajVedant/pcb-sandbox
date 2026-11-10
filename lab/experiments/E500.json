@@ -1,0 +1,54 @@
+{
+ "id": "E500",
+ "title": "Cheaper vias: lower Freerouting's via cost so connections that need a layer change take one",
+ "directive": "D012",
+ "line": "",
+ "lever": "layers",
+ "hypothesis": "Our boards use fewer vias than the designers' on every hard board (Aleste 368 v 1041, PSLab 78 v 174, 120-channel 236 v 285) and the biggest cause of opens is 'needs a via that fits'; a lower global via cost (Freerouting default 50) lets those connections change layer instead of staying open, without the hard layer holds that walled other nets in (E142, E145).",
+ "change": "Same router line as v65 (fr-keepout), only --router.scoring.via_costs changed: arms plain 50 (run twice for a noise band), 25 and 12, all in one gpu-run job, time plan budgets, no pre-placed copper, no layer holds.",
+ "check": "Same job, boards PSLab, 120-channel, OpenHardwareExG, karabas-nano: GAIN if an arm's summed opens are at most the lower plain run minus 3 and beyond the two plain runs' gap, with no board worse than the better plain by more than 2, 0 shorts, DRC no worse; report vias v designer per board and via-cause opens. Else NO; stop.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E143 raised the via cost (120) and lost; E177/E180 forced early layer changes on chosen nets. Lowering the global via cost was never run: it is a soft price, not a hold or a forced change.",
+ "bugfix": "",
+ "steps": [],
+ "status": "stopped",
+ "versions": [],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "Not run: opened on a false why-new. E331 already ran Freerouting's via cost on these boards (120-channel cost 12: 41 and 34 open v default 20 and 5; PSLab 100: 9 and 7 v 8 and 9) and E185 found per-board via cost labels are run noise. Lowering the via cost is closed.",
+ "created": "2026-11-10T08:49:57",
+ "by": "lead",
+ "cycle": "20261110-084620-c1",
+ "similar": [
+  {
+   "id": "E331",
+   "score": 0.36
+  },
+  {
+   "id": "E185",
+   "score": 0.32
+  },
+  {
+   "id": "E358",
+   "score": 0.32
+  }
+ ],
+ "tasks": [],
+ "target": "via on PSLab, 120-channel, Aleste: v65 run 3 has 12 of 46 opens needing a via (120-channel 7, PSLab part of 9); v40 Aleste 100 of 170; our vias below the designer's on every hard board (Aleste 368 v 1041, PSLab 78 v 174, 120-channel 236 v 285)",
+ "history": [
+  {
+   "when": "2026-11-10T08:49:57",
+   "by": "lead",
+   "cycle": "20261110-084620-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-11-10T08:50:09",
+   "by": "lead",
+   "cycle": "20261110-084620-c1",
+   "what": "stopped: Not run: opened on a false why-new. E331 already ran Freerouting's via cost on these boards (120-channel cost 12: 41 and 34 open v default 20 and 5; PSLab 100: 9 and 7 v 8 and 9) and E185 found per-board via cost labels are run noise. Lowering the via cost is closed."
+  }
+ ],
+ "ended": "2026-11-10T08:50:09"
+}

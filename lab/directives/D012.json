@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 26 (pcb 8.4)",
  "status": "planned",
  "reading": "Find a better way to decide when a connection should change layer and when it should not, and how to split signals between layers: use all the layers, with vias where they help and none where one layer does (as the designer does on OpenHardwareExG_Shield's left side, fanning the chip's signals out without vias), so the boards come out clean and tidy; and let the router understand which signals can and should run together as a bundle.",
- "plan": "Moving other wires out of the way after the route does not help: inside a small window, even with every wire in its way removed, the open connection itself has no legal path on 13 of 26 tries (E267, stopped), so the leftovers are walled by pads, not by wires. Two steps now. (1) E268, the main bet's measurement, also counts our vias within 3 mm of each chip's pin rows against the designer's, bundle by bundle: that is your ExG left-side point measured on every board, and it decides what the before-the-route plan must fix. (2) E269 puts the only legal paths E265 found (6, at the board's own gap on a finer grid) into the finishing stage as a last keep-only-clean round and has the Referee score it. First step: E268 this cycle.",
+ "plan": "11-10: the 120-channel test (E498) ended: holding a whole 60-link pattern before the router, the designer's or ours, was no better than plain (12 open plain, 23 designer's pattern, 13 ours). Also closed, by checking the record before opening anything: forcing nets to one layer (E142, E145: walls other nets in), changing the via price either way (E143, E331), and lowering the pad-gap floor (E432-E464). So the next try must be new in kind, not a setting. First step: this cycle the builder finds why our biggest problem board (Aleste, 100 opens needing a layer change under the old champion) is missing from the newest router's scores (E499); next plan opens the D012 experiment from what that and the newest failure map show.",
  "question": "",
  "experiments": [
   "E142",
@@ -39,7 +39,8 @@
   "E267",
   "E269",
   "E497",
-  "E498"
+  "E498",
+  "E500"
  ],
  "result": "",
  "owner_note": "pcb 8.4's via plan (program.md, How we work (8.4); docs/PCB_VIAS.md): the autopsy's order test says which connections between two parts can run side by side on one layer with no via (a bundle) and which must change layer; it counts how many we and the designer kept on one layer, our vias on nets one layer could carry against the designer's, and signal wire on the designer's plane layers. Freerouting's via cost, directions and signal layers are unfrozen. Three experiments start: our bundle and layer plan, planes and via cost, and which signals the designers bundle.",
@@ -289,6 +290,18 @@
    "by": "lead",
    "cycle": "20261110-075912-c1",
    "what": "experiment E498: 120-channel: plan the layer and via spot of every capacitor-row link in the region at once, from the designer's pattern"
+  },
+  {
+   "when": "2026-11-10T08:49:57",
+   "by": "lead",
+   "cycle": "20261110-084620-c1",
+   "what": "experiment E500: Cheaper vias: lower Freerouting's via cost so connections that need a layer change take one"
+  },
+  {
+   "when": "2026-11-10T08:50:29",
+   "by": "lead",
+   "cycle": "20261110-084620-c1",
+   "what": "read: 11-10: the 120-channel test (E498) ended: holding a whole 60-link pattern before the router, the designer's or ours, was no better than plain (12 open plain, 23 designer's pattern, 13 ours). Also closed, by checking the record before opening anything: forcing nets to one layer (E142, E145: wa…"
   }
  ]
 }
