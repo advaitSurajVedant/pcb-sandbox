@@ -23,6 +23,12 @@
    "cycle": "20261110-070717-c1",
    "by": "builder",
    "note": "s1 call NO-ROOM (0/12 straight free layer on v65 final, weak: wires unplanned); FR keeps layer on toy (use_layer, protect seed 3/3); runs/builder/e497/s1.md"
+  },
+  {
+   "when": "2026-11-10T07:23:29",
+   "cycle": "20261110-071538-c1",
+   "by": "builder",
+   "note": "s3: SMD gate protected seed 3/3 (use_layer fails on SMD); split = 11 of 12 straight on B.Cu, 22 vias, VIA-ROOM RISK, C74 plain, 0 crossers; dry-run ok; launch blocked until launcher is committed (next step)"
   }
  ],
  "status": "running",
