@@ -23,10 +23,18 @@
    "cycle": "20261110-134748-c1",
    "by": "builder",
    "note": "s2: own finisher v2 on unclean v63 boards c1-c3"
+  },
+  {
+   "when": "2026-11-10T14:03:40",
+   "cycle": "20261110-135955-c1",
+   "by": "builder",
+   "note": "pre-check T2 offline, then register v63+finisher v2"
   }
  ],
- "status": "running",
- "versions": [],
+ "status": "scoring",
+ "versions": [
+  "fr-keepout-v68"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -55,6 +63,12 @@
    "by": "lead",
    "cycle": "20261110-085441-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-10T14:30:20",
+   "by": "builder",
+   "cycle": "20261110-135955-c1",
+   "what": "version fr-keepout-v68 registered"
   }
  ]
 }
