@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E220/E381 gave designer corridors to our trunks and failed; E487 held the designer's exact copper (layers, vias) and gained 7-14 opens. This names which part of that copper the gain comes from (route region vs layer split vs via spots) and tests a second board, instead of steering trunks along a corridor.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-09T22:57:00",
+   "cycle": "20261109-225258-c1",
+   "by": "builder",
+   "note": "s1: table, blind rule, karabas dry-run"
+  },
+  {
+   "when": "2026-11-09T23:01:07",
+   "cycle": "20261109-225258-c1",
+   "by": "builder",
+   "note": "s1: Aleste table (designer 2-layer edge route vs B one-layer; 3% overlap), blind 1-layer crossing rule failed (best 22% overlap), karabas held-bus plan+launcher dry ok"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
