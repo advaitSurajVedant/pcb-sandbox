@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E494 cleared the plan's geometry (no gaps, ends on pads, no clash); this tests piece length/count and the bus's layers as Freerouting's drop criterion, with a toy that has a crossing net.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-10T06:45:05",
+   "cycle": "20261110-064149-c1",
+   "by": "builder",
+   "note": "P bus shape, merged O count, toy DSN chopped vs long"
+  },
+  {
+   "when": "2026-11-10T06:48:42",
+   "cycle": "20261110-064149-c1",
+   "by": "builder",
+   "note": "s1 done: LAYER; length irrelevant in toy; O merged 21 vs P 18-28; P uses B.Cu + vias"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
