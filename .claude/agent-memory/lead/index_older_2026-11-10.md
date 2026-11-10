@@ -1,0 +1,47 @@
+# Older lead index entries (moved 2026-11-10, the 11-08 lessons E436-E465)
+- [Ribbon mm at import hid ends 1-4.5 mm short of pins (E465 777→63) → step-1 gate counts loose ends + pad layer](plan_ribbon_mm_at_import_check_pin_joins.md) — 11-08
+- [Stop rule built on wrong cause (E465 s8 clash vs 25 dangling ends) → spend last step on real cause, not stop](plan_stop_rule_cause_moved_spend_last_step.md) — 11-08
+- [Gate passed at import but legalize/reroute erased (E465 s7 777→310→94→63) → split removals + LOCKED dry-run before launch](plan_gate_passed_at_stage_but_later_stage_erases.md) — 11-08
+- [Arm "FAIL" but planned copper absent at 01-import (E465 merge gated on unset env, 1.5/824 ribbon mm) → check import mm, extend +2](plan_arm_fail_check_input_reached_board.md) — 11-08
+- [Idle cycles: queued referee beads keep driver awake → chain with bd deps behind running score bead (11-08)](plan_idle_cycles_chain_referee_queue.md) — 11-08
+- [gpu-run refuses launchers outside router/|eval/ + uncommitted router/ (E465 s4 lost) → bead: write under router/, launch first; lead reads rows](plan_gpu_run_launcher_under_router_committed.md) — 11-08
+- [Launch blocked by other job in slot (E465 s3 vs E464) → no-job prep: control arm, crosser table, snapshot check; +1 budget](plan_slot_busy_use_step_for_control_arm.md) — 11-08
+- [Builder STOP mixed units (E465 s1 576 count-once vs 889 double) → gate passed 732/889; check both sides same unit](plan_gate_stop_mixed_units.md) — 11-08
+- [lab.py logs a step start+done as 2 (E464 2/3 after s1) → check steps list, `exp budget --add 1 --why`; screens budget 4](plan_step_count_start_done_twice.md) — 11-08
+- [Keep/hop version capped by planned mm (E463 311 of 889) → check plan vs designer first; lay is lever (E465)](plan_keep_needs_planned_mm_first.md) — 11-08
+- [Diag names board → shape version by older lessons on it (E462→E463 group hop, not E458 lane)](plan_version_shape_from_prior_lesson.md) — 11-08
+- [Top-N diag answered but top 5 held ~1240 of 5806 mm gap (E460) → sum vs target, then split the whole gap (E461)](plan_topn_diag_sum_vs_target_gap.md) — 11-08
+- [Diag contradicts old lesson + plan read 0 mm by key mismatch (E460 vs E438) → recheck old keying first](plan_diag_contradicts_earlier_lesson_recheck_key.md) — 11-08
+- [Brief autopsy pinned to v40 (Aleste gap 13920 vs 5806 in v64) → rank from newest lineage; read exp similar lessons first (E459 dup)](plan_brief_autopsy_pinned_old_run.md) — 11-08
+- [Stop-rule branch assumed untested Freerouting protect type (E458) → extend diag +1 toy check before version](plan_branch_rests_on_untested_tool_behavior.md) — 11-08
+- [Erasing step also raised 3/5 bundles + E312 failed blanket fix → per-lane crosser count first (E457→E458)](plan_blanket_fix_check_gainers_and_past_fails.md) — 11-08
+- [Diag "planned" column was p2-0.dsn, not the plan (E455→E456): name each column's artifact](plan_check_what_planned_column_measures.md) — 11-08
+- [Prior diagnose may already split the cause; check its board coverage (E375 Aleste-only → E456 karabas)](plan_check_prior_diag_board_coverage.md) — 11-08
+- [Stage snapshots all post-Freerouting (E454 0 mm lost, rule unappliable) → plan vs FR from p2-0.dsn (E455)](plan_stage_snapshots_start_after_fr.md) — 11-08
+- [Rows' bundle_score is a text tail (E453 "131.9 vs 131.9" was J5's designer mm; real 918.5 vs 869.1) → re-run autopsy bundles JSON](plan_rows_bundle_text_is_tail.md) — 11-08
+- [Job ETA from launcher budget+arm layout (E453 3714 s parallel, not "minutes"); GO rule only on boards run](plan_eta_from_launcher_budget.md) — 11-08
+- [gpu-run launches only as bare first-word `tools/gpu-run ...` (E453 s5 exit 70) → quote it in bead; job late → budget +1 read](plan_gpu_run_bare_first_word.md) — 11-08
+- [Bead title "after job ends" + in-progress poll bead → builder idled a step (E453 s4) → title "Do now (no job)"](plan_bead_title_wait_word_idles_builder.md) — 11-08
+- [Shape fix kept gains, regressed rejects (E453 pad hits 7->23) → per-decision first-passing variant + join predictor](plan_fix_regression_first_passing_variant.md) — 11-08
+- [Launcher edited same step → gpu-run refuses (E450 s4 lost) → spec write+dry-run step N, launch step N+1](plan_launcher_edit_one_step_before_launch.md) — 11-08
+- [read.md number was a typo (E450 mask_bridge 19 vs rows 199/199) → check rows.jsonl DRC by type before gate/STATUS](plan_verify_read_md_against_rows.md) — 11-08
+- [Diag check unit ≠ builder unit (E451 bends vs decisions) → map rows, gate on threaded ones (E453)](plan_diag_unit_mismatch_check_rows.md) — 11-08
+- [Closed exp's job still holds builder slot (E448 blocked E450 launch) → spec --stop first; stop dup exps (E452=E451)](plan_stop_closed_exp_jobs_and_dupes.md) — 11-08
+- [New check fails on pads → does it reuse the old true-shape fix (E343)? code read before measuring (E451)](plan_new_check_reuse_old_fix_first.md) — 11-08
+- [Mechanism never fired at budget (E448 s4 bend 25/29 fail, gate not run) = unmeasured → extend once, hard stop](plan_unmeasured_not_negative_extend_once.md) — 11-08
+- [Proximity count passed on dense board (E450 s1 36/37, 0 alone) → base-rate control + via-free check inside the run step](plan_proximity_count_needs_base_rate.md) — 11-08
+- [Diag done → stop + open follow-up same PLAN, no-job step 1 with stop rule (E449→E450 D016)](plan_diag_done_carry_directive_new_exp.md) — 11-08
+- [One-board gate pass + builder "pool too loose" caveat (E448 s2 5/6 vs ≤5) → tighten + re-gate with sbs mm before launcher](plan_one_board_gate_pass_with_looseness_caveat.md) — 11-08
+- [Time-limit hypothesis: check stage secs used vs limit first (E439 93/438 s) → stop at PLAN, per-open diagnose E449](plan_time_hypothesis_check_used_vs_limit.md) — 11-08
+- [Diagnose cause read from code (E447 width rule) → open version exp, step 1 no-job log verifies fix site (E448)](plan_code_read_cause_verify_in_version_step1.md) — 11-08
+- [Located miss (E446 corridor far) but its oracle already failed (E381/E220) → test the planner rule that forbids the designer's shape (E447)](plan_located_miss_vs_failed_oracle_check_rule.md) — 11-08
+- [E445 "ours below chance" was a denominator artifact (36% where we reach the part; karabas never reaches) → corridor diagnose E446](plan_check_denominator_ours_any.md) — 11-08
+- [All-foreign lift at crossing freed 1/12 (E444) → block is ribbon path, not crossing; gap-rule diagnose E445](plan_local_hop_fails_block_is_ribbon_path.md) — 11-08
+- [Designer hops ribbon (E443 B 5/12) but ours has ribbons on both layers at all 12 → lift-arm oracle before a hop version (E444)](plan_hop_needs_free_layer_check_rows.md) — 11-08
+- [Split on side arm's board (E441 E322 lay) ≠ scoring lineage (v65 tally karabas 14, Aleste 2) → re-split on its own run (E442)](plan_split_on_arm_board_recheck_on_scoring_lineage.md) — 11-08
+- [Diagnose said where (E440 gap not layer) but rows list 5-10 blockers → split unit trunk vs ribbon before a version (E441)](plan_diag_where_then_unit_before_version.md) — 11-08
+- [Finished diagnose rows hold causes → stop exp at PLAN, close read bead; check drc_errors key + load note to referee beads (E436/E433)](plan_read_finished_rows_stop_diag_myself.md) — 11-08
+- [Trimming ruled out (E438 5/5797 mm never-laid is chain_trunk) → no-job compare E322 arm vs E315 ceiling boards (E440)](plan_trim_ruled_out_compare_arm_vs_ceiling.md) — 11-08
+- [Builder cause was a remainder + cited missing s1.md (E438 trimming 88%) → spec split step, done-when file exists; reopen blocked bead after job](plan_builder_remainder_as_cause.md) — 11-08
+- [Same-job control reversed loaded "arm itself" calls (E436: floor 12 v 18 DRC 0, ExG 9 v 16) → judge arms only vs same-job plain, ask causes](plan_same_job_control_reversed_load_calls.md) — 11-08
+- [Arms vs parent rows at load 31/32 all lost, free 2→50 (E429/E413/E433) → same-job control board, cap ≤20 (E436); bd --append-notes](plan_parent_rows_base_needs_same_job_control.md) — 11-08
