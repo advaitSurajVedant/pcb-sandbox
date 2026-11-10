@@ -92,7 +92,8 @@
   "E488",
   "E489",
   "E490",
-  "E491"
+  "E491",
+  "E492"
  ],
  "result": "",
  "owner_note": "",
@@ -810,6 +811,12 @@
    "by": "lead",
    "cycle": "20261110-002134-c1",
    "what": "experiment E491: Aleste: does holding the designer's bus give the gain, or any change to the router's start? Unlocked-plan arm + repeat of the held arm"
+  },
+  {
+   "when": "2026-11-10T03:24:04",
+   "by": "lead",
+   "cycle": "20261110-032125-c1",
+   "what": "experiment E492: Aleste, one job: is the bus-seed gain real (plain vs designer bus movable vs our own bus movable)?"
   }
  ]
 }
