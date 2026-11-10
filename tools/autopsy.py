@@ -1364,7 +1364,10 @@ def _via_groups(vias, radius=2.0):
 
 def bundle_report(b, d, bi, input_path, seg_in, limit=60):
     """Each bundle on our board and on the designer's: side by side mm, vias, vias in rows; the board's bundle score
-    (the share of the designer's side-by-side length we keep, bundle by bundle, capped at the designer's)."""
+    (the share of the designer's side-by-side length we keep, bundle by bundle, capped at the designer's).
+    Each wire counts once (decision 2026-11-03): a net in several bundles (a bus past many chips) counts only in the
+    bundle where the designer keeps the most of it beside its neighbour (ours, with no designer's board). The
+    per-bundle sums the old way (every bundle a net is in) stay beside it as *_all."""
     bundles = find_bundles(bi, input_path, seg_in)
     ours_by, des_by = _segs_by_net(b), (_segs_by_net(d) if d else None)
     ours_v, des_v = {}, {}
@@ -1372,33 +1375,57 @@ def bundle_report(b, d, bi, input_path, seg_in, limit=60):
         ours_v.setdefault(b["nets"][v[4]], []).append(v)
     for v in (d["vias"] if d else []):
         des_v.setdefault(d["nets"][v[4]], []).append(v)
-    rows, keep_sum, des_sum, ours_sum = [], 0.0, 0.0, 0.0
+    rows, per_net = [], []   # per_net[k]: {net: (ours mm, designer mm or None)} of bundle k (net i beside net i+1)
     for bd in bundles[:limit]:
         nets = bd["nets"]
         pp = min(bd["pitch_a"], bd["pitch_b"])
-        o_sbs = sum(_side_by_side(ours_by.get(nets[i]), ours_by.get(nets[i + 1]), pitch=pp) for i in range(len(nets) - 1))
+        pn = {}
+        for i in range(len(nets) - 1):
+            o = _side_by_side(ours_by.get(nets[i]), ours_by.get(nets[i + 1]), pitch=pp)
+            dd = _side_by_side(des_by.get(nets[i]), des_by.get(nets[i + 1]), pitch=pp) if des_by is not None else None
+            pn[nets[i]] = (o, dd)
+        per_net.append(pn)
         r = {k: bd[k] for k in ("a", "b", "wires", "order", "pitch_a", "pitch_b")}
         r["nets"] = nets[:40]
-        r["ours_mm"] = round(o_sbs, 1)
+        r["ours_mm_all"] = round(sum(o for o, _ in pn.values()), 1)
         ov = [v for nm in nets for v in ours_v.get(nm, [])]
         r["ours_vias"], r["ours_vias_grouped"] = len(ov), _via_groups(ov)
         if des_by is not None:
-            d_sbs = sum(_side_by_side(des_by.get(nets[i]), des_by.get(nets[i + 1]), pitch=pp) for i in range(len(nets) - 1))
             dv = [v for nm in nets for v in des_v.get(nm, [])]
-            r["designer_mm"] = round(d_sbs, 1)
+            r["designer_mm_all"] = round(sum(dd for _, dd in pn.values()), 1)
             r["designer_vias"], r["designer_vias_grouped"] = len(dv), _via_groups(dv)
+        rows.append(r)
+    home = {}   # net -> the bundle that counts it: the designer's largest side-by-side length (ours with no designer)
+    for k, pn in enumerate(per_net):
+        for nm, (o, dd) in pn.items():
+            w = dd if des_by is not None else o
+            if nm not in home or w > home[nm][1]:
+                home[nm] = (k, w)
+    keep_sum, des_sum, ours_sum, keep_all, des_all = 0.0, 0.0, 0.0, 0.0, 0.0
+    for k, (r, pn) in enumerate(zip(rows, per_net)):
+        mine = [nm for nm in pn if home[nm][0] == k]
+        o_sbs = sum(pn[nm][0] for nm in mine)
+        r["ours_mm"], r["counted_nets"] = round(o_sbs, 1), len(mine)
+        ours_sum += o_sbs
+        if des_by is not None:
+            d_sbs = sum(pn[nm][1] for nm in mine)
+            r["designer_mm"] = round(d_sbs, 1)
             keep_sum += min(o_sbs, d_sbs)
             des_sum += d_sbs
-        ours_sum += o_sbs
-        rows.append(r)
+            keep_all += min(r["ours_mm_all"], r["designer_mm_all"])
+            des_all += r["designer_mm_all"]
     res = {"bundles": len(bundles), "wires": sum(x["wires"] for x in bundles),
            "mirrored": sum(1 for x in bundles if x["order"] == "mirrored"), "ours_mm": round(ours_sum, 1),
+           "ours_mm_all": round(sum(r["ours_mm_all"] for r in rows), 1),
            "ours_vias": sum(r["ours_vias"] for r in rows), "ours_vias_grouped": sum(r["ours_vias_grouped"] for r in rows),
            "list": rows}
     if des_by is not None:
         res["designer_mm"] = round(des_sum, 1)
         res["kept_mm"] = round(keep_sum, 1)
         res["score"] = round(keep_sum / des_sum, 3) if des_sum > 0 else None
+        res["designer_mm_all"] = round(des_all, 1)
+        res["kept_mm_all"] = round(keep_all, 1)
+        res["score_all"] = round(keep_all / des_all, 3) if des_all > 0 else None
         res["designer_vias"] = sum(r.get("designer_vias", 0) for r in rows)
         res["designer_vias_grouped"] = sum(r.get("designer_vias_grouped", 0) for r in rows)
     return res
@@ -1687,8 +1714,10 @@ def _vp_short(v):
     br = v.get("bundle_report")
     if isinstance(br, dict):   # 8.5: bundles the owner's way (adjacent pins to adjacent pins)
         out["bundle_report"] = {k: br.get(k) for k in ("bundles", "wires", "mirrored", "ours_mm", "designer_mm", "kept_mm", "score",
+                                                       "ours_mm_all", "designer_mm_all", "kept_mm_all", "score_all",
                                                        "ours_vias", "ours_vias_grouped", "designer_vias", "designer_vias_grouped")}
-        out["bundle_report"]["list"] = [{k: r.get(k) for k in ("a", "b", "wires", "order", "ours_mm", "designer_mm", "ours_vias",
+        out["bundle_report"]["list"] = [{k: r.get(k) for k in ("a", "b", "wires", "order", "ours_mm", "designer_mm", "counted_nets",
+                                                               "ours_mm_all", "designer_mm_all", "ours_vias",
                                                                "ours_vias_grouped", "designer_vias", "designer_vias_grouped")}
                                         for r in (br.get("list") or [])[:8]]
     return out
@@ -1753,7 +1782,11 @@ def run_dir_autopsy(root, run_dir, out_root, everything=False, only=None, rules=
     brs = [v["bundle_report"] for v in vp if isinstance(v.get("bundle_report"), dict)]
     if brs:   # 8.5: the run's bundle score: the designers' side-by-side length we keep, over all boards
         des = sum(b.get("designer_mm") or 0 for b in brs)
+        des_all = sum(b.get("designer_mm_all") or 0 for b in brs)   # the old way (a net in every bundle it is in), beside it
         vtot["bundles"] = {"boards": len(brs), "bundles": sum(b.get("bundles") or 0 for b in brs),
+                           "designer_mm_all": round(des_all, 1),
+                           "kept_mm_all": round(sum(b.get("kept_mm_all") or 0 for b in brs), 1),
+                           "score_all": round(sum(b.get("kept_mm_all") or 0 for b in brs) / des_all, 3) if des_all else None,
                            "wires": sum(b.get("wires") or 0 for b in brs), "designer_mm": round(des, 1),
                            "ours_mm": round(sum(b.get("ours_mm") or 0 for b in brs), 1),
                            "kept_mm": round(sum(b.get("kept_mm") or 0 for b in brs), 1),
@@ -1831,8 +1864,9 @@ def main(argv=None):
             Path(a.json).write_text(json.dumps(res, indent=1))
         head = f"{res['bundles']} bundle{'' if res['bundles'] == 1 else 's'} of {res['wires']} wires (adjacent pins to adjacent pins)"
         if res.get("score") is not None or "ours_mm" in res:
-            head += (f"; side by side: ours {res.get('ours_mm')} mm" + (f", the designer's {res['designer_mm']} mm, kept "
-                     f"{res['kept_mm']} (score {res['score']})" if "designer_mm" in res else ""))
+            head += (f"; side by side, each wire once: ours {res.get('ours_mm')} mm" + (f", the designer's {res['designer_mm']} mm, kept "
+                     f"{res['kept_mm']} (score {res['score']}; per bundle the old way {res['kept_mm_all']} of "
+                     f"{res['designer_mm_all']} mm, {res['score_all']})" if "designer_mm" in res else ""))
         print(head)
         for x in res["list"][:40]:
             line = f"  {x['a']:>6} -> {x['b']:<6} {x['wires']:3} wires  {x['order']:8} pitch {x['pitch_a']}/{x['pitch_b']} mm"
@@ -1876,7 +1910,9 @@ def main(argv=None):
         bt = vt.get("bundles") or {}
         if bt.get("bundles"):
             print(f"  bundles (pcb 8.5, adjacent pins to adjacent pins): {bt['bundles']} bundle{'' if bt['bundles'] == 1 else 's'} of {bt['wires']} wires; the designers "
-                  f"keep {bt['designer_mm']} mm side by side, we keep {bt['kept_mm']} mm of it (score {bt['score']}); vias on them: "
+                  f"keep {bt['designer_mm']} mm side by side, we keep {bt['kept_mm']} mm of it (score {bt['score']}, each wire once"
+                  + (f"; per bundle the old way {bt['kept_mm_all']} of {bt['designer_mm_all']} mm, {bt['score_all']}" if bt.get("designer_mm_all") else "")
+                  + f"); vias on them: "
                   f"ours {bt['ours_vias']} ({bt['ours_vias_grouped']} in rows), the designers' {bt['designer_vias']} ({bt['designer_vias_grouped']} in rows)")
         for bb in sorted([y for y in s["boards"] if y.get("opens")], key=lambda y: -y["opens"])[:12]:
             v = bb.get("vias") or {}

@@ -318,6 +318,21 @@ def live_job():
     return None
 
 
+def live_job_of(role):
+    """True when a live runs/jobs/ job was started by this role (its role file)."""
+    for d in sorted((ROOT / "runs/jobs").glob("*/")):
+        try:
+            if (d / "role").read_text().strip() != role or (d / "exit_code").exists():
+                continue
+            os.kill(int((d / "pid").read_text().strip()), 0)
+        except PermissionError:
+            return True
+        except (OSError, ValueError, ProcessLookupError):
+            continue
+        return True
+    return False
+
+
 def idle_twice():
     """True when the last two cycles' builder and referee steps changed no files (HEALTH history)."""
     try:
@@ -332,6 +347,8 @@ def nothing_ready(count_builder=True):
     beads don't count; builder ones neither when count_builder is False). Any bd failure counts as work ready, so the
     cycle runs."""
     for role in ("builder", "referee"):
+        if role == "referee" and in_progress_beads("referee") and live_job_of("referee"):
+            continue  # the referee works one scoring job at a time; its queue waits for that job
         try:
             p = subprocess.run(["bd", "ready", "-l", f"role:{role}", "--json"], cwd=ROOT, capture_output=True,
                                text=True, timeout=60)
