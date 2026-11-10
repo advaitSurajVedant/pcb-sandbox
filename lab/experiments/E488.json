@@ -43,11 +43,11 @@
    "note": "s3: parse karabas arms, hold check, non-bus opens"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Holding the designer's bus copper to the end is board-dependent: on Aleste the held KK0-2 clock bus left 31 opens vs 45/45 plain (other nets 44/43 -> gain 7-14 inside the 38-45 plain band); on karabas the held 11-net bus (451 mm side by side, 100% kept to FINAL, 40 vias) finished every bus net but the other nets lost 3 more (non-bus opens 16 vs 13/13 plain, all cause wires: address lines /A0-/A15…",
  "created": "2026-11-09T22:55:34",
  "by": "lead",
  "cycle": "20261109-225258-c1",
@@ -79,6 +79,13 @@
    "by": "lead",
    "cycle": "20261109-230234-c1",
    "what": "budget +2: s1 logged as 2 steps (start+done); need s2 karabas launch + two-layer pad-cost rule, s3 karabas read, then Aleste rule-held arm launcher/launch/read"
+  },
+  {
+   "when": "2026-11-10T00:09:45",
+   "by": "lead",
+   "cycle": "20261110-000902-c1",
+   "what": "stopped: Holding the designer's bus copper to the end is board-dependent: on Aleste the held KK0-2 clock bus left 31 opens vs 45/45 plain (other nets 44/43 -> gain 7-14 inside the 38-45 plain band); on karabas the held 11-net bus (451 mm side by side, 100% kept to FINAL, 40 vias) finished every bus…"
   }
- ]
+ ],
+ "ended": "2026-11-10T00:09:45"
 }
