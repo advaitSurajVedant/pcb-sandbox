@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Arm gain on harness off champion (E509 plain 55 v v63 33-36) → champion-band gate + class diff first; E508 1->3 to seed branch](plan_crossjob_harness_off_champion_gate.md) — 11-11
 - [Combined fix loses a canary → read per-part arm rows before scoping (E508 margin=ExG gain + 74Logic loss, rings=P8000)](plan_canary_loss_split_rule_parts_scope.md) — 11-11
 - [Canary loses same conn every seed (E508 74Logic 3/3, FR unrouted) → NO-GO, scope by DSN-check predicate; core → rules-in-DSN E509](plan_canary_loss_every_seed_scope_by_predicate.md) — 11-11
 - [Canary "stay 0" on 1 seed v own noise band 5 (E506 B 28->8, 74Logic 0->1) → seed-summed canary tolerance; E508](plan_canary_zero_gate_vs_noise_band.md) — 11-11

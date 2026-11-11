@@ -100,10 +100,10 @@ def run(x):
     return r
 
 
-def build(frac, tag, seeds):
+def build(frac, tag, seeds, boards=None):
     rec = json.load(open(ROOT / "eval/budget_records/dev-v2-rs2-e14.json"))["boards"]
     bud = lambda b: round(frac * rec["pcbench__" + b]["route_s"])
-    return [(k, arm, bud(BOARDS[k]), tag, sd) for sd in seeds for k in BOARDS for arm in ARMS]
+    return [(k, arm, bud(BOARDS[k]), tag, sd) for sd in seeds for k in BOARDS if not boards or k in boards for arm in ARMS]
 
 
 if __name__ == "__main__":
@@ -111,9 +111,10 @@ if __name__ == "__main__":
     ap.add_argument("--frac", type=float, default=1.0)
     ap.add_argument("--seeds", default="0")
     ap.add_argument("--tag", default="c1")
+    ap.add_argument("--boards", default="")
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args()
-    jobs = build(a.frac, a.tag, [int(x) for x in a.seeds.split(",")])
+    jobs = build(a.frac, a.tag, [int(x) for x in a.seeds.split(",")], a.boards.split(",") if a.boards else None)
     if a.dry:
         for k, arm, bud, tag, seed in jobs:
             e = make_env(k, arm)

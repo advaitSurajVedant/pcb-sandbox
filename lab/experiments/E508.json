@@ -41,6 +41,12 @@
    "cycle": "20261111-124600-c1",
    "by": "builder",
    "note": "launch s4 job e508s4-20261111-124740"
+  },
+  {
+   "when": "2026-11-11T15:04:53",
+   "cycle": "20261111-150020-c1",
+   "by": "builder",
+   "note": "mppt seeds 1,2 launch prepared (--boards flag), waits for commit"
   }
  ],
  "status": "running",
