@@ -17,6 +17,12 @@
    "cycle": "20261110-203819-c1",
    "by": "builder",
    "note": "build O-L seed: O's KK0-2 x-y on P's layers, check with E494 checker"
+  },
+  {
+   "when": "2026-11-10T20:51:10",
+   "cycle": "20261110-204717-c1",
+   "by": "builder",
+   "note": "s2: flatten designer bus P to one layer, check, maybe launch 4-arm job"
   }
  ],
  "status": "running",
