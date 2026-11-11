@@ -29,6 +29,12 @@
    "cycle": "20261111-093031-c1",
    "by": "builder",
    "note": "read seeds 0-2: NO-GO 74Logic (/Analog/D7), ring check NOT-FLAGGED there; fires on 6 boards; scoped version next"
+  },
+  {
+   "when": "2026-11-11T09:58:22",
+   "cycle": "20261111-095310-c1",
+   "by": "builder",
+   "note": "ring check in rules.e508_scoped (PCB_E508=1) + test passes; launcher router/e508s4_launch.py ready; launch next step (gpu-run needs commit)"
   }
  ],
  "status": "running",

@@ -186,3 +186,13 @@ def scoped_pad_rules(text: str, tree, excess_mm: float = 0.3) -> tuple[str, dict
     lmap = keepout.layer_map(keepout.dsn_copper_layers(text))
     items, info = pad_clearance_items(tree, default_clearance_um(text), lmap, excess_mm * 1000)
     return (keepout.patch_dsn(text, items) if items else text), info
+
+
+def e508_scoped(text: str, tree, margin_mm: float = 0.005, excess_mm: float = 0.3) -> tuple[str, dict]:
+    """E508: E506 arm B (pad rings + margin) only where the ring check fires (some pad's own clearance beats the DSN
+    default by > excess_mm); else the DSN is returned unchanged (byte-identical to plain). Decided from the board itself."""
+    new, info = scoped_pad_rules(text, tree, excess_mm)
+    n = info.get("pads_with_local_clearance", 0)
+    if not n:
+        return text, {"fired": False, "pads_with_local_clearance": 0}
+    return margin_dsn(new, margin_mm), {"fired": True, "margin_mm": margin_mm, **info}
