@@ -7,7 +7,7 @@
  "hypothesis": "E506 arm B's gain (ExG+P8000 28 -> 8 opens) holds across seeds and its 74Logic open is seed noise, so B is a version worth the Referee's screen.",
  "change": "No new code: E506's arm B flags (DSN clearance +0.005 mm and scoped rings on unnetted pads/slots whose own clearance beats the default by >0.3 mm) on top of v67.",
  "check": "Same-job run, seeds 1 and 2, arms PLAIN and B, boards ExG, P8000, 74Logic_SA_ADC, 4_digit_hex (16 runs). GO if over seeds 0-2 B's ExG+P8000 opens are at least 5 below PLAIN in every seed, 74Logic B opens summed over 3 seeds <= PLAIN's + 1, 4_digit_hex clean, DRC/shorts no worse. GO -> register version (v67 + B flags) for the Referee. NO-GO on 74Logic only -> report which net and whether A (rounding alone) also loses it.",
- "budget": 5,
+ "budget": 6,
  "why_budget": "lab.py logs 2 notes per builder step: s1 launch the 16-run job, s2 read against the pre-registered gate and register the version",
  "why_new": "E506 tested B on seed 0 only and failed the canary by 1 open; this repeats seeds and ends in a version; E082 sent every pad's clearance and lost 2 boards, B scopes to the named pads.",
  "bugfix": "",
@@ -66,6 +66,12 @@
    "by": "lead",
    "cycle": "20261111-094004-c1",
    "what": "budget +1: 74Logic loss is from the margin, which unflagged boards skip; 4 of the 6 boards the ring check flags (AmpOne, ThinkerShield, mppt-2420-hc, pwm-2420-lus) never ran with the rules: step 4 builds the scoped version + seed-0 check on them, step 5 registers v69"
+  },
+  {
+   "when": "2026-11-11T13:02:40",
+   "by": "lead",
+   "cycle": "20261111-130016-c1",
+   "what": "budget +1: launch and read are split by the one-job slot; the read step pcb-1kz3k is the 6th"
   }
  ]
 }
