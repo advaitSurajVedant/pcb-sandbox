@@ -17,6 +17,12 @@
    "cycle": "20261111-075950-c1",
    "by": "builder",
    "note": "wrote launcher router/e508_launch.py + gate; launch next step (gpu-run needs committed code)"
+  },
+  {
+   "when": "2026-11-11T08:06:53",
+   "cycle": "20261111-080431-c1",
+   "by": "builder",
+   "note": "launch seeds 1-2 PLAIN vs B after DSN ring check"
   }
  ],
  "status": "running",
