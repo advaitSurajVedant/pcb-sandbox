@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Diag re-finds old cause (E505=E146 legalize loss) → builder fixes already refuted; read top-3 similar lessons; E150 width ruled out (E506)](plan_diag_rediscovers_old_cause_read_neighbours.md) — 11-11
 - ["Out of time" verdict but runtime 77-91% of budget (v67) → runtime v budget table, stage-timeline diag E505; exp new dup](plan_free_opens_check_runtime_vs_budget.md) — 11-10
 - [Oracle beats plain: check headroom v champion in SAME job; cross-job 36 v v63 33-36 wrongly called low ceiling (E502)](plan_oracle_ceiling_vs_champion.md) — 11-10
 - [Oracle unbuildable, paths differ (E502 s1 7-8% overlap) → reverse oracle: designer path on one layer + no-job COUPLED branch](plan_oracle_unbuildable_reverse_it.md) — 11-10
