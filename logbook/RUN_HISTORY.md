@@ -593,3 +593,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-09 10:05 | referee | ok | 7 | 12/1.2k (194.2k) | 0 | 0 | 4b6c09087 | I scored nothing this step, because `pcb-hsb0b` (the E429 screen of `fr-keepout-v66`) is … |
 | | logbook | | | | | | a6e4b47c7 | run history and failures updated |
 
+job-wait e14-bol1m-r1-20261111-070753 40
