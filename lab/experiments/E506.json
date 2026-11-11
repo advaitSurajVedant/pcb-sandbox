@@ -1,0 +1,47 @@
+{
+ "id": "E506",
+ "title": "Keep Freerouting's laid wires: find and fix why legalize deletes them on ExG and P8000",
+ "directive": "D012",
+ "line": "",
+ "lever": "finish",
+ "hypothesis": "Legalize deletes these wires because of one fixable mismatch between Freerouting's output and our import or rules (necked wires widened on import, or a clearance our checker applies that the board does not), not because Freerouting's copper is truly too close; fixing it keeps most of the 20 laid connections.",
+ "change": "Step 1 (no job): on v67's saved fr-work dsn/ses for ExG and P8000, a table per deleted wire: DRC pair, actual gap, width in the SES vs width after our import, the board's rule for that pair (netclass/pad-local), the DSN class-pair clearance; plus the designer's copper through the same legalize; plus scripts/e505_opens.py on Aleste's v67 run. Call NECK-WIDEN / RULE-STRICTER / FR-TOO-CLOSE / MIXED. Step 2: the fix the call names (FR step input or import bug fix only). Step 3: same-job 3-arm run on ExG, P8000, srambo_1 (+Aleste if its free opens are legalize losses).",
+ "check": "Total opens on ExG + P8000 (+Aleste if added) in the fixed arm vs v67 plain in the same job, below by more than the noise band (>=5 total), with DRC and shorts no worse and no other test board losing its clean; not the free sub-cause alone.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E147 measured the 0.084 mm shortfall on ExG on an older version but never split SES width vs imported width nor ran the designer's copper through the same legalize; E169's widen-only-as-gap-allows fixed ExG but broke 4 other boards, never tried on P8000; E156 refuted deleting fewer pieces, this fixes why the copper is illegal.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-11T02:22:47",
+ "by": "lead",
+ "cycle": "20261111-021953-c1",
+ "similar": [
+  {
+   "id": "E147",
+   "score": 0.48
+  },
+  {
+   "id": "E150",
+   "score": 0.41
+  },
+  {
+   "id": "E169",
+   "score": 0.4
+  }
+ ],
+ "tasks": [],
+ "target": "free on OpenHardwareExG, P8000: v67 run 1 leaves 9 and 11 free opens, 20 of 21 laid by Freerouting pass 1 and lost when legalize deleted 41 and 147 wires (E505); suite has 62 free opens, Aleste 37 not yet split",
+ "history": [
+  {
+   "when": "2026-11-11T02:22:47",
+   "by": "lead",
+   "cycle": "20261111-021953-c1",
+   "what": "created"
+  }
+ ]
+}

@@ -19,11 +19,11 @@
    "note": "stage timeline from logs, call rule"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Legalize is the part that loses the free opens, not time: 20 of 21 free opens on ExG (9) and P8000 (11) were laid by Freerouting pass 1 (3 and 1 unrouted) then lost when legalize deleted 41 and 147 wires; reroute after it rose on ExG (28,43,48) and fell on P8000 (12,10,6) but the final boards kept 9 and 16 opens. srambo_1's 1 free open was never laid (15 retries x ~55 s, identical score). Budget…",
  "created": "2026-11-10T23:13:59",
  "by": "lead",
  "cycle": "20261110-231032-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261110-231032-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-11T02:22:29",
+   "by": "lead",
+   "cycle": "20261111-021953-c1",
+   "what": "stopped: Legalize is the part that loses the free opens, not time: 20 of 21 free opens on ExG (9) and P8000 (11) were laid by Freerouting pass 1 (3 and 1 unrouted) then lost when legalize deleted 41 and 147 wires; reroute after it rose on ExG (28,43,48) and fell on P8000 (12,10,6) but the final boa…"
   }
- ]
+ ],
+ "ended": "2026-11-11T02:22:29"
 }
