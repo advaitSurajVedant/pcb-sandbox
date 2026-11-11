@@ -37,11 +37,11 @@
    "note": "read (informational, seed 0; runs/builder/e509/table.md): layer arm NO-GO (Aleste bundle mm 845->194, opens 55->99, members 2->36; karabas mm 224->112, opens 17->28). Ctrl arm: Aleste mm 1108 (1.31x), opens 49, crossers 7->1 = CTRL-ONLY pass; karabas 0.78x, opens 22 = fail. Call NO-GO (both boards…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Rules-in-DSN for one bundle, seed 0 (informational): the layer limit is the part that fails: bundle mm Aleste 845->194, karabas 224->112; opens 55->99 and 17->28, Aleste bundle-member opens 2->36 (members can't finish on one layer, the E142/E145 pattern). Own class without layer limit: Aleste bundle mm +31% (845->1108), opens 55->49, crossers 7->1; karabas -22% (224->175), opens 17->22 (extra ope…",
  "created": "2026-11-11T09:36:04",
  "by": "lead",
  "cycle": "20261111-093031-c1",
@@ -79,6 +79,13 @@
    "by": "lead",
    "cycle": "20261111-094902-c1",
    "what": "budget +1: step 1 built the arms but gpu-run refused uncommitted code; step 2 launches the 6-run job (~3.5 h), step 3 reads it. Via-cost arms dropped: Freerouting 2.4.1 classes have no via cost; arms are plain, layer (class on F.Cu), ctrl (class, no layer limit)"
+  },
+  {
+   "when": "2026-11-11T15:03:01",
+   "by": "lead",
+   "cycle": "20261111-150020-c1",
+   "what": "stopped: Rules-in-DSN for one bundle, seed 0 (informational): the layer limit is the part that fails: bundle mm Aleste 845->194, karabas 224->112; opens 55->99 and 17->28, Aleste bundle-member opens 2->36 (members can't finish on one layer, the E142/E145 pattern). Own class without layer limit: Ale…"
   }
- ]
+ ],
+ "ended": "2026-11-11T15:03:01"
 }

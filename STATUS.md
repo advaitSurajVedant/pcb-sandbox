@@ -1,21 +1,20 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Why the router leaves connections it had a free path for: our legality clean-up deletes wires Freerouting (the outside router we use) laid, because the board file we hand it leaves out spacing rules the scorer enforces. Handing it those rules cut open connections on the two affected boards by 19 to 28 in all three repeat runs (e.g. 27 -> 8). No answer needed.
-- One check board (74Logic) lost 1 connection with the fix in every run, so the fix now switches on only for boards a check flags (6 of 64 practice boards). Its test on the four flagged boards that never ran with it is running: 2 of 4 done, no change on either (AmpOne 0 and 0 open, ThinkerShield 1 and 1). The rest by about 15:00; it goes to the Referee only if no board gets worse. No answer needed.
-- Main bet, newest test (side-by-side wires asked of Freerouting through rules in the board file): keeping the bundle on one layer roughly doubled the open connections (Aleste 109 v 59 plain, karabas 38 v 17); its own wire class without the layer limit was mixed (55 v 59, 23 v 17). The builder measures this cycle how much side-by-side wiring each variant kept and where the extra opens sit (the bundle's own wires or the wires crossing it); then I decide the main bet. No answer needed.
-- The Referee's scoring of the latest router version (v68) is moving: 30 of 56 boards started after 5 hours; about 5 hours more. No answer needed.
+- Missing spacing rules fix (Freerouting, the outside router we use, now gets the scorer's spacing rules on boards a check flags): the test on the untried flagged boards finished. ExG went 9 -> 2 open connections, pwm 2 -> 1, two boards unchanged, but mppt went 1 -> 3 on one run. The builder reruns mppt twice more before deciding; the new version (v69) waits for that. No answer needed.
+- Main bet: asking Freerouting through rules to keep a bundle on one layer failed (Aleste opens 55 -> 99, its side-by-side wiring 845 -> 194 mm). Giving the bundle its own wire class, without the layer limit, looked better on Aleste (+31% side-by-side, 6 fewer opens) but worse on karabas, on one run and not with the champion's settings. This cycle the builder checks what that class really changes and runs it 3 times on 3 boards with the champion's settings; if it doesn't hold, rule-based bundling is closed. No answer needed.
+- The Referee's scoring of v68 (the Aleste via fix) is still running. No answer needed.
 - The review on the strongest model has still not run (since 11-10 00:05); I decide on the usual model, as you accepted. No answer needed.
 - Your question, still open (tools change): our failure check reading each board's real pad gap (approved 10-28); reply "A for both" in that request. With no answer, we correct those counts by hand.
 - Your question, still open: which router is champion: v63 (A, my pick), point the brief at v63 only (B), or leave v40 (C)? With no answer, C.
 ## Next
-- Builder (P0, now) pcb-2w8p6 E509 step 3 (last): read job e509-20261111-095115; table per arm: bundle mm, vias, opens split members/crossers/elsewhere; call NO-GO unless ctrl alone passes (CTRL-ONLY); lesson with numbers; no new exp.
-- Builder (P0, deferred 23:00Z = 15:00) pcb-1kz3k E508 read (6/6, budget extended): job e508s4-20261111-124740; s4_table + call; GO = every board scoped <= plain+1, DRC/shorts equal, ExG gain >= 5, no FR wall; 0->1 board -> seeds 1-2; GO -> v69 + referee bead.
-- Next PLAN: stop E509 with its lesson; decide the main bet from where the opens sit (exp similar per option; prefer a 1-step diag over a 4th shape).
-- Referee: pcb-dwv5u (v68, E501) job alive (30/56) -> re-claim, poll, note progress, no relaunch.
-- E507 stopped DROP-BLOCKS. E506 stopped (seed 0). E505 stopped LEGALIZE-LOSS (don't reopen E099/E102/E108/E156).
-- No seeded-copper core exp (E502 COUPLED, E450/E507). Staged fixed-wire order = E482 (closed). Class via cost impossible in FR 2.4.1 (E509 s1).
-- Closed for D012 (don't reopen): use_layer for all nets E142/E145, via cost E143/E331/E185, dir cost E205, mask floor E432-E464, forced layer change E177/E180, FR window E139/E267/E387/E389, whole-region holds E497/E498, bus flatten E502, wires rip-up E115/E192/E339.
+- Builder (P0, now) pcb-1kz3k E508 read: table + call; mppt 1->3 -> seeds 1,2 on mppt in this bead, defer, decide seed-summed (<= plain+2, no conn lost 2 of 3). GO -> v69 + referee bead.
+- Builder (P0, now) pcb-zf81q E510 s1: DSN class diff (class_diff.md) + launch plain/ctrl, v63 settings, seeds 0-2, Aleste/karabas/PSLab. Next PLAN: read bead deferred to job end.
+- E510 gate: plain Aleste s0 in 30-40 else HARNESS-OFF; GO = ctrl mm >= plain all 3, one +10%, opens <= plain + own spread.
+- Referee: pcb-dwv5u (v68, E501) job alive -> poll, no relaunch.
+- E509 stopped (layer limit fails; class one-seed only). E507 DROP-BLOCKS. E506/E505 stopped (don't reopen E099/E102/E108/E156).
+- No seeded-copper core exp (E502 COUPLED, E450/E507). Staged fixed-wire order = E482. Class via cost impossible in FR 2.4.1.
+- Closed for D012 (don't reopen): use_layer all nets E142/E145, via cost E143/E331/E185, dir cost E205, mask floor E432-E464, forced layer change E177/E180, FR window E139/E267/E387/E389, region holds E497/E498, bus flatten E502, wires rip-up E115/E192/E339.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.

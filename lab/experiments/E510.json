@@ -1,0 +1,47 @@
+{
+ "id": "E510",
+ "title": "Own Freerouting net class per bundle (no layer limit) under champion v63 settings: real or noise?",
+ "directive": "D002",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Giving each bundle its own net class in the board file Freerouting reads (no layer limit) keeps more of the designer's side-by-side length without more opens; E509 saw +31% bundle mm on Aleste but -22% on karabas on one seed under a non-champion harness.",
+ "change": "Step 1 (no version): diff the class sections of plain v ctrl DSN and name what differs; then a job with plain and ctrl arms under v63's exact settings (lab/versions/fr-keepout-v63.json), seeds 0,1,2, on Aleste, karabas-nano and PSLab (PSLab not used to pick the arm). Step 2: read and call; GO only opens a version exp for all bundles.",
+ "check": "Harness gate first: plain Aleste seed 0 opens within 30-40 (v63 33-36), else HARNESS-OFF and no arm call. GO = seed-summed ctrl bundle mm >= plain on all 3 boards, at least one board +10%, and ctrl opens <= plain opens + plain's own 3-seed spread per board. Else NO-GO, which closes rules-not-copper class arms for D002.",
+ "budget": 2,
+ "why_budget": "1 step builds DSN diff + launches a ~4-6 h job; 1 step reads it.",
+ "why_new": "E509 ran one seed, one bundle per board, under a harness 20 opens off the champion, without saying what the class changes. This one runs v63's settings, 3 seeds, a board not used for picking, names the class difference first, and has a pre-registered seed-summed gate.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-11T15:03:15",
+ "by": "lead",
+ "cycle": "20261111-150020-c1",
+ "similar": [
+  {
+   "id": "E509",
+   "score": 0.41
+  },
+  {
+   "id": "E501",
+   "score": 0.34
+  },
+  {
+   "id": "E408",
+   "score": 0.27
+  }
+ ],
+ "tasks": [],
+ "target": "bundles on Aleste, karabas-nano, PSLab: bundle score suite 0.483 (we keep 17288 of the designers' 35808 mm); E509 seed 0: Aleste bundle D0-D7 845 mm plain v 1108 ctrl (designer 1278), karabas 224 v 175 (designer 278); opens Aleste 55 v 49, karabas 17 v 22",
+ "history": [
+  {
+   "when": "2026-11-11T15:03:15",
+   "by": "lead",
+   "cycle": "20261111-150020-c1",
+   "what": "created"
+  }
+ ]
+}
