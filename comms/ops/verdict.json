@@ -1,1 +1,1 @@
-{"cycle": "20261111-022539-c1", "action": "continue", "retry_step": "", "reason": "builder model wrote garbled text and stopped early twice (no env fault); referee correctly waiting on live job e14-bol1-r1", "human": ""}
+{"cycle": "20261111-100346-c1", "action": "continue", "retry_step": "", "reason": "builder held E508 launch in_progress while blocked by the one-builder-job limit (E509 running); released and deferred to 20:45Z so the driver waits on jobs", "human": ""}
