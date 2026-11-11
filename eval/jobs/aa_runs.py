@@ -57,6 +57,7 @@ def suite_dir(release: str, suite: str) -> str:
 
 def suite_boards(release: str, suite: str) -> set[str]:
     out = git("show", f"{release}:eval/suites/{suite}.json", check=False)
+    out = out or git("show", f"{release}:eval/suites/rs/{suite}/{suite}.json", check=False)
     return {b["id"] for b in json.loads(out).get("boards", [])} if out else set()
 
 
