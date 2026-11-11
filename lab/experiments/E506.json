@@ -41,6 +41,12 @@
    "cycle": "20261111-070504-c1",
    "by": "builder",
    "note": "launched 4-board same-job arms job e506-20261111-070655"
+  },
+  {
+   "when": "2026-11-11T07:57:44",
+   "cycle": "20261111-075524-c1",
+   "by": "builder",
+   "note": "s4: read job. ExG+P8000 opens plain 28, A 19, B 8; 74Logic 1 open in A and B (plain 0) -> both NO-GO per gate; B big gain otherwise"
   }
  ],
  "status": "running",

@@ -1,0 +1,47 @@
+{
+ "id": "E507",
+ "title": "Block-first lost: did it keep more designer bundles, and where did its extra vias come from",
+ "directive": "D002",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "E450's one-layer blocks kept more of the designer's side-by-side length on boards it finished, and its +78 via-cause opens sit on nets crossing between blocks on the held layer; if so the core can keep blocks but must let a block change layer as a group",
+ "change": "No code. Measure only, on stored runs block-one-layer@v1-e14-c1 and v63 (same suite dev-v2-rs2).",
+ "check": "Table per board: bundle score (autopsy.py bundles, kept share + vias in rows) E450 v v63; E450 via-cause opens split into intra-block / inter-block / no-block nets. Call KEEP-BLOCKS if E450 bundle share >= v63 + 5 pts on its clean boards and >= 60% of extra via opens are inter-block; else DROP-BLOCKS.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "Not a new router: reads E450's stored run, which no earlier diagnose had; E427 split v63 opens by block, not the block-first run's",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-11T07:56:21",
+ "by": "lead",
+ "cycle": "20261111-075524-c1",
+ "similar": [
+  {
+   "id": "E427",
+   "score": 0.48
+  },
+  {
+   "id": "E430",
+   "score": 0.45
+  },
+  {
+   "id": "E397",
+   "score": 0.44
+  }
+ ],
+ "tasks": [],
+ "target": "via on dev-v2-rs2 (karabas-nano, Aleste, P8000 and the 10 unclean): E450 via-cause 113 v v63 32-38, wires 95 v 48-50, opens 256 v 99-109",
+ "history": [
+  {
+   "when": "2026-11-11T07:56:21",
+   "by": "lead",
+   "cycle": "20261111-075524-c1",
+   "what": "created"
+  }
+ ]
+}
