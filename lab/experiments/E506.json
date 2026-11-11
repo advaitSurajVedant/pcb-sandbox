@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E147 measured the 0.084 mm shortfall on ExG on an older version but never split SES width vs imported width nor ran the designer's copper through the same legalize; E169's widen-only-as-gap-allows fixed ExG but broke 4 other boards, never tried on P8000; E156 refuted deleting fewer pieces, this fixes why the copper is illegal.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-11T05:32:19",
+   "cycle": "20261111-053056-c1",
+   "by": "builder",
+   "note": "table why legalize deletes FR wires (ExG, P8000), no job"
+  },
+  {
+   "when": "2026-11-11T05:33:59",
+   "cycle": "20261111-053056-c1",
+   "by": "builder",
+   "note": "s1 done: call MIXED, see runs/builder/e506"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
