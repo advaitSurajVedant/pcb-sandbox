@@ -99,7 +99,8 @@
   "E495",
   "E496",
   "E502",
-  "E507"
+  "E507",
+  "E509"
  ],
  "result": "",
  "owner_note": "",
@@ -859,6 +860,12 @@
    "by": "lead",
    "cycle": "20261111-075524-c1",
    "what": "experiment E507: Block-first lost: did it keep more designer bundles, and where did its extra vias come from"
+  },
+  {
+   "when": "2026-11-11T09:36:04",
+   "by": "lead",
+   "cycle": "20261111-093031-c1",
+   "what": "experiment E509: Which Freerouting rules (not copper) move a bundle's wires side by side: one Aleste and one karabas bundle, no job"
   }
  ]
 }
