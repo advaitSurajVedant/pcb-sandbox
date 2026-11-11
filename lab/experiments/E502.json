@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E478 failed at merge-to-legalize with a locked plan; E494 shows our seeded movable copper now survives import intact, so the loss point is Freerouting itself. E383/E463/E315 tested our own stretch planner; this oracle copies the designer's layers onto our x-y to test the mechanism, not a planner. E474's oracle-layer row was a dry-fit clash gate, not Freerouting survival.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-10T20:45:16",
+   "cycle": "20261110-203819-c1",
+   "by": "builder",
+   "note": "build O-L seed: O's KK0-2 x-y on P's layers, check with E494 checker"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
