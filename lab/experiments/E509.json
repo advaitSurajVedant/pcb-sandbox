@@ -23,6 +23,18 @@
    "cycle": "20261111-094902-c1",
    "by": "builder",
    "note": "launch the 6 class arms as one background job"
+  },
+  {
+   "when": "2026-11-11T13:03:52",
+   "cycle": "20261111-130016-c1",
+   "by": "builder",
+   "note": "step 3: read arms, table bundle mm/opens split/vias, call"
+  },
+  {
+   "when": "2026-11-11T13:05:37",
+   "cycle": "20261111-130016-c1",
+   "by": "builder",
+   "note": "read (informational, seed 0; runs/builder/e509/table.md): layer arm NO-GO (Aleste bundle mm 845->194, opens 55->99, members 2->36; karabas mm 224->112, opens 17->28). Ctrl arm: Aleste mm 1108 (1.31x), opens 49, crossers 7->1 = CTRL-ONLY pass; karabas 0.78x, opens 22 = fail. Call NO-GO (both boards…"
   }
  ],
  "status": "running",
