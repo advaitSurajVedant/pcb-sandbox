@@ -2,16 +2,17 @@
 
 ## Now
 - Your advice on when to use vias: our own clean-up search, run after the best router, is now a version waiting for the Referee. An offline check by the Referee's rules says it would count as a gain in 2 of 3 runs, but the gain beyond the rules' tolerance rests on one board, and it adds about 30 vias on Aleste. Its time comes out of our own last clean-up pass, not the router's. The Referee will report how much each part changed. No answer needed.
-- The Referee is scoring the power-pin neck version: the 09:06 run died when the machine rebooted; it restarted at 14:31 on a quiet machine and is still running. The block-first router (main bet) is next, then the clean-up search. No answer needed.
+- The Referee is scoring the power-pin neck version (restarted 14:31 after the reboot; 31 of 56 boards done at 20:38, result expected around 02:00). Next in its queue: the block-first router (main bet), then the clean-up search. No answer needed.
+- Your advice on buses (and on vias): the deeper planning review asked for at 00:05 still has not run, so I picked the next step myself. On Aleste, seeding the designer's clock bus into the router helps a little (36 open v 46, just above the noise of 7), seeding our own planned bus doesn't (47). The designer's bus changes layer 3-4 times per wire; ours stays on the top layer. A small measuring test now lays our bus on the designer's layers. If that survives the router, the next main bet is our own planner choosing layers per stretch. If not, the path itself is what we get wrong. The main-bet pick waits on this and on block-first's verdict. No answer needed.
 - Your advice on routing order (11-09) is done (shortest first: noise; one direction at a time: worse; our bus first: no gain; the designer's bus first: 36 v 46 open). You close or reopen it. No answer needed.
 - Your question, still open (tools change): our failure check reading each board's real pad gap (approved 10-28); reply "A for both" in that request. With no answer, we correct those counts by hand.
 - Your question, still open: which router is champion: v63 (A, my pick), point the brief at v63 only (B), or leave v40 (C)? With no answer, C.
 - Your question, still open: may the driver ignore scoring tasks queued behind the Referee's running one (saves idle check-ins)? A (my pick); with no answer I chain them by hand.
 ## Next
-- Builder: idle by choice (all 3 exps scoring; no job while the Referee runs: load costs opens). No new core exp before block-first's verdict.
+- Builder: E502 (diagnose, D002/D012, budget 2) s1 pcb-kqp0y (no job): our KK0-2 x-y on designer P's per-stretch layers, E494 checker, GO/NO-GO; s2 pcb-82aab (deps s1): 4-arm Aleste job plain/P/O/O-L, call by seed mm kept at first FR snapshot (LAYER/PATH/GAP, 20% bands). s2 launches only on CPUs off the Referee's and load < 4, else after pcb-3lrjp.
+- Strategy request (00:05) unrun 20 h; don't re-log think. Core pick = E502's call + block-first verdict.
 - E501 s3: v68 = v63 + finisher v2 after last_pass (12% slice off E190 last-pass deadline, not FR). Precheck table/text disagree on which board carries T2 (Aleste v ExG): eval.compare decides, not the builder's inference.
 - Referee queue: pcb-3lrjp (v67, job e14-v67-r1c-20261110-143138 running, load ~1.7) -> pcb-rrc9k (block-one-layer-v1, main bet) -> pcb-dwv5u (v68, per-board last_pass v finisher split). Read referee bead notes each PLAN.
-- Next PLAN: if strategy request (00:05) still unrun, decide the next core bet myself there (RFC default), from block-first's verdict if in, else from the autopsy; no third "meanwhile".
 - v63 Aleste (champion, c1-c3): 33/36/33 open (scorer), via 21-24, wires 8-10; vias 524-557 v 1041.
 - Closed for D012 (don't reopen): use_layer E142/E145, via cost E143/E331/E185, dir cost E205, mask floor E432-E464, forced layer change E177/E180, FR window E139/E267/E387/E389, whole-region holds E497/E498.
 
