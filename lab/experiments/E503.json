@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E330 measured blocker length on P8000/karabas (shorter is not the fix) and E397 who owns blockers (Freerouting's own wires); neither counted the blockers' vias against the designer's on the same nets, which is the via plan question (D012) on the board with the worst via ratio (74 v 27).",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-10T23:07:24",
+   "cycle": "20261110-225950-c1",
+   "by": "builder",
+   "note": "diagnose P8000 wires-cause blockers vias vs designer"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
