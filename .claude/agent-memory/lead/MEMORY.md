@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Pre-check on stored boards, version takes time from another stage (E501 v68) → score bead: per-board stage split, flags, commit files](plan_version_changes_time_split_score_bead.md) — 11-10
 - [Small-gain post-pass version (E501 s3) → offline eval.compare pre-check: T2 tol 0.005/board, vias on T5; was the old gain ever confirmed?](plan_version_precheck_referee_tolerance.md) — 11-10
 - [Sub-cause gate missed but total opens -25% (E501 s1) → ask why known-gain stage absent from champion, offline all-board step](plan_gate_on_subcause_vs_version_check.md) — 11-10
 - [Referee blocked 30 h on my ruling while STATUS said "scoring" (v66 gate failed, commit '') → read referee bead notes each PLAN](plan_referee_blocked_on_lead_check_bead_notes.md) — 11-10

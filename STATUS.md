@@ -1,17 +1,17 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Your advice on when to use vias: second result. Our own clean-up search, run after the best router on every unfinished board of its three stored runs, cut open connections from 109 to 95, 109 to 98 and 99 to 91, with no new shorts or rule errors and no board worse; no board became fully clean. On 3 small board-runs it found nothing to fix, so it missed my "every board improves" bar, but that bar was about finding work, not harm. On Aleste most connections still needing a via (18 of 19) have no path on its grid. The last step checks offline whether the Referee's rules would count this gain, then registers it as a version. No answer needed.
-- The Referee is scoring the power-pin neck version now (started 09:06 under a heavy machine load, 86; load alone has cost about 6 open connections before, so its verdict must report load). The block-first router is next. No answer needed.
+- Your advice on when to use vias: our own clean-up search, run after the best router, is now a version waiting for the Referee. An offline check by the Referee's rules says it would count as a gain in 2 of 3 runs, but the gain beyond the rules' tolerance rests on one board, and it adds about 30 vias on Aleste. Its time comes out of our own last clean-up pass, not the router's. The Referee will report how much each part changed. No answer needed.
+- The Referee is scoring the power-pin neck version: the 09:06 run died when the machine rebooted; it restarted at 14:31 on a quiet machine and is still running. The block-first router (main bet) is next, then the clean-up search. No answer needed.
 - Your advice on routing order (11-09) is done (shortest first: noise; one direction at a time: worse; our bus first: no gain; the designer's bus first: 36 v 46 open). You close or reopen it. No answer needed.
 - Your question, still open (tools change): our failure check reading each board's real pad gap (approved 10-28); reply "A for both" in that request. With no answer, we correct those counts by hand.
 - Your question, still open: which router is champion: v63 (A, my pick), point the brief at v63 only (B), or leave v40 (C)? With no answer, C.
 - Your question, still open: may the driver ignore scoring tasks queued behind the Referee's running one (saves idle check-ins)? A (my pick); with no answer I chain them by hand.
 ## Next
-- Builder: pcb-37dp4 (E501 s3, last, no job): offline pre-check per board T2 delta v 0.005 tol, vias, eval.compare on synthetic v63-with-finisher summaries; condition 3 holds in >=2 of 3 runs -> register v63 + finisher v2 version + 2-board smoke; else CALL NO-VERSION.
-- Ruling 11-10 14:00: E501 s2 gate (a) missed on 3 board-runs (P8000 c1 1 free, Balthazar c2/c3 3 via+1 free: nothing found, not harm); b/c pass; totals -13/-10/-8%. Finisher v2 (own-finisher-v2, e14) was one run "gain, opens only", never confirmed nor on fr-keepout line -> s3 is that confirm. Aleste c1 via left 19: 18 no grid path, 1 DRC (same parts as E262).
-- Referee: pcb-3lrjp (v67 SCREEN, in progress; report loadavg v v63 base), then pcb-rrc9k (block-one-layer-v1); E501 score bead once s3 registers. Read referee bead notes each PLAN.
-- Next PLAN: read s3 precheck; if registered, referee bead "[E501] score <version>" behind pcb-rrc9k; E501 then at budget. Main bet E450 waits on its screen. Strategy request of 00:05 unrun (RFC accepted): deciding myself meanwhile.
+- Builder: idle by choice (all 3 exps scoring; no job while the Referee runs: load costs opens). No new core exp before block-first's verdict.
+- E501 s3: v68 = v63 + finisher v2 after last_pass (12% slice off E190 last-pass deadline, not FR). Precheck table/text disagree on which board carries T2 (Aleste v ExG): eval.compare decides, not the builder's inference.
+- Referee queue: pcb-3lrjp (v67, job e14-v67-r1c-20261110-143138 running, load ~1.7) -> pcb-rrc9k (block-one-layer-v1, main bet) -> pcb-dwv5u (v68, per-board last_pass v finisher split). Read referee bead notes each PLAN.
+- Next PLAN: if strategy request (00:05) still unrun, decide the next core bet myself there (RFC default), from block-first's verdict if in, else from the autopsy; no third "meanwhile".
 - v63 Aleste (champion, c1-c3): 33/36/33 open (scorer), via 21-24, wires 8-10; vias 524-557 v 1041.
 - Closed for D012 (don't reopen): use_layer E142/E145, via cost E143/E331/E185, dir cost E205, mask floor E432-E464, forced layer change E177/E180, FR window E139/E267/E387/E389, whole-region holds E497/E498.
 
