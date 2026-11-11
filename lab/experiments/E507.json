@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "Not a new router: reads E450's stored run, which no earlier diagnose had; E427 split v63 opens by block, not the block-first run's",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-11T08:13:07",
+   "cycle": "20261111-081044-c1",
+   "by": "builder",
+   "note": "diagnose: bundle score and inter/intra-block split of E450 vs v63"
+  },
+  {
+   "when": "2026-11-11T08:14:07",
+   "cycle": "20261111-081044-c1",
+   "by": "builder",
+   "note": "DROP-BLOCKS: bundle share E450 below v63 (karabas -2.8, Aleste -20 pts), no E450 board clean; extra via opens 78% inter-block (passed). Failed part: bundle half. runs/builder/e507/result.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
