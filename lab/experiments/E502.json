@@ -25,11 +25,11 @@
    "note": "s2: flatten designer bus P to one layer, check, maybe launch 4-arm job"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Route and layer are coupled in the one bus where seeding helped; geometry oracles are used up. The designer's Aleste clock bus (KK0-2: 361-391 mm/net, 18-28 pieces, 10 vias; seeded 36 v plain 46 open) cannot be flattened to one layer: its three nets cross each other 4 times where they sit on opposite layers (P-F adds 3 clashes with other copper, P-B none). It is not a ribbon that changes layer as…",
  "created": "2026-11-10T20:42:48",
  "by": "lead",
  "cycle": "20261110-203819-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261110-204717-c1",
    "what": "budget +1: s1's oracle (our x-y on the designer's layers) was unbuildable: the paths share <10% within 8 mm. The reverse oracle (designer x-y flattened onto one layer) needs a build+check+launch step (s2) and a read step (s3)."
+  },
+  {
+   "when": "2026-11-10T23:04:26",
+   "by": "lead",
+   "cycle": "20261110-225950-c1",
+   "what": "stopped: Route and layer are coupled in the one bus where seeding helped; geometry oracles are used up. The designer's Aleste clock bus (KK0-2: 361-391 mm/net, 18-28 pieces, 10 vias; seeded 36 v plain 46 open) cannot be flattened to one layer: its three nets cross each other 4 times where they sit…"
   }
- ]
+ ],
+ "ended": "2026-11-10T23:04:26"
 }
