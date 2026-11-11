@@ -2,7 +2,7 @@
 
 ## Now
 - Why the router leaves connections it had a free path for: our legality clean-up deletes wires Freerouting (the outside router we use) laid, because the board file we hand it leaves out spacing rules the scorer enforces. Handing it those rules cut open connections on the two affected boards by 19 to 28 in all three repeat runs (e.g. 27 -> 8). No answer needed.
-- But one check board (74Logic), clean without the fix, lost 1 connection (D7) in every run with it. Cause found: the small extra spacing margin alone loses it, and 74Logic does not have the pad-spacing gaps the fix is for. So the fix will apply only to boards a check flags (6 of 64 practice boards; 74Logic not among them). Four of those six never ran with the fix, so the builder tests them once before it goes to the Referee. No answer needed.
+- But one check board (74Logic), clean without the fix, lost 1 connection (D7) in every run with it: the small extra spacing margin alone loses it. So the fix now switches on only for boards a check flags (6 of 64 practice boards; 74Logic not among them). The builder has written and unit-tested that check (74Logic and another clean board get an unchanged file); the test run on the four flagged boards that never ran with the fix starts now (about 1 to 2 hours), and it goes to the Referee only if no board gets worse. No answer needed.
 - The main bet's block-first idea is dropped: it kept less of the designer's side-by-side wiring than the champion (Aleste 3096 v 4307 mm). No answer needed.
 - New direction for the main bet: instead of laying or holding copper ourselves (23 tries, none gained), ask Freerouting for side-by-side wires through rules in the board file, the route that just worked for spacing. The test is running since 09:51: one bundle on two boards, three variants each (plain; the bundle in its own wire class kept on the top layer; its own class with no layer limit), six runs in one background job, expected done by about 12:40 and read after 13:00. No answer needed.
 - The Referee's scoring of the latest router version (v68, started 07:59) is still running; the verdict is hours away. No answer needed.
@@ -10,7 +10,8 @@
 - Your question, still open (tools change): our failure check reading each board's real pad gap (approved 10-28); reply "A for both" in that request. With no answer, we correct those counts by hand.
 - Your question, still open: which router is champion: v63 (A, my pick), point the brief at v63 only (B), or leave v40 (C)? With no answer, C.
 ## Next
-- Builder (P0, now) pcb-1pq87 E508 step 4 (budget 5): ring check in router code, scoped B (margin+rings) only where it fires; unit test 74Logic/4_digit DSN = PLAIN; seed 0 on AmpOne, ThinkerShield, mppt, pwm + ExG; any 0->1 board gets seeds 1-2 (same conn lost 2/3 = NO-GO); GO -> v69 + referee bead (step 5).
+- Builder (P0, now) pcb-1pq87 E508 s5: launch only: tools/gpu-run e508s4 uv run python router/e508s4_launch.py (code committed); job id in notes; close.
+- Builder (P0, deferred 20:00Z = 12:00) pcb-1kz3k E508 read (6/5, last): s4_table + call; GO = every board scoped <= plain+1, DRC/shorts equal, ExG gain >= 5, no FR wall; 0->1 board -> seeds 1-2 that board; GO -> v69 + referee bead.
 - Builder (P0, deferred 21:00Z = 13:00) pcb-2w8p6 E509 step 3: read job e509-20261111-095115; GO = layer bundle mm >= 1.3x plain (or >= 0.9x designer if 1.3x plain is above it: Aleste 1278, karabas 278 mm), opens <= plain+3 (beside v63 c1-c3), no crosser opens; CTRL-ONLY if ctrl also does it.
 - After E509: GO/CTRL-ONLY -> core version exp from class rules for all bundles (exp similar first); NO-GO -> lesson, main bet decided again (strategy still unrun).
 - Referee: pcb-dwv5u (v68, E501) job alive, lease expired -> re-claim and poll, no relaunch.
