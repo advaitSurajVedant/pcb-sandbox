@@ -98,7 +98,8 @@
   "E494",
   "E495",
   "E496",
-  "E502"
+  "E502",
+  "E507"
  ],
  "result": "",
  "owner_note": "",
@@ -852,6 +853,12 @@
    "by": "lead",
    "cycle": "20261110-203819-c1",
    "what": "experiment E502: Aleste: does our planned clock bus survive Freerouting when laid on the designer's layers (layer vs path)"
+  },
+  {
+   "when": "2026-11-11T07:56:21",
+   "by": "lead",
+   "cycle": "20261111-075524-c1",
+   "what": "experiment E507: Block-first lost: did it keep more designer bundles, and where did its extra vias come from"
   }
  ]
 }
