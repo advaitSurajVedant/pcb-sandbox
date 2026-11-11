@@ -1,0 +1,34 @@
+{
+ "id": "E508",
+ "title": "Scoped spacing rules to Freerouting (E506 arm B): confirm on more seeds, then a version",
+ "directive": "D012",
+ "line": "fr-keepout",
+ "lever": "finish",
+ "hypothesis": "E506 arm B's gain (ExG+P8000 28 -> 8 opens) holds across seeds and its 74Logic open is seed noise, so B is a version worth the Referee's screen.",
+ "change": "No new code: E506's arm B flags (DSN clearance +0.005 mm and scoped rings on unnetted pads/slots whose own clearance beats the default by >0.3 mm) on top of v67.",
+ "check": "Same-job run, seeds 1 and 2, arms PLAIN and B, boards ExG, P8000, 74Logic_SA_ADC, 4_digit_hex (16 runs). GO if over seeds 0-2 B's ExG+P8000 opens are at least 5 below PLAIN in every seed, 74Logic B opens summed over 3 seeds <= PLAIN's + 1, 4_digit_hex clean, DRC/shorts no worse. GO -> register version (v67 + B flags) for the Referee. NO-GO on 74Logic only -> report which net and whether A (rounding alone) also loses it.",
+ "budget": 4,
+ "why_budget": "lab.py logs 2 notes per builder step: s1 launch the 16-run job, s2 read against the pre-registered gate and register the version",
+ "why_new": "E506 tested B on seed 0 only and failed the canary by 1 open; this repeats seeds and ends in a version; E082 sent every pad's clearance and lost 2 boards, B scopes to the named pads.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-11T08:00:48",
+ "by": "lead",
+ "cycle": "20261111-075950-c1",
+ "similar": [],
+ "tasks": [],
+ "target": "free and wires on OpenHardwareExG, P8000: v67 seed 0 PLAIN 9 and 19 opens (legalize deletes Freerouting's wires that break pad/slot spacing the DSN left out); E506 arm B left 2 and 6; canary 74Logic 0 -> 1 via open (single seed)",
+ "history": [
+  {
+   "when": "2026-11-11T08:00:48",
+   "by": "lead",
+   "cycle": "20261111-075950-c1",
+   "what": "created"
+  }
+ ]
+}

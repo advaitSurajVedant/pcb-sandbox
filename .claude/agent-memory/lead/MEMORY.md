@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Canary "stay 0" on 1 seed v own noise band 5 (E506 B 28->8, 74Logic 0->1) → seed-summed canary tolerance; E508](plan_canary_zero_gate_vs_noise_band.md) — 11-11
 - [lab.py counts start+end notes as 2 steps (E506 4/4 = 2 real); bd --notes overwrites → --append-notes](plan_step_count_doubled_and_bd_notes_overwrite.md) — 11-11
 - [Diag fix = old version (E506 "pad rules to DSN" = E082 v48, lost 2 boards) → scope to named pads + canaries; referee job killed 51/56](plan_diag_fix_repeats_old_version_scope_it.md) — 11-11
 - [Diag re-finds old cause (E505=E146 legalize loss) → builder fixes already refuted; read top-3 similar lessons; E150 width ruled out (E506)](plan_diag_rediscovers_old_cause_read_neighbours.md) — 11-11
