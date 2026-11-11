@@ -2,15 +2,15 @@
 
 ## Now
 - Missing spacing rules fix (Freerouting, the outside router we use, now gets the scorer's spacing rules on boards a check flags): the test on the untried flagged boards finished. ExG went 9 -> 2 open connections, pwm 2 -> 1, two boards unchanged, but mppt went 1 -> 3 on one run. The builder reruns mppt twice more before deciding; the new version (v69) waits for that. No answer needed.
-- Main bet: asking Freerouting through rules to keep a bundle on one layer failed (Aleste opens 55 -> 99, its side-by-side wiring 845 -> 194 mm). Giving the bundle its own wire class, without the layer limit, looked better on Aleste (+31% side-by-side, 6 fewer opens) but worse on karabas, on one run and not with the champion's settings. This cycle the builder checks what that class really changes and runs it 3 times on 3 boards with the champion's settings; if it doesn't hold, rule-based bundling is closed. No answer needed.
-- The Referee's scoring of v68 (the Aleste via fix) is still running: 48 of 56 boards started. No answer needed.
+- Main bet: asking Freerouting through rules to keep a bundle on one layer failed (Aleste opens 55 -> 99). Giving the bundle its own wire class looked better on Aleste on one run. The builder found that this class changes nothing but how the nets are grouped (same width, spacing and vias), so the test now asks whether grouping alone helps. The 3-run test on 3 boards was ready but waited for the code to be saved; it launches this step, results about 18:45. If it doesn't hold, rule-based bundling is closed. No answer needed.
+- The Referee's scoring of v68 (the Aleste via fix) is still running (48 of 56 boards started); with the two new test runs beside it, expect it this evening. No answer needed.
 - The review on the strongest model has still not run (since 11-10 00:05); I decide on the usual model, as you accepted. No answer needed.
 - Your question, still open (tools change): our failure check reading each board's real pad gap (approved 10-28); reply "A for both" in that request. With no answer, we correct those counts by hand.
 - Your question, still open: which router is champion: v63 (A, my pick), point the brief at v63 only (B), or leave v40 (C)? With no answer, C.
 ## Next
-- Builder (P1, after E510) pcb-1kz3k E508: launcher committed now; launch mppt seeds 1,2 (e508s4b), defer to ETA, then read + call seed-summed (<= plain+2, no conn lost 2 of 3). GO -> v69 + referee bead. Budget 8 (count doubled).
-- Builder (P0, first: main bet's turn) pcb-zf81q E510 s1: DSN class diff (class_diff.md) + launch plain/ctrl, v63 settings, seeds 0-2, Aleste/karabas/PSLab. Next PLAN: read bead deferred to job end.
-- E510 gate: plain Aleste s0 in 30-40 else HARNESS-OFF; GO = ctrl mm >= plain all 3, one +10%, opens <= plain + own spread.
+- Builder step (one step, both launches, all committed): pcb-zf81q E510 launch (e510, 18 runs) then pcb-1kz3k E508 launch (e508s4b, mppt seeds 1,2), job ids in notes, E508 bead deferred to absolute ETA.
+- E510 read: pcb-qs0ad (P0, deferred 18:45): per-run table w/ per-bundle-id mm + runtime v budget; harness check plain Aleste s0 30-40 (runtime first, contention); GO = ctrl mm >= plain Aleste+karabas, one +10%, opens <= plain + spread (PSLab opens only: designer mm 0). class_diff: class = grouping only.
+- E508 read: seed-summed (<= plain+2, no conn lost 2 of 3). GO -> v69 + referee bead. Budget 8 (count doubled).
 - Referee: pcb-dwv5u (v68, E501) job alive -> poll, no relaunch.
 - E509 stopped (layer limit fails; class one-seed only). E507 DROP-BLOCKS. E506/E505 stopped (don't reopen E099/E102/E108/E156).
 - No seeded-copper core exp (E502 COUPLED, E450/E507). Staged fixed-wire order = E482. Class via cost impossible in FR 2.4.1.
