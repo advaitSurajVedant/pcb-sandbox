@@ -1,0 +1,18 @@
+s = open('router/e509_launch.py').read()
+s = s.replace('runs/builder/e509', 'runs/builder/e510').replace('E509', 'E510')
+s = s.replace('BOARDS = {"karabas": "karabas-nano_karabas-nano-revB", "aleste": "Aleste-520EX_aleste"}',
+              'BOARDS = {"aleste": "Aleste-520EX_aleste", "karabas": "karabas-nano_karabas-nano-revB", "pslab": "kitspace_PSLab"}')
+s = s.replace('ARMS = {"plain": {}, "layer": {"PCB_E510_MODE": "layer"}, "ctrl": {"PCB_E510_MODE": "ctrl"}}', 'ARMS = {"plain": {}, "ctrl": {"PCB_E510_MODE": "ctrl"}}')
+# the fr_keepout code reads PCB_E509 / PCB_E509_MODE (unchanged names)
+s = s.replace('PCB_E510_MODE', 'PCB_E509_MODE').replace('"PCB_E510"', '"PCB_E509"')
+s = s.replace('env["PCB_E509"] = str(ROOT / ("runs/builder/e510/spec-%s.json" % key))',
+              'env["PCB_E509"] = str(ROOT / ("runs/builder/e%s/spec-%s.json" % ("510" if key == "pslab" else "509", key)))')
+s = s.replace('(arm + "-" + b)', '(arm + "-s%d-" % seed + b)')
+s = s.replace('def build(frac, tag, seed):', 'def build(frac, tag, seeds):')
+s = s.replace('for k in ONLY for arm in ARMS]', 'for k in ONLY for arm in ARMS for seed in seeds]')
+s = s.replace('ap.add_argument("--seed", type=int, default=0)', 'ap.add_argument("--seeds", default="0,1,2")')
+s = s.replace('build(a.frac, a.tag, a.seed)', 'build(a.frac, a.tag, [int(x) for x in a.seeds.split(",")])')
+s = s.replace('default="karabas,aleste"', 'default="aleste,karabas,pslab"')
+s = s.replace('"""E510 same-job run', '"""E510 (v63 settings, 3 seeds, plain v ctrl) from the E509 harness; same-job run')
+s = s.replace('tools/gpu-run e506 uv run python router/e506_launch.py', 'tools/gpu-run e510 uv run python router/e510_launch.py')
+open('router/e510_launch.py', 'w').write(s)

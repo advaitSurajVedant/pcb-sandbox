@@ -11,8 +11,15 @@
  "why_budget": "1 step builds DSN diff + launches a ~4-6 h job; 1 step reads it.",
  "why_new": "E509 ran one seed, one bundle per board, under a harness 20 opens off the champion, without saying what the class changes. This one runs v63's settings, 3 seeds, a board not used for picking, names the class difference first, and has a pre-registered seed-summed gate.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-11T15:08:00",
+   "cycle": "20261111-150626-c1",
+   "by": "builder",
+   "note": "diff class sections plain v ctrl, build 18-run launcher under v63 settings, launch"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
