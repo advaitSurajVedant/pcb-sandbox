@@ -11,8 +11,15 @@
  "why_budget": "lab.py logs 2 notes per builder step: s1 launch the 16-run job, s2 read against the pre-registered gate and register the version",
  "why_new": "E506 tested B on seed 0 only and failed the canary by 1 open; this repeats seeds and ends in a version; E082 sent every pad's clearance and lost 2 boards, B scopes to the named pads.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-11T08:03:10",
+   "cycle": "20261111-075950-c1",
+   "by": "builder",
+   "note": "wrote launcher router/e508_launch.py + gate; launch next step (gpu-run needs committed code)"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

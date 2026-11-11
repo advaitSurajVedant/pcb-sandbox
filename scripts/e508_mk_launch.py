@@ -1,0 +1,7 @@
+s = open('router/e506_launch.py').read()
+s = s.replace('runs/builder/e506', 'runs/builder/e508').replace('E506 same-job run: 4 boards x 3 arms (PLAIN, A margin 0.005 mm, B margin + scoped pad rings)', 'E508 same-job run: 4 boards x arms PLAIN, B x seeds 1,2 (16 runs)').replace('exp="E506"', 'exp="E508"')
+s = s.replace('"A": {"PCB_E506_MARGIN": "0.005"}, ', '')
+s = s.replace('d = ROOT / "runs/builder/e508" / x[3]', 'd = ROOT / "runs/builder/e508"')
+s = s.replace('wd = ROOT / "runs/builder/e508" / tag / "work" / (arm + "-" + b)', 'wd = ROOT / "runs/builder/e508" / "work" / ("s%d-%s-%s" % (seed, arm, b))')
+s = s.replace('return [(k, arm, bud(BOARDS[k]), tag, seed) for k in BOARDS for arm in ARMS]', 'return [(k, arm, bud(BOARDS[k]), tag, sd) for sd in (1, 2) for k in BOARDS for arm in ARMS]')
+open('router/e508_launch.py', 'w').write(s)
