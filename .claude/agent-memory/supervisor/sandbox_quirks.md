@@ -29,6 +29,8 @@ metadata:
   the transcript still exists. Match it by its first timestamp. Background tasks started in that step die with it.
 - `bd defer --until`: "+75m" = 75 months; a bare local datetime is read as UTC. Use ISO UTC with Z, check defer_until.
 - pgrep here sees only the sandbox's own processes. For a job, read the heartbeat: `tools/gpu-run --status <id>`.
+- Bash refuses `cd X; <write command>` in one compound (bd update, rm), and any command with `$VAR` file paths
+  ("can't be checked"). Run writes as their own call with absolute paths and literal session file names.
 - Bash blocks `f=~/...` (tilde in an assignment). Use the absolute path /home/advait/.claude/projects/... instead.
   The transcript lists every command twice. To list each command once: `grep -o '"command":"[^"]\{0,130\}' <f> | uniq | nl`
   (an awk filter in the pipe needs approval). To see the results: grep -o '"type":"tool_result","content":"[^"]\{0,160\}'.

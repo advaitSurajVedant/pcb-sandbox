@@ -1,1 +1,1 @@
-{"cycle": "20261108-150654-c1", "action": "continue", "retry_step": "", "reason": "Valid wait on live jobs e465 and v65; lead chained queued referee beads, nothing_ready() now true so the driver can job-wait.", "human": ""}
+{"cycle": "20261111-022539-c1", "action": "continue", "retry_step": "", "reason": "builder model wrote garbled text and stopped early twice (no env fault); referee correctly waiting on live job e14-bol1-r1", "human": ""}
