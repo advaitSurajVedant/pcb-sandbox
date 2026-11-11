@@ -1,8 +1,9 @@
 ---
-name: block-one-layer screen
-description: pcb-rrc9k E450 launched 11-10 23:19 (job e14-bol1-r1-20261110-231908); wrapper e450_wrap.py handles data/blocks + per-board share
+name: block-one-layer-screen
+description: pcb-rrc9k E450 screen; 5 missing boards relaunched
 metadata:
   type: project
 ---
-11-11 07:05: job died 137; 5 boards left; plan5.json ready (dry-run ok); aa_runs.py suite_boards fixed, gpu-run needs it committed first (driver). NEXT launch bare, merge with 51 rows in runs/wt/e14-bol1, autopsy, verdict E450.
-Run in runs/referee/pcb-rrc9k (mk.py, plan.json, e450_wrap.py). Only 5 boards have data/blocks splits; others run as plain v63. Compare with v63 c1-c3 like runs/referee/pcb-3lrjp/cmp.py; log load; report karabas via/wires opens. Then verdict E450, evaluated.txt, then pcb-dwv5u.
+pcb-rrc9k: 51/56 from job e14-bol1 (died 137). 5 missing relaunched 11-11 07:50 as job e14-bol1m-r1-20261111-075049 (plan5.json, run id block-one-layer@v1-e14-c1m).
+NEXT: poll `tools/gpu-run --status <id>`; merge 5 rows into the 51 (one c1 run, dev-v2-rs2); autopsy; compare with v63 c1-c3 (runs/referee/pcb-3lrjp cmp.py); karabas-nano via/wires opens; verdict E450; evaluated.txt; then pcb-dwv5u (v68).
+Lesson: gpu-run must be bare (no pipe).
