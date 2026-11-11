@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Oracle beats plain: check headroom v champion in SAME job; cross-job 36 v v63 33-36 wrongly called low ceiling (E502)](plan_oracle_ceiling_vs_champion.md) — 11-10
 - [Oracle unbuildable, paths differ (E502 s1 7-8% overlap) → reverse oracle: designer path on one layer + no-job COUPLED branch](plan_oracle_unbuildable_reverse_it.md) — 11-10
 - [Strategy unrun + own "no new core" lines → 2-step diagnose separating mechanism, first-snapshot survival measure (E502)](plan_strategy_stall_decide_with_diag_not_core.md) — 11-10
 - [Pre-check on stored boards, version takes time from another stage (E501 v68) → score bead: per-board stage split, flags, commit files](plan_version_changes_time_split_score_bead.md) — 11-10

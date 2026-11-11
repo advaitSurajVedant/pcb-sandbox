@@ -41,7 +41,8 @@
   "E497",
   "E498",
   "E500",
-  "E501"
+  "E501",
+  "E503"
  ],
  "result": "",
  "owner_note": "pcb 8.4's via plan (program.md, How we work (8.4); docs/PCB_VIAS.md): the autopsy's order test says which connections between two parts can run side by side on one layer with no via (a bundle) and which must change layer; it counts how many we and the designer kept on one layer, our vias on nets one layer could carry against the designer's, and signal wire on the designer's plane layers. Freerouting's via cost, directions and signal layers are unfrozen. Three experiments start: our bundle and layer plan, planes and via cost, and which signals the designers bundle.",
@@ -315,6 +316,12 @@
    "by": "lead",
    "cycle": "20261110-085441-c1",
    "what": "read: 11-10: E501 tests whether our own two-layer search can place the vias the best router misses on Aleste (21-24 of its 33-36 open connections need one); it found legal vias for 27 of 100 on an older router's Aleste board, never tried on the current best. First step: on the stored boards, no new…"
+  },
+  {
+   "when": "2026-11-10T23:04:36",
+   "by": "lead",
+   "cycle": "20261110-225950-c1",
+   "what": "experiment E503: P8000: do our needless layer hops take the room the 13 wires-cause opens need?"
   }
  ]
 }

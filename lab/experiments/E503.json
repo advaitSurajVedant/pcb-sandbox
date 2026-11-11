@@ -1,0 +1,47 @@
+{
+ "id": "E503",
+ "title": "P8000: do our needless layer hops take the room the 13 wires-cause opens need?",
+ "directive": "D012",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The wires that block P8000's opens are nets we route with layer hops the designer did not need, so each hop holds both layers at the spot where the open must pass.",
+ "change": "No router change, no job. On v63 run 2's stored P8000 copper: for each of the 13 opens list the blocking nets and segments (autopsy JSON), for each blocker count our vias v the designer's vias on the same net, and whether the designer's copper of that net passes the same spot on the same layer.",
+ "check": "Call per open, then a total: HOPS (a blocker has a via within 2 mm of the block where the designer's net has none: the via plan lever, 8.4), DETOUR (blocker's length > 1.3x designer's on that net and no such via), SAME (designer's copper of the blocker also passes there on that layer: order or rip-up, not layers). HOPS >= 7 of 13 -> next a layers experiment on P8000/karabas; SAME >= 7 -> no layers experiment there.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E330 measured blocker length on P8000/karabas (shorter is not the fix) and E397 who owns blockers (Freerouting's own wires); neither counted the blockers' vias against the designer's on the same nets, which is the via plan question (D012) on the board with the worst via ratio (74 v 27).",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-10T23:04:36",
+ "by": "lead",
+ "cycle": "20261110-225950-c1",
+ "similar": [
+  {
+   "id": "E397",
+   "score": 0.42
+  },
+  {
+   "id": "E450",
+   "score": 0.38
+  },
+  {
+   "id": "E330",
+   "score": 0.37
+  }
+ ],
+ "tasks": [],
+ "target": "wires on P8000_WDC_Emulator: v63 run 2 leaves 13 opens, all wires-cause; we use 74 vias where the designer used 27",
+ "history": [
+  {
+   "when": "2026-11-10T23:04:36",
+   "by": "lead",
+   "cycle": "20261110-225950-c1",
+   "what": "created"
+  }
+ ]
+}
