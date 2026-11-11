@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E142/E145 held whole nets to a layer for all nets (walled others in); this applies a class only to one bundle's members, checks crossers explicitly, and E482 was order with fixed wires, not rules.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-11T09:45:16",
+   "cycle": "20261111-094004-c1",
+   "by": "builder",
+   "note": "karabas 4 arms inline; Aleste 4 arms as one gpu-run"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
