@@ -25,11 +25,11 @@
    "note": "DROP-BLOCKS: bundle share E450 below v63 (karabas -2.8, Aleste -20 pts), no E450 board clean; extra via opens 78% inter-block (passed). Failed part: bundle half. runs/builder/e507/result.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "DROP-BLOCKS. The bundle half failed: block-first (E450) kept less of the designer's side-by-side length than champion v63, not more (karabas bundle score 0.418 v 0.446, Aleste 0.509 v 0.709, Aleste kept 3096 v 4307 mm; vias in rows Aleste 220 v 42). The inter-block half passed: 63 of 81 extra via opens (78%) are on nets between blocks, so the one-layer-per-block hold made the between-block wires…",
  "created": "2026-11-11T07:56:21",
  "by": "lead",
  "cycle": "20261111-075524-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261111-075524-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-11T09:35:38",
+   "by": "lead",
+   "cycle": "20261111-093031-c1",
+   "what": "stopped: DROP-BLOCKS. The bundle half failed: block-first (E450) kept less of the designer's side-by-side length than champion v63, not more (karabas bundle score 0.418 v 0.446, Aleste 0.509 v 0.709, Aleste kept 3096 v 4307 mm; vias in rows Aleste 220 v 42). The inter-block half passed: 63 of 81 ex…"
   }
- ]
+ ],
+ "ended": "2026-11-11T09:35:38"
 }

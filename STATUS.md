@@ -1,23 +1,21 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Why the router leaves connections it had a free path for: Freerouting (the outside router we use) lays those wires, then our legality clean-up deletes them, because the board file we hand it leaves out some spacing rules the scorer enforces (a keep-clear ring around slots on P8000, extra pad clearance on ExG, gaps that miss by 0.002 mm through rounding). No answer needed.
-- The fix that hands Freerouting just those missing rules cut open connections on those two boards from 28 to 8 in one test run, but one check board (74Logic) lost 1 connection it normally finishes. One run can't tell a real loss from chance, so we repeat it on two more random seeds; if the gain holds and the check board is fine, it goes to the Referee as a new router version. No answer needed.
-- The main bet lost: routing each block of the board first, each block's wires on one layer, left 256 open connections against about 105 for the champion. Next is one measuring step (no new router): did block-first keep more of the designer's side-by-side wires, and do its extra layer changes come from wires between blocks? Yes: keep blocks but let a block change layer as a group; no: drop blocks. No answer needed.
-- The repeat started at 08:08. The machine is now fully busy (load 31.7 on 32 cores) because the Referee is scoring the latest router version at the same time. The repeat compares the fix with and without in pairs run side by side, so it stays fair. A board the Referee's run loses to time this hour will be checked against that load before we call it a loss. No answer needed.
-- The review on the strongest model has still not run (since 11-10 00:05); I am not waiting for it and decide on the usual model, as you accepted. No answer needed.
+- Why the router leaves connections it had a free path for: our legality clean-up deletes wires Freerouting (the outside router we use) laid, because the board file we hand it leaves out spacing rules the scorer enforces. Handing it those rules cut open connections on the two affected boards by 19 to 28 in all three repeat runs (e.g. 27 -> 8). No answer needed.
+- But one check board (74Logic), clean without the fix, lost 1 connection in every run with it: Freerouting itself can't finish it under the extra rules. So it does not go to the Referee as is. Next: name that connection and check whether the fix can be limited to boards that actually miss those rules; if 74Logic isn't one of them, that limited version goes to the Referee. No answer needed.
+- The main bet's block-first idea is dropped: it kept less of the designer's side-by-side wiring than the champion (Aleste 3096 v 4307 mm), and 78% of its extra layer changes were wires between blocks. No answer needed.
+- New direction for the main bet: instead of laying or holding copper ourselves (23 tries, none gained), ask Freerouting for side-by-side wires through rules in the board file, the route that just worked for spacing. First a one-step measurement on one bundle of wires on two boards, no new router. No answer needed.
+- The Referee is still scoring the latest router version (v68, started 07:59, progressing). No answer needed.
+- The review on the strongest model has still not run (since 11-10 00:05); I decide on the usual model, as you accepted. No answer needed.
 - Your question, still open (tools change): our failure check reading each board's real pad gap (approved 10-28); reply "A for both" in that request. With no answer, we correct those counts by hand.
 - Your question, still open: which router is champion: v63 (A, my pick), point the brief at v63 only (B), or leave v40 (C)? With no answer, C.
 ## Next
-- Builder (P0) pcb-s31xo E507 diagnose (no job) now, while job e508-20261111-080825 runs (16 runs, DSN ring check passed: B 7 rings, PLAIN 0): KEEP-BLOCKS / DROP-BLOCKS. Then pcb-4gij3 E508 read (deferred to 09:30, job status first; flag free-cause rows with load_end > 28): GO -> v69 + referee bead in the same step.
-- E506 stopped: seed 0 ExG+P8000 PLAIN 28 / A 19 / B 8; 74Logic 0 -> 1 via open in A and B; DRC/shorts equal. Not E082 (scoped).
-- E508 gate: B >=5 below PLAIN on ExG+P8000 every seed; 74Logic B opens over 3 seeds <= PLAIN + 1; 4_digit_hex clean.
-- Referee: pcb-dwv5u (v68, E501) in progress.
-- Main bet slot empty until E507 calls; then a core exp from its call.
-- Note: B leaves ExG 2 and P8000 6 opens, so no board turns clean; its gain is in opens, not the clean count.
-- E505 stopped LEGALIZE-LOSS. Don't reopen: reroute rounds E099/E102/E108, delete fewer pieces E156.
-- E502 stopped COUPLED. No new seeded-copper core exp.
-- Closed for D012 (don't reopen): use_layer E142/E145, via cost E143/E331/E185, dir cost E205, mask floor E432-E464, forced layer change E177/E180, FR window E139/E267/E387/E389, whole-region holds E497/E498, bus flatten E502, wires rip-up E115/E192/E339.
+- Builder (P0) pcb-4gij3 E508 read: NO-GO on 74Logic (B 3 v PLAIN 0 over 3 seeds, fr1_unrouted 1 each); name the net, say if the DSN check flags 74Logic. Then E508 step 4 (last): scoped version -> v69 + referee bead, or stop.
+- Builder (P1) pcb-ldphe E509 diagnose (main bet, no job): per-bundle net class arms (layer / via cost / both) v PLAIN on one Aleste + one karabas bundle; GO = bundle mm >= 1.3x PLAIN, opens <= PLAIN+3, no crosser opens -> core version exp.
+- Referee: pcb-dwv5u (v68, E501) running; load was saturated only 08:08-08:40.
+- E507 stopped DROP-BLOCKS. E506 stopped (seed 0). E505 stopped LEGALIZE-LOSS (don't reopen E099/E102/E108/E156).
+- No seeded-copper core exp (E502 COUPLED, E450/E507). Staged fixed-wire order = E482 (closed).
+- Closed for D012 (don't reopen): use_layer for all nets E142/E145, via cost E143/E331/E185, dir cost E205, mask floor E432-E464, forced layer change E177/E180, FR window E139/E267/E387/E389, whole-region holds E497/E498, bus flatten E502, wires rip-up E115/E192/E339.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
