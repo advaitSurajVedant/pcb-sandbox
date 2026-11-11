@@ -23,6 +23,18 @@
    "cycle": "20261111-053056-c1",
    "by": "builder",
    "note": "s1 done: call MIXED, see runs/builder/e506"
+  },
+  {
+   "when": "2026-11-11T07:00:35",
+   "cycle": "20261111-065543-c1",
+   "by": "builder",
+   "note": "s3: scoped DSN rules (margin + pad-local), launch 4-board job"
+  },
+  {
+   "when": "2026-11-11T07:02:36",
+   "cycle": "20261111-065543-c1",
+   "by": "builder",
+   "note": "s3: DSN flags PCB_E506_MARGIN/PCB_E506_PAD + test + launcher + gate written; gpu-run blocked until commit"
   }
  ],
  "status": "running",

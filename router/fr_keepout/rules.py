@@ -22,7 +22,7 @@ def default_clearance_um(text: str) -> float:
     return float(m.group(1)) if m else 0.0
 
 
-def pad_clearance_items(tree, default_um: float, lmap: dict[str, str]) -> tuple[list[dict], dict]:
+def pad_clearance_items(tree, default_um: float, lmap: dict[str, str], min_excess_um: float = 0.0) -> tuple[list[dict], dict]:
     """(keepout items for keepout.keepout_lines, stats). Item: {layer, box:(x0,y0,x1,y1) mm}."""
     nm = geom.netmap(tree)
     items, stats = [], {"pads_with_local_clearance": 0, "keepouts": 0, "skipped_netted": 0}
@@ -36,7 +36,7 @@ def pad_clearance_items(tree, default_um: float, lmap: dict[str, str]) -> tuple[
         for p in sexpr.children(fp, "pad"):
             c = sexpr.find(p, "clearance")
             x = float(c[1]) if c is not None and len(c) > 1 and _NUM.match(str(c[1])) else fcl
-            if x is None or x * 1000 <= default_um + 1e-6:
+            if x is None or x * 1000 <= default_um + 1e-6 + min_excess_um:
                 continue
             stats["pads_with_local_clearance"] += 1
             if geom.net_of(p, nm):
@@ -171,3 +171,18 @@ def apply_board_rules(text: str, tree, minima: dict) -> tuple[str, dict]:
     info["via_padstacks"] = vias
     text, info["boundary_inset_um"] = inset_boundary(text, minima.get("min_copper_edge_clearance", 0))
     return text, info
+
+
+def margin_dsn(text: str, margin_mm: float) -> str:
+    """E506 (a): add margin_mm to every clearance value in the DSN rules (um units)."""
+    m = margin_mm * 1000
+    return re.sub(r"\(clearance\s+([\d.]+)", lambda c: f"(clearance {_fmt(round(float(c.group(1)) + m, 3))}", text)
+
+
+def scoped_pad_rules(text: str, tree, excess_mm: float = 0.3) -> tuple[str, dict]:
+    """E506 (b): pad-local clearance as keepout rings, only unnetted pads whose own clearance beats the DSN default
+    by more than excess_mm (P8000 slots 4.25 mm, ExG 0.77 mm pads). Everything else in the DSN stays."""
+    from router.fr_keepout import keepout
+    lmap = keepout.layer_map(keepout.dsn_copper_layers(text))
+    items, info = pad_clearance_items(tree, default_clearance_um(text), lmap, excess_mm * 1000)
+    return (keepout.patch_dsn(text, items) if items else text), info
