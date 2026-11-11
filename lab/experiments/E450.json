@@ -37,13 +37,13 @@
    "note": "repeat bf vs plain on karabas seed 1 + 120-channel, same job"
   }
  ],
- "status": "scoring",
+ "status": "done",
  "versions": [
   "block-one-layer-v1"
  ],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "no-gain",
+ "result": "Screen run 1 (dev-v2-rs2, 56 boards; 51 from job e14-bol1 + 5 rerun, merged): 45 clean vs v63 46/46/46. Lost srambo_1 (free open), gained none. Opens 256 vs v63 99-109 (free 34 vs 5-10, via 113 vs 32-38, wires 95 vs 48-50). karabas-nano 19 opens (wires 18, via 1) vs v63 12-14 (wires 12, via 0).",
+ "lesson": "block-first one-layer routing: opens 2.4x the control (256 vs ~105), via and wires causes both doubled, karabas-nano wires 18 vs 12; the one-layer block constraint forces more crossings.",
  "created": "2026-11-08T07:02:29",
  "by": "lead",
  "cycle": "20261108-070038-c1",
@@ -87,6 +87,126 @@
    "by": "builder",
    "cycle": "20261108-112617-c1",
    "what": "version block-one-layer-v1 registered"
+  },
+  {
+   "when": "2026-11-11T07:54:25",
+   "by": "referee",
+   "cycle": "20261111-075128-c1",
+   "what": "verdict no-gain: Screen run 1 (dev-v2-rs2, 56 boards; 51 from job e14-bol1 + 5 rerun, merged): 45 clean vs v63 46/46/46. Lost srambo_1 (free open), gained none. Opens 256 vs v63 99-109 (free 34 vs 5-10, via 113 vs 32-38, wires 95 vs 48-50). karabas-nano 19 opens (wires 18, via 1) vs v63 12-14 (wire…"
   }
- ]
+ ],
+ "ended": "2026-11-11T07:54:25",
+ "diagnosis": {
+  "run": "block-one-layer@v1-e14-c1",
+  "suite": "dev-v2-rs2",
+  "totals": {
+   "free": 34,
+   "via": 113,
+   "wires": 95,
+   "walled": 14
+  },
+  "opens": 256,
+  "unclean": 11,
+  "boards": {
+   "pcbench__Aleste-520EX_aleste": {
+    "opens": 173,
+    "classes": {
+     "free": 18,
+     "via": 92,
+     "wires": 63,
+     "walled": 0
+    }
+   },
+   "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield": {
+    "opens": 12,
+    "classes": {
+     "free": 2,
+     "via": 0,
+     "wires": 0,
+     "walled": 10
+    }
+   },
+   "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator": {
+    "opens": 16,
+    "classes": {
+     "free": 11,
+     "via": 3,
+     "wires": 2,
+     "walled": 0
+    }
+   },
+   "pcbench__karabas-nano_karabas-nano-revB": {
+    "opens": 19,
+    "classes": {
+     "free": 0,
+     "via": 1,
+     "wires": 18,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_120-channel-test-board": {
+    "opens": 11,
+    "classes": {
+     "free": 1,
+     "via": 8,
+     "wires": 2,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_BalthazarKeyboard3-keycaps": {
+    "opens": 4,
+    "classes": {
+     "free": 1,
+     "via": 3,
+     "wires": 0,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_PSLab": {
+    "opens": 12,
+    "classes": {
+     "free": 0,
+     "via": 5,
+     "wires": 7,
+     "walled": 0
+    }
+   },
+   "pcbench__nunchuk_rf_hw_NunchukRF_V3": {
+    "opens": 2,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 2,
+     "walled": 0
+    }
+   },
+   "pcbench__ponchoeduciaaiot_ponchoeduciaaiot": {
+    "opens": 1,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 1,
+     "walled": 0
+    }
+   },
+   "pcbench__pwm-2420-lus_pwm-2420-lus": {
+    "opens": 5,
+    "classes": {
+     "free": 0,
+     "via": 1,
+     "wires": 0,
+     "walled": 4
+    }
+   },
+   "pcbench__srambo_1_srambo_1": {
+    "opens": 1,
+    "classes": {
+     "free": 1,
+     "via": 0,
+     "wires": 0,
+     "walled": 0
+    }
+   }
+  }
+ }
 }

@@ -2,13 +2,13 @@
 
 ## Now
 - Why the router leaves connections it had a free path for: the cause is now found. Freerouting (the outside router we use) lays those wires, then our legality clean-up deletes them, because the board file we hand Freerouting leaves out some spacing rules the scorer enforces: a large keep-clear ring around 5 unplated slots on one board (P8000), extra clearance on a few pads on another (ExG), and gaps that miss the rule by 0.002 mm through rounding. No answer needed.
-- The fix that hands Freerouting those missing rules (only for the pads that need them) is in its 4-board test run, 5 of 12 runs done. Early sign, not yet a result: on ExG the open connections went from 9 to 2; the other boards are still running (about an hour). No answer needed.
+- The fix that hands Freerouting those missing rules (only for the pads that need them) is in its 4-board test run, 6 of 12 runs done. Early sign, not yet a result: open connections went from 9 to 2 on ExG and from 19 to 6 on P8000; the rest still runs (about an hour). No answer needed.
 - The main bet's scoring (block-first router): the 5 missing boards have now run; the Referee joins them with the other 51 and gives the verdict this cycle. The next main-bet step waits on that. No answer needed.
 - The deeper review on the strongest model, asked for on 11-10 at 00:05, has still not run (31 hours); I keep deciding on the usual model. Whether to fix that is your call in the open request. No answer needed beyond that.
 - Your question, still open (tools change): our failure check reading each board's real pad gap (approved 10-28); reply "A for both" in that request. With no answer, we correct those counts by hand.
 - Your question, still open: which router is champion: v63 (A, my pick), point the brief at v63 only (B), or leave v40 (C)? With no answer, C.
 ## Next
-- Builder: E506 job e506-20261111-070655 running (5/12 rows at 07:48: ExG PLAIN 9 / A 2; P8000 PLAIN 19; 74Logic PLAIN 0 / A 1). s4 read pcb-2juty vs runs/builder/e506/gate.md, deferred to 09:00 (undefer earlier if the job ends). E506 budget 6 (lab.py counts 2 per step).
+- Builder: E506 job e506-20261111-070655 running (6/12 rows at 07:53: ExG PLAIN 9 / A 2; P8000 PLAIN 19 / B 6; 74Logic PLAIN 0 / A 1). s4 read pcb-2juty vs runs/builder/e506/gate.md, deferred to 09:00 (undefer earlier if the job ends). E506 budget 6 (lab.py counts 2 per step).
 - Referee: pcb-rrc9k 5-board job e14-bol1m-r1 finished exit 0: merge with the 51, autopsy, verdict E450, then pcb-dwv5u (v68).
 - E506 s1 call MIXED: ExG 19 = 10 rounding 2.3 um, 4 Power 0.0762, 5 pad 0.77; P8000 64 = 59 slot 4.25/4.30, 5 edge. Designer passes ExG, breaks slot rule 16x on P8000.
 - E506 is not E082: v48 sent every pad's clearance (P8000 17->5 but free 416->640, lost 4_digit_hex + 74Logic). Scoped + canaries.
