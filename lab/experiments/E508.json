@@ -23,6 +23,12 @@
    "cycle": "20261111-080431-c1",
    "by": "builder",
    "note": "launch seeds 1-2 PLAIN vs B after DSN ring check"
+  },
+  {
+   "when": "2026-11-11T09:38:35",
+   "cycle": "20261111-093031-c1",
+   "by": "builder",
+   "note": "read seeds 0-2: NO-GO 74Logic (/Analog/D7), ring check NOT-FLAGGED there; fires on 6 boards; scoped version next"
   }
  ],
  "status": "running",
