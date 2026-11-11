@@ -7,7 +7,7 @@
  "hypothesis": "After 23 core misses that seeded or held copper, the main bet moves to rules handed to Freerouting in the board file (the E506/E508 route: rules cut 19-28 opens). If some per-net-class rule Freerouting honours (layer set per class, via cost per class, width/clearance per class) puts a bundle's members on one layer next to each other more often than plain, a ribbon can be asked for instead of laid.",
  "change": "No router change. Short Freerouting runs (fixed seed, same settings as v63) on Aleste and karabas-nano, one widest designer bundle each: arm PLAIN; arm CLASS-LAYER (the bundle's nets in one class limited to the layer the designer used most for it); arm CLASS-VIA (same class, via cost x3 for that class only); arm CLASS-BOTH. Measure per arm: the bundle's kept side-by-side mm (autopsy bundle code), its vias, the board's opens and how many other nets' opens appear next to the bundle.",
  "check": "GO for a core version if one arm keeps >= 1.3x PLAIN's bundle mm on both boards with board opens <= PLAIN + 3 and no new opens on nets crossing the bundle; NO-GO if no arm does or the class arms only move the crossers' opens (as E142/E145 did with whole-net holds). Report a table per board x arm.",
- "budget": 1,
+ "budget": 2,
  "why_budget": "",
  "why_new": "E142/E145 held whole nets to a layer for all nets (walled others in); this applies a class only to one bundle's members, checks crossers explicitly, and E482 was order with fixed wires, not rules.",
  "bugfix": "",
@@ -42,6 +42,12 @@
    "by": "lead",
    "cycle": "20261111-093031-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-11T09:43:43",
+   "by": "lead",
+   "cycle": "20261111-094004-c1",
+   "what": "budget +1: Aleste Freerouting arms exceed one step's inline limit: karabas inline in step 1, Aleste as a background job read in step 2"
   }
  ]
 }
