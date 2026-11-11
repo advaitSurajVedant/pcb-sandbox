@@ -1,23 +1,21 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Why the router leaves connections it had a free path for: the cause is now found. Freerouting (the outside router we use) lays those wires, then our legality clean-up deletes them, because the board file we hand Freerouting leaves out some spacing rules the scorer enforces: a large keep-clear ring around 5 unplated slots on one board (P8000), extra clearance on a few pads on another (ExG), and gaps that miss the rule by 0.002 mm through rounding. No answer needed.
-- The fix that hands Freerouting those missing rules (only for the pads that need them) finished its 4-board test run. Early sign, not yet a result: open connections went from 9 to 2 on ExG and from 19 to 6 on P8000. The builder now reads it against the bar set beforehand. No answer needed.
-- The main bet lost: routing each block of the board first, with each block's wires held on one layer, left 256 open connections against about 105 for the champion (45 clean boards of 56 against 46). Holding a block to one layer forced far more layer changes and crossings. No answer needed.
-- Next for the main bet: one measuring step (no new router) to find out whether block-first at least kept more of the designer's side-by-side wires, and whether its extra layer changes come from wires running between blocks. If yes, the next router keeps blocks but lets a block change layer as a group; if no, we drop blocks. No answer needed.
+- Why the router leaves connections it had a free path for: Freerouting (the outside router we use) lays those wires, then our legality clean-up deletes them, because the board file we hand it leaves out some spacing rules the scorer enforces (a keep-clear ring around slots on P8000, extra pad clearance on ExG, gaps that miss by 0.002 mm through rounding). No answer needed.
+- The fix that hands Freerouting just those missing rules cut open connections on those two boards from 28 to 8 in one test run, but one check board (74Logic) lost 1 connection it normally finishes. One run can't tell a real loss from chance, so we repeat it on two more random seeds; if the gain holds and the check board is fine, it goes to the Referee as a new router version. No answer needed.
+- The main bet lost: routing each block of the board first, each block's wires on one layer, left 256 open connections against about 105 for the champion. Next is one measuring step (no new router): did block-first keep more of the designer's side-by-side wires, and do its extra layer changes come from wires between blocks? Yes: keep blocks but let a block change layer as a group; no: drop blocks. No answer needed.
 - The review on the strongest model has still not run (since 11-10 00:05); I decide on the usual model, as you accepted. No answer needed.
 - Your question, still open (tools change): our failure check reading each board's real pad gap (approved 10-28); reply "A for both" in that request. With no answer, we correct those counts by hand.
 - Your question, still open: which router is champion: v63 (A, my pick), point the brief at v63 only (B), or leave v40 (C)? With no answer, C.
 ## Next
-- Builder: E506 job e506-20261111-070655 done exit 0; s4 read pcb-2juty undeferred (P1), vs runs/builder/e506/gate.md. Then E507 (diagnose, 1 step, no job): bundle score E450 v v63-c3 + via opens intra/inter-block; call KEEP-BLOCKS / DROP-BLOCKS.
-- Referee: E450 no-gain (opens 256 v 99-109; via 113 v 32-38; wires 95 v 48-50). Now pcb-dwv5u (v68, E501): check pinned commit has own_finisher before launch.
-- Main bet slot empty until E507 calls; then a core exp from its call (group layer change via rows if KEEP; else not blocks).
-- E506 s1 call MIXED: ExG 19 = 10 rounding 2.3 um, 4 Power 0.0762, 5 pad 0.77; P8000 64 = 59 slot 4.25/4.30, 5 edge. Designer passes ExG, breaks slot rule 16x on P8000.
-- E506 is not E082: v48 sent every pad's clearance (P8000 17->5 but free 416->640, lost 4_digit_hex + 74Logic). Scoped + canaries.
-- E506 gate: total opens ExG+P8000 >=5 below same-job PLAIN, canaries clean, DRC/shorts no worse.
+- Builder (P0) pcb-rsl9c: E508 s1 launch seeds 1-2, PLAIN v B (PCB_E506_MARGIN=0.005 PCB_E506_PAD=1), ExG/P8000/74Logic/4_digit_hex, gate.md first. Then (P1) pcb-s31xo E507 diagnose (no job): KEEP-BLOCKS / DROP-BLOCKS. Then the E508 read (blocked on launch): GO -> version + referee bead.
+- E506 stopped: seed 0 ExG+P8000 PLAIN 28 / A 19 / B 8; 74Logic 0 -> 1 via open in A and B; DRC/shorts equal. Not E082 (scoped).
+- E508 gate: B >=5 below PLAIN on ExG+P8000 every seed; 74Logic B opens over 3 seeds <= PLAIN + 1; 4_digit_hex clean.
+- Referee: pcb-dwv5u (v68, E501) in progress.
+- Main bet slot empty until E507 calls; then a core exp from its call.
+- Note: B leaves ExG 2 and P8000 6 opens, so no board turns clean; its gain is in opens, not the clean count.
 - E505 stopped LEGALIZE-LOSS. Don't reopen: reroute rounds E099/E102/E108, delete fewer pieces E156.
-- E502 stopped COUPLED. No new seeded-copper core exp. Core pick keyed on E450's verdict.
-- E501 v68: eval.compare decides which board carries T2 (Aleste v ExG).
+- E502 stopped COUPLED. No new seeded-copper core exp.
 - Closed for D012 (don't reopen): use_layer E142/E145, via cost E143/E331/E185, dir cost E205, mask floor E432-E464, forced layer change E177/E180, FR window E139/E267/E387/E389, whole-region holds E497/E498, bus flatten E502, wires rip-up E115/E192/E339.
 
 ## Results (referee)

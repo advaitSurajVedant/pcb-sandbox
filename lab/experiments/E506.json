@@ -49,11 +49,11 @@
    "note": "s4: read job. ExG+P8000 opens plain 28, A 19, B 8; 74Logic 1 open in A and B (plain 0) -> both NO-GO per gate; B big gain otherwise"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Handing Freerouting the missing spacing rules works where legalize was deleting its wires: same-job seed 0, ExG+P8000 opens PLAIN 28 -> A (+0.005 mm rounding margin) 19 -> B (A + rings on the few unnetted pads/slots whose clearance beats the default by >0.3 mm) 8; ExG 9->2, P8000 19->6 (its 17 wires-cause gone, 6 free left); DRC/shorts equal; 4_digit_hex clean. Gate failed strictly on one canary:…",
  "created": "2026-11-11T02:22:47",
  "by": "lead",
  "cycle": "20261111-021953-c1",
@@ -91,6 +91,13 @@
    "by": "lead",
    "cycle": "20261111-070504-c1",
    "what": "budget +2: lab.py logs a start and an end note per builder step: 4 notes = 2 real steps (s1 table, s3 flags+launcher). Left: launch the committed 4-board job, then the read against gate.md"
+  },
+  {
+   "when": "2026-11-11T08:00:39",
+   "by": "lead",
+   "cycle": "20261111-075950-c1",
+   "what": "stopped: Handing Freerouting the missing spacing rules works where legalize was deleting its wires: same-job seed 0, ExG+P8000 opens PLAIN 28 -> A (+0.005 mm rounding margin) 19 -> B (A + rings on the few unnetted pads/slots whose clearance beats the default by >0.3 mm) 8; ExG 9->2, P8000 19->6 (it…"
   }
- ]
+ ],
+ "ended": "2026-11-11T08:00:39"
 }
