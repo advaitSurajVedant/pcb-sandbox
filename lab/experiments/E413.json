@@ -25,13 +25,13 @@
    "note": "launcher router/e413_launch.py and version fr-keepout-v67 registered"
   }
  ],
- "status": "scoring",
+ "status": "done",
  "versions": [
   "fr-keepout-v67"
  ],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "no-gain",
+ "result": "Screen run 1: clean 45/56 vs v63 46/46/46 (lost srambo_1, gained none). Walled opens 14/12/14 -> 1 as targeted (ExG 14/11/9 -> 9, pwm 5/5/5 -> 2) but free-cause opens rose 10/9/5 -> 26; total opens 104 vs 109/109/99; P8000 16 vs 13-14, karabas 14 vs 12-14, Aleste 33 vs 33-36. Load ~1 at start and end (v63 base runs under other load). pwm DRC not compared.",
+ "lesson": "Scoped necks removed the walls (walled 14->1) but the opens became free-cause (router out of time, 26 vs ~8) so no clean board gained and srambo_1 lost: clock, not walls, limits ExG/pwm.",
  "created": "2026-11-07T14:23:06",
  "by": "lead",
  "cycle": "20261107-141929-c1",
@@ -69,6 +69,126 @@
    "by": "lead",
    "cycle": "20261107-185549-c1",
    "what": "budget +1: launch and read are two gpu-run steps; the read would land at 4 of 3"
+  },
+  {
+   "when": "2026-11-10T23:09:48",
+   "by": "referee",
+   "cycle": "20261110-225950-c1",
+   "what": "verdict no-gain: Screen run 1: clean 45/56 vs v63 46/46/46 (lost srambo_1, gained none). Walled opens 14/12/14 -> 1 as targeted (ExG 14/11/9 -> 9, pwm 5/5/5 -> 2) but free-cause opens rose 10/9/5 -> 26; total opens 104 vs 109/109/99; P8000 16 vs 13-14, karabas 14 vs 12-14, Aleste 33 vs 33-36. Load…"
   }
- ]
+ ],
+ "ended": "2026-11-10T23:09:48",
+ "diagnosis": {
+  "run": "fr-keepout@v67-e14-c1",
+  "suite": "dev-v2-rs2",
+  "totals": {
+   "free": 26,
+   "via": 33,
+   "wires": 44,
+   "walled": 1
+  },
+  "opens": 104,
+  "unclean": 11,
+  "boards": {
+   "pcbench__Aleste-520EX_aleste": {
+    "opens": 33,
+    "classes": {
+     "free": 2,
+     "via": 18,
+     "wires": 13,
+     "walled": 0
+    }
+   },
+   "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield": {
+    "opens": 9,
+    "classes": {
+     "free": 9,
+     "via": 0,
+     "wires": 0,
+     "walled": 0
+    }
+   },
+   "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator": {
+    "opens": 16,
+    "classes": {
+     "free": 11,
+     "via": 2,
+     "wires": 3,
+     "walled": 0
+    }
+   },
+   "pcbench__karabas-nano_karabas-nano-revB": {
+    "opens": 14,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 14,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_120-channel-test-board": {
+    "opens": 12,
+    "classes": {
+     "free": 2,
+     "via": 7,
+     "wires": 3,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_BalthazarKeyboard3-keycaps": {
+    "opens": 5,
+    "classes": {
+     "free": 1,
+     "via": 3,
+     "wires": 0,
+     "walled": 1
+    }
+   },
+   "pcbench__kitspace_PSLab": {
+    "opens": 9,
+    "classes": {
+     "free": 0,
+     "via": 1,
+     "wires": 8,
+     "walled": 0
+    }
+   },
+   "pcbench__nunchuk_rf_hw_NunchukRF_V3": {
+    "opens": 2,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 2,
+     "walled": 0
+    }
+   },
+   "pcbench__ponchoeduciaaiot_ponchoeduciaaiot": {
+    "opens": 1,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 1,
+     "walled": 0
+    }
+   },
+   "pcbench__pwm-2420-lus_pwm-2420-lus": {
+    "opens": 2,
+    "classes": {
+     "free": 0,
+     "via": 2,
+     "wires": 0,
+     "walled": 0
+    }
+   },
+   "pcbench__srambo_1_srambo_1": {
+    "opens": 1,
+    "classes": {
+     "free": 1,
+     "via": 0,
+     "wires": 0,
+     "walled": 0
+    }
+   }
+  }
+ }
 }
