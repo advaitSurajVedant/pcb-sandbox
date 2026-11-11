@@ -1,0 +1,47 @@
+{
+ "id": "E505",
+ "title": "Why routers stop with time left and free paths open (ExG, P8000, srambo)",
+ "directive": "D011",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "A stage or loop ends on a fixed count or its own clock, or the router is handed less than the suite budget, while it was still closing connections; or legalize deletes wires late that nothing re-lays. The unused 70-470 s could close the free opens.",
+ "change": "No code, no job: per board and run (v67 c1: ExG, P8000, srambo_1; v63 c1-c3: ExG, P8000) a stage timeline from candidate.log and fr-work: import, Freerouting passes with connections left after each, legalize (wires deleted, opens made), reroute/fallback (tries, wins, stop reason), pour; seconds each; budget handed v suite record.",
+ "check": "Call from the table: QUIT-WITH-PROGRESS (a stage ended on a cap/own clock with >=120 s left while its last 2 passes or batches still closed connections, on >=2 of the 3 v67 boards) -> time experiment on that stage; LEGALIZE-LOSS (>=half the free opens were laid by Freerouting then deleted by legalize, and the reroute after it stopped early) -> reroute-time or legalize experiment; NO-PROGRESS (last passes and fallback tries closed 0) -> not time; BUDGET-MISMATCH (router handed less than the record) -> bug-fix bead.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E146 (v40-era, ExG budget 1109 s) found legalize deletes the free wires; E186/E187 found the A* fallback's try cap on 120-ch/PSLab. Since then e14 doubled budgets and v67's necks made all 9 ExG opens free with 472 s unused, and srambo_1 lost its clean the same way; this re-measures on v63/v67 which of those mechanisms (or a new one) holds now, with the per-pass table both lacked for P8000 and srambo.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-10T23:13:59",
+ "by": "lead",
+ "cycle": "20261110-231032-c1",
+ "similar": [
+  {
+   "id": "E504",
+   "score": 0.96
+  },
+  {
+   "id": "E099",
+   "score": 0.35
+  },
+  {
+   "id": "E147",
+   "score": 0.34
+  }
+ ],
+ "tasks": [],
+ "target": "free on OpenHardwareExG, P8000, srambo_1: v67 run 1 leaves 21 free-cause opens on boards that stopped at 1826/2298, 1630/2178, 720/792 s of their budget (ExG 9 free = its only opens; srambo_1 lost its clean); v63 c1-c3 ExG stopped at 1667/1597 s with 4/2 free",
+ "history": [
+  {
+   "when": "2026-11-10T23:13:59",
+   "by": "lead",
+   "cycle": "20261110-231032-c1",
+   "what": "created"
+  }
+ ]
+}

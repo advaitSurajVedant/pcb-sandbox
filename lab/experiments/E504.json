@@ -1,0 +1,54 @@
+{
+ "id": "E504",
+ "title": "Why routers stop with time left and free paths open (ExG, P8000, srambo)",
+ "directive": "D011",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "A stage or loop ends on a fixed count or its own clock, or the router is handed less than the suite budget, while Freerouting was still closing connections; the unused 70-470 s could close the free opens.",
+ "change": "No code, no job: per board and run (v67 c1: ExG, P8000, srambo_1; v63 c1-c3: ExG, P8000) a stage timeline from candidate.log and fr-work (import, Freerouting passes with connections left after each, pour, legalize, seconds each, stop reason) and budget handed v suite record.",
+ "check": "Call from the table: QUIT-WITH-PROGRESS (a stage ended on a cap/own clock with >=120 s left while its last 2 passes still closed connections, on >=2 of the 3 boards) -> time experiment on that stage; NO-PROGRESS (last passes closed 0) -> not time, free paths are ones the search won't find; BUDGET-MISMATCH (router given less than the record or reserved time unused) -> bug fix bead.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [],
+ "status": "stopped",
+ "versions": [],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "Duplicate of E505, opened by a first exp new call that lab.py stored despite its similarity warning; E505 carries the same diagnose with the legalize-loss branch and why-new. Not run, 0 steps.",
+ "created": "2026-11-10T23:13:43",
+ "by": "lead",
+ "cycle": "20261110-231032-c1",
+ "similar": [
+  {
+   "id": "E186",
+   "score": 0.34
+  },
+  {
+   "id": "E099",
+   "score": 0.33
+  },
+  {
+   "id": "E146",
+   "score": 0.33
+  }
+ ],
+ "tasks": [],
+ "target": "free on OpenHardwareExG, P8000, srambo_1: v67 run 1 leaves 21 free-cause opens on boards that stopped at 1826/2298, 1630/2178, 720/792 s of their budget (ExG 9 free = its only opens; srambo_1 lost its clean); v63 c1-c3 ExG stopped at 1667/1597 s with 4/2 free",
+ "history": [
+  {
+   "when": "2026-11-10T23:13:43",
+   "by": "lead",
+   "cycle": "20261110-231032-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-11-10T23:14:12",
+   "by": "lead",
+   "cycle": "20261110-231032-c1",
+   "what": "stopped: Duplicate of E505, opened by a first exp new call that lab.py stored despite its similarity warning; E505 carries the same diagnose with the legalize-loss branch and why-new. Not run, 0 steps."
+  }
+ ],
+ "ended": "2026-11-10T23:14:12"
+}

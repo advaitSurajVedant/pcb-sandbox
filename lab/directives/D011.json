@@ -30,7 +30,9 @@
   "E190",
   "E193",
   "E208",
-  "E327"
+  "E327",
+  "E504",
+  "E505"
  ],
  "result": "",
  "owner_note": "pcb 8.2's time plan (program.md, Goal contract and How we work (8.2); docs/PCB_TIME.md): each board gets 3 s per required connection, at least 10 minutes and at most 2 hours (Aleste about 83 minutes), in a new scoring release (e13); inside the router every time limit is a share of that budget and loops stop on no progress, not on the clock. In Router v40's runs 416 of 694 open connections still had a free path when the large boards hit the 600 s cap.",
@@ -268,6 +270,18 @@
    "by": "lead",
    "cycle": "20261103-170748-c1",
    "what": "experiment E327: Score Router v40 with its end-of-run free-path pass on (v57) three times: the scored v40 runs never ran it"
+  },
+  {
+   "when": "2026-11-10T23:13:43",
+   "by": "lead",
+   "cycle": "20261110-231032-c1",
+   "what": "experiment E504: Why routers stop with time left and free paths open (ExG, P8000, srambo)"
+  },
+  {
+   "when": "2026-11-10T23:13:59",
+   "by": "lead",
+   "cycle": "20261110-231032-c1",
+   "what": "experiment E505: Why routers stop with time left and free paths open (ExG, P8000, srambo)"
   }
  ]
 }
