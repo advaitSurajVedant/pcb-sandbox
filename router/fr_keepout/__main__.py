@@ -736,6 +736,9 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
     if os.environ.get("PCB_E506_MARGIN"):  # E506 (default off): mm added to every DSN clearance
         text = board_rules.margin_dsn(text, float(os.environ["PCB_E506_MARGIN"]))
         info["e506_margin_mm"] = float(os.environ["PCB_E506_MARGIN"])
+    if os.environ.get("PCB_E509"):  # E509 (default off): one bundle's nets in their own class (layer-limited or control)
+        from router.fr_keepout import e509
+        text, info["e509"] = e509.apply(text, os.environ["PCB_E509"], os.environ.get("PCB_E509_MODE", "layer"))
     if os.environ.get("PCB_NECK_WALLED") in ("1", "scoped"):  # E231 (default off): Power-class nets walled in at a fine-pitch pad get the board's narrowest class width; E413 "scoped": only the nets listed for this board in data/neck_walled_pins.json
         from router.fr_keepout import neck_walled
         text, info["neck_walled"] = neck_walled.apply(text, sexpr.parse_file(inp), minima.get("min_track_width", 0.0), neck_walled.scoped_nets(inp))

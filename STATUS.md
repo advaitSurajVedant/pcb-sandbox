@@ -2,17 +2,17 @@
 
 ## Now
 - Why the router leaves connections it had a free path for: our legality clean-up deletes wires Freerouting (the outside router we use) laid, because the board file we hand it leaves out spacing rules the scorer enforces. Handing it those rules cut open connections on the two affected boards by 19 to 28 in all three repeat runs (e.g. 27 -> 8). No answer needed.
-- But one check board (74Logic), clean without the fix, lost 1 connection in every run with it: Freerouting itself can't finish it under the extra rules. So it does not go to the Referee as is. Next: name that connection and check whether the fix can be limited to boards that actually miss those rules; if 74Logic isn't one of them, that limited version goes to the Referee. No answer needed.
-- The main bet's block-first idea is dropped: it kept less of the designer's side-by-side wiring than the champion (Aleste 3096 v 4307 mm), and 78% of its extra layer changes were wires between blocks. No answer needed.
-- New direction for the main bet: instead of laying or holding copper ourselves (23 tries, none gained), ask Freerouting for side-by-side wires through rules in the board file, the route that just worked for spacing. First a one-step measurement on one bundle of wires on two boards, no new router. No answer needed.
-- The Referee is still scoring the latest router version (v68, started 07:59, progressing). No answer needed.
+- But one check board (74Logic), clean without the fix, lost 1 connection (D7) in every run with it. Cause found: the small extra spacing margin alone loses it, and 74Logic does not have the pad-spacing gaps the fix is for. So the fix will apply only to boards a check flags (6 of 64 practice boards; 74Logic not among them). Four of those six never ran with the fix, so the builder tests them once before it goes to the Referee. No answer needed.
+- The main bet's block-first idea is dropped: it kept less of the designer's side-by-side wiring than the champion (Aleste 3096 v 4307 mm). No answer needed.
+- New direction for the main bet: instead of laying or holding copper ourselves (23 tries, none gained), ask Freerouting for side-by-side wires through rules in the board file, the route that just worked for spacing. First a measurement on one bundle of wires on two boards (karabas now, Aleste as a background run), no new router. No answer needed.
+- The Referee's scoring of the latest router version (v68, started 07:59) is alive but no board had finished by 09:40; the verdict is hours away. No answer needed.
 - The review on the strongest model has still not run (since 11-10 00:05); I decide on the usual model, as you accepted. No answer needed.
 - Your question, still open (tools change): our failure check reading each board's real pad gap (approved 10-28); reply "A for both" in that request. With no answer, we correct those counts by hand.
 - Your question, still open: which router is champion: v63 (A, my pick), point the brief at v63 only (B), or leave v40 (C)? With no answer, C.
 ## Next
-- Builder (P0) pcb-4gij3 E508 read: NO-GO on 74Logic (B 3 v PLAIN 0 over 3 seeds, fr1_unrouted 1 each); name the net, say if the DSN check flags 74Logic. Then E508 step 4 (last): scoped version -> v69 + referee bead, or stop.
-- Builder (P1) pcb-ldphe E509 diagnose (main bet, no job): per-bundle net class arms (layer / via cost / both) v PLAIN on one Aleste + one karabas bundle; GO = bundle mm >= 1.3x PLAIN, opens <= PLAIN+3, no crosser opens -> core version exp.
-- Referee: pcb-dwv5u (v68, E501) running; load was saturated only 08:08-08:40.
+- Builder (P0) pcb-ldphe E509 step 1 (main bet, budget 2): class arms (layer / via cost / both) v PLAIN; karabas inline, Aleste as gpu-run + read bead; GO = bundle mm >= 1.3x PLAIN, opens <= PLAIN+3, no crosser opens -> core version exp.
+- Builder (P1) pcb-1pq87 E508 step 4 (budget 5): ring check in router code, scoped B (margin+rings) only where it fires; unit test 74Logic/4_digit DSN = PLAIN; seed 0 on AmpOne, ThinkerShield, mppt, pwm + ExG; GO (each <= PLAIN+1) -> v69 + referee bead (step 5).
+- Referee: pcb-dwv5u (v68, E501) job alive, lease expired -> re-claim and poll, no relaunch.
 - E507 stopped DROP-BLOCKS. E506 stopped (seed 0). E505 stopped LEGALIZE-LOSS (don't reopen E099/E102/E108/E156).
 - No seeded-copper core exp (E502 COUPLED, E450/E507). Staged fixed-wire order = E482 (closed).
 - Closed for D012 (don't reopen): use_layer for all nets E142/E145, via cost E143/E331/E185, dir cost E205, mask floor E432-E464, forced layer change E177/E180, FR window E139/E267/E387/E389, whole-region holds E497/E498, bus flatten E502, wires rip-up E115/E192/E339.
