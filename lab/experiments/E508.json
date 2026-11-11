@@ -35,6 +35,12 @@
    "cycle": "20261111-095310-c1",
    "by": "builder",
    "note": "ring check in rules.e508_scoped (PCB_E508=1) + test passes; launcher router/e508s4_launch.py ready; launch next step (gpu-run needs commit)"
+  },
+  {
+   "when": "2026-11-11T12:47:45",
+   "cycle": "20261111-124600-c1",
+   "by": "builder",
+   "note": "launch s4 job e508s4-20261111-124740"
   }
  ],
  "status": "running",
