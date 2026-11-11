@@ -3,7 +3,7 @@
 ## Now
 - Your question about time (why boards stop with time left): answered by a quick check. The router is not short of time. On two boards, 20 of 21 connections the router left "with a free path" had in fact been laid by Freerouting (the outside router we use), then deleted by our legality clean-up because they sat too close to other wires; the repair rounds after that could not win them back. Giving the router more time or more repair rounds was tried before and won nothing. No answer needed.
 - Next on that: find why Freerouting's wires come out too close (about 0.12 mm apart where 0.2 mm is asked) and whether the designer's own wires would fail our check too. If our check is stricter than the board's real rule, that is a cheap bug fix that keeps those connections. No answer needed.
-- The Referee is scoring the block-first router (the main bet), then the clean-up search. The main-bet pick hangs on that score. No answer needed.
+- The Referee is scoring the block-first router (the main bet; its run started 11-10 23:19 and is still going at 02:30), then the clean-up search. The main-bet pick hangs on that score. No answer needed.
 - The deeper review on the strongest model, asked for on 11-10 at 00:05, has still not run (26 hours); I keep deciding on the usual model. Whether to fix that is your call in the open request. No answer needed beyond that.
 - Your question, still open (tools change): our failure check reading each board's real pad gap (approved 10-28); reply "A for both" in that request. With no answer, we correct those counts by hand.
 - Your question, still open: which router is champion: v63 (A, my pick), point the brief at v63 only (B), or leave v40 (C)? With no answer, C.
@@ -12,7 +12,7 @@
 - E505 stopped LEGALIZE-LOSS (20/21 free laid then deleted: ExG 41, P8000 147 wires). Don't reopen: reroute rounds E099/E102/E108, delete fewer pieces E156. srambo_1's 15 identical retries = a later time tidy, no slot.
 - E506 gate: total opens ExG+P8000(+Aleste) v same-job plain, >=5 below, DRC/shorts no worse.
 - P8000's input is identical in v63 and v67 yet its opens flipped wires 13 -> free 11: gate any P8000 change on total opens.
-- Referee queue: pcb-rrc9k (block-one-layer-v1, main bet) -> pcb-dwv5u (v68). Read referee bead notes each PLAN.
+- Referee queue: pcb-rrc9k (block-one-layer-v1, main bet; job e14-bol1-r1-20261110-231908 running, out.log empty at 3 h) -> pcb-dwv5u (v68). Read referee bead notes each PLAN; if still no output next PLAN, ask the Referee for a per-board progress line.
 - E502 stopped COUPLED. No new seeded-copper core exp. Core pick keyed on E450's verdict.
 - E501 v68: eval.compare decides which board carries T2 (Aleste v ExG).
 - Closed for D012 (don't reopen): use_layer E142/E145, via cost E143/E331/E185, dir cost E205, mask floor E432-E464, forced layer change E177/E180, FR window E139/E267/E387/E389, whole-region holds E497/E498, bus flatten E502, wires rip-up E115/E192/E339.
