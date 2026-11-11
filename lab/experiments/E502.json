@@ -1,0 +1,54 @@
+{
+ "id": "E502",
+ "title": "Aleste: does our planned clock bus survive Freerouting when laid on the designer's layers (layer vs path)",
+ "directive": "D002",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Freerouting rips our seeded KK0-2 bus (57 of ~700 mm left at the first snapshot, E496) but keeps the designer's (E492: 36 v 46 opens) because ours is all F.Cu while the designer's changes layer 3-4 times per net so crossers pass on the other layer (E495 observed, not tested). Carries D002 (buses) and D012 (when to use vias).",
+ "change": "s1 (no job): arm O-L = E492 arm O's exact x-y for KK0-2, re-layered to the designer arm P's per-stretch layer with via rows at P's hop points; nothing else from P. Same checker as E494 (gaps, pad ends, clashes). s2 (one job): Aleste plain / P / O / O-L in one job, PCB_STAGES=1.",
+ "check": "Primary: seed mm kept at the first Freerouting snapshot, O-L vs P vs O. Pre-registered: O-L within 20% of P = LAYER (next core bet: our own per-stretch layer planner); O-L within 20% of O = PATH (next: plan the x-y path, not layers); between = GAP (report per-net). Final opens are secondary (noise band 7).",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E478 failed at merge-to-legalize with a locked plan; E494 shows our seeded movable copper now survives import intact, so the loss point is Freerouting itself. E383/E463/E315 tested our own stretch planner; this oracle copies the designer's layers onto our x-y to test the mechanism, not a planner. E474's oracle-layer row was a dry-fit clash gate, not Freerouting survival.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-10T20:45:16",
+   "cycle": "20261110-203819-c1",
+   "by": "builder",
+   "note": "build O-L seed: O's KK0-2 x-y on P's layers, check with E494 checker"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-10T20:42:48",
+ "by": "lead",
+ "cycle": "20261110-203819-c1",
+ "similar": [
+  {
+   "id": "E496",
+   "score": 0.45
+  },
+  {
+   "id": "E484",
+   "score": 0.37
+  },
+  {
+   "id": "E478",
+   "score": 0.34
+  }
+ ],
+ "tasks": [],
+ "target": "via on Aleste: v63 runs c1-c3 leave 33-36 opens, 21-24 via-cause; our seeded bus O keeps 57 of ~700 mm in Freerouting, designer seed P gives 36 opens v plain 46",
+ "history": [
+  {
+   "when": "2026-11-10T20:42:48",
+   "by": "lead",
+   "cycle": "20261110-203819-c1",
+   "what": "created"
+  }
+ ]
+}
