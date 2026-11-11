@@ -731,6 +731,8 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
             text = keepout.clamp_dsn(text, {**minima, "min_clearance": max(minima.get("min_clearance", 0), clr_floor)})
     text, info["edge_keepouts_grown"] = keepout.inflate_edge_keepouts(text, minima.get("min_copper_edge_clearance", 0))
     text, info["board_rules"] = board_rules.apply_board_rules(text, sexpr.parse_file(inp), minima)
+    if os.environ.get("PCB_E508") == "1":  # E508 (default off): E506 arm B (rings + 0.005 mm margin) only when the board's own ring check fires
+        text, info["e508"] = board_rules.e508_scoped(text, sexpr.parse_file(inp))
     if os.environ.get("PCB_E506_PAD") == "1":  # E506 (default off): scoped pad-local clearance rings
         text, info["e506_pad"] = board_rules.scoped_pad_rules(text, sexpr.parse_file(inp))
     if os.environ.get("PCB_E506_MARGIN"):  # E506 (default off): mm added to every DSN clearance
