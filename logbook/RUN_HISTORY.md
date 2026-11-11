@@ -594,3 +594,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-09 16:34 | referee | ok | 7 | 12/1.1k (174.2k) | 0 | 0 | 89d2b5a0e | I scored nothing this step. The one open task, pcb-hsb0b (score fr-keepout-v66), still ca… |
 | | logbook | | | | | | 24c0e57ae | run history and failures updated |
 
+job-wait e14-v68-r1-20261111-075908 157
