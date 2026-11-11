@@ -7,7 +7,7 @@
  "hypothesis": "Legalize deletes these wires because of one fixable mismatch between Freerouting's output and our import or rules (necked wires widened on import, or a clearance our checker applies that the board does not), not because Freerouting's copper is truly too close; fixing it keeps most of the 20 laid connections.",
  "change": "Step 1 (no job): on v67's saved fr-work dsn/ses for ExG and P8000, a table per deleted wire: DRC pair, actual gap, width in the SES vs width after our import, the board's rule for that pair (netclass/pad-local), the DSN class-pair clearance; plus the designer's copper through the same legalize; plus scripts/e505_opens.py on Aleste's v67 run. Call NECK-WIDEN / RULE-STRICTER / FR-TOO-CLOSE / MIXED. Step 2: the fix the call names (FR step input or import bug fix only). Step 3: same-job 3-arm run on ExG, P8000, srambo_1 (+Aleste if its free opens are legalize losses).",
  "check": "Total opens on ExG + P8000 (+Aleste if added) in the fixed arm vs v67 plain in the same job, below by more than the noise band (>=5 total), with DRC and shorts no worse and no other test board losing its clean; not the free sub-cause alone.",
- "budget": 3,
+ "budget": 4,
  "why_budget": "",
  "why_new": "E147 measured the 0.084 mm shortfall on ExG on an older version but never split SES width vs imported width nor ran the designer's copper through the same legalize; E169's widen-only-as-gap-allows fixed ExG but broke 4 other boards, never tried on P8000; E156 refuted deleting fewer pieces, this fixes why the copper is illegal.",
  "bugfix": "",
@@ -55,6 +55,12 @@
    "by": "lead",
    "cycle": "20261111-021953-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-11T06:58:50",
+   "by": "lead",
+   "cycle": "20261111-065543-c1",
+   "what": "budget +1: s1 used 2 step entries; the fix needs a same-job run: s3 builds the scoped DSN fix and launches it, s4 reads it"
   }
  ]
 }

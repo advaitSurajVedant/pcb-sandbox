@@ -1,20 +1,19 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Your question about time (why boards stop with time left): answered by a quick check. The router is not short of time. On two boards, 20 of 21 connections the router left "with a free path" had in fact been laid by Freerouting (the outside router we use), then deleted by our legality clean-up because they sat too close to other wires; the repair rounds after that could not win them back. Giving the router more time or more repair rounds was tried before and won nothing. No answer needed.
-- Next on that: find why Freerouting's wires come out too close (about 0.12 mm apart where 0.2 mm is asked) and whether the designer's own wires would fail our check too. If our check is stricter than the board's real rule, that is a cheap bug fix that keeps those connections. No answer needed.
-- The Referee is scoring the block-first router (the main bet; run started 11-10 23:19). At 05:30 it had finished about 34 of the 56 test boards, so the score should come in about 2 hours. Then it scores the clean-up search. The main-bet pick waits on that score. No answer needed.
-- The builder did no work in the last two cycles: the model wrote garbled text and stopped (a model glitch, not a setup fault). Its task is unchanged and waits for the next builder step. No answer needed.
-- The deeper review on the strongest model, asked for on 11-10 at 00:05, has still not run (26 hours); I keep deciding on the usual model. Whether to fix that is your call in the open request. No answer needed beyond that.
+- Why the router leaves connections it had a free path for: the cause is now found. Freerouting (the outside router we use) lays those wires, then our legality clean-up deletes them, because the board file we hand Freerouting leaves out some spacing rules the scorer enforces: a large keep-clear ring around 5 unplated slots on one board (P8000), extra clearance on a few pads on another (ExG), and gaps that miss the rule by 0.002 mm through rounding. No answer needed.
+- Next: hand Freerouting those missing rules, but only for the pads that need them, plus a tiny safety margin. A broader version of this (every pad's own rule) was tried before: it fixed one board but cost two clean ones, so the test run includes those two boards as a check. No answer needed.
+- The scoring run of the block-first router (the main bet) was killed after 7.5 hours, 5 boards short of 56 (probably out of memory). The Referee finishes only those 5 rather than restarting; the main-bet pick waits on that score. No answer needed.
+- The deeper review on the strongest model, asked for on 11-10 at 00:05, has still not run (31 hours); I keep deciding on the usual model. Whether to fix that is your call in the open request. No answer needed beyond that.
 - Your question, still open (tools change): our failure check reading each board's real pad gap (approved 10-28); reply "A for both" in that request. With no answer, we correct those counts by hand.
 - Your question, still open: which router is champion: v63 (A, my pick), point the brief at v63 only (B), or leave v40 (C)? With no answer, C.
 ## Next
-- Builder: E506 s1 (finish, D012, budget 3) bead pcb-bjkav, no job: per deleted wire on v67 ExG/P8000: pair, gap, board rule vs DSN 0.2032; designer copper through same legalize; Aleste free opens split by e505_opens.py. Call RULE-STRICTER / FR-TOO-CLOSE / NECK-WIDEN / MIXED. E150 already ruled out width on ExG.
-- E505 stopped LEGALIZE-LOSS (20/21 free laid then deleted: ExG 41, P8000 147 wires). Don't reopen: reroute rounds E099/E102/E108, delete fewer pieces E156. srambo_1's 15 identical retries = a later time tidy, no slot.
-- E506 gate: total opens ExG+P8000(+Aleste) v same-job plain, >=5 below, DRC/shorts no worse.
-- P8000's input is identical in v63 and v67 yet its opens flipped wires 13 -> free 11: gate any P8000 change on total opens.
-- Referee queue: pcb-rrc9k (block-one-layer-v1, main bet; job e14-bol1-r1-20261110-231908 running; 05:25 ~34/56 board dirs, results.jsonl growing) -> pcb-dwv5u (v68). Read referee bead notes each PLAN.
-- pcb-bjkav (E506 s1): builder stalled 2x on a model glitch (ops 11-11 02:25); a 3rd stall -> supervisor checks the advisor tool in builder sessions.
+- Builder: E506 s3 pcb-jdyh0 (budget 4, +1 for the read): explain ExG Power-class 0.0762 conflicts; DSN flags A=+0.005 mm margin, B=A+pad-local rule only where pad clearance > class (P8000 5 slots, ExG 0.77 pads); launch PLAIN/A/B on ExG, P8000, 4_digit_hex, 74Logic; gate.md pre-registered. Then s4 read pcb-2juty (deferred 11:00, undefer if job ends early).
+- E506 s1 call MIXED: ExG 19 = 10 rounding 2.3 um, 4 Power 0.0762, 5 pad 0.77; P8000 64 = 59 slot 4.25/4.30, 5 edge. Designer passes ExG, breaks slot rule 16x on P8000.
+- E506 is not E082: v48 sent every pad's clearance (P8000 17->5 but free 416->640, lost 4_digit_hex + 74Logic). Scoped + canaries.
+- E506 gate: total opens ExG+P8000 >=5 below same-job PLAIN, canaries clean, DRC/shorts no worse.
+- Referee: pcb-rrc9k job e14-bol1-r1 exit 137 at 06:42-06:55, 51/56 in results.jsonl, no record; finish the 5 only, check free -g (51/61 GB used after death) -> pcb-dwv5u (v68).
+- E505 stopped LEGALIZE-LOSS. Don't reopen: reroute rounds E099/E102/E108, delete fewer pieces E156.
 - E502 stopped COUPLED. No new seeded-copper core exp. Core pick keyed on E450's verdict.
 - E501 v68: eval.compare decides which board carries T2 (Aleste v ExG).
 - Closed for D012 (don't reopen): use_layer E142/E145, via cost E143/E331/E185, dir cost E205, mask floor E432-E464, forced layer change E177/E180, FR window E139/E267/E387/E389, whole-region holds E497/E498, bus flatten E502, wires rip-up E115/E192/E339.
