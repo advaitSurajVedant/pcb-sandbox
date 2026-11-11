@@ -1,1 +1,1 @@
-{"cycle": "20261111-100346-c1", "action": "continue", "retry_step": "", "reason": "builder held E508 launch in_progress while blocked by the one-builder-job limit (E509 running); released and deferred to 20:45Z so the driver waits on jobs", "human": ""}
+{"cycle": "20261111-151514-c1", "action": "continue", "retry_step": "", "reason": "planned idle: E510 and referee v68 jobs both alive, builder reads deferred to ~18:45, queues empty so the driver waits on jobs", "human": ""}
