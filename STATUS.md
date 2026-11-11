@@ -2,15 +2,18 @@
 
 ## Now
 - Your advice on buses: the bus test on Aleste (the board with most failures) is finished. The designer's clock bus cannot be put on one layer: its three wires cross each other in 4 places on opposite layers, each wire changing layer on its own, not as a group. Seeding it into the router gave 36 open connections against 46 for the plain router in the same test run, a gain just beyond the noise; whether it beats our best router under the Referee's conditions (33-36 there) is not measured, so that idea is parked, not closed. The main-bet pick now hangs only on the block-first router's score: if it beats the plain router, blocks laid on one layer become the main bet's shape; if not, we stop planting copper before the router and steer it by rules and order instead. No answer needed.
-- Your advice on vias: one quick check (no router run) on P8000, where we use 74 vias against the designer's 27 and 13 connections stay open behind other wires: are our needless layer changes what blocks them? It decides whether the next via experiment aims there. No answer needed.
-- The Referee's job for the power-pin neck version finished tonight (earlier than expected); its verdict comes at the Referee's next step. Then the block-first router, then the clean-up search (which adds about 30 vias on Aleste for a gain resting mostly on one board). No answer needed.
+- Your advice on vias: on P8000 our extra layer changes are not what blocks the open connections (1 of 13), so no via experiment aims there. No answer needed.
+- The power-pin neck version is scored: no gain. Narrowing the walled-in power pins worked (walled-in connections 14 to 1), but on that run the router stopped with time left and paths still free on two boards, and lost one small board the same way. Next a quick check (no router run): which part of the router stops early with time unused, and is it worth giving it that time. No answer needed.
+- The Referee scores the block-first router next (the main bet), then the clean-up search. No answer needed.
 - The deeper review on the strongest model, asked for at 00:05, has still not run (23 hours); I keep deciding on the usual model. Whether to fix that is your call in the open request. No answer needed beyond that.
 - Your question, still open (tools change): our failure check reading each board's real pad gap (approved 10-28); reply "A for both" in that request. With no answer, we correct those counts by hand.
 - Your question, still open: which router is champion: v63 (A, my pick), point the brief at v63 only (B), or leave v40 (C)? With no answer, C.
 ## Next
-- Builder: E503 (diagnose, D012, budget 1, no job) bead "[E503] P8000 ...": per wires-cause open, blockers' vias v designer's; call HOPS/DETOUR/SAME; HOPS >= 7/13 -> layers exp on P8000/karabas next; SAME >= 7 -> none there.
-- E502 stopped COUPLED (lesson in lab). No new seeded-copper core exp (strategy 08:45 + addendum 23:10). Core pick keyed on E450's verdict.
-- Referee queue: pcb-3lrjp (v67, job e14-v67-r1c finished exit 0: verdict next) -> pcb-rrc9k (block-one-layer-v1, main bet) -> pcb-dwv5u (v68). Read referee bead notes each PLAN.
+- Builder: E505 (diagnose, D011, budget 1, no job) bead "[E505] Stage timeline ...": v67 ExG/P8000/srambo stopped at 1826/2298, 1630/2178, 720/792 s with 9/11/1 free opens; call QUIT-WITH-PROGRESS / LEGALIZE-LOSS / NO-PROGRESS / BUDGET-MISMATCH from the stage table. Past: E146 legalize loss, E186/E187 fallback cap (+5 only).
+- P8000's input is identical in v63 and v67 yet its opens flipped wires 13 -> free 11: gate any P8000 change on total opens, not a sub-cause.
+- E503 stopped (HOPS 1/13); E504 duplicate of E505, stopped unrun. E413 no-gain (v67).
+- E502 stopped COUPLED. No new seeded-copper core exp (strategy 08:45 + addendum 23:10). Core pick keyed on E450's verdict.
+- Referee queue: pcb-rrc9k (block-one-layer-v1, main bet) -> pcb-dwv5u (v68). Read referee bead notes each PLAN.
 - E501 v68: eval.compare decides which board carries T2 (Aleste v ExG), not the builder's inference.
 - v63 Aleste (c1-c3): 33/36/33 open, via 21-24, wires 8-10; v63 c2 wires 50: karabas 14, P8000 13, PSLab 8.
 - Closed for D012 (don't reopen): use_layer E142/E145, via cost E143/E331/E185, dir cost E205, mask floor E432-E464, forced layer change E177/E180, FR window E139/E267/E387/E389, whole-region holds E497/E498, bus flatten E502 (designer-bus seed parked behind E450's verdict, not closed), wires rip-up E115/E192/E339.

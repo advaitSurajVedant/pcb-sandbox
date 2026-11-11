@@ -19,11 +19,11 @@
    "note": "diagnose P8000 wires-cause blockers vias vs designer"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Our extra layer hops are not what blocks P8000: only 1 of 13 wires-cause opens is blocked by a net we hop needlessly (/DA2, 10 vias v designer 1), under the pre-registered 7; SAME 2 (6 without GND). Of our 74 vias v 27, 40 sit on nets the designer routes with none, but they cost no opens. No layers experiment on P8000. In v67 run 1 P8000's opens turned free-cause (11 of 16) at 1630 s of a 2166 s…",
  "created": "2026-11-10T23:04:36",
  "by": "lead",
  "cycle": "20261110-225950-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261110-225950-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-10T23:11:44",
+   "by": "lead",
+   "cycle": "20261110-231032-c1",
+   "what": "stopped: Our extra layer hops are not what blocks P8000: only 1 of 13 wires-cause opens is blocked by a net we hop needlessly (/DA2, 10 vias v designer 1), under the pre-registered 7; SAME 2 (6 without GND). Of our 74 vias v 27, 40 sit on nets the designer routes with none, but they cost no opens.…"
   }
- ]
+ ],
+ "ended": "2026-11-10T23:11:44"
 }
