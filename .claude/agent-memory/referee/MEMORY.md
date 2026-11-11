@@ -98,3 +98,4 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [v64 screen](v64_screen.md) — pcb-b9osd CLOSED 11-08 no-gain E396; NEXT pcb-hsb0b (v66), pcb-3lrjp (v67), pcb-rrc9k
 - [v65 screen](v65_screen.md) — pcb-x3wrw CLOSED 11-08: v65 broken (missing data file, 6 boards crashed); check error flags first; NEXT pcb-hsb0b
 - [v67 screen](v67_screen.md) — pcb-3lrjp launched 11-10 09:06 (job e14-v67-r1-20261110-090637); NEXT first-board check, autopsy, verdict E413
+- [block-one-layer screen](block_one_layer_screen.md) — pcb-rrc9k launched 11-10 23:19 (job e14-bol1-r1-20261110-231908); NEXT first-board check, autopsy, verdict E450
