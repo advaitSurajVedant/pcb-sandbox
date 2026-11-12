@@ -1,19 +1,19 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main-bet test (E511, Aleste) is two-thirds done (6 of 9 runs, last 3 end about 01:15). So far, starting from Freerouting's own clock-bus wiring leaves 42 and 49 open connections, close to starting from the designer's (43, 41) and below the plain start (54, 54). Informational until the last seed is read. No answer needed.
-- New short check (E514): our test rig's plain start leaves 54 open on Aleste where the champion router leaves 33-36, and every rig run stopped on its time limit. Until we know why, a gain in the rig only guides direction; it can't become a version. One builder step, no runs. No answer needed.
-- Pad-rings test (E513) is built and waits for the machine (it launches after the main-bet job and any follow-up). No answer needed.
+- Main-bet test (E511, Aleste) finished: letting Freerouting wire the clock bus first, then routing the rest from that start, left 41 open connections on average over 3 seeds, against 51 for the plain start and 39 when starting from the designer's own bus. By the rule set in advance that is a GO, the first main-bet result in 24 tries to pass its own bar. Informational until the builder checks the runs have no shorts. No answer needed.
+- The catch: in this test rig every run is slowed (6 at once, Freerouting about 1.8 times slower, all runs stop on the clock), so the plain start leaves 51 open where our best router leaves 33-36. Next, one plain run and one bus-first run, each alone on the machine (about 5.5 hours), shows whether the gain holds at full speed. Only then can it become a version. No answer needed.
+- Pad-rings test (E513) is built and waits for the machine until that run ends. No answer needed.
 - The review on the strongest model has still not run (since 11-10 00:05); I decide on the usual model, as you accepted. No answer needed.
 - Your question, still open (tools change): our failure check reading each board's real pad gap (approved 10-28); reply "A for both" in that request. With no answer, we correct those counts by hand.
 - Your question, still open: which router is champion: v63 (A, my pick), point the brief at v63 only (B), or leave v40 (C)? With no answer, C.
 ## Next
-- Builder now: E514 step 1 (pcb-e9rbv, no job): v63 Aleste record v rig arm A (budget, route_s, stages, flags, runs at once); call CLOCK / STRIPPED / BUDGET / UNEXPLAINED.
-- E511 read pcb-jq6ko deferred to 11-12 09:16Z (each PLAN: gpu-run --status e511-20261111-184536, undefer if done early). Call is same-job relative; no version bead until E514 explains the band gap. NO-GAIN/between -> arm V launch (machine otherwise idle).
-- E513 launch pcb-vqpui blocked on the E511 read; slot check first; never beside another job.
-- E511 call (seed means, same job): g = PLAIN - DESIGNER-P (< 7 = void); s = PLAIN - STAGED; s >= 0.7g GO, s <= 0.3g NO-GAIN -> arm V, between = seed-wise majority. Seeds 0-1 informational: g 12, s 8.5.
+- Builder now: E511 read pcb-jq6ko (undeferred; job ended 00:14): table with shorts/DRC first, then via opens, KK0-2 mm in FINAL, route_s; GO stands only with 0 shorts on S. Then add --out to e511_launch.py and launch e511alone (--arms A0,S0 --jobs 1, ~5.5 h, alone); read bead deferred ETA+30m.
+- e511alone branches: A-alone 33-36 -> CLOCK = load, E514 closes; then S <= A-7 -> version bead (v63 + staged KK0-2 seed) + referee; S within 3 of A -> rig GO was clock, stop E511; between -> seeds 1-2 alone. A-alone >= 45 -> E514 diffs rig env v v63 record, no version.
+- If GO holds alone: next core step turns the hand-picked clock bus into a rule (stage the largest 8.5 bundles on each board) and tests it on the 6 unclean dev boards.
+- E513 launch pcb-vqpui waits for e511alone to end (gpu-run --status first; never beside another job).
+- E511 informational call: A 54/54/46, P 43/41/33, S 42/49/32; g 12.3, s 10.3 >= 0.7g = GO.
 - E513 GO: mppt summed opens <= plain+1 over seeds 0-2, P8000 mean gain >= 5, AmpOne/ThinkerShield/pwm <= plain+1, DRC/shorts equal -> v69 = v63 + rings-only scoped, referee bead.
-- If E514 says CLOCK: every launch must run alone or with a time plan that does not depend on load; rethink the <=6-at-once rule.
 - Closed (don't reopen): margin+rings together E508, leftover-time finisher E512, rule-based class per bundle E510, layer limit E509, block-first E450/E507, use_layer all nets E142/E145, via cost E143/E331/E185, dir cost E205, mask floor E432-E464, forced layer change E177/E180, FR window E139/E267/E387/E389, region holds E497/E498, bus flatten E502, rip-up E115/E192/E339, staged fixed order E482, own ribbon seed E485/E492, via spots E083/E084/E242/E339/E501.
 
 ## Results (referee)

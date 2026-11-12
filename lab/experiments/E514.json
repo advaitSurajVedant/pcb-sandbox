@@ -7,7 +7,7 @@
  "hypothesis": "Freerouting on Aleste is wall-time bound: all 6 finished E511 runs stopped at the clock (route_s 9856-9862 of 9872 s), so the plain number falls with the number of runs sharing the machine (E510 18 at once 71-75, E509/E511 ~6 at once 54-59, v63 scored 33-36); a second cause can be a stripped plain arm (stages or flags v63 runs that the launcher skips)",
  "change": "none (measure only): step 1 no job: v63's Aleste record (route_s v budget_s, budget_s, commit, runs at once), diff of E511 arm A's invocation against v63's pipeline (stages, env, FR command), one table job x runs at once x plain Aleste opens x route_s/budget; step 2 only if step 1 does not explain it: one plain Aleste run with v63's exact command alone on the machine after the E511 job",
  "check": "step 1 names the cause with numbers: CLOCK (v63 stopped under budget or ran alone while harness hits the wall), STRIPPED (a stage/flag differs), BUDGET (v63's Aleste budget differs from 9872 s) or UNEXPLAINED (-> step 2)",
- "budget": 2,
+ "budget": 3,
  "why_budget": "",
  "why_new": "E509 and E510 recorded the gap between harness plain and champion; nothing measured its cause; every main-bet arm call is same-job relative until it is known",
  "bugfix": "",
@@ -55,6 +55,12 @@
    "by": "lead",
    "cycle": "20261111-220638-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-12T00:17:52",
+   "by": "lead",
+   "cycle": "20261112-001438-c1",
+   "what": "budget +1: Step 1 called CLOCK (FR passes 1.8x slower in the rig); step 2 reads the plain run alone from the shared alone-job to separate load from rig env"
   }
  ]
 }
