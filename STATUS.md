@@ -1,21 +1,18 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet, wire-grouping test finished (each bundle gets its own wire class in Freerouting, the outside router we use; 3 runs per board, informational until the builder's read): it left more open connections on Aleste (77/84/78 against 74/75/71) and PSLab (20/33/44 against 16/27/15), fewer on karabas (26/32/31 against 39/36/40). All runs on this test were slowed by 18 runs sharing the machine, so only the side-by-side comparison counts. The builder makes the call next step; if grouping helps only on karabas, it names what karabas's bundles have that the others lack. No answer needed.
-- Missing spacing rules fix (Freerouting gets the scorer's spacing rules on flagged boards): ExG 9 -> 2 open connections, pwm 2 -> 1, but mppt 1 -> 3 on one run. The two extra mppt runs start this builder step, now that the grouping test has freed the machine; the new version (v69) waits for them. No answer needed.
-- The Referee scored v68 (our own finisher after Freerouting on Aleste): no gain. It closes 35 open connections (Aleste 60 -> 30) but loses one clean board (srambo_1, by taking time from Freerouting), 45 clean of 56 against 46. No answer needed.
+- Main bet, wire-grouping test stopped: giving each bundle its own wire class in Freerouting (the outside router we use) only reshuffles the order it routes nets in. Over 3 runs per board it left more open connections on Aleste (77-84 against 71-75) and PSLab, fewer on karabas (26-32 against 36-40) but with far less wire kept side by side there. No rule of this kind helps every board. No answer needed.
+- New main-bet test (E511, Aleste): our only win so far came from starting the router with the designer's own clock-bus wiring (36 open connections against 46). This test starts it instead with Freerouting's own wiring of that bus, routed alone first. If that also wins, we have a way to plan buses that needs no designer board. If it doesn't, the designer's exact wire paths are what help, and I will ask you to change the main bet's direction. One job, about 5-6 hours. No answer needed.
+- Missing spacing rules fix: helps ExG (9 -> 2 open connections) but on mppt left 3, 4, 2 open against 1, 0, 1 over three runs, so it costs a clean board. The builder writes the call and the cause this step; I expect to stop it. No answer needed.
 - The review on the strongest model has still not run (since 11-10 00:05); I decide on the usual model, as you accepted. No answer needed.
 - Your question, still open (tools change): our failure check reading each board's real pad gap (approved 10-28); reply "A for both" in that request. With no answer, we correct those counts by hand.
 - Your question, still open: which router is champion: v63 (A, my pick), point the brief at v63 only (B), or leave v40 (C)? With no answer, C.
 ## Next
-- Builder step now: pcb-qs0ad E510 read (P0, last step 2/2), then pcb-1kz3k E508 s4b launch (mppt seeds 1,2), defer pcb-1kz3k to absolute ETA+30m.
-- E510 read: GO gate as pre-registered + SCOPED-ONLY branch (karabas best ctrl < worst plain, mm >= plain). Harness: fr1_wall_s identical per board (Aleste 6713 of 9912) -> builder names cap v contention.
-- After E510's call, next PLAN: main bet slot. NO-GO -> rule-based bundling closed; new core exp must attack Aleste via (100 opens) / bundle score 0.483 with a mechanism not in the closed list below. SCOPED-ONLY -> 2-step scoped test on karabas-like boards.
-- E508 read: seed-summed (<= plain+2, no conn lost 2 of 3), runtime v budget per mppt run. GO -> v69 + referee bead. Budget 8 (count doubled).
-- E501 closed no-gain (v68). Finisher idea: gain only if it doesn't take time from Freerouting's passes (srambo_1).
-- E509 stopped (layer limit fails). E507 DROP-BLOCKS. E506/E505 stopped (don't reopen E099/E102/E108/E156).
-- No seeded-copper core exp (E502 COUPLED, E450/E507). Staged fixed-wire order = E482. Class via cost impossible in FR 2.4.1.
-- Closed for D012 (don't reopen): use_layer all nets E142/E145, via cost E143/E331/E185, dir cost E205, mask floor E432-E464, forced layer change E177/E180, FR window E139/E267/E387/E389, region holds E497/E498, bus flatten E502, wires rip-up E115/E192/E339.
+- Builder step now: E511 launch bead (P0: STAGED seed arm + 3-arm x 3-seed Aleste job, <=6 runs at once), then pcb-1kz3k E508 read (P1, reading pre-registered in its notes: NO-GO if mppt loses its clean seed).
+- E511 call (mean of 3 seeds, same job): STAGED <= PLAIN-7 = GO; STAGED within 3 of PLAIN with DESIGNER-P <= PLAIN-7 = NO-GAIN -> Direction RFC (ribbon premise refuted by E491/E502/E511); DESIGNER-P not ahead = harness void.
+- After E508's call: stop it with lesson (rule part + pad gap). Third slot then: finisher only in time Freerouting leaves after a no-progress stop (E501 closed 30 of 60 Aleste opens, lost srambo_1 by time); why-new = time split.
+- Every launch: same-job plain arm, <=6 runs at once (E510's 18 gave plain Aleste 71-75 v champion 33-36).
+- Closed (don't reopen): rule-based class per bundle E510, layer limit E509, block-first E450/E507, use_layer all nets E142/E145, via cost E143/E331/E185, dir cost E205, mask floor E432-E464, forced layer change E177/E180, FR window E139/E267/E387/E389, region holds E497/E498, bus flatten E502, rip-up E115/E192/E339, staged fixed order E482, own ribbon seed E485/E492.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.

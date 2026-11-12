@@ -1,0 +1,47 @@
+{
+ "id": "E511",
+ "title": "Aleste: own seed with no oracle: Freerouting routes the KK0-2 clock bus alone, that result seeded movable, then the full run; does it match the designer seed's…",
+ "directive": "D002",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "The only positive core result is the designer's bus seeded movable (E492: 36 v plain 46 same job; E491: not the lock, not parallelism). If our own bus-alone route seeded the same way gives most of that gain, the core has a mechanism that needs no oracle; if not, the designer's geometry is what helps and the ribbon premise (Direction step c) is refuted.",
+ "change": "One launcher job reusing router/e492_launch.py: arms PLAIN, DESIGNER-P (KK0-2 designer copper movable, the reference) and STAGED (Freerouting routes only KK0-2 alone on the input board, its wires+vias written as movable type-normal seed, then the full run), 3 seeds each, at most 6 runs at once, same budget per run.",
+ "check": "Mean opens over 3 seeds, same job: STAGED <= PLAIN-7 = GO (mechanism without oracle); STAGED within 3 of PLAIN while DESIGNER-P <= PLAIN-7 = NO-GAIN (designer geometry is the part; lead writes a Direction RFC); DESIGNER-P not <= PLAIN-7 = harness void, no call. Also per arm: KK0-2 seed mm surviving to FINAL, via-cause opens, 0 shorts.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E201 routed bundle nets alone and seeded them movable on karabas but stopped on a bundle-on-one-layer count and never measured the full run's opens; E492's own arm was our ribbon planner's bus, not Freerouting's own bus-alone route. This tests the seed source only, on Aleste, against the designer-seed reference in the same job. Escapes E142/E450 (no layer hold), E493 (seed is Freerouting's own wires, already on pad layers), E502 (no flattening: the seed keeps whatever layers/vias FR chose).",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-11T18:35:32",
+ "by": "lead",
+ "cycle": "20261111-182837-c1",
+ "similar": [
+  {
+   "id": "E492",
+   "score": 0.54
+  },
+  {
+   "id": "E502",
+   "score": 0.31
+  },
+  {
+   "id": "E487",
+   "score": 0.28
+  }
+ ],
+ "tasks": [],
+ "target": "via on Aleste: 100 of 170 opens need a via; vias 368 v designer 1041; E492 same job plain 46 v designer bus seeded 36 v our planned bus 47",
+ "history": [
+  {
+   "when": "2026-11-11T18:35:32",
+   "by": "lead",
+   "cycle": "20261111-182837-c1",
+   "what": "created"
+  }
+ ]
+}
