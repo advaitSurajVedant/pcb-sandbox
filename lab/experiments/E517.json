@@ -29,6 +29,12 @@
    "cycle": "20261112-095752-c1",
    "by": "builder",
    "note": "s2: launch P8000 ceiling job plain/rings/designer-fixed+rings"
+  },
+  {
+   "when": "2026-11-12T14:40:35",
+   "cycle": "20261112-143415-c1",
+   "by": "builder",
+   "note": "s3 read: NO-HEADROOM. plain 19/16/16, rings 5/2/4, dfr 5/6/6; other-net opens rings 2.7 v dfr 5.7; rings leave 0 opens on D5-X4/D7-X4 nets; legalize deleted 147 (plain) v 0 (rings, dfr): dfr gain over plain = legal copper at pads, not bus order; runs/builder/e517/READ.md"
   }
  ],
  "status": "running",
