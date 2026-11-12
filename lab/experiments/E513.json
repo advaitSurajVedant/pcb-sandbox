@@ -29,10 +29,18 @@
    "cycle": "20261112-095051-c1",
    "by": "builder",
    "note": "mppt split: 1 REAL connection by rule (R22-1, 1.8mm free, 38mm from any ring); P8000 wires 16->0. Call REAL, no v69"
+  },
+  {
+   "when": "2026-11-12T10:13:29",
+   "cycle": "20261112-100739-c1",
+   "by": "builder",
+   "note": "v69 registered (v63 + rings only). Rule said REAL on mppt R22-1; lead overrode: 1.8 mm free, 38 mm from rings, plain mppt itself 4/1/0. Referee 3-run compare decides. DSN pre-check runs/builder/e513/V69.md"
   }
  ],
- "status": "running",
- "versions": [],
+ "status": "scoring",
+ "versions": [
+  "fr-keepout-v69"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -63,6 +71,12 @@
    "by": "lead",
    "cycle": "20261111-185810-c1",
    "what": "budget +3: lab.py counts each step's start and end notes as 2 steps (E508 6/8 = 3 real); E513 needs build, launch, read = 3 real steps"
+  },
+  {
+   "when": "2026-11-12T10:13:25",
+   "by": "builder",
+   "cycle": "20261112-100739-c1",
+   "what": "version fr-keepout-v69 registered"
   }
  ]
 }
