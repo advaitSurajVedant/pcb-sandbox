@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E501 took 12% of the budget from Freerouting's last pass and that offset its 35 fixes; this takes zero Freerouting time and runs only after a no-progress stop. E160/E174 split time with a via-free plan, not a finisher after a stop.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-11T18:50:52",
+   "cycle": "20261111-184735-c1",
+   "by": "builder",
+   "note": "measure leftover time from v63 scored runs, no job"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
