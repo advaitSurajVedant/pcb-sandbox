@@ -19,11 +19,11 @@
    "note": "karabas 0 legalize/dangling deleted, PSLab 0; Aleste legalize 56+dangling 81+fallback 146 but none of its 11 wire-blocked nets lost length vs Freerouting output. Call: NEVER-LAID on all three; E520 karabas launch not held. Per-wire rule not measurable (no list, no stage snapshots). See runs/builder…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "NEVER-LAID (offline, v68 seed s0): the wire opens on karabas (11) and PSLab (9) are Freerouting never laying them, not our clean-up: legalize/dangling/fallback deleted 0 on both. Aleste (13 opens, 11 nets): legalize 56, dangling 81, fallback 146 deleted, but none of the 11 wire-blocked nets lost >5 mm from FR output p2-out-2 to final. Holes: p2-out-2 was an assumed last FR stage, only wire-cause…",
  "created": "2026-11-12T14:37:47",
  "by": "lead",
  "cycle": "20261112-143415-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261112-143415-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-12T14:51:47",
+   "by": "lead",
+   "cycle": "20261112-144719-c1",
+   "what": "stopped: NEVER-LAID (offline, v68 seed s0): the wire opens on karabas (11) and PSLab (9) are Freerouting never laying them, not our clean-up: legalize/dangling/fallback deleted 0 on both. Aleste (13 opens, 11 nets): legalize 56, dangling 81, fallback 146 deleted, but none of the 11 wire-blocked net…"
   }
- ]
+ ],
+ "ended": "2026-11-12T14:51:47"
 }
