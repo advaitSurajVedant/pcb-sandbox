@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Core dry-fit → arms in pending ceiling job, stop on CEILING pre-registered (E518); E513 job done 9 h early](plan_dryfit_becomes_arm_in_pending_job.md) — 11-12
 - [Own lay NONE (E516 s2 2/8 bundles) + builder lay idea inferred → diag designer pattern + oracle ceiling v current (E517)](plan_own_lay_nogo_measure_designer_pattern_plus_ceiling.md) — 11-12
 - [Blocker diag on routed board → own lay gated on bare board, designer = checker control (E516 s2); autopsy P8000 0 mm](plan_diag_measured_on_routed_board_gate_on_bare.md) — 11-12
 - [Next target from brief v40, not newest autopsy (via-off-Aleste 16 v wires 58); FR seeds inert = load replicates (E516)](plan_next_target_check_newest_autopsy_seed_inert.md) — 11-12
