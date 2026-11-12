@@ -56,3 +56,4 @@ fr-keepout-v64 e14 no-gain
 fr-keepout-v65 e14 broken
 fr-keepout-v67 e14 no-gain
 block-one-layer-v1 e14 no-gain
+fr-keepout-v68 e14 no-gain

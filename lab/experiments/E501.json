@@ -31,13 +31,13 @@
    "note": "pre-check T2 offline, then register v63+finisher v2"
   }
  ],
- "status": "scoring",
+ "status": "done",
  "versions": [
   "fr-keepout-v68"
  ],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "no-gain",
+ "result": "v68 45 clean of 56 vs v63 46/46/46; lost srambo_1 (1 free open; finisher found no path, opens 1->1), gained none; T0/T1 clean. Opens 110 vs v63 99-109 (free 6, via 33, wires 58, walled 13). Finisher kept on 6 boards: 145->110 total (Aleste 60->30, karabas 20->19, 120-channel 12->11, PSLab 10->9, mppt 1->0, pwm 5->4); but v63 reaches the same or fewer opens at final, so the 12% budget taken from our last pass cost as much as the finisher gained. Load 16.9 at launch-end check (1.8 at start).",
+ "lesson": "Own finisher v2 after the last pass fixes 35 opens (Aleste 60->30) but net opens stay 110 vs 99-109 and srambo_1 is lost: the budget it takes from the last pass offsets the gain; 1 run only.",
  "created": "2026-11-10T09:00:33",
  "by": "lead",
  "cycle": "20261110-085441-c1",
@@ -69,6 +69,126 @@
    "by": "builder",
    "cycle": "20261110-135955-c1",
    "what": "version fr-keepout-v68 registered"
+  },
+  {
+   "when": "2026-11-11T16:12:06",
+   "by": "referee",
+   "cycle": "20261111-160741-c1",
+   "what": "verdict no-gain: v68 45 clean of 56 vs v63 46/46/46; lost srambo_1 (1 free open; finisher found no path, opens 1->1), gained none; T0/T1 clean. Opens 110 vs v63 99-109 (free 6, via 33, wires 58, walled 13). Finisher kept on 6 boards: 145->110 total (Aleste 60->30, karabas 20->19, 120-channel 12->11…"
   }
- ]
+ ],
+ "ended": "2026-11-11T16:12:06",
+ "diagnosis": {
+  "run": "fr-keepout@v68-e14-c1",
+  "suite": "dev-v2-rs2",
+  "totals": {
+   "free": 6,
+   "via": 33,
+   "wires": 58,
+   "walled": 13
+  },
+  "opens": 110,
+  "unclean": 11,
+  "boards": {
+   "pcbench__Aleste-520EX_aleste": {
+    "opens": 30,
+    "classes": {
+     "free": 0,
+     "via": 17,
+     "wires": 13,
+     "walled": 0
+    }
+   },
+   "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield": {
+    "opens": 11,
+    "classes": {
+     "free": 1,
+     "via": 0,
+     "wires": 2,
+     "walled": 8
+    }
+   },
+   "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator": {
+    "opens": 17,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 17,
+     "walled": 0
+    }
+   },
+   "pcbench__karabas-nano_karabas-nano-revB": {
+    "opens": 19,
+    "classes": {
+     "free": 1,
+     "via": 7,
+     "wires": 11,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_120-channel-test-board": {
+    "opens": 11,
+    "classes": {
+     "free": 2,
+     "via": 6,
+     "wires": 3,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_BalthazarKeyboard3-keycaps": {
+    "opens": 5,
+    "classes": {
+     "free": 1,
+     "via": 3,
+     "wires": 0,
+     "walled": 1
+    }
+   },
+   "pcbench__kitspace_PSLab": {
+    "opens": 9,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 9,
+     "walled": 0
+    }
+   },
+   "pcbench__nunchuk_rf_hw_NunchukRF_V3": {
+    "opens": 2,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 2,
+     "walled": 0
+    }
+   },
+   "pcbench__ponchoeduciaaiot_ponchoeduciaaiot": {
+    "opens": 1,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 1,
+     "walled": 0
+    }
+   },
+   "pcbench__pwm-2420-lus_pwm-2420-lus": {
+    "opens": 4,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 0,
+     "walled": 4
+    }
+   },
+   "pcbench__srambo_1_srambo_1": {
+    "opens": 1,
+    "classes": {
+     "free": 1,
+     "via": 0,
+     "wires": 0,
+     "walled": 0
+    }
+   }
+  }
+ }
 }
