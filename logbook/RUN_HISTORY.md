@@ -595,3 +595,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-10 07:24 | referee | ok | 5 | 10/682 (154.6k) | 0 | 0 | bedc1d6e1 | I scored nothing this step. The v66 task (pcb-hsb0b, experiment E429) is blocked, and the… |
 | | logbook | | | | | | 26e202825 | run history and failures updated |
 
+job-wait e517-ceiling-20261112-100624 58
