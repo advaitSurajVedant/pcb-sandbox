@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E227 ran this at v40 with all 21 bundles and lost copper at layer changes; this fixes only the 4 bundles E519 names, checks the vias survive into the DSN first, and compares with a same-job plain arm on the current router.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-12T14:31:59",
+   "cycle": "20261112-142046-c1",
+   "by": "builder",
+   "note": "prep done: seeded karabas board (595 tracks + 55 vias locked), DSN has 578 wires = 595 segments + 55 vias, nothing lost; checker 0 hits; launcher dry-run ok (runs/builder/e520/PREP.md)"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
