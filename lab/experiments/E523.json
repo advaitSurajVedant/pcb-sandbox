@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E508 applied margin to every board (with rings); E513 dropped margin entirely. Margin scoped by a static pad predicate to the boards whose copper it saves has not been run",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-12T15:01:37",
+   "cycle": "20261112-145516-c1",
+   "by": "builder",
+   "note": "offline pad-check table all dev boards"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
