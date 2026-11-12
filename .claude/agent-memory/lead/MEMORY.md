@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Alone confirm missed, cause moved not shrank (E511 S1 30 v 33, via -10 wires +5) → stop, per-conn diff diag E515](plan_alone_confirm_failed_cause_moved.md) — 11-12
 - [Plain alone = champion (E514 A0 33 v v63 33-36), shared-machine S gains only = plain alone → gate arms v alone baseline](plan_alone_plain_resets_baseline.md) — 11-12
 - [GO on opens but intervention lost on gain seeds (E511 S0/S2) → confirm the surviving seed + bus-mm gate](plan_go_per_seed_mechanism_check.md) — 11-12
 - [Rig GO under clock (E511 S 41 v A 51) → shorts first, plain+arm alone --jobs 1, own --out, before version](plan_rig_go_confirm_alone_before_version.md) — 11-12

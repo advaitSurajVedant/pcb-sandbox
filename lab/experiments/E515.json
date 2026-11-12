@@ -1,0 +1,47 @@
+{
+ "id": "E515",
+ "title": "Aleste alone runs: does the seeded clock bus close via opens by blocking other nets?",
+ "directive": "D012",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "S1 alone (bus seeded) traded 10 via opens for 5 wires + 2 free opens v plain A0 alone; if the new wires-opens are blocked by KK bus wires, bus-first moves failure to neighbours on every board and bus-as-rule stays off; if not, the 3-open gain is seed noise.",
+ "change": "No code change, no job: per-connection diff of runs/builder/e511alone/A0 v S1 (autopsy.json, first JSON object), blocker nets for each new open, KK0-2 FINAL mm.",
+ "check": "Table: connections closed by S1, newly open in S1 (cause, blocker nets, blocker is KK bus yes/no). Call BLOCKS-NEIGHBOURS if >=4 of S1's new wires/free opens have a KK blocker, else NOISE.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E490/E492 compared arms under a shared machine (load-bound, E514); this is the first per-connection diff of two runs alone at the same budget.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-12T05:54:05",
+ "by": "lead",
+ "cycle": "20261112-055116-c1",
+ "similar": [
+  {
+   "id": "E511",
+   "score": 0.36
+  },
+  {
+   "id": "E492",
+   "score": 0.35
+  },
+  {
+   "id": "E314",
+   "score": 0.31
+  }
+ ],
+ "tasks": [],
+ "target": "via on Aleste: alone runs, plain 33 open (via 21) v bus-seeded 30 (via 11, wires 15 v 10); designer 1041 vias v ours 552",
+ "history": [
+  {
+   "when": "2026-11-12T05:54:05",
+   "by": "lead",
+   "cycle": "20261112-055116-c1",
+   "what": "created"
+  }
+ ]
+}

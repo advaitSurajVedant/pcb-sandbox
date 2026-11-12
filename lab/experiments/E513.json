@@ -17,6 +17,12 @@
    "cycle": "20261111-185810-c1",
    "by": "builder",
    "note": "build rings-only switch, launcher, dry DSN check"
+  },
+  {
+   "when": "2026-11-12T05:56:07",
+   "cycle": "20261112-055116-c1",
+   "by": "builder",
+   "note": "launch rings-only job, --jobs 3"
   }
  ],
  "status": "running",

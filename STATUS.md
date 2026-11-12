@@ -1,22 +1,21 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main-bet test, run alone on the machine: the plain start alone left 33 open connections on Aleste (our own count), the same as our best router (33-36). Run 6 at once it left 46-54. So the machine being shared, not our test setup, made plain look bad; that question is closed. No answer needed.
-- That also means the bus-first runs' 32-49 under a shared machine are no better than plain alone. The bus-first run alone ends about 06:00 today; it counts only if it leaves 26 or fewer open and keeps the whole clock bus. No answer needed.
-- Meanwhile the builder checks, without using the machine, where one bus-first run lost its bus wiring. No answer needed.
-- Pad-rings test (E513) waits for the machine until that run ends; its reading will now flag any board whose runs hit the time limit. No answer needed.
+- Main-bet test ended: run alone on the machine, starting the router with our own clock-bus wiring left 30 open connections on Aleste, plain left 33. The bar was 26 or fewer, so it stops: it traded 10 connections that needed a layer change for 7 others, it did not remove failures. No answer needed.
+- Why the bus start is fragile: Freerouting's first pass keeps or rips our bus wiring by luck (same input: one run kept 968 mm of it, another 114 mm). Locking it was tried earlier and doubled the open connections. So that line is closed. No answer needed.
+- Now: the builder checks, without using the machine, whether the bus start's new failures are blocked by the bus itself. If yes, laying buses first on every board would only move failures; if no, the 3-connection gain was chance. Either way it decides the next main bet. No answer needed.
+- Pad-rings test (E513) launches now that the machine is free, 3 runs at once so boards don't run out of time. No answer needed.
 - The review on the strongest model has still not run (since 11-10 00:05); I decide on the usual model, as you accepted. No answer needed.
 - Your question, still open (tools change): our failure check reading each board's real pad gap (approved 10-28); reply "A for both" in that request. With no answer, we correct those counts by hand.
 - Your question, still open: which router is champion: v63 (A, my pick), point the brief at v63 only (B), or leave v40 (C)? With no answer, C.
 ## Next
-- Builder now: new P1 bead "[E511] No job: find the stage where S0's staged clock-bus copper was lost" (stage table S0 v S1, call IMPORT/FR-RIP/CLEANUP/STAGE1; check dangling-clean first, it deleted 126 on A0 alone). No launch.
-- Read bead pcb-s70i3 deferred to 14:27Z (06:27 PST): A0 alone = 33 (free 2, via 21, wires 10; seed_inert true; autopsy.json has 2 JSON objects). VERSION only if S1 <= 26 AND S1 FINAL KK0,KK1,KK2 each >= 250 mm. S1 27-36 -> stop E511 (gain was load). S1 wins, KK fails -> no version, exp similar first.
-- E514 stopped 11-12 (CLOCK confirmed). Rule: Aleste-size arm gains under a shared machine count only after an alone confirm.
-- Bus-as-rule (stage the largest 8.5 bundles per board) is ON HOLD until the KK gate passes alone.
-- E513 launch pcb-vqpui waits for e511alone to end (gpu-run --status first; never beside another job); 3 runs at once (new --jobs flag), clock-hit boards get one alone pair as the next step.
-- E511 table: opens A 54/54/46, P 43/41/33, S 42/49/32; via opens S 10/32/18; KK FINAL S0 32/52/30 (0 vias), S1 301/240/323, S2 349/317/29 v A2 354/346/29; all hit the clock but S2 (9582).
+- Builder now (P0): pcb-vqpui E513 launch, --jobs 3, gpu-run --status first; read bead deferred ETA+30m with route_s v budget_s per board.
+- Builder next (P1): pcb-s70i3 = E515 diagnose, no job: per-connection diff A0 v S1 alone (runs/builder/e511alone), blockers KK yes/no, KK0-2 FINAL mm; call BLOCKS-NEIGHBOURS (>=4 new opens with KK blocker) or NOISE.
+- E511 stopped 11-12: S1 alone 30 (free 4, via 11, wires 15) v A0 alone 33 (free 2, via 21, wires 10); FR-RIP: S0 kept KK 114 mm, S1 968 mm from identical stage-1 DSN.
+- Next core bet waits on E515's call: NOISE -> bus seeding dead on Aleste, look at other boards' via cause (PSLab 14, 120-ch 16); BLOCKS-NEIGHBOURS -> plan bus + its crossers' layer together, not bus alone.
+- Rule: Aleste-size gains under a shared machine count only after an alone confirm (E514).
 - E513 GO: mppt summed opens <= plain+1 over seeds 0-2, P8000 mean gain >= 5, AmpOne/ThinkerShield/pwm <= plain+1, DRC/shorts equal -> v69 = v63 + rings-only scoped, referee bead.
-- Closed (don't reopen): margin+rings together E508, leftover-time finisher E512, rule-based class per bundle E510, layer limit E509, block-first E450/E507, use_layer all nets E142/E145, via cost E143/E331/E185, dir cost E205, mask floor E432-E464, forced layer change E177/E180, FR window E139/E267/E387/E389, region holds E497/E498, bus flatten E502, rip-up E115/E192/E339, staged fixed order E482, own ribbon seed E485/E492, via spots E083/E084/E242/E339/E501.
+- Closed (don't reopen): own bus seed / protect type E511, margin+rings together E508, leftover-time finisher E512, rule-based class per bundle E510, layer limit E509, block-first E450/E507, use_layer all nets E142/E145, via cost E143/E331/E185, dir cost E205, mask floor E432-E464, forced layer change E177/E180, FR window E139/E267/E387/E389, region holds E497/E498, bus flatten E502, rip-up E115/E192/E339, staged fixed order E482, own ribbon seed E485/E492, locked bus E477, via spots E083/E084/E242/E339/E501.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
