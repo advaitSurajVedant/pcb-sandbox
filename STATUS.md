@@ -1,16 +1,17 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main-bet test ended 11-12: starting the router with our own clock-bus wiring left 30 open connections on Aleste, plain 33, bar was 26. It moved failures (10 fewer needing a layer change, 7 more blocked by wires), it did not remove them. Line closed. No answer needed.
-- Next builder step does two things: launches the pad-rings test (3 runs at once so boards keep their time), then checks without the machine whether the bus start's new failures sit behind the bus wires. That answer only explains the trade; planning the bus and its crossers' layers together was already tried (E478) and failed, so the next main bet moves to other boards' layer-change failures. No answer needed.
-- The review on the strongest model has still not run (since 11-10 00:05); I decide on the usual model, as you accepted. No answer needed.
+- Aleste clock-bus line closed for good: when we started the router with our own bus wiring, few of the new failures sat behind the bus (2 of 26); the failures just moved around, and the router threw most of the bus away. No answer needed.
+- Something you should know: our "three seeds" are three repeats of the same settings, because the outside router (Freerouting) ignores the seed we pass it. Their spread measures how busy the machine was, not chance, so past gates that added up three seeds were looser than they looked. No answer needed.
+- New main-bet test (E516) moves to the P8000 board, where all 17 failures are blocked by other wires and the designer's own bus wiring once cut such failures from 14 to 1. First step, no machine needed: which bus blocks each failure. No answer needed.
+- The pad-rings test (E513) is running, results about 18:30 UTC. The review on the strongest model has not run since 11-10; I decide on the usual model, as you accepted. No answer needed.
 - Your question, still open (tools change): our failure check reading each board's real pad gap (approved 10-28); reply "A for both" in that request. With no answer, we correct those counts by hand.
 - Your question, still open: which router is champion: v63 (A, my pick), point the brief at v63 only (B), or leave v40 (C)? With no answer, C.
 ## Next
-- Builder now (P0): pcb-vqpui E513 launch as e513-20261112, --jobs 3; if gpu-run refuses, stop, no router/ edits; read bead defer = absolute UTC; close, then pcb-s70i3 same step.
-- Builder same step (P1): pcb-s70i3 = E515, no job: NEW = open in S1 not A0, GONE = open in A0 not S1; KK blocker per NEW id; call BLOCKS-NEIGHBOURS (>=4) / MIXED (1-3) / NOISE (0).
-- After E515: new core experiment on via cause off Aleste (PSLab, 120-ch) with targets from v63's newest autopsy, not v40's (brief still shows v40: PSLab via 14, 120-ch via 16).
-- E513 GO: mppt summed opens <= plain+1 over seeds 0-2, P8000 mean gain >= 5, AmpOne/ThinkerShield/pwm <= plain+1, DRC/shorts equal -> v69 = v63 + rings-only scoped, referee bead. Boards at >=97% of time budget: no call, alone pair next.
+- Builder now (P0): pcb-sjk7d = E516 step 1, no job: per open on v68 P8000, blocker nets, bundle id, our v designer layer/mm/path overlap, free width for the whole bundle; call BUNDLE-BLOCKS >=9 / MIXED 5-8 / SINGLES <=4.
+- After 19:15Z: pcb-mn8rf reads E513 (seeds = load replicates; >=97% clock-hit boards get no call). GO (mppt <= plain+1, P8000 gain >= 5, canaries <= plain+1, DRC equal) -> v69 = v63 + rings-only scoped, referee bead.
+- E516 step 2 (lead specs from the table): BUNDLE-BLOCKS -> corridor-width bus lay, fixed, arms plain/corridor/designer-fixed on P8000+karabas when machine free; SINGLES -> stop, core to karabas-nano.
+- Targets come from the v68 autopsy (110 open: wires 58, via 33, walled 13, free 6), not the brief's v40 one.
 - Rule: Aleste-size gains under a shared machine count only after an alone confirm (E514).
 - Closed (don't reopen): own bus seed / protect type E511, bus+crossers layer plan E478, margin+rings together E508, leftover-time finisher E512, rule-based class per bundle E510, layer limit E509, block-first E450/E507, use_layer all nets E142/E145, via cost E143/E331/E185, dir cost E205, mask floor E432-E464, forced layer change E177/E180, FR window E139/E267/E387/E389, region holds E497/E498, bus flatten E502, rip-up E115/E192/E339, staged fixed order E482, own ribbon seed E485/E492, locked bus E477, via spots E083/E084/E242/E339/E501.
 

@@ -1,0 +1,47 @@
+{
+ "id": "E516",
+ "title": "P8000 bus corridor: which bundle wires block the 17 wire opens, then lay the bus where all its wires fit",
+ "directive": "D002",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "On P8000 the opens are wire-blocked, and the designer's bundle copper (fixed) removed 13 of 14 such opens (E227). Plan the bus path as a ribbon corridor wide enough for all its wires before Freerouting, so the bus does not push the other nets out.",
+ "change": "Step 1 (no job, machine busy): from runs/autopsy/fr-keepout@v68-e14-c1/dev-v2-rs2/pcbench__P8000*.json and the routed board, table per wire-blocked open: blocker nets, is a blocker in an 8.5 bundle (which), and per bundle: our layer/mm/vias v the designer's, overlap of our bus path with the designer's path. Step 2 (only on BUNDLE-BLOCKS, machine free): default-off option that lays the blocking bundle along a corridor wide enough for all its wires (pitch x count), fixed, Freerouting routes the rest; one gpu-run job, arms plain / corridor / designer-copper-fixed, P8000 + karabas-nano.",
+ "check": "Step 1 call: BUNDLE-BLOCKS if >= 9 of 17 opens name a bundle-net blocker -> step 2; SINGLES if <= 4 -> stop, lesson, core moves to karabas-nano; between: MIXED, step 2 only on the named bundle. Step 2 GO: corridor arm P8000 opens <= plain - 5 with DRC/shorts equal, karabas-nano <= plain + 1; NO-GO: corridor >= plain.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E216/E229 laid our own ribbon by our path and lost about 8 opens to the path; E227 used the designer's copper. This measures the v68 blockers per open first (the old tables were on v40) and picks the path by corridor width for the whole bundle, not by shortest path.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-12T09:09:37",
+ "by": "lead",
+ "cycle": "20261112-090616-c1",
+ "similar": [
+  {
+   "id": "E330",
+   "score": 0.42
+  },
+  {
+   "id": "E220",
+   "score": 0.37
+  },
+  {
+   "id": "E227",
+   "score": 0.37
+  }
+ ],
+ "tasks": [],
+ "target": "wires on P8000: v68 autopsy (nearest to champion v63) 17 opens, all wires; vias 91 v designer 27; E227 designer bundle copper fixed left 8 opens v 18",
+ "history": [
+  {
+   "when": "2026-11-12T09:09:37",
+   "by": "lead",
+   "cycle": "20261112-090616-c1",
+   "what": "created"
+  }
+ ]
+}

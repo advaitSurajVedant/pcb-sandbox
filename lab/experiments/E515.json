@@ -19,11 +19,11 @@
    "note": "per-connection diff of Aleste alone runs A0 v S1"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The bus is not what blocks the new opens on Aleste: of 26 opens new in the bus-seeded run (S1) only 2 have a clock-bus wire among their blockers (MAP16, MAP17 behind KK0), so MIXED; the open sets mostly reshuffle (23 nets newly open, 23 newly closed, almost disjoint), and Freerouting kept little of the seeded bus (KK2 29 mm of 339). Side fact: Freerouting 2.4.1 gets no random seed (seed_inert alw…",
  "created": "2026-11-12T05:54:05",
  "by": "lead",
  "cycle": "20261112-055116-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261112-055116-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-12T09:07:11",
+   "by": "lead",
+   "cycle": "20261112-090616-c1",
+   "what": "stopped: The bus is not what blocks the new opens on Aleste: of 26 opens new in the bus-seeded run (S1) only 2 have a clock-bus wire among their blockers (MAP16, MAP17 behind KK0), so MIXED; the open sets mostly reshuffle (23 nets newly open, 23 newly closed, almost disjoint), and Freerouting kept…"
   }
- ]
+ ],
+ "ended": "2026-11-12T09:07:11"
 }
