@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E521 checked 3 boards' wire opens against an assumed FR stage; this covers all 11 boards and all causes, with the FR stage read from the log",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-12T14:53:31",
+   "cycle": "20261112-144719-c1",
+   "by": "builder",
+   "note": "offline lost-copper count on v68 unclean boards"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
