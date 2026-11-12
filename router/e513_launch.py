@@ -115,6 +115,7 @@ if __name__ == "__main__":
     ap.add_argument("--tag", default="c1")
     ap.add_argument("--boards", default="")
     ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--jobs", type=int, default=6)
     a = ap.parse_args()
     jobs = build(a.frac, a.tag, [int(x) for x in a.seeds.split(",")], a.boards.split(",") if a.boards else None)
     if a.dry:
@@ -124,7 +125,7 @@ if __name__ == "__main__":
                   {v: e.get(v) for v in ARM_VARS})
         sys.exit(0)
     bad = 0
-    with Pool(min(6, len(jobs))) as p:  # at most 6 Freerouting runs at once
+    with Pool(min(a.jobs, len(jobs))) as p:  # at most 6 Freerouting runs at once
         for r in p.imap_unordered(run, jobs, chunksize=1):
             bad += r.get("status") != "ok"
             print(json.dumps({k: r.get(k) for k in ("board", "arm", "status", "opens", "fr1_wall_s", "mask_bridge")}), flush=True)
