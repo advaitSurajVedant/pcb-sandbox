@@ -25,11 +25,11 @@
    "note": "read 18 runs: NO-GO (karabas mm -69%, Aleste opens +9 over spread)"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Rule-based net class per bundle (no layer limit) only reorders Freerouting's nets (plain bundle mm identical across seeds, class arm varies): it trades bundle length for opens in opposite directions per board. Same-job, 3 seeds, 18 runs on a loaded machine (plain Aleste 71-75 v champion 33-36, compare arms only): Aleste opens 84/77/78 v plain 74/71/75 with bundle mm +14% (1877->2146); karabas 26/…",
  "created": "2026-11-11T15:03:15",
  "by": "lead",
  "cycle": "20261111-150020-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261111-150020-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-11T18:34:55",
+   "by": "lead",
+   "cycle": "20261111-182837-c1",
+   "what": "stopped: Rule-based net class per bundle (no layer limit) only reorders Freerouting's nets (plain bundle mm identical across seeds, class arm varies): it trades bundle length for opens in opposite directions per board. Same-job, 3 seeds, 18 runs on a loaded machine (plain Aleste 71-75 v champion 33…"
   }
- ]
+ ],
+ "ended": "2026-11-11T18:34:55"
 }

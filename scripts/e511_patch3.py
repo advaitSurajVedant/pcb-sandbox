@@ -1,0 +1,5 @@
+p='router/e511_launch.py'; s=open(p).read()
+s=s.replace('def make_plan(arm):','def make_plan(arm, tag=None):')
+s=s.replace('d = OUT / "plans" / arm\n','d = OUT / "plans" / (tag or arm)\n')
+s=s.replace('pf = make_plan(arm)\n        env.update','pf = make_plan(arm, full)\n        env.update')
+open(p,'w').write(s)

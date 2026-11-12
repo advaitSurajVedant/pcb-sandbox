@@ -101,7 +101,8 @@
   "E502",
   "E507",
   "E509",
-  "E510"
+  "E510",
+  "E511"
  ],
  "result": "",
  "owner_note": "",
@@ -873,6 +874,12 @@
    "by": "lead",
    "cycle": "20261111-150020-c1",
    "what": "experiment E510: Own Freerouting net class per bundle (no layer limit) under champion v63 settings: real or noise?"
+  },
+  {
+   "when": "2026-11-11T18:35:32",
+   "by": "lead",
+   "cycle": "20261111-182837-c1",
+   "what": "experiment E511: Aleste: own seed with no oracle: Freerouting routes the KK0-2 clock bus alone, that result seeded movable, then the full run; does it match the designer seed's…"
   }
  ]
 }
