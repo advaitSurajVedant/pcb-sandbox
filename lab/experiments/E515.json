@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E490/E492 compared arms under a shared machine (load-bound, E514); this is the first per-connection diff of two runs alone at the same budget.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-12T06:02:36",
+   "cycle": "20261112-055744-c1",
+   "by": "builder",
+   "note": "per-connection diff of Aleste alone runs A0 v S1"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
