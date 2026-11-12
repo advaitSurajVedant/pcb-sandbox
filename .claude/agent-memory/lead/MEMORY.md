@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [GO on opens but intervention lost on gain seeds (E511 S0/S2) → confirm the surviving seed + bus-mm gate](plan_go_per_seed_mechanism_check.md) — 11-12
 - [Rig GO under clock (E511 S 41 v A 51) → shorts first, plain+arm alone --jobs 1, own --out, before version](plan_rig_go_confirm_alone_before_version.md) — 11-12
 - [Rig runs hit the clock, plain tracks load (E511 6/6 at 9872 s) → no launch beside a job; diag E514](plan_rig_runs_hit_clock_check_load.md) — 11-11
 - [Follow-up drops part of a fix → keep the board that part helped (E513 margin gave ExG 9->2); next-arm launch into read bead](plan_split_fix_drop_part_keep_its_board.md) — 11-11

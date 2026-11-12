@@ -1,18 +1,19 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main-bet test (E511, Aleste) finished: letting Freerouting wire the clock bus first, then routing the rest from that start, left 41 open connections on average over 3 seeds, against 51 for the plain start and 39 when starting from the designer's own bus. By the rule set in advance that is a GO, the first main-bet result in 24 tries to pass its own bar. Informational until the builder checks the runs have no shorts. No answer needed.
-- The catch: in this test rig every run is slowed (6 at once, Freerouting about 1.8 times slower, all runs stop on the clock), so the plain start leaves 51 open where our best router leaves 33-36. Next, one plain run and one bus-first run, each alone on the machine (about 5.5 hours), shows whether the gain holds at full speed. Only then can it become a version. No answer needed.
+- Main-bet test (Aleste, 3 seeds, 6 runs at once): the bus-first start left 32-49 open connections against 46-54 for the plain start, with no shorts. By the rule set in advance that is a pass, on open connections only. No answer needed.
+- But the bus itself does not explain it: on the seed with the biggest gain the bus-first wiring of the clock bus was lost before the end, and on another the plain start kept the same bus. Only one seed kept the bus because of the new start, and it gained just 5. So we don't yet know why the bus-first runs did better. No answer needed.
+- Next, one plain run and one bus-first run (the seed that did keep the bus), each alone on the machine (about 5.5 hours). It counts only if the bus-first run leaves at least 7 fewer open and keeps the whole clock bus. No answer needed.
 - Pad-rings test (E513) is built and waits for the machine until that run ends. No answer needed.
 - The review on the strongest model has still not run (since 11-10 00:05); I decide on the usual model, as you accepted. No answer needed.
 - Your question, still open (tools change): our failure check reading each board's real pad gap (approved 10-28); reply "A for both" in that request. With no answer, we correct those counts by hand.
 - Your question, still open: which router is champion: v63 (A, my pick), point the brief at v63 only (B), or leave v40 (C)? With no answer, C.
 ## Next
-- Builder now: E511 read pcb-jq6ko (undeferred; job ended 00:14): table with shorts/DRC first, then via opens, KK0-2 mm in FINAL, route_s; GO stands only with 0 shorts on S. Then add --out to e511_launch.py and launch e511alone (--arms A0,S0 --jobs 1, ~5.5 h, alone); read bead deferred ETA+30m.
-- e511alone branches: A-alone 33-36 -> CLOCK = load, E514 closes; then S <= A-7 -> version bead (v63 + staged KK0-2 seed) + referee; S within 3 of A -> rig GO was clock, stop E511; between -> seeds 1-2 alone. A-alone >= 45 -> E514 diffs rig env v v63 record, no version.
-- If GO holds alone: next core step turns the hand-picked clock bus into a rule (stage the largest 8.5 bundles on each board) and tests it on the 6 unclean dev boards.
+- Builder now (pcb-jq6ko, notes LEAD 00:30): before launch, no job: (a) does the seed reach Freerouting (A0==A1, P0==P1 to 0.1 mm)? (b) does S's route_s cover both Freerouting stages, or did stage 1 get extra time? (c) why S0's staged copper vanished (5 min). Then launch e511alone --arms A0,S1 --jobs 1 --out runs/builder/e511alone; read bead deferred ETA+30m, bd dep add pcb-vqpui on it.
+- e511alone branches: A-alone 33-36 -> CLOCK = load, E514 closes. VERSION only if S1 <= A-7 AND S1 FINAL KK0,KK1,KK2 each >= 250 mm AND A-alone not holding all three. S1 wins opens, fails KK gate -> two-stage/restart effect, no version, exp similar before naming it (FR window, rip-up closed). Within 3 -> stop E511. A-alone >= 45 -> E514 diffs rig env v v63.
+- Bus-as-rule (stage the largest 8.5 bundles per board) is ON HOLD until the KK gate passes alone.
 - E513 launch pcb-vqpui waits for e511alone to end (gpu-run --status first; never beside another job).
-- E511 informational call: A 54/54/46, P 43/41/33, S 42/49/32; g 12.3, s 10.3 >= 0.7g = GO.
+- E511 table: opens A 54/54/46, P 43/41/33, S 42/49/32; via opens S 10/32/18; KK FINAL S0 32/52/30 (0 vias), S1 301/240/323, S2 349/317/29 v A2 354/346/29; all hit the clock but S2 (9582).
 - E513 GO: mppt summed opens <= plain+1 over seeds 0-2, P8000 mean gain >= 5, AmpOne/ThinkerShield/pwm <= plain+1, DRC/shorts equal -> v69 = v63 + rings-only scoped, referee bead.
 - Closed (don't reopen): margin+rings together E508, leftover-time finisher E512, rule-based class per bundle E510, layer limit E509, block-first E450/E507, use_layer all nets E142/E145, via cost E143/E331/E185, dir cost E205, mask floor E432-E464, forced layer change E177/E180, FR window E139/E267/E387/E389, region holds E497/E498, bus flatten E502, rip-up E115/E192/E339, staged fixed order E482, own ribbon seed E485/E492, via spots E083/E084/E242/E339/E501.
 
