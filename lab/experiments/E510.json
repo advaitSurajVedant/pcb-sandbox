@@ -17,6 +17,12 @@
    "cycle": "20261111-150626-c1",
    "by": "builder",
    "note": "diff class sections plain v ctrl, build 18-run launcher under v63 settings, launch"
+  },
+  {
+   "when": "2026-11-11T18:01:22",
+   "cycle": "20261111-175831-c1",
+   "by": "builder",
+   "note": "read 18 runs: NO-GO (karabas mm -69%, Aleste opens +9 over spread)"
   }
  ],
  "status": "running",
