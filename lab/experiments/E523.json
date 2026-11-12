@@ -19,11 +19,11 @@
    "note": "offline pad-check table all dev boards"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "NO-PREDICATE (offline, stored v68 s0): no static pad check separates ExG from 74Logic/mppt. E508's ring check fires on mppt (3 pads) and ThinkerShield; tight netted-pad-pair counts ExG 47 v mppt 39 v 74Logic 38 (82 at +0.2 mm). Only the legalize deletion count of a plain run separates: ExG 76, P8000 147, ThinkerShield 11, 74Logic 0, mppt 0.",
  "created": "2026-11-12T14:58:28",
  "by": "lead",
  "cycle": "20261112-145516-c1",
@@ -45,6 +45,13 @@
    "by": "lead",
    "cycle": "20261112-145516-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-12T15:04:43",
+   "by": "lead",
+   "cycle": "20261112-150418-c1",
+   "what": "stopped: NO-PREDICATE (offline, stored v68 s0): no static pad check separates ExG from 74Logic/mppt. E508's ring check fires on mppt (3 pads) and ThinkerShield; tight netted-pad-pair counts ExG 47 v mppt 39 v 74Logic 38 (82 at +0.2 mm). Only the legalize deletion count of a plain run separates: ExG…"
   }
- ]
+ ],
+ "ended": "2026-11-12T15:04:43"
 }
