@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E201 routed bundle nets alone and seeded them movable on karabas but stopped on a bundle-on-one-layer count and never measured the full run's opens; E492's own arm was our ribbon planner's bus, not Freerouting's own bus-alone route. This tests the seed source only, on Aleste, against the designer-seed reference in the same job. Escapes E142/E450 (no layer hold), E493 (seed is Freerouting's own wires, already on pad layers), E502 (no flattening: the seed keeps whatever layers/vias FR chose).",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-11T18:38:21",
+   "cycle": "20261111-182837-c1",
+   "by": "builder",
+   "note": "build STAGED arm (FR routes KK0-2 alone, movable seed) and launch 3-arm Aleste job"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
