@@ -17,6 +17,12 @@
    "cycle": "20261111-182837-c1",
    "by": "builder",
    "note": "build STAGED arm (FR routes KK0-2 alone, movable seed) and launch 3-arm Aleste job"
+  },
+  {
+   "when": "2026-11-11T18:56:12",
+   "cycle": "20261111-185302-c1",
+   "by": "builder",
+   "note": "prep arm V: v63 own KK0-2 copper w/ vias as movable seed (no launch)"
   }
  ],
  "status": "running",

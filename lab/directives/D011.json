@@ -3,7 +3,7 @@
  "text": "Why is there a time cap of just 10 minutes? Is that reasonable for the more complicated boards? It should be proportional to board complexity. Not enough time should not be an issue right now. Fix the program just stopping when it can do more.",
  "when": "2026-10-25T11:52:00",
  "source": "to Claude, Oct 25 (pcb 8.2)",
- "status": "planned",
+ "status": "done",
  "reading": "Give each board time in proportion to how hard it is, and stop a router on no progress, not on a 10-minute clock; judge it by connections it still had a free path for.",
  "plan": "E190's last pass halved the free-path opens on the 5 hard boards (54 to 27) but 3 small boards it never touched went unclean, as they did once before with another version. E208 first finds which code change since the champion drops those 3 boards (champion vs today's code with new switches off vs the last-pass version, 2 runs each), puts the champion's code back there, then the Referee scores the last pass alone.",
  "question": "",
@@ -35,7 +35,7 @@
   "E505",
   "E512"
  ],
- "result": "",
+ "result": "Each board's time now grows with the board and the router stops when it makes no progress, not on a 10-minute clock (time plan 8.2). The check you asked for, connections the router left open while a free path existed: on the current best router's 3 test runs only 10, 9 and 5 per run (of about 100 open), and 6 of 110 in the newest failure count; the rest need a layer change (33) or are blocked by other nets' wires (58). Time left when the router stopped: ExG about 590 s, PSLab 150-250 s, 120-channel 100-180 s. A gap-closing step in that leftover time could fix about 5-8 per run, too few to show above run-to-run noise, so we stopped that test (E512). Time is no longer what limits us; layer changes and blocking wires are, and the main bet works on those.",
  "owner_note": "pcb 8.2's time plan (program.md, Goal contract and How we work (8.2); docs/PCB_TIME.md): each board gets 3 s per required connection, at least 10 minutes and at most 2 hours (Aleste about 83 minutes), in a new scoring release (e13); inside the router every time limit is a share of that budget and loops stop on no progress, not on the clock. In Router v40's runs 416 of 694 open connections still had a free path when the large boards hit the 600 s cap.",
  "history": [
   {
@@ -289,6 +289,12 @@
    "by": "lead",
    "cycle": "20261111-184042-c1",
    "what": "experiment E512: Finisher only in the time Freerouting leaves after it stops on no progress"
+  },
+  {
+   "when": "2026-11-11T18:55:30",
+   "by": "lead",
+   "cycle": "20261111-185302-c1",
+   "what": "done: Each board's time now grows with the board and the router stops when it makes no progress, not on a 10-minute clock (time plan 8.2). The check you asked for, connections the router left open while a free path existed: on the current best router's 3 test runs only 10, 9 and 5 per run (of about…"
   }
  ]
 }
