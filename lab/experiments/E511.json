@@ -37,11 +37,11 @@
    "note": "S0 bus loss = FR-RIP: stage-1 Freerouting ripped the movable bus on seed 0 (SES 1-2 paths per KK net, 0 vias), seed 1 kept it; dangling-clean later cut S1 KK1 by 93 mm. Proposal: fixed bus in stage-1 DSN"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Own bus seed on Aleste, run alone (1 seed each, same 9832 s budget): S1 30 open (free 4, via 11, wires 15; partial 0.9909) v plain A0 33 (free 2, via 21, wires 10; 0.9939) - inside the pre-registered 27-36 stop band (version needed <=26). The cause moved (via -10, wires +5, free +2), it did not shrink. Shared-machine S gains 32-49 were load. Second part that fails: Freerouting's first pass rips a…",
  "created": "2026-11-11T18:35:32",
  "by": "lead",
  "cycle": "20261111-182837-c1",
@@ -85,9 +85,16 @@
    "by": "lead",
    "cycle": "20261112-001438-c1",
    "what": "budget +2: Same-job call is GO (A 54/54/46, P 43/41/33, S 42/49/32: g 12.3, s 10.3 >= 0.7g); next: read table with shorts first, then one job running plain and staged alone (one at a time, seed 0) to see whether the gain holds at champion pace"
+  },
+  {
+   "when": "2026-11-12T05:53:54",
+   "by": "lead",
+   "cycle": "20261112-055116-c1",
+   "what": "stopped: Own bus seed on Aleste, run alone (1 seed each, same 9832 s budget): S1 30 open (free 4, via 11, wires 15; partial 0.9909) v plain A0 33 (free 2, via 21, wires 10; 0.9939) - inside the pre-registered 27-36 stop band (version needed <=26). The cause moved (via -10, wires +5, free +2), it di…"
   }
  ],
  "directives": [
   "D012"
- ]
+ ],
+ "ended": "2026-11-12T05:53:54"
 }
