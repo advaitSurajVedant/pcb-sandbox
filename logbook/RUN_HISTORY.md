@@ -595,3 +595,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-10 03:30 | referee | ok | 3 | 6/233 (85.3k) | 0 | 0 | 8e902bc33 | Nothing has changed. The gate for v66 (pcb-hsb0b) failed and the lead hasn't ruled on it.… |
 | | logbook | | | | | | 0a521df60 | run history and failures updated |
 
+job-wait e513-20261112-20261112-060155 180
