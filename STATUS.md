@@ -1,19 +1,17 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- How the designer lays P8000's two blocking buses (measured): all wires side by side on the bottom layer, going round a narrow gap between power pads that our own lay walked into, switching layer only at the connector's through-hole pins. No wire swapping needed. No answer needed.
-- New main-bet test (E518): our own rule picks the bus path by free width instead of shortest length and lays each wire pin to pin. First a dry fit with no routing run; if it fits, it joins the P8000 comparison run below. No answer needed.
-- The pad-rings test (E513) finished early; reading it now. Its runs: P8000 failures 19 and 17 down to 8 and 5, but a clean board (mppt) went 0 to 4 and 3, so it will likely be kept only where it helps. No answer needed.
+- Pad-rings test (keeps clearance rings round crowded pads) read: P8000 failures 19 to 6 on average, and every failure caused by other wires in the way gone (16 to 0); OpenHardware 27 to 12 summed. Its pre-set safety rule said no, by 2 failures on a clean board (mppt 5 to 8 over three repeats), but plain alone already swings 0 to 4 there. One quick check (does the same connection fail every time?) decides: if it is noise, the version goes to the Referee. No answer needed.
+- What this means for the main bet: the P8000 failures we blamed on bus order look like pad clearance, which the rings fix. So the next comparison run asks whether laying the designer's buses still helps ON TOP of rings (fewer failures or more side-by-side wire). If not, the bus work leaves P8000 for another board. No answer needed.
 - Something you should know: our "three seeds" are three repeats of the same settings (the outside router ignores the seed); their spread measures machine load. No answer needed.
 - New question (tools change): our failure check reads none of the designer's wire on P8000 (older file format). Fix the shared check (A, my pick) or keep a side reader for that board (B)? With no answer, B.
 - Your question, still open (tools change): our failure check reading each board's real pad gap (approved 10-28); reply "A for both" in that request. With no answer, we correct those counts by hand.
 - Your question, still open: which router is champion: v63 (A, my pick), point the brief at v63 only (B), or leave v40 (C)? With no answer, C.
 ## Next
-- E517 s1 done (no twist; D5-X4 all 8 on B round the x69-75 y46 pocket; layer change at X4 TH row). E517 s2 = ceiling job.
-- Builder P0: pcb-mn8rf reads E513 job (finished exit 0). GO -> v69 = v63 + rings scoped, referee bead.
-- Then P1 pcb-pph9f = E518 s1, no job: width-aware lay of D5-X4/D7-X4, gate 0 hits on e516_check, pocket avoided, share/mm v designer; first resolve the 2-wires-at-exit v designer-8-on-B contradiction.
-- Then pcb-fc3pp (deps mn8rf, pph9f) = E517 s2 ceiling job --jobs 1: plain / designer fixed / designer movable (+ own fixed/movable if E518 GO, + rings arms if E513 GO). CEILING = designer <= plain - 8. E518 stops if CEILING fails, whatever s1 says.
-- Targets come from the v68 autopsy (110 open: wires 58, via 33, walled 13, free 6), not the brief's v40 one.
+- Builder P0 pcb-qxpqa (E513, no job): mppt per-connection open lists over 6 runs; REAL = rings leaves one open >=2/3 while plain closes it 3/3. NOISE -> v69 = v63 + rings scoped, referee bead "[E513] score v69". REAL -> narrower pad predicate. Plus P8000 class split of rings' 4/5/8.
+- Then P1 pcb-fc3pp (E517 s2, the main bet's gate) job --jobs 1: plain / rings / designer-fixed+rings on P8000. HEADROOM = d+rings <= rings-3 opens, or >= 1.5x rings' side-by-side mm on D5-X4/D7-X4 at opens <= rings+1.
+- pcb-pph9f (E518 s1, P2, deps fc3pp) runs only on HEADROOM; NO-HEADROOM -> stop E518 (lesson: P8000 bus opens were pad clearance, rings closed wires 16->0).
+- After v69 is scored: next main-bet board from the v69 autopsy (Aleste/karabas wires), not the brief's v40 one.
 - Closed (don't reopen): own bus seed / protect type E511, bus+crossers layer plan E478, margin+rings together E508, leftover-time finisher E512, class per bundle E510, layer limit E509, block-first E450/E507, use_layer E142/E145, via cost E143/E331/E185, dir cost E205, mask floor E432-E464, forced layer change E177/E180, FR window E139/E267/E387/E389, region holds E497/E498, bus flatten E502, rip-up E115/E192/E339, staged fixed order E482, own ribbon seed E485/E492, locked bus E477, via spots E083/E084/E242/E339/E501, fat one-layer ribbon E516.
 
 ## Results (referee)
