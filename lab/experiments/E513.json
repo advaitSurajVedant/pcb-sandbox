@@ -1,0 +1,49 @@
+{
+ "id": "E513",
+ "title": "Pad spacing rings only (no margin) on ring-flagged boards: keep P8000's gain without mppt's loss",
+ "directive": "D012",
+ "line": "",
+ "lever": "finish",
+ "hypothesis": "The pad rings close P8000's wire-blocked opens (legalize no longer deletes Freerouting's wires) and the +0.005 mm margin is what costs mppt-2420-hc its clean run, as it cost 74Logic",
+ "change": "router: an arm that sets only the pad-ring rules (PCB_E506_PAD path) where the E508 ring check fires, never the +0.005 mm margin; other boards unchanged",
+ "check": "same job, seeds 0-2, plain v rings-only on mppt-2420-hc and P8000 (+ seed 0 on AmpOne, ThinkerShield, pwm-2420-lus): GO = mppt summed opens <= plain+1, P8000 mean gain >= 5, others <= plain+1, DRC/shorts equal; then v69 = v63 settings + rings-only scoped",
+ "budget": 6,
+ "why_budget": "",
+ "why_new": "E506/E508 handed Freerouting margin + pad rings together; the margin alone lost 74Logic. This arm drops the margin and keeps only the pad rings, on the 6 boards the ring check flags, to learn whether mppt's loss is the margin's",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-11T19:00:01",
+ "by": "lead",
+ "cycle": "20261111-185810-c1",
+ "similar": [
+  {
+   "id": "E508",
+   "score": 0.32
+  },
+  {
+   "id": "E171",
+   "score": 0.22
+  }
+ ],
+ "tasks": [],
+ "target": "wires on P8000, free on mppt-2420-hc: same-job E508 seeds 0-2, plain P8000 19/18/24 opens (wires 17/16/21) -> rings+margin 6/6/3 (wires 0), margin-only arm still 17 wires; but mppt plain 1/0/1 -> rings+margin 3/4/2",
+ "history": [
+  {
+   "when": "2026-11-11T19:00:01",
+   "by": "lead",
+   "cycle": "20261111-185810-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-11-11T19:02:16",
+   "by": "lead",
+   "cycle": "20261111-185810-c1",
+   "what": "budget +3: lab.py counts each step's start and end notes as 2 steps (E508 6/8 = 3 real); E513 needs build, launch, read = 3 real steps"
+  }
+ ]
+}

@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Follow-up drops part of a fix → keep the board that part helped (E513 margin gave ExG 9->2); next-arm launch into read bead](plan_split_fix_drop_part_keep_its_board.md) — 11-11
 - [Target from stale autopsy (E512 62 free = v40; v68 has 6 of 110) → quote newest autopsy summary in --target](plan_target_from_stale_autopsy.md) — 11-11
 - [Own seed unlike oracle (E511 0 vias v 10) → rewrite NO-GAIN branch pre-launch, add champion-copper arm](plan_seed_not_comparable_rewrite_nogain_branch.md) — 11-11
 - [Only win is oracle seed, own ribbon fails → test non-oracle seed source same job before Direction RFC (E511); word-similar ≠ new](plan_only_win_test_seed_source_before_direction_rfc.md) — 11-11
