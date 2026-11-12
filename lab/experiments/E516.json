@@ -17,6 +17,12 @@
    "cycle": "20261112-090616-c1",
    "by": "builder",
    "note": "table P8000 wire-blocked opens by blocker bundle"
+  },
+  {
+   "when": "2026-11-12T09:27:36",
+   "cycle": "20261112-092225-c1",
+   "by": "builder",
+   "note": "s2: own fat-wire lay of 8 blocking bundles + checker (paper test, no job)"
   }
  ],
  "status": "running",
