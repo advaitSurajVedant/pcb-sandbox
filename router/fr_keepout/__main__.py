@@ -733,6 +733,8 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
     text, info["board_rules"] = board_rules.apply_board_rules(text, sexpr.parse_file(inp), minima)
     if os.environ.get("PCB_E508") == "1":  # E508 (default off): E506 arm B (rings + 0.005 mm margin) only when the board's own ring check fires
         text, info["e508"] = board_rules.e508_scoped(text, sexpr.parse_file(inp))
+    if os.environ.get("PCB_E513") == "1":  # E513 (default off): pad rings only (no margin) where the E508 ring check fires
+        text, info["e513"] = board_rules.e508_scoped(text, sexpr.parse_file(inp), margin_mm=0.0)
     if os.environ.get("PCB_E506_PAD") == "1":  # E506 (default off): scoped pad-local clearance rings
         text, info["e506_pad"] = board_rules.scoped_pad_rules(text, sexpr.parse_file(inp))
     if os.environ.get("PCB_E506_MARGIN"):  # E506 (default off): mm added to every DSN clearance

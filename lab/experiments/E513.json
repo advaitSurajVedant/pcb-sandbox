@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E506/E508 handed Freerouting margin + pad rings together; the margin alone lost 74Logic. This arm drops the margin and keeps only the pad rings, on the 6 boards the ring check flags, to learn whether mppt's loss is the margin's",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-11T19:03:20",
+   "cycle": "20261111-185810-c1",
+   "by": "builder",
+   "note": "build rings-only switch, launcher, dry DSN check"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
