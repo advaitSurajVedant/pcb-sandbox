@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Offline count undercounts its ground-truth board (E522 P8000 5 v 17) → floor, split boards, override; ExG lost → E523](plan_offline_count_is_floor_check_ground_truth.md) — 11-12
 - [Launch bead lacked PCB_STAGES for a per-stage read rule (E520); E521 NEVER-LAID karabas/PSLab → E522 all boards](plan_launch_bead_needs_stages_flag.md) — 11-12
 - [Oracle arm won via control mechanism (E517 plain legalize del 147/seed, dfr 0) → per-arm deletion rows, PAD-LEGALITY rule](plan_oracle_arm_wins_via_control_mechanism.md) — 11-12
 - [Gate unreachable mid-job (E517 dfr 11 >= rings 11) → stop gated exp now, force-close bead, read = verdict; E520 karabas ceiling](plan_gate_decided_before_job_ends.md) — 11-12
