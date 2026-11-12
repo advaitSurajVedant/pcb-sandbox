@@ -23,6 +23,18 @@
    "cycle": "20261111-185302-c1",
    "by": "builder",
    "note": "prep arm V: v63 own KK0-2 copper w/ vias as movable seed (no launch)"
+  },
+  {
+   "when": "2026-11-12T03:33:09",
+   "cycle": "20261112-032905-c1",
+   "by": "builder",
+   "note": "read-only: find stage where S0 staged bus copper was lost"
+  },
+  {
+   "when": "2026-11-12T03:35:11",
+   "cycle": "20261112-032905-c1",
+   "by": "builder",
+   "note": "S0 bus loss = FR-RIP: stage-1 Freerouting ripped the movable bus on seed 0 (SES 1-2 paths per KK net, 0 vias), seed 1 kept it; dangling-clean later cut S1 KK1 by 93 mm. Proposal: fixed bus in stage-1 DSN"
   }
  ],
  "status": "running",
