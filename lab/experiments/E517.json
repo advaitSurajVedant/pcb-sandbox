@@ -37,11 +37,11 @@
    "note": "s3 read: NO-HEADROOM. plain 19/16/16, rings 5/2/4, dfr 5/6/6; other-net opens rings 2.7 v dfr 5.7; rings leave 0 opens on D5-X4/D7-X4 nets; legalize deleted 147 (plain) v 0 (rings, dfr): dfr gain over plain = legal copper at pads, not bus order; runs/builder/e517/READ.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "NO-HEADROOM for a bus lay on P8000 (job e517-ceiling, seeds 0-2, same job): plain 19/16/16 opens, pad rings 5/2/4, designer's two buses fixed + rings 5/6/6. The fixed arm had 0 opens on its 35 fixed nets and 5/6/6 on the other 37 nets (rings alone 2.7 there): holding the designer's bus order pushes failures onto neighbours. The part that fails on plain P8000 is the legalize step: it deleted 147 l…",
  "created": "2026-11-12T09:40:26",
  "by": "lead",
  "cycle": "20261112-093749-c1",
@@ -79,6 +79,13 @@
    "by": "lead",
    "cycle": "20261112-100448-c1",
    "what": "budget +1: Launch took 2 steps (gpu-run refuses uncommitted code); the read of the 9-run P8000 job (pcb-32nid) needs one more step. One extension only."
+  },
+  {
+   "when": "2026-11-12T14:42:40",
+   "by": "lead",
+   "cycle": "20261112-144203-c1",
+   "what": "stopped: NO-HEADROOM for a bus lay on P8000 (job e517-ceiling, seeds 0-2, same job): plain 19/16/16 opens, pad rings 5/2/4, designer's two buses fixed + rings 5/6/6. The fixed arm had 0 opens on its 35 fixed nets and 5/6/6 on the other 37 nets (rings alone 2.7 there): holding the designer's bus ord…"
   }
- ]
+ ],
+ "ended": "2026-11-12T14:42:40"
 }

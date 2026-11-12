@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Oracle arm won via control mechanism (E517 plain legalize del 147/seed, dfr 0) → per-arm deletion rows, PAD-LEGALITY rule](plan_oracle_arm_wins_via_control_mechanism.md) — 11-12
 - [Gate unreachable mid-job (E517 dfr 11 >= rings 11) → stop gated exp now, force-close bead, read = verdict; E520 karabas ceiling](plan_gate_decided_before_job_ends.md) — 11-12
 - [Score bead "deferred" per handoff was OPEN (v69) → bd show + abs defer; v69 no neck: acts ExG/pwm only, v67 no-gain](plan_referee_bead_defer_check.md) — 11-12
 - [Oracle arm fixed 35/72 nets not 2 buses (E517 dfr) → split fixed v other nets in read rule; dup read bead tz slip](plan_oracle_arm_fixes_more_than_target.md) — 11-12
