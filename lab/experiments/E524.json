@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E523 forbade a run-dependent predicate; its offline check showed only the plain run's legalize deletion count separates ExG (76) and P8000 (147) from 74Logic and mppt (0). E506/E508 applied the margin to every board or by a pad check that also fires on mppt.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-12T15:10:31",
+   "cycle": "20261112-150418-c1",
+   "by": "builder",
+   "note": "s1 offline: plain legalize deletions 0 on all clean/hurt boards, ExG 41, P8000 147, Thinker 11; R fits time. CALL GO-R T=20 (arm must carry rings)"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
