@@ -1,14 +1,15 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main-bet test (E511, Aleste) is built, launch this step: our only win came from starting the router with the designer's own clock-bus wiring (36 open connections against 46). This test starts it instead with Freerouting's own wiring of that bus, routed alone first. That wiring has no layer changes and is a third shorter than the designer's, so a loss would say "a straight, single-layer bus doesn't help", not that planning buses is wrong; the next test would then use a bus wiring with layer changes. One job, about 5-6 hours. No answer needed.
-- Missing spacing rules fix (E508): helps ExG (9 -> 2 open connections) but on mppt left 3, 4, 2 open against 1, 0, 1 over three runs, so it costs a clean board. The builder writes the call and cause next; I expect to stop it. No answer needed.
+- Main-bet test (E511, Aleste) is running since 18:46, about 6 hours: it starts the router with Freerouting's own wiring of the clock bus (no layer changes) instead of the designer's (our only win: 36 open connections against 46). Meanwhile the builder prepares the next start wiring, our champion's own bus wiring with its layer changes, so it can launch at once if this one doesn't help. No answer needed.
+- Missing spacing rules fix (E508): its last job is done. It helps ExG (9 -> 2 open connections) but mppt left 9 open over three runs against 2, so it costs a clean board; the builder reads it next and I expect to stop it. No answer needed.
 - New side test (E512): Freerouting often stops for lack of progress before its time is up (Aleste used 77-91% of its time). First a no-cost check of how many seconds are left on the unfinished boards; if enough, our gap-closing step runs only in those seconds, so it can't take time from Freerouting (the last try took 12% and lost a clean board). No answer needed.
 - The review on the strongest model has still not run (since 11-10 00:05); I decide on the usual model, as you accepted. No answer needed.
 - Your question, still open (tools change): our failure check reading each board's real pad gap (approved 10-28); reply "A for both" in that request. With no answer, we correct those counts by hand.
 - Your question, still open: which router is champion: v63 (A, my pick), point the brief at v63 only (B), or leave v40 (C)? With no answer, C.
 ## Next
-- Builder: pcb-xsprj E511 launch (P0; optional arm V = v63's own bus copper with vias, if found in 10 min; read bead deferred to ETA+30m), then pcb-1kz3k E508 read (P1), then pcb-qrsms E512 leftover-time table (P2, no job).
+- Builder: pcb-1kz3k E508 read (P1, no relaunch), pcb-qrsms E512 leftover-time table (P2, no job), pcb-eqov2 E511 arm V prep (P2, no launch; E511 budget 4). E511 read pcb-jq6ko deferred to 11-12 09:16Z; each PLAN: gpu-run --status e511-20261111-184536, undefer if done early.
+- No launches until E511's job ends (6 runs on the machine).
 - E511 call (seed means, same job): g = PLAIN - DESIGNER-P (< 7 = void); s = PLAIN - STAGED; s >= 0.7g GO, s <= 0.3g NO-GAIN -> next seed with vias (not a Direction RFC), between = seed-wise majority.
 - E508: stop with lesson (rule part + pad gap) after its read. E512 gate: clean >= 46 every seed, then opens below v63's 99-109.
 - Every launch: same-job plain arm, <=6 runs at once (E510's 18 gave plain Aleste 71-75 v champion 33-36).
