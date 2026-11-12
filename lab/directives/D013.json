@@ -25,7 +25,8 @@
   "E475",
   "E476",
   "E477",
-  "E519"
+  "E519",
+  "E520"
  ],
  "result": "",
  "owner_note": "",
@@ -185,6 +186,12 @@
    "by": "lead",
    "cycle": "20261112-111236-c1",
    "what": "experiment E519: karabas-nano: which bundles' wires block the 11 wire opens (v68), and does the designer's copper for them pass our checker"
+  },
+  {
+   "when": "2026-11-12T14:27:37",
+   "by": "lead",
+   "cycle": "20261112-142046-c1",
+   "what": "experiment E520: karabas-nano ceiling: does the designer's copper of bundles #17 #0 #7 #18 (U1-U6, U1-U2, RN1-U2), fixed with its vias, cut opens v plain in one job?"
   }
  ]
 }
