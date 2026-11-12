@@ -25,11 +25,11 @@
    "note": "report: CLOCK; FR 1.8x slower per pass, 6 v 8 passes"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "CLOCK confirmed: the rig's plain arm is not stripped, it is load-bound. Plain Aleste alone on the machine (e511alone A0, budget 9832 s) left 33 open (free 2, via 21, wires 10; 552 vias), inside v63's 33-36; the same arm 6 at once left 46-54 and 18 at once 71-75 (Freerouting 1.8x slower per pass, 6 v 8 passes, all hit the clock). Same-job arm gains on Aleste under a shared machine are load-confoun…",
  "created": "2026-11-11T22:09:50",
  "by": "lead",
  "cycle": "20261111-220638-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261112-001438-c1",
    "what": "budget +1: Step 1 called CLOCK (FR passes 1.8x slower in the rig); step 2 reads the plain run alone from the shared alone-job to separate load from rig env"
+  },
+  {
+   "when": "2026-11-12T03:30:27",
+   "by": "lead",
+   "cycle": "20261112-032905-c1",
+   "what": "stopped: CLOCK confirmed: the rig's plain arm is not stripped, it is load-bound. Plain Aleste alone on the machine (e511alone A0, budget 9832 s) left 33 open (free 2, via 21, wires 10; 552 vias), inside v63's 33-36; the same arm 6 at once left 46-54 and 18 at once 71-75 (Freerouting 1.8x slower per…"
   }
- ]
+ ],
+ "ended": "2026-11-12T03:30:27"
 }
