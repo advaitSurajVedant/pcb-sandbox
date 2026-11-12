@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E216/E229 laid our own ribbon by our path and lost about 8 opens to the path; E227 used the designer's copper. This measures the v68 blockers per open first (the old tables were on v40) and picks the path by corridor width for the whole bundle, not by shortest path.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-12T09:11:22",
+   "cycle": "20261112-090616-c1",
+   "by": "builder",
+   "note": "table P8000 wire-blocked opens by blocker bundle"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
