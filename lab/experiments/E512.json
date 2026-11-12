@@ -19,11 +19,11 @@
    "note": "measure leftover time from v63 scored runs, no job"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The target was stale: 62 free opens came from v40's autopsy. On v63's 3 dev runs free opens are 10/9/5 per seed (Aleste 2-4, ExG 0-4, 120-ch 2, Balthazar 1, P8000 0-1), and v68's autopsy has 6 of 110. Time left when Freerouting stops: ExG ~590 s, 120-ch 100-180 s, PSLab 150-250 s, Aleste -34/346/164 s. A finisher run only in that time could close ~5-8 opens per seed, inside the 99-109 noise band.…",
  "created": "2026-11-11T18:44:13",
  "by": "lead",
  "cycle": "20261111-184042-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261111-184042-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-11T18:53:46",
+   "by": "lead",
+   "cycle": "20261111-185302-c1",
+   "what": "stopped: The target was stale: 62 free opens came from v40's autopsy. On v63's 3 dev runs free opens are 10/9/5 per seed (Aleste 2-4, ExG 0-4, 120-ch 2, Balthazar 1, P8000 0-1), and v68's autopsy has 6 of 110. Time left when Freerouting stops: ExG ~590 s, 120-ch 100-180 s, PSLab 150-250 s, Aleste -…"
   }
- ]
+ ],
+ "ended": "2026-11-11T18:53:46"
 }

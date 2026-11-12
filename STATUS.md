@@ -1,19 +1,19 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main-bet test (E511, Aleste) is running since 18:46, about 6 hours: it starts the router with Freerouting's own wiring of the clock bus (no layer changes) instead of the designer's (our only win: 36 open connections against 46). Meanwhile the builder prepares the next start wiring, our champion's own bus wiring with its layer changes, so it can launch at once if this one doesn't help. No answer needed.
-- Missing spacing rules fix (E508): its last job is done. It helps ExG (9 -> 2 open connections) but mppt left 9 open over three runs against 2, so it costs a clean board; the builder reads it next and I expect to stop it. No answer needed.
-- New side test (E512): Freerouting often stops for lack of progress before its time is up (Aleste used 77-91% of its time). First a no-cost check of how many seconds are left on the unfinished boards; if enough, our gap-closing step runs only in those seconds, so it can't take time from Freerouting (the last try took 12% and lost a clean board). No answer needed.
+- Main-bet test (E511, Aleste) is running since 18:46, about 6 hours: it starts the router with Freerouting's own wiring of the clock bus (no layer changes) instead of the designer's (our only win: 36 open connections against 46). The builder now prepares the next start wiring, our champion's own bus wiring with its layer changes, so it can launch at once if this one doesn't help. No answer needed.
+- Missing spacing rules fix (E508): its last job is done. It helps ExG (9 -> 2 open connections) but mppt left 9 open over three runs against 2, so it costs a clean board; the builder reads it after the prep above and I expect to stop it. No answer needed.
+- Stopped the side test on Freerouting's leftover time (E512): on the best router only 5-10 connections per run still had a free path when it stopped (the 62 came from an older router), too few to show above run-to-run noise. The biggest causes now are other nets' wires in the way (58 of 110) and needed layer changes (33). No answer needed.
 - The review on the strongest model has still not run (since 11-10 00:05); I decide on the usual model, as you accepted. No answer needed.
 - Your question, still open (tools change): our failure check reading each board's real pad gap (approved 10-28); reply "A for both" in that request. With no answer, we correct those counts by hand.
 - Your question, still open: which router is champion: v63 (A, my pick), point the brief at v63 only (B), or leave v40 (C)? With no answer, C.
 ## Next
-- Builder: pcb-1kz3k E508 read (P1, no relaunch), pcb-qrsms E512 leftover-time table (P2, no job), pcb-eqov2 E511 arm V prep (P2, no launch; E511 budget 4). E511 read pcb-jq6ko deferred to 11-12 09:16Z; each PLAN: gpu-run --status e511-20261111-184536, undefer if done early.
-- No launches until E511's job ends (6 runs on the machine).
-- E511 call (seed means, same job): g = PLAIN - DESIGNER-P (< 7 = void); s = PLAIN - STAGED; s >= 0.7g GO, s <= 0.3g NO-GAIN -> next seed with vias (not a Direction RFC), between = seed-wise majority.
-- E508: stop with lesson (rule part + pad gap) after its read. E512 gate: clean >= 46 every seed, then opens below v63's 99-109.
+- Builder: pcb-eqov2 E511 arm V prep (P1, no launch), then pcb-1kz3k E508 read (P2, no relaunch). E511 read pcb-jq6ko deferred to 11-12 09:16Z; each PLAN: gpu-run --status e511-20261111-184536, undefer if done early.
+- No launches until E511's job ends (6 runs on the machine). Third slot free: pick it from v68's autopsy (wires 58: P8000 17, Aleste 13, karabas 11, PSLab 9) after E508 closes; E397 already found Freerouting's own wires block most, so not another "who blocks" diag.
+- E511 call (seed means, same job): g = PLAIN - DESIGNER-P (< 7 = void); s = PLAIN - STAGED; s >= 0.7g GO, s <= 0.3g NO-GAIN -> next seed with vias (arm V), between = seed-wise majority.
+- E508: stop with lesson (rule part + pad gap) after its read; D012 then has no carrier, so the third slot should also serve it (via on Aleste 17, karabas 7, 120-ch 6 on v68). D011 marked done (time not the limit; free 6 of 110).
 - Every launch: same-job plain arm, <=6 runs at once (E510's 18 gave plain Aleste 71-75 v champion 33-36).
-- Closed (don't reopen): rule-based class per bundle E510, layer limit E509, block-first E450/E507, use_layer all nets E142/E145, via cost E143/E331/E185, dir cost E205, mask floor E432-E464, forced layer change E177/E180, FR window E139/E267/E387/E389, region holds E497/E498, bus flatten E502, rip-up E115/E192/E339, staged fixed order E482, own ribbon seed E485/E492.
+- Closed (don't reopen): leftover-time finisher E512, rule-based class per bundle E510, layer limit E509, block-first E450/E507, use_layer all nets E142/E145, via cost E143/E331/E185, dir cost E205, mask floor E432-E464, forced layer change E177/E180, FR window E139/E267/E387/E389, region holds E497/E498, bus flatten E502, rip-up E115/E192/E339, staged fixed order E482, own ribbon seed E485/E492.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
