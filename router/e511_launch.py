@@ -22,7 +22,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 FR = ROOT / "runs/structure-freeze/dev-v2-rs2"
-OUT = ROOT / "runs/builder/e511"
 BOARD = "pcbench__Aleste-520EX_aleste"
 KEY = "1efb10c525127ea8"
 KK = ["/Clocks & CRTC/KK0", "/Clocks & CRTC/KK1", "/Clocks & CRTC/KK2"]
@@ -38,6 +37,8 @@ FLAGS = ["--grid-net-width", "--reroute-net-width", "--mask-clearance", "--grid-
 def arg(name, default):
     return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else default
 
+
+OUT = ROOT / arg("--out", "runs/builder/e511")
 
 dry = "--dry" in sys.argv
 jobs = int(arg("--jobs", 6))
