@@ -1,19 +1,20 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Aleste clock-bus line closed for good: when we started the router with our own bus wiring, few of the new failures sat behind the bus (2 of 26); the failures just moved around, and the router threw most of the bus away. No answer needed.
-- Something you should know: our "three seeds" are three repeats of the same settings, because the outside router (Freerouting) ignores the seed we pass it. Their spread measures how busy the machine was, not chance, so past gates that added up three seeds were looser than they looked. No answer needed.
-- New main-bet test (E516) moves to the P8000 board, where all 17 failures are blocked by other wires and the designer's own bus wiring once cut such failures from 14 to 1. First step, no machine needed: which bus blocks each failure. No answer needed.
-- The pad-rings test (E513) is running, results about 18:30 UTC. The review on the strongest model has not run since 11-10; I decide on the usual model, as you accepted. No answer needed.
+- Aleste clock-bus line closed for good: with our own bus wiring the failures just moved around (2 of 26 new ones sat behind the bus). No answer needed.
+- Something you should know: our "three seeds" are three repeats of the same settings, because the outside router (Freerouting) ignores the seed; their spread measures machine load, not chance. No answer needed.
+- Main-bet test (E516) on the P8000 board: its first step found 14 of the 17 failures sit behind 8 of the board's buses (two of them, 8 and 5 wires wide, block 12). Next we lay those buses ourselves, from the bare board, and check them on paper against the designer's before any router run. No answer needed.
+- The pad-rings test (E513) is running, results about 18:30 UTC. No answer needed.
+- New question (tools change): our failure check reads none of the designer's wire on P8000 (older file format), so that board's designer numbers in the brief are wrong. Fix the shared check (A, my pick) or keep a side reader for that board (B)? With no answer, B.
 - Your question, still open (tools change): our failure check reading each board's real pad gap (approved 10-28); reply "A for both" in that request. With no answer, we correct those counts by hand.
 - Your question, still open: which router is champion: v63 (A, my pick), point the brief at v63 only (B), or leave v40 (C)? With no answer, C.
 ## Next
-- Builder now (P0): pcb-sjk7d = E516 step 1, no job: per open on v68 P8000, blocker nets, bundle id, our v designer layer/mm/path overlap, free width for the whole bundle; call BUNDLE-BLOCKS >=9 / MIXED 5-8 / SINGLES <=4.
-- After 19:15Z: pcb-mn8rf reads E513 (seeds = load replicates; >=97% clock-hit boards get no call). GO (mppt <= plain+1, P8000 gain >= 5, canaries <= plain+1, DRC equal) -> v69 = v63 + rings-only scoped, referee bead.
-- E516 step 2 (lead specs from the table): BUNDLE-BLOCKS -> corridor-width bus lay, fixed, arms plain/corridor/designer-fixed on P8000+karabas when machine free; SINGLES -> stop, core to karabas-nano.
+- Builder now (P0): pcb-zydvu = E516 step 2, no job: own lay of the 8 blocking bundles (fat wire then split, bare-board path, designer file not read by lay code), same checker on designer copper as control, crossers from pins; call FITS / PARTIAL (D5-X4 + D7-X4) / GAP / NONE.
+- After 19:15Z: pcb-mn8rf reads E513. GO (mppt <= plain+1, P8000 gain >= 5, canaries <= plain+1, DRC equal) -> v69 = v63 + rings-only scoped, referee bead.
+- Then pcb-fc3pp (deps: zydvu + mn8rf): one P8000 job, --jobs 1, arms plain / own fixed / designer fixed / designer movable. Oracle C > plain - 8 opens -> stop E516; GO = own <= plain - 6 and wire opens <= 7.
+- E516 budget 5 (s1 done). P8000 gates use scripts/e516_blockers.py's parse, not autopsy bundle mm.
 - Targets come from the v68 autopsy (110 open: wires 58, via 33, walled 13, free 6), not the brief's v40 one.
-- Rule: Aleste-size gains under a shared machine count only after an alone confirm (E514).
-- Closed (don't reopen): own bus seed / protect type E511, bus+crossers layer plan E478, margin+rings together E508, leftover-time finisher E512, rule-based class per bundle E510, layer limit E509, block-first E450/E507, use_layer all nets E142/E145, via cost E143/E331/E185, dir cost E205, mask floor E432-E464, forced layer change E177/E180, FR window E139/E267/E387/E389, region holds E497/E498, bus flatten E502, rip-up E115/E192/E339, staged fixed order E482, own ribbon seed E485/E492, locked bus E477, via spots E083/E084/E242/E339/E501.
+- Closed (don't reopen): own bus seed / protect type E511, bus+crossers layer plan E478, margin+rings together E508, leftover-time finisher E512, class per bundle E510, layer limit E509, block-first E450/E507, use_layer E142/E145, via cost E143/E331/E185, dir cost E205, mask floor E432-E464, forced layer change E177/E180, FR window E139/E267/E387/E389, region holds E497/E498, bus flatten E502, rip-up E115/E192/E339, staged fixed order E482, own ribbon seed E485/E492, locked bus E477, via spots E083/E084/E242/E339/E501.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.

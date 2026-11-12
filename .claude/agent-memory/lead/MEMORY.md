@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Blocker diag on routed board → own lay gated on bare board, designer = checker control (E516 s2); autopsy P8000 0 mm](plan_diag_measured_on_routed_board_gate_on_bare.md) — 11-12
 - [Next target from brief v40, not newest autopsy (via-off-Aleste 16 v wires 58); FR seeds inert = load replicates (E516)](plan_next_target_check_newest_autopsy_seed_inert.md) — 11-12
 - [Diag branch consequence = closed exp (E515 BLOCKS-NEIGHBOURS → E478) → exp similar per branch, set math + MIXED gap](plan_diag_branch_consequence_check_similar.md) — 11-12
 - [Alone confirm missed, cause moved not shrank (E511 S1 30 v 33, via -10 wires +5) → stop, per-conn diff diag E515](plan_alone_confirm_failed_cause_moved.md) — 11-12
