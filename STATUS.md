@@ -1,16 +1,16 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main bet, wire-grouping test stopped: giving each bundle its own wire class in Freerouting (the outside router we use) only reshuffles the order it routes nets in. Over 3 runs per board it left more open connections on Aleste (77-84 against 71-75) and PSLab, fewer on karabas (26-32 against 36-40) but with far less wire kept side by side there. No rule of this kind helps every board. No answer needed.
-- New main-bet test (E511, Aleste): our only win so far came from starting the router with the designer's own clock-bus wiring (36 open connections against 46). This test starts it instead with Freerouting's own wiring of that bus, routed alone first. If that also wins, we have a way to plan buses that needs no designer board. If it doesn't, the designer's exact wire paths are what help, and I will ask you to change the main bet's direction. One job, about 5-6 hours. No answer needed.
-- Missing spacing rules fix: helps ExG (9 -> 2 open connections) but on mppt left 3, 4, 2 open against 1, 0, 1 over three runs, so it costs a clean board. The builder writes the call and the cause this step; I expect to stop it. No answer needed.
+- Main-bet test (E511, Aleste) is built, launch this step: our only win came from starting the router with the designer's own clock-bus wiring (36 open connections against 46). This test starts it instead with Freerouting's own wiring of that bus, routed alone first. That wiring has no layer changes and is a third shorter than the designer's, so a loss would say "a straight, single-layer bus doesn't help", not that planning buses is wrong; the next test would then use a bus wiring with layer changes. One job, about 5-6 hours. No answer needed.
+- Missing spacing rules fix (E508): helps ExG (9 -> 2 open connections) but on mppt left 3, 4, 2 open against 1, 0, 1 over three runs, so it costs a clean board. The builder writes the call and cause next; I expect to stop it. No answer needed.
+- New side test (E512): Freerouting often stops for lack of progress before its time is up (Aleste used 77-91% of its time). First a no-cost check of how many seconds are left on the unfinished boards; if enough, our gap-closing step runs only in those seconds, so it can't take time from Freerouting (the last try took 12% and lost a clean board). No answer needed.
 - The review on the strongest model has still not run (since 11-10 00:05); I decide on the usual model, as you accepted. No answer needed.
 - Your question, still open (tools change): our failure check reading each board's real pad gap (approved 10-28); reply "A for both" in that request. With no answer, we correct those counts by hand.
 - Your question, still open: which router is champion: v63 (A, my pick), point the brief at v63 only (B), or leave v40 (C)? With no answer, C.
 ## Next
-- Builder step now: E511 launch bead (P0: STAGED seed arm + 3-arm x 3-seed Aleste job, <=6 runs at once), then pcb-1kz3k E508 read (P1, reading pre-registered in its notes: NO-GO if mppt loses its clean seed).
-- E511 call (mean of 3 seeds, same job): STAGED <= PLAIN-7 = GO; STAGED within 3 of PLAIN with DESIGNER-P <= PLAIN-7 = NO-GAIN -> Direction RFC (ribbon premise refuted by E491/E502/E511); DESIGNER-P not ahead = harness void.
-- After E508's call: stop it with lesson (rule part + pad gap). Third slot then: finisher only in time Freerouting leaves after a no-progress stop (E501 closed 30 of 60 Aleste opens, lost srambo_1 by time); why-new = time split.
+- Builder: pcb-xsprj E511 launch (P0; optional arm V = v63's own bus copper with vias, if found in 10 min; read bead deferred to ETA+30m), then pcb-1kz3k E508 read (P1), then pcb-qrsms E512 leftover-time table (P2, no job).
+- E511 call (seed means, same job): g = PLAIN - DESIGNER-P (< 7 = void); s = PLAIN - STAGED; s >= 0.7g GO, s <= 0.3g NO-GAIN -> next seed with vias (not a Direction RFC), between = seed-wise majority.
+- E508: stop with lesson (rule part + pad gap) after its read. E512 gate: clean >= 46 every seed, then opens below v63's 99-109.
 - Every launch: same-job plain arm, <=6 runs at once (E510's 18 gave plain Aleste 71-75 v champion 33-36).
 - Closed (don't reopen): rule-based class per bundle E510, layer limit E509, block-first E450/E507, use_layer all nets E142/E145, via cost E143/E331/E185, dir cost E205, mask floor E432-E464, forced layer change E177/E180, FR window E139/E267/E387/E389, region holds E497/E498, bus flatten E502, rip-up E115/E192/E339, staged fixed order E482, own ribbon seed E485/E492.
 

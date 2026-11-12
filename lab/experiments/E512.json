@@ -1,0 +1,47 @@
+{
+ "id": "E512",
+ "title": "Finisher only in the time Freerouting leaves after it stops on no progress",
+ "directive": "D011",
+ "line": "",
+ "lever": "time",
+ "hypothesis": "Freerouting stops on no progress before the board's budget; running our finisher (E501 v2) only in the seconds left closes free opens without taking time from Freerouting's last pass, so no board is lost (E501 lost srambo_1 by taking 12%).",
+ "change": "Step 1 no-job: from v63's existing 3 scored runs, per unclean board: Freerouting stop reason (no progress or budget), seconds left, free opens. Stop if leftover ~0 on the boards with free opens. Step 2: finisher gated to start only after a no-progress stop, with the leftover as its budget; same-job plain arm, 3 seeds.",
+ "check": "Clean boards >= v63's 46 on every seed first (srambo_1 kept); then total opens below v63's band 99-109 on the same seeds; free opens on the target boards fall.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E501 took 12% of the budget from Freerouting's last pass and that offset its 35 fixes; this takes zero Freerouting time and runs only after a no-progress stop. E160/E174 split time with a via-free plan, not a finisher after a stop.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-11T18:44:13",
+ "by": "lead",
+ "cycle": "20261111-184042-c1",
+ "similar": [
+  {
+   "id": "E099",
+   "score": 0.5
+  },
+  {
+   "id": "E174",
+   "score": 0.45
+  },
+  {
+   "id": "E102",
+   "score": 0.37
+  }
+ ],
+ "tasks": [],
+ "target": "free on Aleste, PSLab, 120-channel, ExG, P8000: 62 open connections had a free path (Aleste 37, ExG 7, PSLab 6, 120-ch 6, P8000 4); v67 runtime 77-91% of budget on Aleste",
+ "history": [
+  {
+   "when": "2026-11-11T18:44:13",
+   "by": "lead",
+   "cycle": "20261111-184042-c1",
+   "what": "created"
+  }
+ ]
+}
