@@ -12,11 +12,11 @@
  "why_new": "E516 ranked trunk paths by length and went through the pocket; E218/E381 learned or copied designer corridors (oracle). Here the path comes from our own width rule, not the designer's, with designer copper as a control row through the same checker; E216/E274 failed on FR adopting fixed own copper, so s2 runs own-fixed and own-movable arms in the same job as designer-fixed to separate shape from fixing.",
  "bugfix": "",
  "steps": [],
- "status": "planned",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Not built: its gate (E517 ceiling job, same job, 2178 s, seeds 0-2) already shows no headroom on P8000. Designer copper of D5-X4/D7-X4 (35 of 72 nets fixed) on top of the pad rings: dfr 5/6/(s2 pending) v rings 5/2/4 (11) v plain 19/16/16; dfr total is >= 11 with one arm left, so 'dfr <= rings-3' cannot hold. The rings rule, not a bus lay, removes P8000's wire-blocked opens; a width-aware own lay…",
  "created": "2026-11-12T09:47:34",
  "by": "lead",
  "cycle": "20261112-094445-c1",
@@ -42,6 +42,13 @@
    "by": "lead",
    "cycle": "20261112-094445-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-12T14:21:52",
+   "by": "lead",
+   "cycle": "20261112-142046-c1",
+   "what": "stopped: Not built: its gate (E517 ceiling job, same job, 2178 s, seeds 0-2) already shows no headroom on P8000. Designer copper of D5-X4/D7-X4 (35 of 72 nets fixed) on top of the pad rings: dfr 5/6/(s2 pending) v rings 5/2/4 (11) v plain 19/16/16; dfr total is >= 11 with one arm left, so 'dfr <= r…"
   }
- ]
+ ],
+ "ended": "2026-11-12T14:21:52"
 }

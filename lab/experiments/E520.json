@@ -1,0 +1,53 @@
+{
+ "id": "E520",
+ "title": "karabas-nano ceiling: does the designer's copper of bundles #17 #0 #7 #18 (U1-U6, U1-U2, RN1-U2), fixed with its vias, cut opens v plain in one job?",
+ "directive": "D013",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Before any own lay on karabas, measure the ceiling: a Freerouting run with the designer's copper of the 4 blocking bundles fixed (tracks + vias) beats plain by 3+ opens in the same job, run alone.",
+ "change": "No router change: a seeded input (designer copper of #17,#0,#7,#18 fixed via the E517 dfr import path) and a same-job plain arm; v69 = v63 on karabas (rings don't fire).",
+ "check": "Seeds 0-2, arms plain/dfr, same job, --jobs 1, after the v69 Referee job. HEADROOM = dfr total <= plain total - 3 AND dfr opens on non-fixed nets <= plain's on those nets + 1. NO-HEADROOM = bus lever closed on karabas: own lay not attempted, result goes to the strategy decision. HEADROOM unlocks one core step that copies the designer's per-wire layers and via rows (not a ribbon search: E463-E475 failed there).",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E227 ran this at v40 with all 21 bundles and lost copper at layer changes; this fixes only the 4 bundles E519 names, checks the vias survive into the DSN first, and compares with a same-job plain arm on the current router.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-12T14:27:37",
+ "by": "lead",
+ "cycle": "20261112-142046-c1",
+ "similar": [
+  {
+   "id": "E455",
+   "score": 0.34
+  },
+  {
+   "id": "E227",
+   "score": 0.32
+  },
+  {
+   "id": "E457",
+   "score": 0.29
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano: v68 19 open (wires 11, via 7, free 1); 11 wire opens behind bundles #17/#0/#7/#18 (E519); 8 opens list no blockers, so a bus fix reaches about 8, not clean; E227 (v40) said fixed designer copper failed at layer changes here",
+ "history": [
+  {
+   "when": "2026-11-12T14:27:37",
+   "by": "lead",
+   "cycle": "20261112-142046-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-11-12T14:28:00",
+   "by": "lead",
+   "cycle": "20261112-142046-c1",
+   "what": "budget +1: prep (offline) + launch (needs committed code) + read are 3 real builder steps"
+  }
+ ]
+}

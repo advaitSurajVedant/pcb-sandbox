@@ -25,11 +25,11 @@
    "note": "CONCENTRATED: 10/11 wire opens behind bundles 17,0,7 (17 alone 9); designer copper passes bare-board checker; ring rule does not fire. runs/builder/e519/DIAG.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "CONCENTRATED (offline, v68): of karabas-nano's 19 opens, 11 are wire-blocked with a bundle wire among blockers; bundles #17 U1-U6, #0 U1-U2, #7 U1-U6 cover 10 of 11, #17+#18 (RN1-U2) cover 11. Designer copper of #17/#0/#7/#9 is clean on the bare board (0 pad/self/cross hits) but crossed by 30-53 nets; our copper already takes 40-47% of its corridor. 8 opens list no blockers (GND, MREQ x2 ...). Pa…",
  "created": "2026-11-12T11:15:19",
  "by": "lead",
  "cycle": "20261112-111236-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261112-111236-c1",
    "what": "budget +1: lab.py counts the start and end notes of one builder step as 2; still one real step"
+  },
+  {
+   "when": "2026-11-12T14:21:52",
+   "by": "lead",
+   "cycle": "20261112-142046-c1",
+   "what": "stopped: CONCENTRATED (offline, v68): of karabas-nano's 19 opens, 11 are wire-blocked with a bundle wire among blockers; bundles #17 U1-U6, #0 U1-U2, #7 U1-U6 cover 10 of 11, #17+#18 (RN1-U2) cover 11. Designer copper of #17/#0/#7/#9 is clean on the bare board (0 pad/self/cross hits) but crossed by…"
   }
- ]
+ ],
+ "ended": "2026-11-12T14:21:52"
 }
