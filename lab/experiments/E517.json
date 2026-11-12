@@ -23,6 +23,12 @@
    "cycle": "20261112-093749-c1",
    "by": "builder",
    "note": "s1 call: D7-X4 TWIST-literal (5/5 change at pads, 0 xy crossings: vacuous); D5-X4 NARROW formal (min 2 wires at pin exits, 22+ mid-path, route goes round the 1.2mm gap at y46); runs/builder/e517/s1/CALL.md"
+  },
+  {
+   "when": "2026-11-12T10:02:49",
+   "cycle": "20261112-095752-c1",
+   "by": "builder",
+   "note": "s2: launch P8000 ceiling job plain/rings/designer-fixed+rings"
   }
  ],
  "status": "running",
