@@ -61,6 +61,15 @@
    "by": "lead",
    "cycle": "20261111-184735-c1",
    "what": "budget +1: one no-job prep step for the pre-registered next arm (v63's own bus copper with vias) while the 6 h job runs, so the NO-GAIN branch launches in one step"
+  },
+  {
+   "when": "2026-11-11T19:00:22",
+   "by": "lead",
+   "cycle": "20261111-185810-c1",
+   "what": "also carries out D012"
   }
+ ],
+ "directives": [
+  "D012"
  ]
 }

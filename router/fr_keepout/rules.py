@@ -195,4 +195,6 @@ def e508_scoped(text: str, tree, margin_mm: float = 0.005, excess_mm: float = 0.
     n = info.get("pads_with_local_clearance", 0)
     if not n:
         return text, {"fired": False, "pads_with_local_clearance": 0}
+    if not margin_mm:  # E513: rings only, no margin
+        return new, {"fired": True, "margin_mm": 0.0, **info}
     return margin_dsn(new, margin_mm), {"fired": True, "margin_mm": margin_mm, **info}
