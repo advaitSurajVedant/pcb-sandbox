@@ -1,0 +1,47 @@
+{
+ "id": "E521",
+ "title": "Wire-blocked opens on karabas, Aleste, PSLab: laid by Freerouting then deleted by legalize, or never laid?",
+ "directive": "D012",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Part of the wire-blocked opens on these three boards are wires Freerouting laid that legalize then deleted (a spacing-rule mismatch), not wires Freerouting could not lay; if so, the rule handoff that fixed P8000 is the lever, not a bus lay.",
+ "change": "None: offline count on stored v68-e14-c1 artifacts (Freerouting session output or stage snapshots, legalize log) for the three boards.",
+ "check": "Per board: of its wire-blocked opens, how many were present in Freerouting's output and gone after legalize (and which rule each deleted wire broke) v never laid. DELETED-MOSTLY (>= half on a board) = rule-handoff lever on that board; NEVER-LAID = order/bus lever is the real one. If artifacts are missing, that is the result.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E505 counted legalize losses only on ExG, P8000, srambo (free opens); E508's ring check does not fire on karabas; no one has counted deletions behind the wire opens of karabas, Aleste, PSLab.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-12T14:37:47",
+ "by": "lead",
+ "cycle": "20261112-143415-c1",
+ "similar": [
+  {
+   "id": "E147",
+   "score": 0.44
+  },
+  {
+   "id": "E506",
+   "score": 0.35
+  },
+  {
+   "id": "E505",
+   "score": 0.33
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano, Aleste, PSLab: v68 wire opens 11, 13, 9 (33 of v68's 58 wire opens); on P8000 the same cause was legalize deleting Freerouting's wires at pads (rings: 19/16/16 -> 5/2/4)",
+ "history": [
+  {
+   "when": "2026-11-12T14:37:47",
+   "by": "lead",
+   "cycle": "20261112-143415-c1",
+   "what": "created"
+  }
+ ]
+}

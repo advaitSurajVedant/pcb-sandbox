@@ -48,7 +48,8 @@
   "E513",
   "E511",
   "E514",
-  "E515"
+  "E515",
+  "E521"
  ],
  "result": "",
  "owner_note": "pcb 8.4's via plan (program.md, How we work (8.4); docs/PCB_VIAS.md): the autopsy's order test says which connections between two parts can run side by side on one layer with no via (a bundle) and which must change layer; it counts how many we and the designer kept on one layer, our vias on nets one layer could carry against the designer's, and signal wire on the designer's plane layers. Freerouting's via cost, directions and signal layers are unfrozen. Three experiments start: our bundle and layer plan, planes and via cost, and which signals the designers bundle.",
@@ -370,6 +371,12 @@
    "by": "lead",
    "cycle": "20261112-055116-c1",
    "what": "experiment E515: Aleste alone runs: does the seeded clock bus close via opens by blocking other nets?"
+  },
+  {
+   "when": "2026-11-12T14:37:47",
+   "by": "lead",
+   "cycle": "20261112-143415-c1",
+   "what": "experiment E521: Wire-blocked opens on karabas, Aleste, PSLab: laid by Freerouting then deleted by legalize, or never laid?"
   }
  ]
 }
