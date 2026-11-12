@@ -23,6 +23,12 @@
    "cycle": "20261112-055116-c1",
    "by": "builder",
    "note": "launch rings-only job, --jobs 3"
+  },
+  {
+   "when": "2026-11-12T09:56:21",
+   "cycle": "20261112-095051-c1",
+   "by": "builder",
+   "note": "mppt split: 1 REAL connection by rule (R22-1, 1.8mm free, 38mm from any ring); P8000 wires 16->0. Call REAL, no v69"
   }
  ],
  "status": "running",
