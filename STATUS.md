@@ -3,16 +3,18 @@
 ## Now
 - Aleste clock-bus line closed for good: with our own bus wiring the failures just moved around (2 of 26 new ones sat behind the bus). No answer needed.
 - Something you should know: our "three seeds" are three repeats of the same settings, because the outside router (Freerouting) ignores the seed; their spread measures machine load, not chance. No answer needed.
-- Main-bet test (E516) on the P8000 board: its first step found 14 of the 17 failures sit behind 8 of the board's buses (two of them, 8 and 5 wires wide, block 12). Next we lay those buses ourselves, from the bare board, and check them on paper against the designer's before any router run. No answer needed.
-- The pad-rings test (E513) is running, results about 18:30 UTC. No answer needed.
+- Main-bet test on the P8000 board stopped: laying each bus as one fat wire on one layer fits only 2 of its 8 blocking buses, and neither of the two that block 12 of the 17 failures (one can't squeeze out between power pads, the other's wires must swap order). The designer lays both with no vias. Next we measure how (wires on different layers at the pins?) and whether the designer's wiring still beats our current router by 8 or more failures, before building anything. No answer needed.
+- I decided this myself: the deeper-thinking step I asked for on 11-10 never ran. No answer needed.
+- The pad-rings test (E513) is running, results about 19:00 UTC. Early numbers: P8000 19 failures down to 8, but one clean board went from 0 to 4 on one run; the read sums three runs. No answer needed.
 - New question (tools change): our failure check reads none of the designer's wire on P8000 (older file format), so that board's designer numbers in the brief are wrong. Fix the shared check (A, my pick) or keep a side reader for that board (B)? With no answer, B.
 - Your question, still open (tools change): our failure check reading each board's real pad gap (approved 10-28); reply "A for both" in that request. With no answer, we correct those counts by hand.
 - Your question, still open: which router is champion: v63 (A, my pick), point the brief at v63 only (B), or leave v40 (C)? With no answer, C.
 ## Next
-- Builder now (P0): pcb-zydvu = E516 step 2, no job: own lay of the 8 blocking bundles (fat wire then split, bare-board path, designer file not read by lay code), same checker on designer copper as control, crossers from pins; call FITS / PARTIAL (D5-X4 + D7-X4) / GAP / NONE.
-- After 19:15Z: pcb-mn8rf reads E513. GO (mppt <= plain+1, P8000 gain >= 5, canaries <= plain+1, DRC equal) -> v69 = v63 + rings-only scoped, referee bead.
-- Then pcb-fc3pp (deps: zydvu + mn8rf): one P8000 job, --jobs 1, arms plain / own fixed / designer fixed / designer movable. Oracle C > plain - 8 opens -> stop E516; GO = own <= plain - 6 and wire opens <= 7.
-- E516 budget 5 (s1 done). P8000 gates use scripts/e516_blockers.py's parse, not autopsy bundle mm.
+- E516 stopped (s2 NONE: fat-wire lay 2/8 bundles, D5-X4 pocket 1.2 mm, D7-X4 mirrored order). E517 = diagnose, budget 2.
+- Builder now (P0): pcb-deaze = E517 s1, no job: designer per-wire layers on D7-X4 (TWIST?) and free width along D5-X4's designer path on the bare board (CORRIDOR?).
+- After 19:15Z: pcb-mn8rf reads E513 (interim mppt rings 4 v plain 0 on one seed: watch the summed canary). GO -> v69 = v63 + rings-only scoped, referee bead.
+- Then pcb-fc3pp (deps mn8rf) = E517 s2: P8000 ceiling job, --jobs 1, plain / designer fixed / designer movable (+rings arms if E513 GO). CEILING = designer <= plain - 8.
+- Next core exp only on (TWIST or CORRIDOR) + CEILING; per-wire lay must say why not E213 (lane cost) / E216 (own fixed copper). P8000 gates use scripts/e516_*.py parse, not autopsy bundle mm.
 - Targets come from the v68 autopsy (110 open: wires 58, via 33, walled 13, free 6), not the brief's v40 one.
 - Closed (don't reopen): own bus seed / protect type E511, bus+crossers layer plan E478, margin+rings together E508, leftover-time finisher E512, class per bundle E510, layer limit E509, block-first E450/E507, use_layer E142/E145, via cost E143/E331/E185, dir cost E205, mask floor E432-E464, forced layer change E177/E180, FR window E139/E267/E387/E389, region holds E497/E498, bus flatten E502, rip-up E115/E192/E339, staged fixed order E482, own ribbon seed E485/E492, locked bus E477, via spots E083/E084/E242/E339/E501.
 

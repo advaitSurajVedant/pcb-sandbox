@@ -25,11 +25,11 @@
    "note": "s2: own fat-wire lay of 8 blocking bundles + checker (paper test, no job)"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Our own fat one-layer ribbon is the part that fails on P8000 (step 2, no job, bare board, same checker passes the designer's copper with 0 hits): it laid 2 of the 8 blocking bundles (D1-R1, D1-D6, which block 5 of 17 wire opens) and none of the two that block 12. D5-X4 (8 wires, blocks 6): the exit pocket is closed to 1.2 mm (3 wires) by a VCC and a GND pad, a 2.8 mm fat wire cannot leave; the de…",
  "created": "2026-11-12T09:09:37",
  "by": "lead",
  "cycle": "20261112-090616-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261112-092225-c1",
    "what": "budget +2: Step 1 called BUNDLE-BLOCKS (14 of 17 P8000 wire opens behind 8 bundles). Remaining: no-job own lay + checker (s2), same-job launch (s3), read (s4), then one spare; 3 is too few."
+  },
+  {
+   "when": "2026-11-12T09:40:13",
+   "by": "lead",
+   "cycle": "20261112-093749-c1",
+   "what": "stopped: Our own fat one-layer ribbon is the part that fails on P8000 (step 2, no job, bare board, same checker passes the designer's copper with 0 hits): it laid 2 of the 8 blocking bundles (D1-R1, D1-D6, which block 5 of 17 wire opens) and none of the two that block 12. D5-X4 (8 wires, blocks 6):…"
   }
- ]
+ ],
+ "ended": "2026-11-12T09:40:13"
 }

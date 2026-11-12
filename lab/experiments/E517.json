@@ -1,0 +1,60 @@
+{
+ "id": "E517",
+ "title": "P8000: how the designer lays the two blocking buses (per-wire layers at pins? corridor on their path?) and the ceiling of designer copper over our current rout…",
+ "directive": "D002",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The designer crosses D7-X4's mirrored order by giving wires different layers at the through-hole pins, and D5-X4 leaves its pocket wire by wire along a path whose bare-board free width fits 8 single wires; and fixing the designer's copper still beats the current router by >= 8 opens on P8000.",
+ "change": "Step 1 (no job): from the designer board, per wire of D5-X4 and D7-X4: layer at each pin end and along the path, layer changes and where (pin or via); on the bare board, minimum free width at single-wire clearance along the designer centreline, and whether the path passes the 1.2 mm VCC/GND gap or goes around it. Step 2 (one job, after the E513 job ends ~19Z, --jobs 1): P8000 arms plain / designer-fixed / designer-movable (E516 s2 boards), plus rings and rings+designer-movable if E513 is GO.",
+ "check": "Step 1 call: TWIST (>= 4 of 5 D7-X4 wires change layer only at pins, adjacent wires on different layers) or NOT-TWIST; CORRIDOR (D5-X4 path min free width >= 8 single wires) or NARROW (where, how wide). Step 2: CEILING if designer-fixed or designer-movable <= plain - 8 opens on P8000 (else NO-HEADROOM: core leaves P8000). A core lay experiment starts only on TWIST or CORRIDOR plus CEILING.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "Measures the designer's per-wire layer pattern at the pins on the two bundles our fat wire could not lay (E516), not a lay; and re-measures E227's ceiling (v40: designer fixed 8, movable 7 v 18) against the current router and the pad rings, which alone gave 8 on P8000 in E513's interim.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-12T09:42:01",
+   "cycle": "20261112-093749-c1",
+   "by": "builder",
+   "note": "measure designer layers on D7-X4 and corridor on D5-X4"
+  },
+  {
+   "when": "2026-11-12T09:43:27",
+   "cycle": "20261112-093749-c1",
+   "by": "builder",
+   "note": "s1 call: D7-X4 TWIST-literal (5/5 change at pads, 0 xy crossings: vacuous); D5-X4 NARROW formal (min 2 wires at pin exits, 22+ mid-path, route goes round the 1.2mm gap at y46); runs/builder/e517/s1/CALL.md"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-12T09:40:26",
+ "by": "lead",
+ "cycle": "20261112-093749-c1",
+ "similar": [
+  {
+   "id": "E237",
+   "score": 0.29
+  },
+  {
+   "id": "E227",
+   "score": 0.27
+  },
+  {
+   "id": "E100",
+   "score": 0.26
+  }
+ ],
+ "tasks": [],
+ "target": "wires on P8000: v68 17 opens, 14 behind 8 bundles, 12 behind D5-X4 and D7-X4; our fat-wire lay laid neither (E516 s2); E513 interim plain 19 v rings 8",
+ "history": [
+  {
+   "when": "2026-11-12T09:40:26",
+   "by": "lead",
+   "cycle": "20261112-093749-c1",
+   "what": "created"
+  }
+ ]
+}
