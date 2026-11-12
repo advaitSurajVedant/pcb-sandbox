@@ -17,6 +17,12 @@
    "cycle": "20261112-150418-c1",
    "by": "builder",
    "note": "s1 offline: plain legalize deletions 0 on all clean/hurt boards, ExG 41, P8000 147, Thinker 11; R fits time. CALL GO-R T=20 (arm must carry rings)"
+  },
+  {
+   "when": "2026-11-12T15:16:29",
+   "cycle": "20261112-151151-c1",
+   "by": "builder",
+   "note": "s2 built: PCB_MARGIN_TRIGGER wrapper, restart with margin+rings in remaining budget, margin_trigger log, tests, plan_s3.json, read rule in READ.md"
   }
  ],
  "status": "running",
