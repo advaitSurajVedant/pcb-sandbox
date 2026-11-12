@@ -50,7 +50,8 @@
   "E514",
   "E515",
   "E521",
-  "E522"
+  "E522",
+  "E523"
  ],
  "result": "",
  "owner_note": "pcb 8.4's via plan (program.md, How we work (8.4); docs/PCB_VIAS.md): the autopsy's order test says which connections between two parts can run side by side on one layer with no via (a bundle) and which must change layer; it counts how many we and the designer kept on one layer, our vias on nets one layer could carry against the designer's, and signal wire on the designer's plane layers. Freerouting's via cost, directions and signal layers are unfrozen. Three experiments start: our bundle and layer plan, planes and via cost, and which signals the designers bundle.",
@@ -384,6 +385,12 @@
    "by": "lead",
    "cycle": "20261112-144719-c1",
    "what": "experiment E522: Lost-copper count on all 11 unclean boards: which open connections did Freerouting lay and our later stages delete"
+  },
+  {
+   "when": "2026-11-12T14:58:28",
+   "by": "lead",
+   "cycle": "20261112-145516-c1",
+   "what": "experiment E523: Clearance margin only on boards a static pad check flags (ExG), not globally"
   }
  ]
 }
