@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "New board and v68 output. E330 asked whether blockers are detours (no), E207 offered designer via spots, E209 laid our own rigid ribbon; none mapped wire opens to bundles nor checked the designer's bundle copper on karabas.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-12T11:17:28",
+   "cycle": "20261112-111236-c1",
+   "by": "builder",
+   "note": "map karabas wire opens to bundles offline"
+  },
+  {
+   "when": "2026-11-12T11:19:26",
+   "cycle": "20261112-111236-c1",
+   "by": "builder",
+   "note": "CONCENTRATED: 10/11 wire opens behind bundles 17,0,7 (17 alone 9); designer copper passes bare-board checker; ring rule does not fire. runs/builder/e519/DIAG.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
