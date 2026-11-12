@@ -1,0 +1,47 @@
+{
+ "id": "E522",
+ "title": "Lost-copper count on all 11 unclean boards: which open connections did Freerouting lay and our later stages delete",
+ "directive": "D012",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Beyond P8000, more opens (Aleste via 17, ExG walled 8, 120-channel, others) are copper Freerouting laid and our later stages deleted; per board deletion counts and per open net the track length in the LAST Freerouting output the log names v the final board split LOST from NEVER-LAID.",
+ "change": "No router change; offline scripts on stored run runs/eval/fr-keepout@v68-e14-c1 (all stored seeds), reuse scripts/e521_*.py",
+ "check": "Per board: opens whose net lost >5 mm after the last FR output (LOST) v not (NEVER-LAID). LOST-MATTERS if LOST >= 10 of the opens on boards other than P8000; else FR-NEVER-LAID.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E521 checked 3 boards' wire opens against an assumed FR stage; this covers all 11 boards and all causes, with the FR stage read from the log",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-12T14:51:56",
+ "by": "lead",
+ "cycle": "20261112-144719-c1",
+ "similar": [
+  {
+   "id": "E521",
+   "score": 0.43
+  },
+  {
+   "id": "E079",
+   "score": 0.33
+  },
+  {
+   "id": "E146",
+   "score": 0.32
+  }
+ ],
+ "tasks": [],
+ "target": "all causes on v68's 11 unclean boards: 110 opens (free 6, via 33, wires 58, walled 13); P8000's 17 wire opens were our legalize deleting FR's wires (rings 19/16/16 -> 5/2/4); E521 cleared karabas/PSLab wire opens only",
+ "history": [
+  {
+   "when": "2026-11-12T14:51:56",
+   "by": "lead",
+   "cycle": "20261112-144719-c1",
+   "what": "created"
+  }
+ ]
+}
