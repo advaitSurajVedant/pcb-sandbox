@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "Measures the designer's per-wire layer pattern at the pins on the two bundles our fat wire could not lay (E516), not a lay; and re-measures E227's ceiling (v40: designer fixed 8, movable 7 v 18) against the current router and the pad rings, which alone gave 8 on P8000 in E513's interim.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-12T09:42:01",
+   "cycle": "20261112-093749-c1",
+   "by": "builder",
+   "note": "measure designer layers on D7-X4 and corridor on D5-X4"
+  },
+  {
+   "when": "2026-11-12T09:43:27",
+   "cycle": "20261112-093749-c1",
+   "by": "builder",
+   "note": "s1 call: D7-X4 TWIST-literal (5/5 change at pads, 0 xy crossings: vacuous); D5-X4 NARROW formal (min 2 wires at pin exits, 22+ mid-path, route goes round the 1.2mm gap at y46); runs/builder/e517/s1/CALL.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
