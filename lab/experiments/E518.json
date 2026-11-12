@@ -1,0 +1,47 @@
+{
+ "id": "E518",
+ "title": "P8000 width-aware bus lay: D5-X4 and D7-X4 laid pin to pin on one layer, trunk detours any pocket narrower than wires x pitch, layer change only at a through-h…",
+ "directive": "D002",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "E516's fat ribbon took the shortest path into a 1.2 mm VCC/GND pocket and could not leave; E517 s1 shows the designer runs all 8 D5-X4 wires on B round that pocket and changes layer only at the X4 through-hole row. A rule that picks the trunk path by free width (n wires x pitch) instead of length, and lays each wire pin to pin, should lay both blocking buses without the pocket.",
+ "change": "No router change in s1: scripts/e518_lay.py (rule: free-width map from foreign pads only, trunk = widest-feasible path, per-wire pin-to-pin ends, layer change only at TH pads). s2 = own-fixed and own-movable arms in E517's P8000 ceiling job (pcb-fc3pp).",
+ "check": "s1 no job, bare board, same checker e516_check (0 hits on designer copper): GO only if both D5-X4 (8 wires) and D7-X4 (5) are laid with 0 hits, the trunk avoids the x69-75 y~46 pocket, side-by-side share within pitch >= designer's share minus 0.15, mm <= 1.3x designer's; report path overlap with designer. s2: own arms opens v plain v designer-fixed, same job, --jobs 1. STOP regardless of s1 if E517 CEILING fails (designer-fixed >= plain - 8 opens, or >= rings - 3 if E513 GO).",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E516 ranked trunk paths by length and went through the pocket; E218/E381 learned or copied designer corridors (oracle). Here the path comes from our own width rule, not the designer's, with designer copper as a control row through the same checker; E216/E274 failed on FR adopting fixed own copper, so s2 runs own-fixed and own-movable arms in the same job as designer-fixed to separate shape from fixing.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-12T09:47:34",
+ "by": "lead",
+ "cycle": "20261112-094445-c1",
+ "similar": [
+  {
+   "id": "E517",
+   "score": 0.53
+  },
+  {
+   "id": "E214",
+   "score": 0.29
+  },
+  {
+   "id": "E467",
+   "score": 0.27
+  }
+ ],
+ "tasks": [],
+ "target": "wires on P8000: v68 17 opens, 12 behind D5-X4 and D7-X4; E516 own lay laid 0 of these 2; E513 job plain 19/17 v rings 8/5",
+ "history": [
+  {
+   "when": "2026-11-12T09:47:34",
+   "by": "lead",
+   "cycle": "20261112-094445-c1",
+   "what": "created"
+  }
+ ]
+}

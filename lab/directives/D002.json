@@ -104,7 +104,8 @@
   "E510",
   "E511",
   "E516",
-  "E517"
+  "E517",
+  "E518"
  ],
  "result": "",
  "owner_note": "",
@@ -894,6 +895,12 @@
    "by": "lead",
    "cycle": "20261112-093749-c1",
    "what": "experiment E517: P8000: how the designer lays the two blocking buses (per-wire layers at pins? corridor on their path?) and the ceiling of designer copper over our current rout…"
+  },
+  {
+   "when": "2026-11-12T09:47:34",
+   "by": "lead",
+   "cycle": "20261112-094445-c1",
+   "what": "experiment E518: P8000 width-aware bus lay: D5-X4 and D7-X4 laid pin to pin on one layer, trunk detours any pocket narrower than wires x pitch, layer change only at a through-h…"
   }
  ]
 }

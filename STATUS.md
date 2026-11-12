@@ -1,22 +1,20 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Aleste clock-bus line closed for good: with our own bus wiring the failures just moved around (2 of 26 new ones sat behind the bus). No answer needed.
-- Something you should know: our "three seeds" are three repeats of the same settings, because the outside router (Freerouting) ignores the seed; their spread measures machine load, not chance. No answer needed.
-- Main-bet test on the P8000 board stopped: laying each bus as one fat wire on one layer fits only 2 of its 8 blocking buses, and neither of the two that block 12 of the 17 failures (one can't squeeze out between power pads, the other's wires must swap order). The designer lays both with no vias. Next we measure how (wires on different layers at the pins?) and whether the designer's wiring still beats our current router by 8 or more failures, before building anything. No answer needed.
-- I decided this myself: the deeper-thinking step I asked for on 11-10 never ran. No answer needed.
-- The pad-rings test (E513) is running, results about 19:00 UTC. Early numbers: P8000 19 failures down to 8, but one clean board went from 0 to 4 on one run; the read sums three runs. No answer needed.
-- New question (tools change): our failure check reads none of the designer's wire on P8000 (older file format), so that board's designer numbers in the brief are wrong. Fix the shared check (A, my pick) or keep a side reader for that board (B)? With no answer, B.
+- How the designer lays P8000's two blocking buses (measured): all wires side by side on the bottom layer, going round a narrow gap between power pads that our own lay walked into, switching layer only at the connector's through-hole pins. No wire swapping needed. No answer needed.
+- New main-bet test (E518): our own rule picks the bus path by free width instead of shortest length and lays each wire pin to pin. First a dry fit with no routing run; if it fits, it joins the P8000 comparison run below. No answer needed.
+- The pad-rings test (E513) finished early; reading it now. Its runs: P8000 failures 19 and 17 down to 8 and 5, but a clean board (mppt) went 0 to 4 and 3, so it will likely be kept only where it helps. No answer needed.
+- Something you should know: our "three seeds" are three repeats of the same settings (the outside router ignores the seed); their spread measures machine load. No answer needed.
+- New question (tools change): our failure check reads none of the designer's wire on P8000 (older file format). Fix the shared check (A, my pick) or keep a side reader for that board (B)? With no answer, B.
 - Your question, still open (tools change): our failure check reading each board's real pad gap (approved 10-28); reply "A for both" in that request. With no answer, we correct those counts by hand.
 - Your question, still open: which router is champion: v63 (A, my pick), point the brief at v63 only (B), or leave v40 (C)? With no answer, C.
 ## Next
-- E516 stopped (s2 NONE: fat-wire lay 2/8 bundles, D5-X4 pocket 1.2 mm, D7-X4 mirrored order). E517 = diagnose, budget 2.
-- Builder now (P0): pcb-deaze = E517 s1, no job: designer per-wire layers on D7-X4 (TWIST?) and free width along D5-X4's designer path on the bare board (CORRIDOR?).
-- After 19:15Z: pcb-mn8rf reads E513 (interim mppt rings 4 v plain 0 on one seed: watch the summed canary). GO -> v69 = v63 + rings-only scoped, referee bead.
-- Then pcb-fc3pp (deps mn8rf) = E517 s2: P8000 ceiling job, --jobs 1, plain / designer fixed / designer movable (+rings arms if E513 GO). CEILING = designer <= plain - 8.
-- Next core exp only on (TWIST or CORRIDOR) + CEILING; per-wire lay must say why not E213 (lane cost) / E216 (own fixed copper). P8000 gates use scripts/e516_*.py parse, not autopsy bundle mm.
+- E517 s1 done (no twist; D5-X4 all 8 on B round the x69-75 y46 pocket; layer change at X4 TH row). E517 s2 = ceiling job.
+- Builder P0: pcb-mn8rf reads E513 job (finished exit 0). GO -> v69 = v63 + rings scoped, referee bead.
+- Then P1 pcb-pph9f = E518 s1, no job: width-aware lay of D5-X4/D7-X4, gate 0 hits on e516_check, pocket avoided, share/mm v designer; first resolve the 2-wires-at-exit v designer-8-on-B contradiction.
+- Then pcb-fc3pp (deps mn8rf, pph9f) = E517 s2 ceiling job --jobs 1: plain / designer fixed / designer movable (+ own fixed/movable if E518 GO, + rings arms if E513 GO). CEILING = designer <= plain - 8. E518 stops if CEILING fails, whatever s1 says.
 - Targets come from the v68 autopsy (110 open: wires 58, via 33, walled 13, free 6), not the brief's v40 one.
-- Closed (don't reopen): own bus seed / protect type E511, bus+crossers layer plan E478, margin+rings together E508, leftover-time finisher E512, class per bundle E510, layer limit E509, block-first E450/E507, use_layer E142/E145, via cost E143/E331/E185, dir cost E205, mask floor E432-E464, forced layer change E177/E180, FR window E139/E267/E387/E389, region holds E497/E498, bus flatten E502, rip-up E115/E192/E339, staged fixed order E482, own ribbon seed E485/E492, locked bus E477, via spots E083/E084/E242/E339/E501.
+- Closed (don't reopen): own bus seed / protect type E511, bus+crossers layer plan E478, margin+rings together E508, leftover-time finisher E512, class per bundle E510, layer limit E509, block-first E450/E507, use_layer E142/E145, via cost E143/E331/E185, dir cost E205, mask floor E432-E464, forced layer change E177/E180, FR window E139/E267/E387/E389, region holds E497/E498, bus flatten E502, rip-up E115/E192/E339, staged fixed order E482, own ribbon seed E485/E492, locked bus E477, via spots E083/E084/E242/E339/E501, fat one-layer ribbon E516.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
