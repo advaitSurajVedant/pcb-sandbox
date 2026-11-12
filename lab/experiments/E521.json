@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E505 counted legalize losses only on ExG, P8000, srambo (free opens); E508's ring check does not fire on karabas; no one has counted deletions behind the wire opens of karabas, Aleste, PSLab.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-12T14:46:08",
+   "cycle": "20261112-144203-c1",
+   "by": "builder",
+   "note": "karabas 0 legalize/dangling deleted, PSLab 0; Aleste legalize 56+dangling 81+fallback 146 but none of its 11 wire-blocked nets lost length vs Freerouting output. Call: NEVER-LAID on all three; E520 karabas launch not held. Per-wire rule not measurable (no list, no stage snapshots). See runs/builder…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
