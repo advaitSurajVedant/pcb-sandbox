@@ -596,3 +596,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-09 22:52 | referee | ok | 4 | 8/715 (122.6k) | 0 | 0 | 849eeaeb0 | I scored nothing this step. The one task I hold, pcb-hsb0b (score v66, experiment E429), … |
 | | logbook | | | | | | 8975f4dfd | run history and failures updated |
 
+job-wait e508s4b-20261111-180127 25
