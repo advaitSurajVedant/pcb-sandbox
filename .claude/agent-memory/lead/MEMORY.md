@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Own seed unlike oracle (E511 0 vias v 10) → rewrite NO-GAIN branch pre-launch, add champion-copper arm](plan_seed_not_comparable_rewrite_nogain_branch.md) — 11-11
 - [Only win is oracle seed, own ribbon fails → test non-oracle seed source same job before Direction RFC (E511); word-similar ≠ new](plan_only_win_test_seed_source_before_direction_rfc.md) — 11-11
 - [Arm gain on harness off champion (E509 plain 55 v v63 33-36) → champion-band gate + class diff first; E508 1->3 to seed branch](plan_crossjob_harness_off_champion_gate.md) — 11-11
 - [Combined fix loses a canary → read per-part arm rows before scoping (E508 margin=ExG gain + 74Logic loss, rings=P8000)](plan_canary_loss_split_rule_parts_scope.md) — 11-11
