@@ -24,7 +24,8 @@
   "E474",
   "E475",
   "E476",
-  "E477"
+  "E477",
+  "E519"
  ],
  "result": "",
  "owner_note": "",
@@ -178,6 +179,12 @@
    "by": "lead",
    "cycle": "20261109-032459-c1",
    "what": "read: E476 found karabas holds the second largest planned bus gap (962 of 992 mm lost side by side, J5-RN5, J6-U2, J5-U6). E477, first step this cycle (no board run): trace those three buses and the two larger ones on Aleste and Control_20Board from plan to finished board, to find the step that los…"
+  },
+  {
+   "when": "2026-11-12T11:15:19",
+   "by": "lead",
+   "cycle": "20261112-111236-c1",
+   "what": "experiment E519: karabas-nano: which bundles' wires block the 11 wire opens (v68), and does the designer's copper for them pass our checker"
   }
  ]
 }

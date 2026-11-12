@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Score bead "deferred" per handoff was OPEN (v69) → bd show + abs defer; v69 no neck: acts ExG/pwm only, v67 no-gain](plan_referee_bead_defer_check.md) — 11-12
 - [Oracle arm fixed 35/72 nets not 2 buses (E517 dfr) → split fixed v other nets in read rule; dup read bead tz slip](plan_oracle_arm_fixes_more_than_target.md) — 11-12
 - [Launch = 2 steps (gpu-run needs committed code); my gate note was circular (E517 fc3pp waits pph9f) → check dep chain](plan_launch_two_steps_circular_gate_note.md) — 11-12
 - [Prereg REAL rule fired 38 mm from change, plain 4/1/0 same job (E513 R22) → override w/ reason, v69 to Referee after job](plan_prereg_rule_fires_off_mechanism_override.md) — 11-12
