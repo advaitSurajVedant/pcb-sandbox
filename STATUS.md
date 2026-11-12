@@ -1,18 +1,19 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Main-bet test (E511, Aleste) is running since 18:46, about 6 hours: it starts the router with Freerouting's own wiring of the clock bus (no layer changes) instead of the designer's (our only win: 36 open connections against 46). The next start wiring, our best router's own bus wiring with its 14 layer changes, is built and can launch as soon as this one ends. No answer needed.
-- Stopped the missing-spacing-rules test (E508): it closed most of P8000's blocked connections (19 -> 6 open per run) and ExG's (9 -> 2), but cost two boards their clean run (mppt 1 -> 3 open, 74Logic 0 -> 1). The extra 0.005 mm margin lost 74Logic; the pad rings carry P8000's gain. New test E513 keeps the rings without the margin, to see whether mppt stays clean (ExG may lose its gain; E513 measures it). No answer needed.
+- Main-bet test (E511, Aleste) is two-thirds done (6 of 9 runs, last 3 end about 01:15). So far, starting from Freerouting's own clock-bus wiring leaves 42 and 49 open connections, close to starting from the designer's (43, 41) and below the plain start (54, 54). Informational until the last seed is read. No answer needed.
+- New short check (E514): our test rig's plain start leaves 54 open on Aleste where the champion router leaves 33-36, and every rig run stopped on its time limit. Until we know why, a gain in the rig only guides direction; it can't become a version. One builder step, no runs. No answer needed.
+- Pad-rings test (E513) is built and waits for the machine (it launches after the main-bet job and any follow-up). No answer needed.
 - The review on the strongest model has still not run (since 11-10 00:05); I decide on the usual model, as you accepted. No answer needed.
 - Your question, still open (tools change): our failure check reading each board's real pad gap (approved 10-28); reply "A for both" in that request. With no answer, we correct those counts by hand.
 - Your question, still open: which router is champion: v63 (A, my pick), point the brief at v63 only (B), or leave v40 (C)? With no answer, C.
 ## Next
-- Builder: new E513 build bead (rings-only switch + launcher + DSN dry check, no launch). E511 read pcb-jq6ko deferred to 11-12 09:16Z; each PLAN: gpu-run --status e511-20261111-184536, undefer if done early.
-- After E511's job ends: launch E511 arm V (main bet, first) if call is NO-GAIN/between, else E513 (24 runs, <=6 at once). Arm V launch is written into the E511 read bead.. Main bet gets every other builder step.
-- E511 call (seed means, same job): g = PLAIN - DESIGNER-P (< 7 = void); s = PLAIN - STAGED; s >= 0.7g GO, s <= 0.3g NO-GAIN -> arm V, between = seed-wise majority.
+- Builder now: E514 step 1 (pcb-e9rbv, no job): v63 Aleste record v rig arm A (budget, route_s, stages, flags, runs at once); call CLOCK / STRIPPED / BUDGET / UNEXPLAINED.
+- E511 read pcb-jq6ko deferred to 11-12 09:16Z (each PLAN: gpu-run --status e511-20261111-184536, undefer if done early). Call is same-job relative; no version bead until E514 explains the band gap. NO-GAIN/between -> arm V launch (machine otherwise idle).
+- E513 launch pcb-vqpui blocked on the E511 read; slot check first; never beside another job.
+- E511 call (seed means, same job): g = PLAIN - DESIGNER-P (< 7 = void); s = PLAIN - STAGED; s >= 0.7g GO, s <= 0.3g NO-GAIN -> arm V, between = seed-wise majority. Seeds 0-1 informational: g 12, s 8.5.
 - E513 GO: mppt summed opens <= plain+1 over seeds 0-2, P8000 mean gain >= 5, AmpOne/ThinkerShield/pwm <= plain+1, DRC/shorts equal -> v69 = v63 + rings-only scoped, referee bead.
-- Third slot free. D012 carried by E511 arm V + E513. D011 marked done.
-- Every launch: same-job plain arm, <=6 runs at once (E510's 18 gave plain Aleste 71-75 v champion 33-36).
+- If E514 says CLOCK: every launch must run alone or with a time plan that does not depend on load; rethink the <=6-at-once rule.
 - Closed (don't reopen): margin+rings together E508, leftover-time finisher E512, rule-based class per bundle E510, layer limit E509, block-first E450/E507, use_layer all nets E142/E145, via cost E143/E331/E185, dir cost E205, mask floor E432-E464, forced layer change E177/E180, FR window E139/E267/E387/E389, region holds E497/E498, bus flatten E502, rip-up E115/E192/E339, staged fixed order E482, own ribbon seed E485/E492, via spots E083/E084/E242/E339/E501.
 
 ## Results (referee)

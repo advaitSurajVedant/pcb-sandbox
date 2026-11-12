@@ -46,7 +46,8 @@
   "E506",
   "E508",
   "E513",
-  "E511"
+  "E511",
+  "E514"
  ],
  "result": "",
  "owner_note": "pcb 8.4's via plan (program.md, How we work (8.4); docs/PCB_VIAS.md): the autopsy's order test says which connections between two parts can run side by side on one layer with no via (a bundle) and which must change layer; it counts how many we and the designer kept on one layer, our vias on nets one layer could carry against the designer's, and signal wire on the designer's plane layers. Freerouting's via cost, directions and signal layers are unfrozen. Three experiments start: our bundle and layer plan, planes and via cost, and which signals the designers bundle.",
@@ -356,6 +357,12 @@
    "by": "lead",
    "cycle": "20261111-185810-c1",
    "what": "read: 11-11: two tests carry it. (1) The main bet's next arm (E511) starts the router on Aleste with our best router's own wiring of the clock bus, layer changes included, to learn whether a bus that already knows where it changes layer routes better than one without. (2) E513 is a spacing fix: it…"
+  },
+  {
+   "when": "2026-11-11T22:09:50",
+   "by": "lead",
+   "cycle": "20261111-220638-c1",
+   "what": "experiment E514: Aleste test rig off champion: why same-job plain leaves 54 open where v63 leaves 33-36"
   }
  ]
 }
