@@ -29,6 +29,8 @@ KK = ["/Clocks & CRTC/KK0", "/Clocks & CRTC/KK1", "/Clocks & CRTC/KK2"]
 BUS_TYPE = {"P": "normal", "O": "normal"}   # P: bus planned but movable; C2: exact repeat of E487 arm C
 BUS_DIR = {"P": "data/trunks-e484", "S": "runs/builder/e511/seed"}
 BUS_TYPE["S"] = "normal"
+BUS_DIR["V"] = "runs/builder/e511/seedV"   # arm V: v63 own KK0-2 copper with vias, movable; only with --arm-v
+BUS_TYPE["V"] = "normal"
 FLAGS = ["--grid-net-width", "--reroute-net-width", "--mask-clearance", "--grid-rules", "--fr-ripup", "--grid-legal",
          "--dangling-clean", "--power-pour-after", "--retry-left"]
 
@@ -40,6 +42,8 @@ def arg(name, default):
 dry = "--dry" in sys.argv
 jobs = int(arg("--jobs", 6))
 arms = arg("--arms", "A0,P0,S0,A1,P1,S1,A2,P2,S2").split(",")
+if any(x[0] == "V" for x in arms) and "--arm-v" not in sys.argv:
+    sys.exit("arm V needs --arm-v")
 frac = float(arg("--frac", 1.0))
 _ap = None
 
