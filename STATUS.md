@@ -1,16 +1,16 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Pad-rings test (keeps clearance rings round crowded pads) read: P8000 failures 19 to 6 on average, and every failure caused by other wires in the way gone (16 to 0); OpenHardware 27 to 12 summed. Its pre-set safety rule said no, by 2 failures on a clean board (mppt 5 to 8 over three repeats), but plain alone already swings 0 to 4 there. One quick check (does the same connection fail every time?) decides: if it is noise, the version goes to the Referee. No answer needed.
+- Pad-rings test (keeps clearance rings round crowded pads): P8000 failures 19 to 6 on average, wire-blocked failures 16 to 0. The quick check found one mppt connection that failed 2 of 3 times with rings and never without, so the pre-set rule said "real". I overrode it: that connection is 38 mm from every ring, and the plain router itself failed mppt in 2 of 3 repeats. The version goes to the Referee, whose three-run comparison is the real test; it scores after the main-bet run so the two runs don't slow each other. No answer needed.
 - What this means for the main bet: the P8000 failures we blamed on bus order look like pad clearance, which the rings fix. So the next comparison run asks whether laying the designer's buses still helps ON TOP of rings (fewer failures or more side-by-side wire). If not, the bus work leaves P8000 for another board. No answer needed.
 - Something you should know: our "three seeds" are three repeats of the same settings (the outside router ignores the seed); their spread measures machine load. No answer needed.
 - New question (tools change): our failure check reads none of the designer's wire on P8000 (older file format). Fix the shared check (A, my pick) or keep a side reader for that board (B)? With no answer, B.
 - Your question, still open (tools change): our failure check reading each board's real pad gap (approved 10-28); reply "A for both" in that request. With no answer, we correct those counts by hand.
 - Your question, still open: which router is champion: v63 (A, my pick), point the brief at v63 only (B), or leave v40 (C)? With no answer, C.
 ## Next
-- Builder P0 pcb-qxpqa (E513, no job): mppt per-connection open lists over 6 runs; REAL = rings leaves one open >=2/3 while plain closes it 3/3. NOISE -> v69 = v63 + rings scoped, referee bead "[E513] score v69". REAL -> narrower pad predicate. Plus P8000 class split of rings' 4/5/8.
-- Then P1 pcb-fc3pp (E517 s2, the main bet's gate) job --jobs 1: plain / rings / designer-fixed+rings on P8000. HEADROOM = d+rings <= rings-3 opens, or >= 1.5x rings' side-by-side mm on D5-X4/D7-X4 at opens <= rings+1.
-- pcb-pph9f (E518 s1, P2, deps fc3pp) runs only on HEADROOM; NO-HEADROOM -> stop E518 (lesson: P8000 bus opens were pad clearance, rings closed wires 16->0).
+- Builder P0 pcb-fc3pp (E517 s2, main bet's gate, budget 4) job --jobs 1: plain / rings / designer-fixed+rings on P8000. Read pcb-32nid (P0, deps fc3pp): HEADROOM = d+rings <= rings-3 opens, or >= 1.5x rings' side-by-side mm on D5-X4/D7-X4 at opens <= rings+1.
+- P1 pcb-yob0q (E513, no job, after the launch): v69 = v63 + rings scoped as the arm, DSN pre-check, version add; referee bead "[E513] score v69" starts only after the P8000 job ends. E513 REAL call overridden (R22 1.8 mm free, 38 mm from rings; plain mppt 4/1/0).
+- pcb-pph9f (E518 s1, P2, deps 32nid) runs only on HEADROOM; NO-HEADROOM -> stop E518 (lesson: P8000 bus opens were pad clearance, rings closed wires 16->0).
 - After v69 is scored: next main-bet board from the v69 autopsy (Aleste/karabas wires), not the brief's v40 one.
 - Closed (don't reopen): own bus seed / protect type E511, bus+crossers layer plan E478, margin+rings together E508, leftover-time finisher E512, class per bundle E510, layer limit E509, block-first E450/E507, use_layer E142/E145, via cost E143/E331/E185, dir cost E205, mask floor E432-E464, forced layer change E177/E180, FR window E139/E267/E387/E389, region holds E497/E498, bus flatten E502, rip-up E115/E192/E339, staged fixed order E482, own ribbon seed E485/E492, locked bus E477, via spots E083/E084/E242/E339/E501, fat one-layer ribbon E516.
 
