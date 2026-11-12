@@ -1,0 +1,35 @@
+# Older lead index entries (moved 2026-11-12, the 11-09 lessons E467-E482)
+- [Multi-hour job: read bead now with bd --defer ETA+30m; next launch bead deps on prep + read (E482/E483)](plan_long_job_defer_read_bead.md) — 11-09
+- [Plan self-collision (E481 s2 128 self-hits) → fix gates on same checker unchanged + FR load delta, no-job (E483); bd dep direction](plan_self_collision_gate_same_ruler.md) — 11-09
+- [Diag "match" answered but 163/182 load violations unnamed (E481 s1) → +1 per-item split, chain behind directive step](plan_match_call_unsplit_violations.md) — 11-09
+- [Weak diag on directive idea → still try small (E479→E482); order only via --fr-staged; fr-wrapper lever refused](plan_weak_diag_directive_try_staged.md) — 11-09
+- [exp new "tried before" list may still create the exp (E479+dup E480); directive read overwrites reading/plan](plan_exp_new_refusal_still_creates.md) — 11-09
+- [Locked plan erased 3rd time (E478 s3 7/100 wires, legalize shorts 170 v 36) → stage table by coords + import-clash split before new shape](plan_locked_plan_erased_third_time_stage_split.md) — 11-09
+- [Paper gate on plain's crossers (E478 s1 72%<80%) = substitute → drop bar, fix hop rows off pads, run same-job](plan_paper_gate_on_plain_crossers.md) — 11-09
+- [Locked bus kept but opens 50->95 (E477): plan split bus over 2 layers, crossers needed vias → shared layer per stretch (E478)](plan_locked_bus_cost_is_crosser_vias.md) — 11-09
+- [Locked-wire gate "B >= 1.5x A" barely decides (E477 s4) → gate on fix wires in FINAL, opens + noise band, crossers open](plan_fixed_wire_gate_cost_side.md) — 11-09
+- [FR erases plan (E477 s2) + builder proposes fix type → closed by E329/E312/E458; split crossers/empty/dangling first](plan_fr_rips_plan_check_why_before_fix_type.md) — 11-09
+- ["No snapshot, stage not separable" (E477 s1) but fr-work dsn/ses + old PCB_STAGES runs existed → no-job stage trace](plan_no_snapshot_claim_check_fr_work.md) — 11-09
+- ["Planned gap" = nets in plan, not laid side by side (E476 Aleste KK2 other layer) → sum data/trunks per net+layer before exp](plan_planned_gap_check_plan_file_per_layer.md) — 11-09
+- [Summed gate parts identical after asymmetric change (E475 s2 75.7=75.7) → per-bundle-id recount first in launch bead](plan_identical_pair_numbers_recount_before_launch.md) — 11-09
+- [Gate missed absolute bar by 4 mm, no fail branch fired (E475 s1 76/80) → read plain's mm on same bundles (46/32), go only for bundles beating plain](plan_gate_miss_absolute_check_plain_baseline.md) — 11-09
+- ["Fans are the part" measured on E472's fans only (E474 s4 72 clash) → fan-less pin-to-pin hug row + E213 control (E475)](plan_part_fails_on_substitute_run_fanless_control.md) — 11-09
+- [Stop rule tripped but its reason refuted (E474 s3 hug 21/24, 0 clash) → extend once for the untested half: our fans + hug](plan_stop_rule_trigger_vs_reason.md) — 11-09
+- [Oracle NO-GO ran on our known-bad half (E474 s2 designer layers + our fans, 10/24 laid) → clean oracle + control rows (s3)](plan_oracle_contaminated_by_known_bad_half.md) — 11-09
+- [Both halves fail separately (E474 s1 LL 52, FF 40) → per-half gate + ORACLE layer row, per-wire sub-ribbons (s2)](plan_hybrid_split_both_halves_oracle_layer.md) — 11-09
+- [Designer passes gate, our clashes split lane 52/fan 40/fan-lane 27 (E473) → hybrid half-swap dry fits first (E474)](plan_designer_passes_swap_halves.md) — 11-09
+- [Chain loops back to earlier part (E472 s2 fans = E467) → designer copper through our gate + designer shape (E473)](plan_chain_loops_back_run_designer_through_gate.md) — 11-09
+- [Dry-fit NO-GO, 2 fixes proposed + pad hits on clean mask (E472 s1) → rows per variant, mask vs gate pad model first](plan_dryfit_nogo_split_variants_and_pad_model.md) — 11-09
+- [Diag GO with free disc ends (E471 6/6) ≠ real fan ends fit → version s1 gate counts real ends free + sequential + post-simplify (E472)](plan_disc_ends_diag_gate_real_ends.md) — 11-09
+- [Patch chain moves failure downstream (E465-E470) → 1-step diagnose: does corridor exist + designer split (E471)](plan_failure_moves_downstream_measure_existence.md) — 11-09
+- ["Works where free" rested on 0.9 mm bundle; long J6-U2 clashed (E470 s1) → per-bundle table; mm gate vs direct hop](plan_builder_works_where_free_check_long_bundle.md) — 11-09
+- [Substitute built twice (E469 s3+s4 joined old lay) → stop, new exp bead forbids old input, gate column substitute fails (E470)](plan_substitute_twice_new_exp_forbid_old_input.md) — 11-09
+- [NO-GO on a substitute ≠ NO-GO on the idea (E469 s3 connectors to old ends, not ribbon from fan end) → last step builds it, gate has a "built" column](plan_nogo_on_substitute_mechanism.md) — 11-09
+- [Oracle fit passes, own fit fails (E469 s2 13/22, 1/10: TH vias needless, exit side from old ribbon) → fix construction, gate in new units](plan_oracle_pass_own_fail_check_construction.md) — 11-09
+- [Dry-fit zones = designer bbox too wide (E469 s1 fit 26/26 but 824->426 mm) → zones from pins + pitch math + designer in-zone mm picks gate](plan_dryfit_zone_from_designer_bbox_too_wide.md) — 11-09
+- [Pre-written branch ≠ diag tables (E468 LANE ORDER was via-on-lane in zone) → shape exp from tables, check pitch arithmetic (E469)](plan_prewritten_branch_check_against_data.md) — 11-09
+- [MIXED diag call + hint predicts version under gate (E468 s1 15/26) → last diag step measures the splitting fact (layer in zone)](plan_mixed_call_measure_discriminator_first.md) — 11-09
+- [Two dry-fit fails, control row skipped both times (E467) → diagnose designer-on-ours vs base rate (E468) before a 3rd shape](plan_two_dryfit_fails_run_skipped_control.md) — 11-09
+- [STOP from patching ends alone, not the idea (E467 s1) → keep exp, next step measures designer via pattern first](plan_stop_on_patch_not_idea_measure_designer_pattern.md) — 11-09
+- [Brief "3 of 3 open" all scoring ≠ full: exp new skips scoring exps w/o builder bead (11-07 RFC in code) → open core exp (E467)](plan_slot_full_check_scoring_free_rule.md) — 11-09
+- [Accepted RFC only partly applied (count-once 11-03): E459-E461 5806 mm and E475 151 mm both false → gate by own script](plan_accepted_rfc_check_code_applied.md) — 11-09
