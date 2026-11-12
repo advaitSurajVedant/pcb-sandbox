@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Launch = 2 steps (gpu-run needs committed code); my gate note was circular (E517 fc3pp waits pph9f) → check dep chain](plan_launch_two_steps_circular_gate_note.md) — 11-12
 - [Prereg REAL rule fired 38 mm from change, plain 4/1/0 same job (E513 R22) → override w/ reason, v69 to Referee after job](plan_prereg_rule_fires_off_mechanism_override.md) — 11-12
 - [Core dry-fit → arms in pending ceiling job, stop on CEILING pre-registered (E518); E513 job done 9 h early](plan_dryfit_becomes_arm_in_pending_job.md) — 11-12
 - [Own lay NONE (E516 s2 2/8 bundles) + builder lay idea inferred → diag designer pattern + oracle ceiling v current (E517)](plan_own_lay_nogo_measure_designer_pattern_plus_ceiling.md) — 11-12
