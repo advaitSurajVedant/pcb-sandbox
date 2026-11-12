@@ -1,0 +1,66 @@
+{
+ "id": "E519",
+ "title": "karabas-nano: which bundles' wires block the 11 wire opens (v68), and does the designer's copper for them pass our checker",
+ "directive": "D013",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "As on P8000 (E516 s1: 12 of 14 wire opens behind 2 bundles), most of karabas-nano's wire opens sit behind a few bundles the designer lays side by side; if so it is the main bet's next board after P8000.",
+ "change": "None to the router. Offline: scripts/e516_blockers.py method on runs/autopsy/fr-keepout@v68-e14-c1 karabas json + bundles; designer copper of the top bundles through the E516 s2 checker on the bare board.",
+ "check": "CONCENTRATED if >=60% of the 11 wire opens (>=7) sit behind <=3 bundles AND the designer copper of those bundles passes our checker on the bare board -> next core experiment on karabas. SPREAD if no 3 bundles cover 7 -> lesson: the bus template does not carry karabas, next board Aleste. NOT-BUNDLE if most blockers belong to no bundle -> no core experiment on karabas.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "New board and v68 output. E330 asked whether blockers are detours (no), E207 offered designer via spots, E209 laid our own rigid ribbon; none mapped wire opens to bundles nor checked the designer's bundle copper on karabas.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-12T11:17:28",
+   "cycle": "20261112-111236-c1",
+   "by": "builder",
+   "note": "map karabas wire opens to bundles offline"
+  },
+  {
+   "when": "2026-11-12T11:19:26",
+   "cycle": "20261112-111236-c1",
+   "by": "builder",
+   "note": "CONCENTRATED: 10/11 wire opens behind bundles 17,0,7 (17 alone 9); designer copper passes bare-board checker; ring rule does not fire. runs/builder/e519/DIAG.md"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-12T11:15:19",
+ "by": "lead",
+ "cycle": "20261112-111236-c1",
+ "similar": [
+  {
+   "id": "E207",
+   "score": 0.35
+  },
+  {
+   "id": "E227",
+   "score": 0.33
+  },
+  {
+   "id": "E314",
+   "score": 0.33
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano: v68 19 open (wires 11, via 7, free 1); vias 375 v designer 555; rings check does not touch karabas (not in v69's 6 ring boards)",
+ "history": [
+  {
+   "when": "2026-11-12T11:15:19",
+   "by": "lead",
+   "cycle": "20261112-111236-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-11-12T11:16:48",
+   "by": "lead",
+   "cycle": "20261112-111236-c1",
+   "what": "budget +1: lab.py counts the start and end notes of one builder step as 2; still one real step"
+  }
+ ]
+}
