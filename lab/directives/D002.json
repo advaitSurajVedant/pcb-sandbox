@@ -103,7 +103,8 @@
   "E509",
   "E510",
   "E511",
-  "E516"
+  "E516",
+  "E517"
  ],
  "result": "",
  "owner_note": "",
@@ -887,6 +888,12 @@
    "by": "lead",
    "cycle": "20261112-090616-c1",
    "what": "experiment E516: P8000 bus corridor: which bundle wires block the 17 wire opens, then lay the bus where all its wires fit"
+  },
+  {
+   "when": "2026-11-12T09:40:26",
+   "by": "lead",
+   "cycle": "20261112-093749-c1",
+   "what": "experiment E517: P8000: how the designer lays the two blocking buses (per-wire layers at pins? corridor on their path?) and the ceiling of designer copper over our current rout…"
   }
  ]
 }
