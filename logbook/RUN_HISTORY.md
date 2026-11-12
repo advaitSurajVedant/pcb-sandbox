@@ -596,3 +596,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-10 00:28 | referee | ok | 4 | 6/500 (87.1k) | 0 | 0 | c3b798a3d | Unchanged; no lead ruling on the failed gate. Nothing to score, so I'm stopping without a… |
 | | logbook | | | | | | 8d89da9dd | run history and failures updated |
 
+job-wait e511-20261111-184536 120
