@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E509 and E510 recorded the gap between harness plain and champion; nothing measured its cause; every main-bet arm call is same-job relative until it is known",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-11T22:11:26",
+   "cycle": "20261111-220638-c1",
+   "by": "builder",
+   "note": "diff rig arm A v v63 Aleste record; no job"
+  },
+  {
+   "when": "2026-11-11T22:13:21",
+   "cycle": "20261111-220638-c1",
+   "by": "builder",
+   "note": "report: CLOCK; FR 1.8x slower per pass, 6 v 8 passes"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
