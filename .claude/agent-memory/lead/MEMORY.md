@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Retire RFC: narrow what is refuted, silence = stop failed shape only (E520 karabas 55->104)](plan_retire_rfc_narrow_and_safe_default.md) — 11-13
 - [Ceiling arm ran to clock (E520 dfr 35 @97.5% v plain 22 @81%) → TIME-CONFOUNDED branch in read bead before retire RFC](plan_ceiling_arm_near_clock_time_branch.md) — 11-12
 - [Launch gate on verdict word stalls (v69 no-gain but P8000 14->2) → gate on measurable loss, rule it same PLAN, defer to job ETA](plan_base_gate_on_verdict_word.md) — 11-12
 - [Static pad predicate failed (E523) → run-signal trigger: legalize deletions ≥20 (E524); rows split by fired; exp step builder-only](plan_static_predicate_failed_use_run_signal.md) — 11-12

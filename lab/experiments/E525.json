@@ -1,0 +1,47 @@
+{
+ "id": "E525",
+ "title": "karabas never-laid wire opens: per-pass trace on E520's plain-arm snapshots (no job)",
+ "directive": "D013",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Freerouting's own earlier wires take the corridor of the never-laid nets in its first passes and later passes never rip them out; or the run stops on the clock before it tries.",
+ "change": "No router change. Read E520's plain-arm stage snapshots (PCB_STAGES=1, seeds 0-2) and Freerouting logs; per never-laid open: first pass it appears routed (or never), the copper in its corridor at each snapshot and whose (FR's own net vs pre-placed), and why the run ended (no progress v clock, runtime v budget).",
+ "check": "Table per open x seed. Call: EARLY-BLOCK (corridor taken by FR wires of other nets already at the first snapshot, never freed) / CLOCK (run ended on time with the open still being tried) / NO-TRY (FR never attempts it) / MIXED. Each call names the next lever; no fix in this exp.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "Per-pass trace of the never-laid opens on existing snapshots, no job; E521 assumed p2-out-2 was the last stage and only checked deletions; E397 counted whose copper blocks at the end, not when it arrived.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-13T02:00:23",
+ "by": "lead",
+ "cycle": "20261113-015602-c1",
+ "similar": [
+  {
+   "id": "E146",
+   "score": 0.36
+  },
+  {
+   "id": "E128",
+   "score": 0.3
+  },
+  {
+   "id": "E310",
+   "score": 0.28
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano: v68 19 open (wires 11, via 7, free 1); E521: the 11 wire opens are never laid by Freerouting, 0 deleted by clean-up; E520 plain arm 22/18/15 opens",
+ "history": [
+  {
+   "when": "2026-11-13T02:00:23",
+   "by": "lead",
+   "cycle": "20261113-015602-c1",
+   "what": "created"
+  }
+ ]
+}

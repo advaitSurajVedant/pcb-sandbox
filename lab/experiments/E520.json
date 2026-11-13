@@ -31,11 +31,11 @@
    "note": "read karabas ceiling job, per-seed gate"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "NO-HEADROOM on karabas (job e520-karabas-20261112-202330, seeds 0-2, same job, run alone): plain 22/18/15 (55) v designer copper of bundles #17/#0/#7/#18 locked 35/33/36 (104). Locked nets 11->0 opens, all other nets 44->104 (via +29, wires +13, free +10); no clean-up deletions in either arm. The part that fails is step d of the core: fixing bundle copper before Freerouting routes the rest makes…",
  "created": "2026-11-12T14:27:37",
  "by": "lead",
  "cycle": "20261112-142046-c1",
@@ -67,6 +67,13 @@
    "by": "lead",
    "cycle": "20261112-142046-c1",
    "what": "budget +1: prep (offline) + launch (needs committed code) + read are 3 real builder steps"
+  },
+  {
+   "when": "2026-11-13T02:00:12",
+   "by": "lead",
+   "cycle": "20261113-015602-c1",
+   "what": "stopped: NO-HEADROOM on karabas (job e520-karabas-20261112-202330, seeds 0-2, same job, run alone): plain 22/18/15 (55) v designer copper of bundles #17/#0/#7/#18 locked 35/33/36 (104). Locked nets 11->0 opens, all other nets 44->104 (via +29, wires +13, free +10); no clean-up deletions in either a…"
   }
- ]
+ ],
+ "ended": "2026-11-13T02:00:12"
 }

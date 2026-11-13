@@ -26,7 +26,8 @@
   "E476",
   "E477",
   "E519",
-  "E520"
+  "E520",
+  "E525"
  ],
  "result": "",
  "owner_note": "",
@@ -192,6 +193,12 @@
    "by": "lead",
    "cycle": "20261112-142046-c1",
    "what": "experiment E520: karabas-nano ceiling: does the designer's copper of bundles #17 #0 #7 #18 (U1-U6, U1-U2, RN1-U2), fixed with its vias, cut opens v plain in one job?"
+  },
+  {
+   "when": "2026-11-13T02:00:23",
+   "by": "lead",
+   "cycle": "20261113-015602-c1",
+   "what": "experiment E525: karabas never-laid wire opens: per-pass trace on E520's plain-arm snapshots (no job)"
   }
  ]
 }
