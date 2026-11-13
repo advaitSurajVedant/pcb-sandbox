@@ -52,7 +52,8 @@
   "E521",
   "E522",
   "E523",
-  "E524"
+  "E524",
+  "E527"
  ],
  "result": "",
  "owner_note": "pcb 8.4's via plan (program.md, How we work (8.4); docs/PCB_VIAS.md): the autopsy's order test says which connections between two parts can run side by side on one layer with no via (a bundle) and which must change layer; it counts how many we and the designer kept on one layer, our vias on nets one layer could carry against the designer's, and signal wire on the designer's plane layers. Freerouting's via cost, directions and signal layers are unfrozen. Three experiments start: our bundle and layer plan, planes and via cost, and which signals the designers bundle.",
@@ -398,6 +399,12 @@
    "by": "lead",
    "cycle": "20261112-150418-c1",
    "what": "experiment E524: Spacing margin only after legalize deletes wires: re-route with +0.005 mm margin when the plain pass loses copper (ExG, P8000), never on 74Logic/mppt"
+  },
+  {
+   "when": "2026-11-13T03:53:34",
+   "by": "lead",
+   "cycle": "20261113-035153-c1",
+   "what": "experiment E527: OpenHardwareExG harness gap: why the builder launch path leaves 4 open (all free) while the Referee's score of the same v69 leaves 12 (walled 7)"
   }
  ]
 }
