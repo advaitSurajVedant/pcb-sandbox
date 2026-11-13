@@ -23,6 +23,12 @@
    "cycle": "20261112-201957-c1",
    "by": "builder",
    "note": "Launched karabas ceiling job e520-karabas-20261112-202330 (plain v designer-copper, seeds 0-2, PCB_STAGES=1), ETA ~10:35Z; read bead created."
+  },
+  {
+   "when": "2026-11-13T01:54:49",
+   "cycle": "20261113-015028-c1",
+   "by": "builder",
+   "note": "read karabas ceiling job, per-seed gate"
   }
  ],
  "status": "running",
