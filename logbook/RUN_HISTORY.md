@@ -595,3 +595,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-10 13:59 | referee | ok | 9 | 16/1.9k (240.8k) | 1 | 0 | 31a831333 | The 09:06 v67 screen job died when the machine rebooted (exit 137), and it left no output… |
 | | logbook | | | | | | a7a8e0e25 | run history and failures updated |
 
+job-wait e14-v69-r123-20261112-1450-20261112-143339 69
