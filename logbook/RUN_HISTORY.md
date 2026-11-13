@@ -598,3 +598,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-10 17:37 | referee | ok | 3 | 6/541 (64.5k) | 0 | 0 | 816fcb535 | I scored nothing this step. The v67 screen (pcb-3lrjp) is still in progress, and its job … |
 | | logbook | | | | | | e6a0eeaa5 | run history and failures updated |
 
+job-wait e14-v69-r123-20261112-1450-20261112-143339 38
