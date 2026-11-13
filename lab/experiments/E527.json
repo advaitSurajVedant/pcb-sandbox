@@ -1,0 +1,60 @@
+{
+ "id": "E527",
+ "title": "OpenHardwareExG harness gap: why the builder launch path leaves 4 open (all free) while the Referee's score of the same v69 leaves 12 (walled 7)",
+ "directive": "D012",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The two run paths hand Freerouting different rules or budget for ExG (most likely pad clearance, which would explain the 7 walled), so builder ExG gates measure a different board",
+ "change": "Offline, no job: diff what the builder launch harness (router/e524 launcher, v69 env) and the Referee scoring path emit for ExG: DSN rules (clearance, pad gap, widths), time budget, env vars, seeds, board file hash, stage list. Name the first difference.",
+ "check": "Pre-registered: CLEARANCE-DIFF (a clearance/pad-gap rule differs: give the numbers; any ExG gate must use the Referee's rule; feeds the pad-gap request); OTHER-DIFF (name it with both values); NO-DIFF (host or file drift: a Referee task to re-score v69 ExG once). +1 step only if a diff is found and one ExG run with it flipped is needed to confirm.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-13T03:55:11",
+   "cycle": "20261113-035153-c1",
+   "by": "builder",
+   "note": "diff builder launcher v Referee scoring path on ExG, offline"
+  },
+  {
+   "when": "2026-11-13T03:56:13",
+   "cycle": "20261113-035153-c1",
+   "by": "builder",
+   "note": "OTHER-DIFF: builder make_env sets PCB_NECK_WALLED=scoped; Referee v69 has no necks (4 ExG power nets get 0.254 neck class in the DSN). Inputs, dru, budget, e513 rings identical."
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-13T03:53:34",
+ "by": "lead",
+ "cycle": "20261113-035153-c1",
+ "similar": [
+  {
+   "id": "E230",
+   "score": 0.28
+  },
+  {
+   "id": "E504",
+   "score": 0.25
+  },
+  {
+   "id": "E188",
+   "score": 0.24
+  }
+ ],
+ "tasks": [],
+ "target": "walled on OpenHardwareExG: Referee v69 ExG 12 open (walled 7) v builder launch harness ExG 4 open (free) on the same version, 6 of 6 E524 runs",
+ "history": [
+  {
+   "when": "2026-11-13T03:53:34",
+   "by": "lead",
+   "cycle": "20261113-035153-c1",
+   "what": "created"
+  }
+ ]
+}
