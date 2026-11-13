@@ -100,6 +100,8 @@ def plan_for(pcb, work=None, budget_s=600.0):
         return os.environ["E322_TRUNKS"]
     if os.environ.get("PCB_E329") != "1":
         return None
+    if os.environ.get("PCB_E530_NOTRUNK") == "1":  # E530 (v70): no stored trunk plan -> no trunk wire laid before Freerouting
+        return None
     if os.environ.get("PCB_E383") == "1":  # E383 (default off): stored plan + via rows for buses whose layer is blocked
         base = _stored(pcb, work, budget_s)
         from router.fr_keepout import via_row
