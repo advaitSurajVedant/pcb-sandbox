@@ -17,6 +17,12 @@
    "cycle": "20261112-142046-c1",
    "by": "builder",
    "note": "prep done: seeded karabas board (595 tracks + 55 vias locked), DSN has 578 wires = 595 segments + 55 vias, nothing lost; checker 0 hits; launcher dry-run ok (runs/builder/e520/PREP.md)"
+  },
+  {
+   "when": "2026-11-12T20:23:43",
+   "cycle": "20261112-201957-c1",
+   "by": "builder",
+   "note": "Launched karabas ceiling job e520-karabas-20261112-202330 (plain v designer-copper, seeds 0-2, PCB_STAGES=1), ETA ~10:35Z; read bead created."
   }
  ],
  "status": "running",
