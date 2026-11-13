@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Version from winning arm regressed on Referee t1 (v70 karabas 26 v arm 10) → rule gate now, env/DSN diff bead; E533 dup of E397](plan_diag_arm_vs_version_regress_check_env_first.md) — 11-13
 - [Directive 3rd shape failing → last cheap shape w/ pre-registered "directive done" branch (D016 E532)](plan_last_shape_for_directive_preregister_done.md) — 11-13
 - [Main bet in scoring → 3rd slot = 1-step offline diag on boards the version skips (E531 120-ch twins, D016)](plan_third_slot_offline_diag_off_version_boards.md) — 11-13
 - [Diag arm env leaks into version (E526 arms had necks, illegal E528) → "flag ONLY" + env diff in map, loss branch pre-reg (E530)](plan_diag_arm_env_leaks_into_version.md) — 11-13

@@ -19,11 +19,11 @@
    "note": "offline: lay 120-ch array from one template per group"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "ARRAY-CLASH (offline, runs/builder/e532/array.md): laying one template on every look-alike cell is the part that fails on 120-ch: inside each of 11 groups the copies fit (copies, pads, edge clean), but the groups interleave, so laid together first-best templates clash in 115/121 cells; a local template search still leaves 26 cells hit, incl. the C48 group (2 opens). 9 of 11 opens sit in groups th…",
  "created": "2026-11-13T11:47:26",
  "by": "lead",
  "cycle": "20261113-114424-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261113-114424-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-13T14:56:17",
+   "by": "lead",
+   "cycle": "20261113-145312-c1",
+   "what": "stopped: ARRAY-CLASH (offline, runs/builder/e532/array.md): laying one template on every look-alike cell is the part that fails on 120-ch: inside each of 11 groups the copies fit (copies, pads, edge clean), but the groups interleave, so laid together first-best templates clash in 115/121 cells; a l…"
   }
- ]
+ ],
+ "ended": "2026-11-13T14:56:17"
 }

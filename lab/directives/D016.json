@@ -3,7 +3,7 @@
  "text": "Another thing to maybe try or explore is routing by sheet or area maybe taking a section of connections within the same sheet or area and routing those first in groups since that way you can finish and evaluate sections in smaller chunks faster and easier especially when you have control over placement and routing. Like lets say you split a whole board into 5 chunks for power an FPGA signals some regulation muxs and other stuff for each sheet or block or something you place those and route them in their own areas for the most part or however makes sense and then you can do that for each section routing all the internal stuff on the board and then when you do the connections between those blocks or areas you can have changes propgate down so if you have to move a block or component that change propogates but it shouldn't be too bad and i think this might be a easier computational problem at least depending on how good the initial grouping and placement",
  "when": "2026-11-07T17:51:16",
  "source": "dashboard",
- "status": "planned",
+ "status": "done",
  "reading": "Try routing by sheet or area: take the connections of one schematic sheet or board area and route them as a group, rather than the whole board at once.",
  "plan": "Area-first routing (E450/E507) and copying a solved repeated channel onto its failed twins (E531: fits 1 of 11) did not work. Last shape: lay the 120-channel board's whole repeated channel array from one solved cell (E532, offline, 1 step). If it doesn't fit, I report D016 done with this evidence.",
  "question": "",
@@ -22,7 +22,7 @@
   "E531",
   "E532"
  ],
- "result": "",
+ "result": "Tried in three shapes, none closes connections. In plain words: routing one repeated area at a time and copying a solved area onto its look-alikes. (1) Routing a block or area first (E450, E507): no gain. (2) Copying a finished channel onto its failed look-alike neighbours on the 120-channel board (E531): it fits 1 of 11, the neighbours already took the space. (3) Laying the whole channel array from one solved channel, all copies at once (E532): each group of look-alike channels fits alone, but the groups interleave and clash when laid together; 9 of the 11 failed connections sit in groups that would fit. The pattern exists only on that one board, and the designer did not route the channels as copies (only 20-57% alike). Option if you want it: one routing test laying the 4 fitting groups on that board, worth at most 9 connections; I would not, because pre-laid wires of our own lost every time we tried them. No answer needed.",
  "owner_note": "",
  "history": [
   {
@@ -126,6 +126,12 @@
    "by": "lead",
    "cycle": "20261113-114424-c1",
    "what": "read: Area-first routing (E450/E507) and copying a solved repeated channel onto its failed twins (E531: fits 1 of 11) did not work. Last shape: lay the 120-channel board's whole repeated channel array from one solved cell (E532, offline, 1 step). If it doesn't fit, I report D016 done with this evid…"
+  },
+  {
+   "when": "2026-11-13T14:56:17",
+   "by": "lead",
+   "cycle": "20261113-145312-c1",
+   "what": "done: Tried in three shapes, none closes connections. In plain words: routing one repeated area at a time and copying a solved area onto its look-alikes. (1) Routing a block or area first (E450, E507): no gain. (2) Copying a finished channel onto its failed look-alike neighbours on the 120-channel…"
   }
  ]
 }
