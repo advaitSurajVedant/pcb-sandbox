@@ -599,3 +599,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-11 08:09 | referee | ok | 4 | 8/741 (121.4k) | 0 | 0 | 01c9fc33f | The v68 screen (pcb-dwv5u) is still running. The job `e14-v68-r1-20261111-075908` was lau… |
 | | logbook | | | | | | 55bedbf59 | run history and failures updated |
 
+job-wait e14-v70-v69-trunk-r123-20261113-083317 180
