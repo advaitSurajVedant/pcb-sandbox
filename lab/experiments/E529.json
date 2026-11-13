@@ -19,11 +19,11 @@
    "note": "offline read of FR exit reasons and retry gate"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "BY-DESIGN (offline, runs/builder/e529/report.md): the retry gate (router/fr_keepout/__main__.py:403) asks 1.5x the whole first attempt; karabas notrunk needs 3201-3442 s with 1372-1533 s left (base needs 4132-4267 with 822-912), ExG k=2 needs 1032 with 769 left, so retries cannot run there. Where retries did run (ExG, P8000, mppt) 0 of 5 kept: Freerouting is deterministic (seed_inert), so a retry…",
  "created": "2026-11-13T08:21:47",
  "by": "lead",
  "cycle": "20261113-081802-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261113-081802-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-13T08:40:24",
+   "by": "lead",
+   "cycle": "20261113-083958-c1",
+   "what": "stopped: BY-DESIGN (offline, runs/builder/e529/report.md): the retry gate (router/fr_keepout/__main__.py:403) asks 1.5x the whole first attempt; karabas notrunk needs 3201-3442 s with 1372-1533 s left (base needs 4132-4267 with 822-912), ExG k=2 needs 1032 with 769 left, so retries cannot run there…"
   }
- ]
+ ],
+ "ended": "2026-11-13T08:40:24"
 }
