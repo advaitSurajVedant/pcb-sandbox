@@ -25,11 +25,11 @@
    "note": "OTHER-DIFF: builder make_env sets PCB_NECK_WALLED=scoped; Referee v69 has no necks (4 ExG power nets get 0.254 neck class in the DSN). Inputs, dru, budget, e513 rings identical."
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "OTHER-DIFF (offline, runs/builder/e527/diff.md): the builder launch env (router/e513_launch.py make_env, inherited by e524 and e526) sets PCB_NECK_WALLED=scoped; Referee v69 does not. That puts AGND, +3.3VADC, /AVDD, /AVDD1 in a 0.254 mm neck class: ExG 3-4 free opens in 6/6 harness runs v Referee 11-12 (walled 7). Inputs, dru, pad rings and budget identical. Every E513/E524 ExG number is v69+nec…",
  "created": "2026-11-13T03:53:34",
  "by": "lead",
  "cycle": "20261113-035153-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261113-035153-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-13T07:00:41",
+   "by": "lead",
+   "cycle": "20261113-065729-c1",
+   "what": "stopped: OTHER-DIFF (offline, runs/builder/e527/diff.md): the builder launch env (router/e513_launch.py make_env, inherited by e524 and e526) sets PCB_NECK_WALLED=scoped; Referee v69 does not. That puts AGND, +3.3VADC, /AVDD, /AVDD1 in a 0.254 mm neck class: ExG 3-4 free opens in 6/6 harness runs v…"
   }
- ]
+ ],
+ "ended": "2026-11-13T07:00:41"
 }
