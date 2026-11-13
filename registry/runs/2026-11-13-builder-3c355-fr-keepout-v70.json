@@ -1,0 +1,36 @@
+{
+ "run_id": "2026-11-13-builder-3c355-fr-keepout-v70",
+ "role": "builder",
+ "task": "pcb-3c355",
+ "experiment": "E530",
+ "version": "fr-keepout-v70",
+ "hypothesis": "v69 with stored trunks off: karabas opens at least 6 fewer seed-summed, shorts 0, DRC no worse, no board loses clean",
+ "commit": "f41064138 + working tree",
+ "config": {
+  "switch": "PCB_E530_NOTRUNK=1 via router.fr_keepout.v70",
+  "parent": "fr-keepout-v69"
+ },
+ "dataset": "dev-v2 trunk boards + canaries",
+ "seeds": [
+  0
+ ],
+ "budget": {
+  "wall_s": 0,
+  "gpu_h": 0
+ },
+ "used": {
+  "wall_s": 60,
+  "gpu_h": 0
+ },
+ "outputs": [
+  "router/fr_keepout/v70.py",
+  "router/candidates/fr-keepout-v70.json",
+  "runs/builder/e530/trunk_boards.md"
+ ],
+ "informational": {
+  "flag_check": {
+   "plan_without": true,
+   "plan_with": null
+  }
+ }
+}

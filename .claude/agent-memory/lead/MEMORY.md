@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Diag arm env leaks into version (E526 arms had necks, illegal E528) → "flag ONLY" + env diff in map, loss branch pre-reg (E530)](plan_diag_arm_env_leaks_into_version.md) — 11-13
 - [Diag removing own stage wins (E526 trunks off karabas 52->30, = v40) → version minus stage + canary, chained (E530)](plan_diag_removes_own_stage_version_next.md) — 11-13
 - [Harness env kept a dropped setting (E527 necks: ExG 4 v Referee 12) → diff launcher env v version map; combo → E528](plan_harness_env_carries_dropped_setting.md) — 11-13
 - [Trigger calibrated on old version never fired (E524 0/18, 15<20); harness ExG 4 v Referee 12 → dry-run signal on same base](plan_trigger_threshold_from_old_version.md) — 11-13

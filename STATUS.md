@@ -1,17 +1,18 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Karabas-nano test came back early and clearly: with our own pre-laid bus wires removed, the board ends with 10 unfinished connections in each of 3 runs, against 19, 15 and 18 with them. The builder confirms the cause split today. No answer needed.
-- Next test from it: the best router without those pre-laid bus wires on every board that has them, scored by the Referee against the current one; Aleste (the one board where a laid bus once helped) is watched closely. This carries out the "stop the failed shape" default of the request below, not a new main line. No answer needed.
-- ExG check ended: rings plus narrow power necks fix ExG (12 to 3-4 unfinished) but add 3 clearance errors on pwm-2420 and leave mppt unfinished, so it is not legal as a version. The 3-4 left on ExG, like karabas, are connections Freerouting stops on early with time left; a one-step offline read finds why. No answer needed.
+- Karabas-nano test closed: our own pre-laid bus wires block other nets. Without them the board ends with 30 unfinished connections over 3 runs instead of 52; the "blocked by other wires" cause fell from 46 to 27. No answer needed.
+- Now being built: the best router with only that one change (no pre-laid bus wires) on every board that has them, for the Referee to score against the current best. If karabas gains but a board such as Aleste (where a laid bus once helped) loses, we keep the wires on that board only. No answer needed.
+- The last 10 on karabas and 3-4 on ExG are connections the outside router stops on with time left; a one-step offline read finds whether our retry rule is wrong or just needs more time. No answer needed.
 - [human] Question (unchanged): should we stop "lay bundle wires first and fix them" as the main line of work? Option A (my pick): stop that shape, make the next main line from what the failure traces find. Option B: one more try with double the time. With no answer: I stop only that shape and start no new main-line test. Today's karabas result backs A: our own pre-laid wires cost about 7 connections per run. Details in the request "retire bus-first" of 11-13.
 - Still open for you (tools changes): designer wire on P8000 not read (A fix the shared check, my pick; default B side reader); real pad gap per board (reply "A for both"); champion v63 (A, my pick) / brief only (B) / leave v40 (C, default).
 - The strong-model planning step still never runs; per your 11-10 answer I decide in normal planning steps. No answer needed.
 ## Next
-- Builder 1: pcb-85bhb (E526 read, now): wire-cause per arm from autopsy; notrunk runs identical (one replicate?); cause of its 10 opens; does notrunk equal v40 (10 open, 426 vias)? Close E526 with branch word.
-- Builder 2: pcb-3c355 (E530 step 1, blocked by the read): trunk boards list, v70 = v69 minus stored trunks (one flag), version map, referee bead. NOT-TRUNKS: stop E530.
-- Builder 3: pcb-cd34g (E529, offline, 1 step): FR exit reason + why retry k=2 is skipped with ~750 s left (ExG, karabas). CALL PASS-LIMIT / NO-PROGRESS / RETRY-GATE-BUG / OTHER.
-- E530 gate: karabas opens at least 6 fewer seed-summed v v69, shorts 0, DRC no worse, no board loses clean; canaries Aleste, P8000, srambo_1, mppt.
+- Builder 1: pcb-3c355 (E530 step 1, P0, now ready): trunk boards list, v70 = v69 + trunk-off flag ONLY (no necks: E528 illegal; env diff in the map), karabas notrunk opens net-for-net v v40, referee bead.
+- Builder 2: pcb-cd34g (E529, offline, 1 step): FR exit reason; retry k=1 skipped on karabas (1533 s left, needs 3200 s) and k=2 on ExG. CALL PASS-LIMIT / NO-PROGRESS / RETRY-GATE-BUG / BY-DESIGN (time plan) / OTHER.
+- E530 gate: karabas opens at least 6 fewer seed-summed v v69, shorts 0, DRC no worse, no board loses clean; canaries Aleste, P8000, srambo_1, mppt. Karabas v70 is deterministic (one replicate). Gain + a board loses clean -> step 3 per-board flag, not stop.
+- E526 closed TRUNKS-BLOCK: 52 -> 30 opens, wire-cause 46 -> 27; notrunk 10 opens/426 vias = v40 counts.
+- Third experiment slot left empty on purpose (main bet just moved to a version); next pick from the newest autopsy, not v40's.
 - Noise band (E524 runs, all v69+necks): P8000 2-6, mppt 1-5, ThinkerShield 0-3, ExG 4 x6. Karabas v69: 15-19.
 - Referee: nothing pending.
 - Failure picture: v69 (Referee, 6 boards) 19 opens: ExG 12, pwm 5, P8000 2. v68 full suite 110 opens: wires 58, via 33; Aleste 30, karabas 19, PSLab 9 never laid.

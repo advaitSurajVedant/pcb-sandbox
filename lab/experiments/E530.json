@@ -11,9 +11,18 @@
  "why_budget": "",
  "why_new": "E526 was a one-board diagnose; this is the version on every trunk board through the Referee. E398, E375, E383 changed trunk shapes; this removes them.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
- "versions": [],
+ "steps": [
+  {
+   "when": "2026-11-13T08:30:23",
+   "cycle": "20261113-082600-c1",
+   "by": "builder",
+   "note": "List trunk boards, add PCB_E530_NOTRUNK flag, build v70, register, referee bead"
+  }
+ ],
+ "status": "scoring",
+ "versions": [
+  "fr-keepout-v70"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -42,6 +51,12 @@
    "by": "lead",
    "cycle": "20261113-081802-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-13T08:31:16",
+   "by": "builder",
+   "cycle": "20261113-082600-c1",
+   "what": "version fr-keepout-v70 registered"
   }
  ]
 }

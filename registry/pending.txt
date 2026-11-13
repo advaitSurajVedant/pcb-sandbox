@@ -44,3 +44,4 @@ own-finisher-v2
 joint-search-v9
 fr-keepout-v63
 fr-keepout-v64
+fr-keepout-v70
