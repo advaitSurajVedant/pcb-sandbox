@@ -597,3 +597,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-10 14:32 | referee | ok | 9 | 18/2.1k (296.9k) | 1 | 0 | 4275d3715 | The v67 screen (pcb-3lrjp) is running again, but I haven't scored it yet. The 09:06 job d… |
 | | logbook | | | | | | b664ad415 | run history and failures updated |
 
+job-wait e14-v69-r123-20261112-1450-20261112-143339 180
