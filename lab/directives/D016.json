@@ -4,8 +4,8 @@
  "when": "2026-11-07T17:51:16",
  "source": "dashboard",
  "status": "planned",
- "reading": "Route board by board in blocks, the way designers do: take the connections that stay within one schematic sheet or one area, route those first, then route the connections between blocks; later perhaps place whole blocks and move them as units.",
- "plan": "The block count (E427) found 45 of 73 router-quit or wire-blocked failed connections inside one block and 28 between, but compact blocks hold only 17, and the biggest counts sit between blocks (P8000 13 of 13). We try the advice as given with a small budget (E428, 3 builder steps): route each block's own connections first on the whole board, then the rest, and watch both numbers: inside-block failures must fall by 5, between-block ones must not rise. First step now: move the block split into the router and a short trial on one board. Placing whole blocks comes after a routing gain.",
+ "reading": "Try routing by sheet or area: take the connections of one schematic sheet or board area and route them as a group, rather than the whole board at once.",
+ "plan": "Area-first routing (E450/E507) and copying a solved repeated channel onto its failed twins (E531: fits 1 of 11) did not work. Last shape: lay the 120-channel board's whole repeated channel array from one solved cell (E532, offline, 1 step). If it doesn't fit, I report D016 done with this evidence.",
  "question": "",
  "experiments": [
   "E427",
@@ -19,7 +19,8 @@
   "E439",
   "E449",
   "E450",
-  "E531"
+  "E531",
+  "E532"
  ],
  "result": "",
  "owner_note": "",
@@ -113,6 +114,18 @@
    "by": "lead",
    "cycle": "20261113-083357-c1",
    "what": "experiment E531: Repeated channel cells: can a solved twin's copper be copied onto the open cells (120-channel, suite-wide)?"
+  },
+  {
+   "when": "2026-11-13T11:47:26",
+   "by": "lead",
+   "cycle": "20261113-114424-c1",
+   "what": "experiment E532: 120-channel array from one template: do all look-alike channel cells fit when laid together from one solved cell?"
+  },
+  {
+   "when": "2026-11-13T11:47:38",
+   "by": "lead",
+   "cycle": "20261113-114424-c1",
+   "what": "read: Area-first routing (E450/E507) and copying a solved repeated channel onto its failed twins (E531: fits 1 of 11) did not work. Last shape: lay the 120-channel board's whole repeated channel array from one solved cell (E532, offline, 1 step). If it doesn't fit, I report D016 done with this evid…"
   }
  ]
 }

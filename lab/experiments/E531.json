@@ -25,11 +25,11 @@
    "note": "result: CLASH. FITS 1/11 on 120-ch, twins only on that board (11/96 nets). runs/builder/e531/twins.md"
   }
  ],
- "status": "running",
+ "status": "done",
  "versions": [],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "inconclusive",
+ "result": "CLASH (offline, runs/builder/e531/twins.md): 120-channel's 11 open nets each have 9-14 clean twins; twin copper copied onto the open cell FITS 1/11 (C74), CLASH 10, bar was 6. Twin cells 11 of 96 open nets suite-wide (v68), all on 120-channel.",
+ "lesson": "Copying a solved twin's copper onto an open channel is the part that fails: it fits 1 of 11 on 120-channel because neighbouring look-alike channels (C100, C105, C31, C34...) already took the room; and twin cells exist on no other board (0 of 85 other open nets), so at most 10 connections on one board are reachable this way. Only laying the whole array from one template could work.",
  "created": "2026-11-13T08:36:37",
  "by": "lead",
  "cycle": "20261113-083357-c1",
@@ -47,6 +47,13 @@
    "by": "lead",
    "cycle": "20261113-083357-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-13T11:47:06",
+   "by": "lead",
+   "cycle": "20261113-114424-c1",
+   "what": "verdict inconclusive: CLASH (offline, runs/builder/e531/twins.md): 120-channel's 11 open nets each have 9-14 clean twins; twin copper copied onto the open cell FITS 1/11 (C74), CLASH 10, bar was 6. Twin cells 11 of 96 open nets suite-wide (v68), all on 120-channel."
   }
- ]
+ ],
+ "ended": "2026-11-13T11:47:06"
 }
