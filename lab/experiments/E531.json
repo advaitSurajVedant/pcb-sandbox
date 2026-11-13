@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E427 counted opens inside v. between sheets/blocks; nobody tested copying a routed cell's copper onto its identical twins.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-13T08:41:23",
+   "cycle": "20261113-083958-c1",
+   "by": "builder",
+   "note": "offline twin-cell measurement M1-M3"
+  },
+  {
+   "when": "2026-11-13T08:43:05",
+   "cycle": "20261113-083958-c1",
+   "by": "builder",
+   "note": "result: CLASH. FITS 1/11 on 120-ch, twins only on that board (11/96 nets). runs/builder/e531/twins.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
