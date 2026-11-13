@@ -1,21 +1,19 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Karabas-nano test closed: our own pre-laid bus wires block other nets. Without them the board ends with 30 unfinished connections over 3 runs instead of 52; the "blocked by other wires" cause fell from 46 to 27. No answer needed.
-- Now being built: the best router with only that one change (no pre-laid bus wires) on every board that has them, for the Referee to score against the current best. If karabas gains but a board such as Aleste (where a laid bus once helped) loses, we keep the wires on that board only. No answer needed.
+- Karabas-nano test closed: our own pre-laid bus wires block other nets. Without them the board ends with 30 unfinished connections over 3 runs instead of 52. No answer needed.
+- The Referee is now scoring the best router with only that change (no pre-laid bus wires) on the 6 boards that have them, plus one check board. If karabas gains but a board such as Aleste loses, we keep the wires on that board only. No answer needed.
+- New small test, for your idea of routing by sheet or block: the 120-channel board fails on look-alike channels. We measure whether a channel that routed cleanly can have its wiring copied onto its identical neighbours, and how many failures on other boards sit in such repeated blocks. No answer needed.
 - The last 10 on karabas and 3-4 on ExG are connections the outside router stops on with time left; a one-step offline read finds whether our retry rule is wrong or just needs more time. No answer needed.
-- [human] Question (unchanged): should we stop "lay bundle wires first and fix them" as the main line of work? Option A (my pick): stop that shape, make the next main line from what the failure traces find. Option B: one more try with double the time. With no answer: I stop only that shape and start no new main-line test. Today's karabas result backs A: our own pre-laid wires cost about 7 connections per run. Details in the request "retire bus-first" of 11-13.
+- [human] Question (unchanged): should we stop "lay bundle wires first and fix them" as the main line of work? Option A (my pick): stop that shape, make the next main line from what the failure traces find. Option B: one more try with double the time. With no answer: I stop only that shape and start no new main-line test. Today's karabas result backs A. Details in the request "retire bus-first" of 11-13.
 - Still open for you (tools changes): designer wire on P8000 not read (A fix the shared check, my pick; default B side reader); real pad gap per board (reply "A for both"); champion v63 (A, my pick) / brief only (B) / leave v40 (C, default).
-- The strong-model planning step still never runs; per your 11-10 answer I decide in normal planning steps. No answer needed.
 ## Next
-- Builder 1: pcb-3c355 (E530 step 1, P0, now ready): trunk boards list, v70 = v69 + trunk-off flag ONLY (no necks: E528 illegal; env diff in the map), karabas notrunk opens net-for-net v v40, referee bead.
-- Builder 2: pcb-cd34g (E529, offline, 1 step): FR exit reason; retry k=1 skipped on karabas (1533 s left, needs 3200 s) and k=2 on ExG. CALL PASS-LIMIT / NO-PROGRESS / RETRY-GATE-BUG / BY-DESIGN (time plan) / OTHER.
-- E530 gate: karabas opens at least 6 fewer seed-summed v v69, shorts 0, DRC no worse, no board loses clean; canaries Aleste, P8000, srambo_1, mppt. Karabas v70 is deterministic (one replicate). Gain + a board loses clean -> step 3 per-board flag, not stop.
-- E526 closed TRUNKS-BLOCK: 52 -> 30 opens, wire-cause 46 -> 27; notrunk 10 opens/426 vias = v40 counts.
-- Third experiment slot left empty on purpose (main bet just moved to a version); next pick from the newest autopsy, not v40's.
-- Noise band (E524 runs, all v69+necks): P8000 2-6, mppt 1-5, ThinkerShield 0-3, ExG 4 x6. Karabas v69: 15-19.
-- Referee: nothing pending.
-- Failure picture: v69 (Referee, 6 boards) 19 opens: ExG 12, pwm 5, P8000 2. v68 full suite 110 opens: wires 58, via 33; Aleste 30, karabas 19, PSLab 9 never laid.
+- Referee: pcb-grj9j screens v70 (= v69 + PCB_E530_NOTRUNK=1 only; map env diff checked this PLAN). Gate: karabas >=6 fewer seed-summed v v69, shorts 0, DRC no worse, no board loses clean; canaries Aleste, P8000, srambo_1, mppt. Karabas v70 deterministic = one replicate. Gain + a board loses clean -> E530 step 3 per-board flag, not stop.
+- Builder 1: pcb-cd34g (E529, offline, 1 step): FR exit reason; retry k=1 skipped on karabas (1533 s left, needs 3200 s), k=2 on ExG. CALL PASS-LIMIT / NO-PROGRESS / RETRY-GATE-BUG / BY-DESIGN / OTHER.
+- Builder 2: pcb-w1q8z (E531, offline, 1 step, D016): 120-ch 11 opens (via 6 look-alike channels 19.45 mm, wires 3, free 2): twin cell? twin copper FITS/CLASH? twin opens over all 110 v68 opens. CALL COPY-TWIN (FITS>=6 and >=10 suite) / CLASH / NOT-REPEATED.
+- Why 120-ch not the newest autopsy's top cause: v69's 19 opens are walled 11 (ExG 7, pwm 4), but necks/rings are closed (E528 illegal, E513, E230-E422). PSLab 9 wire opens (blockers power nets, not a trunk board) is the next pick if E531 is thin.
+- Noise band (E524, v69+necks): P8000 2-6, mppt 1-5, ThinkerShield 0-3, ExG 4 x6. Karabas v69: 15-19.
+- Failure picture: v69 (6 boards) 19 opens: ExG 12, pwm 5, P8000 2. v68 full suite 110: wires 58, via 33; Aleste 30, karabas 19, P8000 17, 120-ch 11, ExG 11, PSLab 9.
 - Closed (don't reopen): rings+necks E528 (illegal pwm/mppt), builder/Referee ExG gap E527 (necks), spacing trigger E524, karabas trace E525, bus copper locked first E520/E517/E477, pad rings only E513, static pad predicate E523, lost-copper count E522, own bus seed E511, bus+crossers layer plan E478, margin+rings E508, leftover-time finisher E512, class per bundle E510, layer limit E509, block-first E450/E507, use_layer E142/E145, via cost E143/E331/E185, dir cost E205, mask floor E432-E464, forced layer change E177/E180, FR window E139/E267/E387/E389, region holds E497/E498, bus flatten E502, rip-up E036/E115/E192/E259/E339, staged order E482, own ribbon seed E485/E492, via spots E083/E084/E242/E339/E501, fat ribbon E516, P8000 width lay E518, karabas ribbon search E463-E475, deletion check E521, ExG width E147/E150/E506, necks alone E230/E231/E413/E422.
 
 ## Results (referee)
