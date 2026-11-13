@@ -1,0 +1,39 @@
+{
+ "id": "E531",
+ "title": "Repeated channel cells: can a solved twin's copper be copied onto the open cells (120-channel, suite-wide)?",
+ "directive": "D016",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Many opens sit in repeated circuit cells (same parts, same relative pad positions) whose twin cell routed clean; the twin's copper, moved over, would fit.",
+ "change": "None to the router: an offline measure on the stored v68 routed boards.",
+ "check": "M1: of 120-channel's 11 open nets, how many sit in a cell translation-identical (same footprints, relative pads within 0.05 mm) to a clean cell. M2: translate the clean twin's tracks+vias onto each open cell of the v68 board, check overlap/clearance against the copper there: FITS v CLASH (name the clashing nets). M3: same M1 count over all 110 v68 opens (Balthazar first). CALL: FITS>=6 on 120-ch and twin-cells>=10 suite-wide -> router experiment 'copy twin copper' (budget 2-3); CLASH majority -> stop, lesson names the neighbour copper; NOT-REPEATED (M1<4) -> stop.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E427 counted opens inside v. between sheets/blocks; nobody tested copying a routed cell's copper onto its identical twins.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-13T08:36:37",
+ "by": "lead",
+ "cycle": "20261113-083357-c1",
+ "similar": [
+  {
+   "id": "E110",
+   "score": 0.25
+  }
+ ],
+ "tasks": [],
+ "target": "via+wires on kitspace_120-channel-test-board (newest full-suite autopsy v68-e14-c1): 11 open: via 6, wires 3, free 2; the via opens are look-alike channel nets (C95/C99/C103/C111/C115, each 19.45 mm), the wire opens are blocked by neighbouring channel nets; suite v68: 110 opens on 11 boards",
+ "history": [
+  {
+   "when": "2026-11-13T08:36:37",
+   "by": "lead",
+   "cycle": "20261113-083357-c1",
+   "what": "created"
+  }
+ ]
+}

@@ -18,7 +18,8 @@
   "E435",
   "E439",
   "E449",
-  "E450"
+  "E450",
+  "E531"
  ],
  "result": "",
  "owner_note": "",
@@ -106,6 +107,12 @@
    "by": "lead",
    "cycle": "20261108-070038-c1",
    "what": "experiment E450: Section-first with each block's own wires on one layer: keep the other layer and via room for the nets that cross blocks"
+  },
+  {
+   "when": "2026-11-13T08:36:37",
+   "by": "lead",
+   "cycle": "20261113-083357-c1",
+   "what": "experiment E531: Repeated channel cells: can a solved twin's copper be copied onto the open cells (120-channel, suite-wide)?"
   }
  ]
 }
