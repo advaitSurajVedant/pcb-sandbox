@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E512/E186/E099/E102 measured our own stages' clocks and a finisher; this reads Freerouting's own first-run exit reason and our retry gate, which none of them checked.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-13T08:38:02",
+   "cycle": "20261113-083357-c1",
+   "by": "builder",
+   "note": "offline read of FR exit reasons and retry gate"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
