@@ -1,1 +1,1 @@
-{"cycle": "20261112-193434-c1", "action": "continue", "retry_step": "", "reason": "planned idle: referee v69 scoring job alive (heartbeat 9 s, ETA 04:15Z) outlasted the driver's 180-min job-wait; queues empty", "human": ""}
+{"cycle": "20261113-015028-c1", "action": "retry", "retry_step": "builder", "reason": "E520 job ended 09:49Z but its read bead stayed deferred to 10:40Z; undeferred pcb-7dtcx. Lead 403 Cloudflare was transient (builder/referee authenticated right after)", "human": ""}
