@@ -598,3 +598,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-10 23:10 | referee | ok | 14 | 24/5.3k (406.8k) | 3 | 0 | 6aa1d16bf | I wrote the handoff to `comms/handoffs/referee/2026-11-10-3lrjp-v67-screen.md`. The task … |
 | | logbook | | | | | | 85a50ab7b | run history and failures updated |
 
+job-wait e520-karabas-20261112-202330 141
