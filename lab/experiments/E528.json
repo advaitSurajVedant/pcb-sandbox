@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E413/v67 tested necks without rings (ExG 9, srambo_1 lost, free-cause up); v69 tested rings without necks (ExG 11-12). The combination (ExG 4 in 6/6 builder runs) was only ever run by accident in the builder harness, never scored, and its DRC was never compared.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-13T07:02:16",
+   "cycle": "20261113-065729-c1",
+   "by": "builder",
+   "note": "offline pre-check of stored v69+necks runs"
+  },
+  {
+   "when": "2026-11-13T07:03:16",
+   "cycle": "20261113-065729-c1",
+   "by": "builder",
+   "note": "CALL ILLEGAL: pwm +3 clearance DRC v v69, mppt loses clean; v70 not registered. ExG FR exits ok at ~230s of 1919s cap with 6 unrouted (3/3 seeds), fallback cuts to 4; table runs/builder/e528/precheck.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
