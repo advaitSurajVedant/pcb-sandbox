@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E531 copied one twin onto one open cell against the neighbours' existing copper; this lays every cell of a group from one template together, so neighbours change too (copies v copies). Not the locked-trunk shape (E477/E485/E520): these are complete pad-to-pad routes of an isolated repeating cell, not trunks foreign nets must cross, and E531 found only other channels clash.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-13T11:49:10",
+   "cycle": "20261113-114424-c1",
+   "by": "builder",
+   "note": "offline: lay 120-ch array from one template per group"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
