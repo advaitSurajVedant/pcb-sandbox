@@ -31,6 +31,7 @@ def one(x):
         if s.exists():
             shutil.copy(s, wd / ("input." + e))
     env = E.make_env("p8000", "rings")
+    env["PCB_STAGES"] = "1"  # lead 11-12 15:05: stage snapshots per arm
     out = wd / "routed.kicad_pcb"
     argv = E.argv_of(wd, out, bud, seed)
     row = dict(exp="E520", board=B, arm=arm, budget_s=bud, seed=seed, load_start=list(os.getloadavg()))
