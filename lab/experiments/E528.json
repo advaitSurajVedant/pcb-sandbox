@@ -1,0 +1,47 @@
+{
+ "id": "E528",
+ "title": "Pad rings plus narrow power necks together (v69 + scoped necks) on OpenHardwareExG and pwm",
+ "directive": "D012",
+ "line": "",
+ "lever": "finish",
+ "hypothesis": "Rings (v69) and scoped necks (E413) each fix part of the walls; together they leave ExG 4 free opens instead of 12, without the DRC or canary losses either alone had",
+ "change": "Step 1 offline: DRC/shorts compare of stored E524 base runs (v69+necks) on ExG, pwm, P8000, mppt; Freerouting's exit line on ExG (unrouted at exit, seconds v cap, pass). Step 2 only if T3/T4 clean: register v70 = v69 + PCB_NECK_WALLED=scoped with its map, Referee screen",
+ "check": "Gate on measurable loss, not verdict word: ExG+pwm seed-summed opens down v v69 by >= 6 with shorts 0 and DRC no worse; no suite board loses clean, srambo_1 named canary (E413 lost it)",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E413/v67 tested necks without rings (ExG 9, srambo_1 lost, free-cause up); v69 tested rings without necks (ExG 11-12). The combination (ExG 4 in 6/6 builder runs) was only ever run by accident in the builder harness, never scored, and its DRC was never compared.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-13T07:00:56",
+ "by": "lead",
+ "cycle": "20261113-065729-c1",
+ "similar": [
+  {
+   "id": "E527",
+   "score": 0.29
+  },
+  {
+   "id": "E508",
+   "score": 0.26
+  },
+  {
+   "id": "E506",
+   "score": 0.25
+  }
+ ],
+ "tasks": [],
+ "target": "walled on OpenHardwareExG, pwm-2420: Referee v69 ExG 11-12 open (walled 7), pwm 5 (walled 4); builder runs of v69+necks ExG 3-4 open, all free-cause, run ends 1140-1568 s of 2298",
+ "history": [
+  {
+   "when": "2026-11-13T07:00:56",
+   "by": "lead",
+   "cycle": "20261113-065729-c1",
+   "what": "created"
+  }
+ ]
+}
