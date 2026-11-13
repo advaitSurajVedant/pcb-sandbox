@@ -31,11 +31,11 @@
    "note": "s3 launched, job e524-s3-20261113-020636, ETA ~12:40Z"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "NEVER-FIRED (job e524-s3-20261113-020636, v69 base, 6 boards x 3 seeds, read by lead): the trigger part failed by calibration: its threshold 20 deletions came from v68 (76/run on ExG) but on v69 base legalize deletes only 15 on ExG and 13 on ThinkerShield, so 0 of 18 trigger rows fired and the rule had no branch for 0 fired rows. ExG 4/4/4 in both arms, all 'free', 0 walled; but the Referee's v69…",
  "created": "2026-11-12T15:06:46",
  "by": "lead",
  "cycle": "20261112-150418-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261112-150418-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-13T03:48:29",
+   "by": "lead",
+   "cycle": "20261113-034419-c1",
+   "what": "stopped: NEVER-FIRED (job e524-s3-20261113-020636, v69 base, 6 boards x 3 seeds, read by lead): the trigger part failed by calibration: its threshold 20 deletions came from v68 (76/run on ExG) but on v69 base legalize deletes only 15 on ExG and 13 on ThinkerShield, so 0 of 18 trigger rows fired and…"
   }
- ]
+ ],
+ "ended": "2026-11-13T03:48:29"
 }
