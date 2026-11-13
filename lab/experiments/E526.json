@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E397/E442 measured which copper blocks on final boards; E398 cut trunks (broken, never applied), E403 added trunks where none existed, E520 added designer copper. None removed our trunks and re-ran: this is the first removal control.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-13T03:50:04",
+   "cycle": "20261113-034419-c1",
+   "by": "builder",
+   "note": "write launcher, verify trunk switch, launch"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
