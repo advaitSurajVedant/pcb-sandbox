@@ -1,0 +1,47 @@
+{
+ "id": "E529",
+ "title": "Why Freerouting returns ok with connections unrouted and time left (ExG, karabas), and why our retry k=2 is skipped",
+ "directive": "D012",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Freerouting's first run stops on its own rule (pass limit or no-progress) long before the board's budget, and our time plan skips the second retry though about a third of the budget is unused; the free-cause opens left on ExG and karabas are this early stop, not a lack of room.",
+ "change": "None (offline, no job): read stored FR logs and fr_keepout timing of E528/E524 ExG runs and E526 karabas runs (both arms).",
+ "check": "Table per run: FR exit line and reason (pass count, unrouted per pass, last-pass improvement), FR wall v cap, retry k=1/k=2 decision and the rule that skipped k=2 with time left, autopsy cause of each final open. CALL: PASS-LIMIT / NO-PROGRESS / RETRY-GATE-BUG / OTHER, with the code line.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E512/E186/E099/E102 measured our own stages' clocks and a finisher; this reads Freerouting's own first-run exit reason and our retry gate, which none of them checked.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-13T08:21:47",
+ "by": "lead",
+ "cycle": "20261113-081802-c1",
+ "similar": [
+  {
+   "id": "E504",
+   "score": 0.4
+  },
+  {
+   "id": "E505",
+   "score": 0.36
+  },
+  {
+   "id": "E186",
+   "score": 0.32
+  }
+ ],
+ "tasks": [],
+ "target": "free on OpenHardwareExG, karabas-nano: ExG v69+necks 3-4 free opens, FR 'ok' after ~230 s of 1919 s cap with 6 unrouted, k=2 skipped with ~750 s of 2258 unused; karabas notrunk FR first run leaves 11 unrouted at frac 0.60",
+ "history": [
+  {
+   "when": "2026-11-13T08:21:47",
+   "by": "lead",
+   "cycle": "20261113-081802-c1",
+   "what": "created"
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "id": "E530",
+ "title": "Champion without our stored bus trunks on every board that carries them",
+ "directive": "D013",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "Our stored trunk wires laid before Freerouting block other nets: on karabas removing them cut opens from 52 to 30 over 3 runs (E526). Dropping them suite-wide removes that cost and no board loses clean.",
+ "change": "v70 is v69 with the stored-trunk lay turned off by one flag, nothing else, with its version map.",
+ "check": "Step 1 offline: list boards where v69 lays stored trunks, nets and mm, incl. the Aleste clock bus (past gain E487). Step 2: Referee screen v70 v v69 on trunk boards plus canaries Aleste, P8000, srambo_1, mppt. GAIN: karabas opens at least 6 fewer seed-summed, shorts 0, DRC no worse, no board loses clean. Bundle score informational.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E526 was a one-board diagnose; this is the version on every trunk board through the Referee. E398, E375, E383 changed trunk shapes; this removes them.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-13T08:22:15",
+ "by": "lead",
+ "cycle": "20261113-081802-c1",
+ "similar": [
+  {
+   "id": "E526",
+   "score": 0.41
+  },
+  {
+   "id": "E403",
+   "score": 0.39
+  },
+  {
+   "id": "E398",
+   "score": 0.36
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano: E526 same job v69 base 19/15/18 opens, trunks removed 10/10/10, suite bundle score 0.483",
+ "history": [
+  {
+   "when": "2026-11-13T08:22:15",
+   "by": "lead",
+   "cycle": "20261113-081802-c1",
+   "what": "created"
+  }
+ ]
+}

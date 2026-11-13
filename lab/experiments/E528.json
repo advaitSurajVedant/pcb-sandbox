@@ -25,11 +25,11 @@
    "note": "CALL ILLEGAL: pwm +3 clearance DRC v v69, mppt loses clean; v70 not registered. ExG FR exits ok at ~230s of 1919s cap with 6 unrouted (3/3 seeds), fallback cuts to 4; table runs/builder/e528/precheck.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "ILLEGAL (offline pre-check, runs/builder/e528/precheck.md): v69+scoped necks adds 3 clearance errors on pwm-2420 (KiCad DRC 50 v Referee v69 47, one stored run) and mppt loses clean (v69 0 opens; necks 2-5 free-cause). Shorts 0; ExG/P8000/mppt DRC equal. ExG gain is real (12 -> 3-4) but the 3-4 left are free-cause: Freerouting returns 'ok' after ~230 s of a 1919 s cap with 6 unrouted, our fallbac…",
  "created": "2026-11-13T07:00:56",
  "by": "lead",
  "cycle": "20261113-065729-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261113-065729-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-13T08:21:39",
+   "by": "lead",
+   "cycle": "20261113-081802-c1",
+   "what": "stopped: ILLEGAL (offline pre-check, runs/builder/e528/precheck.md): v69+scoped necks adds 3 clearance errors on pwm-2420 (KiCad DRC 50 v Referee v69 47, one stored run) and mppt loses clean (v69 0 opens; necks 2-5 free-cause). Shorts 0; ExG/P8000/mppt DRC equal. ExG gain is real (12 -> 3-4) but th…"
   }
- ]
+ ],
+ "ended": "2026-11-13T08:21:39"
 }
