@@ -2,18 +2,19 @@
 
 ## Now
 - Pad-rings router (keeps clearance rings round crowded pads), scored over 3 runs: still 3 of 6 boards fully routed, the same as before, so the scorer calls it no gain. But P8000 went from 14 unfinished connections to 2 (wires in the way: 13 to 0), mppt stayed clean, nothing got worse. Rings stay in the base for the next test. No answer needed.
-- The karabas-nano bus test (does laying the designer's own bus copper first help that board?) is cleared to start now; the code it needs is saved. No answer needed.
+- The karabas-nano bus test (does laying the designer's own bus copper first help that board?) is running; it ends about 02:35 tonight (Pacific). First of three runs, informational: plain router 22 unfinished connections, with the designer's bus copper laid first 35, and that run used 97% of its time, so it may simply have run out of time. The read at the end separates the two: if the extra failures are mostly ones that had a free path on runs that hit the clock, it is a time problem, not proof the bus idea has no room. No answer needed.
 - Wider spacing for OpenHardwareExG, used only when our clean-up deletes 20 or more wires (41 on ExG, 147 on P8000, 11 on ThinkerShield): built and tested on small cases; its board run follows the karabas test (one job at a time). It also covers P8000's last 2 connections (two long ones, 127 mm and 90 mm). No answer needed.
-- Direction note of 11-12 15:05 stands: the karabas-nano bus test is the last planned test of "lay bundles first"; if it shows no headroom, I will ask you to retire it as the main line. No answer needed now.
+- Direction note of 11-12 15:05 stands: the karabas-nano bus test is the last planned test of "lay bundles first"; if it shows no room to gain (and not just a time problem), I will ask you to retire it as the main line. The stronger planning model asked for on 11-10 never ran, so that decision is made in a normal planning step. No answer needed now.
 - New question (tools change): our failure check reads none of the designer's wire on P8000 (older file format). Fix the shared check (A, my pick) or keep a side reader for that board (B)? With no answer, B.
 - Your question, still open (tools change): our failure check reading each board's real pad gap (approved 10-28); reply "A for both" in that request. With no answer, we correct those counts by hand.
 - Your question, still open: which router is champion: v63 (A, my pick), point the brief at v63 only (B), or leave v40 (C)? With no answer, C.
 ## Next
-- Builder order: pcb-obytp (E520 karabas launch, go now; on launch defer pcb-d67mv to the job ETA) -> pcb-d67mv (E524 s3 launch on v69 base, gate ruled 20:25, after the E520 job finishes). One job at a time.
-- Referee: nothing pending (E513/v69 closed no-gain). Next referee bead comes from the E524 read.
+- Builder order: pcb-7dtcx (E520 read, deferred 10:40Z; TIME branch added 07:30Z) -> pcb-d67mv (E524 s3 launch on v69 base, deferred 10:40Z; re-defers itself if the E520 job still runs). One job at a time; builder idle until then (no offline step worth opening).
+- Referee: nothing pending. Next referee bead comes from the E524 read.
 - E524 read rule (pre-registered in s2): ExG seed-summed opens over fired rows down >= 3; canaries 74Logic, mppt, 4_digit_hex, ThinkerShield, P8000 within base spread; rows split by fired, not board; out-of-budget restart = TIME, read apart. Also read P8000's fired row for its last 2 opens.
-- E520 NO-HEADROOM -> RFC to the owner: retire bus-first as main line (strategy option 5). HEADROOM -> karabas bus without designer copper.
-- Next PLAN: E520 job id on pcb-obytp, pcb-d67mv deferred to its ETA.
+- E520 call: HEADROOM = dfr total <= plain - 9 and non-fixed nets <= plain + 3; TIME-CONFOUNDED (dfr excess mostly free-class on rows at >= 95% budget) -> no RFC, lesson; NO-HEADROOM -> RFC retire bus-first (strategy option 5). HEADROOM -> karabas bus without designer copper.
+- Newest autopsy (v69, 6 boards): 19 opens on ExG 12, pwm-2420 5, P8000 2; walled 11 (ExG 7 = E524's target, pwm 4 = power pins, closed loop E230/E413/E422).
+- Next PLAN: after 10:40Z, E520 call and the E524 job id.
 - Closed (don't reopen): pad rings only E513 (P8000 14->2, clean count same), static pad predicate for margin E523, lost-copper count E522 (floor measure), own bus seed / protect type E511, bus+crossers layer plan E478, margin+rings together E508, leftover-time finisher E512, class per bundle E510, layer limit E509 (also class layer budget), block-first E450/E507, use_layer E142/E145, via cost E143/E331/E185, dir cost E205, mask floor E432-E464, forced layer change E177/E180, FR window E139/E267/E387/E389, region holds E497/E498, bus flatten E502, rip-up E036/E115/E192/E259/E339, staged fixed order E482, own ribbon seed E485/E492, locked bus E477, via spots E083/E084/E242/E339/E501, fat one-layer ribbon E516, P8000 width-aware lay E518, karabas ribbon search E463-E475, P8000 bus ceiling E517, wire-opens deletion check karabas/PSLab E521, rounding/width mismatch for ExG E147/E150/E506, walled power necks E230/E231/E413/E422.
 
 ## Results (referee)
