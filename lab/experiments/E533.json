@@ -1,0 +1,54 @@
+{
+ "id": "E533",
+ "title": "PSLab wire opens: are the blocking wires ours (laid before Freerouting) or Freerouting's own?",
+ "directive": "",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "On karabas our stored bus trunks, laid before Freerouting, blocked wires Freerouting then never laid (E526). PSLab's 9 wire opens are also never laid by Freerouting (E521); if their blockers are copper we hand Freerouting pre-laid (trunks, power, fixed nets), the fix is in our stage, not in Freerouting.",
+ "change": "none (offline measure on v68 PSLab outputs and the DSN we hand Freerouting)",
+ "check": "for each of PSLab's 9 wire opens, each blocking wire tagged PRE-LAID (in the DSN as wired/fixed before Freerouting, which stage made it) or FR-LAID; CALL OURS if >=5 of 9 opens have a pre-laid blocker, FR-ORDER if >=5 only FR-laid, MIXED otherwise",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E521 located the loss (Freerouting never lays them) but not who laid the blockers; E526 showed on karabas that our own pre-laid trunks were the blocker. This measures that split on PSLab.",
+ "bugfix": "",
+ "steps": [],
+ "status": "stopped",
+ "versions": [],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "Not run, already answered: E397 (v63 run 2) found trunk-blocked wire opens only on Aleste and karabas, the two boards with a trunk plan; on PSLab and the rest the blockers are Freerouting's own wires (27 of 50 opens FR-only). With E521 (Freerouting never lays PSLab's 9, clean-up deletes 0), PSLab's wire opens are Freerouting's order inside its first run, which rip-up/order experiments already att…",
+ "created": "2026-11-13T14:56:49",
+ "by": "lead",
+ "cycle": "20261113-145312-c1",
+ "similar": [
+  {
+   "id": "E521",
+   "score": 0.54
+  },
+  {
+   "id": "E397",
+   "score": 0.45
+  },
+  {
+   "id": "E522",
+   "score": 0.43
+  }
+ ],
+ "tasks": [],
+ "target": "wires on kitspace_PSLab: v68 full-suite 9 wire opens (27 open in v40 autopsy: free 6, via 14, wires 7), blockers GND/V+/V-/Vdd/AVdd and SDA/SCK/MCLR/CH1out around the MCU; E521: Freerouting never lays them, clean-up deletes 0",
+ "history": [
+  {
+   "when": "2026-11-13T14:56:49",
+   "by": "lead",
+   "cycle": "20261113-145312-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-11-13T14:57:02",
+   "by": "lead",
+   "cycle": "20261113-145312-c1",
+   "what": "stopped: Not run, already answered: E397 (v63 run 2) found trunk-blocked wire opens only on Aleste and karabas, the two boards with a trunk plan; on PSLab and the rest the blockers are Freerouting's own wires (27 of 50 opens FR-only). With E521 (Freerouting never lays PSLab's 9, clean-up deletes 0)…"
+  }
+ ],
+ "ended": "2026-11-13T14:57:02"
+}
