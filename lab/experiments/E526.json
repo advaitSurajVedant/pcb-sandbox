@@ -25,11 +25,11 @@
    "note": "job e526-20261113-035453, launched 2026-11-13T11:55Z, ETA 2026-11-13T18:07Z"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "TRUNKS-BLOCK (job e526, karabas, seeds 0-2, same job, both arms necks scoped): our stored bus trunks cost opens. Seed-summed opens v69 base 19+15+18=52 v trunks-removed 10+10+10=30; wire-cause 46->27, via 6->3; DRC 200/shorts 0 both. Removed arm is deterministic (3 identical boards, 426 vias) so it is one replicate; its 10 opens/426 vias equal v40's counts. Freerouting's first run still exits ok…",
  "created": "2026-11-13T03:48:48",
  "by": "lead",
  "cycle": "20261113-034419-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261113-034419-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-13T08:26:28",
+   "by": "lead",
+   "cycle": "20261113-082600-c1",
+   "what": "stopped: TRUNKS-BLOCK (job e526, karabas, seeds 0-2, same job, both arms necks scoped): our stored bus trunks cost opens. Seed-summed opens v69 base 19+15+18=52 v trunks-removed 10+10+10=30; wire-cause 46->27, via 6->3; DRC 200/shorts 0 both. Removed arm is deterministic (3 identical boards, 426 vi…"
   }
- ]
+ ],
+ "ended": "2026-11-13T08:26:28"
 }
