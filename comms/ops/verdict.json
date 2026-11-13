@@ -1,1 +1,1 @@
-{"cycle": "20261112-163048-c1", "action": "continue", "retry_step": "", "reason": "planned idle: referee v69 scoring job alive (fresh heartbeat, ETA ~04:00Z), builder launches deferred behind it, ready queues empty", "human": ""}
+{"cycle": "20261112-193434-c1", "action": "continue", "retry_step": "", "reason": "planned idle: referee v69 scoring job alive (heartbeat 9 s, ETA 04:15Z) outlasted the driver's 180-min job-wait; queues empty", "human": ""}
