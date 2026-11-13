@@ -597,3 +597,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-10 20:52 | referee | ok | 3 | 4/361 (52.7k) | 0 | 0 | c84c62359 | The v67 screen (pcb-3lrjp, job `e14-v67-r1c-20261110-143138`) is still running, and there… |
 | | logbook | | | | | | 8caef08e6 | run history and failures updated |
 
+job-wait e520-karabas-20261112-202330 180
