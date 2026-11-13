@@ -598,3 +598,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-11 08:04 | referee | ok | 3 | 6/310 (72.3k) | 0 | 0 | b4222b2b2 | The v68 job is running and has been for about 4 minutes. No score exists yet. I'm stoppin… |
 | | logbook | | | | | | 844c79a90 | run history and failures updated |
 
+job-wait e14-v70-v69-trunk-r123-20261113-083317 180
