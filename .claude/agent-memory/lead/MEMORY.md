@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Launch gate on verdict word stalls (v69 no-gain but P8000 14->2) → gate on measurable loss, rule it same PLAN, defer to job ETA](plan_base_gate_on_verdict_word.md) — 11-12
 - [Static pad predicate failed (E523) → run-signal trigger: legalize deletions ≥20 (E524); rows split by fired; exp step builder-only](plan_static_predicate_failed_use_run_signal.md) — 11-12
 - [Offline count undercounts its ground-truth board (E522 P8000 5 v 17) → floor, split boards, override; ExG lost → E523](plan_offline_count_is_floor_check_ground_truth.md) — 11-12
 - [Launch bead lacked PCB_STAGES for a per-stage read rule (E520); E521 NEVER-LAID karabas/PSLab → E522 all boards](plan_launch_bead_needs_stages_flag.md) — 11-12
