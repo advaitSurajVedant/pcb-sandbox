@@ -1,0 +1,47 @@
+{
+ "id": "E526",
+ "title": "karabas-nano: do our pre-placed bus trunks cause the never-laid wire opens? v69 with vs without the stored trunk plan",
+ "directive": "D013",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "E525 found all 42 karabas wire-cause opens are lost inside Freerouting's first run, already open at import; the only copper in those corridors before FR starts is our 139 pre-placed trunk wires (E397/E442 found trunk nets among the blockers on final copper). Removing the trunks lets FR thread the short bus nets.",
+ "change": "Arm notrunk: v69 base with the stored trunk plan not laid (0 trunk wires before FR), all else identical; arm base: v69 as is. karabas-nano only, seeds 0-2, one job run alone, PCB_STAGES=1, reuse router/e520_launch.py pattern.",
+ "check": "Pre-registered, seed-summed over 3 seeds: TRUNKS-BLOCK if notrunk total opens <= base-6 and wires-class opens fall; NOT-TRUNKS if notrunk >= base; MIXED between, then split per net (139 trunk nets v the recurring never-laid list /A0 /A5 /A13 /D7 /~{WR} ...). Always report the cost side: opens on the trunk nets themselves in notrunk, and bundle side-by-side mm (autopsy bundles) per arm. Noise: karabas plain was 22/18/15 in E520.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E397/E442 measured which copper blocks on final boards; E398 cut trunks (broken, never applied), E403 added trunks where none existed, E520 added designer copper. None removed our trunks and re-ran: this is the first removal control.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-13T03:48:48",
+ "by": "lead",
+ "cycle": "20261113-034419-c1",
+ "similar": [
+  {
+   "id": "E397",
+   "score": 0.41
+  },
+  {
+   "id": "E217",
+   "score": 0.39
+  },
+  {
+   "id": "E442",
+   "score": 0.37
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano: E520 plain arm 22/18/15 opens, 13/16/13 wire-cause all never laid by Freerouting's first run (E525), FR exits ok at ~2000 s of a 3122 s cap with 32 unrouted; 139 trunk wires pre-placed before FR",
+ "history": [
+  {
+   "when": "2026-11-13T03:48:48",
+   "by": "lead",
+   "cycle": "20261113-034419-c1",
+   "what": "created"
+  }
+ ]
+}

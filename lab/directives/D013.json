@@ -27,7 +27,8 @@
   "E477",
   "E519",
   "E520",
-  "E525"
+  "E525",
+  "E526"
  ],
  "result": "",
  "owner_note": "",
@@ -199,6 +200,12 @@
    "by": "lead",
    "cycle": "20261113-015602-c1",
    "what": "experiment E525: karabas never-laid wire opens: per-pass trace on E520's plain-arm snapshots (no job)"
+  },
+  {
+   "when": "2026-11-13T03:48:48",
+   "by": "lead",
+   "cycle": "20261113-034419-c1",
+   "what": "experiment E526: karabas-nano: do our pre-placed bus trunks cause the never-laid wire opens? v69 with vs without the stored trunk plan"
   }
  ]
 }
