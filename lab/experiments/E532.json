@@ -1,0 +1,47 @@
+{
+ "id": "E532",
+ "title": "120-channel array from one template: do all look-alike channel cells fit when laid together from one solved cell?",
+ "directive": "D016",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The 120-channel board's channels are translation copies (same cap-to-electrode vector per group); one solved cell's copper, translated onto every cell of its group, fits copy-vs-copy, pads and edge, so the whole array can be laid from a template instead of routed net by net.",
+ "change": "Offline only, no router change: group channel nets by cap-to-electrode vector (E531 twins.json); per group, try each clean cell of v68 as template, translate its tracks+vias onto every cell of the group, test copies v copies, all pads, board edge, keep-outs (clearance 0.15, edge 0.3); report max cells covered clash-free per group and whether the 11 open cells are inside that lay. Separately: clashes with non-channel copper (CUR_SENSE etc.) as must-reroute, not gating. Designer measure: are the designer's channel routes translation copies (per group share of cells whose copper matches the group's most common shape within 0.05 mm)?",
+ "check": "CALL ARRAY-FITS if, for the groups that hold the 11 open cells, one template per group lays every cell of the group clash-free (copies, pads, edge) -> next a same-job comparison on 120-channel + 2 canaries (plain / array seeded unlocked / array locked), ceiling 11 opens, version only after. CALL ARRAY-CLASH otherwise -> D016 done with the chain block-first E450/E507, twin copy E531, array E532; no 4th shape.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E531 copied one twin onto one open cell against the neighbours' existing copper; this lays every cell of a group from one template together, so neighbours change too (copies v copies). Not the locked-trunk shape (E477/E485/E520): these are complete pad-to-pad routes of an isolated repeating cell, not trunks foreign nets must cross, and E531 found only other channels clash.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-13T11:47:26",
+ "by": "lead",
+ "cycle": "20261113-114424-c1",
+ "similar": [
+  {
+   "id": "E531",
+   "score": 0.47
+  },
+  {
+   "id": "E110",
+   "score": 0.24
+  },
+  {
+   "id": "E116",
+   "score": 0.23
+  }
+ ],
+ "tasks": [],
+ "target": "via+wires on kitspace_120-channel-test-board (v68 full-suite autopsy): 11 open, via 6, wires 3, free 2; all 11 have 9-14 clean twins but a copied twin fits 1/11 (E531), clashers are the neighbouring channels only",
+ "history": [
+  {
+   "when": "2026-11-13T11:47:26",
+   "by": "lead",
+   "cycle": "20261113-114424-c1",
+   "what": "created"
+  }
+ ]
+}
