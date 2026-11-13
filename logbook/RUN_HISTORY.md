@@ -598,3 +598,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-11 07:04 | referee | ok | 24 | 42/7.6k (852.8k) | 3 | 0 | 17246adf4 | I wrote the handoff to `comms/handoffs/referee/2026-11-11-rrc9k-bol1-finish.md`. pcb-rrc9… |
 | | logbook | | | | | | 3ab0eff7c | run history and failures updated |
 
+job-wait e526-20261113-035453 180
