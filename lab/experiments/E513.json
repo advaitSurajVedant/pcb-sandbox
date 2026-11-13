@@ -37,13 +37,13 @@
    "note": "v69 registered (v63 + rings only). Rule said REAL on mppt R22-1; lead overrode: 1.8 mm free, 38 mm from rings, plain mppt itself 4/1/0. Referee 3-run compare decides. DSN pre-check runs/builder/e513/V69.md"
   }
  ],
- "status": "scoring",
+ "status": "done",
  "versions": [
   "fr-keepout-v69"
  ],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "no-gain",
+ "result": "6 boards x 3 runs, v69 vs v63: clean 3/6 in every run for both (AmpOne, ThinkerShield, mppt clean; ExG, P8000, pwm not), same boards, none gained or lost; no T0/T1 failures, T3 0. P8000 T2 .961-.964 -> .9945 x3 and wires opens 13 -> 0 (opens 14 -> 2, run 1); mppt stays clean 3/3 (margin loss gone). ExG T2 .9634/.9712/.9764 -> .9712/.9634/.9686 (opens 14 -> 11 run 1, walled 9 -> 7), pwm unchanged .9841 (5 opens, walled 4). Clean count unchanged.",
+ "lesson": "Rings fix P8000's wire-blocked cause (13 -> 0 wires, T2 +.03) and keep mppt clean, but P8000 still has 2 opens (free 1, via 1) and ExG/pwm are walled, so no board turns clean",
  "created": "2026-11-11T19:00:01",
  "by": "lead",
  "cycle": "20261111-185810-c1",
@@ -77,6 +77,54 @@
    "by": "builder",
    "cycle": "20261112-100739-c1",
    "what": "version fr-keepout-v69 registered"
+  },
+  {
+   "when": "2026-11-12T20:19:12",
+   "by": "referee",
+   "cycle": "20261112-201541-c1",
+   "what": "verdict no-gain: 6 boards x 3 runs, v69 vs v63: clean 3/6 in every run for both (AmpOne, ThinkerShield, mppt clean; ExG, P8000, pwm not), same boards, none gained or lost; no T0/T1 failures, T3 0. P8000 T2 .961-.964 -> .9945 x3 and wires opens 13 -> 0 (opens 14 -> 2, run 1); mppt stays clean 3/3 (m…"
   }
- ]
+ ],
+ "ended": "2026-11-12T20:19:12",
+ "diagnosis": {
+  "run": "fr-keepout@v69-e14-c1",
+  "suite": "dev-v2-rs2",
+  "totals": {
+   "free": 4,
+   "via": 3,
+   "wires": 0,
+   "walled": 11
+  },
+  "opens": 18,
+  "unclean": 3,
+  "boards": {
+   "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield": {
+    "opens": 11,
+    "classes": {
+     "free": 3,
+     "via": 1,
+     "wires": 0,
+     "walled": 7
+    }
+   },
+   "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator": {
+    "opens": 2,
+    "classes": {
+     "free": 1,
+     "via": 1,
+     "wires": 0,
+     "walled": 0
+    }
+   },
+   "pcbench__pwm-2420-lus_pwm-2420-lus": {
+    "opens": 5,
+    "classes": {
+     "free": 0,
+     "via": 1,
+     "wires": 0,
+     "walled": 4
+    }
+   }
+  }
+ }
 }
