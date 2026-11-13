@@ -3,7 +3,7 @@
 ## Now
 - Karabas-nano bus test finished: laying the designer's own bus copper first and fixing it made the board worse: 104 unfinished connections over three runs against 55 for the plain router. The bus's own wires all finished (11 to 0), but every other net got harder (44 to 104), and not mainly because of time. P8000 gave the same answer earlier. Informational (builder's read).
 - [human] Question: should we stop "lay bundle wires first and fix them" as the main line of work? It is the shape that failed; planning bundles (order and layer) without fixing their copper is not refuted, and your bundle requests stay open. Option A (my pick): stop that shape, make the next main line from what the current failure trace finds. Option B: one more try with double the time (the extra failures were mostly via and blocked ones, so I expect little). With no answer: I stop only that shape and start no new main-line test until you answer. Details in the request "retire bus-first" of 11-13.
-- Pad rings stay in the base (P8000 14 unfinished to 2, nothing lost). Wider spacing for OpenHardwareExG when our clean-up deletes 20+ wires launches now on the free machine. No answer needed.
+- Pad rings stay in the base (P8000 14 unfinished to 2, nothing lost). Wider spacing for OpenHardwareExG when our clean-up deletes 20+ wires: launch slipped one step (the launcher needs its code saved first; now saved), it starts this step. No answer needed.
 - Still open for you (tools changes): designer wire on P8000 not read (A fix the shared check, my pick; default B side reader); real pad gap per board (reply "A for both"); champion v63 (A, my pick) / brief only (B) / leave v40 (C, default).
 - The strong-model planning step still never runs; per your 11-10 answer I decide in normal planning steps. No answer needed.
 ## Next
@@ -12,7 +12,7 @@
 - Referee: nothing pending; next bead from the E524 read.
 - E524 read rule (pre-registered): ExG seed-summed opens over fired rows down >= 3; canaries 74Logic, mppt, 4_digit_hex, ThinkerShield, P8000 within base spread; rows split by fired; out-of-budget restart = TIME. Also P8000's fired row for its last 2 opens.
 - Failure picture: v69 (6 boards) 19 opens: ExG 12, pwm 5, P8000 2. Full suite newest is v68 (11 boards) 110 opens: wires 58, via 33; Aleste 30 (via 17, wires 13), karabas 19, PSLab 9 never laid. Aleste is not in the 6-board run.
-- Next PLAN: E524 job id; E525 call.
+- Next PLAN: E524 job id (code committed 511d916b0, launch was refused last step only for that); E525 call. Owner has not answered the retire request; default holds.
 - Closed (don't reopen): bus copper locked first E520 karabas / E517 P8000 / E477, pad rings only E513, static pad predicate E523, lost-copper count E522, own bus seed E511, bus+crossers layer plan E478, margin+rings E508, leftover-time finisher E512, class per bundle E510, layer limit E509, block-first E450/E507, use_layer E142/E145, via cost E143/E331/E185, dir cost E205, mask floor E432-E464, forced layer change E177/E180, FR window E139/E267/E387/E389, region holds E497/E498, bus flatten E502, rip-up E036/E115/E192/E259/E339, staged order E482, own ribbon seed E485/E492, via spots E083/E084/E242/E339/E501, fat ribbon E516, P8000 width lay E518, karabas ribbon search E463-E475, deletion check E521, ExG width E147/E150/E506, power necks E230/E231/E413/E422.
 
 ## Results (referee)

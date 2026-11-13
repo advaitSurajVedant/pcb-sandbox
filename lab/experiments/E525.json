@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "Per-pass trace of the never-laid opens on existing snapshots, no job; E521 assumed p2-out-2 was the last stage and only checked deletions; E397 counted whose copper blocks at the end, not when it arrived.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-13T02:07:12",
+   "cycle": "20261113-020528-c1",
+   "by": "builder",
+   "note": "trace karabas wire-cause opens per stage on E520 plain arm"
+  },
+  {
+   "when": "2026-11-13T02:10:20",
+   "cycle": "20261113-020528-c1",
+   "by": "builder",
+   "note": "call EARLY-BLOCK: 42/42 wire opens (13/16/13) open at FR output, never freed; FR exits ok at ~2000s of 3122 cap (not clock); retry skipped for time"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
