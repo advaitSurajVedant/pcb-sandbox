@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-13T03:55:11",
+   "cycle": "20261113-035153-c1",
+   "by": "builder",
+   "note": "diff builder launcher v Referee scoring path on ExG, offline"
+  },
+  {
+   "when": "2026-11-13T03:56:13",
+   "cycle": "20261113-035153-c1",
+   "by": "builder",
+   "note": "OTHER-DIFF: builder make_env sets PCB_NECK_WALLED=scoped; Referee v69 has no necks (4 ExG power nets get 0.254 neck class in the DSN). Inputs, dru, budget, e513 rings identical."
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
