@@ -107,6 +107,11 @@ def _route_plain(inp, out, budget_s: float, seed: int = 0) -> dict:
     if TIME_SHARES:
         print('time shares: %s' % (shares.apply_window(budget_s) if PROGRESS_WINDOW else shares.apply(budget_s)), file=sys.stderr, flush=True)
     t0 = time.monotonic()
+    fin_s = 0.0   # E538: static finisher share, carved off the whole budget up front (Freerouting's job_timeout and the last pass see budget - fin_s)
+    if os.environ.get("PCB_FIN_STATIC") == "1" and os.environ.get("PCB_OWN_FINISHER") == "1":
+        fin_s = min(_FIN_STATIC_CAP_S, max(_FIN_STATIC_MIN_S, _FIN_STATIC_SHARE * budget_s))
+        budget_s = budget_s - fin_s
+        print("e538: finisher share %.0f s, router budget %.0f s" % (fin_s, budget_s), file=sys.stderr, flush=True)
     global _E190_RESERVE_S
     _E190_RESERVE_S = min(600.0, 0.06 * budget_s) if os.environ.get("PCB_E190") == "1" else 0.0   # E190: the power pour (the stage that runs to the deadline) ends this much early; the last pass gets it
     if ceil_split.enabled(budget_s):   # E536: the freed Freerouting + reroute seconds join e190's reserve (pour keeps its slot, it starts earlier)
@@ -168,8 +173,8 @@ def _route_plain(inp, out, budget_s: float, seed: int = 0) -> dict:
         info["e161"] = e161.hybrid(inp, out, budget_s, seed, t0, info, _e161_plan)
     if bundle_step.ENABLED:
         info["bundle_finish"] = bundle_step.finish_after(out, inp, t0, budget_s)
-    _after = os.environ.get("PCB_FINISHER_ORDER") == "after"   # E501: finisher runs after the last pass (as pre-checked), on a slice taken off the end of the last pass
-    if os.environ.get("PCB_OWN_FINISHER") == "1" and Path(out).exists() and not _after:   # E252 (default off): last stage, round 1 of our two-layer search on the opens left; a wire stays only if batch DRC shows 0 new shorts and 0 new errors; clean boards untouched
+    _after = os.environ.get("PCB_FINISHER_ORDER") == "after" and not fin_s   # E501: finisher runs after the last pass (as pre-checked), on a slice taken off the end of the last pass
+    if os.environ.get("PCB_OWN_FINISHER") == "1" and Path(out).exists() and not _after and not fin_s:   # E252 (default off): last stage, round 1 of our two-layer search on the opens left; a wire stays only if batch DRC shows 0 new shorts and 0 new errors; clean boards untouched
         info["own_finisher"] = _own_finish(out, inp, budget_s)
         snaps.snap(out, "own_finisher")
     if os.environ.get("PCB_E190") == "1" and Path(out).exists():   # E190 (default off): last stage, free-path connections added back one at a time; kept only if shorts and errors do not rise and opens fall
@@ -179,13 +184,17 @@ def _route_plain(inp, out, budget_s: float, seed: int = 0) -> dict:
         except Exception as e:  # optional pass: never lose the routed board to it
             info["e190"] = {"error": f"{type(e).__name__}: {str(e)[:150]}"}
         snaps.snap(out, "last_pass")
-    if os.environ.get("PCB_OWN_FINISHER") == "1" and _after and Path(out).exists():   # E501: the slice is 12% of the budget (the finisher used at most 66 s of 608 in s2)
+    if os.environ.get("PCB_OWN_FINISHER") == "1" and fin_s and Path(out).exists():   # E538: own time, the router above already ended fin_s early
+        info["own_finisher"] = _own_finish(out, inp, budget_s, cap_s=fin_s)
+        snaps.snap(out, "own_finisher")
+    if os.environ.get("PCB_OWN_FINISHER") == "1" and _after and not fin_s and Path(out).exists():   # E501: the slice is 12% of the budget (the finisher used at most 66 s of 608 in s2)
         info["own_finisher"] = _own_finish(out, inp, budget_s, cap_s=_FIN_SLICE * budget_s)
         snaps.snap(out, "own_finisher")
     return info
 
 
 _FIN_SLICE = 0.12
+_FIN_STATIC_SHARE, _FIN_STATIC_CAP_S, _FIN_STATIC_MIN_S = 0.02, 120.0, 20.0   # E538: replay used 42-44 s on Aleste (budget ~3700-4400 s)
 
 
 def _own_finish(out, inp, budget_s: float, cap_s: float | None = None) -> dict:

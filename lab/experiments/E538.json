@@ -17,10 +17,18 @@
    "cycle": "20261114-071312-c1",
    "by": "builder",
    "note": "edge clearance in finisher, replay 3 boards x3 seeds"
+  },
+  {
+   "when": "2026-11-14T10:54:48",
+   "cycle": "20261114-104921-c1",
+   "by": "builder",
+   "note": "build v71 = v70 + finisher stage, register"
   }
  ],
- "status": "running",
- "versions": [],
+ "status": "scoring",
+ "versions": [
+  "fr-keepout-v71"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -49,6 +57,12 @@
    "by": "lead",
    "cycle": "20261114-071312-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-14T10:57:03",
+   "by": "builder",
+   "cycle": "20261114-104921-c1",
+   "what": "version fr-keepout-v71 registered"
   }
  ]
 }
