@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Score bead said "after job ends" but went ready mid-job (v71 nigxm) → bd dep on the running job's bead, not text](plan_score_bead_gate_by_dep_not_text.md) — 11-14
 - [Builder skipped "which rule does Referee DRC use" (E538 s2) → rg eval/ at PLAN (drc.run rules_from=input), score bead blocked on board check](plan_answer_rule_source_check_myself.md) — 11-14
 - [Diag passes count but breaks legality (E537 14 closed + 4 edge DRC = artifact: DRC w/o .kicad_pro; check rule source first) → KEEPS-ON-COUNT + defect, fix + all-board offline replay (E538)](plan_diag_between_branches_name_defect.md) — 11-14
 - [Job output already decides CALL → rule at PLAN, close read+launch beads, next test same PLAN (E536 NOTHING → E537)](plan_rule_call_from_job_output_close_beads.md) — 11-14
