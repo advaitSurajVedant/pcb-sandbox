@@ -1,0 +1,47 @@
+{
+ "id": "E534",
+ "title": "Aleste at the clock: are its opens still falling when time runs out, and which stage loses them",
+ "directive": "D013",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Aleste ends on the clock, not on no progress: if Freerouting's unrouted count still falls in the last fifth of the budget, more time (time plan 8.2) closes opens; if it is flat, time is not the lever.",
+ "change": "None: read v70 t1/t2 Aleste logs and stage snapshots (no routing run).",
+ "check": "Per run: unrouted count over time (each Freerouting pass), drop in the last 20% of budget, stage time split, and for the 37 opens: never laid by Freerouting v laid then removed by a later stage. CALL: STILL-FALLING (>=3 fewer in last 20%) -> time arm on Aleste after the Referee job; FLAT-FR (no change in last 30 min) -> time is not it; LATE-LOSS (>=8 opens laid then removed) -> name the stage.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E505 traced stage time on v67 with old budgets; E512 used leftover time after a stop. Neither read v70 Aleste, which now runs to its clock in both runs.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-13T18:03:55",
+ "by": "lead",
+ "cycle": "20261113-180211-c1",
+ "similar": [
+  {
+   "id": "E128",
+   "score": 0.4
+  },
+  {
+   "id": "E146",
+   "score": 0.37
+  },
+  {
+   "id": "E186",
+   "score": 0.34
+  }
+ ],
+ "tasks": [],
+ "target": "via and free on Aleste: v70 t1 37 open (via 25, free 6, wires 6), t2 36; runtime 9901 and 9904 s of a 9912 s budget",
+ "history": [
+  {
+   "when": "2026-11-13T18:03:55",
+   "by": "lead",
+   "cycle": "20261113-180211-c1",
+   "what": "created"
+  }
+ ]
+}
