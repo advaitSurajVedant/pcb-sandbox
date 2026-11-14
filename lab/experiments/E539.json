@@ -1,0 +1,47 @@
+{
+ "id": "E539",
+ "title": "Aleste via opens left after our finisher: room at the designer's layer change?",
+ "directive": "D012",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The ~20 via opens left on Aleste after the E538 finisher fail on via-site choice: the designer changes layer at a spot that is still free on our board",
+ "change": "None to the router. Offline script on stored v70 t1-3 Aleste + E538 finisher output: per via open, the designer's path for that net (layers used, via spots), clearance room at those spots on our board, and layer count of the board",
+ "check": "Per-open split, pre-registered: SITE-FREE (designer via spot has room on our board) >= 10 of ~20 -> next = layers exp: offer designer-style via sites to finisher (E204 mechanism on Aleste); NO-ROOM >= 10 -> next = wires cause (our copper at those spots, rip-up of named nets); LAYER-OUT-OF-REACH >= 10 (designer uses layers our finisher never touches) -> next = finisher reach across all signal layers; else MIXED: report table, lead picks",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "Per connection on the post-finisher residue of v70; E204's designer-site oracle never ran on Aleste; E315/E316/E349 tested laying bus lanes or learning rows, not whether room exists at the designer's spot",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-14T10:53:24",
+ "by": "lead",
+ "cycle": "20261114-104921-c1",
+ "similar": [
+  {
+   "id": "E249",
+   "score": 0.39
+  },
+  {
+   "id": "E354",
+   "score": 0.38
+  },
+  {
+   "id": "E339",
+   "score": 0.36
+  }
+ ],
+ "tasks": [],
+ "target": "via on Aleste: after the E538 finisher replay on v70 t1-3, 20/19/20 opens need a via (wires 6, free 1-2); we use 539 vias where the designer used 1041",
+ "history": [
+  {
+   "when": "2026-11-14T10:53:24",
+   "by": "lead",
+   "cycle": "20261114-104921-c1",
+   "what": "created"
+  }
+ ]
+}
