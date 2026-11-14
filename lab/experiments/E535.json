@@ -1,0 +1,47 @@
+{
+ "id": "E535",
+ "title": "Aleste time shift: stop Freerouting when a pass closes few, give the rest to the finisher stages",
+ "directive": "",
+ "line": "",
+ "lever": "time",
+ "hypothesis": "On Aleste Freerouting's last passes close 3-15 connections per ~1000 s while the stages after it closed 32 in ~2100 s and e190 was cut on time; moving that time to fallback/e190 closes more in the same 9912 s budget",
+ "change": "v70 plus one rule: after each Freerouting pass, if it closed fewer than K=10 connections and the board is past half its budget, stop Freerouting and hand the remaining time to fallback and e190 (no change to Freerouting's other settings, no change to the total budget); run with PCB_STAGES=1",
+ "check": "Same job, after e14-v70-v69 ends: Aleste seeds 0,1 arm vs plain v70, plus karabas seed 0 both arms. GAIN: arm Aleste sum <= plain sum - 8, shorts 0, DRC no worse, karabas not worse by >3. FLAT (within 7): time split is not Aleste's lever; the 25 via opens go to a layers experiment. Report e190 gain per 300 s in the arm; if e190 goes flat with extra time, call FLAT whatever the totals",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E512 ran a finisher only in time Freerouting left over (stale 62-free target); this cuts Freerouting itself early on its measured pass yield (E534) on the one board that hits the e14 ceiling",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-13T18:27:04",
+ "by": "lead",
+ "cycle": "20261113-182056-c1",
+ "similar": [
+  {
+   "id": "E105",
+   "score": 0.43
+  },
+  {
+   "id": "E099",
+   "score": 0.38
+  },
+  {
+   "id": "E222",
+   "score": 0.37
+  }
+ ],
+ "tasks": [],
+ "target": "via and free on Aleste: v70 t1/t2 37/36 open (via 25, free 6, wires 6) at 9901/9904 s of 9912 s; Freerouting's last pass closed 3 in 839 s, post-Freerouting stages closed 32 in ~2100 s, e190 cut on time",
+ "history": [
+  {
+   "when": "2026-11-13T18:27:04",
+   "by": "lead",
+   "cycle": "20261113-182056-c1",
+   "what": "created"
+  }
+ ]
+}

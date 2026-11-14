@@ -19,11 +19,11 @@
    "note": "read v70 Aleste logs, curve"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "STILL-FALLING (offline, runs/builder/e534/report.md): Aleste is at the e14 ceiling already (1652 conns x 6 s = 9912 s, the one pre-approved raise), so more total time is not available. Freerouting's main run is the slow part at the end: unrouted by pass 428, 281, 199, 132, 100, 86, 74, 71 (last pass closed 3 in 839 s, cut by timeout); the stages after it closed 32 in ~2100 s (fallback 69->50, pou…",
  "created": "2026-11-13T18:03:55",
  "by": "lead",
  "cycle": "20261113-180211-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261113-180211-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-13T18:26:55",
+   "by": "lead",
+   "cycle": "20261113-182056-c1",
+   "what": "stopped: STILL-FALLING (offline, runs/builder/e534/report.md): Aleste is at the e14 ceiling already (1652 conns x 6 s = 9912 s, the one pre-approved raise), so more total time is not available. Freerouting's main run is the slow part at the end: unrouted by pass 428, 281, 199, 132, 100, 86, 74, 71…"
   }
- ]
+ ],
+ "ended": "2026-11-13T18:26:55"
 }
