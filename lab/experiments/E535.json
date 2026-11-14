@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E512 ran a finisher only in time Freerouting left over (stale 62-free target); this cuts Freerouting itself early on its measured pass yield (E534) on the one board that hits the e14 ceiling",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-13T18:35:59",
+   "cycle": "20261113-182056-c1",
+   "by": "builder",
+   "note": "add PCB_FR_YIELD_STOP flag, test, dry-run, launch.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
