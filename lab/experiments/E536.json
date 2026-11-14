@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E105 gave Freerouting more time (Aleste 3342->3907 s) and E108 skipped reroute on every board above 600 s; this one keeps the total fixed at the ceiling, takes time FROM Freerouting's last pass, and gives it to e190, the stage that measured 16x better per second (E534); E535's dynamic stop cannot be built (no session file on SIGTERM)",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-13T21:49:52",
+   "cycle": "20261113-213916-c1",
+   "by": "builder",
+   "note": "offline: plan + PCB_CEIL_SPLIT flag + tests + launch.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

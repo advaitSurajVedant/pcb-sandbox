@@ -18,7 +18,7 @@ from pathlib import Path
 
 from eval import kicad_py, sexpr
 from eval.baselines import freerouting as base
-from router.fr_keepout import e143_settings, e105, shares, rules as board_rules, snaps, bundle_step, powerfirst, ribbon, detour, bundle_ripup, fallback, keepout, legalize, pour, regions, repair, reroute, stitch, stub, widthfirst
+from router.fr_keepout import ceil_split, e143_settings, e105, shares, rules as board_rules, snaps, bundle_step, powerfirst, ribbon, detour, bundle_ripup, fallback, keepout, legalize, pour, regions, repair, reroute, stitch, stub, widthfirst
 
 LEGALIZE_MIN_S = 20.0
 STUB_MIN_S = 15.0     # v15: starved-pad stubs need this much time left (each trial = refill + DRC)
@@ -109,6 +109,9 @@ def _route_plain(inp, out, budget_s: float, seed: int = 0) -> dict:
     t0 = time.monotonic()
     global _E190_RESERVE_S
     _E190_RESERVE_S = min(600.0, 0.06 * budget_s) if os.environ.get("PCB_E190") == "1" else 0.0   # E190: the power pour (the stage that runs to the deadline) ends this much early; the last pass gets it
+    if ceil_split.enabled(budget_s):   # E536: the freed Freerouting + reroute seconds join e190's reserve (pour keeps its slot, it starts earlier)
+        _E190_RESERVE_S = ceil_split.e190_reserve_s(budget_s, base.plan(budget_s, 0.0)[1])
+        print("e536: ceil split on, e190 reserve %.0f s" % _E190_RESERVE_S, file=sys.stderr, flush=True)
     if _E190_RESERVE_S:
         print("e190: pour ends %.0f s before the budget, for the last pass" % _E190_RESERVE_S, file=sys.stderr, flush=True)
     if os.environ.get("PCB_E161") == "1" or os.environ.get("PCB_WITH_RULES") == "1":   # E180: PCB_WITH_RULES only copies the rules (no plan path). E176: a board with no project file beside it gets the Referee's rules for both routes
@@ -542,6 +545,8 @@ def _fb_deadline(t0: float, budget_s: float) -> float:
     """The grid fallback's end. With --learned-vias (E084) the fallback gets the first half of the window v40 leaves
     and the via finisher the second half (the evidence: the finisher closed 170 via opens in a v40-sized window)."""
     end = t0 + budget_s - FALLBACK_MARGIN_S
+    if ceil_split.enabled(budget_s):   # E536: capped at fallback's v70 seconds so it cannot take the freed time
+        end = min(end, time.monotonic() + ceil_split.fallback_cap_s(budget_s))
     return end - 0.5 * (end - time.monotonic()) if LEARNED_VIAS else end
 
 
@@ -956,6 +961,10 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
     info["keepouts"] = len(items)
     left, job_timeout = ((lambda b, e: e105.plan_floor(b, e, base.plan)) if e105.enabled() else base.plan)(
         budget_s - RIPUP_RESERVE_S, time.monotonic() - t0)
+    if ceil_split.enabled(budget_s) and job_timeout >= 5:   # E536: Freerouting stops at the end of its last full pass
+        job_timeout = ceil_split.fr_job_s(budget_s, job_timeout)
+        left = min(left, job_timeout + max(10.0, 0.02 * job_timeout))
+        info["e536_fr_job_s"] = job_timeout
     info["freerouting_cap_s"], info["job_timeout_s"] = round(left, 1), job_timeout
     if job_timeout >= 5:
         cmd = [str(base.FREEROUTING), "-de", str(dsn), "-do", str(ses), "-mt", str(base.THREADS),
@@ -1059,6 +1068,8 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
                        and not st["deleted"] and not spots and not rolled)
             if REROUTE and nothing:
                 info["reroute"] = {"skipped": "nothing to reroute"}
+            elif REROUTE and ceil_split.enabled(budget_s) and not rolled:
+                info["reroute"] = {"skipped": "E536: ceil split"}
             elif REROUTE and e105.skip_reroute(budget_s) and not rolled:
                 info["reroute"] = {"skipped": "E108: budget above 600 s"}
             elif (REROUTE and not spots and budget_s - (time.monotonic() - t0) - REROUTE_MARGIN_S < REROUTE_NOSPOT_MIN_S):
