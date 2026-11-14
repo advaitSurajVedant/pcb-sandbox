@@ -23,6 +23,12 @@
    "cycle": "20261114-104921-c1",
    "by": "builder",
    "note": "build v71 = v70 + finisher stage, register"
+  },
+  {
+   "when": "2026-11-14T11:03:28",
+   "cycle": "20261114-105812-c1",
+   "by": "builder",
+   "note": "P8000 finisher copper audit"
   }
  ],
  "status": "scoring",
