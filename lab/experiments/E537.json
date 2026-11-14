@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E501 ran it on v63 boards (60 Aleste opens) and lost on time taken from a last pass that then closed many; on v70 the FR last pass closes 3 in 839 s and e190 closes 0, so the trade is different; measure only, offline, one board",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-14T04:10:41",
+   "cycle": "20261114-040653-c1",
+   "by": "builder",
+   "note": "replay own finisher (rounds1+r4) on stored Aleste v70 t2, offline"
+  },
+  {
+   "when": "2026-11-14T04:11:57",
+   "cycle": "20261114-040653-c1",
+   "by": "builder",
+   "note": "CALL KEEPS-BUT-DRC: own finisher closed 14 of 40 (free 8, via 6) in 44 s, 0 shorts, 4 new copper_edge_clearance DRC; report runs/builder/e537/report.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
