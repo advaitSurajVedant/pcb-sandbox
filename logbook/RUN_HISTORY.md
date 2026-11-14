@@ -599,3 +599,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-11 08:15 | referee | ok | 3 | 6/320 (86.8k) | 0 | 0 | 79420b5d0 | Job v68 is running, launched 07:59 and only about 15 minutes in. A run takes hours, so th… |
 | | logbook | | | | | | 76b43018a | run history and failures updated |
 
+job-wait e14-v70-v69-trunk-r123-20261113-083317 180
