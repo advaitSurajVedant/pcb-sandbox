@@ -1,0 +1,54 @@
+{
+ "id": "E536",
+ "title": "Boards at the time ceiling: move Freerouting's last partial pass and the dead reroute rounds to the e190 last pass",
+ "directive": "",
+ "line": "",
+ "lever": "time",
+ "hypothesis": "On a board whose budget is capped, e190 closes about 1 connection per 50 s while Freerouting's last partial pass closes 1 per 280 s and the reroute rounds 0; giving e190 the ~1900 s now spent on those (plus the unused tail) closes at least 8 more of Aleste's 36-37 opens",
+ "change": "Flag PCB_CEIL_SPLIT=1 (default off), only on boards whose budget hit the e14 ceiling: Freerouting job_timeout ends at the end of its last full pass by the Aleste pass table (about 5900 s into FR instead of 6714 s), reroute rounds skipped, e190 reserve = all time left to the deadline instead of min(600, 6% budget)",
+ "check": "Same job, Aleste s0,s1 + karabas s0, plain v70 v arm, PCB_STAGES=1: GAIN if arm Aleste opens summed over s0,s1 <= plain sum - 8 with shorts 0 and DRC not up; karabas arm within plain + 2 (it is not at the ceiling, flag must be inert there); FLAT if within 7 -> Aleste's 25 via opens go to a layers experiment",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E105 gave Freerouting more time (Aleste 3342->3907 s) and E108 skipped reroute on every board above 600 s; this one keeps the total fixed at the ceiling, takes time FROM Freerouting's last pass, and gives it to e190, the stage that measured 16x better per second (E534); E535's dynamic stop cannot be built (no session file on SIGTERM)",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-13T21:49:52",
+   "cycle": "20261113-213916-c1",
+   "by": "builder",
+   "note": "offline: plan + PCB_CEIL_SPLIT flag + tests + launch.md"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-13T21:44:19",
+ "by": "lead",
+ "cycle": "20261113-213916-c1",
+ "similar": [
+  {
+   "id": "E535",
+   "score": 0.53
+  },
+  {
+   "id": "E108",
+   "score": 0.39
+  },
+  {
+   "id": "E099",
+   "score": 0.3
+  }
+ ],
+ "tasks": [],
+ "target": "free and via on Aleste: v70 t1/t2 37/36 open at 9901/9904 s of 9912 s (the e14 ceiling); FR last pass closed 3 in 839 s, reroute rounds 531 s kept 0, e190 capped at 600 s closed 12-13 and stopped on time, ~611 s unused",
+ "history": [
+  {
+   "when": "2026-11-13T21:44:19",
+   "by": "lead",
+   "cycle": "20261113-213916-c1",
+   "what": "created"
+  }
+ ]
+}
