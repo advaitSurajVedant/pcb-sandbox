@@ -17,6 +17,12 @@
    "cycle": "20261113-213916-c1",
    "by": "builder",
    "note": "offline: plan + PCB_CEIL_SPLIT flag + tests + launch.md"
+  },
+  {
+   "when": "2026-11-14T00:58:59",
+   "cycle": "20261114-005341-c1",
+   "by": "builder",
+   "note": "replay e190 last pass on stored Aleste v70 t2, 1943 s"
   }
  ],
  "status": "running",
