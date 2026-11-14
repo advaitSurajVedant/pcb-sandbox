@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E204 tested designer via spots as an oracle before our finisher existed; E539 found exactly 4 spots per run that stay free on our final board, so this tests only reachability of those, not a via-spot plan (E083/E084/E242/E339/E501).",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-14T12:43:06",
+   "cycle": "20261114-123732-c1",
+   "by": "builder",
+   "note": "offline reachability check of 4 SITE-FREE spots"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
