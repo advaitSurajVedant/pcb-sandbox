@@ -1,1 +1,1 @@
-{"cycle": "20261113-015028-c1", "action": "retry", "retry_step": "builder", "reason": "E520 job ended 09:49Z but its read bead stayed deferred to 10:40Z; undeferred pcb-7dtcx. Lead 403 Cloudflare was transient (builder/referee authenticated right after)", "human": ""}
+{"cycle": "20261114-010359-c1", "action": "continue", "retry_step": "", "reason": "harmless: builder (E536 replay, ends ~01:40) and referee (E530 v69 job, ends ~11:40 PST) wait on live gpu-run jobs with fresh heartbeats; no stale claims", "human": ""}
