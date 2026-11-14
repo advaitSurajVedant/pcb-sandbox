@@ -29,7 +29,8 @@
   "E520",
   "E525",
   "E526",
-  "E530"
+  "E530",
+  "E534"
  ],
  "result": "",
  "owner_note": "",
@@ -213,6 +214,12 @@
    "by": "lead",
    "cycle": "20261113-081802-c1",
    "what": "experiment E530: Champion without our stored bus trunks on every board that carries them"
+  },
+  {
+   "when": "2026-11-13T18:03:55",
+   "by": "lead",
+   "cycle": "20261113-180211-c1",
+   "what": "experiment E534: Aleste at the clock: are its opens still falling when time runs out, and which stage loses them"
   }
  ]
 }
