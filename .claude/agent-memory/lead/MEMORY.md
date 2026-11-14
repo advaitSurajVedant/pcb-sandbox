@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [FR saves only at end → time shifts are static job_timeout shares; bd defer needs ISO Z (E535→E536)](plan_fr_saves_only_at_end_static_split.md) — 11-13
 - [Time arm: e14 already = 6 s/conn raise (Aleste 9912 s ceiling, E534) → reallocate stages + forced-stop proof (E535)](plan_time_arm_check_ceiling_first.md) — 11-13
 - [Ruled gate from misread number (v70 karabas "26", real 10) → read tiers.detail.unconnected_legal + job plan.json first](plan_misread_referee_number_read_detail_field.md) — 11-13
 - [Version from winning arm regressed on Referee t1 (v70 karabas 26 v arm 10) → rule gate now, env/DSN diff bead; E533 dup of E397](plan_diag_arm_vs_version_regress_check_env_first.md) — 11-13

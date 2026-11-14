@@ -19,11 +19,11 @@
    "note": "add PCB_FR_YIELD_STOP flag, test, dry-run, launch.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The stop-between-passes part fails: Freerouting writes its session file only at job end or job_timeout; on 74Logic a SIGTERM after pass 3 (unrouted 63,35,29) left no board.ses, and the CLI has no stop-after-pass option (only -mp and job_timeout, fixed at start). Aleste's numbers stand: FR last pass 3 opens in 839 s, post-FR stages 34 in ~2100 s, e190 capped at 600 s (min(600, 6% budget)) and cut…",
  "created": "2026-11-13T18:27:04",
  "by": "lead",
  "cycle": "20261113-182056-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261113-182056-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-13T21:44:06",
+   "by": "lead",
+   "cycle": "20261113-213916-c1",
+   "what": "stopped: The stop-between-passes part fails: Freerouting writes its session file only at job end or job_timeout; on 74Logic a SIGTERM after pass 3 (unrouted 63,35,29) left no board.ses, and the CLI has no stop-after-pass option (only -mp and job_timeout, fixed at start). Aleste's numbers stand: FR…"
   }
- ]
+ ],
+ "ended": "2026-11-13T21:44:06"
 }
