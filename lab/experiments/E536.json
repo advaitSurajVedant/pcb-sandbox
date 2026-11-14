@@ -25,11 +25,11 @@
    "note": "replay e190 last pass on stored Aleste v70 t2, 1943 s"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The last clean-up step (e190) is the part that fails on Aleste: replayed on stored v70 t2 (36 open: via 25, free 5, wires 6) for 1943 s it tried 36, kept 0 (35 no path, 1 rejected for new clearance + mask errors), used 417 s. Pre-registered NOTHING: moving time to it closes nothing, so the 13-hour job (pcb-0zrp3) is not run. Same as E435/E265: the autopsy's via path is not legal under the board's…",
  "created": "2026-11-13T21:44:19",
  "by": "lead",
  "cycle": "20261113-213916-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261114-010039-c1",
    "what": "budget +2: The e190 replay (step 2) needs a 33-min gpu-run job beside the Referee: step 3 launches it, step 4 reads it and launches the time-split job after the Referee job ends (~19:40Z), step 5 reads that job. The replay decides whether the 13 h job runs at all."
+  },
+  {
+   "when": "2026-11-14T04:07:50",
+   "by": "lead",
+   "cycle": "20261114-040653-c1",
+   "what": "stopped: The last clean-up step (e190) is the part that fails on Aleste: replayed on stored v70 t2 (36 open: via 25, free 5, wires 6) for 1943 s it tried 36, kept 0 (35 no path, 1 rejected for new clearance + mask errors), used 417 s. Pre-registered NOTHING: moving time to it closes nothing, so the…"
   }
- ]
+ ],
+ "ended": "2026-11-14T04:07:50"
 }
