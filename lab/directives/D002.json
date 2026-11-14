@@ -105,7 +105,8 @@
   "E511",
   "E516",
   "E517",
-  "E518"
+  "E518",
+  "E542"
  ],
  "result": "",
  "owner_note": "",
@@ -901,6 +902,12 @@
    "by": "lead",
    "cycle": "20261112-094445-c1",
    "what": "experiment E518: P8000 width-aware bus lay: D5-X4 and D7-X4 laid pin to pin on one layer, trunk detours any pocket narrower than wires x pitch, layer change only at a through-h…"
+  },
+  {
+   "when": "2026-11-14T12:51:01",
+   "by": "lead",
+   "cycle": "20261114-124714-c1",
+   "what": "experiment E542: Do v70's open connections sit on the bundles we split? (decides the main bet)"
   }
  ]
 }

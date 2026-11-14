@@ -19,11 +19,11 @@
    "note": "offline reachability check of 4 SITE-FREE spots"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The finisher-via-at-the-designer's-free-spot part fails on Aleste: 0 of 4 SITE-FREE opens (A13, A4, CLK, RXC) per run t1-t3 have both legs clear to the spot (A4, RXC one leg; A13, CLK none); other nets' copper walls the legs, not a missing via try. With E539 (SITE-FREE 4 / NO-ROOM 7 / NO-DESIGNER-VIA 9 per run) every Aleste via open left after v71's finisher is rip-up or forced-layer class, both…",
  "created": "2026-11-14T12:41:39",
  "by": "lead",
  "cycle": "20261114-123732-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261114-123732-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-14T12:50:29",
+   "by": "lead",
+   "cycle": "20261114-124714-c1",
+   "what": "stopped: The finisher-via-at-the-designer's-free-spot part fails on Aleste: 0 of 4 SITE-FREE opens (A13, A4, CLK, RXC) per run t1-t3 have both legs clear to the spot (A4, RXC one leg; A13, CLK none); other nets' copper walls the legs, not a missing via try. With E539 (SITE-FREE 4 / NO-ROOM 7 / NO-D…"
   }
- ]
+ ],
+ "ended": "2026-11-14T12:50:29"
 }
