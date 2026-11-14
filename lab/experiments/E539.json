@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "Per connection on the post-finisher residue of v70; E204's designer-site oracle never ran on Aleste; E315/E316/E349 tested laying bus lanes or learning rows, not whether room exists at the designer's spot",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-14T11:08:24",
+   "cycle": "20261114-110534-c1",
+   "by": "builder",
+   "note": "diagnose via opens after finisher on Aleste"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
