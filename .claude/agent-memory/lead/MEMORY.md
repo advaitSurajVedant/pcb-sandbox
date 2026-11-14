@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Diag passes count but breaks legality (E537 14 closed + 4 edge DRC) → KEEPS-ON-COUNT + defect, fix + all-board offline replay (E538)](plan_diag_between_branches_name_defect.md) — 11-14
 - [Job output already decides CALL → rule at PLAN, close read+launch beads, next test same PLAN (E536 NOTHING → E537)](plan_rule_call_from_job_output_close_beads.md) — 11-14
 - [Offline step >10 min = gpu-run + CPU pin, 2 steps (E536 replay written-not-run)](plan_offline_replay_over_10min_needs_gpurun.md) — 11-14
 - [FR saves only at end → time shifts are static job_timeout shares; bd defer needs ISO Z (E535→E536)](plan_fr_saves_only_at_end_static_split.md) — 11-13
