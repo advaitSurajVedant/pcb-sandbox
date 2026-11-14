@@ -597,3 +597,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-11 16:12 | referee | ok | 14 | 26/5.3k (481.6k) | 3 | 0 | 7ca3d9753 | I scored v68 (E501) and closed it as no-gain; the handoff is in `comms/handoffs/referee/2… |
 | | logbook | | | | | | 5ddf60736 | run history and failures updated |
 
+job-wait e14-v71-r123-20261114-125525 180
