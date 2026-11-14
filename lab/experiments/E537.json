@@ -25,11 +25,11 @@
    "note": "CALL KEEPS-BUT-DRC: own finisher closed 14 of 40 (free 8, via 6) in 44 s, 0 shorts, 4 new copper_edge_clearance DRC; report runs/builder/e537/report.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "KEEPS-ON-COUNT with a defect (offline, runs/builder/e537/report.md): v68's own two-layer finisher replayed alone on stored Aleste v70 t2 closed 14 of 40 autopsy opens (free 8 of 9, via 6 of 25, wires 0 of 6; KiCad unconnected 36->25) in 44 s of 1200 s, 0 new shorts. The part that fails: it ignores the board edge clearance (4 new copper_edge_clearance errors, an illegal-copper type in eval), so th…",
  "created": "2026-11-14T04:08:06",
  "by": "lead",
  "cycle": "20261114-040653-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261114-040653-c1",
    "what": "budget +1: finisher on Aleste may run ~20 min (v68 gave it 12% of 9912 s): launch via tools/gpu-run in step 1, read in step 2"
+  },
+  {
+   "when": "2026-11-14T07:16:21",
+   "by": "lead",
+   "cycle": "20261114-071312-c1",
+   "what": "stopped: KEEPS-ON-COUNT with a defect (offline, runs/builder/e537/report.md): v68's own two-layer finisher replayed alone on stored Aleste v70 t2 closed 14 of 40 autopsy opens (free 8 of 9, via 6 of 25, wires 0 of 6; KiCad unconnected 36->25) in 44 s of 1200 s, 0 new shorts. The part that fails: it…"
   }
- ]
+ ],
+ "ended": "2026-11-14T07:16:21"
 }

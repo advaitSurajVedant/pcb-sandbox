@@ -55,7 +55,8 @@
   "E524",
   "E527",
   "E528",
-  "E529"
+  "E529",
+  "E538"
  ],
  "result": "",
  "owner_note": "pcb 8.4's via plan (program.md, How we work (8.4); docs/PCB_VIAS.md): the autopsy's order test says which connections between two parts can run side by side on one layer with no via (a bundle) and which must change layer; it counts how many we and the designer kept on one layer, our vias on nets one layer could carry against the designer's, and signal wire on the designer's plane layers. Freerouting's via cost, directions and signal layers are unfrozen. Three experiments start: our bundle and layer plan, planes and via cost, and which signals the designers bundle.",
@@ -419,6 +420,12 @@
    "by": "lead",
    "cycle": "20261113-081802-c1",
    "what": "experiment E529: Why Freerouting returns ok with connections unrouted and time left (ExG, karabas), and why our retry k=2 is skipped"
+  },
+  {
+   "when": "2026-11-14T07:16:22",
+   "by": "lead",
+   "cycle": "20261114-071312-c1",
+   "what": "experiment E538: Own finisher after the last pass on v70, edge clearance kept, ~1% of time"
   }
  ]
 }
