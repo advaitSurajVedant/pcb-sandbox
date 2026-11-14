@@ -599,3 +599,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-11 09:39 | referee | ok | 9 | 18/1.2k (275.5k) | 0 | 0 | 3acad4cfc | Run 1 of v68 (job e14-v68-r1-20261111-075908) is still going: about 3 of 56 boards are sc… |
 | | logbook | | | | | | ff24e9eac | run history and failures updated |
 
+job-wait e14-v70-v69-trunk-r123-20261113-083317 14
