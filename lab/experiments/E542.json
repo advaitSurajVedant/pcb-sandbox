@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-14T12:53:26",
+   "cycle": "20261114-124714-c1",
+   "by": "builder",
+   "note": "measure v70 opens vs split bundles"
+  },
+  {
+   "when": "2026-11-14T12:54:16",
+   "cycle": "20261114-124714-c1",
+   "by": "builder",
+   "note": "CALL BETWEEN: ratio 3.5-10 but only 18/138 opens on poorly kept bundles; top3 Aleste #0,#42,#47 hold 24 opens, only #47 poorly kept; report runs/builder/e542/report.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
