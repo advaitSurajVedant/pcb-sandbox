@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E501/v68 ran the same finisher but took 12% of the time from Freerouting's last pass and lost srambo_1 on time; E537 measured it needs 44 s (about 1%) on v70's real board. E512 (leftover-time finisher) was stopped on a stale target, never measured. New: v70 base, edge clearance fixed, time not taken from the last pass.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-14T07:18:42",
+   "cycle": "20261114-071312-c1",
+   "by": "builder",
+   "note": "edge clearance in finisher, replay 3 boards x3 seeds"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
