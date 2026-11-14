@@ -599,3 +599,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-11 09:52 | referee | ok | 4 | 6/539 (87.3k) | 0 | 0 | 1db0a5df2 | The v68 scoring job (pcb-dwv5u, `e14-v68-r1-20261111-075908`) is still running. It starte… |
 | | logbook | | | | | | 0edaf89f5 | run history and failures updated |
 
+job-wait e14-v70-v69-trunk-r123-20261113-083317 180
