@@ -598,3 +598,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-11 15:14 | referee | ok | 3 | 6/471 (86.4k) | 0 | 0 | 54fad7313 | The v68 job (pcb-dwv5u) is still running, so there's nothing to score yet. I haven't rela… |
 | | logbook | | | | | | ff6591811 | run history and failures updated |
 
+job-wait e14-v70-v69-trunk-r123-20261113-083317 87
