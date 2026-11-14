@@ -19,13 +19,13 @@
    "note": "List trunk boards, add PCB_E530_NOTRUNK flag, build v70, register, referee bead"
   }
  ],
- "status": "scoring",
+ "status": "done",
  "versions": [
   "fr-keepout-v70"
  ],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "gain",
+ "result": "3 runs each, 6 boards. Shorts 0, T0 ok all rows. DRC no worse (T3: Aleste 3 -> 1 per run, others 0). Clean boards same as v69 in every run (kitspace, mppt, tiny-8088) plus srambo_1 gained in 3/3 (v69 1 open each run); none lost. karabas opens seed-summed 50 (15/18/17) v 30 (10/10/10), gate needs 6 fewer: met (v70 deterministic, one replicate). Aleste opens v69 105 v v70 108 (not lower by 2/seed: no per-board trunks-kept step). P8000 unchanged 2/2/2. Suite autopsy run 1 opens by cause (free/via/wires/walled) v69 4/25/22/0 v70 7/27/15/0; karabas wires 13 -> 9, via 2 -> 1; suite wires-blocked down 7.",
+ "lesson": "Stored trunks cost karabas 20 opens over 3 runs (wires 13 -> 9 per run) and srambo_1 its clean; Aleste indifferent (105 v 108); bundle gain is real but karabas still 10 open.",
  "created": "2026-11-13T08:22:15",
  "by": "lead",
  "cycle": "20261113-081802-c1",
@@ -57,6 +57,54 @@
    "by": "builder",
    "cycle": "20261113-082600-c1",
    "what": "version fr-keepout-v70 registered"
+  },
+  {
+   "when": "2026-11-14T12:46:33",
+   "by": "referee",
+   "cycle": "20261114-123732-c1",
+   "what": "verdict gain: 3 runs each, 6 boards. Shorts 0, T0 ok all rows. DRC no worse (T3: Aleste 3 -> 1 per run, others 0). Clean boards same as v69 in every run (kitspace, mppt, tiny-8088) plus srambo_1 gained in 3/3 (v69 1 open each run); none lost. karabas opens seed-summed 50 (15/18/17) v 30 (10/10/10),…"
   }
- ]
+ ],
+ "ended": "2026-11-14T12:46:33",
+ "diagnosis": {
+  "run": "fr-keepout@v70-e14-t1",
+  "suite": "dev-v2-rs2",
+  "totals": {
+   "free": 7,
+   "via": 27,
+   "wires": 15,
+   "walled": 0
+  },
+  "opens": 49,
+  "unclean": 3,
+  "boards": {
+   "pcbench__Aleste-520EX_aleste": {
+    "opens": 37,
+    "classes": {
+     "free": 6,
+     "via": 25,
+     "wires": 6,
+     "walled": 0
+    }
+   },
+   "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator": {
+    "opens": 2,
+    "classes": {
+     "free": 1,
+     "via": 1,
+     "wires": 0,
+     "walled": 0
+    }
+   },
+   "pcbench__karabas-nano_karabas-nano-revB": {
+    "opens": 10,
+    "classes": {
+     "free": 0,
+     "via": 1,
+     "wires": 9,
+     "walled": 0
+    }
+   }
+  }
+ }
 }

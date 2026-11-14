@@ -1,0 +1,54 @@
+{
+ "id": "E540",
+ "title": "Aleste free via spots: can our finisher reach the 4 opens whose designer via spot is still free on our board?",
+ "directive": "D012",
+ "line": "",
+ "lever": "finish",
+ "hypothesis": "The 4 SITE-FREE opens are closable by a two-segment path: pad to the free spot on one layer, via, spot to pad on the other. The finisher left them open because it never tries a via at a given spot.",
+ "change": "Step 1 (offline check, no router change): on stored v70 t1-3 Aleste boards after the E538 finisher replay, for each SITE-FREE open, test whether pad->spot on one layer and spot->pad on the other are clear with the project's rules. Step 2 only if YES: the finisher places a via at a free designer-like spot (cap 4 per board), offline replay.",
+ "check": "Step 1 CALL: REACHABLE if >= 3 of 4 opens per run have a clear two-segment path; else UNREACHABLE (stop, lesson). Step 2: offline replay on 3 Aleste boards closes >= 3 per run with 0 new DRC/shorts, P8000 and 120-channel canaries unchanged.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E204 tested designer via spots as an oracle before our finisher existed; E539 found exactly 4 spots per run that stay free on our final board, so this tests only reachability of those, not a via-spot plan (E083/E084/E242/E339/E501).",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-14T12:43:06",
+   "cycle": "20261114-123732-c1",
+   "by": "builder",
+   "note": "offline reachability check of 4 SITE-FREE spots"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-14T12:41:39",
+ "by": "lead",
+ "cycle": "20261114-123732-c1",
+ "similar": [
+  {
+   "id": "E539",
+   "score": 0.63
+  },
+  {
+   "id": "E339",
+   "score": 0.48
+  },
+  {
+   "id": "E354",
+   "score": 0.47
+  }
+ ],
+ "tasks": [],
+ "target": "via on Aleste: after the E538 finisher replay on v70 t1-3, 20/19/20 opens need a via; 4/4/4 of them (A13, A4, CLK, RXC) have a designer via spot free on our final board (E539); we use 539 vias where the designer used 1041",
+ "history": [
+  {
+   "when": "2026-11-14T12:41:39",
+   "by": "lead",
+   "cycle": "20261114-123732-c1",
+   "what": "created"
+  }
+ ]
+}

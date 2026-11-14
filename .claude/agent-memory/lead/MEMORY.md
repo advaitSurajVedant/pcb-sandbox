@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [exp new printed similar list but created the exp; retry = duplicate (E540/E541) → exp list before retry](plan_exp_new_created_despite_similar_print.md) — 11-14
 - [Score bead said "after job ends" but went ready mid-job (v71 nigxm) → bd dep on the running job's bead, not text](plan_score_bead_gate_by_dep_not_text.md) — 11-14
 - [Builder skipped "which rule does Referee DRC use" (E538 s2) → rg eval/ at PLAN (drc.run rules_from=input), score bead blocked on board check](plan_answer_rule_source_check_myself.md) — 11-14
 - [Diag passes count but breaks legality (E537 14 closed + 4 edge DRC = artifact: DRC w/o .kicad_pro; check rule source first) → KEEPS-ON-COUNT + defect, fix + all-board offline replay (E538)](plan_diag_between_branches_name_defect.md) — 11-14
