@@ -599,3 +599,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-11 13:06 | referee | ok | 3 | 6/475 (86.8k) | 0 | 0 | 99e642978 | The v68 job is still running, and the first run isn't finished. Nothing to score yet, and… |
 | | logbook | | | | | | 4bfc39221 | run history and failures updated |
 
+job-wait e14-v70-v69-trunk-r123-20261113-083317 180
