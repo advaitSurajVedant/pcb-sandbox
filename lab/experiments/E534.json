@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E505 traced stage time on v67 with old budgets; E512 used leftover time after a stop. Neither read v70 Aleste, which now runs to its clock in both runs.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-13T18:05:13",
+   "cycle": "20261113-180211-c1",
+   "by": "builder",
+   "note": "read v70 Aleste logs, curve"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
