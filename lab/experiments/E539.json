@@ -19,11 +19,11 @@
    "note": "diagnose via opens after finisher on Aleste"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "MIXED, no branch reaches 10 (offline, runs/builder/e539/report.md): on Aleste after the E538 finisher replay, via opens 20/19/20 split SITE-FREE 4/4/4, NO-ROOM 7/6/7, NO-DESIGNER-VIA 9/9/9, LAYER-OUT 0 (2-layer board). The same nets fail every run. The 9 are nets the designer finished on one layer: a layer-assignment question already lost as holds (E145, E358, E361 failed at the hand-off to Freer…",
  "created": "2026-11-14T10:53:24",
  "by": "lead",
  "cycle": "20261114-104921-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261114-104921-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-14T12:41:29",
+   "by": "lead",
+   "cycle": "20261114-123732-c1",
+   "what": "stopped: MIXED, no branch reaches 10 (offline, runs/builder/e539/report.md): on Aleste after the E538 finisher replay, via opens 20/19/20 split SITE-FREE 4/4/4, NO-ROOM 7/6/7, NO-DESIGNER-VIA 9/9/9, LAYER-OUT 0 (2-layer board). The same nets fail every run. The 9 are nets the designer finished on o…"
   }
- ]
+ ],
+ "ended": "2026-11-14T12:41:29"
 }
