@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Offline step >10 min = gpu-run + CPU pin, 2 steps (E536 replay written-not-run)](plan_offline_replay_over_10min_needs_gpurun.md) — 11-14
 - [FR saves only at end → time shifts are static job_timeout shares; bd defer needs ISO Z (E535→E536)](plan_fr_saves_only_at_end_static_split.md) — 11-13
 - [Job ETA from per-run results mtimes (e14 4.5 h/run, not 04:00) + time arm needs stage that hits main cause (E536 via 25 → e190 replay)](plan_job_eta_from_run_mtimes.md) — 11-14
 - [Time arm: e14 already = 6 s/conn raise (Aleste 9912 s ceiling, E534) → reallocate stages + forced-stop proof (E535)](plan_time_arm_check_ceiling_first.md) — 11-13
