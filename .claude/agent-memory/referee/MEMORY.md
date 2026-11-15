@@ -104,3 +104,4 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [v70 screen](v70_screen.md) — pcb-grj9j launched 11-13 08:33 (job e14-v70-v69-trunk-r123-20261113-083317); NEXT first-board check, autopsy, verdict E530
 - [v71 screen](v71_screen.md) — pcb-nigxm launched 11-14 12:55 (job e14-v71-r123-20261114-125525); NEXT first-board check, poll, autopsy, verdict E538
 - [v71 cause map](v71_cause_map.md) — pcb-q4bh5 launched 11-15 03:49 (job e14-v71-q-r1-20261115-034947); NEXT poll, autopsy+bundles, table
+- [v72 screen](v72_screen.md) — pcb-zikvz launched 11-15 12:41 (job e14-v72-r123-20261115-124139); NEXT first-board check, poll, autopsy, verdict E560
