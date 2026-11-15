@@ -601,3 +601,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-12 15:21 | referee | ok | 3 | 6/439 (87.2k) | 0 | 0 | 39ee9754a | The v69 scoring job (pcb-3lk28, E513) is still running, so I scored nothing this step. `g… |
 | | logbook | | | | | | 0417d2280 | run history and failures updated |
 
+job-wait e14-v72-r123-20261115-124139 180
