@@ -3,7 +3,7 @@
  "text": "Humans plan the routes at a high level: they bundle and group vias, so they deal with fewer issues later. Maybe route as much as possible without any vias first, and split the board into the connections that just need to be on another layer because they would intersect other routes if not.",
  "when": "2026-10-24T15:31:01",
  "source": "to Claude, Oct 24 (pcb 8.1)",
- "status": "planned",
+ "status": "done",
  "reading": "Plan routes at a high level like a designer: bundle signals and group vias, route as much as possible without vias first, so fewer problems come later.",
  "plan": "Run both whole routes (via-free first, layer changes only for what is left; and the plain router) and keep the better legal board, with the three fixes the last scoring named: the pick counts like the Referee, the plain route runs exactly like the plain router, each route stops at its time. Registered this cycle, scored in the Referee's next job beside a second plain-router run. Where the pick worked before it beat the plain router on all four hard boards (Referee: PSLab 28 to 10 open, ExG 18 to 4).",
  "question": "",
@@ -51,7 +51,7 @@
   "E552",
   "E553"
  ],
- "result": "",
+ "result": "Tried in nine shapes, none gained (the owner decides whether to close it or reopen it): via-free bundles first then the router (E080-E203), the designer's copper locked or seeded (E477/E517/E520/E547), planned pin exits (35% torn up even on an empty board), one wide ribbon per bus (bundle score 0.150 against a 0.20 bar), compaction after the route (only 472 of 6096 mm reachable, E551), and a wider spacing bound (376 mm, bar 1000, E553). Today v71 keeps 0.575 of the designers' side-by-side bundle length on its 3 hardest boards. The main bet moves to finishing boards unless the owner says otherwise.",
  "owner_note": "From the autopsy of Router v40 on the 11 boards it never gets clean: 31% of the open connections need a via that fits, and it uses 3 to 30 times fewer vias than the designers (Aleste 35 against 1041). On Aleste the connections cross 9,099 times as straight lines; a split onto two layers leaves 2,807 (tools/autopsy.py reports both for each board).",
  "history": [
   {
@@ -443,6 +443,12 @@
    "by": "lead",
    "cycle": "20261115-063544-c1",
    "what": "experiment E553: E551's open question: is the compaction bound too tight? Other-path mm with a same-layer partner at 3-10x pitch and a clear strip (v71 t1)"
+  },
+  {
+   "when": "2026-11-15T06:47:25",
+   "by": "lead",
+   "cycle": "20261115-064355-c1",
+   "what": "done: Tried in nine shapes, none gained (the owner decides whether to close it or reopen it): via-free bundles first then the router (E080-E203), the designer's copper locked or seeded (E477/E517/E520/E547), planned pin exits (35% torn up even on an empty board), one wide ribbon per bus (bundle sco…"
   }
  ]
 }
