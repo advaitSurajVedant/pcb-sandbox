@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Main bet empty during diag job → open core w/ offline s1 beside it, stop if diag REFUTED (E548)](plan_main_bet_empty_open_core_beside_diag.md) — 11-15
 - [Diag FULL-IN-BOTH but designer packs more tracks + open net (E546 s1 5v8, 6v10) → s2 PITCH/LAYER/OURS-ONLY on designer-path rows only](plan_full_label_but_designer_packs_more.md) — 11-15
 - [Autopsy via class w/ no blockers is optimistic (E265 29/30 illegal); E544/E545 0/13 → Aleste line ended, karabas room/shift on designer path (E546)](plan_autopsy_via_class_optimistic.md) — 11-14
 - [Straggler copy blocked by own siblings (E543 0/13) → corridor room measure gates whole-bundle re-lay (E544)](plan_copy_blocked_by_siblings_measure_corridor.md) — 11-14

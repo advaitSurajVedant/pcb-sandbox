@@ -23,6 +23,18 @@
    "cycle": "20261115-022036-c1",
    "by": "builder",
    "note": "step 1 done: arms, dry run, launch.md"
+  },
+  {
+   "when": "2026-11-15T02:39:47",
+   "cycle": "20261115-023629-c1",
+   "by": "builder",
+   "note": "launch karabas plain v locked job"
+  },
+  {
+   "when": "2026-11-15T02:39:59",
+   "cycle": "20261115-023629-c1",
+   "by": "builder",
+   "note": "job e547-karabas-20261115-023952 running, ends about 03:45Z"
   }
  ],
  "status": "running",

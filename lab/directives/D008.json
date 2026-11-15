@@ -44,7 +44,8 @@
   "E195",
   "E196",
   "E203",
-  "E547"
+  "E547",
+  "E548"
  ],
  "result": "",
  "owner_note": "From the autopsy of Router v40 on the 11 boards it never gets clean: 31% of the open connections need a via that fits, and it uses 3 to 30 times fewer vias than the designers (Aleste 35 against 1041). On Aleste the connections cross 9,099 times as straight lines; a split onto two layers leaves 2,807 (tools/autopsy.py reports both for each board).",
@@ -408,6 +409,12 @@
    "by": "lead",
    "cycle": "20261115-022036-c1",
    "what": "experiment E547: karabas: lock the designer's copper for only the nets we send through the blocked sections; do the 9 wire opens close?"
+  },
+  {
+   "when": "2026-11-15T02:37:49",
+   "by": "lead",
+   "cycle": "20261115-023629-c1",
+   "what": "experiment E548: karabas: blind rule that keeps crossing single nets out of planned bus sections (no designer input)"
   }
  ]
 }
