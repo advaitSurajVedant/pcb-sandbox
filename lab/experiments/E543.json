@@ -1,0 +1,47 @@
+{
+ "id": "E543",
+ "title": "Aleste bundle stragglers: lay each open bundle wire beside its routed neighbour at pitch, a via beside each neighbour via (offline)",
+ "directive": "D002",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "A straggler's routed bundle neighbours already found a path between the same two pin rows; laying the straggler as part of that ribbon (parallel at the pin pitch, switching side beside the neighbour's vias, a via row) closes stragglers that Freerouting's per-net search and our finisher (E538) leave open.",
+ "change": "Offline script (scripts/e543_*.py): for each open bundle wire on the post-E538-finisher Aleste boards, take its nearest routed bundle neighbour (adjacent pin at both ends), offset its path by the pin pitch toward the straggler's side, put a via beside each neighbour via, trim to the straggler's pads; keep only copper with no clearance error. No router change, no job.",
+ "check": "Closed-and-legal stragglers out of the bundle opens on the 3 post-finisher Aleste boards, legality by the Referee's DRC (rules_from=input, .kicad_pro present), 0 shorts, no new DRC items. FOLLOWS >= 7 of ~13 per run -> next step wires it into v71 as a stage. SOME 3-6 -> report which classes close, no version. NONE <= 2 -> stop; lesson names the part (offset path blocked by which nets).",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E254 laid missing bundle wires as a fresh ribbon at v40 and failed on share (24 of 170 opens on bundles); at v70 the share is 39% (42 of 108) and the shape differs: it copies the path of the already-routed neighbour, not a new ribbon. E531 copied twin channels (different cells), E067 moved neighbours.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-14T15:59:47",
+ "by": "lead",
+ "cycle": "20261114-155605-c1",
+ "similar": [
+  {
+   "id": "E304",
+   "score": 0.27
+  },
+  {
+   "id": "E214",
+   "score": 0.24
+  },
+  {
+   "id": "E271",
+   "score": 0.24
+  }
+ ],
+ "tasks": [],
+ "target": "via on Aleste bundles: 12 via + 2 wires opens per run sit on bundle wires (v70 t1-3 identical; 42 of 108 Aleste opens over 3 runs, open rate 8.6x non-bundle, E542); they are stragglers (1-4 of a bundle's 3-11 wires, bundles #0 #8 #35 #36 #42 #47 #56 #66); E539 class of the 12 via: NO-DESIGNER-VIA 6, NO-ROOM 3, SITE-FREE 2, other 1",
+ "history": [
+  {
+   "when": "2026-11-14T15:59:47",
+   "by": "lead",
+   "cycle": "20261114-155605-c1",
+   "what": "created"
+  }
+ ]
+}
