@@ -25,11 +25,11 @@
    "note": "CALL BETWEEN: ratio 3.5-10 but only 18/138 opens on poorly kept bundles; top3 Aleste #0,#42,#47 hold 24 opens, only #47 poorly kept; report runs/builder/e542/report.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "BETWEEN, premise of the core split rule refuted (runs/builder/e542/report.md): opens concentrate on bundle WIRES (Aleste 42 of 108 over 3 runs, open rate 8.6x non-bundle; karabas 3.5x; P8000 ~10x) but not on bundles we SPLIT: only 18 of 138 (13%) sit on bundles kept under half the designer's side-by-side mm; top bundle #0 keeps 56%, #42 keeps 3x the designer. The part that fails is not splitting:…",
  "created": "2026-11-14T12:51:01",
  "by": "lead",
  "cycle": "20261114-124714-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261114-124714-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-14T15:59:29",
+   "by": "lead",
+   "cycle": "20261114-155605-c1",
+   "what": "stopped: BETWEEN, premise of the core split rule refuted (runs/builder/e542/report.md): opens concentrate on bundle WIRES (Aleste 42 of 108 over 3 runs, open rate 8.6x non-bundle; karabas 3.5x; P8000 ~10x) but not on bundles we SPLIT: only 18 of 138 (13%) sit on bundles kept under half the designer…"
   }
- ]
+ ],
+ "ended": "2026-11-14T15:59:29"
 }

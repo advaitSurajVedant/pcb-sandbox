@@ -106,7 +106,8 @@
   "E516",
   "E517",
   "E518",
-  "E542"
+  "E542",
+  "E543"
  ],
  "result": "",
  "owner_note": "",
@@ -908,6 +909,12 @@
    "by": "lead",
    "cycle": "20261114-124714-c1",
    "what": "experiment E542: Do v70's open connections sit on the bundles we split? (decides the main bet)"
+  },
+  {
+   "when": "2026-11-14T15:59:47",
+   "by": "lead",
+   "cycle": "20261114-155605-c1",
+   "what": "experiment E543: Aleste bundle stragglers: lay each open bundle wire beside its routed neighbour at pitch, a via beside each neighbour via (offline)"
   }
  ]
 }
