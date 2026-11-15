@@ -1,0 +1,47 @@
+{
+ "id": "E548",
+ "title": "karabas: blind rule that keeps crossing single nets out of planned bus sections (no designer input)",
+ "directive": "D008",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "A rule that sees only our bundle plan and the board (no designer copper) can name the single nets that cross a bus section and have a detour around it; those are the nets the designer moved, so routing them around the section first frees the 9 blocked connections.",
+ "change": "Step 1 offline, no router job: from the bundle plan (tools/autopsy.py bundles, karabas) mark each bus section's corridor; for every single net whose v71 route crosses a corridor, test a detour that stays outside it (same checker as E546). Output the picked nets and compare with the 12 in runs/builder/e546/table2.json. Step 2 (only if E547 CONFIRMED and step 1 GO): the rule's picks as fixed keep-outs in the karabas DSN, plain v rule arm, same CPUs. Step 3 read.",
+ "check": "Step 1 GO: rule picks >= 8 of the 12 designer-path nets with <= 6 other picks, and a detour outside the corridor exists for >= 8 picks. Final: rule arm karabas wire opens <= 4 and total opens < plain, shorts 0. STOP at once if E547 is REFUTED (>= 8 of 9 wire opens remain with the designer's copper).",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E449 tested section-first ORDER (no gain). This keeps the order and moves only the single crossing nets out of the bus corridors, chosen by a rule without the designer; E547 is its oracle ceiling (same nets, designer copper).",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-15T02:37:49",
+ "by": "lead",
+ "cycle": "20261115-023629-c1",
+ "similar": [
+  {
+   "id": "E385",
+   "score": 0.37
+  },
+  {
+   "id": "E547",
+   "score": 0.36
+  },
+  {
+   "id": "E449",
+   "score": 0.33
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano: v71 10/10/10 opens over 3 Referee runs, 9 per run blocked by other nets' wires; E546 static model: 12 of our single nets (A11 D1 D2 D5 D7 KB5 KB6 HALT NMI RFSH WAIT RESET) cross the bus sections the designer keeps clear (1-9 mm away)",
+ "history": [
+  {
+   "when": "2026-11-15T02:37:49",
+   "by": "lead",
+   "cycle": "20261115-023629-c1",
+   "what": "created"
+  }
+ ]
+}
