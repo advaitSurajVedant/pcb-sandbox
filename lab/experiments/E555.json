@@ -23,6 +23,12 @@
    "cycle": "20261115-070438-c1",
    "by": "builder",
    "note": "s2: launch 4-board on/off runs"
+  },
+  {
+   "when": "2026-11-15T07:15:32",
+   "cycle": "20261115-071350-c1",
+   "by": "builder",
+   "note": "s4: launched job e555-20261115-071526 (4 boards on/off, ~2h); exg-on log growing"
   }
  ],
  "status": "running",
