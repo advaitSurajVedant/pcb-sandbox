@@ -7,7 +7,7 @@
  "hypothesis": "Freerouting's default via cost and free directions keep Balthazar almost via-free (59 v 723), so its last via-cause opens stay unrouted; a cheaper via plus the designer's per-layer preferred directions lets its own run close them",
  "change": "Offline only: Freerouting's via cost (default, half, quarter) and preferred direction per layer (off, designer's dominant direction per layer from the autopsy) on Balthazar's saved v71 q1 input, everything else as v71 (no change to retries, passes, windows, trims)",
  "check": "s1 offline, 3 seeds per arm, PCB_STAGES=1, scored by eval.drc with the scorer's rules: GO if one arm leaves Balthazar 1 open or fewer on all 3 seeds with 0 shorts and 0 DRC errors (v71 q1: 5). STOP if every arm leaves 4 or more on 2 of 3 seeds, or the via opens only move to wires/walled; lesson names the via count and the cause shift per arm. GO -> s2: version add + canary on the near-clean set (nunchuk, poncho, pwm) offline, then Referee screen",
- "budget": 2,
+ "budget": 3,
  "why_budget": "",
  "why_new": "Via cost tests E143/E331/E185 ran on PSLab and 120-channel, where our via count was 45-70% of the designer's; Balthazar is the 12x outlier (59 v 723) and the nearest board to clean; no experiment has tried a via or direction setting on it (exp similar: nothing close)",
  "bugfix": "",
@@ -49,6 +49,12 @@
    "by": "lead",
    "cycle": "20261115-115541-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-15T12:09:29",
+   "by": "lead",
+   "cycle": "20261115-120803-c1",
+   "what": "budget +1: launch and read are separate builder steps: gpu-run needs the driver's commit of the launcher (step 1 built it), and the 9-run job takes ~35 min, so step 2 launches and step 3 reads; this is the one extension"
   }
  ]
 }
