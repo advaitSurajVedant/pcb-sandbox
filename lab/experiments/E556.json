@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E554 split ExG only (Aleste uuid mapping failed); E170 was P8000 holes on v40 export; E506/E508 margin+rings were ExG/P8000 rounding gaps, Aleste gaps are 0.08-0.17 mm, not rounding",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-15T07:18:18",
+   "cycle": "20261115-071641-c1",
+   "by": "builder",
+   "note": "classify Aleste import breaks offline"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
