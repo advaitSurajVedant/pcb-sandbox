@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E393 measured fixed-wire crediting in the DSN; E170 P8000's 4.3 mm hole value; this compares the padstack geometry of the pads Freerouting ran through",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-15T08:40:46",
+   "cycle": "20261115-083633-c1",
+   "by": "builder",
+   "note": "diagnose DSN padstacks vs KiCad pads for Aleste break pads"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
