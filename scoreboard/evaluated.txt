@@ -59,3 +59,4 @@ block-one-layer-v1 e14 no-gain
 fr-keepout-v68 e14 no-gain
 fr-keepout-v69 e14 no-gain
 fr-keepout-v70 e14 gain
+fr-keepout-v71 e14 gain
