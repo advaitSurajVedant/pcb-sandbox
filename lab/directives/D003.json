@@ -3,7 +3,7 @@
  "text": "This should apply to adjustments too: if you are moving routes around to make space for a new one, move bundles together when possible. That should help in the longer term.",
  "when": "2026-10-21T12:07:00",
  "source": "before 8.0",
- "status": "planned",
+ "status": "done",
  "reading": "When we move routes to make room for a new one, move whole bundles together rather than single wires; that should keep the board tidy and reduce repair.",
  "plan": "Aleste showed no room to shift (E543-E545: 0 of 13 in each check, pad-bound). Next carrier E546 on karabas-nano: measure if the bus wires blocking its 9 open connections can shift aside as a group along the designer's path; if 5 or more can, the next step shifts the group and lays the wire.",
  "question": "",
@@ -77,7 +77,7 @@
   "E545",
   "E546"
  ],
- "result": "",
+ "result": "Moving bundles aside as a group to make room was measured on both boards where other nets' wires block a connection: Aleste 0 of 13 blocked wires could shift as a group (pinned by pads, no room behind them, E545), karabas-nano 0 of 9 (E546). No board in our set has room for it now; the karabas cause is which nets cross the section, tested next (E547).",
  "owner_note": "",
  "history": [
   {
@@ -631,6 +631,12 @@
    "by": "lead",
    "cycle": "20261114-223748-c1",
    "what": "read: Aleste showed no room to shift (E543-E545: 0 of 13 in each check, pad-bound). Next carrier E546 on karabas-nano: measure if the bus wires blocking its 9 open connections can shift aside as a group along the designer's path; if 5 or more can, the next step shifts the group and lays the wire."
+  },
+  {
+   "when": "2026-11-15T02:24:43",
+   "by": "lead",
+   "cycle": "20261115-022036-c1",
+   "what": "done: Moving bundles aside as a group to make room was measured on both boards where other nets' wires block a connection: Aleste 0 of 13 blocked wires could shift as a group (pinned by pads, no room behind them, E545), karabas-nano 0 of 9 (E546). No board in our set has room for it now; the karaba…"
   }
  ]
 }

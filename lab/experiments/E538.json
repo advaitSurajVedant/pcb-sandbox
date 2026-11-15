@@ -31,13 +31,13 @@
    "note": "P8000 finisher copper audit"
   }
  ],
- "status": "scoring",
+ "status": "done",
  "versions": [
   "fr-keepout-v71"
  ],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "gain",
+ "result": "3 runs x 7 boards vs v70 (same machine): shorts 0; T0 ok; Aleste T3 1 vs 1 (no worse), other boards T3 equal; clean boards kitspace, mppt, srambo_1, tiny-8088 clean 3/3 both, none lost; Aleste opens t1-3 25/26/26 = 77 vs v70 37/36/35 = 108 (gate <=84 met), T2 .978 -> .984; P8000 2/2/2, karabas 10/10/10 unchanged; canaries inside bands. Autopsy Aleste free 15->0, via 75->59, wires 18->18; suite free 18->3. Bundle score (run 1, 7 boards, designer raw fixture): Aleste .572->.573, P8000 .361->.359, rest identical. Not done: per-stage opens/runtime and per-board edge-clearance DRC items.",
+ "lesson": "Finisher worked: closed all free-cause Aleste opens (-31 over 3 runs) and part of via; wires-class (karabas 9, Aleste 6) untouched, so the remaining gap is blocked-by-wires and layer-change opens",
  "created": "2026-11-14T07:16:22",
  "by": "lead",
  "cycle": "20261114-071312-c1",
@@ -69,6 +69,54 @@
    "by": "builder",
    "cycle": "20261114-104921-c1",
    "what": "version fr-keepout-v71 registered"
+  },
+  {
+   "when": "2026-11-15T02:35:42",
+   "by": "referee",
+   "cycle": "20261115-022036-c1",
+   "what": "verdict gain: 3 runs x 7 boards vs v70 (same machine): shorts 0; T0 ok; Aleste T3 1 vs 1 (no worse), other boards T3 equal; clean boards kitspace, mppt, srambo_1, tiny-8088 clean 3/3 both, none lost; Aleste opens t1-3 25/26/26 = 77 vs v70 37/36/35 = 108 (gate <=84 met), T2 .978 -> .984; P8000 2/2/2…"
   }
- ]
+ ],
+ "ended": "2026-11-15T02:35:42",
+ "diagnosis": {
+  "run": "fr-keepout@v71-e14-t1",
+  "suite": "dev-v2-rs2",
+  "totals": {
+   "free": 1,
+   "via": 21,
+   "wires": 15,
+   "walled": 0
+  },
+  "opens": 37,
+  "unclean": 3,
+  "boards": {
+   "pcbench__Aleste-520EX_aleste": {
+    "opens": 25,
+    "classes": {
+     "free": 0,
+     "via": 19,
+     "wires": 6,
+     "walled": 0
+    }
+   },
+   "pcbench__P8000_WDC_Emulator_P8000_WDC_Emulator": {
+    "opens": 2,
+    "classes": {
+     "free": 1,
+     "via": 1,
+     "wires": 0,
+     "walled": 0
+    }
+   },
+   "pcbench__karabas-nano_karabas-nano-revB": {
+    "opens": 10,
+    "classes": {
+     "free": 0,
+     "via": 1,
+     "wires": 9,
+     "walled": 0
+    }
+   }
+  }
+ }
 }

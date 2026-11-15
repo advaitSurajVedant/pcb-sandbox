@@ -25,11 +25,11 @@
    "note": "step 2: diagnose pitch/layer/ours-only at designer-path rows"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Mixed table, ruled by the lead (runs/builder/e546/call2.md): on karabas's 6 designer-path wire rows our section fits 0/6, the designer's 6/6. Pitch is not the cause (same width 0.25, clearance 0.15; designer width gains 0 mm, 0/6). Layer split is not (moving shared nets to the designer's layer 0/6, 1/24 stations). Removing the nets only we send through the section fits 1/6 (AY_OUT_R) and 7/24 sta…",
  "created": "2026-11-14T22:42:10",
  "by": "lead",
  "cycle": "20261114-223748-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261114-223748-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-15T02:24:28",
+   "by": "lead",
+   "cycle": "20261115-022036-c1",
+   "what": "stopped: Mixed table, ruled by the lead (runs/builder/e546/call2.md): on karabas's 6 designer-path wire rows our section fits 0/6, the designer's 6/6. Pitch is not the cause (same width 0.25, clearance 0.15; designer width gains 0 mm, 0/6). Layer split is not (moving shared nets to the designer's l…"
   }
- ]
+ ],
+ "ended": "2026-11-15T02:24:28"
 }
