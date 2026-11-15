@@ -29,6 +29,18 @@
    "cycle": "20261115-085256-c1",
    "by": "builder",
    "note": "s2 done: router/e558_mp7.py written, srambo dry-run JSON ok; launch cmd in handoff"
+  },
+  {
+   "when": "2026-11-15T10:04:29",
+   "cycle": "20261115-100233-c1",
+   "by": "builder",
+   "note": "s3: launch Aleste FR run with -mp 7"
+  },
+  {
+   "when": "2026-11-15T10:04:44",
+   "cycle": "20261115-100233-c1",
+   "by": "builder",
+   "note": "s3 launched: job e558-aleste-20261115-100435, FR started 10:04, ends ~12:05; s4 reads runs/builder/e558/s2/aleste_mp7/summary.json"
   }
  ],
  "status": "running",
