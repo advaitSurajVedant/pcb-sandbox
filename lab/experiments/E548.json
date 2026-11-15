@@ -25,11 +25,11 @@
    "note": "step 1 NO-GO: blind corridor rule 0/12 hits, 1 other pick; 9 of 12 key nets are our bundle members; no detour outside corridors vs fixed v71 copper. runs/builder/e548/step1.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The blind corridor rule is the part that failed: 0 of 12 designer-path nets picked (bar 8), 1 other pick. 9 of the 12 (A11 D1 D2 D5 KB5 KB6 HALT NMI WAIT) are members of our own bundles, so a singles-only rule reaches at most 3; with all nets as candidates all 12 cross other bundles' corridors (24-84 mm inside) but 0 of 12 has a detour outside them against fixed v71 copper: karabas is full, movin…",
  "created": "2026-11-15T02:37:49",
  "by": "lead",
  "cycle": "20261115-023629-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261115-023629-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-15T03:45:07",
+   "by": "lead",
+   "cycle": "20261115-034053-c1",
+   "what": "stopped: The blind corridor rule is the part that failed: 0 of 12 designer-path nets picked (bar 8), 1 other pick. 9 of the 12 (A11 D1 D2 D5 KB5 KB6 HALT NMI WAIT) are members of our own bundles, so a singles-only rule reaches at most 3; with all nets as candidates all 12 cross other bundles' corri…"
   }
- ]
+ ],
+ "ended": "2026-11-15T03:45:07"
 }

@@ -37,11 +37,11 @@
    "note": "job e547-karabas-20261115-023952 running, ends about 03:45Z"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Locking the designer's copper for the 12 nets is the part that failed: lock held (610 segs, 52 vias, 0 lost), yet karabas went from 10 opens (wires 9, via 1; Freerouting left 11) to 30 (wires 24, via 4, free 2; Freerouting left 46), shorts 0 both, locked arm used 98% of its time v 65% plain, so more time did not rescue it. Third time designer copper transplanted into our layout loses (E520 karaba…",
  "created": "2026-11-15T02:24:43",
  "by": "lead",
  "cycle": "20261115-022036-c1",
@@ -73,6 +73,13 @@
    "by": "lead",
    "cycle": "20261115-033242-c1",
    "what": "budget +2: Bookkeeping, not new work: the launch step recorded the job id as an extra exp step (4/3); the read step (pcb-3lfid) is the last real step and may log start+end. Job half done: plain arm 10 opens (wires 9, via 1) = v71; locked arm running, ends ~11:45 UTC."
+  },
+  {
+   "when": "2026-11-15T03:45:07",
+   "by": "lead",
+   "cycle": "20261115-034053-c1",
+   "what": "stopped: Locking the designer's copper for the 12 nets is the part that failed: lock held (610 segs, 52 vias, 0 lost), yet karabas went from 10 opens (wires 9, via 1; Freerouting left 11) to 30 (wires 24, via 4, free 2; Freerouting left 46), shorts 0 both, locked arm used 98% of its time v 65% plai…"
   }
- ]
+ ],
+ "ended": "2026-11-15T03:45:07"
 }
