@@ -25,11 +25,11 @@
    "note": "CALL MATCH: 31 break rows (30 pads+1) all within 0.0 mm and same size as KiCad (controls 19/20 same, 1 NOPIN in parse); offender copper inside the DSN pad in 12 of 13 shorts, 2 of 18 clearance"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The export is not the part that fails: on 31 Aleste break rows (13 shorts, 18 clearance; R17/R18/R19/R106/R110, D56, D41) the DSN pad centre equals KiCad's (max 0.0 mm), same size, 0 missing; 19 of 20 control pads match. Freerouting's own vias and tracks (CLK, KK2, MAP14 vias; A13 track) sit inside the VCC pad in 12 of 13 shorts, while the DSN lists R18-2 under VCC with clearance 200 on two signa…",
  "created": "2026-11-15T11:51:46",
  "by": "lead",
  "cycle": "20261115-114636-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261115-114636-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-15T12:01:17",
+   "by": "lead",
+   "cycle": "20261115-115541-c1",
+   "what": "stopped: The export is not the part that fails: on 31 Aleste break rows (13 shorts, 18 clearance; R17/R18/R19/R106/R110, D56, D41) the DSN pad centre equals KiCad's (max 0.0 mm), same size, 0 missing; 19 of 20 control pads match. Freerouting's own vias and tracks (CLK, KK2, MAP14 vias; A13 track) s…"
   }
- ]
+ ],
+ "ended": "2026-11-15T12:01:17"
 }
