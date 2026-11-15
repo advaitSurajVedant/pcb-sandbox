@@ -1,0 +1,54 @@
+{
+ "id": "E552",
+ "title": "Where do our bundle wires part: at the pin escape or mid-route? (v71 t1, other-path pairs)",
+ "directive": "D008",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "D014: designers keep wires that start next to each other together; ours take different corridors (E551 other path 51%). If the pair parts within a few mm of its pin row, the escape decides it and per-bundle escape stubs are a cheap build; if it parts after a shared run, it is corridor choice, which five past shapes failed.",
+ "change": "Offline, no job, no router change: extend scripts/e551_split.py. For every other-path pair: (a) distance along our wire from the nearer pin row to the first point the two wires stop being parallel within 3x pitch: ESCAPE (< 5 mm from the pad, or still inside the part's pad field) or MID; (b) what the partner is at that point: same layer 3-10x pitch, same layer >10x, other layer; also re-split E551's other-path mm by those three partner classes along the whole pair.",
+ "check": "CALL ESCAPE if ESCAPE holds the most other-path mm on >=4 of 7 boards -> next: per-bundle escape stubs seeded as MOVABLE wires (E492 shape, not locked: E485 locked cost +12 opens), scored v plain in one job. CALL MID if MID holds the most on >=4 of 7 -> STOP the keep-together line and put it to the owner. CALL NEAR if same-layer 3-10x pitch is >=40% of other-path mm summed -> compaction with a wider bound (E551 bound was too tight). Else MIXED: lead rules from the per-board table.",
+ "budget": 2,
+ "why_budget": "1 offline measure, 1 spare for a rerun if the escape window needs a second width",
+ "why_new": "Parents E551 (split by layer/gap, no position along the wire) and E255 (v40, no distance cap). Neither measured WHERE along the pair the wires part, which decides between an escape build and the corridor line (E220/E223/E257/E352/E516 failed).",
+ "bugfix": "",
+ "steps": [],
+ "status": "stopped",
+ "versions": [],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "Opened by mistake as a repeat: E268 already measured where our bus pairs part (v40, 5833 mm diverged on srambo, karabas, Aleste, Control): 53% where other nets' copper fills the designer's band (TAKEN; Aleste 1926 of 1990), 37% within 3 mm of the pad (FANOUT). Its ESCAPE branch was also built: E271 escape ribbon failed after the stub end (Freerouting's laying), E197 straight stubs failed on karab…",
+ "created": "2026-11-15T06:38:40",
+ "by": "lead",
+ "cycle": "20261115-063544-c1",
+ "similar": [
+  {
+   "id": "E268",
+   "score": 0.33
+  },
+  {
+   "id": "E551",
+   "score": 0.28
+  },
+  {
+   "id": "E434",
+   "score": 0.27
+  }
+ ],
+ "tasks": [],
+ "target": "bundles on Control_20Board, mppt-2420-hc, srambo_1, tiny-8088, P8000, karabas-nano, Aleste (v71 t1): other path 3094 of 6096 lost side-by-side mm, largest on 7 of 7 (E551)",
+ "history": [
+  {
+   "when": "2026-11-15T06:38:40",
+   "by": "lead",
+   "cycle": "20261115-063544-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-11-15T06:39:02",
+   "by": "lead",
+   "cycle": "20261115-063544-c1",
+   "what": "stopped: Opened by mistake as a repeat: E268 already measured where our bus pairs part (v40, 5833 mm diverged on srambo, karabas, Aleste, Control): 53% where other nets' copper fills the designer's band (TAKEN; Aleste 1926 of 1990), 37% within 3 mm of the pad (FANOUT). Its ESCAPE branch was also bu…"
+  }
+ ],
+ "ended": "2026-11-15T06:39:02"
+}

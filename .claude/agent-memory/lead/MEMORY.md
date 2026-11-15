@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Diag dup: similar on each branch's BUILD too (E552=E268, ESCAPE=E271); core line 9 shapes failed → finishing boards after E553](plan_similar_on_branch_build_not_measure.md) — 11-15
 - [QUALITY call → core compaction E551; old bucket split E255 (apart 49%) found only via exp new "related" → similar on split words first](plan_quality_call_check_old_split_before_core.md) — 11-15
 - [Lesson's "only X could work" already run as next exp (E531->E532); similar on X's phrase first (E549 dup)](plan_lesson_suggestion_already_tested.md) — 11-15
 - [Main bet empty during diag job → open core w/ offline s1 beside it, stop if diag REFUTED (E548)](plan_main_bet_empty_open_core_beside_diag.md) — 11-15
