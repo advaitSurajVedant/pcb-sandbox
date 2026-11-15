@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E397/E525/E521 found who blocks (FR's own wires) and which stage (FR first run, nothing deleted); E207/E358 tried designer via sites/layer holds and lost. This measures room and group-shift on the designer's path for karabas, and the designer's cross-section density at the same station: geometric room v detour, which no past karabas experiment measured. E544/E545 measured it on Aleste only (pad-bound).",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-14T22:44:10",
+   "cycle": "20261114-223748-c1",
+   "by": "builder",
+   "note": "diagnose karabas 9 wire opens: room, shift, designer cross-section"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
