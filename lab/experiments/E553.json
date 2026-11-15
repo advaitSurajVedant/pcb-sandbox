@@ -19,11 +19,11 @@
    "note": "measure other-path mm with same-layer partner at 3-10x pitch"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The compaction bound was right, not too tight: of 3094 mm other-path bundle length on v71 t1 (7 boards), 1646 mm has a same-layer partner at 3-10x pitch but only 376 mm of it has a clear strip (bar 1000); 1239 mm is >10x, 195 mm other layer. Lost side-by-side length is route choice, not spacing.",
  "created": "2026-11-15T06:41:02",
  "by": "lead",
  "cycle": "20261115-063544-c1",
@@ -45,6 +45,13 @@
    "by": "lead",
    "cycle": "20261115-063544-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-15T06:47:14",
+   "by": "lead",
+   "cycle": "20261115-064355-c1",
+   "what": "stopped: The compaction bound was right, not too tight: of 3094 mm other-path bundle length on v71 t1 (7 boards), 1646 mm has a same-layer partner at 3-10x pitch but only 376 mm of it has a clear strip (bar 1000); 1239 mm is >10x, 195 mm other layer. Lost side-by-side length is route choice, not sp…"
   }
- ]
+ ],
+ "ended": "2026-11-15T06:47:14"
 }

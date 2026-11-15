@@ -1,0 +1,54 @@
+{
+ "id": "E554",
+ "title": "Why Freerouting's own copper breaks the clearance it was given, so legalize deletes it (ExG, Aleste)",
+ "directive": "",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "On v71 the opens our legality step creates (ExG import 0 -> legalize 21 -> final 11, all 11 born there; Aleste import 52 -> legalize 69) come from one nameable cause: a DSN rule we write wrong or leave out, a Freerouting setting that relaxes spacing (clearance compensation, neckdown, fanout), or rounding on the way back",
+ "change": "None to the router: an offline read of the v71 q1/t1 stage snapshots and DSN/SES files, plus at most one Freerouting replay of ExG with the named cause toggled",
+ "check": "Per deleted segment on ExG and Aleste: rule broken, actual v required gap, layer, the DSN rule that should forbid it. CALL DSN-RULE (>=50% of deletions break a rule the DSN lacks or misstates) / FR-SETTING (DSN right; one replay with one setting changed cuts ExG legalize deletions >=50% with DRC equal) / FR-OWN (neither)",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E147/E150 stopped at 'Freerouting's own spacing' on v41-era ExG; E506/E513 added margins and rings on top. Nobody named why FR breaks a rule it holds. v71 still loses 21 ExG connections at legalize with import 0, and 17 on Aleste",
+ "bugfix": "Freerouting returns copper closer than the clearance its DSN asks (E150: 0.119 v 0.2032 mm on ExG); finding why is a bug hunt, not a settings sweep",
+ "steps": [
+  {
+   "when": "2026-11-15T06:50:23",
+   "cycle": "20261115-064355-c1",
+   "by": "builder",
+   "note": "offline diff of ExG import vs legalize, DSN rules"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-15T06:47:26",
+ "by": "lead",
+ "cycle": "20261115-064355-c1",
+ "similar": [
+  {
+   "id": "E147",
+   "score": 0.41
+  },
+  {
+   "id": "E506",
+   "score": 0.35
+  },
+  {
+   "id": "E166",
+   "score": 0.31
+  }
+ ],
+ "tasks": [],
+ "target": "walled/legalize on OpenHardwareExG_Shield, Aleste: v71 q1 ExG 0 opens after Freerouting, 21 after legalize, 11 final (walled 7); Aleste t1-t3 52 -> 69 at legalize, 25-26 final",
+ "history": [
+  {
+   "when": "2026-11-15T06:47:26",
+   "by": "lead",
+   "cycle": "20261115-064355-c1",
+   "what": "created"
+  }
+ ]
+}
