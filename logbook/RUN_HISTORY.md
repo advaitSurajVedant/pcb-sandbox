@@ -601,3 +601,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-12 15:11 | referee | ok | 5 | 8/651 (121.3k) | 0 | 0 | bfb4ce0a1 | The job has been running for 38 minutes. It has produced no output and no run folders yet… |
 | | logbook | | | | | | b33296a34 | run history and failures updated |
 
+job-wait e560-20261115-121017 21
