@@ -31,11 +31,11 @@
    "note": "s2 done: CALL FR-GAP pwm / mppt noise"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Freerouting's import breaks on ExG are a missing DSN rule, not a Freerouting bug: all 54 breaks are 0.508 mm Power wires in U1's 0.5 mm pin row where the board's .kicad_dru allows only a 0.248 neck (rule 'e9 neck U1': +3.3VADC, /3.3V_ISO, /AVDD, /AVDD1, AGND); the old neck list (E413) covers 4 of these 5 nets (misses /3.3V_ISO). The side effects that dropped the neck switch were not the necks: pw…",
  "created": "2026-11-15T06:47:26",
  "by": "lead",
  "cycle": "20261115-064355-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261115-064355-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-15T06:59:59",
+   "by": "lead",
+   "cycle": "20261115-065922-c1",
+   "what": "stopped: Freerouting's import breaks on ExG are a missing DSN rule, not a Freerouting bug: all 54 breaks are 0.508 mm Power wires in U1's 0.5 mm pin row where the board's .kicad_dru allows only a 0.248 neck (rule 'e9 neck U1': +3.3VADC, /3.3V_ISO, /AVDD, /AVDD1, AGND); the old neck list (E413) cove…"
   }
- ]
+ ],
+ "ended": "2026-11-15T06:59:59"
 }
