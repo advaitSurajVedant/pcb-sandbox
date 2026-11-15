@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Dropped switch side effects were noise (E554: pwm +3V3 stubs, mppt not in list) → rebuild from dru rule, watch area scope (E555)](plan_dropped_switch_side_effects_were_noise.md) — 11-15
 - [Diag CALL = existing dropped switch (E554 DSN-RULE = NECK_WALLED E413/E528) → measure why it was dropped, not a 4th fix](plan_diag_call_names_known_switch.md) — 11-15
 - [Stage table from autopsy JSON before a finishing target (v71 ExG 0 import → 21 legalize → E554); D008 done when last carrier stops](plan_stage_table_from_autopsy_before_finishing_target.md) — 11-15
 - [Diag dup: similar on each branch's BUILD too (E552=E268, ESCAPE=E271); core line 9 shapes failed → finishing boards after E553](plan_similar_on_branch_build_not_measure.md) — 11-15
