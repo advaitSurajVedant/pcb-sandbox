@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E557 compared padstack shapes and one global mirror sign (29 v 812 overlaps); this computes each break pad's absolute position and size in Freerouting's frame per break, at 0.1 mm, against non-break controls",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-15T11:52:58",
+   "cycle": "20261115-114636-c1",
+   "by": "builder",
+   "note": "offline: compare DSN pad positions vs KiCad for Aleste break pads"
+  },
+  {
+   "when": "2026-11-15T11:54:25",
+   "cycle": "20261115-114636-c1",
+   "by": "builder",
+   "note": "CALL MATCH: 31 break rows (30 pads+1) all within 0.0 mm and same size as KiCad (controls 19/20 same, 1 NOPIN in parse); offender copper inside the DSN pad in 12 of 13 shorts, 2 of 18 clearance"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
