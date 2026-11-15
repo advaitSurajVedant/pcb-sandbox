@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-15T06:26:24",
+   "cycle": "20261115-061640-c1",
+   "by": "builder",
+   "note": "CALL QUALITY: reach 26/80 (<30), net in bundle 20, blockers in one bundle 11, pass-under 0/11; runs/builder/e550/reach.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
