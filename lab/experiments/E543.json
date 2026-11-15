@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E254 laid missing bundle wires as a fresh ribbon at v40 and failed on share (24 of 170 opens on bundles); at v70 the share is 39% (42 of 108) and the shape differs: it copies the path of the already-routed neighbour, not a new ribbon. E531 copied twin channels (different cells), E067 moved neighbours.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-14T16:01:07",
+   "cycle": "20261114-155605-c1",
+   "by": "builder",
+   "note": "offline: copy routed neighbour path to straggler, DRC check"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
