@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Shape check ≠ position check: 2 nets' vias on same VCC pad → per-break pad position v KiCad (E557→E559)](plan_shape_check_is_not_position_check.md) — 11-15
 - [FR log "violations" static from pass 1 (srambo 96 mask bridges, Aleste 178) → not a cut signal; use classifier overlaps (E558 s2)](plan_fr_violation_count_is_static.md) — 11-15
 - [Promised measure already in records (core fit E236, rows E382, lay E337) → similar before opening, slot empty w/ reason](plan_promised_measure_already_in_records.md) — 11-15
 - [FR own illegal copper after export checks pass → rg FR clock cut + uncut board as control (E557 Aleste mid-pass 8, srambo 96 no cut → E558)](plan_fr_violations_check_clock_cut_and_control.md) — 11-15
