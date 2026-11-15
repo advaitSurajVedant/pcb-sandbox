@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Lesson's "only X could work" already run as next exp (E531->E532); similar on X's phrase first (E549 dup)](plan_lesson_suggestion_already_tested.md) — 11-15
 - [Main bet empty during diag job → open core w/ offline s1 beside it, stop if diag REFUTED (E548)](plan_main_bet_empty_open_core_beside_diag.md) — 11-15
 - [Diag FULL-IN-BOTH but designer packs more tracks + open net (E546 s1 5v8, 6v10) → s2 PITCH/LAYER/OURS-ONLY on designer-path rows only](plan_full_label_but_designer_packs_more.md) — 11-15
 - [Autopsy via class w/ no blockers is optimistic (E265 29/30 illegal); E544/E545 0/13 → Aleste line ended, karabas room/shift on designer path (E546)](plan_autopsy_via_class_optimistic.md) — 11-14

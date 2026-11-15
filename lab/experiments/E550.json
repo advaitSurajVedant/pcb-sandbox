@@ -1,0 +1,47 @@
+{
+ "id": "E550",
+ "title": "Which of v71's remaining opens can a bundle-first plan reach at all, on all 10 unclean boards?",
+ "directive": "D008",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The core line has run out of targets on karabas, Aleste and 120-channel; before the next main bet we need, for every v71 open on all 10 boards, whether the open net is in a pcb 8.5 bundle and whether what blocks it is a bundle, so the main bet aims at the opens it can reach or moves to the bundle score itself.",
+ "change": "Offline, no job, no router change: join autopsy list (class, blockers) of runs fr-keepout@v71-e14-t1 and fr-keepout@v71-e14-q1 with autopsy bundles membership per board; one table row per open: board, net, class, net-in-bundle y/n, blockers-in-one-bundle y/n, designer layer change on that net y/n.",
+ "check": "Report runs/builder/e550/reach.md with counts per board and class. CALL BUNDLE-REACH if >= 30 of the ~81 opens have the net or its blockers in a bundle (main bet aims at those boards next PLAN); CALL QUALITY if < 30 (main bet moves from opens to the bundle score .52 and vias in rows 174 v 360 on boards already clean or nearly so).",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-15T06:22:36",
+ "by": "lead",
+ "cycle": "20261115-061640-c1",
+ "similar": [
+  {
+   "id": "E509",
+   "score": 0.38
+  },
+  {
+   "id": "E314",
+   "score": 0.37
+  },
+  {
+   "id": "E542",
+   "score": 0.33
+  }
+ ],
+ "tasks": [],
+ "target": "all causes on 10 boards, v71: Aleste 26 (via 20, wires 6), ExG 11 (walled 7), 120-ch 11 (via 6), karabas 10 (wires 9), PSLab 9 (wires 9, blockers scattered single nets), Balthazar 5, pwm 4 (walled), nunchuk 2, P8000 2, poncho 1; bundle score .52",
+ "history": [
+  {
+   "when": "2026-11-15T06:22:36",
+   "by": "lead",
+   "cycle": "20261115-061640-c1",
+   "what": "created"
+  }
+ ]
+}
