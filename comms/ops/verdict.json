@@ -1,1 +1,1 @@
-{"cycle": "20261115-121140-c1", "action": "continue", "retry_step": "", "reason": "no_progress is harmless: builder job e560 is running (fresh heartbeat, ETA 20:45Z), its read bead wakes 20:50Z, referee has nothing to score", "human": ""}
+{"cycle": "20261115-154553-c1", "action": "continue", "retry_step": "", "reason": "no_progress is harmless: referee v72 scoring job e14-v72-r123 is running (fresh heartbeat, router log active, ETA ~02:00 11-16); builder idle by plan", "human": ""}
