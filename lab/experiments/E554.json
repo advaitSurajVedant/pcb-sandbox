@@ -17,6 +17,18 @@
    "cycle": "20261115-064355-c1",
    "by": "builder",
    "note": "offline diff of ExG import vs legalize, DSN rules"
+  },
+  {
+   "when": "2026-11-15T06:57:22",
+   "cycle": "20261115-065326-c1",
+   "by": "builder",
+   "note": "measure why neck switch broke pwm/mppt"
+  },
+  {
+   "when": "2026-11-15T06:58:17",
+   "cycle": "20261115-065326-c1",
+   "by": "builder",
+   "note": "s2 done: CALL FR-GAP pwm / mppt noise"
   }
  ],
  "status": "running",
