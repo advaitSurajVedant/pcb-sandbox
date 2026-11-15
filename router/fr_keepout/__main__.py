@@ -803,6 +803,9 @@ def _route(inp, out, budget_s: float, seed: int = 0) -> dict:
     if os.environ.get("PCB_NECK_WALLED") in ("1", "scoped"):  # E231 (default off): Power-class nets walled in at a fine-pitch pad get the board's narrowest class width; E413 "scoped": only the nets listed for this board in data/neck_walled_pins.json
         from router.fr_keepout import neck_walled
         text, info["neck_walled"] = neck_walled.apply(text, sexpr.parse_file(inp), minima.get("min_track_width", 0.0), neck_walled.scoped_nets(inp))
+    if os.environ.get("PCB_DRU_NECK") == "1":  # E555 (default off): the board's own .kicad_dru net width rules narrower than the DSN class width
+        from router.fr_keepout import dru_neck
+        text, info["dru_neck"] = dru_neck.apply(text, sexpr.parse_file(inp), inp)
     if os.environ.get("PCB_E177") in ("model", "plain"):  # E177 (default off): early layer change (a via beside the pad) for the top 30 picks
         from router.fr_keepout import e177
         text, info["e177"] = e177.apply(text, inp, max(minima.get("min_clearance", 0.0), clr_floor, 0.2))

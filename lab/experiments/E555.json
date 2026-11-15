@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E413/E528 used a hand list from the autopsy (ExG 4 nets + pwm GND) on v63/v69; this reads the board's own dru rule (adds /3.3V_ISO, drops pwm's GND neck that had no rule), on v71 whose legalize step now measures the deletions directly; E554 showed the pwm/mppt side effects were not caused by the necks",
  "bugfix": "The DSN we give Freerouting lacks the board's own .kicad_dru neck rule, so Freerouting lays 0.508 mm Power wires through ExG U1's 0.5 mm pin row (54 import breaks) and legalize deletes them (21 connections)",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-15T07:01:36",
+   "cycle": "20261115-065922-c1",
+   "by": "builder",
+   "note": "carry dru neck rule into DSN behind PCB_DRU_NECK"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

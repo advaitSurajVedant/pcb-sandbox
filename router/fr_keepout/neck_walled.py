@@ -112,7 +112,7 @@ def _classes(text: str):
     return out
 
 
-def apply(text: str, tree, min_track_mm: float = 0.0, only: set | None = None) -> tuple[str, dict]:
+def apply(text: str, tree, min_track_mm: float = 0.0, only: set | None = None, force: dict | None = None) -> tuple[str, dict]:
     """-> (DSN text with the walled nets moved to narrow copies of their class, info)."""
     info = {"nets": {}, "narrow_mm": None}
     if "(resolution um" not in text:
@@ -121,6 +121,8 @@ def apply(text: str, tree, min_track_mm: float = 0.0, only: set | None = None) -
     if not cls:
         return text, info
     narrow = max(min_track_mm, min(c[2] for c in cls))
+    if force:   # E555: the widths come from the board's own .kicad_dru; no walled-pad test, no floor
+        narrow = min(force.values())
     info["narrow_mm"] = narrow
     unq = lambda t: t[1:-1] if t.startswith('"') else t
     class_w, class_clr = {}, {}
@@ -133,8 +135,11 @@ def apply(text: str, tree, min_track_mm: float = 0.0, only: set | None = None) -
                 class_clr[unq(t)] = max(c, dclr)
     # the board parser's names: KiCad keeps "~{M1}" in the DSN and "~M1" in the board
     flat = {n.replace("{", "").replace("}", ""): n for n in class_w}
-    wn = walled_nets(tree, {k.replace("{", "").replace("}", ""): v for k, v in class_w.items()},
-                     {k.replace("{", "").replace("}", ""): v for k, v in class_clr.items()})
+    if force:
+        wn = {n: force[n] for n in flat if n in force and force[n] < class_w[flat[n]] - 1e-6}
+    else:
+        wn = walled_nets(tree, {k.replace("{", "").replace("}", ""): v for k, v in class_w.items()},
+                         {k.replace("{", "").replace("}", ""): v for k, v in class_clr.items()})
     hit = {flat[n] for n in wn if n in flat}
     if only is not None:   # E413: only the committed nets
         hit = {n for n in hit if n in only}
