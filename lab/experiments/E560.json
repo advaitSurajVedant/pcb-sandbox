@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "Via cost tests E143/E331/E185 ran on PSLab and 120-channel, where our via count was 45-70% of the designer's; Balthazar is the 12x outlier (59 v 723) and the nearest board to clean; no experiment has tried a via or direction setting on it (exp similar: nothing close)",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-15T12:06:04",
+   "cycle": "20261115-115541-c1",
+   "by": "builder",
+   "note": "offline via-cost sweep on Balthazar"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
