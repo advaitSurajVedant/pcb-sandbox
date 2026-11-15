@@ -11,8 +11,21 @@
  "why_budget": "step 1 corridor measure (offline, minutes); step 2 re-lay and DRC on the 3 boards if GO",
  "why_new": "E543 copied one wire beside one neighbour and hit the siblings; this frees the siblings and re-lays the whole bundle in its own footprint only. E223 re-laid ribbons into other nets' copper for bundle score on karabas/P8000; E254 found nothing to lay on v40 Aleste; E516 laid a fat ribbon on a bare P8000 board; E353 placed designer-style via rows by the pins. Here no other net moves, the targets are 13 named opens whose siblings are already routed, and a width measure gates any copper.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-14T19:10:48",
+   "cycle": "20261114-190601-c1",
+   "by": "builder",
+   "note": "measure corridor room for Aleste straggler bundles (offline)"
+  },
+  {
+   "when": "2026-11-14T19:14:12",
+   "cycle": "20261114-190601-c1",
+   "by": "builder",
+   "note": "result: FITS 0/13 per run, stop"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
