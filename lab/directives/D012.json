@@ -4,8 +4,8 @@
  "when": "2026-10-26T10:57:00",
  "source": "to Claude, Oct 26 (pcb 8.4)",
  "status": "planned",
- "reading": "Find a better way to decide when a connection should change layer and when it should not, and how to split signals between layers: use all the layers, with vias where they help and none where one layer does (as the designer does on OpenHardwareExG_Shield's left side), so boards come out clean; and let the router see which signals should run together. Evidence so far: on every failing board but one we use FEWER vias than the designer (Aleste 524-557 vs 1041), and most of our open connections are ones that need a via that fits.",
- "plan": "11-11: two tests carry it. (1) The main bet's next arm (E511) starts the router on Aleste with our best router's own wiring of the clock bus, layer changes included, to learn whether a bus that already knows where it changes layer routes better than one without. (2) E513 is a spacing fix: it keeps the part of E508's fix that closed P8000's blocked connections (19 -> 6 open per run) and drops the extra margin that cost two clean boards; that margin is also what took OpenHardwareExG_Shield from 9 to 2 open, so E513 may not keep that gain (it measures it). Closed: via spots from a model or a search (E083, E084, E242, E339, E501), forcing one layer (E142, E145), the via price (E143, E331).",
+ "reading": "Find a better rule for when to use vias and when not, and how to split routing across layers; on the ExG board the designer clearly plans which signals change layer and where, and we should learn to do the same.",
+ "plan": "Aleste and ExG via lines are closed by evidence (E556-E559: the router lays illegal copper on power pins it sees correctly; ExG's walled power pins: necks/gaps/fills E230-E555). Next: E560 on the keyboard board Balthazar, where the designer used 723 vias and we use 59: does a cheaper via (and the designer's layer directions) let the router close its 3 via-cause opens. Builder runs it next cycle, offline, 3 seeds per setting; the bundle plan with rows of vias follows the owner's main-bet answer.",
  "question": "",
  "experiments": [
   "E142",
@@ -62,7 +62,8 @@
   "E541",
   "E557",
   "E558",
-  "E559"
+  "E559",
+  "E560"
  ],
  "result": "",
  "owner_note": "pcb 8.4's via plan (program.md, How we work (8.4); docs/PCB_VIAS.md): the autopsy's order test says which connections between two parts can run side by side on one layer with no via (a bundle) and which must change layer; it counts how many we and the designer kept on one layer, our vias on nets one layer could carry against the designer's, and signal wire on the designer's plane layers. Freerouting's via cost, directions and signal layers are unfrozen. Three experiments start: our bundle and layer plan, planes and via cost, and which signals the designers bundle.",
@@ -468,6 +469,24 @@
    "by": "lead",
    "cycle": "20261115-114636-c1",
    "what": "experiment E559: Aleste: is each VCC PTH pad Freerouting runs vias over placed and sized in the DSN where KiCad has it, per break"
+  },
+  {
+   "when": "2026-11-15T12:01:28",
+   "by": "lead",
+   "cycle": "20261115-115541-c1",
+   "what": "read: Its board-level via lines are closed by evidence: Aleste's illegal router copper on power pins (E556-E559: export, rules and clock all correct; the router lays it itself), ExG's walled power pins (necks, gaps, fills E230-E555), near-clean boards (E172: lost inside the router's own run). The n…"
+  },
+  {
+   "when": "2026-11-15T12:04:52",
+   "by": "lead",
+   "cycle": "20261115-115541-c1",
+   "what": "experiment E560: Balthazar: does a cheaper via and per-layer directions let Freerouting close the via opens on the near-clean keyboard board"
+  },
+  {
+   "when": "2026-11-15T12:05:13",
+   "by": "lead",
+   "cycle": "20261115-115541-c1",
+   "what": "read: Aleste and ExG via lines are closed by evidence (E556-E559: the router lays illegal copper on power pins it sees correctly; ExG's walled power pins: necks/gaps/fills E230-E555). Next: E560 on the keyboard board Balthazar, where the designer used 723 vias and we use 59: does a cheaper via (and…"
   }
  ]
 }
