@@ -19,11 +19,11 @@
    "note": "measure shiftability of blocking groups"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "STOP branch (offline, runs/builder/e545/call.md): shifting the other nets' wires aside as a group is the part that fails on Aleste: SHIFTABLE 0/13 in each of t1-t3 (CASCADE 0, STUCK 13): in 10 rows a pad sits in the blocking stack on both sides, in 3 (A1 11.3 mm short, A6 pin fan, KK2) no free space behind the stack. All three caveats (edge ignored, 4 mm window end counted open, no longitudinal r…",
  "created": "2026-11-14T19:31:57",
  "by": "lead",
  "cycle": "20261114-192700-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261114-192700-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-14T22:41:56",
+   "by": "lead",
+   "cycle": "20261114-223748-c1",
+   "what": "stopped: STOP branch (offline, runs/builder/e545/call.md): shifting the other nets' wires aside as a group is the part that fails on Aleste: SHIFTABLE 0/13 in each of t1-t3 (CASCADE 0, STUCK 13): in 10 rows a pad sits in the blocking stack on both sides, in 3 (A1 11.3 mm short, A6 pin fan, KK2) no…"
   }
- ]
+ ],
+ "ended": "2026-11-14T22:41:56"
 }

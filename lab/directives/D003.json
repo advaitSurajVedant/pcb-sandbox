@@ -4,8 +4,8 @@
  "when": "2026-10-21T12:07:00",
  "source": "before 8.0",
  "status": "planned",
- "reading": "The same for adjustments: when wires move to make room for a new one, move whole bundles together where possible, so fewer repairs follow.",
- "plan": "The bus plan (via-free bundles first, layer changes only for what is left) runs beside the plain router on every board and the better legal board is kept. The last scoring was void: the step that picks the better board never wrote it out. That fix is tested on 3 small boards this morning, then the Referee scores it from about 15:00 UTC (E203).",
+ "reading": "When we move routes to make room for a new one, move whole bundles together rather than single wires; that should keep the board tidy and reduce repair.",
+ "plan": "Aleste showed no room to shift (E543-E545: 0 of 13 in each check, pad-bound). Next carrier E546 on karabas-nano: measure if the bus wires blocking its 9 open connections can shift aside as a group along the designer's path; if 5 or more can, the next step shifts the group and lays the wire.",
  "question": "",
  "experiments": [
   "E059",
@@ -74,7 +74,8 @@
   "E453",
   "E454",
   "E455",
-  "E545"
+  "E545",
+  "E546"
  ],
  "result": "",
  "owner_note": "",
@@ -618,6 +619,18 @@
    "by": "lead",
    "cycle": "20261114-192700-c1",
    "what": "experiment E545: Aleste straggler bundles: can the other nets that fill the missing room shift aside as a group?"
+  },
+  {
+   "when": "2026-11-14T22:42:10",
+   "by": "lead",
+   "cycle": "20261114-223748-c1",
+   "what": "experiment E546: karabas-nano wire opens: is there room along the designer's path, can the blocking group shift aside, and how full is the designer's same cross-section"
+  },
+  {
+   "when": "2026-11-14T22:42:24",
+   "by": "lead",
+   "cycle": "20261114-223748-c1",
+   "what": "read: Aleste showed no room to shift (E543-E545: 0 of 13 in each check, pad-bound). Next carrier E546 on karabas-nano: measure if the bus wires blocking its 9 open connections can shift aside as a group along the designer's path; if 5 or more can, the next step shifts the group and lays the wire."
   }
  ]
 }

@@ -1,6 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
-- [Autopsy via class w/ no blockers is optimistic (E265 29/30 illegal); E544 0/13 room → E545 group shift, <=3 = rethink](plan_autopsy_via_class_optimistic.md) — 11-14
+- [Autopsy via class w/ no blockers is optimistic (E265 29/30 illegal); E544/E545 0/13 → Aleste line ended, karabas room/shift on designer path (E546)](plan_autopsy_via_class_optimistic.md) — 11-14
 - [Straggler copy blocked by own siblings (E543 0/13) → corridor room measure gates whole-bundle re-lay (E544)](plan_copy_blocked_by_siblings_measure_corridor.md) — 11-14
 - [Prereg BETWEEN clause fired on count but premise refuted (E542 24>=10, 13% on split) → override, tabulate per-open cause; stragglers → E543](plan_prereg_count_clause_premise_refuted.md) — 11-14
 - [Referee "Also ..." ask dropped (E530 bundle score) → numbered gate item + offline diag measures it too (E542)](plan_verdict_bead_also_ask_dropped.md) — 11-14
