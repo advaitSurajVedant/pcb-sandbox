@@ -19,11 +19,11 @@
    "note": "offline: copy routed neighbour path to straggler, DRC check"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "NONE (offline, runs/builder/e543/call.md): laying each Aleste bundle straggler as a pin-pitch copy of its routed neighbour closed 0 of 13 per run (t1-t3 identical). The copy is the part that fails: in 8 of 13 the neighbour squeezes between the ribbon's other wires, so the copy lands on the bundle's own siblings (XD1, XD2, A7, D3, D5, RAS1) or on KW0/NCOLOR4; in 5 of 13 no routed neighbour within…",
  "created": "2026-11-14T15:59:47",
  "by": "lead",
  "cycle": "20261114-155605-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261114-155605-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-14T19:07:01",
+   "by": "lead",
+   "cycle": "20261114-190601-c1",
+   "what": "stopped: NONE (offline, runs/builder/e543/call.md): laying each Aleste bundle straggler as a pin-pitch copy of its routed neighbour closed 0 of 13 per run (t1-t3 identical). The copy is the part that fails: in 8 of 13 the neighbour squeezes between the ribbon's other wires, so the copy lands on the…"
   }
- ]
+ ],
+ "ended": "2026-11-14T19:07:01"
 }
