@@ -25,11 +25,11 @@
    "note": "CALL STOP (informational): other-path largest on 7/7 boards; lost 6096 mm: other 3094 (51%), apart 991 (16%), split 344, unrouted 1387; dry bound 472 mm (8%, <1500)"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Compaction after the route is the part that fails: it has little to pull. On v71 t1 (7 boards) lost side-by-side length is 6096 mm: other path 3094 (51%, largest on 7 of 7), open connections 1387 (23%; Aleste 714, P8000 573), same layer apart <=3x pitch 991 (16%), layer split 344 (6%); dry compaction bound 472 mm (8%, bar 1500), only srambo 23% and Control 20% reach 15%. Pre-registered STOP fired…",
  "created": "2026-11-15T06:31:42",
  "by": "lead",
  "cycle": "20261115-062813-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261115-062813-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-15T06:38:27",
+   "by": "lead",
+   "cycle": "20261115-063544-c1",
+   "what": "stopped: Compaction after the route is the part that fails: it has little to pull. On v71 t1 (7 boards) lost side-by-side length is 6096 mm: other path 3094 (51%, largest on 7 of 7), open connections 1387 (23%; Aleste 714, P8000 573), same layer apart <=3x pitch 991 (16%), layer split 344 (6%); dry…"
   }
- ]
+ ],
+ "ended": "2026-11-15T06:38:27"
 }
