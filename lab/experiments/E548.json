@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E449 tested section-first ORDER (no gain). This keeps the order and moves only the single crossing nets out of the bus corridors, chosen by a rule without the designer; E547 is its oracle ceiling (same nets, designer copper).",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-15T03:35:29",
+   "cycle": "20261115-033242-c1",
+   "by": "builder",
+   "note": "step 1: offline blind corridor rule on karabas v71"
+  },
+  {
+   "when": "2026-11-15T03:37:29",
+   "cycle": "20261115-033242-c1",
+   "by": "builder",
+   "note": "step 1 NO-GO: blind corridor rule 0/12 hits, 1 other pick; 9 of 12 key nets are our bundle members; no detour outside corridors vs fixed v71 copper. runs/builder/e548/step1.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
