@@ -7,7 +7,7 @@
  "hypothesis": "Aleste's through-pad overlaps are transient copper of a Freerouting pass interrupted by job_timeout; a run that ends on its own pass limit (or srambo, which is never cut) leaves only plain clearance breaks that legalize fixes without loss",
  "change": "No router change. s1 offline: classify srambo v71 t1 s0 import breaks with the E556/E557 scripts (same table as Aleste). s2 only on branch DIFFERENT: one Freerouting run on the Aleste v71 t1 board.dsn that ends on -mp 7 before the clock, then the same classification.",
  "check": "s1: srambo per-PTH-pad through-pad overlap rate v Aleste (36 overlaps). SAME-CLASS (srambo has through-pad overlaps at a comparable rate without a cut) -> stop, Aleste legalize line closed for good. DIFFERENT (srambo clearance-only, no overlaps) -> s2. s2: -mp 7 run fr_final violations and overlaps v 178/36: overlaps <= 5 -> CUT-MID-PASS, a time-plan defect (bug-fix clause): next exp sets the pass limit so Freerouting ends before its clock; overlaps >= 25 -> NOT-CUT, stop; between -> MIXED, stop with the numbers.",
- "budget": 2,
+ "budget": 4,
  "why_budget": "",
  "why_new": "E535 cut Freerouting between passes with SIGTERM (no .ses written) to save time; E556/E557/E147 classified the breaks and checked the export. None compared a cut run with an uncut one: here srambo (no cut) is the control and s2 is a run that ends on its pass limit, a measurement on one board, not a new setting.",
  "bugfix": "",
@@ -49,6 +49,12 @@
    "by": "lead",
    "cycle": "20261115-084545-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-15T09:57:39",
+   "by": "lead",
+   "cycle": "20261115-085256-c1",
+   "what": "budget +2: s1 CALL DIFFERENT (srambo 0 copper breaks v Aleste 34) sends it to s2, a ~2 h Freerouting job: write+dry-run (s2), launch (s3, gpu-run needs committed code), read (s4). Its CUT-MID-PASS branch is the one measured lever left on Aleste's 17 legalize-born opens."
   }
  ]
 }
