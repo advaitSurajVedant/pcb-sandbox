@@ -17,6 +17,12 @@
    "cycle": "20261115-065922-c1",
    "by": "builder",
    "note": "carry dru neck rule into DSN behind PCB_DRU_NECK"
+  },
+  {
+   "when": "2026-11-15T07:08:22",
+   "cycle": "20261115-070438-c1",
+   "by": "builder",
+   "note": "s2: launch 4-board on/off runs"
   }
  ],
  "status": "running",
