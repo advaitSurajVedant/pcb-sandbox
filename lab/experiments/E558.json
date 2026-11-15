@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E535 cut Freerouting between passes with SIGTERM (no .ses written) to save time; E556/E557/E147 classified the breaks and checked the export. None compared a cut run with an uncut one: here srambo (no cut) is the control and s2 is a run that ends on its pass limit, a measurement on one board, not a new setting.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-15T08:51:44",
+   "cycle": "20261115-084545-c1",
+   "by": "builder",
+   "note": "s1: srambo import DRC has 0 copper breaks (96 mask bridges only) v Aleste 34; CALL DIFFERENT"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
