@@ -1,0 +1,47 @@
+{
+ "id": "E546",
+ "title": "karabas-nano wire opens: is there room along the designer's path, can the blocking group shift aside, and how full is the designer's same cross-section",
+ "directive": "D003",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The 9 wire-blocked karabas connections (deterministic, CPU bus area x136-178 y54-116) fail because Freerouting's bus wires (A9-A12, D0-D7) fill the corridor the designer used; unlike Aleste (pad-bound, E545 0/13) some of these stacks can shift aside as a group (D003), or the designer kept the same station emptier (our blockers detour through it).",
+ "change": "Offline, no job, no copper: reuse scripts/e544_* and scripts/e545_shift.py logic on karabas v71 t1 (deterministic; check t2/t3 same opens). Corridor = the designer's own path for each open connection (track+clearance from the board's .kicad_pro rules). Per open: stations every 1 mm, room deficit (FITS/NO-ROOM), group-shift label (SHIFTABLE/CASCADE/STUCK), and at the worst station the count of tracks crossing per layer: ours vs designer's.",
+ "check": "Per-open table of 9 wire opens (+ /A15 via row). Call: SHIFTABLE+FITS >=5/9 -> next main-bet step = shift the blocking group and lay the open wire on karabas (D003 carrier, offline replay then version). DETOUR (STUCK and ours >= designer+2 tracks at the worst station) >=5/9 -> lead names the detouring blocker nets; next = why FR routes them through (not rip-up E036/E115/E192/E259/E339, not layer hold E358, not via sites E207). FULL-IN-BOTH >=5/9 -> designer took another path; next = compare paths. Mixed (no branch >=5) -> lead rules from the table.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E397/E525/E521 found who blocks (FR's own wires) and which stage (FR first run, nothing deleted); E207/E358 tried designer via sites/layer holds and lost. This measures room and group-shift on the designer's path for karabas, and the designer's cross-section density at the same station: geometric room v detour, which no past karabas experiment measured. E544/E545 measured it on Aleste only (pad-bound).",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-14T22:42:10",
+ "by": "lead",
+ "cycle": "20261114-223748-c1",
+ "similar": [
+  {
+   "id": "E545",
+   "score": 0.42
+  },
+  {
+   "id": "E330",
+   "score": 0.32
+  },
+  {
+   "id": "E124",
+   "score": 0.28
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano: v71 t1 10 opens (wires 9, via 1), v70 10/10/10 deterministic; blockers are FR's bus wires /A9-/A13, /D0-/D7, ~RESET; 426 vias v designer 555; 2-layer board",
+ "history": [
+  {
+   "when": "2026-11-14T22:42:10",
+   "by": "lead",
+   "cycle": "20261114-223748-c1",
+   "what": "created"
+  }
+ ]
+}
