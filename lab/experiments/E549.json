@@ -1,0 +1,54 @@
+{
+ "id": "E549",
+ "title": "120-channel: lay the whole channel array from one template cell (with its via row) before Freerouting",
+ "directive": "D014",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "120-channel's opens are a repeating pattern: every 4th channel net (C95, C99, C103, C111, C115, all 19.45 mm) needs a layer change and 3 more are blocked by sibling channel nets. E531 found copying a solved twin onto one open cell fails (1 of 11) because look-alike neighbours already took the room; stamping ONE solved cell, its vias included, onto every twin cell on the bare board before routing makes the neighbours copies of each other, so each cell's layer change sits in a planned row (D008/D014: plan bundles and via rows first).",
+ "change": "Offline step 1: pick one channel cell that v71 routed cleanly (our copper, not the designer's), translate it with its vias onto every twin cell of the bare 120-channel board, report how many cells fit with 0 DRC/clearance errors on the stamped copper alone. Step 2 (only on GO): router flag PCB_CELL_TEMPLATE=1 seeds the stamped array before Freerouting; one job, plain v71 vs arm, 120-channel x 3 seeds + 2 canaries.",
+ "check": "Step 1 GO: >= 90% of twin cells stamp legally and all 11 v71-open cells are among them; NO-GO stops the exp with the count. Step 2: 120-channel opens summed over 3 seeds <= 15 (v71 11/run), 0 shorts, canaries in band, vias in rows up on 120-channel.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E531 copied a twin onto open cells one at a time among neighbours already routed (1/11 fit); this stamps one template over the whole array on the bare board before routing, as E531's lesson proposes. Not designer copper (E477/E517/E547 retired): our own solved cell.",
+ "bugfix": "",
+ "steps": [],
+ "status": "stopped",
+ "versions": [],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "Opened by mistake as a repeat of E532 (lead missed it in exp similar): one template stamped on every 120-channel cell is the part that fails, groups interleave and copies clash in 115/121 cells (E532). Not run, 0 builder steps.",
+ "created": "2026-11-15T06:22:16",
+ "by": "lead",
+ "cycle": "20261115-061640-c1",
+ "similar": [
+  {
+   "id": "E532",
+   "score": 0.56
+  },
+  {
+   "id": "E531",
+   "score": 0.54
+  },
+  {
+   "id": "E209",
+   "score": 0.24
+  }
+ ],
+ "tasks": [],
+ "target": "via+wires on 120-channel: 9 of 11 v71 opens (via 6, every 4th channel net same 19.45 mm; wires 3 blocked by sibling channel nets C20-C27); vias 200 v designer 285 (v40 autopsy)",
+ "history": [
+  {
+   "when": "2026-11-15T06:22:16",
+   "by": "lead",
+   "cycle": "20261115-061640-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-11-15T06:22:36",
+   "by": "lead",
+   "cycle": "20261115-061640-c1",
+   "what": "stopped: Opened by mistake as a repeat of E532 (lead missed it in exp similar): one template stamped on every 120-channel cell is the part that fails, groups interleave and copies clash in 115/121 cells (E532). Not run, 0 builder steps."
+  }
+ ],
+ "ended": "2026-11-15T06:22:36"
+}
