@@ -181,7 +181,7 @@ Checked 2026-10-07:
 
 - Freerouting's -mt flag sets only the route optimizer's thread pool (tools/freerouting -help, checked 2026-10-20): the routing passes stay single-threaded, so it is no substitute for splitting a board (fr-regions). npx/ctx7 docs lookup is blocked by the network proxy (registry.npmjs.org 403); use the local tool's own help instead.
 - bd defer --until takes relative (+55m) or a date (2025-01-15), not an ISO time; snooze a read task until its job ends so the builder takes the other ready task (2026-10-24).
-- No scikit-learn/lightgbm in pyproject (checked 2026-10-26, E145): learn specs say logistic + small MLP in torch on CPU, or trees hand-written in numpy; a tree library needs an RFC. date -u vs local: local = UTC-7, bd defer times are Z.
+- No scikit-learn/lightgbm in pyproject (checked 2026-10-26, E145): learn specs say logistic + small MLP in torch on CPU, or trees hand-written in numpy; a tree library needs an RFC. date -u vs local: local = UTC-8 since Nov (was UTC-7), bd defer times are Z; cycle ids and builder "HH:MMZ" notes are often LOCAL time mislabelled Z (E547 "02:39Z" = 10:39 UTC), convert before setting defers.
 
 - lab.py exp budget E<n> --add N --why "..." (not --why-budget, that is for exp new); no "exp task" op to link a bead (11-07).
 - `find` is bfs here: `-newermt "-10 minutes"` fails (needs ISO time); hung checks in specs use `find <dir> -mmin -15 -type f | wc -l` (11-08).

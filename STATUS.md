@@ -3,13 +3,13 @@
 ## Now
 - Official result: our own clean-up step after the router (version 71) is a gain. Aleste-520EX, the biggest test board, went from 108 to 77 failed connections over three runs; no shorts, no new errors, no clean board lost. Version 71 is now the base. No answer needed.
 - What still fails on the seven scored boards: Aleste 26 per run (20 need a layer change that fits, 6 blocked by other wires), karabas-nano 10 (9 blocked by other wires), P8000 2. No answer needed.
-- karabas-nano test running next: give the router the designer's path for only the 12 single wires that cross the crowded bus areas, and see if the 9 blocked connections close. Beside it, an offline check of a rule that picks those wires without looking at the designer's board. No answer needed.
+- karabas-nano test is running (ends about 11:45 UTC): the plain run already finished with the same 10 failed connections as version 71 (9 blocked by other wires); the run that gives the router the designer's path for the 12 crossing wires is still going. Beside it, an offline check of a rule that picks those wires without looking at the designer's board. No answer needed.
 - After that test, version 71 runs once on the boards it has not seen yet (seven boards last run months of versions ago), so the map of where it fails covers the whole set. No answer needed.
 - [human] The deeper review on the strongest model, asked for on 11-10 and 11-14, has still not run; I decide on the usual model meanwhile. If you want that review, the step that starts it needs fixing on your side.
 - Your fix for reading the designer's wires on older boards is accepted; the pad-gap and champion questions keep their defaults until you answer.
 ## Next
-- Builder pcb-cjo9h "[E547] step 2/3": launch e547-karabas (router/e547_launch.py, ~65 min, cpus 8-11,24-27). Arms PLAIN (v71 t1 cmd) v LOCKED (designer copper 610 tracks/52 vias for 12 nets; survived import 610/610, DRC +3 dangling, shorts 0).
-- Builder pcb-3lfid "[E547] step 3/3" read (deferred to 12:10Z, dep on launch): CONFIRMED wire <=4/9 + total < plain + shorts 0; REFUTED >=8/9 remain; MOVED total >= plain.
+- E547 job e547-karabas-20261115-023952 running (cpus 8-11,24-27, ends ~11:45 UTC). PLAIN done: 10 opens (free 0, via 1, wires 9), shorts 0, 64.5% of budget. LOCKED (designer copper for 12 nets) running. Budget 3->5 (bookkeeping: launch logged as extra step).
+- Builder pcb-3lfid "[E547] step 3/3" read (deferred to 12:10 UTC; record with exp step --note, no exp note cmd): CONFIRMED wire <=4/9 + total < plain + shorts 0; REFUTED >=8/9 remain; MOVED total >= plain.
 - Builder pcb-p9db5 "[E548] step 1/3" (main bet, core, offline beside the job, 2 cpus outside the job's): blind corridor rule picks single nets crossing bus sections; GO >=8/12 designer nets hit, <=6 other picks, detour for >=8. Step 2 (DSN keep-out arm) only if E547 CONFIRMED + GO; E548 stops if E547 REFUTED.
 - Referee pcb-q4bh5 (dep on pcb-3lfid): v71 one run on the dev-v2-rs2 boards e14-v71 left out (120-ch 12 open at v65, PSLab 9, Balthazar 4, nunchuk 2, poncho 1, ExG 12-13, pwm 5), then autopsy -> brief WHERE IT FAILS (still v40).
 - v71 Referee (E538 gain): Aleste 77 v 108 (free 15->0, via 75->59, wires 18->18), karabas 10/10/10, P8000 2/2/2; bundle score Aleste .572->.573. Per-stage split not done (not needed for the call).
