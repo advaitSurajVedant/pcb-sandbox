@@ -11,8 +11,21 @@
  "why_budget": "1 offline split + bound, 1 offline post-pass replay, 1 version map + pre-check, 1 Referee read",
  "why_new": "E223/E225/E256 ripped up and re-laid bundles (new paths, Freerouting clean-up) and lost mm and opens (Control 996 -> 785). This keeps every route's topology, layer and vias and only moves wire stretches sideways within clearance, so it cannot drop a connection; exp similar on the mechanism words found nothing close. E550 shows the opens-side of bundles is spent (26/80 reach, 0/11 pass-under room).",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-15T06:33:17",
+   "cycle": "20261115-062813-c1",
+   "by": "builder",
+   "note": "offline split of lost bundle mm"
+  },
+  {
+   "when": "2026-11-15T06:34:27",
+   "cycle": "20261115-062813-c1",
+   "by": "builder",
+   "note": "CALL STOP (informational): other-path largest on 7/7 boards; lost 6096 mm: other 3094 (51%), apart 991 (16%), split 344, unrouted 1387; dry bound 472 mm (8%, <1500)"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
