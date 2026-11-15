@@ -31,11 +31,11 @@
    "note": "s4: launched job e555-20261115-071526 (4 boards on/off, ~2h); exg-on log growing"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The DSN neck rule is the part that failed: on ExG it removed Freerouting's import shorts (pass 1: 16 -> 0) but legalize then deleted more, not less (123 v 79 off, same job; gate <=10) and the final opens rose 16 v 14 (gate <11); Freerouting itself left 2 unrouted with the rule (0 off). The copper legalize deletes on ExG breaks a clearance the neck rule doesn't govern. Canaries same within noise (…",
  "created": "2026-11-15T07:00:09",
  "by": "lead",
  "cycle": "20261115-065922-c1",
@@ -67,6 +67,13 @@
    "by": "lead",
    "cycle": "20261115-070934-c1",
    "what": "budget +1: s2 launch died at once: the launcher read ExG and pwm inputs from the Referee's t1 run folder, which holds only 7 boards (ExG and pwm are in q1). One step to fix paths and relaunch, one to read."
+  },
+  {
+   "when": "2026-11-15T08:39:04",
+   "by": "lead",
+   "cycle": "20261115-083633-c1",
+   "what": "stopped: The DSN neck rule is the part that failed: on ExG it removed Freerouting's import shorts (pass 1: 16 -> 0) but legalize then deleted more, not less (123 v 79 off, same job; gate <=10) and the final opens rose 16 v 14 (gate <11); Freerouting itself left 2 unrouted with the rule (0 off). The…"
   }
- ]
+ ],
+ "ended": "2026-11-15T08:39:04"
 }

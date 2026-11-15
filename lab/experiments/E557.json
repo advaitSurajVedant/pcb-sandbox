@@ -1,0 +1,54 @@
+{
+ "id": "E557",
+ "title": "Aleste: does Freerouting see the PTH pads its wires run through (DSN padstack v KiCad pad, ring switch, hole rule)",
+ "directive": "D012",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "36 of Aleste's 112 import breaks are overlaps and 20 touch the drill, which a 0.05 mm clearance shortfall can't make: the DSN padstack of the VCC resistor-array and diode PTH pads differs from KiCad's pad, or v71's pad ring switch didn't fire on Aleste, or no hole rule is exported",
+ "change": "none: offline measure, no code change, no version",
+ "check": "CALL GEOMETRY (DSN padstack shape/size/offset/rotation differs from KiCad for the break pads), SWITCH-OFF (v71 ring check exists but didn't fire on Aleste; why), RULE-VALUE (geometry matches, no 0.25 hole rule in the DSN) or NONE (geometry, ring and hole rule all right: stop the Aleste legalize line)",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E393 measured fixed-wire crediting in the DSN; E170 P8000's 4.3 mm hole value; this compares the padstack geometry of the pads Freerouting ran through",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-15T08:40:46",
+   "cycle": "20261115-083633-c1",
+   "by": "builder",
+   "note": "diagnose DSN padstacks vs KiCad pads for Aleste break pads"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-15T08:39:13",
+ "by": "lead",
+ "cycle": "20261115-083633-c1",
+ "similar": [
+  {
+   "id": "E170",
+   "score": 0.36
+  },
+  {
+   "id": "E556",
+   "score": 0.28
+  },
+  {
+   "id": "E393",
+   "score": 0.27
+  }
+ ],
+ "tasks": [],
+ "target": "walled/legalize on Aleste-520EX: v71 t1 legalize adds 17 of 26 final opens; 112 import breaks all against PTH pads (36 overlaps, 20 hole at 0.000)",
+ "history": [
+  {
+   "when": "2026-11-15T08:39:13",
+   "by": "lead",
+   "cycle": "20261115-083633-c1",
+   "what": "created"
+  }
+ ]
+}
