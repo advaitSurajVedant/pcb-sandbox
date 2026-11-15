@@ -16,7 +16,9 @@ CPUS = {"off": [8, 9, 24, 25], "on": [10, 11, 26, 27]}
 
 
 def src_of(b):
-    return ROOT / "runs/eval/fr-keepout@v71-e14-t1/dev-v2-rs2" / ("pcbench__" + b) / "s0"
+    hits = sorted(ROOT.glob("runs/eval/fr-keepout@v71-e14-*/dev-v2-rs2/pcbench__%s/s0/input.kicad_pcb" % b))
+    assert hits, "no input for " + b
+    return hits[0].parent
 
 
 def spec_cmd(inp, out, bud, seed):
@@ -106,6 +108,8 @@ if __name__ == "__main__":
         for k in a.boards.split(","):
             print(k, spec_cmd("<in>", "<out>", 1, 0))
         sys.exit(0)
+    for k in a.boards.split(","):
+        print(k, "input from", src_of(SHORT[k]), flush=True)
     for k in a.boards.split(","):
         with Pool(2) as p:
             for r in p.imap_unordered(run, [(k, "off"), (k, "on")]):
