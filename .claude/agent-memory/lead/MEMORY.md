@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Straggler copy blocked by own siblings (E543 0/13) → corridor room measure gates whole-bundle re-lay (E544)](plan_copy_blocked_by_siblings_measure_corridor.md) — 11-14
 - [Prereg BETWEEN clause fired on count but premise refuted (E542 24>=10, 13% on split) → override, tabulate per-open cause; stragglers → E543](plan_prereg_count_clause_premise_refuted.md) — 11-14
 - [Referee "Also ..." ask dropped (E530 bundle score) → numbered gate item + offline diag measures it too (E542)](plan_verdict_bead_also_ask_dropped.md) — 11-14
 - [exp new printed similar list but created the exp; retry = duplicate (E540/E541) → exp list before retry](plan_exp_new_created_despite_similar_print.md) — 11-14

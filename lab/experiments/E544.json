@@ -1,0 +1,47 @@
+{
+ "id": "E544",
+ "title": "Aleste bundle stragglers: is there room in the siblings' corridor for all N wires, then re-lay the whole bundle there",
+ "directive": "D002",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "The stragglers fail because our N-1 routed siblings are laid out of pin order and spread over the corridor; the corridor they occupy has room for all N at pitch, so ripping only the bundle's own wires and re-laying all N in pin order (via row where the siblings change layer) closes the straggler without moving any other net.",
+ "change": "Offline script (scripts/), no router change: step 1 measures per straggler bundle the corridor of its N-1 routed siblings (across-ribbon span v N x (width+clearance), and whether a row of N vias fits where the siblings change layer): FITS / NO-ROOM. Step 2 (only if step 1 GO) rips only that bundle's own copper and re-lays all N in pin order inside that corridor, accepting copper only if legal.",
+ "check": "Step 1 on runs/builder/e538/t1..t3/final: FITS >= 7 of 13 -> step 2; FITS 4-6 -> step 2 on the FITS bundles only; FITS <= 3 -> stop, lesson gives the mm deficit per corridor and this goes into the retire-bus-first request as evidence the corridor itself is placed wrong. Step 2: per run, stragglers closed with 0 siblings lost, shorts 0, DRC (eval.drc.run rules_from=input, .kicad_pro beside the board) no worse: CLOSES >= 7/run -> post-finisher pass staged on v71 after its verdict; 3-6 -> report the failing class (room / via row / pin fan); <= 2 -> stop.",
+ "budget": 2,
+ "why_budget": "step 1 corridor measure (offline, minutes); step 2 re-lay and DRC on the 3 boards if GO",
+ "why_new": "E543 copied one wire beside one neighbour and hit the siblings; this frees the siblings and re-lays the whole bundle in its own footprint only. E223 re-laid ribbons into other nets' copper for bundle score on karabas/P8000; E254 found nothing to lay on v40 Aleste; E516 laid a fat ribbon on a bare P8000 board; E353 placed designer-style via rows by the pins. Here no other net moves, the targets are 13 named opens whose siblings are already routed, and a width measure gates any copper.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-14T19:09:35",
+ "by": "lead",
+ "cycle": "20261114-190601-c1",
+ "similar": [
+  {
+   "id": "E543",
+   "score": 0.52
+  },
+  {
+   "id": "E220",
+   "score": 0.29
+  },
+  {
+   "id": "E098",
+   "score": 0.26
+  }
+ ],
+ "tasks": [],
+ "target": "via on Aleste bundles: 13 bundle opens per run after the E538 finisher (12 via + 2 wires, t1-t3 identical); E543 laid 0 of 13 because in 8 of 13 the straggler's own routed siblings fill the pitch slot, in 5 of 13 the siblings are open too",
+ "history": [
+  {
+   "when": "2026-11-14T19:09:35",
+   "by": "lead",
+   "cycle": "20261114-190601-c1",
+   "what": "created"
+  }
+ ]
+}
