@@ -46,7 +46,8 @@
   "E203",
   "E547",
   "E548",
-  "E550"
+  "E550",
+  "E551"
  ],
  "result": "",
  "owner_note": "From the autopsy of Router v40 on the 11 boards it never gets clean: 31% of the open connections need a via that fits, and it uses 3 to 30 times fewer vias than the designers (Aleste 35 against 1041). On Aleste the connections cross 9,099 times as straight lines; a split onto two layers leaves 2,807 (tools/autopsy.py reports both for each board).",
@@ -422,6 +423,12 @@
    "by": "lead",
    "cycle": "20261115-061640-c1",
    "what": "experiment E550: Which of v71's remaining opens can a bundle-first plan reach at all, on all 10 unclean boards?"
+  },
+  {
+   "when": "2026-11-15T06:31:42",
+   "by": "lead",
+   "cycle": "20261115-062813-c1",
+   "what": "experiment E551: Bundle compaction after the route: pull a bundle's wires on one layer together, routes kept, on boards v71 finishes"
   }
  ]
 }

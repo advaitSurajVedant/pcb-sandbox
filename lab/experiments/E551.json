@@ -1,0 +1,47 @@
+{
+ "id": "E551",
+ "title": "Bundle compaction after the route: pull a bundle's wires on one layer together, routes kept, on boards v71 finishes",
+ "directive": "D008",
+ "line": "",
+ "lever": "core",
+ "hypothesis": "E550 CALL QUALITY: only 26 of 80 v71 opens are bundle-reachable, so the main bet moves to keeping bundles side by side. Much of our lost side-by-side length may be wires of one bundle that already run on the same layer along the same corridor but sit apart; nudging them together (same topology, same layers, same vias) keeps every connection and adds kept mm without any re-route.",
+ "change": "Step 1 (offline, no job, no router change): on the stored v71 t1 routed boards, split each bundle's lost side-by-side mm (designer kept minus ours) into SAME-LAYER-APART (our wires of the pair on one layer, same corridor, gap above the bundle pitch), LAYER-SPLIT (our pair on different layers where the designer keeps them on one, or a group layer change without a via row), OTHER-PATH (our wires take different corridors); plus a dry compaction bound: mm of SAME-LAYER-APART that could close to pitch without crossing foreign copper. Step 2 by CALL: COMPACT -> post-pass that moves those wire stretches toward their neighbour (no topology, layer or via change), accept per bundle only if DRC legal; replay offline on all stored v71 boards. Steps 3-4: version + Referee.",
+ "check": "Step 1 CALL COMPACT if the dry bound >= 1500 mm summed and >= 15% of lost mm on >= 2 boards; VIA-ROW if LAYER-SPLIT is the largest bucket on >= 3 boards (next PLAN reads E353/E316 lessons first); STOP if OTHER-PATH is the largest bucket on >= 5 of 7 boards (lesson: lost length is route choice, not geometry). Version gate (Referee, 3 runs v v71): shorts 0, opens per board not up beyond the E524 noise band, DRC not up, bundle score per board not down on any board and up on >= 3.",
+ "budget": 4,
+ "why_budget": "1 offline split + bound, 1 offline post-pass replay, 1 version map + pre-check, 1 Referee read",
+ "why_new": "E223/E225/E256 ripped up and re-laid bundles (new paths, Freerouting clean-up) and lost mm and opens (Control 996 -> 785). This keeps every route's topology, layer and vias and only moves wire stretches sideways within clearance, so it cannot drop a connection; exp similar on the mechanism words found nothing close. E550 shows the opens-side of bundles is spent (26/80 reach, 0/11 pass-under room).",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-15T06:31:42",
+ "by": "lead",
+ "cycle": "20261115-062813-c1",
+ "similar": [
+  {
+   "id": "E255",
+   "score": 0.47
+  },
+  {
+   "id": "E550",
+   "score": 0.38
+  },
+  {
+   "id": "E334",
+   "score": 0.37
+  }
+ ],
+ "tasks": [],
+ "target": "bundles on Control_20Board, mppt-2420-hc, srambo_1, tiny-8088, P8000, karabas-nano, Aleste (v71 t1): bundle score Control .435, mppt .399, srambo .473, P8000 .359, karabas .444, Aleste .573; all boards: designers keep 35808 mm side by side, we 17288 (.48); vias in rows ours 171 of 1246 v designers' 394 of 1453",
+ "history": [
+  {
+   "when": "2026-11-15T06:31:42",
+   "by": "lead",
+   "cycle": "20261115-062813-c1",
+   "what": "created"
+  }
+ ]
+}
