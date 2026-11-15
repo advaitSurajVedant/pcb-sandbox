@@ -1,0 +1,47 @@
+{
+ "id": "E556",
+ "title": "Aleste: which rule Freerouting's imported copper breaks, so legalize deletes 17 connections",
+ "directive": "",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Aleste's import breaks fall in one or two classes tied to a rule the DSN lacks or mis-states (hole clearance, a pad class, a wide-net width), not spread over random spots",
+ "change": "None (measure). Offline on saved v71 t1 Aleste stage snapshots and runs/builder/e554/drc_aleste.json: match each DRC item to its track/via by geometry (endpoints within 0.01 mm; uuid only as fallback, it failed for 71 items in E554), table by (DRC type, other item: pad/hole/track/via, footprint, net, laid width vs rule width, gap vs required), and map the 17 legalize-born opens to classes.",
+ "check": "Pre-registered CALL: HOLE/PAD (>=60% of breaks against pads or holes, one footprint family or one clearance value -> next exp: DSN carries that clearance on Aleste, checked against E170/E506/E508), TRACK-TRACK (>=60% track-track at repeated gaps -> DSN clearance/width class mis-stated, name which), MIXED (no class >=60% -> list top 3 with their share of the 17 opens and stop the Aleste legalize line). Done when the table and the CALL are in runs/builder/e556/s1.md.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E554 split ExG only (Aleste uuid mapping failed); E170 was P8000 holes on v40 export; E506/E508 margin+rings were ExG/P8000 rounding gaps, Aleste gaps are 0.08-0.17 mm, not rounding",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-15T07:06:56",
+ "by": "lead",
+ "cycle": "20261115-070438-c1",
+ "similar": [
+  {
+   "id": "E147",
+   "score": 0.42
+  },
+  {
+   "id": "E554",
+   "score": 0.34
+  },
+  {
+   "id": "E150",
+   "score": 0.32
+  }
+ ],
+ "tasks": [],
+ "target": "walled/legalize on Aleste-520EX: v71 t1 legalize adds 17 of Aleste's 26 final opens; import DRC clearance 35, shorting 36, hole_clearance 41; repeated gaps 0.166 x12, 0.078 x6, 0.122 x4; Aleste dru has only net width rules (no neck), v71 pad_rings only where ring check fires, no margin",
+ "history": [
+  {
+   "when": "2026-11-15T07:06:56",
+   "by": "lead",
+   "cycle": "20261115-070438-c1",
+   "what": "created"
+  }
+ ]
+}

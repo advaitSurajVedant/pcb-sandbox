@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Same legalize symptom on 2nd board ≠ same cause: rg its dru + version map first (Aleste no neck, E556 diag); bd --notes replaces](plan_check_other_board_dru_before_reusing_fix.md) — 11-15
 - [Dropped switch side effects were noise (E554: pwm +3V3 stubs, mppt not in list) → rebuild from dru rule, watch area scope (E555)](plan_dropped_switch_side_effects_were_noise.md) — 11-15
 - [Diag CALL = existing dropped switch (E554 DSN-RULE = NECK_WALLED E413/E528) → measure why it was dropped, not a 4th fix](plan_diag_call_names_known_switch.md) — 11-15
 - [Stage table from autopsy JSON before a finishing target (v71 ExG 0 import → 21 legalize → E554); D008 done when last carrier stops](plan_stage_table_from_autopsy_before_finishing_target.md) — 11-15
