@@ -137,11 +137,16 @@ def parse_board(path, text=None):
     tree = sexpr(read(path) if text is None else text)
     if not tree or tree[0] != "kicad_pcb":
         raise ValueError("not a KiCad board file")
-    copper = []
+    copper, alias = [], {}
     lnode = child(tree, "layers")
     for L in (lnode or [])[1:]:
         if isinstance(L, list) and len(L) >= 2 and str(L[1]).endswith(".Cu"):
             copper.append(str(L[1]))
+        elif isinstance(L, list) and len(L) >= 3 and str(L[2]) in ("signal", "power", "mixed", "jumper") \
+                and str(L[0]).isdigit():   # a KiCad 4/5 board may rename its copper ("Front", "Top", "GND"): by number
+            i = int(L[0])
+            alias[str(L[1])] = "F.Cu" if i == 0 else "B.Cu" if i == 31 else f"In{i}.Cu"
+            copper.append(alias[str(L[1])])
     def lorder(name):
         if name == "F.Cu":
             return -1
@@ -152,6 +157,9 @@ def parse_board(path, text=None):
     copper = sorted(dict.fromkeys(copper), key=lorder) or ["F.Cu", "B.Cu"]
     li = {n: i for i, n in enumerate(copper)}
     allmask = (1 << len(copper)) - 1
+
+    def lname(x):
+        return alias.get(str(x), str(x))
     netnames = {}
     for n in children(tree, "net"):
         if len(n) >= 3:
@@ -175,7 +183,7 @@ def parse_board(path, text=None):
     def mask(names):
         m = 0
         for n in names:
-            n = str(n)
+            n = lname(n)
             if n in ("*.Cu", "F&B.Cu"):
                 m |= allmask if n == "*.Cu" else (1 << li.get("F.Cu", 0)) | (1 << li.get("B.Cu", len(copper) - 1))
             elif n in li:
@@ -189,24 +197,24 @@ def parse_board(path, text=None):
         k = node[0]
         if k == "segment":
             L = child(node, "layer")
-            if not L or str(L[1]) not in li:
+            if not L or lname(L[1]) not in li:
                 continue
             (x1, y1), (x2, y2) = xy(child(node, "start")), xy(child(node, "end"))
             tracks.append([round(x1, 4), round(y1, 4), round(x2, 4), round(y2, 4),
-                           f((child(node, "width") or [0, 0.2])[1]), li[str(L[1])], net_of(node)])
+                           f((child(node, "width") or [0, 0.2])[1]), li[lname(L[1])], net_of(node)])
         elif k == "arc":
             L = child(node, "layer")
-            if not L or str(L[1]) not in li:
+            if not L or lname(L[1]) not in li:
                 continue
             pts = arc_points(xy(child(node, "start")), xy(child(node, "mid")), xy(child(node, "end")))
-            arcs.append([li[str(L[1])], f((child(node, "width") or [0, 0.2])[1]), net_of(node),
+            arcs.append([li[lname(L[1])], f((child(node, "width") or [0, 0.2])[1]), net_of(node),
                          [round(v, 4) for p in pts for v in p]])
         elif k == "via":
             x, y = xy(child(node, "at"))
             ls = child(node, "layers")
             m = mask(ls[1:]) if ls else allmask
-            if ls and len(ls) == 3 and str(ls[1]) in li and str(ls[2]) in li:  # blind/buried: the span
-                a, b = sorted((li[str(ls[1])], li[str(ls[2])]))
+            if ls and len(ls) == 3 and lname(ls[1]) in li and lname(ls[2]) in li:  # blind/buried: the span
+                a, b = sorted((li[lname(ls[1])], li[lname(ls[2])]))
                 m = sum(1 << i for i in range(a, b + 1))
             vias.append([round(x, 4), round(y, 4), f((child(node, "size") or [0, 0.6])[1]),
                          f((child(node, "drill") or [0, 0.3])[1]), net_of(node), m])
@@ -277,7 +285,7 @@ def parse_board(path, text=None):
             n = net_of(node)
             for fp in children(node, "filled_polygon"):
                 L = child(fp, "layer") or child(node, "layer")   # a KiCad 5 fill names no layer: its zone's
-                if not L or str(L[1]) not in li:
+                if not L or lname(L[1]) not in li:
                     continue
                 pts = []
                 for p in (child(fp, "pts") or [])[1:]:
@@ -291,7 +299,7 @@ def parse_board(path, text=None):
                         kept.append((x, y))
                 pts = kept
                 if 3 <= len(pts) <= 200000:
-                    zones.append([li[str(L[1])], n, [round(v, 3) for p in pts for v in p]])
+                    zones.append([li[lname(L[1])], n,[round(v, 3) for p in pts for v in p]])
     edges = chain(edges)
     xs = [v for e in edges for v in e[0::2]] or [t[0] for t in tracks] + [p[0] for p in pads] or [0, 100]
     ys = [v for e in edges for v in e[1::2]] or [t[1] for t in tracks] + [p[1] for p in pads] or [0, 100]

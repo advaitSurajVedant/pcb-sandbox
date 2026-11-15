@@ -25,11 +25,11 @@
    "note": "result: FITS 0/13 per run, stop"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "STOP branch (offline, runs/builder/e544/call.md): the room for the whole bundle in its siblings' corridor is the part that failed: FITS 0/13 on v71-base Aleste t1-t3 (identical); via row short 2.3-11.3 mm on 6, span short 0.25-5.3 mm on 4, pin fan short 0.2-3.9 mm on 3; every straggler had a routed sibling, so re-laying the group in its own footprint with other nets fixed cannot close them. Owner…",
  "created": "2026-11-14T19:09:35",
  "by": "lead",
  "cycle": "20261114-190601-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261114-190601-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-14T19:31:29",
+   "by": "lead",
+   "cycle": "20261114-192700-c1",
+   "what": "stopped: STOP branch (offline, runs/builder/e544/call.md): the room for the whole bundle in its siblings' corridor is the part that failed: FITS 0/13 on v71-base Aleste t1-t3 (identical); via row short 2.3-11.3 mm on 6, span short 0.25-5.3 mm on 4, pin fan short 0.2-3.9 mm on 3; every straggler had…"
   }
- ]
+ ],
+ "ended": "2026-11-14T19:31:29"
 }

@@ -73,7 +73,8 @@
   "E452",
   "E453",
   "E454",
-  "E455"
+  "E455",
+  "E545"
  ],
  "result": "",
  "owner_note": "",
@@ -611,6 +612,12 @@
    "by": "lead",
    "cycle": "20261108-124042-c1",
    "what": "experiment E455: Planned vs laid bus length per bundle on karabas-nano: the trunks in the file handed to Freerouting against the first routed snapshot"
+  },
+  {
+   "when": "2026-11-14T19:31:57",
+   "by": "lead",
+   "cycle": "20261114-192700-c1",
+   "what": "experiment E545: Aleste straggler bundles: can the other nets that fill the missing room shift aside as a group?"
   }
  ]
 }

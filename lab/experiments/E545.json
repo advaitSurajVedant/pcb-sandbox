@@ -1,0 +1,54 @@
+{
+ "id": "E545",
+ "title": "Aleste straggler bundles: can the other nets that fill the missing room shift aside as a group?",
+ "directive": "D003",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "E544 found 0/13 straggler bundles fit their corridor with other nets fixed (deficit 0.2-11.3 mm). If in most of them the deficit is filled by one or two neighbour groups that have free room behind them, a group shift (move bundles together, D003) makes the room; if not, the room needs whole-region re-routing and the fix is upstream of the finisher.",
+ "change": "Offline measure only (no copper written to any scored board): for each E544 NO-ROOM row on v71 t1-t3 Aleste, list the other-net wires inside the missing room, group them (same bundle or parallel run), and test a shift of that group by the deficit plus clearance toward its free side under the Referee's rules (eval drc rules_from=input).",
+ "check": "Per straggler bundle: SHIFTABLE (one group of <=8 wires shifts by the deficit, no pad, edge or third-net clash, no new layer change) / CASCADE (needs a second group moved) / STUCK. SHIFTABLE >=7 of 13 -> core step: shift + re-lay whole bundle, offline closure count; <=3 -> stop, room is a whole-region problem; 4-6 -> per-row table, lead rules.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E544 measured room with other nets fixed; this measures whether those other nets can move as a group (D003), which no past rip-up exp (E036/E115/E192/E259/E339) measured per straggler before re-routing.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-14T19:33:21",
+   "cycle": "20261114-192700-c1",
+   "by": "builder",
+   "note": "measure shiftability of blocking groups"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-14T19:31:57",
+ "by": "lead",
+ "cycle": "20261114-192700-c1",
+ "similar": [
+  {
+   "id": "E543",
+   "score": 0.26
+  },
+  {
+   "id": "E544",
+   "score": 0.26
+  },
+  {
+   "id": "E124",
+   "score": 0.25
+  }
+ ],
+ "tasks": [],
+ "target": "via on Aleste bundles (v71 t1 autopsy: Aleste 25 open, via 19 with no named blocker, wires 6; 13 are bundle stragglers, E544 FITS 0/13 with deficits 0.2-11.3 mm)",
+ "history": [
+  {
+   "when": "2026-11-14T19:31:57",
+   "by": "lead",
+   "cycle": "20261114-192700-c1",
+   "what": "created"
+  }
+ ]
+}

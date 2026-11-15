@@ -73,9 +73,19 @@ Milestone M2: more clean boards, from our own bundle core rather than from Freer
 
 ## Direction (the plan-first core, pcb 8.5, 2026-10-29)
 Changed with pcb 8.0 (the v8 plan, 2026-10-23) and pcb 8.5 (the plan-first core, 2026-10-29); why: docs/PCB_BUNDLES.md.
+Changed 2026-11-14 (request "retire bus-first" of 11-13, option A): laying bundle copper first and fixing it is no
+longer the main line; see item 1.
 The bets, in order of builder steps. The lead runs them as experiments (tools/lab.py), at most 3 open at once:
-1. Main bet: the plan-first core (docs/PCB_BUNDLES.md). It replaces the bundle core of 2026-10-23, whose groups ("nets
-   that share a part") took wires from different places that met for a short stretch. Its four steps:
+1. Main bet (since 2026-11-14): the remaining failures. First find out why the router never lays the blocked
+   connections (wires in the way, connections that need a via), starting with karabas-nano; then fix what that finds.
+   The plan-first core (docs/PCB_BUNDLES.md) is no longer the main bet. Laying bundle copper first and fixing it before
+   the router routes the rest (steps c and d below), even the designer's own copper, is retired: on karabas-nano it
+   doubled the unfinished connections (55 to 104 over three runs, E520), it gave no gain on P8000 (E517), and only
+   Aleste's clock bus ever gained from it (E487). Planning bundles without fixing their copper (steps a and b: choosing
+   their order and layer and letting the router lay them) is not refuted: it is a candidate for the next main line once
+   the failure trace says where it would help. The owner's bundle directives stay open.
+   The plan-first core replaced the bundle core of 2026-10-23, whose groups ("nets that share a part") took wires from
+   different places that met for a short stretch. Its four steps:
    a. Find the bundles: the wires whose pins sit next to each other at both ends, in the same or mirrored order
       (tools/autopsy.py bundles).
    b. Plan before any wire is laid: each bundle's path over a coarse grid of the board, its layer on each stretch, and
@@ -86,10 +96,11 @@ The bets, in order of builder steps. The lead runs them as experiments (tools/la
       together, its vias in a row.
    d. Freerouting routes only the single wires, with the bundles fixed; then the finishing step.
    It is judged like any version (clean boards, open connections) and by the bundle score: the share of the designer's
-   side-by-side length we keep, and vias in rows. It gets at least every other builder step. Milestones: P1 (its 2nd
-   builder step) the plan of karabas-nano drawn, finding the designer's bundles; P2 (4th) karabas-nano laid from the
-   plan, bundle score at least 0.6, no more open connections than Router v40; P3 (6th) fewer open connections than
-   Router v40 on half the boards with bundles.
+   side-by-side length we keep, and vias in rows. Until 2026-11-14 it got at least every other builder step, with the
+   milestones P1 (its 2nd builder step) the plan of karabas-nano drawn, finding the designer's bundles; P2 (4th)
+   karabas-nano laid from the plan, bundle score at least 0.6, no more open connections than Router v40; P3 (6th) fewer
+   open connections than Router v40 on half the boards with bundles. That share of steps and those milestones return
+   only if bundle planning becomes the main line again.
 2. Learning bet (the GPU): what the designers bundle and where they change layer, learned from their boards (never the
    hidden test's), to rank the core's plans; judged against the plain rule (adjacent pins to adjacent pins) on boards
    it didn't train on. The search and value net over the core's choices (approved 2026-10-23) follows once the core
@@ -98,7 +109,8 @@ The bets, in order of builder steps. The lead runs them as experiments (tools/la
    a profile of where the time goes, the fast loop on a small set in parallel, our slow code in C++).
 Frozen: the Freerouting step's search settings (retries, passes, windows, trims): bug fixes only. Router v40 stays the
 champion and the fallback until a core version beats it. Retired: the "share a part" groups; a bundle is defined by
-its pins.
+its pins. Retired (2026-11-14): laying bundle copper first and fixing it before the router routes the rest, as the main
+line.
 
 ## How we work (8.6)
 Changed with pcb 8.1 (the diagnosis plan, 2026-10-24; docs/PCB_V81.md), pcb 8.2 (the time plan, 2026-10-25;

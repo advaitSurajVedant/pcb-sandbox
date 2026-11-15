@@ -1,6 +1,6 @@
 # RFC: the failure check reads no designer wire on old-format boards
 
-Status: open · From: lead · 2026-11-12 · Needs: owner (tools/ is yours)
+status: accepted
 
 In short: our failure check (the script that compares our boards with the designer's) reads 0 mm of the designer's
 wire on the P8000 board, because that board is saved in an older KiCad format where net names have no quotes. So
@@ -18,3 +18,4 @@ reader and the brief's P8000 designer numbers are not quoted.
 - Fix: accept unquoted net names in the designer-copper parse; add a test on the P8000 file; re-run
   `autopsy.py bundles` once and report the bundle-score change.
 - Other old-format boards in the dev set may be hit too; the fix step should list which.
+decision: accepted by the human on 2026-11-14
