@@ -43,11 +43,11 @@
    "note": "s3 launched: job e558-aleste-20261115-100435, FR started 10:04, ends ~12:05; s4 reads runs/builder/e558/s2/aleste_mp7/summary.json"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Freerouting's clock cut is not the part that fails: stopped on its own after pass 7 (6101 s, 74 unrouted), Aleste still has 48 through-pad overlaps (v71 cut 36; rule >=25 NOT-CUT), 136 conflicts (112), 40 KiCad breaks (34); its 178 violations are the same from pass 1. The breaks are Freerouting's own vias and tracks (/CPU/CLK, KK2, A13) on VCC PTH pads (R18, R19, R110) although those pins are in…",
  "created": "2026-11-15T08:49:39",
  "by": "lead",
  "cycle": "20261115-084545-c1",
@@ -79,6 +79,13 @@
    "by": "lead",
    "cycle": "20261115-085256-c1",
    "what": "budget +2: s1 CALL DIFFERENT (srambo 0 copper breaks v Aleste 34) sends it to s2, a ~2 h Freerouting job: write+dry-run (s2), launch (s3, gpu-run needs committed code), read (s4). Its CUT-MID-PASS branch is the one measured lever left on Aleste's 17 legalize-born opens."
+  },
+  {
+   "when": "2026-11-15T11:48:27",
+   "by": "lead",
+   "cycle": "20261115-114636-c1",
+   "what": "stopped: Freerouting's clock cut is not the part that fails: stopped on its own after pass 7 (6101 s, 74 unrouted), Aleste still has 48 through-pad overlaps (v71 cut 36; rule >=25 NOT-CUT), 136 conflicts (112), 40 KiCad breaks (34); its 178 violations are the same from pass 1. The breaks are Freero…"
   }
- ]
+ ],
+ "ended": "2026-11-15T11:48:27"
 }

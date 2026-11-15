@@ -1,0 +1,60 @@
+{
+ "id": "E559",
+ "title": "Aleste: is each VCC PTH pad Freerouting runs vias over placed and sized in the DSN where KiCad has it, per break",
+ "directive": "D012",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Two nets (CLK, KK2) put vias on the same VCC pads R18-2 and R19-2: Freerouting sees those spots as empty, so the DSN places the pads elsewhere or omits them (a bug in our export), not a clearance Freerouting accepts.",
+ "change": "Offline script only: for each copper break in drc_cli.json (shorting_items and clearance; not the 9 hole_clearance), compute the hit pad's center and size in Freerouting's frame from board.dsn (place x y side rot + image pin offset, mirrored for back side) and compare with KiCad's pad in board.kicad_pcb and with the offending via/track in board.ses; same for 20 PTH pads with no break as control.",
+ "check": "CALL MISSING if the pad's place or pin is absent from the DSN for >=half the break pads; OFF if >=half sit >0.1 mm off KiCad (or wrong size) while controls match; MATCH if break pads match KiCad within 0.1 mm and the via lies inside them (Freerouting sees the pad and routes through: the Aleste legalize line closes).",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E557 compared padstack shapes and one global mirror sign (29 v 812 overlaps); this computes each break pad's absolute position and size in Freerouting's frame per break, at 0.1 mm, against non-break controls",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-15T11:52:58",
+   "cycle": "20261115-114636-c1",
+   "by": "builder",
+   "note": "offline: compare DSN pad positions vs KiCad for Aleste break pads"
+  },
+  {
+   "when": "2026-11-15T11:54:25",
+   "cycle": "20261115-114636-c1",
+   "by": "builder",
+   "note": "CALL MATCH: 31 break rows (30 pads+1) all within 0.0 mm and same size as KiCad (controls 19/20 same, 1 NOPIN in parse); offender copper inside the DSN pad in 12 of 13 shorts, 2 of 18 clearance"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-15T11:51:46",
+ "by": "lead",
+ "cycle": "20261115-114636-c1",
+ "similar": [
+  {
+   "id": "E557",
+   "score": 0.44
+  },
+  {
+   "id": "E556",
+   "score": 0.27
+  },
+  {
+   "id": "E147",
+   "score": 0.24
+  }
+ ],
+ "tasks": [],
+ "target": "walled/legalize on Aleste-520EX: legalize adds 17 of 26 v71 opens (legalize-born ~41 of 81 per run on all boards); E558 with no clock cut still 48 through-pad overlaps, 40 KiCad breaks, all on VCC PTH pads by Freerouting's own vias",
+ "history": [
+  {
+   "when": "2026-11-15T11:51:46",
+   "by": "lead",
+   "cycle": "20261115-114636-c1",
+   "what": "created"
+  }
+ ]
+}
