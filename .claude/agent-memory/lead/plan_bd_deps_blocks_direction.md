@@ -1,9 +1,10 @@
 ---
 name: plan-bd-deps-blocks-direction
-description: bd create --deps blocks:X makes the NEW bead block X (inverted for a launch-after-write pair); use bd dep add <launch> <write> instead
+description: bd create --deps blocks:X makes the NEW bead block X (backwards for a score bead); use bd dep add <new> <old>; plus early-finished job → rule at PLAN, override clause failed only by control-arm items
 metadata:
   type: feedback
 ---
-`bd create ... --deps blocks:pcb-WRITE` made the write bead wait on the new launch bead (11-05, E383 pcb-ub7w0/pcb-esrar).
-**Why:** the write bead dropped out of bd ready; the builder would have idled.
-**How to apply:** create both beads, then `bd dep add <launch-id> <write-id>` and check `bd ready -l role:builder` shows the write bead.
+`bd create ... --deps blocks:pcb-k6z1p` made the new Referee bead block the builder bead (builder showed not ready). Fix: `bd dep remove`, then `bd dep add <waiting-bead> <first-bead>`; verify with `bd ready -l role:<role>`.
+
+**Why:** E560 (11-15) score bead pcb-zikvz briefly blocked its own version step.
+**How to apply:** after any gated bead, run bd ready for both roles. Same PLAN: the job finished hours before the bead's defer (ETA 12:45 local = 20:45Z was the same time) — read out.log at PLAN, rule the CALL, close the read bead. A prereg "0 DRC" clause failed only by items present identically in the untouched control arm (courtyards_overlap = input placement) → override with that reason, let the Referee settle. See [[plan-rule-call-from-job-output-close-beads]].

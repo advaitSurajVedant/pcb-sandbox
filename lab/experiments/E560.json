@@ -17,10 +17,18 @@
    "cycle": "20261115-115541-c1",
    "by": "builder",
    "note": "offline via-cost sweep on Balthazar"
+  },
+  {
+   "when": "2026-11-15T12:40:06",
+   "cycle": "20261115-123559-c1",
+   "by": "builder",
+   "note": "register v72 = v71 + via cost 25"
   }
  ],
- "status": "running",
- "versions": [],
+ "status": "scoring",
+ "versions": [
+  "fr-keepout-v72"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -55,6 +63,12 @@
    "by": "lead",
    "cycle": "20261115-120803-c1",
    "what": "budget +1: launch and read are separate builder steps: gpu-run needs the driver's commit of the launcher (step 1 built it), and the 9-run job takes ~35 min, so step 2 launches and step 3 reads; this is the one extension"
+  },
+  {
+   "when": "2026-11-15T12:40:24",
+   "by": "builder",
+   "cycle": "20261115-123559-c1",
+   "what": "version fr-keepout-v72 registered"
   }
  ]
 }

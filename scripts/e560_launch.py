@@ -10,10 +10,10 @@ sys.path.insert(0, str(ROOT / "router/escape"))
 BID = "pcbench__kitspace_BalthazarKeyboard3-keycaps"
 SRC = ROOT / "runs/eval/fr-keepout@v71-e14-q1/dev-v2-rs2" / BID / "s0"
 DESIGNER = ROOT / "runs/fixtures/kitspace_BalthazarKeyboard3-keycaps/raw.kicad_pcb"
-OUT = ROOT / "runs/builder/e560"
+OUT = ROOT / ("runs/builder/e560/v72" if "V" in sys.argv[sys.argv.index("--arms") + 1:][:1] else "runs/builder/e560")
 FLAGS = ["--grid-net-width", "--reroute-net-width", "--mask-clearance", "--grid-rules", "--fr-ripup", "--grid-legal",
          "--dangling-clean", "--power-pour-after", "--retry-left"]
-ARMS = {"D": {}, "H": {"PCB_E143_VIA": "25"}, "Q": {"PCB_E143_VIA": "12"}}
+ARMS = {"D": {}, "H": {"PCB_E143_VIA": "25"}, "Q": {"PCB_E143_VIA": "12"}, "V": {}}
 
 
 def arg(n, d):
@@ -49,7 +49,7 @@ def one(job):
     env = dict(os.environ, PCB_STAGES="1", PCB_FIN_STATIC="1", PCB_E190="1", PCB_E329="1",
                E329_PLAN_DIR=str(ROOT / "data/trunks"), **ARMS[arm])
     res = dict(arm=arm, seed=k, dir=str(w.relative_to(ROOT)), budget_s=int(budget))
-    cmd = ["taskset", "-c", cpus, "uv", "run", "python", "-m", "router.fr_keepout.v71", str(w / "input.kicad_pcb"),
+    cmd = ["taskset", "-c", cpus, "uv", "run", "python", "-m", ("router.fr_keepout.v72" if arm == "V" else "router.fr_keepout.v71"), str(w / "input.kicad_pcb"),
            str(w / "routed.kicad_pcb"), str(int(budget)), str(k)] + FLAGS
     with open(w / "log.json", "w") as lo, open(w / "err.log", "w") as er:
         res["exit"] = subprocess.run(cmd, cwd=ROOT, env=env, stdout=lo, stderr=er).returncode
