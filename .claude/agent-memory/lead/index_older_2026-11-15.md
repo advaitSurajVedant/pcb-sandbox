@@ -1,0 +1,57 @@
+---
+name: index-older-2026-11-15
+description: Archived MEMORY.md index lines (51, the 11-09..11-11 lessons E483-E513), moved 2026-11-15
+metadata:
+  type: feedback
+---
+- [Follow-up drops part of a fix → keep the board that part helped (E513 margin gave ExG 9->2); next-arm launch into read bead](plan_split_fix_drop_part_keep_its_board.md) — 11-11
+- [Target from stale autopsy (E512 62 free = v40; v68 has 6 of 110) → quote newest autopsy summary in --target](plan_target_from_stale_autopsy.md) — 11-11
+- [Own seed unlike oracle (E511 0 vias v 10) → rewrite NO-GAIN branch pre-launch, add champion-copper arm](plan_seed_not_comparable_rewrite_nogain_branch.md) — 11-11
+- [Only win is oracle seed, own ribbon fails → test non-oracle seed source same job before Direction RFC (E511); word-similar ≠ new](plan_only_win_test_seed_source_before_direction_rfc.md) — 11-11
+- [Arm gain on harness off champion (E509 plain 55 v v63 33-36) → champion-band gate + class diff first; E508 1->3 to seed branch](plan_crossjob_harness_off_champion_gate.md) — 11-11
+- [Combined fix loses a canary → read per-part arm rows before scoping (E508 margin=ExG gain + 74Logic loss, rings=P8000)](plan_canary_loss_split_rule_parts_scope.md) — 11-11
+- [Canary loses same conn every seed (E508 74Logic 3/3, FR unrouted) → NO-GO, scope by DSN-check predicate; core → rules-in-DSN E509](plan_canary_loss_every_seed_scope_by_predicate.md) — 11-11
+- [Canary "stay 0" on 1 seed v own noise band 5 (E506 B 28->8, 74Logic 0->1) → seed-summed canary tolerance; E508](plan_canary_zero_gate_vs_noise_band.md) — 11-11
+- [lab.py counts start+end notes as 2 steps (E506 4/4 = 2 real); bd --notes overwrites → --append-notes](plan_step_count_doubled_and_bd_notes_overwrite.md) — 11-11
+- [Diag fix = old version (E506 "pad rules to DSN" = E082 v48, lost 2 boards) → scope to named pads + canaries; referee job killed 51/56](plan_diag_fix_repeats_old_version_scope_it.md) — 11-11
+- [Diag re-finds old cause (E505=E146 legalize loss) → builder fixes already refuted; read top-3 similar lessons; E150 width ruled out (E506)](plan_diag_rediscovers_old_cause_read_neighbours.md) — 11-11
+- ["Out of time" verdict but runtime 77-91% of budget (v67) → runtime v budget table, stage-timeline diag E505; exp new dup](plan_free_opens_check_runtime_vs_budget.md) — 11-10
+- [Oracle beats plain: check headroom v champion in SAME job; cross-job 36 v v63 33-36 wrongly called low ceiling (E502)](plan_oracle_ceiling_vs_champion.md) — 11-10
+- [Oracle unbuildable, paths differ (E502 s1 7-8% overlap) → reverse oracle: designer path on one layer + no-job COUPLED branch](plan_oracle_unbuildable_reverse_it.md) — 11-10
+- [Strategy unrun + own "no new core" lines → 2-step diagnose separating mechanism, first-snapshot survival measure (E502)](plan_strategy_stall_decide_with_diag_not_core.md) — 11-10
+- [Pre-check on stored boards, version takes time from another stage (E501 v68) → score bead: per-board stage split, flags, commit files](plan_version_changes_time_split_score_bead.md) — 11-10
+- [Small-gain post-pass version (E501 s3) → offline eval.compare pre-check: T2 tol 0.005/board, vias on T5; was the old gain ever confirmed?](plan_version_precheck_referee_tolerance.md) — 11-10
+- [Sub-cause gate missed but total opens -25% (E501 s1) → ask why known-gain stage absent from champion, offline all-board step](plan_gate_on_subcause_vs_version_check.md) — 11-10
+- [Referee blocked 30 h on my ruling while STATUS said "scoring" (v66 gate failed, commit '') → read referee bead notes each PLAN](plan_referee_blocked_on_lead_check_bead_notes.md) — 11-10
+- [Option "untried, similar 0.27" was E142/E145/E331 by mechanism → similar w/ setting words + read lessons; E500 stopped unrun](plan_strategy_option_repeat_check_mechanism_words.md) — 11-10
+- [Strategy pick recycled failed idea (window rip-up = E267/E339) → exp similar per option before Pick](plan_strategy_options_run_similar_first.md) — 11-10
+- [Strategy request silent 8 h, no fallback file (11-10) → RFC fix-driver/decide-myself, default after 2 PLANs](plan_strategy_request_silent_stall_rfc.md) — 11-10
+- [Hold only failing links → neighbours open (E497 12→0 held, +13 next door) → whole-region plan, total-opens gate (E498)](plan_hold_failing_links_moves_failure_to_neighbours.md) — 11-10
+- [Deferred read bead idles if job ends early (E497 done in 20 min v defer 16:50Z) → gpu-run --status + undefer at PLAN](plan_deferred_read_check_job_done_early.md) — 11-10
+- [Call gate unreachable by arm's own vias (E497 +22 seeds v "vias<=plain") → gate plain+N, DRC row; over-budget only warns](plan_call_branch_unreachable_by_construction.md) — 11-10
+- [Toy layer-keep proof on TH pads, real nets SMD-F (E497 s1) → SMD gate inside launch step, split csv w/ crossers, +1 not-a-GO](plan_toy_proof_on_wrong_pad_type.md) — 11-10
+- [Diag chain ended on a board missing from newest autopsy (Aleste absent v65) → check board still unclean; next = 120-ch layers (E497)](plan_diag_chain_end_check_board_still_fails.md) — 11-10
+- [Toy diag gives a rule (E495 length out, LAYER = observation) → test rule on real board files, 1-step no-job + stop branch (E496)](plan_toy_rule_test_on_real_board_files.md) — 11-10
+- [Diag CALL word contradicts its table (E494 GAP, 0 gaps) → lesson from numbers; toy DSN needs crosser + P shape check (E495)](plan_diag_label_vs_report_toy_needs_crosser.md) — 11-10
+- [Stage located, mechanism not (E493 IN DSN NOT IN SES) → 1-step no-job split DANGLING/CHOPPED/SELF-CLASH (E494); protect idea closed](plan_stage_located_split_mechanism.md) — 11-10
+- [Diag IMPORT LOSS unlocated, whole plan gone, designer seed kept (E493 s1) → +1 no-job DSN/SES/import + path; no fix before strategy](plan_import_loss_whole_plan_locate_stage.md) — 11-10
+- [Coverage guessed from import measure, plan file had all 3 nets (E492 O) → 1-step count plan v pcbnew v measure (E493)](plan_wrong_coverage_guess_check_count_vs_plan.md) — 11-10
+- [Result between pre-registered branches (E492 A 46 P 36 v P<=33) → add gap branch + FR-snapshot fallback check before read bead](plan_prereg_call_gap_branch_fallback_effect.md) — 11-10
+- [START call on cross-job plain (E491, 720 s fallback gap) → same-job plain/designer/own arms (E492); bd --deps blocks: is backwards](plan_crossjob_baseline_same_job_arms.md) — 11-10
+- [Seeded designer bus unlocked = held (E491 P 30 v C2 29 v plain 45) → START = lock not needed, own seed untested; 3rd scoring crash](plan_seed_vs_lock_start_call_scope.md) — 11-10
+- [Unlock arm = drop flag, but plan type=fix still fixed bus (E491 s1) → dry-run fixed-item count per arm in write step](plan_unlock_arm_check_fixed_items.md) — 11-10
+- [Confound diag ELSEWHERE + run-path diff (E490 720 s wasted) → unlocked-plan + repeat arms, log fallback (E491); don't re-log think](plan_confound_runpath_control_arms.md) — 11-10
+- [Diag "likely" cause before strategy (E489 via pass) → 1-step confound check: arm settings diff, then mechanism (E490)](plan_inferred_mechanism_check_confound_before_strategy.md) — 11-10
+- [Main bet's last step flat + strategy queued (E488→E489) → stop at PLAN, 1-step no-job diag feeding strategy, no new core](plan_main_bet_ended_diag_before_strategy.md) — 11-10
+- [Read bead "+100m" defer stored as 2035 + scoring crash again (E488 s3) → bd show deferred beads, undefer, think when main bet ends](plan_defer_relative_misparsed_and_scoring_crash_repeat.md) — 11-10
+- [Blind rule missed overlap proxy (E488 s1 22% v 70%) → write its route as held plan anyway; real test held arm vs plain](plan_blind_rule_overlap_proxy_write_plan_anyway.md) — 11-09
+- [Held oracle won: cross-job band ≥7 + env attribution, then blind-rule step 1 (E487→E488)](plan_held_oracle_gain_band_and_rule.md) — 11-09
+- [Oracle arm beats plain (E487 C 31 v 45/45) → non-held-net opens, DRC, settings, via spot before version](plan_oracle_win_check_prerouted_nets_drc.md) — 11-09
+- [Control arm's lock lost (E485 C 432.6->43.5) → strip its call branches, stage-trace diagnose E486 before new shape](plan_control_arm_lock_lost_void_call.md) — 11-09
+- [Job done but launcher scoring crashed (E485: autopsy 2 JSON objs) → undefer read, offline rescore step +1 budget, no relaunch](plan_launcher_scoring_crash_rescore_offline.md) — 11-09
+- [Launch bead behind a read bead goes ready on "not finished, stop" → slot check first + read bead same PLAN (E485 s4)](plan_launch_bead_slot_check_first.md) — 11-09
+- [Corridor GO but 54 crossers (E485 s2) → launcher arm C = designer copper locked, names path vs lock](plan_corridor_go_add_designer_arm.md) — 11-09
+- ["Only if GO" bead goes ready on NO-GO (E485 s1 path not pitch) → respec as fix step, new bead for old content, rechain](plan_gated_bead_respec_on_nogo.md) — 11-09
+- [Designer CLEAN (E484) → shape = old failed E477; why-new names why old result void; s1 corridor+crosser room gate (E485)](plan_designer_clean_reuses_old_shape_why_new.md) — 11-09
+- [3 plan layouts failed on one bus (E483 s1b) → designer copper through SAME checker, via size/stagger/layers, before a 4th shape (E484)](plan_layout_fails_measure_designer_same_checker.md) — 11-09
+- [Builder follow-up bead as role:lead + old next bead unblocked (E483 s1b) → relabel, respec, dep chain; pad check on planned layers](plan_builder_followup_bead_relabel_and_chain.md) — 11-09

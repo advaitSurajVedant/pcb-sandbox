@@ -19,11 +19,11 @@
    "note": "CALL QUALITY: reach 26/80 (<30), net in bundle 20, blockers in one bundle 11, pass-under 0/11; runs/builder/e550/reach.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Bundle-first reach on v71 opens is small: 26 of 80 opens (bar 30) have their net in a bundle (20) or 2+ blockers from one bundle (11, 6 overlap); 14 of the 26 on Aleste, 7 karabas. Pass-under room 0 of 11 (conservative test: pads block both layers, 0.8 mm via 1 mm past each wire end). Aleste's 11 via-class opens in a bundle have no blockers, so there is no bundle to move. Designer changes layer o…",
  "created": "2026-11-15T06:22:36",
  "by": "lead",
  "cycle": "20261115-061640-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261115-061640-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-15T06:31:18",
+   "by": "lead",
+   "cycle": "20261115-062813-c1",
+   "what": "stopped: Bundle-first reach on v71 opens is small: 26 of 80 opens (bar 30) have their net in a bundle (20) or 2+ blockers from one bundle (11, 6 overlap); 14 of the 26 on Aleste, 7 karabas. Pass-under room 0 of 11 (conservative test: pads block both layers, 0.8 mm via 1 mm past each wire end). Ales…"
   }
- ]
+ ],
+ "ended": "2026-11-15T06:31:18"
 }
