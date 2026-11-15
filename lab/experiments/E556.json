@@ -19,11 +19,11 @@
    "note": "classify Aleste import breaks offline"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "CALL HOLE/PAD: all 112 Aleste import breaks (v71 t1) are track/via against a PTH pad, none track-track; 87% are resistor-array pads on VCC (R18-R20, R106-R109), the rest diode pads; all on F.Cu/B.Cu. 36 are overlaps and 20 hole breaks are at 0.000 mm, which a clearance shortfall can't explain: Freerouting may not see these pads as they are. The 19 legalize-born opens are all 0.4 mm signal nets wi…",
  "created": "2026-11-15T07:06:56",
  "by": "lead",
  "cycle": "20261115-070438-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261115-070438-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-15T08:39:04",
+   "by": "lead",
+   "cycle": "20261115-083633-c1",
+   "what": "stopped: CALL HOLE/PAD: all 112 Aleste import breaks (v71 t1) are track/via against a PTH pad, none track-track; 87% are resistor-array pads on VCC (R18-R20, R106-R109), the rest diode pads; all on F.Cu/B.Cu. 36 are overlaps and 20 hole breaks are at 0.000 mm, which a clearance shortfall can't expl…"
   }
- ]
+ ],
+ "ended": "2026-11-15T08:39:04"
 }
