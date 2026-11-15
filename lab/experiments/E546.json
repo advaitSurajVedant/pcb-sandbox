@@ -17,6 +17,12 @@
    "cycle": "20261114-223748-c1",
    "by": "builder",
    "note": "diagnose karabas 9 wire opens: room, shift, designer cross-section"
+  },
+  {
+   "when": "2026-11-15T01:51:25",
+   "cycle": "20261115-014633-c1",
+   "by": "builder",
+   "note": "step 2: diagnose pitch/layer/ours-only at designer-path rows"
   }
  ],
  "status": "running",
