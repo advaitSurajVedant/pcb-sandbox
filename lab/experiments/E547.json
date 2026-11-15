@@ -1,0 +1,47 @@
+{
+ "id": "E547",
+ "title": "karabas: lock the designer's copper for only the nets we send through the blocked sections; do the 9 wire opens close?",
+ "directive": "D008",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Karabas's 9 wire-blocked connections fail because Freerouting sends several single nets (RESET/NMI/WAIT/RFSH/HALT, D1/D2/D5/D7, A11, KB5/KB6) through the bus sections the designer keeps clear; with those nets on the designer's path, Freerouting fits the open wires.",
+ "change": "Same karabas DSN as v70/v71, plus the designer's copper for exactly the ours-only nets listed per row in runs/builder/e546/table2.json, laid as fixed wiring; buses and all other nets left to Freerouting. One job, karabas only, two arms: plain (v71 as scored) and locked, same CPU set, PCB_STAGES=1, env diffed against the Referee's runs/referee/pcb-nigxm/plan.json.",
+ "check": "Total opens and wire class per arm, shorts, DRC, locked items intact after DSN->SES->import. CONFIRMED: locked wire opens <=4 of 9, total opens < plain, shorts 0 -> next = a blind rule that picks those corridors without the designer (core). REFUTED: >=8 of 9 wire opens remain -> static model misled, karabas wire line ends. MOVED: wire opens fall but total >= plain -> cause moved (as E511), stop.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E520/E517 locked the designer's BUS copper on karabas (many wires; lost 55->104). This locks only the ~10 single crossing nets the designer keeps out of the section and leaves the buses to Freerouting. E546 measured the cause only on a static fit model; this is the first real run of it.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-15T02:24:43",
+ "by": "lead",
+ "cycle": "20261115-022036-c1",
+ "similar": [
+  {
+   "id": "E207",
+   "score": 0.32
+  },
+  {
+   "id": "E449",
+   "score": 0.29
+  },
+  {
+   "id": "E546",
+   "score": 0.26
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano: v71 t1/t2 10 opens (wires 9, via 1), v70 10/10/10 deterministic; E546 static model says our section carries nets the designer routes 1-9 mm away",
+ "history": [
+  {
+   "when": "2026-11-15T02:24:43",
+   "by": "lead",
+   "cycle": "20261115-022036-c1",
+   "what": "created"
+  }
+ ]
+}
