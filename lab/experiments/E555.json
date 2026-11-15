@@ -7,7 +7,7 @@
  "hypothesis": "If the DSN gives the five nets the board's dru rule 'e9 neck U1' names (+3.3VADC, /3.3V_ISO, /AVDD, /AVDD1, AGND) the dru's neck width at U1, Freerouting lays legal copper there, legalize stops deleting ~21 ExG connections and ExG final opens fall below v71's 11, with no side effect elsewhere because no other suite board's dru has such a rule",
  "change": "On v71, behind an off-by-default switch: parse each board's .kicad_dru for neck/track-width rules scoped to a footprint or area; for the nets those rules name, write the dru's width into the DSN (net class or per-net rule) and do not widen them back on import. No hand list (data/neck_walled_pins.json not used: pwm's GND neck had no dru rule). Every board without such a rule keeps a byte-identical DSN.",
  "check": "Step 1 offline: DSN diff over all 56 dev boards shows only ExG changed (any other board changed is listed and justified). Then one run each, switch on, same machine/load as a v71 replay off: ExG legalize deletions 21 -> <=10 and ExG final opens < 11 (v71 Referee), shorts 0, ExG DRC no worse; canaries pwm-2420, mppt, srambo_1 unchanged DSN and not losing clean. Pass -> version add on v71 + Referee screen.",
- "budget": 3,
+ "budget": 4,
  "why_budget": "",
  "why_new": "E413/E528 used a hand list from the autopsy (ExG 4 nets + pwm GND) on v63/v69; this reads the board's own dru rule (adds /3.3V_ISO, drops pwm's GND neck that had no rule), on v71 whose legalize step now measures the deletions directly; E554 showed the pwm/mppt side effects were not caused by the necks",
  "bugfix": "The DSN we give Freerouting lacks the board's own .kicad_dru neck rule, so Freerouting lays 0.508 mm Power wires through ExG U1's 0.5 mm pin row (54 import breaks) and legalize deletes them (21 connections)",
@@ -55,6 +55,12 @@
    "by": "lead",
    "cycle": "20261115-065922-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-15T07:11:25",
+   "by": "lead",
+   "cycle": "20261115-070934-c1",
+   "what": "budget +1: s2 launch died at once: the launcher read ExG and pwm inputs from the Referee's t1 run folder, which holds only 7 boards (ExG and pwm are in q1). One step to fix paths and relaunch, one to read."
   }
  ]
 }
