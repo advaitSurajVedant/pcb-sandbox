@@ -19,11 +19,11 @@
    "note": "diagnose DSN padstacks vs KiCad pads for Aleste break pads"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Aleste's legalize-born opens have no export or rule fix: DSN padstacks equal KiCad on the break pads (R18-20, R106 circle 1.7 F+B rot -90; D26/D56 rect 1.6; sign check 29 v 812 overlaps flipped), the ring switch had nothing to fire on (0 local pad clearances), no hole rule is needed. All 112 breaks lie within 0.9 mm of Freerouting's own board.ses copper: Freerouting was cut by its clock at 6632 s…",
  "created": "2026-11-15T08:39:13",
  "by": "lead",
  "cycle": "20261115-083633-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261115-083633-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-15T08:49:30",
+   "by": "lead",
+   "cycle": "20261115-084545-c1",
+   "what": "stopped: Aleste's legalize-born opens have no export or rule fix: DSN padstacks equal KiCad on the break pads (R18-20, R106 circle 1.7 F+B rot -90; D26/D56 rect 1.6; sign check 29 v 812 overlaps flipped), the ring switch had nothing to fire on (0 local pad clearances), no hole rule is needed. All 1…"
   }
- ]
+ ],
+ "ended": "2026-11-15T08:49:30"
 }
