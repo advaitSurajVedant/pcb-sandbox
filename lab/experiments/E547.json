@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E520/E517 locked the designer's BUS copper on karabas (many wires; lost 55->104). This locks only the ~10 single crossing nets the designer keeps out of the section and leaves the buses to Freerouting. E546 measured the cause only on a static fit model; this is the first real run of it.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-15T02:26:16",
+   "cycle": "20261115-022036-c1",
+   "by": "builder",
+   "note": "build locked-nets arm, dry-run, launch.md"
+  },
+  {
+   "when": "2026-11-15T02:30:23",
+   "cycle": "20261115-022036-c1",
+   "by": "builder",
+   "note": "step 1 done: arms, dry run, launch.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
