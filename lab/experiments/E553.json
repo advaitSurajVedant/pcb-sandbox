@@ -11,8 +11,15 @@
  "why_budget": "one offline script extension and table",
  "why_new": "Narrower than E552 (stopped repeat of E268 parting measure): measures only the distance band E551's bound left out; E268 and E551 both left it unmeasured.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-15T06:42:28",
+   "cycle": "20261115-063544-c1",
+   "by": "builder",
+   "note": "measure other-path mm with same-layer partner at 3-10x pitch"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
