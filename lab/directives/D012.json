@@ -63,7 +63,8 @@
   "E557",
   "E558",
   "E559",
-  "E560"
+  "E560",
+  "E561"
  ],
  "result": "",
  "owner_note": "pcb 8.4's via plan (program.md, How we work (8.4); docs/PCB_VIAS.md): the autopsy's order test says which connections between two parts can run side by side on one layer with no via (a bundle) and which must change layer; it counts how many we and the designer kept on one layer, our vias on nets one layer could carry against the designer's, and signal wire on the designer's plane layers. Freerouting's via cost, directions and signal layers are unfrozen. Three experiments start: our bundle and layer plan, planes and via cost, and which signals the designers bundle.",
@@ -487,6 +488,12 @@
    "by": "lead",
    "cycle": "20261115-115541-c1",
    "what": "read: Aleste and ExG via lines are closed by evidence (E556-E559: the router lays illegal copper on power pins it sees correctly; ExG's walled power pins: necks/gaps/fills E230-E555). Next: E560 on the keyboard board Balthazar, where the designer used 723 vias and we use 59: does a cheaper via (and…"
+  },
+  {
+   "when": "2026-11-15T18:51:19",
+   "by": "lead",
+   "cycle": "20261115-184841-c1",
+   "what": "experiment E561: karabas-nano: which connections the cheaper via (v72) loses, and why"
   }
  ]
 }
