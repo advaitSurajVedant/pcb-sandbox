@@ -603,3 +603,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-12 20:19 | referee | ok | 17 | 30/5.7k (596.8k) | 4 | 0 | 6c2028c87 | I wrote the handoff at `comms/handoffs/referee/2026-11-12-3lk28-closed.md`; pcb-3lk28 was… |
 | | logbook | | | | | | 0407733f4 | run history and failures updated |
 
+job-wait e14-v72-r123-20261115-124139 19
