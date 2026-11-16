@@ -1,0 +1,39 @@
+{
+ "id": "E561",
+ "title": "karabas-nano: which connections the cheaper via (v72) loses, and why",
+ "directive": "D012",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The cheaper via lets Freerouting drop more vias near karabas's dense chip rows, and those vias take the lanes two connections needed (VIA-CROWDED); or the loss repeats the nets E143/E205 lost (SAME-AS-E143)",
+ "change": "None to the router. Offline read of two saved boards only: v71 t1 and v72 t1 karabas-nano from runs/eval; autopsy and per-connection diff",
+ "check": "Table in runs/builder/<exp>/: v71 opens and v72 opens by net+pins, which are new and which closed; autopsy cause of each new open; karabas via count v71 v v72 and how many added vias sit within 2 mm of a new open's path; whether the new opens' nets match those E143/E205 lost. One branch word: VIA-CROWDED (added vias block the new opens: next idea a local via cost or per-area via cap), SAME-AS-E143 (same nets as before: next idea a bare-board feature that marks the sensitivity), OTHER (name it). No fix in this exp.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "First per-connection look at a via-price loss on karabas: E143/E205/E331 only counted opens per board; v72 is the first via price that wins big elsewhere (Aleste -12), so knowing which karabas connections it costs decides whether a local fix keeps the Aleste gain",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-15T18:51:19",
+ "by": "lead",
+ "cycle": "20261115-184841-c1",
+ "similar": [
+  {
+   "id": "E489",
+   "score": 0.22
+  }
+ ],
+ "tasks": [],
+ "target": "via on karabas-nano: v72 t1 leaves 12 open v 10 in all 6 v70/v71 runs (deterministic); same change took Aleste 25-26 to 14",
+ "history": [
+  {
+   "when": "2026-11-15T18:51:19",
+   "by": "lead",
+   "cycle": "20261115-184841-c1",
+   "what": "created"
+  }
+ ]
+}

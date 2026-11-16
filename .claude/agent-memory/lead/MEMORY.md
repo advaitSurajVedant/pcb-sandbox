@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Score job's plan.json board list ≠ target board (v72 t1-t3 no Balthazar, q1 only) → check at launch](plan_check_job_board_list_vs_target.md) — 11-15
 - [bd --deps blocks:X = new blocks X (backwards); job done before defer → rule at PLAN; DRC clause failed by control-arm items → override (E560 GO)](plan_bd_deps_blocks_direction.md) — 11-15
 - [Before WAITING FOR OWNER: closers per lever+board, directive needs carrier (E559→E560 Balthazar via 59 v 723)](plan_all_targets_closed_waiting_for_owner.md) — 11-15
 - [Shape check ≠ position check: 2 nets' vias on same VCC pad → per-break pad position v KiCad (E557→E559)](plan_shape_check_is_not_position_check.md) — 11-15
