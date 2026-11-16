@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "First per-connection look at a via-price loss on karabas: E143/E205/E331 only counted opens per board; v72 is the first via price that wins big elsewhere (Aleste -12), so knowing which karabas connections it costs decides whether a local fix keeps the Aleste gain",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-15T18:52:37",
+   "cycle": "20261115-184841-c1",
+   "by": "builder",
+   "note": "offline diff karabas v71 v v72 opens"
+  },
+  {
+   "when": "2026-11-15T18:53:31",
+   "cycle": "20261115-184841-c1",
+   "by": "builder",
+   "note": "word OTHER: v72 reshuffles which connections fail (1 of 12 open in both), 424 vias vs 426 so not via-crowded; E143/E205 per-net UNKNOWN. runs/builder/e561/summary.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
