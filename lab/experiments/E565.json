@@ -1,0 +1,47 @@
+{
+ "id": "E565",
+ "title": "Via price picked after routing: route at via cost 50 and 25, keep the result with fewer legal opens",
+ "directive": "D012",
+ "line": "",
+ "lever": "layers",
+ "hypothesis": "Picking per board, after routing, the via price (50 = v71, 25 = v72) whose result has fewer legal opens beats an equal-cost control (best of two v71 runs) by more than run noise, so the gain is the via price and not a second try.",
+ "change": "None in step 1 (offline on runs/eval/fr-keepout@v71-e14-{t1,t2,t3,q1} and @v72-e14-*). Step 2 only on GO: a sequential two-price route inside each board's time budget, pick by kicad DRC with the input's project rules (eval/drc.py rules_from=input).",
+ "check": "Per board, Referee tiers.detail.unconnected_legal: portfolio = min(v71 tX, v72 tX) per set index; control = min of two v71 runs (t1/t2, t1/t3, t2/t3 averaged). GO if portfolio total beats control total by >= 5 opens over intersected boards AND on >= 1 board where v71 and v72 differ beyond noise (120-ch, Aleste) portfolio beats control by >= its noise band. Fewer than 6 intersected boards: stop, no total. Else stop: picking by via cost = picking the better of two runs; D012 done branch (3rd shape after E563, E564).",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "Not a predictor (E563, E564) and not a learned model (E185): a pick after routing from the board's own legal result, with a same-cost replicate control so run noise cannot pass as a via-price gain.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-17T12:23:08",
+ "by": "lead",
+ "cycle": "20261117-122002-c1",
+ "similar": [
+  {
+   "id": "E562",
+   "score": 0.48
+  },
+  {
+   "id": "E564",
+   "score": 0.28
+  },
+  {
+   "id": "E550",
+   "score": 0.25
+  }
+ ],
+ "tasks": [],
+ "target": "via on 120-channel, Aleste, Balthazar, PSLab, karabas-nano: v72 (via 25) v v71 (via 50): Aleste 13-14 v 25-26, Balthazar 1 v 5, 120-ch 28 v 11 (via opens 6->19), PSLab 12 v 9, karabas 12 v 10; 14 boards 89-90 v 80-81, per-board best ~64",
+ "history": [
+  {
+   "when": "2026-11-17T12:23:08",
+   "by": "lead",
+   "cycle": "20261117-122002-c1",
+   "what": "created"
+  }
+ ]
+}
