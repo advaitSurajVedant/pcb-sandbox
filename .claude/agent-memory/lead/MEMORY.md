@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Two-arm pick GO (E565): harness kills at budget_s, boards use >=92% -> parallel arms full budget; q1 'lacks field' = wrong boards](plan_two_arm_pick_parallel_not_half_time.md) — 11-17
 - [Pre-routing predictors failed (E563/E564) → post-hoc pick of both prices v best-of-two control (E565); exp new: --title/--hypothesis](plan_predictor_failed_try_post_hoc_pick.md) — 11-17
 - [Set-1 gain reversed by set 2 (v72 -11 on t, +20 on q: 120-ch 11->28) → no 'gain' in STATUS until all sets in; per-board diag E563](plan_set_gain_reversed_by_second_set.md) — 11-17
 - [Cut step left finished Referee job idle 30 h (v72 q1 unlaunched) → gpu-run status of score bead job first](plan_job_done_idle_after_cut_step.md) — 11-17
