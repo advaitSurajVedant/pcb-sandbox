@@ -609,3 +609,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-13 03:56 | referee | ok | 3 | 6/614 (86.3k) | 0 | 0 | fa59676f7 | There's nothing for me to score this step. I have no in-progress or ready beads. `lab.py … |
 | | logbook | | | | | | 4a8847bea | run history and failures updated |
 
+job-wait e14-v73-r1234-20261117-123941 180
