@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "Not a predictor (E563, E564) and not a learned model (E185): a pick after routing from the board's own legal result, with a same-cost replicate control so run noise cannot pass as a via-price gain.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-17T12:25:46",
+   "cycle": "20261117-122002-c1",
+   "by": "builder",
+   "note": "offline portfolio vs control from Referee rows"
+  },
+  {
+   "when": "2026-11-17T12:26:18",
+   "cycle": "20261117-122002-c1",
+   "by": "builder",
+   "note": "word GO by rule (portfolio 24.67 v control 37.33; Aleste 13.67 v 25.33); gain is Aleste only, vs always-v72 +2.0"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
