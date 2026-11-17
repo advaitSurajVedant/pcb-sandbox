@@ -1,0 +1,66 @@
+{
+ "id": "E562",
+ "title": "Aleste: does an even cheaper via (12 or 18) close the via opens that via cost 25 left",
+ "directive": "D012",
+ "line": "",
+ "lever": "layers",
+ "hypothesis": "Aleste responded to price (via cost 25 took it 25-26 to 13-14 in 3/3 runs, vias 368 to 812); its 9 remaining via opens are the same kind, so a lower price (12 or 18) lets Freerouting take more of them, while karabas (near via parity) only reshuffles",
+ "change": "s1 offline: read the 9 Aleste via opens in the v72 t1-t3 autopsies (same set each run? layers, a legal via spot by eval DRC rules?). s2 launch (gpu-run, after the Referee's v72 q1 run ends): arms via cost 12 and 18 (PCB_E143_VIA) on v72 otherwise unchanged, Aleste and karabas-nano, 3 seeds, PCB_STAGES=1, scored with the scorer's rules. s3 read. No change to retries, passes, windows, trims.",
+ "check": "GO if one arm leaves Aleste 9 or fewer on 3/3 seeds with 0 shorts and karabas 12 or fewer. STOP if karabas above 12 on 2 of 3 seeds in both arms, or Aleste's via opens only move to wires (via drops, wires rises by the same). s1 STOP early if fewer than 3 of the 9 via opens have a legal via spot (autopsy via class is optimistic, E265).",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E331/E500 ran via cost on PSLab and 120-channel, which never moved; E143/E185 before v71. v72 is the first time a board responded to via price (Aleste -12 in 3/3); no arm below 25 has run on Aleste (E560 quarter arm ran on Balthazar only)",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-17T07:08:22",
+   "cycle": "20261116-071414-c1",
+   "by": "builder",
+   "note": "list Aleste via opens, check legal via spot offline"
+  },
+  {
+   "when": "2026-11-17T07:17:43",
+   "cycle": "20261116-071414-c1",
+   "by": "builder",
+   "note": "NO-ROOM: 0 of 9 Aleste via opens (t3; 6 in t1/t2) have a clear legal 2-leg via spot; 7 of 9 new vs v71"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-17T07:05:43",
+ "by": "lead",
+ "cycle": "20261116-071414-c1",
+ "similar": [
+  {
+   "id": "E561",
+   "score": 0.43
+  },
+  {
+   "id": "E500",
+   "score": 0.31
+  },
+  {
+   "id": "E331",
+   "score": 0.27
+  }
+ ],
+ "tasks": [],
+ "target": "via on Aleste-520EX: v72 t3 13 open, 9 need a via that fits (wires 4); 812 vias v designer 1041 (v40 368); karabas-nano canary 12 (wires 9, via 3)",
+ "history": [
+  {
+   "when": "2026-11-17T07:05:43",
+   "by": "lead",
+   "cycle": "20261116-071414-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-11-17T07:07:43",
+   "by": "lead",
+   "cycle": "20261116-071414-c1",
+   "what": "budget +1: launch is two steps (commit launcher, then gpu-run) plus offline s1 and the read"
+  }
+ ]
+}
