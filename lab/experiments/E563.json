@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E185 learned a via cost per board from labels that were run noise (end-of-run pass off) on 20 boards; E331 searched costs at quarter time on PSLab/120-channel. Here the labels are full runs that repeat (v71 x6, v72 x3 on the t-boards) and show a sign per board for one price change; the test is one readable number, not a model, and the designer's via counts are not used as a feature (not available at route time).",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-17T12:08:59",
+   "cycle": "20261117-093817-c1",
+   "by": "builder",
+   "note": "offline features table crossings/conn vs v72-v71 opens"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
