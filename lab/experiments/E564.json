@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E185 trained a model on noisy per-board labels (lesson: labels look like run noise); E563 only tabulated 7 dev boards. This tests one fixed pre-route cutoff, chosen before looking, on E185's 22 boards that the cutoff was not fitted on.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-17T12:18:43",
+   "cycle": "20261117-121351-c1",
+   "by": "builder",
+   "note": "offline cutoff 2.78 on E185 22 boards"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
