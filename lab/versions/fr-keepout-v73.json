@@ -1,0 +1,75 @@
+{
+ "id": "fr-keepout-v73",
+ "line": "fr-keepout",
+ "v": 73,
+ "parent": "fr-keepout-v72",
+ "experiment": "E565",
+ "summary": "Routes each board twice at the same time, at Freerouting via cost 50 (v71) and 25 (v72), each with the full budget minus a pick margin, and keeps the arm with fewer open connections and no shorts.",
+ "stages": [
+  {
+   "id": "arm_a",
+   "label": "Arm A: the whole v71 router, via cost 50",
+   "kind": "route",
+   "does": "A full copy of v71 (read, rules, Freerouting, import, legalize, reroute, stub, stitch, fallback, rip-up, pour, retry, last pass, own finisher) in its own process and work folder, with the board's budget minus the pick margin.",
+   "params": {
+    "via_cost": 50,
+    "budget_s": "board budget minus max(5%, 300 s), at most 25%",
+    "parallel": true
+   }
+  },
+  {
+   "id": "arm_b",
+   "label": "Arm B: the whole v71 router, via cost 25",
+   "kind": "route",
+   "does": "The same copy of v71 at the same time, in a second process, with only Freerouting's via cost halved (PCB_E143_VIA=25, which is v72).",
+   "params": {
+    "via_cost": 25,
+    "budget_s": "board budget minus max(5%, 300 s), at most 25%",
+    "parallel": true
+   }
+  },
+  {
+   "id": "pick",
+   "label": "Keep the board with fewer open connections",
+   "kind": "check",
+   "does": "Run KiCad's rule check on both outputs with the input's own rules; an arm with a short or no board is out; fewer open connections wins, a tie goes to arm A; the winner is copied to the output and both arms' counts are logged (e565).",
+   "params": {
+    "rules_from": "input",
+    "tie": "arm A",
+    "shorts": "unpickable"
+   }
+  }
+ ],
+ "commit": "",
+ "registered": "2026-11-17T12:38:30",
+ "mapped": "2026-11-17T12:38:30",
+ "by": "builder",
+ "cycle": "20261117-122728-c1",
+ "backfilled": false,
+ "diff": {
+  "added": [
+   "arm_a",
+   "arm_b",
+   "pick"
+  ],
+  "removed": [
+   "read",
+   "rules",
+   "trunks",
+   "freerouting",
+   "import",
+   "legalize",
+   "reroute",
+   "stub",
+   "stitch",
+   "fallback",
+   "fr-ripup",
+   "dangling",
+   "pour",
+   "retry",
+   "lastpass",
+   "own_finisher"
+  ],
+  "changed": {}
+ }
+}

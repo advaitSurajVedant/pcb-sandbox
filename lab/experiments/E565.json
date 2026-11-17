@@ -23,10 +23,24 @@
    "cycle": "20261117-122002-c1",
    "by": "builder",
    "note": "word GO by rule (portfolio 24.67 v control 37.33; Aleste 13.67 v 25.33); gain is Aleste only, vs always-v72 +2.0"
+  },
+  {
+   "when": "2026-11-17T12:33:17",
+   "cycle": "20261117-122728-c1",
+   "by": "builder",
+   "note": "build v73 two-arm wrapper (router/fr_keepout/v73.py) and smoke on 2 boards"
+  },
+  {
+   "when": "2026-11-17T12:38:30",
+   "cycle": "20261117-122728-c1",
+   "by": "builder",
+   "note": "smoke 400s: srambo_1 A10 B4 -> B; tiny-8088 A0 B0 -> A; pick_s 1.1-1.5; v73 registered"
   }
  ],
- "status": "running",
- "versions": [],
+ "status": "scoring",
+ "versions": [
+  "fr-keepout-v73"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -61,6 +75,12 @@
    "by": "lead",
    "cycle": "20261117-122728-c1",
    "what": "budget +3: GO by rule and q1 confirms (pick 39 v v71 43 v v72 63); step 2 builds v73 = parallel two-price route with DRC pick (1 step), step 3 smoke/version add, step 4 read Referee t1+q1 and per-arm logs."
+  },
+  {
+   "when": "2026-11-17T12:38:30",
+   "by": "builder",
+   "cycle": "20261117-122728-c1",
+   "what": "version fr-keepout-v73 registered"
   }
  ]
 }
