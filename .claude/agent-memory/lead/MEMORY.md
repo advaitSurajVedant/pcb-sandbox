@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Set-1 gain reversed by set 2 (v72 -11 on t, +20 on q: 120-ch 11->28) → no 'gain' in STATUS until all sets in; per-board diag E563](plan_set_gain_reversed_by_second_set.md) — 11-17
 - [Cut step left finished Referee job idle 30 h (v72 q1 unlaunched) → gpu-run status of score bead job first](plan_job_done_idle_after_cut_step.md) — 11-17
 - [Score job's plan.json board list ≠ target board (v72 t1-t3 no Balthazar, q1 only) → check at launch](plan_check_job_board_list_vs_target.md) — 11-15
 - [bd --deps blocks:X = new blocks X (backwards); job done before defer → rule at PLAN; DRC clause failed by control-arm items → override (E560 GO)](plan_bd_deps_blocks_direction.md) — 11-15

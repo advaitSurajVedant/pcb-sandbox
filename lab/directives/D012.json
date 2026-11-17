@@ -4,8 +4,8 @@
  "when": "2026-10-26T10:57:00",
  "source": "to Claude, Oct 26 (pcb 8.4)",
  "status": "planned",
- "reading": "Find a better rule for when to use vias and when not, and how to split routing across layers; on the ExG board the designer clearly plans which signals change layer and where, and we should learn to do the same.",
- "plan": "Aleste and ExG via lines are closed by evidence (E556-E559: the router lays illegal copper on power pins it sees correctly; ExG's walled power pins: necks/gaps/fills E230-E555). Next: E560 on the keyboard board Balthazar, where the designer used 723 vias and we use 59: does a cheaper via (and the designer's layer directions) let the router close its 3 via-cause opens. Builder runs it next cycle, offline, 3 seeds per setting; the bundle plan with rows of vias follows the owner's main-bet answer.",
+ "reading": "Learn when vias help and when they hurt, and how to split work across layers, as the designer of OpenHardwareExG_Shield does.",
+ "plan": "Cheaper vias (v72) have a sign per board: they helped where we lay far fewer vias than the designer (Aleste 13 v 25 opens, Balthazar 1 v 5) and hurt elsewhere (120-channel 28 v 11, PSLab 12 v 9, karabas 12 v 10). A cheaper via on Aleste has no room left (0 of 9). First step: E563 checks offline whether one number from the unrouted board tells the two groups apart; if so, the cheaper via goes only to those boards.",
  "question": "",
  "experiments": [
   "E142",
@@ -65,7 +65,8 @@
   "E559",
   "E560",
   "E561",
-  "E562"
+  "E562",
+  "E563"
  ],
  "result": "",
  "owner_note": "pcb 8.4's via plan (program.md, How we work (8.4); docs/PCB_VIAS.md): the autopsy's order test says which connections between two parts can run side by side on one layer with no via (a bundle) and which must change layer; it counts how many we and the designer kept on one layer, our vias on nets one layer could carry against the designer's, and signal wire on the designer's plane layers. Freerouting's via cost, directions and signal layers are unfrozen. Three experiments start: our bundle and layer plan, planes and via cost, and which signals the designers bundle.",
@@ -501,6 +502,18 @@
    "by": "lead",
    "cycle": "20261116-071414-c1",
    "what": "experiment E562: Aleste: does an even cheaper via (12 or 18) close the via opens that via cost 25 left"
+  },
+  {
+   "when": "2026-11-17T12:06:09",
+   "by": "lead",
+   "cycle": "20261117-093817-c1",
+   "what": "experiment E563: Which board fact, readable before routing, tells where a cheaper via helps (Aleste, Balthazar, P8000) and where it hurts (120-channel, PSLab, karabas, pwm)?"
+  },
+  {
+   "when": "2026-11-17T12:06:31",
+   "by": "lead",
+   "cycle": "20261117-093817-c1",
+   "what": "read: Cheaper vias (v72) have a sign per board: they helped where we lay far fewer vias than the designer (Aleste 13 v 25 opens, Balthazar 1 v 5) and hurt elsewhere (120-channel 28 v 11, PSLab 12 v 9, karabas 12 v 10). A cheaper via on Aleste has no room left (0 of 9). First step: E563 checks offli…"
   }
  ]
 }

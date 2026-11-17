@@ -1,0 +1,54 @@
+{
+ "id": "E563",
+ "title": "Which board fact, readable before routing, tells where a cheaper via helps (Aleste, Balthazar, P8000) and where it hurts (120-channel, PSLab, karabas, pwm)?",
+ "directive": "D012",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The cheaper via pays where the board needs many layer changes (many ratsnest lines cross each other per connection, like Aleste and the keyboard matrix) and costs where it doesn't (vias then block wires). One pre-routing number, ratsnest crossings per connection or a close kin, splits helped from hurt boards.",
+ "change": "No router change. Offline script on the 14 dev-v2-rs2 starter boards scored by v71 and v72: per board, from the unrouted starter board only (pads, nets, layers, outline; never the designer's copper), compute 4-6 numbers: ratsnest (MST) crossings per connection, connections per cm2, copper layers, pads per cm2, share of connections longer than 20 mm, BGA/fine-pitch pad share. Label per board: v72 opens minus v71 opens (t1-t3 mean for the 7 t-boards, q1 single run for the 7 q-boards, flagged). Table + one threshold per feature.",
+ "check": "SEPARATES if one feature with one threshold puts all of Aleste, Balthazar, P8000 on one side and at least 5 of the 6 hurt boards (120-channel, PSLab, karabas, pwm, nunchuk, ExG) on the other, boards with no change (0 v 0) on either side. Then next: version v71 + via cost 25 only on boards over that threshold, scored on all 14 boards. NO-SEPARATION: no single pre-routing number does it; the via-price line closes for D012 with the table as its lesson (a two-run pick inside the time budget is the only shape left, and Aleste runs to its ceiling).",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E185 learned a via cost per board from labels that were run noise (end-of-run pass off) on 20 boards; E331 searched costs at quarter time on PSLab/120-channel. Here the labels are full runs that repeat (v71 x6, v72 x3 on the t-boards) and show a sign per board for one price change; the test is one readable number, not a model, and the designer's via counts are not used as a feature (not available at route time).",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-17T12:08:59",
+   "cycle": "20261117-093817-c1",
+   "by": "builder",
+   "note": "offline features table crossings/conn vs v72-v71 opens"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-17T12:06:09",
+ "by": "lead",
+ "cycle": "20261117-093817-c1",
+ "similar": [
+  {
+   "id": "E561",
+   "score": 0.34
+  },
+  {
+   "id": "E167",
+   "score": 0.26
+  },
+  {
+   "id": "E550",
+   "score": 0.26
+  }
+ ],
+ "tasks": [],
+ "target": "via on Aleste, BalthazarKeyboard, 120-channel, PSLab, karabas-nano: via cost 25 (v72) v 50 (v71) opens: Aleste 13-14 v 25-26, Balthazar 1 v 5, P8000 1 v 2, but 120-channel 28 v 11 (history 11-18), PSLab 12 v 9, karabas 12 v 10, pwm 6 v 4; 14 boards 89-90 v 80-81; per-board best of the two 63-64",
+ "history": [
+  {
+   "when": "2026-11-17T12:06:09",
+   "by": "lead",
+   "cycle": "20261117-093817-c1",
+   "what": "created"
+  }
+ ]
+}

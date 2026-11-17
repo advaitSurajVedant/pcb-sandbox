@@ -25,11 +25,11 @@
    "note": "NO-ROOM: 0 of 9 Aleste via opens (t3; 6 in t1/t2) have a clear legal 2-leg via spot; 7 of 9 new vs v71"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The via room on Aleste is the part that fails, not the price: of the 9 via opens left by via cost 25 (v72 t3), 0 have a legal via spot reachable on one layer from one end and on the other layer from the other end (12-666 legal spots each, single legs reach, never the same spot; offline raster, s1). An even cheaper via (12/18) has nowhere to put the via, so arm s2 was not run. 7 of the 9 are new i…",
  "created": "2026-11-17T07:05:43",
  "by": "lead",
  "cycle": "20261116-071414-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261116-071414-c1",
    "what": "budget +1: launch is two steps (commit launcher, then gpu-run) plus offline s1 and the read"
+  },
+  {
+   "when": "2026-11-17T12:02:57",
+   "by": "lead",
+   "cycle": "20261117-093817-c1",
+   "what": "stopped: The via room on Aleste is the part that fails, not the price: of the 9 via opens left by via cost 25 (v72 t3), 0 have a legal via spot reachable on one layer from one end and on the other layer from the other end (12-666 legal spots each, single legs reach, never the same spot; offline ras…"
   }
- ]
+ ],
+ "ended": "2026-11-17T12:02:57"
 }

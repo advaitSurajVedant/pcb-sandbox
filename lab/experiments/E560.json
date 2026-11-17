@@ -25,13 +25,13 @@
    "note": "register v72 = v71 + via cost 25"
   }
  ],
- "status": "scoring",
+ "status": "done",
  "versions": [
   "fr-keepout-v72"
  ],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "no-gain",
+ "result": "v72 (v71 + via cost 25), 3 dev runs + q1 on 7 near-clean boards, 0 shorts. t1-t3: Aleste 14/14/13 v 25/26/26 (gained), P8000 1 v 2, karabas 12 x3 v 10 (real +2, lost). q1 v v71 q1: Balthazar 1 v 5 (gain, <=1 met), 120-ch 28 v 11 (+17, band 11-18), PSLab 12 v 9 (band 7-10), pwm 6 v 4 (band 4-5), nunchuk 3 v 2, ExG 12 v 11, poncho 1 v 1; q1 opens 63 v 43. Prereg GAIN fails on 120-ch, PSLab, pwm, karabas. 120-ch +17 autopsy: free 2->7, via 6->19, wires 3->2 (mostly via cause, run 1046s v 1275s). Balthazar courtyards_overlap: 4 in the scored row in both v71 and v72 (not new). Bundle score q1 .322->.409, vias Balthazar 59->107 (designer 723). q2 repeat not run (single runs; feeds E563 only).",
+ "lesson": "Halving via cost helps boards with far fewer vias than designer (Aleste -12, Balthazar -4) but opens via/free failures elsewhere (120-ch +17, PSLab +3, karabas +2); net 63 v 43 on q, no global gain; v71 stays base.",
  "created": "2026-11-15T12:04:52",
  "by": "lead",
  "cycle": "20261115-115541-c1",
@@ -69,6 +69,90 @@
    "by": "builder",
    "cycle": "20261115-123559-c1",
    "what": "version fr-keepout-v72 registered"
+  },
+  {
+   "when": "2026-11-17T12:13:11",
+   "by": "referee",
+   "cycle": "20261117-093817-c1",
+   "what": "verdict no-gain: v72 (v71 + via cost 25), 3 dev runs + q1 on 7 near-clean boards, 0 shorts. t1-t3: Aleste 14/14/13 v 25/26/26 (gained), P8000 1 v 2, karabas 12 x3 v 10 (real +2, lost). q1 v v71 q1: Balthazar 1 v 5 (gain, <=1 met), 120-ch 28 v 11 (+17, band 11-18), PSLab 12 v 9 (band 7-10), pwm 6 v…"
   }
- ]
+ ],
+ "ended": "2026-11-17T12:13:11",
+ "diagnosis": {
+  "run": "fr-keepout@v72-e14-q1",
+  "suite": "dev-v2-rs2",
+  "totals": {
+   "free": 8,
+   "via": 21,
+   "wires": 19,
+   "walled": 15
+  },
+  "opens": 63,
+  "unclean": 7,
+  "boards": {
+   "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield": {
+    "opens": 12,
+    "classes": {
+     "free": 1,
+     "via": 0,
+     "wires": 2,
+     "walled": 9
+    }
+   },
+   "pcbench__kitspace_120-channel-test-board": {
+    "opens": 28,
+    "classes": {
+     "free": 7,
+     "via": 19,
+     "wires": 2,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_BalthazarKeyboard3-keycaps": {
+    "opens": 1,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 0,
+     "walled": 1
+    }
+   },
+   "pcbench__kitspace_PSLab": {
+    "opens": 12,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 12,
+     "walled": 0
+    }
+   },
+   "pcbench__nunchuk_rf_hw_NunchukRF_V3": {
+    "opens": 3,
+    "classes": {
+     "free": 0,
+     "via": 1,
+     "wires": 2,
+     "walled": 0
+    }
+   },
+   "pcbench__ponchoeduciaaiot_ponchoeduciaaiot": {
+    "opens": 1,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 1,
+     "walled": 0
+    }
+   },
+   "pcbench__pwm-2420-lus_pwm-2420-lus": {
+    "opens": 6,
+    "classes": {
+     "free": 0,
+     "via": 1,
+     "wires": 0,
+     "walled": 5
+    }
+   }
+  }
+ }
 }
