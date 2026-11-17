@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 26 (pcb 8.4)",
  "status": "planned",
  "reading": "The owner wants a rule for when vias help and when they hurt, and how to split the board's work, readable before routing (ExG: the designer chooses where to change layer).",
- "plan": "E563 found no clean split on crossings; density (connections per cm2) split 7/7 on our boards. E564 tests that one fixed cutoff offline on 22 other boards already routed at both via prices; if it holds, a confirm run on our current router, then a version.",
+ "plan": "Two rules read before routing failed (crossings E563, density E564: right on 6 of 11 boards). E565 tests picking the via price after routing: route at both prices, keep the board with fewer legal opens, against a best-of-two-runs control so luck can't pass as a gain. If it fails, the via price line is done; note ExG's opens are walled-in pads, not vias.",
  "question": "",
  "experiments": [
   "E142",
@@ -67,7 +67,8 @@
   "E561",
   "E562",
   "E563",
-  "E564"
+  "E564",
+  "E565"
  ],
  "result": "",
  "owner_note": "pcb 8.4's via plan (program.md, How we work (8.4); docs/PCB_VIAS.md): the autopsy's order test says which connections between two parts can run side by side on one layer with no via (a bundle) and which must change layer; it counts how many we and the designer kept on one layer, our vias on nets one layer could carry against the designer's, and signal wire on the designer's plane layers. Freerouting's via cost, directions and signal layers are unfrozen. Three experiments start: our bundle and layer plan, planes and via cost, and which signals the designers bundle.",
@@ -527,6 +528,18 @@
    "by": "lead",
    "cycle": "20261117-121351-c1",
    "what": "read: E563 found no clean split on crossings; density (connections per cm2) split 7/7 on our boards. E564 tests that one fixed cutoff offline on 22 other boards already routed at both via prices; if it holds, a confirm run on our current router, then a version."
+  },
+  {
+   "when": "2026-11-17T12:23:08",
+   "by": "lead",
+   "cycle": "20261117-122002-c1",
+   "what": "experiment E565: Via price picked after routing: route at via cost 50 and 25, keep the result with fewer legal opens"
+  },
+  {
+   "when": "2026-11-17T12:23:18",
+   "by": "lead",
+   "cycle": "20261117-122002-c1",
+   "what": "read: Two rules read before routing failed (crossings E563, density E564: right on 6 of 11 boards). E565 tests picking the via price after routing: route at both prices, keep the board with fewer legal opens, against a best-of-two-runs control so luck can't pass as a gain. If it fails, the via pric…"
   }
  ]
 }

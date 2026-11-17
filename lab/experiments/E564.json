@@ -19,11 +19,11 @@
    "note": "offline cutoff 2.78 on E185 22 boards"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The pre-routing predictor is the part that failed again (after crossings in E563): the fixed density cutoff 2.78 conn/cm2 on 20 usable E185 boards (v40, one run per cost) totals 1194 opens v always-50 1196 v always-25 1199, and picks the lower cost on 6 of 11 boards where |diff|>=2 (0.55 < 2/3 pre-registered). Caveat: E185 labels are one run per cost, near run noise. Via price by board read befor…",
  "created": "2026-11-17T12:16:55",
  "by": "lead",
  "cycle": "20261117-121351-c1",
@@ -41,6 +41,13 @@
    "by": "lead",
    "cycle": "20261117-121351-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-17T12:22:56",
+   "by": "lead",
+   "cycle": "20261117-122002-c1",
+   "what": "stopped: The pre-routing predictor is the part that failed again (after crossings in E563): the fixed density cutoff 2.78 conn/cm2 on 20 usable E185 boards (v40, one run per cost) totals 1194 opens v always-50 1196 v always-25 1199, and picks the lower cost on 6 of 11 boards where |diff|>=2 (0.55 <…"
   }
- ]
+ ],
+ "ended": "2026-11-17T12:22:56"
 }
