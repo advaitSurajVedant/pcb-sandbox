@@ -19,11 +19,11 @@
    "note": "offline features table crossings/conn vs v72-v71 opens"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The pre-registered board fact is the part that failed: ratsnest crossings per connection split the 7 labelled boards 5 of 7 at best (>=1.03); karabas 3.68 and PSLab 1.42 sit inside the helped range (Aleste 5.64, P8000 2.44, Balthazar 1.28). By the pre-registered rule that is NO-SEPARATION. Connections per cm2 split 7/7 (helped <=2.51, hurt >=4.16), but it was one of several features searched on 7…",
  "created": "2026-11-17T12:06:09",
  "by": "lead",
  "cycle": "20261117-093817-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261117-093817-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-11-17T12:16:54",
+   "by": "lead",
+   "cycle": "20261117-121351-c1",
+   "what": "stopped: The pre-registered board fact is the part that failed: ratsnest crossings per connection split the 7 labelled boards 5 of 7 at best (>=1.03); karabas 3.68 and PSLab 1.42 sit inside the helped range (Aleste 5.64, P8000 2.44, Balthazar 1.28). By the pre-registered rule that is NO-SEPARATION.…"
   }
- ]
+ ],
+ "ended": "2026-11-17T12:16:54"
 }

@@ -1,0 +1,46 @@
+{
+ "id": "E564",
+ "title": "D012: does one fixed density cutoff (connections per cm2 < 2.78, cheaper via below it) pick the better via price on 22 boards it was not fitted on?",
+ "directive": "D012",
+ "line": "",
+ "lever": "layers",
+ "hypothesis": "Cheaper vias help sparse boards (room for the extra vias) and hurt dense ones (the extra vias take the room other connections need: 120-ch via opens 6->19). A cutoff fixed at 2.78 connections per cm2 from E563 picks the better price on boards it never saw.",
+ "change": "Step 1 offline, no router run: compute connections per cm2 (scripts/e563_features.py) on the 22 E185 training boards (runs/builder/e185/rows, Router v40 at via cost default=50, 25, 12, 100, one run each); apply the cutoff 2.78 unchanged; compare the rule's total opens with always-50 and always-25. Step 2 only if PREDICTS: a held-out confirm run plan on v71 (not a version yet).",
+ "check": "Pre-registered, cutoff fixed at 2.78, no re-fit. PREDICTS if (a) the rule's total opens on the boards with a sane outline beat both always-50 and always-25, and (b) on boards where |opens(25)-opens(50)| >= 2 the rule picks the lower one on at least 2/3. Boards with density 2.5-3.2 are reported but count for neither side. Any board with an implausible outline area (density > 50, as nunchuk's 745) is dropped and listed. Else NO: the via-price-by-board line closes for D012. v40 is not v71, so PREDICTS earns a confirm run, not a version.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E185 trained a model on noisy per-board labels (lesson: labels look like run noise); E563 only tabulated 7 dev boards. This tests one fixed pre-route cutoff, chosen before looking, on E185's 22 boards that the cutoff was not fitted on.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-11-17T12:18:43",
+   "cycle": "20261117-121351-c1",
+   "by": "builder",
+   "note": "offline cutoff 2.78 on E185 22 boards"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-11-17T12:16:55",
+ "by": "lead",
+ "cycle": "20261117-121351-c1",
+ "similar": [
+  {
+   "id": "E563",
+   "score": 0.28
+  }
+ ],
+ "tasks": [],
+ "target": "via on Aleste, BalthazarKeyboard, P8000 v 120-channel, PSLab, karabas-nano, pwm: via cost 25 (v72) v 50 (v71): Aleste 13-14 v 25-26, Balthazar 1 v 5, P8000 1 v 2, but 120-ch 28 v 11 (via opens 6->19), PSLab 12 v 9, karabas 12 v 10, pwm 6 v 4; 14 boards 89-90 v 80-81; per-board best ~64",
+ "history": [
+  {
+   "when": "2026-11-17T12:16:55",
+   "by": "lead",
+   "cycle": "20261117-121351-c1",
+   "what": "created"
+  }
+ ]
+}
