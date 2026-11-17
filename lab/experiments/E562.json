@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E331/E500 ran via cost on PSLab and 120-channel, which never moved; E143/E185 before v71. v72 is the first time a board responded to via price (Aleste -12 in 3/3); no arm below 25 has run on Aleste (E560 quarter arm ran on Balthazar only)",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-11-17T07:08:22",
+   "cycle": "20261116-071414-c1",
+   "by": "builder",
+   "note": "list Aleste via opens, check legal via spot offline"
+  },
+  {
+   "when": "2026-11-17T07:17:43",
+   "cycle": "20261116-071414-c1",
+   "by": "builder",
+   "note": "NO-ROOM: 0 of 9 Aleste via opens (t3; 6 in t1/t2) have a clear legal 2-leg via spot; 7 of 9 new vs v71"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
