@@ -1,1 +1,1 @@
-{"cycle": "20261117-184553-c1", "action": "continue", "retry_step": "", "reason": "builder and referee idle by plan while the live v73 scoring job (heartbeat fresh) runs to ~06:00 11-18; no stale claims", "human": ""}
+{"cycle": "20261117-215338-c1", "action": "continue", "retry_step": "", "reason": "builder and referee idle by plan while the live v73 scoring job (heartbeat fresh, ETA ~06:00 11-18) runs; queues clean, no stale claims", "human": ""}
