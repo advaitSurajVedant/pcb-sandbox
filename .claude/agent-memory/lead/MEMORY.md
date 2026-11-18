@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Wrapper deletes arm logs (v73 arm A karabas 14 v v71 10, B = v72 exactly) → load clause overridden; spec per-arm info kept](plan_wrapper_deletes_arm_logs.md) — 11-17
 - [Two-arm job read mid-run: e565 line in each board's candidate.log; boards serial, ETA = sum of budgets (v73 ~17 h)](plan_early_arm_read_from_candidate_log.md) — 11-17
 - [Two-arm pick GO (E565): harness kills at budget_s, boards use >=92% -> parallel arms full budget; q1 'lacks field' = wrong boards](plan_two_arm_pick_parallel_not_half_time.md) — 11-17
 - [Pre-routing predictors failed (E563/E564) → post-hoc pick of both prices v best-of-two control (E565); exp new: --title/--hypothesis](plan_predictor_failed_try_post_hoc_pick.md) — 11-17
