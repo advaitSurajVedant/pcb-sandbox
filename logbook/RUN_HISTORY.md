@@ -612,3 +612,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-13 08:33 | referee | ok | 19 | 34/6.5k (708.9k) | 2 | 0 | 453a99316 | I launched the E530 screen of v70 (v69 with the stored trunks turned off) as a background… |
 | | logbook | | | | | | 4b9f3b6b0 | run history and failures updated |
 
+job-wait e14-v73-r1234-20261117-123941 180
