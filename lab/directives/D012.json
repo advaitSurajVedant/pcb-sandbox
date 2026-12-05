@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 26 (pcb 8.4)",
  "status": "planned",
  "reading": "The owner wants us to know when a layer change (via) helps and when it hurts, and how to split connections between layers the way the ExG designer does: not just fewer or more vias but the right ones, with signals that belong together kept together, and cleaner boards that use every layer well.",
- "plan": "The measuring is done and shows two halves. One: designers change layer in groups, in rows (27% of their layer changes, 14% of ours); every try at that half failed and has no new idea today. Two: we drop short single wires to another layer where the designer keeps them on the top layer (level in total, 379 against 341 on the hard boards, but 18 against 2 on the new teensy-fx board). A new experiment (E576) starts on that half this cycle: a clean-up pass after routing that puts such a wire back on one layer when a legal path exists; first step counts, on stored boards, how many can go. It makes boards cleaner and will not raise the number of clean boards. Beside it a bug check (E577): one new 2-layer board is routed with its whole back layer unused. Correction: this morning's '30% of the designer's side-by-side wiring on the new ExG-type board' rests on one group of 4 wires and is too thin; the hard-board figure is 48%.",
+ "plan": "Two halves. Designers change layer in groups, in rows (27% of their layer changes, 14% of ours): every try failed, no new idea today. Our single wires dropped to another layer where the designer keeps one layer: a clean-up pass after routing (E576) could put back only 20 of 435 such layer changes on 24 boards (4.6%), because the wires already laid block the one-layer path. Holding such nets to one layer during routing was tried before (E142, E145) and failed too. Next: the bug check on the one 2-layer board routed with its back layer unused (E577, this evening). There is no new idea for the rest yet; the next strategy step must find one or say plainly why none fits.",
  "question": "",
  "experiments": [
   "E142",
@@ -632,6 +632,18 @@
    "by": "lead",
    "cycle": "20261205-153850-c1",
    "what": "read: The measuring is done and shows two halves. One: designers change layer in groups, in rows (27% of their layer changes, 14% of ours); every try at that half failed and has no new idea today. Two: we drop short single wires to another layer where the designer keeps them on the top layer (level…"
+  },
+  {
+   "when": "2026-12-05T15:53:44",
+   "by": "lead",
+   "cycle": "20261205-155215-c1",
+   "what": "read: Two halves. Designers change layer in groups, in rows (27% of their layer changes, 14% of ours): every try failed, no new idea today. Our single wires dropped to another layer where the designer keeps one layer: the clean-up pass after routing (E576) could put back only 20 of 435 such layer c…"
+  },
+  {
+   "when": "2026-12-05T15:57:10",
+   "by": "lead",
+   "cycle": "20261205-155215-c1",
+   "what": "read: Two halves. Designers change layer in groups, in rows (27% of their layer changes, 14% of ours): every try failed, no new idea today. Our single wires dropped to another layer where the designer keeps one layer: a clean-up pass after routing (E576) could put back only 20 of 435 such layer cha…"
   }
  ]
 }

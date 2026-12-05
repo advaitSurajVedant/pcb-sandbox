@@ -19,11 +19,11 @@
    "note": "offline count of lone needless vias and one-layer re-lay replay"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The one-layer re-lay path search is the part that fails: of 435 lone vias (ours>0, designer 0, not bundled, not power) on 24 boards (v74 t1+q1 + 12 fresh), the finisher maze found a one-layer path for 31 nets and removed 20 vias (4.6%), >=25% on only 2 boards (Hillhacks 2, PSLab 1); 0 new opens, 0 new DRC. 'No path' with neighbours fixed blocks nearly all (Aleste 28/33 nets, karabas 17/18, mppt 1…",
  "created": "2026-12-05T15:42:55",
  "by": "lead",
  "cycle": "20261205-153850-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261205-153850-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-12-05T15:53:37",
+   "by": "lead",
+   "cycle": "20261205-155215-c1",
+   "what": "stopped: The one-layer re-lay path search is the part that fails: of 435 lone vias (ours>0, designer 0, not bundled, not power) on 24 boards (v74 t1+q1 + 12 fresh), the finisher maze found a one-layer path for 31 nets and removed 20 vias (4.6%), >=25% on only 2 boards (Hillhacks 2, PSLab 1); 0 new…"
   }
- ]
+ ],
+ "ended": "2026-12-05T15:53:37"
 }
