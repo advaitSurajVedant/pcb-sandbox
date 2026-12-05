@@ -612,3 +612,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-14 12:55 | referee | ok | 16 | 28/5.0k (536.6k) | 2 | 0 | 8c77efe5b | I launched the v71 scoring job for pcb-nigxm (E538), and it is running now. It hasn't sco… |
 | | logbook | | | | | | c2551c471 | run history and failures updated |
 
+job-wait e567-k3-20261205-084910 102
