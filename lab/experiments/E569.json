@@ -19,11 +19,11 @@
    "note": "diagnose tail opens: gap/pour defects in v73"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "E422's two defects are still in v73 but are not what walls the tail: the finisher gap (max over all net classes) explains 1 of 9 last opens (poncho GND; needed 3), our wrong-net pour 1 (poncho; needed 2); the 5 walled rows (pwm GND x4, Balthazar J1-Pad2) have 0 free mm2 at one end at both gaps (pad walls); nunchuk's 2 sit behind 3 nets each. Fixing both makes 0 boards clean. One lead: P8000 VCC (…",
  "created": "2026-12-04T17:03:51",
  "by": "lead",
  "cycle": "20261204-170030-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261204-170030-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-12-04T17:13:09",
+   "by": "lead",
+   "cycle": "20261204-171052-c1",
+   "what": "stopped: E422's two defects are still in v73 but are not what walls the tail: the finisher gap (max over all net classes) explains 1 of 9 last opens (poncho GND; needed 3), our wrong-net pour 1 (poncho; needed 2); the 5 walled rows (pwm GND x4, Balthazar J1-Pad2) have 0 free mm2 at one end at both…"
   }
- ]
+ ],
+ "ended": "2026-12-04T17:13:09"
 }
