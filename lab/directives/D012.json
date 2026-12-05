@@ -4,8 +4,8 @@
  "when": "2026-10-26T10:57:00",
  "source": "to Claude, Oct 26 (pcb 8.4)",
  "status": "planned",
- "reading": "The owner wants us to know when a layer change (via) helps and when it hurts, and how to split the connections between layers, the way the ExG designer clearly does; not just fewer or more vias but the right ones.",
- "plan": "E567 ended (karabas: running two router copies side by side costs 2 connections through machine load; no version). E573 carries the measuring half only: on 12 boards no test has used, it counts where we need a via that fits and how our vias compare with the designer's on nets one layer could carry, to see whether our via mistakes are the same on new boards. The fixing half needs a new experiment; most via shapes are already closed (via price, via spots, layer plan), so the lead asked for a strategy step today to pick it.",
+ "reading": "The owner wants us to know when a layer change (via) helps and when it hurts, and how to split connections between layers the way the ExG designer does: not just fewer or more vias but the right ones, with signals that belong together kept together.",
+ "plan": "New boards no test has used (12) show the same picture as our usual hard boards: counted over all of them we use about as many needless layer changes as the designers (39 against 34; on the hard boards 379 against 341), so the gap is not the number of layer changes. It is where wires that belong together go: on the new ExG-type board we keep only 30% of the designer's side-by-side wiring. One board (teensy-fx) does use 18 needless layer changes where the designer used 2. Next step (this cycle, measure only, no routing): which wires those 18 are, which ExG groups we split and how, and why the epapercard board leaves 15 connections that need a layer change. The fixing experiment is chosen right after from these numbers (stronger-model planning step asked today).",
  "question": "",
  "experiments": [
   "E142",
@@ -606,6 +606,12 @@
    "by": "lead",
    "cycle": "20261205-104204-c1",
    "what": "read: E567 ended (karabas: running two router copies side by side costs 2 connections through machine load; no version). E573 carries the measuring half only: on 12 boards no test has used, it counts where we need a via that fits and how our vias compare with the designer's on nets one layer could…"
+  },
+  {
+   "when": "2026-12-05T14:35:59",
+   "by": "lead",
+   "cycle": "20261205-143133-c1",
+   "what": "read: New boards no test has used (12) show the same picture as our usual hard boards: counted over all of them we use about as many needless layer changes as the designers (39 against 34; on the hard boards 379 against 341), so the gap is not the number of layer changes. It is where wires that bel…"
   }
  ]
 }
