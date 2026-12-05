@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Slot held empty on an owner question Direction already answered (11-14) → re-read Direction; short tail = clean boards (E566); e565 line in s0/](plan_owner_question_stale_after_direction_change.md) — 12-04
 - [Disk 34->13 GB in 3 h from another project's trace files (~/lanesim, ~/.claude/jobs) → find -newermt, [human] line](plan_disk_growth_outside_repo.md) — 11-18
 - [Per-arm JSON: errors static, runtime_s same on 3 boards (v73 t2); arm A not repeatable → check fields, restate override basis](plan_portfolio_arm_fields_shared.md) — 11-17
 - [Wrapper deletes arm logs (v73 arm A karabas 14 v v71 10, B = v72 exactly) → load clause overridden; spec per-arm info kept](plan_wrapper_deletes_arm_logs.md) — 11-17

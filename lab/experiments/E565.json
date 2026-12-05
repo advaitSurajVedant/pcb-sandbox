@@ -7,7 +7,7 @@
  "hypothesis": "Picking per board, after routing, the via price (50 = v71, 25 = v72) whose result has fewer legal opens beats an equal-cost control (best of two v71 runs) by more than run noise, so the gain is the via price and not a second try.",
  "change": "None in step 1 (offline on runs/eval/fr-keepout@v71-e14-{t1,t2,t3,q1} and @v72-e14-*). Step 2 only on GO: a sequential two-price route inside each board's time budget, pick by kicad DRC with the input's project rules (eval/drc.py rules_from=input).",
  "check": "Per board, Referee tiers.detail.unconnected_legal: portfolio = min(v71 tX, v72 tX) per set index; control = min of two v71 runs (t1/t2, t1/t3, t2/t3 averaged). GO if portfolio total beats control total by >= 5 opens over intersected boards AND on >= 1 board where v71 and v72 differ beyond noise (120-ch, Aleste) portfolio beats control by >= its noise band. Fewer than 6 intersected boards: stop, no total. Else stop: picking by via cost = picking the better of two runs; D012 done branch (3rd shape after E563, E564).",
- "budget": 4,
+ "budget": 6,
  "why_budget": "",
  "why_new": "Not a predictor (E563, E564) and not a learned model (E185): a pick after routing from the board's own legal result, with a same-cost replicate control so run noise cannot pass as a via-price gain.",
  "bugfix": "",
@@ -37,13 +37,13 @@
    "note": "smoke 400s: srambo_1 A10 B4 -> B; tiny-8088 A0 B0 -> A; pick_s 1.1-1.5; v73 registered"
   }
  ],
- "status": "scoring",
+ "status": "done",
  "versions": [
   "fr-keepout-v73"
  ],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "gain",
+ "result": "Win rule (2) met: v73 t1-t3 26/26/26 v v71 37/38/38 (-11..-12); q1 37 v 43 (-6); 0 shorts in all 4 runs and all arms. Gains: Aleste 13 v 25-26 (arm B picked 3/3; arm A 20/28/31), Balthazar 1 v 5, 120-ch 11 v 11-18 (arm A 11 picked; arm B 29), PSLab 8 v 9, ExG 10, pwm 4. Loss: karabas 12 v 10 (arm A 14, B 12; B picked). Via cause 21-22 -> 12 (t), 11 -> 6 (q1); wires 15 -> 13 / 15; walled 12 -> 13; free 1 / 5 -> 3. Per-arm errors/runtime_s identical per board: not independent. Arm A != v71 (karabas 14 v 10, Aleste drift), so pick value shows on q1 only (120-ch, PSLab, ExG, nunchuk, pwm pick A; Balthazar, Aleste, P8000 pick B). q1 single run.",
+ "lesson": "Pick of two via prices works: arm A holds 120-ch (11) where v72 alone 28, arm B holds Aleste (13) where v71 25; remaining loss karabas 12 v 10 = arm A drift (14) not the pick rule; wires 13-15 and walled 13 untouched.",
  "created": "2026-11-17T12:23:08",
  "by": "lead",
  "cycle": "20261117-122002-c1",
@@ -81,6 +81,96 @@
    "by": "builder",
    "cycle": "20261117-122728-c1",
    "what": "version fr-keepout-v73 registered"
+  },
+  {
+   "when": "2026-12-04T16:50:29",
+   "by": "lead",
+   "cycle": "20261204-164544-c1",
+   "what": "budget +2: v73 finished scoring; after the verdict one build step fixes the normal-price copy inside the pick (karabas 14 v 10 alone) and keeps both copies on disk, one step registers it"
+  },
+  {
+   "when": "2026-12-04T16:59:51",
+   "by": "referee",
+   "cycle": "20261204-164544-c1",
+   "what": "verdict gain: Win rule (2) met: v73 t1-t3 26/26/26 v v71 37/38/38 (-11..-12); q1 37 v 43 (-6); 0 shorts in all 4 runs and all arms. Gains: Aleste 13 v 25-26 (arm B picked 3/3; arm A 20/28/31), Balthazar 1 v 5, 120-ch 11 v 11-18 (arm A 11 picked; arm B 29), PSLab 8 v 9, ExG 10, pwm 4. Loss: karabas…"
   }
- ]
+ ],
+ "ended": "2026-12-04T16:59:51",
+ "diagnosis": {
+  "run": "fr-keepout@v73-e14-q1",
+  "suite": "dev-v2-rs2",
+  "totals": {
+   "free": 3,
+   "via": 6,
+   "wires": 15,
+   "walled": 13
+  },
+  "opens": 37,
+  "unclean": 7,
+  "boards": {
+   "pcbench__OpenHardwareExG_Shield_OpenHardwareExG_Shield": {
+    "opens": 10,
+    "classes": {
+     "free": 1,
+     "via": 0,
+     "wires": 1,
+     "walled": 8
+    }
+   },
+   "pcbench__kitspace_120-channel-test-board": {
+    "opens": 11,
+    "classes": {
+     "free": 2,
+     "via": 6,
+     "wires": 3,
+     "walled": 0
+    }
+   },
+   "pcbench__kitspace_BalthazarKeyboard3-keycaps": {
+    "opens": 1,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 0,
+     "walled": 1
+    }
+   },
+   "pcbench__kitspace_PSLab": {
+    "opens": 8,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 8,
+     "walled": 0
+    }
+   },
+   "pcbench__nunchuk_rf_hw_NunchukRF_V3": {
+    "opens": 2,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 2,
+     "walled": 0
+    }
+   },
+   "pcbench__ponchoeduciaaiot_ponchoeduciaaiot": {
+    "opens": 1,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 1,
+     "walled": 0
+    }
+   },
+   "pcbench__pwm-2420-lus_pwm-2420-lus": {
+    "opens": 4,
+    "classes": {
+     "free": 0,
+     "via": 0,
+     "wires": 0,
+     "walled": 4
+    }
+   }
+  }
+ }
 }

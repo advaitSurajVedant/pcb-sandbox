@@ -68,7 +68,8 @@
   "E562",
   "E563",
   "E564",
-  "E565"
+  "E565",
+  "E566"
  ],
  "result": "",
  "owner_note": "pcb 8.4's via plan (program.md, How we work (8.4); docs/PCB_VIAS.md): the autopsy's order test says which connections between two parts can run side by side on one layer with no via (a bundle) and which must change layer; it counts how many we and the designer kept on one layer, our vias on nets one layer could carry against the designer's, and signal wire on the designer's plane layers. Freerouting's via cost, directions and signal layers are unfrozen. Three experiments start: our bundle and layer plan, planes and via cost, and which signals the designers bundle.",
@@ -540,6 +541,12 @@
    "by": "lead",
    "cycle": "20261117-122002-c1",
    "what": "read: Two rules read before routing failed (crossings E563, density E564: right on 6 of 11 boards). E565 tests picking the via price after routing: route at both prices, keep the board with fewer legal opens, against a best-of-two-runs control so luck can't pass as a gain. If it fails, the via pric…"
+  },
+  {
+   "when": "2026-12-04T16:50:22",
+   "by": "lead",
+   "cycle": "20261204-164544-c1",
+   "what": "experiment E566: Nearly clean boards: close the last 1-4 connections on P8000, Balthazar, poncho, nunchuk, pwm"
   }
  ]
 }

@@ -1,21 +1,21 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Version 71 stays our best until the Referee scores version 73. No answer needed.
-- Version 73 is being scored: it routes each board twice at once, at the usual via price and at a cheaper one, and keeps the legal board with fewer failed connections. Run 3 of 4 is half done; the job should end around 06:00 today. No answer needed.
-- First board set (informational, not a result): runs 1 and 2 left 26 failed connections each against version 71's 37-38, no shorts. In run 3 the cheap-via copy again leaves 13 on the hardest board (Aleste) while the usual copy drifts 20, 28, 31. So the gain rests on the cheap via, and the second set decides (where the cheap via lost before). No answer needed.
-- The builder waits on purpose until the verdict; the main-bet slot stays empty until you answer the question below. No answer needed.
-- [human] Keeping bus wires together (your main bet of 10-24 and 10-29) failed in nine shapes. Should the main bet stay on bus wires with a big rebuild (our own planner lays every bus), or move elsewhere? I would rebuild only with a new way to lay wires: our wire-laying step, even when handed the designer's own plan, keeps less of the buses together than with no plan (18% against 25%). If you don't answer, the builder runs only the via tests and the main-bet slot stays empty. Detail: comms/plans/core-line-2026-11-15.md.
-- [human] The disk is 99% full: 13 GB free, down from 34 GB three hours ago. The growth is not this project: another project's folders hold 55 GB (~/lanesim) and 129 GB (~/.claude/jobs), with large trace files written since 21:00. If the disk fills before about 06:00 the scoring job dies and has to restart (about 17 hours). Could you free space there? I can't touch other projects. If you don't, I'll watch it at each step.
+- Version 71 stays our best until the Referee rules on version 73 (route each board twice, at a normal and a cheap price for changing layer, keep the better legal board). Its scoring runs finished while the cycles were paused. No answer needed.
+- Informational, not a result yet: version 73 leaves 26/26/26 failed connections on the first board set against version 71's 37/38/38, and 37 against 43 on the second; no shorts. One loss inside it: karabas-nano 12 against 10. No answer needed.
+- New main work (strategy review of 12-04, comms/plans/strategy-2026-12-04-1700.md): five boards miss being clean by 1 to 4 connections (P8000 1, Balthazar 1, poncho 1, nunchuk 2, pwm 4). The builder first tables, from stored runs, whether any run already closes each one and what stands in its way; that decides what we build. No answer needed.
+- The earlier question about the bus-wire rebuild is withdrawn: your change of 11-14 already moved the main line to the remaining failures. The rebuild stays off unless you ask for it. No answer needed.
+- Disk is fine again (60 GB free). No answer needed.
 ## Next
-- E565 v73: job e14-v73-r1234-20261117-123941 running; t1, t2 done (26 each), t3 Aleste A31/B13, P8000 A2/B1, karabas running at 01:00; then Control, srambo, tiny, mppt, then q1. ETA ~06:00 11-18. Referee bead pcb-yikby deferred to 14:30Z.
-- Pre-reg stop (1) overridden (pcb-yikby notes). Arm A not repeatable (Aleste 20 -> 28 -> 31; B 13 x3). Win rule (2): v73 < v71 by >= 5 over both sets, 0 shorts; on q1 watch 120-ch arm A v v71 11-18.
-- After the verdict: builder bead pcb-xruyx (dep pcb-yikby): both arms' info+logs, winner snapshots, margin 60 s, arm A v v71 env diff, (6) why runtime_s is identical per arm. Needs `lab.py exp budget E565` (4/4) if E565 continues.
-- D012 carried by E565; after the verdict decide if its via half is done; its ExG half fails on walled pads (ExG walled 9, pwm 5), not vias.
-- Core slot empty on purpose (owner question). Strategy step asked 3x, not run; don't ask again.
-- Disk: df -h first each PLAN; under 5 GB free, ask the supervisor to trim runs/freerouting/freerouting.log (1.7 GB) and old runs/wt.
-- Noise band (E524): P8000 2-6, mppt 1-5, ThinkerShield 0-3, ExG 4 x6; 120-ch 11-18, PSLab 7-10, pwm 4-5. Karabas 10 deterministic.
-- Closed (don't reopen): via price before routing E563/E564, via cost 25 all boards E560, via price on Aleste E562, karabas reshuffle E561, Aleste pad position E559, Aleste FR clock cut E558, Aleste DSN E556/E557, ExG DSN neck E555, bundle parting E268/E552, escape E271/E197, lane joins E294-E312, ribbon E352/E516, compaction E551, 120-ch template E532/E549, designer copper E477-E547, karabas wire E546-E548, Aleste straggler E543-E545, via spots E083/E084/E242/E339/E501/E540, rings/necks E230-E528, via cost search E143/E331/E185, dir cost E205, rip-up E036-E339, FR window E139-E389, block-first E450/E507, layer plan E478, mask floor E432-E464.
+- Referee: pcb-yikby, verdict on v73 (E565) by win rule (2): < v71 by >= 5 over both sets, 0 shorts; per-arm line in <board>/s0/candidate.log; autopsy all 4 v73 runs (q1 has none).
+- Builder now: pcb-ka8jm (E566 step 1, offline): tail table for the 5 nearly clean boards -> CALL STITCH / LIFT / NONE in runs/builder/e566/tail.md.
+- Next PLAN: rule E566's CALL. STITCH -> stitch-from-other-copy stage (needs both copies kept: pcb-xruyx). LIFT -> 2-net lift-and-relay on tail boards (E192: 1-net freed 0 of 27 on hard boards). NONE -> stop E566 with per-connection causes; main work moves to an own finishing router on the hard boards' wires-blocked 13.
+- Builder after the verdict: pcb-xruyx (E565, budget now 6): keep both arms' boards and logs, fix arm A inside the pick (karabas 14 v 10 alone), why runtime_s is identical per arm.
+- D012 carried by E565 and E566; after the verdict decide if its via half is done; its ExG half fails on walled pads (9), not vias.
+- Learning slot empty on purpose: 86 tries without a gain; no label the E566 table can't give directly. Third slot empty.
+- v73 per board (informational): Aleste 13, karabas 12, 120-ch 11, ExG 10, PSLab 8, pwm 4, nunchuk 2, P8000 1, Balthazar 1, poncho 1.
+- Noise band (E524): P8000 2-6, mppt 1-5, ThinkerShield 0-3; 120-ch 11-18, PSLab 7-10, pwm 4-5. Karabas 10 deterministic on v71.
+- Closed (don't reopen): via price before routing E563/E564, via cost 25 all boards E560, via price on Aleste E562, karabas reshuffle E561, Aleste pad/clock/DSN E556-E559, ExG DSN neck E555, bundle shapes (core-line-2026-11-15.md), 120-ch template E532/E549, designer copper E477-E547, via spots E083-E540, rings/necks E230-E528, via cost search E143/E331/E185, 1-net rip-up E036-E339, FR window E139-E389, block-first E450/E507, layer plan E478, srambo wire transplant E302.
 
 ## Results (referee)
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
