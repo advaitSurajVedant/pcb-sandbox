@@ -8,7 +8,7 @@
 - The bus-wire rebuild stays off unless you ask for it. Disk fine. No answer needed.
 ## Next
 - Referee: pcb-sc2qh running (job e14-v74-r1234-20261204-173441, ~17 h): early read after first P8000 run (e571_hole_clr=1 both arms, VCC not dropped); GAIN = P8000 0 opens 0 DRC on >=2/3, no board past noise band, 0 shorts.
-- Builder: pcb-xruyx (E567 step 2, prep only): step 1 done (two_arm.py, per-arm info/logs kept; static diff found no wrapper bug: arm budget cut ~300 s, two arms at once, work dir, launch path). Now: karabas 3-way launcher + v75/v75h entry files + tiny smoke, no board run. Then pcb-w7eyp (launch, gated by bd dep on pcb-sc2qh and pcb-xruyx). Read at my PLAN: A alone 10 + in pair 14 = LOAD; A alone 14 = BUDGET; both 10 = fixed. Registration would be step 4: extend budget then, with reason.
+- Builder: E567 prep done (scripts/e567_karabas3.py, v75/v75h, tiny smoke ok). Now: both-arms-crash fix in two_arm.run + unit test (offline, 1 step). Then pcb-w7eyp (launch, gated by bd dep on pcb-sc2qh). Read at my PLAN: A alone 10 + in pair 14 = LOAD; A alone 14 = BUDGET; both 10 = fixed. Budget 6 (crash fix, launch, read+register).
 - E571 step 1 GO (informational): P8000 t1-t3 opens -> 0, 0 new DRC; karabas/Aleste/mppt/srambo/tiny unchanged.
 - Next STRATEGY (think asked 17:04, waiting; don't re-ask): main bet after E566 NONE; fallback lift-finisher ~ E132/E259/E411/E419 (failed). Also: D012 ExG half has no carrier.
 - D012: via half answered by E565 (via opens 21-22 -> 12); ExG half open (9 walled pads). Carrier E567.
