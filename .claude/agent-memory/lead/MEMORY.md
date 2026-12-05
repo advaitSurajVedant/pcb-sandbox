@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Launch bead names scripts/X.py → gpu-run refuses (router/eval only, committed): 2 steps; LOAD read = diff arm info.json v alone (E567)](plan_launcher_in_scripts_gpu_run_refuses.md) — 12-05
 - [Long 2x2 job (E575 13.4 h) → run 1 alone w/ net-gain gate, loss clause over both runs; '300 s cap' was e12 pin only](plan_long_two_run_job_gate_run1.md) — 12-05
 - [Main slot empty, routing levers closed → check placement suite's inner router (v40 @300 s while v74 best) → E575; 'never measured' claim: similar first (E307)](plan_router_gains_not_in_end_to_end.md) — 12-05
 - [Single-run "best of N beats kept" gap = run spread (E574 NOISE 2/8, avr_frs band 0-7) → band check first; job done early → unblock launch](plan_single_run_spread_is_noise.md) — 12-05

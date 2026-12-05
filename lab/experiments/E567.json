@@ -49,11 +49,11 @@
    "note": "launched karabas 3-way job e567-k3-20261205-084910"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The part that fails is Freerouting under a sibling arm, not the wrapper settings or the budget: on karabas-nano arm A (= v71) gives 10 opens alone (twice: 3600 s and 3300 s budget, runtime 2162/2196 s) and 14 when run beside arm B (runtime 2377 s, no clock hit). Same settings in both (budget 3234 s, FR cap 2748 s, job timeout 2198 s, threads 1, no extra args); inputs not diffed. Freerouting itsel…",
  "created": "2026-12-04T17:01:27",
  "by": "lead",
  "cycle": "20261204-170030-c1",
@@ -83,6 +83,19 @@
    "by": "lead",
    "cycle": "20261205-084031-c1",
    "what": "budget +1: launch took a step (script had to move under router/ to be runnable as a job); one step left for the launch, one for the read"
+  },
+  {
+   "when": "2026-12-05T10:44:49",
+   "by": "lead",
+   "cycle": "20261205-104204-c1",
+   "what": "stopped: The part that fails is Freerouting under a sibling arm, not the wrapper or the budget: on karabas-nano arm A (= v71) gives 10 opens alone (twice: 3600 s and 3300 s budget, runtime 2162/2196 s) and 14 when run beside arm B (runtime 2377 s, no clock hit). Same budget 3234 s, FR cap 2748 s, j…"
+  },
+  {
+   "when": "2026-12-05T10:47:50",
+   "by": "lead",
+   "cycle": "20261205-104204-c1",
+   "what": "stopped: The part that fails is Freerouting under a sibling arm, not the wrapper settings or the budget: on karabas-nano arm A (= v71) gives 10 opens alone (twice: 3600 s and 3300 s budget, runtime 2162/2196 s) and 14 when run beside arm B (runtime 2377 s, no clock hit). Same settings in both (budg…"
   }
- ]
+ ],
+ "ended": "2026-12-05T10:47:50"
 }

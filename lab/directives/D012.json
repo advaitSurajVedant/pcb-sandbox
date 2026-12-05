@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 26 (pcb 8.4)",
  "status": "planned",
  "reading": "The owner wants us to know when a layer change (via) helps and when it hurts, and how to split the connections between layers, the way the ExG designer clearly does; not just fewer or more vias but the right ones.",
- "plan": "The ceiling table (E572) found no stored setting that helps a third copy in the pick (about 3 connections, under the bar), so it stopped. E567 now carries this: it tests keeping the plain setting's karabas-nano result (10 open v 12) inside the two-price pick, launch after the version 74 job (~10:30). ExG itself: we use 112 vias v the designer's 147 and its 10 opens are power connections walled in by pads. The next strategy step (asked for today) picks the main line, with the via question as a candidate.",
+ "plan": "E567 ended (karabas: running two router copies side by side costs 2 connections through machine load; no version). E573 carries the measuring half only: on 12 boards no test has used, it counts where we need a via that fits and how our vias compare with the designer's on nets one layer could carry, to see whether our via mistakes are the same on new boards. The fixing half needs a new experiment; most via shapes are already closed (via price, via spots, layer plan), so the lead asked for a strategy step today to pick it.",
  "question": "",
  "experiments": [
   "E142",
@@ -73,7 +73,8 @@
   "E567",
   "E568",
   "E569",
-  "E572"
+  "E572",
+  "E573"
  ],
  "result": "",
  "owner_note": "pcb 8.4's via plan (program.md, How we work (8.4); docs/PCB_VIAS.md): the autopsy's order test says which connections between two parts can run side by side on one layer with no via (a bundle) and which must change layer; it counts how many we and the designer kept on one layer, our vias on nets one layer could carry against the designer's, and signal wire on the designer's plane layers. Freerouting's via cost, directions and signal layers are unfrozen. Three experiments start: our bundle and layer plan, planes and via cost, and which signals the designers bundle.",
@@ -599,6 +600,12 @@
    "by": "lead",
    "cycle": "20261205-025631-c1",
    "what": "read: The ceiling table (E572) found no stored setting that helps a third copy in the pick (about 3 connections, under the bar), so it stopped. E567 now carries this: it tests keeping the plain setting's karabas-nano result (10 open v 12) inside the two-price pick, launch after the version 74 job (…"
+  },
+  {
+   "when": "2026-12-05T10:44:59",
+   "by": "lead",
+   "cycle": "20261205-104204-c1",
+   "what": "read: E567 ended (karabas: running two router copies side by side costs 2 connections through machine load; no version). E573 carries the measuring half only: on 12 boards no test has used, it counts where we need a via that fits and how our vias compare with the designer's on nets one layer could…"
   }
  ]
 }
