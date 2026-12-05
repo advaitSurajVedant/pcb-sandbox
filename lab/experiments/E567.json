@@ -7,7 +7,7 @@
  "hypothesis": "Arm A differs from v71 by a wrapper defect (argv, env, inputs or shared temp/state between arms); removing it gives karabas 10 inside the pick and makes the per-arm record true.",
  "change": "Diff arm A's argv/env/inputs against the harness's v71 on karabas; fix the difference; write each arm's own info and logs into the output; keep the unpicked arm's board on disk.",
  "check": "Offline on karabas-nano only: arm A of the fixed wrapper gives 10 opens (as v71) on one run, per-arm errors/runtime_s differ between arms; then a version for the Referee with 0 shorts and karabas <= 10 on t1-t3.",
- "budget": 6,
+ "budget": 7,
  "why_budget": "",
  "why_new": "E565 measured the pick's gain; this fixes a defect E565's verdict found (arm A 14 v 10), no setting changes.",
  "bugfix": "v73 arm A routes karabas-nano to 14 opens every run where v71 alone gives 10; per-arm errors and runtime_s identical in the JSON; arm A not repeatable on Aleste (20 v 28). A wrapper bug, not a setting.",
@@ -41,6 +41,12 @@
    "cycle": "20261205-082944-c1",
    "by": "builder",
    "note": "launch karabas 3-way job"
+  },
+  {
+   "when": "2026-12-05T08:49:15",
+   "cycle": "20261205-084031-c1",
+   "by": "builder",
+   "note": "launched karabas 3-way job e567-k3-20261205-084910"
   }
  ],
  "status": "running",
@@ -71,6 +77,12 @@
    "by": "lead",
    "cycle": "20261204-204449-c1",
    "what": "budget +3: Launch is gated on the v74 Referee job (extra load on the shared machine would confound both karabas reads, E511). Step 4 = offline fix of the both-arms-crash copy error in two_arm.run while waiting; step 5 = launch the karabas 3-way after the v74 verdict; step 6 = read LOAD/BUDGET/FIXED…"
+  },
+  {
+   "when": "2026-12-05T08:44:39",
+   "by": "lead",
+   "cycle": "20261205-084031-c1",
+   "what": "budget +1: launch took a step (script had to move under router/ to be runnable as a job); one step left for the launch, one for the read"
   }
  ]
 }
