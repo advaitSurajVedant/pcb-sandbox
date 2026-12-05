@@ -25,11 +25,11 @@
    "note": "CALL NOISE: best E292 layout lead >=2 below kept band low on 2/8 (LiPoSensor 2, Driverino 3), inside band on 6/8; table runs/e574/table.md; launcher dry-run 60 jobs, ETA 2.7h"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The October placement rows are the part that fails as evidence: the best of 9-12 stored layouts beats the kept layout's 6-run band low by >=2 opens on 2/8 boards (LiPoSensor 2, Driverino 3), 3/8 if avr_frs counts at its later level (band 0-7: 0,0,0 then 7,7,6); inside band on the rest. Each row was routed once, so the October gaps were mostly the kept layout's own run spread (VarGain 8 in Oct v b…",
  "created": "2026-12-05T06:11:11",
  "by": "lead",
  "cycle": "20261205-060734-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261205-060734-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-12-05T08:32:07",
+   "by": "lead",
+   "cycle": "20261205-082944-c1",
+   "what": "stopped: The October placement rows are the part that fails as evidence: the best of 9-12 stored layouts beats the kept layout's 6-run band low by >=2 opens on 2/8 boards (LiPoSensor 2, Driverino 3), 3/8 if avr_frs counts at its later level (band 0-7: 0,0,0 then 7,7,6); inside band on the rest. Eac…"
   }
- ]
+ ],
+ "ended": "2026-12-05T08:32:07"
 }

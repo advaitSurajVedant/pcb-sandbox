@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Single-run "best of N beats kept" gap = run spread (E574 NOISE 2/8, avr_frs band 0-7) → band check first; job done early → unblock launch](plan_single_run_spread_is_noise.md) — 12-05
 - [exp similar matches words not acts (3 pick-arm ideas = closed work) → same mechanism on another lever: placement pick after routing E574 from E292 spread](plan_exp_similar_matches_words_not_acts.md) — 12-05
 - [Pick-arm table: gains only, a one-off below band low with higher sibling runs is not repeatable (E572 FLAT by override) → fresh-board diag E573](plan_ceiling_table_gains_only_and_repeat.md) — 12-05
 - [Main slot empty, fallback a dup → ceiling table over all stored e14 runs per board, branches pre-set, then 3rd pick arm (E572)](plan_main_bet_after_tail_fail_ceiling_table.md) — 12-04

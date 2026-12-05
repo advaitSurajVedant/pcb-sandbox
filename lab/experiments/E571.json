@@ -25,13 +25,13 @@
    "note": "flag HOLE_CLR env-gated off; replay q1; build v74"
   }
  ],
- "status": "scoring",
+ "status": "done",
  "versions": [
   "fr-keepout-v74"
  ],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "gain",
+ "result": "P8000 0 opens 0 DRC on 3/3 t runs (v73: 1 open each); t totals 26/25/23 v73 26/26/26; q1 35 v 37 (ExG 8 v 10); karabas t3 10 v 12, Aleste 14/13/13 v 13 (+1 t1, in band); 0 shorts, no hole_clearance errors anywhere; free cause P8000 1 -> 0",
+ "lesson": "hole-clearance finisher fixed the P8000 free open (free 1->0 in t runs); other causes unchanged: wires 13-17, via 9-12, walled 12 in q1",
  "created": "2026-12-04T17:18:10",
  "by": "lead",
  "cycle": "20261204-171728-c1",
@@ -63,6 +63,45 @@
    "by": "builder",
    "cycle": "20261204-172719-c1",
    "what": "version fr-keepout-v74 registered"
+  },
+  {
+   "when": "2026-12-05T08:39:47",
+   "by": "referee",
+   "cycle": "20261205-082944-c1",
+   "what": "verdict gain: P8000 0 opens 0 DRC on 3/3 t runs (v73: 1 open each); t totals 26/25/23 v73 26/26/26; q1 35 v 37 (ExG 8 v 10); karabas t3 10 v 12, Aleste 14/13/13 v 13 (+1 t1, in band); 0 shorts, no hole_clearance errors anywhere; free cause P8000 1 -> 0"
   }
- ]
+ ],
+ "ended": "2026-12-05T08:39:47",
+ "diagnosis": {
+  "run": "fr-keepout@v74-e14-t1",
+  "suite": "dev-v2-rs2",
+  "totals": {
+   "free": 0,
+   "via": 9,
+   "wires": 17,
+   "walled": 0
+  },
+  "opens": 26,
+  "unclean": 2,
+  "boards": {
+   "pcbench__Aleste-520EX_aleste": {
+    "opens": 14,
+    "classes": {
+     "free": 0,
+     "via": 6,
+     "wires": 8,
+     "walled": 0
+    }
+   },
+   "pcbench__karabas-nano_karabas-nano-revB": {
+    "opens": 12,
+    "classes": {
+     "free": 0,
+     "via": 3,
+     "wires": 9,
+     "walled": 0
+    }
+   }
+  }
+ }
 }
