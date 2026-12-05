@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Diag CALLs all → closed work (E568 withdrawn → E569 E422 unfixed defects); strategy fallback = E132/E259 dup → think](plan_diag_calls_lead_to_closed_work.md) — 12-04
 - [Slot held empty on an owner question Direction already answered (11-14) → re-read Direction; short tail = clean boards (E566); e565 line in s0/](plan_owner_question_stale_after_direction_change.md) — 12-04
 - [Disk 34->13 GB in 3 h from another project's trace files (~/lanesim, ~/.claude/jobs) → find -newermt, [human] line](plan_disk_growth_outside_repo.md) — 11-18
 - [Per-arm JSON: errors static, runtime_s same on 3 boards (v73 t2); arm A not repeatable → check fields, restate override basis](plan_portfolio_arm_fields_shared.md) — 11-17

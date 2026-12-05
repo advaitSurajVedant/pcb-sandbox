@@ -25,11 +25,11 @@
    "note": "CALL NONE: stitch 0/9 (nunchuk 2 closed in v72 but 8-10 nets collide), lift <=2/9, walled 5, free 1"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The small local act is the part that fails: of v73's 9 last opens on 5 nearly clean boards, another stored run closes only 2 (nunchuk NRF_MOSI, BOOT0 in v72 q1) and that copper collides with 8-10 nets on v73 (stitch 0/9); at most 2 have <=2 blockers (P8000 VCC free with 0 blockers, open in all 9 runs; poncho GND no blocker listed); 5 are walled by pads (Balthazar J1-Pad2, pwm GND x4), 2 sit behin…",
  "created": "2026-12-04T16:50:22",
  "by": "lead",
  "cycle": "20261204-164544-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261204-164544-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-12-04T17:01:27",
+   "by": "lead",
+   "cycle": "20261204-170030-c1",
+   "what": "stopped: The small local act is the part that fails: of v73's 9 last opens on 5 nearly clean boards, another stored run closes only 2 (nunchuk NRF_MOSI, BOOT0 in v72 q1) and that copper collides with 8-10 nets on v73 (stitch 0/9); at most 2 have <=2 blockers (P8000 VCC free with 0 blockers, open in…"
   }
- ]
+ ],
+ "ended": "2026-12-04T17:01:27"
 }
