@@ -25,11 +25,11 @@
    "note": "CALL FLAT: no board ever clean in >=2 runs; best single version v57 net -9 vs v73 (gain 8 on 120-ch/PSLab/karabas, loss 17 elsewhere); per-board minima Aleste 13, karabas 10 (v40), 120-ch 5 (v57, one run; repeatable 12), ExG 9 (v57; v54 1 once), PSLab 7 (v63), pwm 4, nunchuk 2, P8000 0 (v74), Balth…"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The stored settings are the part that is used up: over 42 e14 Referee runs (v40..v74) no v73-unclean board was ever clean, and a third copy in the pick would gain about 3 repeatable connections (karabas 12->10, which E567 already carries; PSLab 8->7), under the >=6 bar. Gains-only, not net, is the measure for a pick copy. Two one-offs do not repeat: 120-ch 5 (v57, its other 2 runs 12; the band-lo…",
  "created": "2026-12-04T23:52:52",
  "by": "lead",
  "cycle": "20261204-234830-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261204-234830-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-12-05T02:59:36",
+   "by": "lead",
+   "cycle": "20261205-025631-c1",
+   "what": "stopped: The stored settings are the part that is used up: over 42 e14 Referee runs (v40..v74) no v73-unclean board was ever clean, and a third copy in the pick would gain about 3 repeatable connections (karabas 12->10, which E567 already carries; PSLab 8->7), under the >=6 bar. Gains-only, not net…"
   }
- ]
+ ],
+ "ended": "2026-12-05T02:59:36"
 }

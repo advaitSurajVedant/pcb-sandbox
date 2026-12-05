@@ -1,22 +1,23 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Version 73 (route each board twice, at a normal and a cheap price for changing layer, keep the better legal board) is our best: the Referee ruled it a gain, 26/26/26 failed connections on the first board set against version 71's 37/38/38, 37 against 43 on the second, no shorts. Read it as fewer failures, not more clean boards. No answer needed.
-- New main line, picked on the strongest model tonight (note: comms/plans/strategy-2026-12-04-2350.md, the strategy note). The only gain in three weeks came from running two settings and keeping the better board, so the builder first makes one table from runs we already have: for each of the 10 unfinished boards, the best legal result any earlier setting reached. If a setting beats today's by 6 or more connections, or once had a board clean, it becomes a third copy in the pick; if not, this line stops with that lesson. No answer needed.
-- The fallback I named at 17:00 (our own finisher that lifts wires in the way) is withdrawn: it repeats four failed tries. No answer needed.
-- The P8000 board's last failed connection: version 74 (version 73 plus a finisher that keeps each drilled hole's spacing) is with the Referee since 17:34, about 17 hours. No answer needed.
-- Two other ways forward are in the note for you to overrule me with: measuring on boards we never routed (would need your approval as a new scored set), and going back to placement (21 of 35 boards since October). I picked neither for now. No answer needed.
-- The bus-wire rebuild stays off unless you ask for it. Disk fine. No answer needed.
+- Version 73 (route each board twice, at a normal and a cheap price for changing layer, keep the better legal board) is our best: the Referee ruled it a gain, 26/26/26 failed connections on the first board set against version 71's 37/38/38, 37 against 43 on the second, no shorts. No answer needed.
+- Last night's main line stopped: the table of every earlier setting's scored runs found no board that any of them ever finished, and a third copy in the pick would save only about 3 connections (the bar was 6). Two lucky single runs (one board at 5 failures, one at 1) never repeated. No answer needed.
+- New this morning: we route our best version on 12 boards no test set has used (small, medium and large, picked by a fixed rule before any run), unscored, to see whether our 10 hard boards fail the way new boards do. The request I promised you last night (approve new boards as a scored set) now waits for this run: I send it, with the numbers, only if new boards fail differently. No answer needed.
+- I asked for a strategy step on the strongest model to pick the next main line (bundle planning, placement, or a new kind of copy for the pick). No answer needed.
+- The P8000 board's last failed connection: version 74 (version 73 plus a finisher that keeps each drilled hole's spacing) is with the Referee, about 7.5 more hours (ends near 10:30). Not a result until it ends. No answer needed.
 ## Next
-- Builder now: pcb-p0had [E572] ceiling table (offline, 1 step, no job). CALL EVER-CLEAN / LOWER (>=6; >=10 if E567 = LOAD) / FLAT. On FLAT: stop E572 with per-board minima; write the RFC for a fresh-board measure (option 2).
+- Builder now: pcb-xcm9t [E573] pick 12 fresh dev-pool boards (no manifest), prep, launcher dry-run. Offline, no job.
 - Then pcb-w7eyp [E567] karabas 3-way launch (bd dep on pcb-sc2qh). Read: A alone 10 + in pair 14 = LOAD; A alone 14 = BUDGET; both 10 = fixed.
-- Referee: pcb-sc2qh running (job e14-v74-r1234-20261204-173441, ends ~10:30 12-05). GAIN = P8000 0 opens 0 DRC on >=2/3, no board past noise band, 0 shorts.
-- On E572 LOWER/EVER-CLEAN: before the build bead, `exp similar` on the named setting; arm C = allowed levers only (via cost, directions, signal layers, own stages), no FR search settings; job only after v74 and E567 jobs end.
-- D012 carrier: E572 (and E567). ExG: vias 112 v designer 147; left = 8 walled power opens (rings/necks closed E230-E555).
-- Open: E567 4/6, E571 2/2 scoring, E572 0/4. Learning slot empty (86 without a gain).
-- v73 per board: Aleste 13, karabas 12, 120-ch 11, ExG 10, PSLab 8, pwm 4, nunchuk 2, P8000 1, Balthazar 1, poncho 1. Causes: wires 28, via 18, walled 13, free 4.
-- Noise band (E524): P8000 2-6, mppt 1-5, ThinkerShield 0-3; 120-ch 11-18, PSLab 7-10, pwm 4-5. Karabas 10 deterministic on v71.
-- Closed (don't reopen): lift/window finisher E132/E259/E411/E419/E267/E387, tail stitch/lift E566, via price before routing E563/E564, via cost 25 all boards E560, via price on Aleste E562, karabas reshuffle E561, Aleste pad/clock/DSN E556-E559, ExG DSN neck E555, bundle shapes (core-line-2026-11-15.md), 120-ch template E532/E549, designer copper E477-E547, via spots E083-E540, rings/necks E230-E528, via cost search E143/E331/E185, 1-net rip-up E036-E339, FR window E139-E389, block-first E450/E507, layer plan E478, srambo wire transplant E302.
+- Jobs in order: v74 Referee (pcb-sc2qh, ends ~10:30) -> E567 karabas -> E573 fresh boards (12, full budgets).
+- Referee: pcb-sc2qh. GAIN = P8000 0 opens 0 DRC on >=2/3, no board past noise band, 0 shorts.
+- E573 CALL: SAME-MIX (cause shares within 10 pts of wires 44 / via 29 / walled 21 / free 6 %, clean share within 15 of 4/14) or DIFFERENT (>=15 pts / >=20) -> RFC for a scored fresh set.
+- Strategy step asked (lab.py think): main bet slot empty. Candidates: core (Direction, 5 without gain), placement (16 without), new pick arm mechanism.
+- D012 carrier: E567. ExG: vias 112 v designer 147; left = walled power opens (rings/necks closed E230-E555).
+- Open: E567 4/6, E571 2/2 scoring, E573 diag 0/2. Main and learning slots empty.
+- v73 per board: Aleste 13, karabas 12, 120-ch 11, ExG 10, PSLab 8, pwm 4, nunchuk 2, P8000 1, Balthazar 1, poncho 1.
+- Noise band (E524): P8000 2-6, mppt 1-5, ThinkerShield 0-3; 120-ch 11-18, PSLab 7-10, pwm 4-5.
+- Closed (don't reopen): stored-setting pick arm E572, lift/window finisher E132/E259/E411/E419/E267/E387, tail stitch/lift E566, via price before routing E563/E564, via cost 25 all E560, Aleste via price E562, karabas reshuffle E561, Aleste pad/clock/DSN E556-E559, ExG neck E555, bundle shapes (core-line-2026-11-15.md), 120-ch template E532/E549, designer copper E477-E547, via spots E083-E540, rings/necks E230-E528, via cost search E143/E331/E185, 1-net rip-up E036-E339, FR window E139-E389, block-first E450/E507, layer plan E478, srambo transplant E302.
 
 ## Results (referee)
 - Router v73 (two whole routes per board, via cost 50 and 25, keep the better legal one; E565) under e14 on dev-v2-rs2, 3 runs + q1 (Referee pcb-yikby): gain by win rule (2): opens 26/26/26 v v71 37/38/38, q1 37 v 43, 0 shorts; karabas 12 v 10 lost; no clean board lost.
