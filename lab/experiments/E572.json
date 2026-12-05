@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E566 compared only v71-v73 and only the 9 tail opens on 5 boards (0 of 9). No experiment tabulated every e14-scored version per board against the pick (exp similar: nothing close). E563/E564 tried to predict the arm before routing; this asks which arms exist to pick from after routing.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-04T23:54:32",
+   "cycle": "20261204-234830-c1",
+   "by": "builder",
+   "note": "build ceiling table offline from stored Referee runs"
+  },
+  {
+   "when": "2026-12-04T23:55:28",
+   "cycle": "20261204-234830-c1",
+   "by": "builder",
+   "note": "CALL FLAT: no board ever clean in >=2 runs; best single version v57 net -9 vs v73 (gain 8 on 120-ch/PSLab/karabas, loss 17 elsewhere); per-board minima Aleste 13, karabas 10 (v40), 120-ch 5 (v57, one run; repeatable 12), ExG 9 (v57; v54 1 once), PSLab 7 (v63), pwm 4, nunchuk 2, P8000 0 (v74), Balth…"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
