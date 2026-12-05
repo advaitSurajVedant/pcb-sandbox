@@ -1,0 +1,54 @@
+{
+ "id": "E576",
+ "title": "Lone-via clean-up: after routing, put short single nets back on one layer where a legal path exists",
+ "directive": "D012",
+ "line": "",
+ "lever": "finish",
+ "hypothesis": "Single nets where we use vias and the designer none (teensy-fx: 18 vias on 8 nets of 12-22 mm, designer keeps 6 on F.Cu) can be re-laid on one layer on the finished board, because the designer's board shows a one-layer path exists.",
+ "change": "Step 1 offline replay on stored routed boards (v74 hard set t1+q1, E573 fresh boards): count nets with our vias > 0 and designer vias = 0, try a one-layer re-lay of each with the own finisher's search, DRC-checked. Step 2: the pass as a last stage, env-gated.",
+ "check": "Step 1 GO if >= 25% of those vias are removed on >= 3 boards with 0 new opens and 0 new DRC errors; else stop with the count and what blocked them. Step 2: before v after on the same routed boards (vias on designer-0-via nets), Referee non-regression on opens.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "Past via work changed the via price or held nets to a layer before or during Freerouting (E143, E145, E563, E564); 1-net rip-up (E192) lifted blockers to close opens. This removes vias of already routed nets after routing, judged on via count, never tried.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-12-05T15:45:08",
+   "cycle": "20261205-153850-c1",
+   "by": "builder",
+   "note": "offline count of lone needless vias and one-layer re-lay replay"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-12-05T15:42:55",
+ "by": "lead",
+ "cycle": "20261205-153850-c1",
+ "similar": [
+  {
+   "id": "E252",
+   "score": 0.25
+  },
+  {
+   "id": "E539",
+   "score": 0.25
+  },
+  {
+   "id": "E145",
+   "score": 0.24
+  }
+ ],
+ "tasks": [],
+ "target": "via (needless, bundles-and-vias 8.4) on teensy-fx and the hard set: teensy-fx 18 needless vias on 8 single nets v designer 2; hard set 379 v 341 in total, per-net count (ours > 0, designer 0) taken in step 1",
+ "history": [
+  {
+   "when": "2026-12-05T15:42:55",
+   "by": "lead",
+   "cycle": "20261205-153850-c1",
+   "what": "created"
+  }
+ ]
+}
