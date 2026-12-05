@@ -613,3 +613,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-14 19:37 | referee | ok | 2 | 4/152 (53.6k) | 0 | 0 | 92dcb3abc | Job is still running (t1 done 19:18, t3 ~08:00 tomorrow). Nothing to score; stopping. |
 | | logbook | | | | | | 6f9ff6659 | run history and failures updated |
 
+job-wait e573-20261205-105142 25
