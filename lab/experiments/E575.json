@@ -1,0 +1,47 @@
+{
+ "id": "E575",
+ "title": "End to end with the newest router: why the 16 unclean placed boards fail, and does v74 inside (instead of v40) clean more of them",
+ "directive": "",
+ "line": "",
+ "lever": "place",
+ "hypothesis": "The end-to-end set (place-v2-rs2, 19 of 35 clean) still routes with fr-keepout v40 at 300 s; four ruled router gains (v70, v71, v73, v74) never reached it, and its failures were never split by cause (autopsy lists 0 connections for placement runs). Routing the kept layouts with v74 cleans boards v40 leaves unclean.",
+ "change": "Step 1 offline: per-board failure table of the 16 unclean boards from stored joint-search-v5 runs (P0 placement fail / open connections / DRC, counts, time used of 300 s), launcher under router/. Step 2 job: kept joint-search-v5 layouts of all 35 boards routed by v40 and v74, 2 runs each, same budget. Steps 3-4: joint-search version with v74 as inner router, to the Referee.",
+ "check": "Step 1: stop if >=10 of 16 fail on placement legality (router cannot change it). Step 2: GO if v74 has >=2 more clean boards than v40 in both runs and loses none v40 has clean in both; else stop with the per-board table. Version: Referee on place-v2-rs2 v 19 of 35.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "Not a placement pick (E574/E297/E300/E311 chose among layouts): the layout stays the kept one; what changes is the router inside the end-to-end pipeline, v40 -> v74, never measured there; and step 1 is the first cause split of end-to-end failures.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-12-05T08:44:39",
+ "by": "lead",
+ "cycle": "20261205-084031-c1",
+ "similar": [
+  {
+   "id": "E574",
+   "score": 0.4
+  },
+  {
+   "id": "E307",
+   "score": 0.33
+  },
+  {
+   "id": "E072",
+   "score": 0.29
+  }
+ ],
+ "tasks": [],
+ "target": "all causes (unsplit) on the 16 unclean boards of place-v2-rs2: 19 of 35 clean with inner router v40 at 300 s; cause of each failure unknown (autopsy shows 0 connections for placement runs); v74 leaves 26 opens where v40 left ~100+ on the router set",
+ "history": [
+  {
+   "when": "2026-12-05T08:44:39",
+   "by": "lead",
+   "cycle": "20261205-084031-c1",
+   "what": "created"
+  }
+ ]
+}

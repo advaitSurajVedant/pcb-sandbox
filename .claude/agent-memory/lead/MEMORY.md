@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Main slot empty, routing levers closed → check placement suite's inner router (v40 @300 s while v74 best) → E575; 'never measured' claim: similar first (E307)](plan_router_gains_not_in_end_to_end.md) — 12-05
 - [Single-run "best of N beats kept" gap = run spread (E574 NOISE 2/8, avr_frs band 0-7) → band check first; job done early → unblock launch](plan_single_run_spread_is_noise.md) — 12-05
 - [exp similar matches words not acts (3 pick-arm ideas = closed work) → same mechanism on another lever: placement pick after routing E574 from E292 spread](plan_exp_similar_matches_words_not_acts.md) — 12-05
 - [Pick-arm table: gains only, a one-off below band low with higher sibling runs is not repeatable (E572 FLAT by override) → fresh-board diag E573](plan_ceiling_table_gains_only_and_repeat.md) — 12-05
