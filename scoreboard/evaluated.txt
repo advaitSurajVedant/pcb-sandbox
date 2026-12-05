@@ -61,3 +61,4 @@ fr-keepout-v69 e14 no-gain
 fr-keepout-v70 e14 gain
 fr-keepout-v71 e14 gain
 fr-keepout-v72 e14 no-gain
+fr-keepout-v73 e14 gain
