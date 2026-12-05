@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E292 only measured the spread (single runs, v40); E297/E300 picked with a model and E290 screened with one. This picks by the real routed result with no model, confirms each pick on repeat runs first, and uses v73. Same shape as E565 after E563/E564 failed.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-05T06:13:18",
+   "cycle": "20261205-060734-c1",
+   "by": "builder",
+   "note": "offline table of E292 rows vs kept band"
+  },
+  {
+   "when": "2026-12-05T06:14:18",
+   "cycle": "20261205-060734-c1",
+   "by": "builder",
+   "note": "CALL NOISE: best E292 layout lead >=2 below kept band low on 2/8 (LiPoSensor 2, Driverino 3), inside band on 6/8; table runs/e574/table.md; launcher dry-run 60 jobs, ETA 2.7h"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
