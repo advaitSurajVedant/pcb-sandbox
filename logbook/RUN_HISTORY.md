@@ -612,3 +612,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-14 04:12 | referee | ok | 5 | 10/809 (137.3k) | 0 | 0 | 97224a05b | pcb-grj9j (the E530 screen of v70) is still in progress, and I have no verdict yet. - **v… |
 | | logbook | | | | | | bd4618cbb | run history and failures updated |
 
+job-wait e14-v74-r1234-20261204-173441 180
