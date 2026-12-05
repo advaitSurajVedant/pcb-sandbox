@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "Past via work changed the via price or held nets to a layer before or during Freerouting (E143, E145, E563, E564); 1-net rip-up (E192) lifted blockers to close opens. This removes vias of already routed nets after routing, judged on via count, never tried.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-05T15:45:08",
+   "cycle": "20261205-153850-c1",
+   "by": "builder",
+   "note": "offline count of lone needless vias and one-layer re-lay replay"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
