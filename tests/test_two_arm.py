@@ -19,3 +19,21 @@ def test_two_arm_keeps_info_logs_boards(tmp_path):
         k = out.parent / "arms" / arm
         assert (k / "stdout.txt").is_file() and (k / "stderr.txt").is_file() and (k / ("arm_%s.kicad_pcb" % arm)).is_file()
     assert (out.parent / "stages" / "01-x.kicad_pcb").is_file()
+
+
+def test_two_arm_both_crash_clean_error(tmp_path, capsys):
+    import json
+    import pytest
+    inp = tmp_path / "in.kicad_pcb"
+    inp.write_text("x")
+    out = tmp_path / "o" / "routed.kicad_pcb"
+    out.parent.mkdir()
+    mods = {"A": "tests.fake_arm_fail", "B": "tests.fake_arm_fail"}
+    with pytest.raises(SystemExit) as ei:
+        two_arm.run(str(inp), str(out), 20.0, 0, [], tag="t", mods=mods, scorer=lambda i, o: None)
+    assert ei.value.code == 1
+    msg = json.loads(capsys.readouterr().out.strip().splitlines()[-1])
+    assert msg == {"error": "both arms failed", "rc": {"A": 1, "B": 1}}
+    for arm in "AB":
+        assert "boom" in (out.parent / "arms" / arm / "stderr.txt").read_text()
+    assert not out.exists()

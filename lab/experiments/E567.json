@@ -29,6 +29,12 @@
    "cycle": "20261204-173913-c1",
    "by": "builder",
    "note": "step 2 prep done: launcher, v75/v75h, tiny smoke ok"
+  },
+  {
+   "when": "2026-12-04T20:46:36",
+   "cycle": "20261204-204449-c1",
+   "by": "builder",
+   "note": "step 4: both-crash fix"
   }
  ],
  "status": "running",

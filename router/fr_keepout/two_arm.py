@@ -94,9 +94,6 @@ def run(inp, out, budget, seed, rest, tag="two_arm", extra_env=None, mods=None, 
     t_pick = time.time()
     scores = {arm: (scorer(inp, v[1]) if v[0].returncode == 0 else None) for arm, v in procs.items()}
     chosen = pick(scores["A"], scores["B"])
-    if not procs[chosen][1].is_file():
-        chosen = "B" if chosen == "A" else "A"
-    shutil.copyfile(procs[chosen][1], out)
     keep = Path(out).parent / "arms"
     infos = {}
     for arm, v in procs.items():
@@ -109,6 +106,13 @@ def run(inp, out, budget, seed, rest, tag="two_arm", extra_env=None, mods=None, 
             shutil.copyfile(v[1], kd / ("arm_%s.kicad_pcb" % arm))
         infos[arm] = last_json((d / "stdout.txt").read_text()) or {}
         (kd / "info.json").write_text(json.dumps(infos[arm]))
+    if not any(v[1].is_file() for v in procs.values()):
+        print(json.dumps({"error": "both arms failed", "rc": {arm: v[0].returncode for arm, v in procs.items()}}), flush=True)
+        shutil.rmtree(work, ignore_errors=True)
+        sys.exit(1)
+    if not procs[chosen][1].is_file():
+        chosen = "B" if chosen == "A" else "A"
+    shutil.copyfile(procs[chosen][1], out)
     sd = procs[chosen][1].parent / "stages"
     if sd.is_dir():
         shutil.copytree(sd, Path(out).parent / "stages", dirs_exist_ok=True)
