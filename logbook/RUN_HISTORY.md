@@ -613,3 +613,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-15 02:35 | referee | ok | 25 | 46/7.2k (994.4k) | 3 | 0 | ab855cf51 | I wrote the handoff at `comms/handoffs/referee/2026-11-15-nigxm-closed.md`. The bd task p… |
 | | logbook | | | | | | d61e307b1 | run history and failures updated |
 
+job-wait e575-run1-20261205-112547 180
