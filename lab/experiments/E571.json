@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E193 put hole clearance in the gridroute last pass (fallback.py) and failed on start/goal snapping; this is the newer own_finisher maze (E538), which has no hole clearance at all (rg finds none), on one named connection with a known hit",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-04T17:19:23",
+   "cycle": "20261204-171728-c1",
+   "by": "builder",
+   "note": "offline replay: hole clearance in maze_finisher grid"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
