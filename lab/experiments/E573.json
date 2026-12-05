@@ -23,6 +23,12 @@
    "cycle": "20261205-025631-c1",
    "by": "builder",
    "note": "12 boards prepared (4 small/4 medium/4 large; 1 replacement arf154: designer_open 28/89); launcher dry-run OK (120 s, informational)"
+  },
+  {
+   "when": "2026-12-05T10:48:42",
+   "cycle": "20261205-104204-c1",
+   "by": "builder",
+   "note": "A1: copied e573_launch.py to router/ (same depth, paths unchanged); --help ok; launch in A2"
   }
  ],
  "status": "running",
