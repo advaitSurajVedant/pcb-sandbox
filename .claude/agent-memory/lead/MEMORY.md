@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Job ended hours early (E573) → drop dep, launch long job first, reopen read; CALL w/ and w/o largest board](plan_job_ended_early_reorder_beads.md) — 12-05
 - [Launch bead names scripts/X.py → gpu-run refuses (router/eval only, committed): 2 steps; LOAD read = diff arm info.json v alone (E567)](plan_launcher_in_scripts_gpu_run_refuses.md) — 12-05
 - [Long 2x2 job (E575 13.4 h) → run 1 alone w/ net-gain gate, loss clause over both runs; '300 s cap' was e12 pin only](plan_long_two_run_job_gate_run1.md) — 12-05
 - [Main slot empty, routing levers closed → check placement suite's inner router (v40 @300 s while v74 best) → E575; 'never measured' claim: similar first (E307)](plan_router_gains_not_in_end_to_end.md) — 12-05
