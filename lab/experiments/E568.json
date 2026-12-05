@@ -1,0 +1,54 @@
+{
+ "id": "E568",
+ "title": "Tail opens on nearly clean boards: how the designer connects each, what stands there on ours",
+ "directive": "D012",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The 7 power/pad tail opens (pwm GND x4, Balthazar J1-Pad2, poncho GND, P8000 VCC) fail for one shared, nameable reason (designer joins them by zone or via-to-plane that our output lacks; or our pad ring/pour/neck rule blocks the pad exit; or the 1.0 mm width finds no corridor) that a single stage can fix.",
+ "change": "Measure only, offline, no router change: for each of the 7 connections, the designer's copper that joins it (track, zone, via to plane; layer; width), the copper on v73's board inside 1 mm of the designer's path (net, kind: our track, our pour, pad ring, keep-out), the clearance/width rule that applies, and whether a straight legal segment at the narrowest allowed width fits.",
+ "check": "CALL ZONE if >= 4 of 7 are joined by a zone/plane in the designer's board and our board has none there; CALL WIDTH if >= 3 fit only at a narrower width than ours; CALL OURS if >= 4 are blocked by our own added copper (pour, ring, neck); NONE otherwise (stop with per-connection causes).",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E068/E260 looked at walled power pins on v40 with no designer copper; this reads the designer's own joint for each of today's 7 tail opens on v73 and names the stage.",
+ "bugfix": "",
+ "steps": [],
+ "status": "stopped",
+ "versions": [],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "Withdrawn before any step: its three CALLs (zone, width, our pour) each led to closed work (E260/E068 power fill, necks E230-E528, pour guard E426/E429), and E422 already measured poncho GND (finisher grid uses the largest class gap 0.7 mm: 0 mm2 free at the pads v 3111 mm2 at 0.2; far end sealed by our BOTTOM pour of Net-(R14-Pad2) where the designer pours GND). Narrowed into E569.",
+ "created": "2026-12-04T17:01:37",
+ "by": "lead",
+ "cycle": "20261204-170030-c1",
+ "similar": [
+  {
+   "id": "E422",
+   "score": 0.36
+  },
+  {
+   "id": "E517",
+   "score": 0.35
+  },
+  {
+   "id": "E172",
+   "score": 0.33
+  }
+ ],
+ "tasks": [],
+ "target": "walled, free, wires on Balthazar, pwm-2420-lus, poncho, P8000: v73 leaves 1, 4, 1, 1 open (5 walled by pads, P8000 VCC free in all 9 runs, poncho GND no blocker listed)",
+ "history": [
+  {
+   "when": "2026-12-04T17:01:37",
+   "by": "lead",
+   "cycle": "20261204-170030-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-12-04T17:03:51",
+   "by": "lead",
+   "cycle": "20261204-170030-c1",
+   "what": "stopped: Withdrawn before any step: its three CALLs (zone, width, our pour) each led to closed work (E260/E068 power fill, necks E230-E528, pour guard E426/E429), and E422 already measured poncho GND (finisher grid uses the largest class gap 0.7 mm: 0 mm2 free at the pads v 3111 mm2 at 0.2; far end…"
+  }
+ ],
+ "ended": "2026-12-04T17:03:51"
+}

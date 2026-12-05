@@ -1,0 +1,39 @@
+{
+ "id": "E567",
+ "title": "Two-arm pick: make arm A = v71 (karabas 14 v 10) and keep both arms' boards",
+ "directive": "D012",
+ "line": "",
+ "lever": "fr-wrapper",
+ "hypothesis": "Arm A differs from v71 by a wrapper defect (argv, env, inputs or shared temp/state between arms); removing it gives karabas 10 inside the pick and makes the per-arm record true.",
+ "change": "Diff arm A's argv/env/inputs against the harness's v71 on karabas; fix the difference; write each arm's own info and logs into the output; keep the unpicked arm's board on disk.",
+ "check": "Offline on karabas-nano only: arm A of the fixed wrapper gives 10 opens (as v71) on one run, per-arm errors/runtime_s differ between arms; then a version for the Referee with 0 shorts and karabas <= 10 on t1-t3.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E565 measured the pick's gain; this fixes a defect E565's verdict found (arm A 14 v 10), no setting changes.",
+ "bugfix": "v73 arm A routes karabas-nano to 14 opens every run where v71 alone gives 10; per-arm errors and runtime_s identical in the JSON; arm A not repeatable on Aleste (20 v 28). A wrapper bug, not a setting.",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-12-04T17:01:27",
+ "by": "lead",
+ "cycle": "20261204-170030-c1",
+ "similar": [
+  {
+   "id": "E196",
+   "score": 0.23
+  }
+ ],
+ "tasks": [],
+ "target": "wires on karabas-nano: v73 leaves 12 open (picked arm B; arm A 14) where v71 alone leaves 10 in every run",
+ "history": [
+  {
+   "when": "2026-12-04T17:01:27",
+   "by": "lead",
+   "cycle": "20261204-170030-c1",
+   "what": "created"
+  }
+ ]
+}

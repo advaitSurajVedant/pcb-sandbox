@@ -1,23 +1,22 @@
 # STATUS (lead-owned, at most 60 lines)
 
 ## Now
-- Version 71 stays our best until the Referee rules on version 73 (route each board twice, at a normal and a cheap price for changing layer, keep the better legal board). Its scoring runs finished while the cycles were paused. No answer needed.
-- Informational, not a result yet: version 73 leaves 26/26/26 failed connections on the first board set against version 71's 37/38/38, and 37 against 43 on the second; no shorts. One loss inside it: karabas-nano 12 against 10. No answer needed.
-- New main work (strategy review of 12-04, comms/plans/strategy-2026-12-04-1700.md): five boards miss being clean by 1 to 4 connections (P8000 1, Balthazar 1, poncho 1, nunchuk 2, pwm 4). The builder first tables, from stored runs, whether any run already closes each one and what stands in its way; that decides what we build. No answer needed.
-- The earlier question about the bus-wire rebuild is withdrawn: your change of 11-14 already moved the main line to the remaining failures. The rebuild stays off unless you ask for it. No answer needed.
-- Disk is fine again (60 GB free). No answer needed.
+- Version 73 (route each board twice, at a normal and a cheap price for changing layer, keep the better legal board) is our best now: the Referee ruled it a gain by its pre-set rule, 26/26/26 failed connections on the first board set against version 71's 37/38/38, 37 against 43 on the second, no shorts. No board that version 71 had clean was lost; whether any board became clean is not yet confirmed, so read it as fewer failures, not more clean boards. No hidden-test run for now; the second set ran once, and its margin (37 against 43) already meets the rule, so no repeat. No answer needed.
+- The nearly-clean-boards work ended without a fix: no other stored run closes the 9 last connections in a way that fits (0 of 9), at most 2 have a small set of wires in the way, 5 are walled in by pads. A one-step check now asks if two defects found in November (a too-wide gap at pins, our pour on the wrong net) still wall them in. No answer needed.
+- The main line has no experiment this step: the planned fallback (our own finisher lifting the wires in the way) repeats four failed tries, so the next step runs on the strongest model to choose. No answer needed.
+- The bus-wire rebuild stays off unless you ask for it. Disk fine. No answer needed.
 ## Next
-- Referee: pcb-yikby, verdict on v73 (E565) by win rule (2): < v71 by >= 5 over both sets, 0 shorts; per-arm line in <board>/s0/candidate.log; autopsy all 4 v73 runs (q1 has none).
-- Builder now: pcb-ka8jm (E566 step 1, offline): tail table for the 5 nearly clean boards -> CALL STITCH / LIFT / NONE in runs/builder/e566/tail.md.
-- Next PLAN: rule E566's CALL. STITCH -> stitch-from-other-copy stage (needs both copies kept: pcb-xruyx). LIFT -> 2-net lift-and-relay on tail boards (E192: 1-net freed 0 of 27 on hard boards). NONE -> stop E566 with per-connection causes; main work moves to an own finishing router on the hard boards' wires-blocked 13.
-- Builder after the verdict: pcb-xruyx (E565, budget now 6): keep both arms' boards and logs, fix arm A inside the pick (karabas 14 v 10 alone), why runtime_s is identical per arm.
-- D012 carried by E565 and E566; after the verdict decide if its via half is done; its ExG half fails on walled pads (9), not vias.
-- Learning slot empty on purpose: 86 tries without a gain; no label the E566 table can't give directly. Third slot empty.
-- v73 per board (informational): Aleste 13, karabas 12, 120-ch 11, ExG 10, PSLab 8, pwm 4, nunchuk 2, P8000 1, Balthazar 1, poncho 1.
+- Builder first: pcb-3ga2f (E569, 1 step offline): are E422's gap and pour defects still in v73; CALL GAP / POUR / NONE in runs/builder/e569/tail-defects.md.
+- Builder then: pcb-xruyx (E567, budget 3): fix two-arm wrapper (arm A karabas 14 v v71 10), keep both arms' boards/logs; step 2 karabas gpu-run 3 ways; LOAD branch if no argv/env diff.
+- Next lead step = STRATEGY (lab.py think asked): main bet after E566 NONE; fallback lift-finisher ~ E132/E259/E411/E419 (failed). Rule E569 there by boards made clean first (P8000, poncho: 1 open each), CALL counts second: GAP/POUR -> bugfix stage on tail boards.
+- D012: via half answered by E565 (via opens 21-22 -> 12); ExG half open (9 walled pads). Carriers E567, E569.
+- Learning slot empty: 86 tries without a gain.
+- v73 per board (Referee E565): Aleste 13, karabas 12, 120-ch 11, ExG 10, PSLab 8, pwm 4, nunchuk 2, P8000 1, Balthazar 1, poncho 1.
 - Noise band (E524): P8000 2-6, mppt 1-5, ThinkerShield 0-3; 120-ch 11-18, PSLab 7-10, pwm 4-5. Karabas 10 deterministic on v71.
-- Closed (don't reopen): via price before routing E563/E564, via cost 25 all boards E560, via price on Aleste E562, karabas reshuffle E561, Aleste pad/clock/DSN E556-E559, ExG DSN neck E555, bundle shapes (core-line-2026-11-15.md), 120-ch template E532/E549, designer copper E477-E547, via spots E083-E540, rings/necks E230-E528, via cost search E143/E331/E185, 1-net rip-up E036-E339, FR window E139-E389, block-first E450/E507, layer plan E478, srambo wire transplant E302.
+- Closed (don't reopen): tail stitch/lift E566, via price before routing E563/E564, via cost 25 all boards E560, via price on Aleste E562, karabas reshuffle E561, Aleste pad/clock/DSN E556-E559, ExG DSN neck E555, bundle shapes (core-line-2026-11-15.md), 120-ch template E532/E549, designer copper E477-E547, via spots E083-E540, rings/necks E230-E528, via cost search E143/E331/E185, 1-net rip-up E036-E339, FR window E139-E389, block-first E450/E507, layer plan E478, srambo wire transplant E302.
 
 ## Results (referee)
+- Router v73 (two whole routes per board, via cost 50 and 25, keep the better legal one; E565) under e14 on dev-v2-rs2, 3 runs + q1 (Referee pcb-yikby): gain by win rule (2): opens 26/26/26 v v71 37/38/38, q1 37 v 43, 0 shorts; karabas 12 v 10 lost; no clean board lost.
 - Learned placement pick (E297, joint-search-v8) on place-v2, pin40, e14, one run (Referee pcb-he3i, scoreboard/reports/joint-search-v8.json): broken: clean 2/35 vs joint-search-v5 19/35; P0 fails 18/35 (17 boards with tracks/vias added, 1 changed zone). The model's pick was not judged.
 - Own-search finisher v2 (v1 + a round at the board's own gap on a finer grid; E269) under e14 on dev-v2-rs2, one run (Referee pcb-hqkz): gain: clean 46 = v1 46 = v40 46, 0 lost, 0 gained, T0/T1 0; opens 111 vs v1 128; mean T2 .9957 vs .9951; DRC sum 1 vs 1. Autopsy: free 20, via 34, wires 43, walled 14. Champion unchanged.
 - Own-search finisher after Router v40 (E252, own-finisher v1) under e14 on dev-v2-rs2, 3 runs (Referee pcb-an75): gain on opens, not on clean boards: clean 46/46/46 = v40 46/46, 0 lost, 0 gained, T0/T1 0; opens 280 -> 128/126/115; mean T2 .9951/.9955/.9955 vs .9938/.9928; DRC sum 1/2/2 vs 2/2. Champion unchanged.

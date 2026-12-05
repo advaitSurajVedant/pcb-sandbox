@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 26 (pcb 8.4)",
  "status": "planned",
  "reading": "The owner wants a rule for when vias help and when they hurt, and how to split the board's work, readable before routing (ExG: the designer chooses where to change layer).",
- "plan": "Two rules read before routing failed (crossings E563, density E564: right on 6 of 11 boards). E565 tests picking the via price after routing: route at both prices, keep the board with fewer legal opens, against a best-of-two-runs control so luck can't pass as a gain. If it fails, the via price line is done; note ExG's opens are walled-in pads, not vias.",
+ "plan": "Via half: picking the via price after routing (E565, version 73) is a Referee-confirmed gain: layer-change failures 21-22 -> 12 on the first set, 11 -> 6 on the second; two rules read before routing failed (E563, E564), so the rule is applied after routing, not before. Not yet done: ExG (the board named) still has 10 open, 9 walled in by pads, not vias, and our ExG via count is 104 v the designer's 147. Next: E567 fixes the pick's normal-price copy (karabas 14 v 10); E569 checks whether two known defects wall in the last opens; a strategy step decides the next main bet, including the ExG left side.",
  "question": "",
  "experiments": [
   "E142",
@@ -69,7 +69,10 @@
   "E563",
   "E564",
   "E565",
-  "E566"
+  "E566",
+  "E567",
+  "E568",
+  "E569"
  ],
  "result": "",
  "owner_note": "pcb 8.4's via plan (program.md, How we work (8.4); docs/PCB_VIAS.md): the autopsy's order test says which connections between two parts can run side by side on one layer with no via (a bundle) and which must change layer; it counts how many we and the designer kept on one layer, our vias on nets one layer could carry against the designer's, and signal wire on the designer's plane layers. Freerouting's via cost, directions and signal layers are unfrozen. Three experiments start: our bundle and layer plan, planes and via cost, and which signals the designers bundle.",
@@ -547,6 +550,30 @@
    "by": "lead",
    "cycle": "20261204-164544-c1",
    "what": "experiment E566: Nearly clean boards: close the last 1-4 connections on P8000, Balthazar, poncho, nunchuk, pwm"
+  },
+  {
+   "when": "2026-12-04T17:01:27",
+   "by": "lead",
+   "cycle": "20261204-170030-c1",
+   "what": "experiment E567: Two-arm pick: make arm A = v71 (karabas 14 v 10) and keep both arms' boards"
+  },
+  {
+   "when": "2026-12-04T17:01:37",
+   "by": "lead",
+   "cycle": "20261204-170030-c1",
+   "what": "experiment E568: Tail opens on nearly clean boards: how the designer connects each, what stands there on ours"
+  },
+  {
+   "when": "2026-12-04T17:03:51",
+   "by": "lead",
+   "cycle": "20261204-170030-c1",
+   "what": "experiment E569: Tail opens: are E422's two found defects (finisher gap = largest class, pour on the wrong net) still in v73, and do they wall pwm GND x4, Balthazar J1, poncho…"
+  },
+  {
+   "when": "2026-12-04T17:04:31",
+   "by": "lead",
+   "cycle": "20261204-170030-c1",
+   "what": "read: Via half: picking the via price after routing (E565, version 73) is a Referee-confirmed gain: layer-change failures 21-22 -> 12 on the first set, 11 -> 6 on the second; two rules read before routing failed (E563, E564), so the rule is applied after routing, not before. Not yet done: ExG (the…"
   }
  ]
 }

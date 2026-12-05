@@ -1,0 +1,54 @@
+{
+ "id": "E569",
+ "title": "Tail opens: are E422's two found defects (finisher gap = largest class, pour on the wrong net) still in v73, and do they wall pwm GND x4, Balthazar J1, poncho…",
+ "directive": "D012",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "E422 named two defects on v40 (the finisher's grid at a pin uses the largest net class gap, 0.7 mm, not the net's own 0.2 mm; our pour step pours a net with an open over the layer where the designer pours GND) and neither was fixed; they wall in most of the 7 tail opens on v73.",
+ "change": "Measure only, offline: (a) rg the v73 code path for both defects (fixed or not, file:line); (b) per tail connection: free area at each pad at the finisher's gap and at the net's own class gap; our pour on that spot (net, layer) v the designer's pour net; (c) P8000 VCC: why the free-path pass skips it (width 1.0 mm v corridor, or not attempted).",
+ "check": "CALL GAP if >= 3 of 7 have 0 free area at the finisher's gap but room at the own-class gap; CALL POUR if >= 2 are sealed by our pour of another net where the designer pours this one; both may fire; NONE (stop with per-connection causes) otherwise. Fix is a bugfix stage only if the defect is unfixed in v73.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E422 measured 6 connections on v40 and named the defects but no experiment fixed them (E429 guarded pours, failed its gate); this checks whether they persist in v73 and how many of today's 7 tail opens they explain.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-12-04T17:07:54",
+   "cycle": "20261204-170030-c1",
+   "by": "builder",
+   "note": "diagnose tail opens: gap/pour defects in v73"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-12-04T17:03:51",
+ "by": "lead",
+ "cycle": "20261204-170030-c1",
+ "similar": [
+  {
+   "id": "E568",
+   "score": 0.47
+  },
+  {
+   "id": "E426",
+   "score": 0.42
+  },
+  {
+   "id": "E429",
+   "score": 0.4
+  }
+ ],
+ "tasks": [],
+ "target": "walled, wires on pwm-2420-lus, Balthazar, poncho: v73 leaves 4, 1, 1 open (5 walled by pads, poncho GND no blocker listed); P8000 VCC free in all 9 runs",
+ "history": [
+  {
+   "when": "2026-12-04T17:03:51",
+   "by": "lead",
+   "cycle": "20261204-170030-c1",
+   "what": "created"
+  }
+ ]
+}
