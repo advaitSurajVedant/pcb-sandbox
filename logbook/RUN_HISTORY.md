@@ -612,3 +612,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-14 01:00 | referee | ok | 3 | 6/565 (66.1k) | 0 | 0 | 56a0e489b | Nothing to score right now, so I'm stopping this step. The only in-progress task is pcb-g… |
 | | logbook | | | | | | 04e94f522 | run history and failures updated |
 
+job-wait e14-v74-r1234-20261204-173441 180
