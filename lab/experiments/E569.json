@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E422 measured 6 connections on v40 and named the defects but no experiment fixed them (E429 guarded pours, failed its gate); this checks whether they persist in v73 and how many of today's 7 tail opens they explain.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-04T17:07:54",
+   "cycle": "20261204-170030-c1",
+   "by": "builder",
+   "note": "diagnose tail opens: gap/pour defects in v73"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
