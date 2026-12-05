@@ -7,7 +7,7 @@
  "hypothesis": "Picking per board, after routing, the via price (50 = v71, 25 = v72) whose result has fewer legal opens beats an equal-cost control (best of two v71 runs) by more than run noise, so the gain is the via price and not a second try.",
  "change": "None in step 1 (offline on runs/eval/fr-keepout@v71-e14-{t1,t2,t3,q1} and @v72-e14-*). Step 2 only on GO: a sequential two-price route inside each board's time budget, pick by kicad DRC with the input's project rules (eval/drc.py rules_from=input).",
  "check": "Per board, Referee tiers.detail.unconnected_legal: portfolio = min(v71 tX, v72 tX) per set index; control = min of two v71 runs (t1/t2, t1/t3, t2/t3 averaged). GO if portfolio total beats control total by >= 5 opens over intersected boards AND on >= 1 board where v71 and v72 differ beyond noise (120-ch, Aleste) portfolio beats control by >= its noise band. Fewer than 6 intersected boards: stop, no total. Else stop: picking by via cost = picking the better of two runs; D012 done branch (3rd shape after E563, E564).",
- "budget": 4,
+ "budget": 6,
  "why_budget": "",
  "why_new": "Not a predictor (E563, E564) and not a learned model (E185): a pick after routing from the board's own legal result, with a same-cost replicate control so run noise cannot pass as a via-price gain.",
  "bugfix": "",
@@ -81,6 +81,12 @@
    "by": "builder",
    "cycle": "20261117-122728-c1",
    "what": "version fr-keepout-v73 registered"
+  },
+  {
+   "when": "2026-12-04T16:50:29",
+   "by": "lead",
+   "cycle": "20261204-164544-c1",
+   "what": "budget +2: v73 finished scoring; after the verdict one build step fixes the normal-price copy inside the pick (karabas 14 v 10 alone) and keeps both copies on disk, one step registers it"
   }
  ]
 }

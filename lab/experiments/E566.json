@@ -1,0 +1,47 @@
+{
+ "id": "E566",
+ "title": "Nearly clean boards: close the last 1-4 connections on P8000, Balthazar, poncho, nunchuk, pwm",
+ "directive": "D012",
+ "line": "",
+ "lever": "finish",
+ "hypothesis": "The 9 last connections on the 5 nearly clean boards are each closable by a small local act: either another stored routed copy of the same board (v71 = via cost 50, v72 = via cost 25, 4 runs each) already closes it and its copper fits, or at most 2 wires stand in its way and can be lifted and re-laid.",
+ "change": "Step 1 offline, no job, no router change: a table over the stored v71, v72, v73 Referee runs, one row per open connection per board: same connection in every run or not, cause (autopsy), closed in any other run, does that run's copper for the net fit on the v73 board (clearance check), how many nets block the shortest legal path. Step 2-4: build the act the table names (stitch from the other copy, or lift-and-relay of at most 2 nets) as a finishing stage after the pick, only on boards with at most 4 opens.",
+ "check": "Step 1 CALL: STITCH if >= 3 of the 9 are closed in another stored run and fit with at most 2 nets removed; LIFT if >= 3 have at most 2 blocking nets and a legal path once lifted; NONE otherwise -> stop with the per-connection causes. Build: >= 2 of the 5 boards clean in a 5-board job, 0 shorts, no board worse; then a version for the Referee (clean boards on dev, both sets).",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E172 asked this on v40 (same opens in 6 runs, Freerouting never laid them); since then Balthazar went 5 -> 1, pad rings and the finisher changed the boards, and two via prices give two different routed copies of every board, so 'closed in another copy' is a new source; E302's transplant failed on srambo between lane and plain boards and its collision check is carried in as the fit test. Aim is clean boards, not the total.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-12-04T16:50:22",
+ "by": "lead",
+ "cycle": "20261204-164544-c1",
+ "similar": [
+  {
+   "id": "E563",
+   "score": 0.28
+  },
+  {
+   "id": "E172",
+   "score": 0.24
+  },
+  {
+   "id": "E192",
+   "score": 0.24
+  }
+ ],
+ "tasks": [],
+ "target": "wires, via, free on P8000, Balthazar, poncho, nunchuk, pwm-2420-lus: v73 leaves 1, 1, 1, 2, 4 open (9 connections keep 5 boards from clean); cause table exists only for P8000 (free 1)",
+ "history": [
+  {
+   "when": "2026-12-04T16:50:22",
+   "by": "lead",
+   "cycle": "20261204-164544-c1",
+   "what": "created"
+  }
+ ]
+}
