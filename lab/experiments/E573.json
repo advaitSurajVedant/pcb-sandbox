@@ -43,11 +43,11 @@
    "note": "step5: epapercard 0 vias on 2 layers, retry skipped for time (395 s unused), pour no-outline; teensy-fx 18 needless vias all single nets; ExG bundle 0.30 (P19-U3 loses 12.7 mm). runs/e573/step5.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Fresh boards fail like the hard set, bar one export fault: 12 boards no suite used, v73, 8 route fully (4 clean, 4 fail only on rule errors the designer's board has too), 38 opens of which 20 on epapercard. Cause shares differ by rule (via 55% v 29%) only through epapercard: a 2-layer board routed with 0 vias and empty B.Cu where the designer has 40 vias, both arms alike (21/20 opens, 69 errors),…",
  "created": "2026-12-05T02:59:49",
  "by": "lead",
  "cycle": "20261205-025631-c1",
@@ -91,9 +91,16 @@
    "by": "lead",
    "cycle": "20261205-104204-c1",
    "what": "budget +1: launcher sits in scripts/; gpu-run only runs committed router/ or eval/ scripts: one step to move it, one to launch, one to read"
+  },
+  {
+   "when": "2026-12-05T15:42:45",
+   "by": "lead",
+   "cycle": "20261205-153850-c1",
+   "what": "stopped: Fresh boards fail like the hard set, bar one export fault: 12 boards no suite used, v73, 8 route fully (4 clean, 4 fail only on rule errors the designer's board has too), 38 opens of which 20 on epapercard. Cause shares differ by rule (via 55% v 29%) only through epapercard: a 2-layer boar…"
   }
  ],
  "directives": [
   "D012"
- ]
+ ],
+ "ended": "2026-12-05T15:42:45"
 }

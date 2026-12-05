@@ -4,8 +4,8 @@
  "when": "2026-10-26T10:57:00",
  "source": "to Claude, Oct 26 (pcb 8.4)",
  "status": "planned",
- "reading": "The owner wants us to know when a layer change (via) helps and when it hurts, and how to split connections between layers the way the ExG designer does: not just fewer or more vias but the right ones, with signals that belong together kept together.",
- "plan": "New boards no test has used (12) show the same picture as our usual hard boards: counted over all of them we use about as many needless layer changes as the designers (39 against 34; on the hard boards 379 against 341), so the gap is not the number of layer changes. It is where wires that belong together go: on the new ExG-type board we keep only 30% of the designer's side-by-side wiring. One board (teensy-fx) does use 18 needless layer changes where the designer used 2. Next step (this cycle, measure only, no routing): which wires those 18 are, which ExG groups we split and how, and why the epapercard board leaves 15 connections that need a layer change. The fixing experiment is chosen right after from these numbers (stronger-model planning step asked today).",
+ "reading": "The owner wants us to know when a layer change (via) helps and when it hurts, and how to split connections between layers the way the ExG designer does: not just fewer or more vias but the right ones, with signals that belong together kept together, and cleaner boards that use every layer well.",
+ "plan": "The measuring is done and shows two halves. One: designers change layer in groups, in rows (27% of their layer changes, 14% of ours); every try at that half failed and has no new idea today. Two: we drop short single wires to another layer where the designer keeps them on the top layer (level in total, 379 against 341 on the hard boards, but 18 against 2 on the new teensy-fx board). A new experiment (E576) starts on that half this cycle: a clean-up pass after routing that puts such a wire back on one layer when a legal path exists; first step counts, on stored boards, how many can go. It makes boards cleaner and will not raise the number of clean boards. Beside it a bug check (E577): one new 2-layer board is routed with its whole back layer unused. Correction: this morning's '30% of the designer's side-by-side wiring on the new ExG-type board' rests on one group of 4 wires and is too thin; the hard-board figure is 48%.",
  "question": "",
  "experiments": [
   "E142",
@@ -74,7 +74,9 @@
   "E568",
   "E569",
   "E572",
-  "E573"
+  "E573",
+  "E576",
+  "E577"
  ],
  "result": "",
  "owner_note": "pcb 8.4's via plan (program.md, How we work (8.4); docs/PCB_VIAS.md): the autopsy's order test says which connections between two parts can run side by side on one layer with no via (a bundle) and which must change layer; it counts how many we and the designer kept on one layer, our vias on nets one layer could carry against the designer's, and signal wire on the designer's plane layers. Freerouting's via cost, directions and signal layers are unfrozen. Three experiments start: our bundle and layer plan, planes and via cost, and which signals the designers bundle.",
@@ -612,6 +614,24 @@
    "by": "lead",
    "cycle": "20261205-143133-c1",
    "what": "read: New boards no test has used (12) show the same picture as our usual hard boards: counted over all of them we use about as many needless layer changes as the designers (39 against 34; on the hard boards 379 against 341), so the gap is not the number of layer changes. It is where wires that bel…"
+  },
+  {
+   "when": "2026-12-05T15:42:55",
+   "by": "lead",
+   "cycle": "20261205-153850-c1",
+   "what": "experiment E576: Lone-via clean-up: after routing, put short single nets back on one layer where a legal path exists"
+  },
+  {
+   "when": "2026-12-05T15:43:06",
+   "by": "lead",
+   "cycle": "20261205-153850-c1",
+   "what": "experiment E577: epapercard: why a 2-layer board is routed with 0 vias and an empty back layer"
+  },
+  {
+   "when": "2026-12-05T15:43:06",
+   "by": "lead",
+   "cycle": "20261205-153850-c1",
+   "what": "read: The measuring is done and shows two halves. One: designers change layer in groups, in rows (27% of their layer changes, 14% of ours); every try at that half failed and has no new idea today. Two: we drop short single wires to another layer where the designer keeps them on the top layer (level…"
   }
  ]
 }
