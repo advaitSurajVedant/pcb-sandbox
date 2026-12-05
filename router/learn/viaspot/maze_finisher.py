@@ -9,6 +9,7 @@ import argparse
 import heapq
 import json
 import math
+import os
 import re
 import shutil
 import sys
@@ -27,7 +28,7 @@ EV = ROOT / "runs/eval/fr-keepout@v40-e14-c2/dev-v2-rs2/pcbench__Aleste-520EX_al
 VIA_COST = 10.0   # cells
 MARGINS = (8.0, 20.0)   # mm around the open's pin box
 MAX_EXPAND = 400000
-HOLE_CLR = True   # E571: grid keeps each drilled hole's clearance (board rule, pad's own if larger)
+HOLE_CLR = os.environ.get("PCB_E571_HOLE_CLR", "0") == "1"   # E571: grid keeps each drilled hole's clearance (board rule, pad's own if larger)
 FINE = False   # E269 round 4: grid pitch = a quarter of the track pitch (width + clearance), not the board default
 
 

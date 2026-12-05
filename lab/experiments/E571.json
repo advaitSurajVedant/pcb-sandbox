@@ -17,10 +17,18 @@
    "cycle": "20261204-171728-c1",
    "by": "builder",
    "note": "offline replay: hole clearance in maze_finisher grid"
+  },
+  {
+   "when": "2026-12-04T17:32:17",
+   "cycle": "20261204-172719-c1",
+   "by": "builder",
+   "note": "flag HOLE_CLR env-gated off; replay q1; build v74"
   }
  ],
- "status": "running",
- "versions": [],
+ "status": "scoring",
+ "versions": [
+  "fr-keepout-v74"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -49,6 +57,12 @@
    "by": "lead",
    "cycle": "20261204-171728-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-12-04T17:33:10",
+   "by": "builder",
+   "cycle": "20261204-172719-c1",
+   "what": "version fr-keepout-v74 registered"
   }
  ]
 }
