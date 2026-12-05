@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E172 asked this on v40 (same opens in 6 runs, Freerouting never laid them); since then Balthazar went 5 -> 1, pad rings and the finisher changed the boards, and two via prices give two different routed copies of every board, so 'closed in another copy' is a new source; E302's transplant failed on srambo between lane and plain boards and its collision check is carried in as the fit test. Aim is clean boards, not the total.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-04T16:52:17",
+   "cycle": "20261204-164544-c1",
+   "by": "builder",
+   "note": "table tail connections of 5 nearly clean boards offline"
+  },
+  {
+   "when": "2026-12-04T16:53:25",
+   "cycle": "20261204-164544-c1",
+   "by": "builder",
+   "note": "CALL NONE: stitch 0/9 (nunchuk 2 closed in v72 but 8-10 nets collide), lift <=2/9, walled 5, free 1"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
