@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Pick-arm table: gains only, a one-off below band low with higher sibling runs is not repeatable (E572 FLAT by override) → fresh-board diag E573](plan_ceiling_table_gains_only_and_repeat.md) — 12-05
 - [Main slot empty, fallback a dup → ceiling table over all stored e14 runs per board, branches pre-set, then 3rd pick arm (E572)](plan_main_bet_after_tail_fail_ceiling_table.md) — 12-04
 - [Offline GO as default-on constant in shared module changes scored versions (E571 HOLE_CLR) + replay skipped q1 → env-gate, q1 gate](plan_builder_fix_default_on_changes_old_versions.md) — 12-04
 - [Free open finisher "should lay" = hole_clearance reject (E570 P8000 +3); maze_finisher lacks hole clearance, E193 gridroute only → E571](plan_finisher_drc_reject_hole_clearance.md) — 12-04

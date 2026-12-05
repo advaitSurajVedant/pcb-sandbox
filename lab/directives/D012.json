@@ -4,8 +4,8 @@
  "when": "2026-10-26T10:57:00",
  "source": "to Claude, Oct 26 (pcb 8.4)",
  "status": "planned",
- "reading": "When and when not to change layer, how to split a board into parts, and how to get cleaner boards with fewer needless layer changes, as the ExG Shield designer does; also which signals should run as bundles.",
- "plan": "Layer changes: routing each board at two prices for a layer change and keeping the better legal board (version 73) cut the failures that need a layer change from about 21 to 12; on ExG we now use 112 layer changes against the designer's 147. What is left on ExG is 8 power connections walled in by pads. Next (experiment E572, first step this cycle): one table from stored runs showing, per unfinished board, the best legal result any earlier setting reached; if a setting beats today's on ExG or the other hard boards it becomes a third copy in the pick. E567 fixes the karabas-nano loss inside the pick.",
+ "reading": "The owner wants us to know when a layer change (via) helps and when it hurts, and how to split the connections between layers, the way the ExG designer clearly does; not just fewer or more vias but the right ones.",
+ "plan": "The ceiling table (E572) found no stored setting that helps a third copy in the pick (about 3 connections, under the bar), so it stopped. E567 now carries this: it tests keeping the plain setting's karabas-nano result (10 open v 12) inside the two-price pick, launch after the version 74 job (~10:30). ExG itself: we use 112 vias v the designer's 147 and its 10 opens are power connections walled in by pads. The next strategy step (asked for today) picks the main line, with the via question as a candidate.",
  "question": "",
  "experiments": [
   "E142",
@@ -593,6 +593,12 @@
    "by": "lead",
    "cycle": "20261204-234830-c1",
    "what": "read: Layer changes: routing each board at two prices for a layer change and keeping the better legal board (version 73) cut the failures that need a layer change from about 21 to 12; on ExG we now use 112 layer changes against the designer's 147. What is left on ExG is 8 power connections walled i…"
+  },
+  {
+   "when": "2026-12-05T03:00:00",
+   "by": "lead",
+   "cycle": "20261205-025631-c1",
+   "what": "read: The ceiling table (E572) found no stored setting that helps a third copy in the pick (about 3 connections, under the bar), so it stopped. E567 now carries this: it tests keeping the plain setting's karabas-nano result (10 open v 12) inside the two-price pick, launch after the version 74 job (…"
   }
  ]
 }

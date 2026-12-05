@@ -1,0 +1,47 @@
+{
+ "id": "E573",
+ "title": "Fresh boards: route v73 on dev-pool boards no suite has used, and compare their failure causes with the 10 we tune on",
+ "directive": "",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "570 experiments were tuned on the same 10 unclean boards. On boards never seen, v73 fails in a different mix (more free/walled, fewer via/wires) or on simpler causes the current boards hide; if the mix matches, the scored set is representative and the hard-board causes are the real ones.",
+ "change": "Step 1 offline: pick 12 boards from ~/pcb-data/pcbench that are in no manifest under data/manifests/ (dev-v2, github-v0, place-v1/v2, candidates), have the designer's routed board, 2-4 copper layers, stratified 4 small / 4 medium / 4 large by pad count (bands of program.md), chosen by a fixed rule (sorted by folder sha256, first that pass) written down before any run; prepare their inputs and rule files the way the suite builder does; write the launcher. Step 2: one gpu-run job of v73 on them with each board's time budget, after the v74 and E567 jobs end; autopsy each board; table opens and causes per board v the 10 scored unclean boards. Informational, unscored; no holdout, no suite change.",
+ "check": "CALL from step 2. SAME-MIX: cause shares within 10 points of dev-v2-rs2's (wires 44, via 29, walled 21, free 6 percent of v73's 63) and clean share within 15 points of 4/14 -> the scored set is representative; RFC for a scored fresh set is not needed. DIFFERENT: a cause share differs by >=15 points or clean share by >=20 -> name the cause, the boards and the first fix target; RFC for a scored fresh set (evaluator release) goes to the owner with these numbers. Validity: DRC with each board's own project rules (rule_set True), 0 shorts, else the board is dropped and counted.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-12-05T02:59:49",
+ "by": "lead",
+ "cycle": "20261205-025631-c1",
+ "similar": [
+  {
+   "id": "E572",
+   "score": 0.27
+  },
+  {
+   "id": "E189",
+   "score": 0.23
+  },
+  {
+   "id": "E307",
+   "score": 0.23
+  }
+ ],
+ "tasks": [],
+ "target": "all four causes on fresh dev-pool boards: v73 leaves 63 open on 10 of 14 scored boards (wires 28, via 18, walled 13, free 4); nothing known off the scored set",
+ "history": [
+  {
+   "when": "2026-12-05T02:59:49",
+   "by": "lead",
+   "cycle": "20261205-025631-c1",
+   "what": "created"
+  }
+ ]
+}
