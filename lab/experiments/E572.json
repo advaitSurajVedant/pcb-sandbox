@@ -1,0 +1,60 @@
+{
+ "id": "E572",
+ "title": "Ceiling table over stored runs, then a third copy for the pick on the hard boards",
+ "directive": "D012",
+ "line": "",
+ "lever": "layers",
+ "hypothesis": "Settings win on different boards (v73: via cost 25 wins Aleste 13 v 25, cost 50 wins 120-ch 11 v 28). Some setting already scored under e14 on dev-v2-rs2 (v40..v72, about 100 stored runs) reaches a legal result on a v73-unclean board that v73's two arms do not, repeatably; that setting as a third arm lowers the total.",
+ "change": "Step 1 offline, no job, no router change: one table, a row per v73-unclean board (10), a column per stored version scored under e14 on dev-v2-rs2: legal opens per run (tiers.detail.unconnected_legal, 0 shorts only), was the board ever clean and in which version, best repeatable value v v73's. Steps 2-4 only on a go: add the named setting as arm C of two_arm (allowed levers only: via cost, layer directions, signal layers, own stages; no Freerouting search settings), one job on the boards it should gain, then a version.",
+ "check": "Step 1 CALL. EVER-CLEAN: a v73-unclean board had 0 legal opens 0 DRC in >=2 runs of one e14 version -> name the version and the stage diff. LOWER: one version's values, each seen in >=2 runs or below the E524 noise band's low end, sum to >=6 fewer than v73 over the 10 boards (>=10 if E567 reads LOAD) -> that setting is arm C. FLAT otherwise -> stop, lesson with the per-board minima. Build: Referee, v73's rule: >=5 fewer than v73 over both sets, 0 shorts, no clean board lost.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E566 compared only v71-v73 and only the 9 tail opens on 5 boards (0 of 9). No experiment tabulated every e14-scored version per board against the pick (exp similar: nothing close). E563/E564 tried to predict the arm before routing; this asks which arms exist to pick from after routing.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-12-04T23:54:32",
+   "cycle": "20261204-234830-c1",
+   "by": "builder",
+   "note": "build ceiling table offline from stored Referee runs"
+  },
+  {
+   "when": "2026-12-04T23:55:28",
+   "cycle": "20261204-234830-c1",
+   "by": "builder",
+   "note": "CALL FLAT: no board ever clean in >=2 runs; best single version v57 net -9 vs v73 (gain 8 on 120-ch/PSLab/karabas, loss 17 elsewhere); per-board minima Aleste 13, karabas 10 (v40), 120-ch 5 (v57, one run; repeatable 12), ExG 9 (v57; v54 1 once), PSLab 7 (v63), pwm 4, nunchuk 2, P8000 0 (v74), Balth…"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-12-04T23:52:52",
+ "by": "lead",
+ "cycle": "20261204-234830-c1",
+ "similar": [
+  {
+   "id": "E566",
+   "score": 0.33
+  },
+  {
+   "id": "E143",
+   "score": 0.24
+  },
+  {
+   "id": "E205",
+   "score": 0.23
+  }
+ ],
+ "tasks": [],
+ "target": "wires and via on Aleste, karabas-nano, 120-channel, ExG, PSLab: v73 leaves 54 open (wires 25, via 18, walled 8, free 3); 63 on 10 unclean boards in all",
+ "history": [
+  {
+   "when": "2026-12-04T23:52:52",
+   "by": "lead",
+   "cycle": "20261204-234830-c1",
+   "what": "created"
+  }
+ ]
+}
