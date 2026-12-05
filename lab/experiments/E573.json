@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-05T03:02:38",
+   "cycle": "20261205-025631-c1",
+   "by": "builder",
+   "note": "pick 12 fresh boards, prep, launcher"
+  },
+  {
+   "when": "2026-12-05T03:06:13",
+   "cycle": "20261205-025631-c1",
+   "by": "builder",
+   "note": "12 boards prepared (4 small/4 medium/4 large; 1 replacement arf154: designer_open 28/89); launcher dry-run OK (120 s, informational)"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
