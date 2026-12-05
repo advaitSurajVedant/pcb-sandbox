@@ -1,0 +1,47 @@
+{
+ "id": "E570",
+ "title": "P8000 VCC: why v73's own finisher and last pass leave a free-path open they should lay",
+ "directive": "",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The own finisher (lays every open, DRC-filtered) or the E190 last pass finds the VCC path but drops it: not found in time, rejected by the batch DRC filter, or deleted by a later stage",
+ "change": "None (measure only): replay own_finisher.finish and last_pass on stored v73 P8000 boards (t1-t3, q1 if present), log per stage whether VCC was attempted, found, laid, DRC result (Referee rule source, .kicad_pro beside), kept",
+ "check": "CALL per board: NOT-TRIED (stage skipped/no time), NOT-FOUND, DRC-REJECT (name the error), DELETED-LATER, or LAYS-CLEAN (replay closes it with 0 new DRC). LAYS-CLEAN on >=2 of 3 runs -> fix experiment; else stop with the named part",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E505 measured legalize deleting FR's wires on P8000 under v40; E269 built the finisher. Neither looked at v73's own finisher on its one remaining P8000 open. Measure only, no lifting, no vias, no FR settings",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-12-04T17:13:16",
+ "by": "lead",
+ "cycle": "20261204-171052-c1",
+ "similar": [
+  {
+   "id": "E262",
+   "score": 0.39
+  },
+  {
+   "id": "E263",
+   "score": 0.39
+  },
+  {
+   "id": "E537",
+   "score": 0.33
+  }
+ ],
+ "tasks": [],
+ "target": "free on P8000: v73 leaves 1 open (VCC, 1.0 mm) on t1; a 3-segment path at its own width exists (E569); the board is clean if it is laid legally",
+ "history": [
+  {
+   "when": "2026-12-04T17:13:16",
+   "by": "lead",
+   "cycle": "20261204-171052-c1",
+   "what": "created"
+  }
+ ]
+}

@@ -4,8 +4,8 @@
  "when": "2026-10-26T10:57:00",
  "source": "to Claude, Oct 26 (pcb 8.4)",
  "status": "planned",
- "reading": "The owner wants a rule for when vias help and when they hurt, and how to split the board's work, readable before routing (ExG: the designer chooses where to change layer).",
- "plan": "Via half: picking the via price after routing (E565, version 73) is a Referee-confirmed gain: layer-change failures 21-22 -> 12 on the first set, 11 -> 6 on the second; two rules read before routing failed (E563, E564), so the rule is applied after routing, not before. Not yet done: ExG (the board named) still has 10 open, 9 walled in by pads, not vias, and our ExG via count is 104 v the designer's 147. Next: E567 fixes the pick's normal-price copy (karabas 14 v 10); E569 checks whether two known defects wall in the last opens; a strategy step decides the next main bet, including the ExG left side.",
+ "reading": "When and when not to use vias, and how to split a board into parts, as the ExG Shield designer does",
+ "plan": "Via half: E565's two-price pick (v73) cut via opens 21-22 to 12; E567 fixes its karabas loss. ExG half (9 opens walled by pads) has no carrier since E569 stopped (pad walls, not our gap); the pending strategy step picks its next test.",
  "question": "",
  "experiments": [
   "E142",
@@ -574,6 +574,12 @@
    "by": "lead",
    "cycle": "20261204-170030-c1",
    "what": "read: Via half: picking the via price after routing (E565, version 73) is a Referee-confirmed gain: layer-change failures 21-22 -> 12 on the first set, 11 -> 6 on the second; two rules read before routing failed (E563, E564), so the rule is applied after routing, not before. Not yet done: ExG (the…"
+  },
+  {
+   "when": "2026-12-04T17:13:35",
+   "by": "lead",
+   "cycle": "20261204-171052-c1",
+   "what": "read: Via half: E565's two-price pick (v73) cut via opens 21-22 to 12; E567 fixes its karabas loss. ExG half (9 opens walled by pads) has no carrier since E569 stopped (pad walls, not our gap); the pending strategy step picks its next test."
   }
  ]
 }

@@ -2,14 +2,16 @@
 
 ## Now
 - Version 73 (route each board twice, at a normal and a cheap price for changing layer, keep the better legal board) is our best now: the Referee ruled it a gain by its pre-set rule, 26/26/26 failed connections on the first board set against version 71's 37/38/38, 37 against 43 on the second, no shorts. No board that version 71 had clean was lost; whether any board became clean is not yet confirmed, so read it as fewer failures, not more clean boards. No hidden-test run for now; the second set ran once, and its margin (37 against 43) already meets the rule, so no repeat. No answer needed.
-- The nearly-clean-boards work ended without a fix: no other stored run closes the 9 last connections in a way that fits (0 of 9), at most 2 have a small set of wires in the way, 5 are walled in by pads. A one-step check now asks if two defects found in November (a too-wide gap at pins, our pour on the wrong net) still wall them in. No answer needed.
-- The main line has no experiment this step: the planned fallback (our own finisher lifting the wires in the way) repeats four failed tries, so the next step runs on the strongest model to choose. No answer needed.
+- The nearly-clean-boards work ended without a fix: no other stored run closes the 9 last connections in a way that fits (0 of 9), at most 2 have a small set of wires in the way, 5 are walled in by pads. The check of two November defects (too-wide gap at pins, our pour on the wrong net) found both still present but they explain only 1 of the 9; fixing them makes no board clean. No answer needed.
+- One lead from it: the P8000 board's last failed connection (its power wire) has a free path at full width, and our own last-stage finisher should lay it but doesn't. A one-step check now finds where it is lost; if it lays cleanly, that board becomes clean. No answer needed.
+- The main line still has no experiment: the step on the strongest model, already asked for, picks it. No answer needed.
 - The bus-wire rebuild stays off unless you ask for it. Disk fine. No answer needed.
 ## Next
-- Builder first: pcb-3ga2f (E569, 1 step offline): are E422's gap and pour defects still in v73; CALL GAP / POUR / NONE in runs/builder/e569/tail-defects.md.
+- Builder first: E570 diag (P0, 1 step offline): replay v73 own_finisher + E190 last pass on stored P8000 runs; CALL NOT-TRIED/NOT-FOUND/DRC-REJECT/DELETED-LATER/LAYS-CLEAN in runs/builder/e570/p8000-vcc.md. LAYS-CLEAN >=2/3 -> fix exp (clean board).
 - Builder then: pcb-xruyx (E567, budget 3): fix two-arm wrapper (arm A karabas 14 v v71 10), keep both arms' boards/logs; step 2 karabas gpu-run 3 ways; LOAD branch if no argv/env diff.
-- Next lead step = STRATEGY (lab.py think asked): main bet after E566 NONE; fallback lift-finisher ~ E132/E259/E411/E419 (failed). Rule E569 there by boards made clean first (P8000, poncho: 1 open each), CALL counts second: GAP/POUR -> bugfix stage on tail boards.
-- D012: via half answered by E565 (via opens 21-22 -> 12); ExG half open (9 walled pads). Carriers E567, E569.
+- E569 ruled (stopped, CALL NONE; GAP 1/9, POUR 1/9). Its "no pass tries free opens" was wrong: v73 has own_finisher (all opens) + last pass.
+- Next STRATEGY (think asked 17:04, waiting; don't re-ask): main bet after E566 NONE; fallback lift-finisher ~ E132/E259/E411/E419 (failed). Also: D012 ExG half has no carrier.
+- D012: via half answered by E565 (via opens 21-22 -> 12); ExG half open (9 walled pads). Carrier E567.
 - Learning slot empty: 86 tries without a gain.
 - v73 per board (Referee E565): Aleste 13, karabas 12, 120-ch 11, ExG 10, PSLab 8, pwm 4, nunchuk 2, P8000 1, Balthazar 1, poncho 1.
 - Noise band (E524): P8000 2-6, mppt 1-5, ThinkerShield 0-3; 120-ch 11-18, PSLab 7-10, pwm 4-5. Karabas 10 deterministic on v71.
