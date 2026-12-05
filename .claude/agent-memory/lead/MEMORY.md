@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Long 2x2 job (E575 13.4 h) → run 1 alone w/ net-gain gate, loss clause over both runs; '300 s cap' was e12 pin only](plan_long_two_run_job_gate_run1.md) — 12-05
 - [Main slot empty, routing levers closed → check placement suite's inner router (v40 @300 s while v74 best) → E575; 'never measured' claim: similar first (E307)](plan_router_gains_not_in_end_to_end.md) — 12-05
 - [Single-run "best of N beats kept" gap = run spread (E574 NOISE 2/8, avr_frs band 0-7) → band check first; job done early → unblock launch](plan_single_run_spread_is_noise.md) — 12-05
 - [exp similar matches words not acts (3 pick-arm ideas = closed work) → same mechanism on another lever: placement pick after routing E574 from E292 spread](plan_exp_similar_matches_words_not_acts.md) — 12-05
