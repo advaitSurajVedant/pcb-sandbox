@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Gate fix only in bd notes not read (E575) → rewrite description; one-board CALL → override pending per-net read (E573)](plan_note_correction_not_read_rewrite_description.md) — 12-05
 - [Job ended hours early (E573) → drop dep, launch long job first, reopen read; CALL w/ and w/o largest board](plan_job_ended_early_reorder_beads.md) — 12-05
 - [Launch bead names scripts/X.py → gpu-run refuses (router/eval only, committed): 2 steps; LOAD read = diff arm info.json v alone (E567)](plan_launcher_in_scripts_gpu_run_refuses.md) — 12-05
 - [Long 2x2 job (E575 13.4 h) → run 1 alone w/ net-gain gate, loss clause over both runs; '300 s cap' was e12 pin only](plan_long_two_run_job_gate_run1.md) — 12-05

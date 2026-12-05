@@ -35,6 +35,12 @@
    "cycle": "20261205-112722-c1",
    "by": "builder",
    "note": "read: DIFFERENT by rule over 38 opens (via 55/wires 18/walled 11/free 16) but SAME-MIX without epapercard (33/39/22/6); clean 4/12 v 4/14; 0 shorts. B3: 0-open boards' DRC errors (3/16/8/28) all on designer board too (83-111 there): only_ours empty -> rule not met. B4: needless vias ours 39 v des 3…"
+  },
+  {
+   "when": "2026-12-05T14:38:13",
+   "cycle": "20261205-143133-c1",
+   "by": "builder",
+   "note": "step5: epapercard 0 vias on 2 layers, retry skipped for time (395 s unused), pour no-outline; teensy-fx 18 needless vias all single nets; ExG bundle 0.30 (P19-U3 loses 12.7 mm). runs/e573/step5.md"
   }
  ],
  "status": "running",
