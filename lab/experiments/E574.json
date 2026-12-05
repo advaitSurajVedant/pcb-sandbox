@@ -1,0 +1,47 @@
+{
+ "id": "E574",
+ "title": "Placement picked after routing: route several layouts of a board with the real router (v73) and keep the best legal routed board, no model",
+ "directive": "",
+ "line": "",
+ "lever": "place",
+ "hypothesis": "Placement moves the routed result more than any routing setting left (E292: best of 16 layouts 0-2 open where the kept layout has 4-13 on 5 of 8 boards) and predictors cannot pick it (E300), so picking after routing, the mechanism that gained for via price (E565), should raise clean place-v2 boards above joint-search-v5's 19/35, if the spread survives repeat runs",
+ "change": "Step 1 offline: read E292's 128 stored rows (job e292-spread-20261031-161225): per board the opens of each layout, any repeats, the kept layout's run-to-run band from joint-search-v5's Referee runs. Step 2 one job: per board the 3 best E292 layouts plus the kept one, each routed twice with v73. Steps 3-4: placement version that routes 8 layouts in parallel and keeps the best legal routed board; Referee on place-v2.",
+ "check": "Step 1 STOP if the best layout's lead is inside the kept layout's band on >=6 of 8 boards. Step 2 GO if on >=4 of 8 boards the layout chosen from the October runs beats the kept layout by >=2 opens on BOTH fresh runs, P0 legal, 0 shorts; else stop. Version: Referee place-v2 clean boards above joint-search-v5 19/35 (e14), P0 fails 0/35, no board lost past noise.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E292 only measured the spread (single runs, v40); E297/E300 picked with a model and E290 screened with one. This picks by the real routed result with no model, confirms each pick on repeat runs first, and uses v73. Same shape as E565 after E563/E564 failed.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-12-05T06:11:11",
+ "by": "lead",
+ "cycle": "20261205-060734-c1",
+ "similar": [
+  {
+   "id": "E311",
+   "score": 0.59
+  },
+  {
+   "id": "E297",
+   "score": 0.54
+  },
+  {
+   "id": "E292",
+   "score": 0.35
+  }
+ ],
+ "tasks": [],
+ "target": "all causes on unclean place-v2 boards: joint-search-v5 leaves 16 of 35 unclean (19/35 clean, e14); on the kept layouts LiPoSensor 5, NavigationThing 5, VariableGainAmplifier 13, WeatherSpot 4, Driverino 7 open (E292, v40)",
+ "history": [
+  {
+   "when": "2026-12-05T06:11:11",
+   "by": "lead",
+   "cycle": "20261205-060734-c1",
+   "what": "created"
+  }
+ ]
+}
