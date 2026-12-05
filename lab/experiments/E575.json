@@ -17,6 +17,12 @@
    "cycle": "20261205-085023-c1",
    "by": "builder",
    "note": "step 1 offline: budget table, boards.json, launcher dry run"
+  },
+  {
+   "when": "2026-12-05T11:23:19",
+   "cycle": "20261205-112109-c1",
+   "by": "builder",
+   "note": "step 2: smoke + launch run 1"
   }
  ],
  "status": "running",
