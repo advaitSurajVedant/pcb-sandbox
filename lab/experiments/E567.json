@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E565 measured the pick's gain; this fixes a defect E565's verdict found (arm A 14 v 10), no setting changes.",
  "bugfix": "v73 arm A routes karabas-nano to 14 opens every run where v71 alone gives 10; per-arm errors and runtime_s identical in the JSON; arm A not repeatable on Aleste (20 v 28). A wrapper bug, not a setting.",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-04T17:36:46",
+   "cycle": "20261204-173520-c1",
+   "by": "builder",
+   "note": "step 1: wrapper info/log keep, static argv diff, unit test"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

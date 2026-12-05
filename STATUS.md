@@ -3,14 +3,13 @@
 ## Now
 - Version 73 (route each board twice, at a normal and a cheap price for changing layer, keep the better legal board) is our best now: the Referee ruled it a gain by its pre-set rule, 26/26/26 failed connections on the first board set against version 71's 37/38/38, 37 against 43 on the second, no shorts. No board that version 71 had clean was lost; whether any board became clean is not yet confirmed, so read it as fewer failures, not more clean boards. No hidden-test run for now; the second set ran once, and its margin (37 against 43) already meets the rule, so no repeat. No answer needed.
 - The nearly-clean-boards work ended without a fix: no other stored run closes the 9 last connections in a way that fits (0 of 9), at most 2 have a small set of wires in the way, 5 are walled in by pads. The check of two November defects (too-wide gap at pins, our pour on the wrong net) found both still present but they explain only 1 of the 9; fixing them makes no board clean. No answer needed.
-- The P8000 board's last failed connection (its power wire): the finisher now keeps each drilled hole's own spacing (a slot there needs 4.3 mm, the finisher only knew 0.25 mm). Replayed offline on stored runs, P8000 lays it legally in 3 of 3 runs and no other stored board changed; this is our own check, not a result yet. Next: check the second board set the same way, then build version 74 (version 73 plus this fix) and send it to the Referee (about 17 hours). No answer needed.
+- The P8000 board's last failed connection (its power wire): version 74 (version 73 plus a finisher that keeps each drilled hole's own spacing) is now with the Referee, started 17:34, about 17 hours. Our own replay on 28 stored boards changed only P8000 (its open connection laid legally in 3 of 3 runs, no new errors); the Referee decides. No answer needed.
 - The main line still has no experiment: the step on the strongest model, already asked for, picks it. No answer needed.
 - The bus-wire rebuild stays off unless you ask for it. Disk fine. No answer needed.
 ## Next
-- Builder first: pcb-fce51 (E571 step 2, P0): HOLE_CLR env-gated default off (v71/v73 were silently changed by step 1's constant); replay own_finisher + E190 last pass on v73 q1 boards (step 1 covered t only); LOSES-PATH stops; else v74 = v73 + PCB_E571_HOLE_CLR=1 both arms, new v74.py.
-- Referee then: pcb-sc2qh (blocked on pcb-fce51): v74 t1-t3 + q1; GAIN = P8000 0 opens 0 DRC on >=2/3, no board past noise band, 0 shorts. Not beside E567's karabas job.
+- Referee: pcb-sc2qh running (job e14-v74-r1234-20261204-173441, ~17 h): early read after first P8000 run (e571_hole_clr=1 both arms, VCC not dropped); GAIN = P8000 0 opens 0 DRC on >=2/3, no board past noise band, 0 shorts.
+- Builder: pcb-xruyx (E567 step 1, P0): wrapper fix code + static argv/env diff + tiny-board test only; no full-board run beside the v74 job. Step 2 karabas 3-way gpu-run after it ends.
 - E571 step 1 GO (informational): P8000 t1-t3 opens -> 0, 0 new DRC; karabas/Aleste/mppt/srambo/tiny unchanged.
-- Builder after pcb-fce51: pcb-xruyx (E567, budget 3): fix two-arm wrapper (arm A karabas 14 v v71 10), keep both arms' boards/logs; step 2 karabas gpu-run 3 ways; LOAD branch if no argv/env diff.
 - Next STRATEGY (think asked 17:04, waiting; don't re-ask): main bet after E566 NONE; fallback lift-finisher ~ E132/E259/E411/E419 (failed). Also: D012 ExG half has no carrier.
 - D012: via half answered by E565 (via opens 21-22 -> 12); ExG half open (9 walled pads). Carrier E567.
 - Learning slot empty: 86 tries without a gain.
