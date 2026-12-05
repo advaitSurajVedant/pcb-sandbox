@@ -17,6 +17,18 @@
    "cycle": "20261204-173520-c1",
    "by": "builder",
    "note": "step 1: wrapper info/log keep, static argv diff, unit test"
+  },
+  {
+   "when": "2026-12-04T17:41:09",
+   "cycle": "20261204-173913-c1",
+   "by": "builder",
+   "note": "step 2 prep: karabas 3-way launcher, v75/v75h entries, smoke"
+  },
+  {
+   "when": "2026-12-04T17:43:44",
+   "cycle": "20261204-173913-c1",
+   "by": "builder",
+   "note": "step 2 prep done: launcher, v75/v75h, tiny smoke ok"
   }
  ],
  "status": "running",
