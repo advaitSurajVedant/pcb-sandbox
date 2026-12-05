@@ -612,3 +612,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-14 07:48 | referee | ok | 3 | 6/553 (67.0k) | 0 | 0 | 2d6d42e28 | Job still running (v69 t2 in progress, ETA ~12:30). Nothing to score now. The referee has… |
 | | logbook | | | | | | c73eedcea | run history and failures updated |
 
+job-wait e14-v74-r1234-20261204-173441 134
