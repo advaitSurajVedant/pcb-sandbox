@@ -27,6 +27,7 @@ EV = ROOT / "runs/eval/fr-keepout@v40-e14-c2/dev-v2-rs2/pcbench__Aleste-520EX_al
 VIA_COST = 10.0   # cells
 MARGINS = (8.0, 20.0)   # mm around the open's pin box
 MAX_EXPAND = 400000
+HOLE_CLR = True   # E571: grid keeps each drilled hole's clearance (board rule, pad's own if larger)
 FINE = False   # E269 round 4: grid pitch = a quarter of the track pitch (width + clearance), not the board default
 
 
@@ -116,6 +117,11 @@ class Finisher:
         cnt = collections.Counter((v[2], v[3]) for v in b["vias"])
         self.vsize, self.vdrill = cnt.most_common(1)[0][0] if cnt else (rules["via"], 0.3)
         self.grids = {}
+        self.holes = []
+        if HOLE_CLR:
+            from router.learn.viaspot import hole_clear as H
+            self.H = H
+            self.holes = H.holes(A, Path(routed).read_text(), H.board_hole_clearance(inp))
 
     def grid(self, w):
         if w not in self.grids:
@@ -123,6 +129,8 @@ class Finisher:
             pitch = max(0.04, (w + self.rules["clearance"]) / 4) if FINE else None
             self.grids[w] = self.A.Grid(self.b, self.rules["clearance"], w, max(self.rules["via"], self.vsize),
                                         self.rules["edge_clearance"], pitch=pitch)
+            if self.holes:
+                self.H.paint(self.grids[w], self.holes, w, max(self.rules["via"], self.vsize), self.idx)
             print("grid w=%.3f %.1fs g=%.3f" % (w, time.time() - t, self.grids[w].g), flush=True)
         return self.grids[w]
 

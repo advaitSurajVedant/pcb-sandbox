@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Free open finisher "should lay" = hole_clearance reject (E570 P8000 +3); maze_finisher lacks hole clearance, E193 gridroute only → E571](plan_finisher_drc_reject_hole_clearance.md) — 12-04
 - [Builder "no stage does X" wrong (E569: v73 has own_finisher+last pass) → version show fr-keepout-vN + __main__ gating first (E570)](plan_builder_code_claim_check_version_map.md) — 12-04
 - [Diag CALLs all → closed work (E568 withdrawn → E569 E422 unfixed defects); strategy fallback = E132/E259 dup → think](plan_diag_calls_lead_to_closed_work.md) — 12-04
 - [Slot held empty on an owner question Direction already answered (11-14) → re-read Direction; short tail = clean boards (E566); e565 line in s0/](plan_owner_question_stale_after_direction_change.md) — 12-04

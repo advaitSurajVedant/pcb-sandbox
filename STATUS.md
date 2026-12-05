@@ -3,13 +3,13 @@
 ## Now
 - Version 73 (route each board twice, at a normal and a cheap price for changing layer, keep the better legal board) is our best now: the Referee ruled it a gain by its pre-set rule, 26/26/26 failed connections on the first board set against version 71's 37/38/38, 37 against 43 on the second, no shorts. No board that version 71 had clean was lost; whether any board became clean is not yet confirmed, so read it as fewer failures, not more clean boards. No hidden-test run for now; the second set ran once, and its margin (37 against 43) already meets the rule, so no repeat. No answer needed.
 - The nearly-clean-boards work ended without a fix: no other stored run closes the 9 last connections in a way that fits (0 of 9), at most 2 have a small set of wires in the way, 5 are walled in by pads. The check of two November defects (too-wide gap at pins, our pour on the wrong net) found both still present but they explain only 1 of the 9; fixing them makes no board clean. No answer needed.
-- One lead from it: the P8000 board's last failed connection (its power wire) has a free path at full width, and our own last-stage finisher should lay it but doesn't. A one-step check now finds where it is lost; if it lays cleanly, that board becomes clean. No answer needed.
+- The P8000 board's last failed connection (its power wire): our last-stage finisher does find a path and lays it, but the path passes too close to drilled holes (3 spacing errors), so the legality check rightly throws it away. Next: teach the finisher each hole's required spacing (P8000 has slots that need 4.3 mm) and try again, offline first; if the wire then lays legally, that board becomes clean. No answer needed.
 - The main line still has no experiment: the step on the strongest model, already asked for, picks it. No answer needed.
 - The bus-wire rebuild stays off unless you ask for it. Disk fine. No answer needed.
 ## Next
-- Builder first: E570 diag (P0, 1 step offline): replay v73 own_finisher + E190 last pass on stored P8000 runs; CALL NOT-TRIED/NOT-FOUND/DRC-REJECT/DELETED-LATER/LAYS-CLEAN in runs/builder/e570/p8000-vcc.md. LAYS-CLEAN >=2/3 -> fix exp (clean board).
+- Builder first: pcb-yw0i8 (E571, P0, budget 2): maze_finisher grid keeps hole clearance (max board rule, pad local) for wires + via spots; step 1 offline replay on stored v73 P8000 t1-t3 + all other boards -> runs/builder/e571/table.md, GO = VCC 0 new DRC on >=2/3 and no board loses a path. Step 2 (lead specs) v74 to Referee.
+- E570 ruled (stopped): DRC-REJECT 3/3, own_finisher + E190 find VCC, lay adds +3 hole_clearance (E170: P8000 slots 4.3 mm). E193 put hole clearance in gridroute, not this maze.
 - Builder then: pcb-xruyx (E567, budget 3): fix two-arm wrapper (arm A karabas 14 v v71 10), keep both arms' boards/logs; step 2 karabas gpu-run 3 ways; LOAD branch if no argv/env diff.
-- E569 ruled (stopped, CALL NONE; GAP 1/9, POUR 1/9). Its "no pass tries free opens" was wrong: v73 has own_finisher (all opens) + last pass.
 - Next STRATEGY (think asked 17:04, waiting; don't re-ask): main bet after E566 NONE; fallback lift-finisher ~ E132/E259/E411/E419 (failed). Also: D012 ExG half has no carrier.
 - D012: via half answered by E565 (via opens 21-22 -> 12); ExG half open (9 walled pads). Carrier E567.
 - Learning slot empty: 86 tries without a gain.

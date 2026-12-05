@@ -12,11 +12,11 @@
  "why_new": "E505 measured legalize deleting FR's wires on P8000 under v40; E269 built the finisher. Neither looked at v73's own finisher on its one remaining P8000 open. Measure only, no lifting, no vias, no FR settings",
  "bugfix": "",
  "steps": [],
- "status": "planned",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The finisher's path search is the part that fails on P8000: own_finisher and the E190 last pass both find VCC (59.5 mm, 1.0 mm wide, 22 segments, 2 vias) on t1-t3 and close the open (1 -> 0), but the lay adds 3 hole_clearance errors (+5 in E190's own try), so the DRC filter rightly drops it; LAYS-CLEAN 0/3. The grid does not keep the drill-edge clearance (likely P8000's 4.3 mm per-pad slot cleara…",
  "created": "2026-12-04T17:13:16",
  "by": "lead",
  "cycle": "20261204-171052-c1",
@@ -42,6 +42,13 @@
    "by": "lead",
    "cycle": "20261204-171052-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-12-04T17:17:56",
+   "by": "lead",
+   "cycle": "20261204-171728-c1",
+   "what": "stopped: The finisher's path search is the part that fails on P8000: own_finisher and the E190 last pass both find VCC (59.5 mm, 1.0 mm wide, 22 segments, 2 vias) on t1-t3 and close the open (1 -> 0), but the lay adds 3 hole_clearance errors (+5 in E190's own try), so the DRC filter rightly drops i…"
   }
- ]
+ ],
+ "ended": "2026-12-04T17:17:56"
 }
