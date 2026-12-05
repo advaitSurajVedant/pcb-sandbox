@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "Not a placement pick (E574/E297/E300/E311 chose among layouts): the layout stays the kept one; what changes is the router inside the end-to-end pipeline, v40 -> v74, never measured there; and step 1 is the first cause split of end-to-end failures.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-05T08:51:33",
+   "cycle": "20261205-085023-c1",
+   "by": "builder",
+   "note": "step 1 offline: budget table, boards.json, launcher dry run"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
