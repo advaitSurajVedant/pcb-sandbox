@@ -19,11 +19,11 @@
    "note": "Freerouting by hand on epapercard wrapper DSN: plain 34 B.Cu wires/50 vias/5 unrouted; v74 switches 0/0/26; bisect: --router.fanout.enabled=false alone causes it. CALL SWITCH."
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The part that fails is our own switch, not Freerouting's choice: --router.fanout.enabled=false (NO_FANOUT, set in v5 for the old 300 s cap) alone gives epapercard 0 B.Cu wires, 0 vias, 26 unrouted v plain 34 B.Cu wires, 50 vias, 5 unrouted (1 thread, ~1.5 min each, runs/e578/read.md); via cost 50 alone = plain. Not known: why scored boards still get 59-426 vias with fanout off, so '2-layer' is no…",
  "created": "2026-12-05T21:02:26",
  "by": "lead",
  "cycle": "20261205-210105-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261205-210105-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-12-05T22:45:40",
+   "by": "lead",
+   "cycle": "20261205-224305-c1",
+   "what": "stopped: The part that fails is our own switch, not Freerouting's choice: --router.fanout.enabled=false (NO_FANOUT, set in v5 for the old 300 s cap) alone gives epapercard 0 B.Cu wires, 0 vias, 26 unrouted v plain 34 B.Cu wires, 50 vias, 5 unrouted (1 thread, ~1.5 min each, runs/e578/read.md); via…"
   }
- ]
+ ],
+ "ended": "2026-12-05T22:45:40"
 }

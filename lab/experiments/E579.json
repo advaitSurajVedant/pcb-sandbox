@@ -1,0 +1,39 @@
+{
+ "id": "E579",
+ "title": "Freerouting fanout back on: the v5 time switch may cost layer changes on scored boards",
+ "directive": "D012",
+ "line": "",
+ "lever": "layers",
+ "hypothesis": "Fanout off (NO_FANOUT, v5, for a 300 s cap the time plan removed) stops Freerouting dropping SMD pins to vias; on epapercard it alone takes vias 50->0 and unrouted 5->26. If it also starves layer changes on scored boards, fanout on cuts their via-cause opens.",
+ "change": "Freerouting run with fanout on v off (the --fanout flag), same DSN, same job_timeout; nothing else changed.",
+ "check": "Step 1 (FR by hand, wrapper DSNs, 1 thread, v74's timeout per board): epapercard, PSLab, 120-channel, P8000 (canary). Branches: VIA-GAIN = unrouted falls >=10% on >=2 of PSLab/120ch/P8000 and FR time <= timeout -> step 2 full v74 arm with --fanout on dev boards; EPAPER-ONLY = only epapercard gains -> find the trigger (per-board flag); CANARY-LOSS = P8000 worse -> per-board gate; NONE = stop.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E004 (inconclusive, no lesson) turned fanout off to save time at the 300 s cap; board budgets now grow with the board (8.2) and E578 shows the switch alone removes all vias on epapercard. No experiment since E004 measured fanout on v off.",
+ "bugfix": "a stale time switch from v5 (300 s cap) leaves a 2-layer board with no vias at all (E578)",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-12-05T22:45:41",
+ "by": "lead",
+ "cycle": "20261205-224305-c1",
+ "similar": [
+  {
+   "id": "E004",
+   "score": 0.49
+  }
+ ],
+ "tasks": [],
+ "target": "via on Aleste, 120-channel, PSLab (dev-v2-rs2, v40-e14): 136 of 280 opens need a via (Aleste 100, 120ch 16, PSLab 14); epapercard (fresh) 0 vias v designer 40, fanout off alone causes it (E578)",
+ "history": [
+  {
+   "when": "2026-12-05T22:45:41",
+   "by": "lead",
+   "cycle": "20261205-224305-c1",
+   "what": "created"
+  }
+ ]
+}
