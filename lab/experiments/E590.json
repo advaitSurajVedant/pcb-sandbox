@@ -17,6 +17,12 @@
    "cycle": "20261206-131744-c1",
    "by": "builder",
    "note": "capture at the call via TMPDIR watcher; proved on bobc PIN-DES-state0 (6 pass rows); launcher router/e590_rerun.py"
+  },
+  {
+   "when": "2026-12-06T13:35:08",
+   "cycle": "20261206-133148-c1",
+   "by": "builder",
+   "note": "launch bobc 9-layout rerun; write read script"
   }
  ],
  "status": "running",

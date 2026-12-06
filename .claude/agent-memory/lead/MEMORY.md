@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [In-progress bead title → closed side bead captures builder; within-cluster Spearman passes on split (E590)](plan_inprogress_title_and_cluster_spearman.md) — 12-06
 - [Job ETA 6 h off + logging switch wrote 1-byte files (E589/E588) → row mtimes + wc -c one log at first PLAN; stop/redo dependent diag (E590), builder fixes while job runs](plan_job_eta_from_row_times.md) — 12-06
 - [Diag NO-DATA (E588 no timed opens) → extend once to 4, flag-gated per-pass log in next job (E589), launch never waits on it, deferred read](plan_diag_no_data_log_in_next_job.md) — 12-06
 - [Designer-pose arm fails our P0 (E589 ExG) → legal subset votes w/ same-subset control, waived full set = labelled tiebreak; patch = own step](plan_designer_pose_illegal_subset_vote.md) — 12-06
