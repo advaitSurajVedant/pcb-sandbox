@@ -77,7 +77,8 @@
   "E573",
   "E576",
   "E577",
-  "E578"
+  "E578",
+  "E579"
  ],
  "result": "",
  "owner_note": "pcb 8.4's via plan (program.md, How we work (8.4); docs/PCB_VIAS.md): the autopsy's order test says which connections between two parts can run side by side on one layer with no via (a bundle) and which must change layer; it counts how many we and the designer kept on one layer, our vias on nets one layer could carry against the designer's, and signal wire on the designer's plane layers. Freerouting's via cost, directions and signal layers are unfrozen. Three experiments start: our bundle and layer plan, planes and via cost, and which signals the designers bundle.",
@@ -657,6 +658,12 @@
    "by": "lead",
    "cycle": "20261205-210105-c1",
    "what": "read: E576 (put lone layer changes back after routing) failed at 20 of 435. Now E578: one hand run of Freerouting on the 2-layer board where we use no layer change at all against the designer's 40, to see whether our own settings stop it; first step this cycle."
+  },
+  {
+   "when": "2026-12-05T22:45:41",
+   "by": "lead",
+   "cycle": "20261205-224305-c1",
+   "what": "experiment E579: Freerouting fanout back on: the v5 time switch may cost layer changes on scored boards"
   }
  ]
 }
