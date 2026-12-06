@@ -17,6 +17,12 @@
    "cycle": "20261206-033533-c1",
    "by": "builder",
    "note": "walls table: WALL-RULE (38/38 Default-class 0.5mm nets; designer routed 0.25-0.3mm)"
+  },
+  {
+   "when": "2026-12-06T06:50:41",
+   "cycle": "20261206-064413-c1",
+   "by": "builder",
+   "note": "WALL-RULE-STANDS narrowed: 34/34 walled nets end at a U1 pad (gap 0.2 v 0.8 needed for 0.5 trace); 20 thin-designer nets route at 0.5 away from U1; power flag is a name regex, no width use; designer boards fail our P0 on 26/35"
   }
  ],
  "status": "running",
