@@ -612,3 +612,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-15 06:27 | referee | ok | 15 | 26/4.6k (469.2k) | 0 | 0 | 70ad151ef | I closed pcb-q4bh5. It was an informational screen, not a verdict. The table is in `runs/… |
 | | logbook | | | | | | 88d6ab3b6 | run history and failures updated |
 
+job-wait e575-run2-20261205-160523 180
