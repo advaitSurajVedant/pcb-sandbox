@@ -1,1 +1,1 @@
-{"cycle": "20261206-061555-c1", "action": "continue", "retry_step": "", "reason": "builder hit turn cap 65/65 on planned 2-step E584 (pcb-ez7m3) but ended success with a handoff; first cap on this task, claim live", "human": ""}
+{"cycle": "20261206-083707-c1", "action": "continue", "retry_step": "", "reason": "planned idle; referee bead pcb-1sho4 was open beside its own running job, so the driver never waited; deferred it to 09:18 PST, just before the strategy step is due", "human": ""}
