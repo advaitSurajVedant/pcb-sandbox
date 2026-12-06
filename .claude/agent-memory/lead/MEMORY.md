@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Control arm below own stored record, shorter walls+more opens (E575 v40 14 v 19) → pin-mismatch check before run 2; E576 4.6% NO-GO](plan_comparison_arm_below_stored_record.md) — 12-05
 - [Fresh board 0 vias, both arms alike = export fault not new cause (E573 → E577); D012 fix = lone vias after routing E576, offline check; 1-bundle score not for owner](plan_fresh_board_zero_vias_both_arms_export.md) — 12-05
 - [Gate fix only in bd notes not read (E575) → rewrite description; one-board CALL → override pending per-net read (E573)](plan_note_correction_not_read_rewrite_description.md) — 12-05
 - [Job ended hours early (E573) → drop dep, launch long job first, reopen read; CALL w/ and w/o largest board](plan_job_ended_early_reorder_beads.md) — 12-05
