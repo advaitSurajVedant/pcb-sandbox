@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E574/E292 compared our own layouts with each other (spread). E307 split rule-error kinds. None routed the designer's placement of these boards as the yardstick; 12 of 14 have no such run",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-06T00:58:13",
+   "cycle": "20261206-005650-c1",
+   "by": "builder",
+   "note": "write router/e580_launch.py + dry check on LiPoSensor"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
