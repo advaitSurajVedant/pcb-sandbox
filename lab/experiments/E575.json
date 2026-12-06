@@ -35,10 +35,18 @@
    "cycle": "20261205-160126-c1",
    "by": "builder",
    "note": "run 2 launched (corrected arm A), job e575-run2-20261205-160523"
+  },
+  {
+   "when": "2026-12-05T21:04:17",
+   "cycle": "20261205-210105-c1",
+   "by": "builder",
+   "note": "step 3: v74 pin spec data/e575_pin_v74.json, version joint-search-v10 registered"
   }
  ],
- "status": "running",
- "versions": [],
+ "status": "scoring",
+ "versions": [
+  "joint-search-v10"
+ ],
  "verdict": "",
  "result": "",
  "lesson": "",
@@ -73,6 +81,12 @@
    "by": "lead",
    "cycle": "20261205-155215-c1",
    "what": "budget +2: Run 1 passed by 7 (v74 21 v v40 14 clean of 35); the gate+launch took its own step, so run 2's read and the version build need 2 steps more than the 4 planned."
+  },
+  {
+   "when": "2026-12-05T21:04:17",
+   "by": "builder",
+   "cycle": "20261205-210105-c1",
+   "what": "version joint-search-v10 registered"
   }
  ]
 }
