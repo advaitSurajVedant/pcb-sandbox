@@ -1,1 +1,1 @@
-{"cycle": "20261206-083707-c1", "action": "continue", "retry_step": "", "reason": "planned idle; referee bead pcb-1sho4 was open beside its own running job, so the driver never waited; deferred it to 09:18 PST, just before the strategy step is due", "human": ""}
+{"cycle": "20261206-091847-c1", "action": "continue", "retry_step": "", "reason": "planned idle: builder waits on the strategy step (due at the next cycle), referee's confirm job pcb-1sho4 is running with a fresh heartbeat; no stale claims", "human": ""}
