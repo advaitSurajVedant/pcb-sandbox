@@ -25,11 +25,11 @@
    "note": "NO-PREDICT: dose rho 0.36 (<0.6; bobc below median), ExG same-board rho 0.67 (<0.8), baseline HPWL rho -0.05 (passes). Files runs/e586/word.md, table.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Crossings of straight connections are not the arrangement loss: dose rho 0.36 over 14 boards (needed 0.6), and bobc, the largest share of the gap (19 of 81), has FEWER crossings per connection than the designer (diff -0.46); bobc turned has more crossings (492 v 368) yet fewer opens (26 v 28). ExG's 4 distinct own layouts + designer order 0.67 (needed 0.8), and HPWL orders them the same 0.67, so…",
  "created": "2026-12-06T08:28:06",
  "by": "lead",
  "cycle": "20261206-082554-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261206-082554-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-12-06T08:33:40",
+   "by": "lead",
+   "cycle": "20261206-083126-c1",
+   "what": "stopped: Crossings of straight connections are not the arrangement loss: dose rho 0.36 over 14 boards (needed 0.6), and bobc, the largest share of the gap (19 of 81), has FEWER crossings per connection than the designer (diff -0.46); bobc turned has more crossings (492 v 368) yet fewer opens (26 v…"
   }
- ]
+ ],
+ "ended": "2026-12-06T08:33:40"
 }
