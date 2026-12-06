@@ -7,7 +7,7 @@
  "hypothesis": "The fault is in what we hand Freerouting (outline not closed, via or layer definition in the DSN), not in the arm or the budget: both arms end alike (21/20 opens, 69 errors) with 0 vias where the designer has 40.",
  "change": "No fix. Rerun epapercard alone with PCB_STAGES=1, read the DSN (via padstacks, layer types, boundary), the Freerouting log and the stage snapshots; scan E575's finished boards for the same signature (>= 2 copper layers, 0 vias or an empty layer, opens > 0).",
  "check": "CALL one of: DSN-VIA (no usable via padstack or rule), DSN-LAYER (B.Cu not routable), OUTLINE (broken boundary), FR-CHOICE (DSN fine, Freerouting chose no vias), with the DSN lines as evidence and the count of sibling boards.",
- "budget": 2,
+ "budget": 3,
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
@@ -55,6 +55,12 @@
    "by": "lead",
    "cycle": "20261205-153850-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-12-05T19:16:59",
+   "by": "lead",
+   "cycle": "20261205-191601-c1",
+   "what": "budget +1: Read called FR-CHOICE on a plain pcbnew export, not on the DSN the wrapper hands Freerouting (it adds keepouts for netless copper, may retype layers). One step: capture and diff that DSN, then one rerun with the outline gaps closed; splits WRAPPER-DSN / OUTLINE / FR-CHOICE."
   }
  ]
 }
