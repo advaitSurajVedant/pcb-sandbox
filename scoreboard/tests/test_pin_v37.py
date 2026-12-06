@@ -50,9 +50,18 @@ def test_place_v2_rs2_entry_pins_v40_with_the_pin40_bar(pins):
     numbers the published pin40 bar's (one e12 run)."""
     p37, p34 = pins
     p40 = place_suite.load_pin_spec(ROOT / "runs/referee/pcb-d90n/pin_v40.json")
-    s = json.loads((ROOT / "scoreboard/champions.json").read_text())["suites"]["place-v2-rs2"]
+    top = json.loads((ROOT / "scoreboard/champions.json").read_text())["suites"]["place-v2-rs2"]
+    s = top.get("previous_champion") or top  # joint-search@v10 (pin74) replaced it 2026-12-06 (pcb-1sho4)
     assert s["inner_router"] == p40 and s["champion"] == "joint-search@v5"
     rep = json.loads((ROOT / s["champion_results"]).read_text())
     assert s["champion_evaluator"] == "e12" and s["champion_runs"] == [rep["run_A"]["dir"]]
     assert (s["champion_clean_every_run"], s["champion_mean_T2"]) == (rep["tally_A"]["clean"], rep["tally_A"]["mean_T2"])
-    assert s["confirmed_champion"]["name"] == "grid packing"
+    assert top["confirmed_champion"]["name"] == "grid packing"
+
+
+def test_place_v2_rs2_entry_is_v10_under_pin74_after_the_confirm():
+    s = json.loads((ROOT / "scoreboard/champions.json").read_text())["suites"]["place-v2-rs2"]
+    if s["champion"] != "joint-search@v10":
+        return
+    assert s["inner_router"] == json.loads((ROOT / "data/e575_pin_v74.json").read_text())
+    assert s["champion_clean_per_run"] == [21, 21, 21] and s["previous_champion"]["champion"] == "joint-search@v5"

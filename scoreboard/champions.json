@@ -452,39 +452,9 @@
       "suite_manifest": "eval/suites/rs/place-v2-rs2/place-v2-rs2.json",
       "suite_sha256": "b2cabebc0c6179500584db5e28d818f46cb385a5ae12e0784d7b77c75888316f",
       "suite_role": "dev (placement)",
-      "champion": "joint-search@v5",
       "status": "provisional",
       "provisional": true,
-      "since": "2026-10-16",
-      "entry_since": "2026-10-22",
-      "champion_spec": "joint-search@v5, router/candidates/joint-search.json at 3361f630 (spec version 5; registry/runs/2026-10-16-builder-js5.json), command uv run python -m router.search.place_search {input} {fixed} {output} --budget-s {budget_s} --v4 --wide",
-      "champion_placer_commit": "3361f630",
-      "champion_evaluator": "e12",
-      "champion_release_commit": "c9ee8de8ea7e6e3b0ec7f74480f6fbb7ffc4b6dd",
-      "champion_results": "scoreboard/reports/e11-bar-place-v2-js5-pin40.json",
-      "champion_results_sha256": "88365e07e10c2c8dcd159d1d8152eae7d7988b49c681604d675f4c7c4b0a9bce",
-      "champion_runs": [
-        "runs/eval/joint-search-v5-place-v2-rs2-e12-pin40-r1/place-v2-rs2"
-      ],
-      "champion_runs_rows_sha256": [
-        "d863000f528df9958ad7b873bc14e6a0cf847215378647526ea3d52328669d25"
-      ],
-      "champion_mean_T2": 0.940656,
-      "champion_runs_mean_T2": [
-        0.940656
-      ],
-      "champion_clean_every_run": 19,
-      "champion_clean_every_run_per_band": {
-        "small": 11,
-        "medium": 7,
-        "large": 1
-      },
-      "champion_clean_per_run": [
-        19
-      ],
-      "champion_runs_note": "ONE run (as the e10 bar it replaces): 'every run' is that run; a gained or lost board is not separated from run-to-run spread",
-      "champion_command": "tools/gpu-run job e12-js5-pin40-r1-20261024-132854 (job commit db70c1a3): uv run python eval/jobs/place_release.py joint-search-v5-place-v2-rs2-e12-pin40-r1 --source placer --manifest eval/suites/rs/place-v2-rs2/place-v2-rs2.json --jobs 4 --cpus 8-15\\,24-31 --commit 3361f630 --cmd uv\\ run\\ python\\ -m\\ router.search.place_search\\ INPUT.kicad_pcb\\ FIXED.json\\ OUT.kicad_pcb\\ --budget-s\\ 300\\ --v4\\ --wide --pin-spec runs/referee/pcb-d90n/pin_v40.json",
-      "decided_by": "the provisional-champion plan (program.md, Promotion, approved by the human 2026-10-16; docs/PCB_PROVISIONAL_CHAMPION.md): a router champion's promotion moves the placement suites' inner-router pin at once, with no gain test. Router fr-keepout@v40 became the provisional router champion on dev-v2 (suites.dev-v2-rs2, pcb-d5az); its pin run (pcb-d90n) read joint-search@v5 19 of 35 clean (11/7/1) under pin40 vs 19 under pin37 (e11 run 1); gained none, lost none, recorded not judged (scoreboard/reports/e11-bar-place-v2-js5-pin40.md). Champion step pcb-d90n.",
+      "entry_since": "2026-12-06",
       "confirmed_champion": {
         "name": "grid packing",
         "e9_run": "runs/eval/grid-place-v2-rs-e9-r1/place-v2-rs",
@@ -493,17 +463,17 @@
         "e9_results": "scoreboard/reports/e9-table-place-v2.json"
       },
       "inner_router": {
-        "name": "fr-keepout v40",
-        "commit": "da9944fc",
+        "name": "fr-keepout v74",
+        "commit": "281b7617eb02ebcf182d935df8314254d301b931",
         "eval_commit": "88a24b80",
-        "budget_s": 300.0,
+        "budget_s": 600.0,
         "seed": 0,
         "command": [
           "uv",
           "run",
           "python",
           "-m",
-          "router.fr_keepout",
+          "router.fr_keepout.v74",
           "{input}",
           "{output}",
           "{budget_s}",
@@ -547,7 +517,6 @@
         "source": "suites.place-v2-rs2.inner_router until pcb-d90n (pin37, runs/referee/pcb-l0hq/pin_v37.json); the pin37 bar runs/eval/joint-search-v5-place-v2-rs2-e11-pin37-r1/place-v2-rs2 (scoreboard/reports/e11-bar-place-v2-js5-pin37.json) ran under it"
       },
       "pin_move": "done (pcb-d90n step 3): the pin is inner_router above. The champion numbers above are under the v40 pin; replaced_pin_bar's are under the v37 pin; the confirmed-champion numbers (grid packing) are e9 rows under the v21 pin. A gain or comparison reads rows under one pin only. Rollback: inner_router back to previous_inner_router, --pin-spec back to the pin37 file.",
-      "champion_inner_router": "the v40 pin above (inner_router; runs/referee/pcb-d90n/pin_v40.json sha256 bbc17d68aa0f980566d9fb8b2d5f7f6b3d7844f74a033f4c43e0306c5beb50e3)",
       "replaced_pin_bar": {
         "pin": "fr-keepout v37 (pin37)",
         "run": "joint-search-v5-place-v2-rs2-e11-pin37-r1",
@@ -569,7 +538,96 @@
       "hidden_test_due": "the hidden test's placement path checks joint-search@v5 against grid packing at its next run",
       "release_note": "e12 numbers (place-v2 boards 300 s for the inner router as pinned). The pin37 bar is an e11 run; e12 changes no tier (pcb-932l), so it compares as stored.",
       "note": "place-v2-rs (the e9 record, pin v34) is unchanged; no noise file for this suite under the pin40 router (no A/A of the champion): the bar is this one run.",
-      "entry_written_by": "runs/referee/pcb-d90n/write_champion_place_pin40.py at HEAD c98c5971 (pcb-d90n)"
+      "entry_written_by": "runs/referee/pcb-1sho4/write_champion.py (pcb-1sho4)",
+      "champion": "joint-search@v10",
+      "since": "2026-12-06",
+      "champion_spec": "joint-search@v10 (lab/versions/joint-search-v10.json): v9 placement with inner router v74 (pin data/e575_pin_v74.json)",
+      "champion_evaluator": "e14",
+      "champion_results": "scoreboard/reports/e14-confirm-place-v2-js10-pin74.json",
+      "champion_results_sha256": "9c6da70b5552c137be36ee17766cc7e0ea00d4c43fc36d6bbca0026f0e7a0640",
+      "champion_runs": [
+        "runs/eval/joint-search-v10-place-v2-rs2-e14-pin74-r1/place-v2-rs2",
+        "runs/eval/joint-search-v10-place-v2-rs2-e14-pin74-r2/place-v2-rs2",
+        "runs/eval/joint-search-v10-place-v2-rs2-e14-pin74-r3/place-v2-rs2"
+      ],
+      "champion_runs_rows_sha256": [
+        "0eafdf85df4702016bbdbc96c6d2a095565a6529c8746c0d346710d16e192450",
+        "83580a8bf54fdc9c4250d188afd5aba8949322392b55a32c63704ec4e621ddb6",
+        "a3013f03df35c3e604c567a4c9c2621a35fb7b101fc8081d8bbef8850aef34ff"
+      ],
+      "champion_mean_T2": 0.965118,
+      "champion_runs_mean_T2": [
+        0.96718,
+        0.962617,
+        0.965557
+      ],
+      "champion_clean_per_run": [
+        21,
+        21,
+        21
+      ],
+      "champion_clean_every_run": 21,
+      "decided_by": "E575 confirm (pcb-1sho4): runs 2 and 3 clean 21 and 21 as run 1; same 21 boards; no board lost or gained; P0 0, T0 0; T1 on NavigationThing_NavigationThing in all three; baseline pin40 19/35",
+      "previous_champion": {
+        "champion": "joint-search@v5",
+        "since": "2026-10-16",
+        "champion_spec": "joint-search@v5, router/candidates/joint-search.json at 3361f630 (spec version 5; registry/runs/2026-10-16-builder-js5.json), command uv run python -m router.search.place_search {input} {fixed} {output} --budget-s {budget_s} --v4 --wide",
+        "champion_placer_commit": "3361f630",
+        "champion_evaluator": "e12",
+        "champion_release_commit": "c9ee8de8ea7e6e3b0ec7f74480f6fbb7ffc4b6dd",
+        "champion_results": "scoreboard/reports/e11-bar-place-v2-js5-pin40.json",
+        "champion_results_sha256": "88365e07e10c2c8dcd159d1d8152eae7d7988b49c681604d675f4c7c4b0a9bce",
+        "champion_runs": [
+          "runs/eval/joint-search-v5-place-v2-rs2-e12-pin40-r1/place-v2-rs2"
+        ],
+        "champion_runs_rows_sha256": [
+          "d863000f528df9958ad7b873bc14e6a0cf847215378647526ea3d52328669d25"
+        ],
+        "champion_mean_T2": 0.940656,
+        "champion_runs_mean_T2": [
+          0.940656
+        ],
+        "champion_clean_every_run": 19,
+        "champion_clean_every_run_per_band": {
+          "small": 11,
+          "medium": 7,
+          "large": 1
+        },
+        "champion_clean_per_run": [
+          19
+        ],
+        "champion_runs_note": "ONE run (as the e10 bar it replaces): 'every run' is that run; a gained or lost board is not separated from run-to-run spread",
+        "champion_command": "tools/gpu-run job e12-js5-pin40-r1-20261024-132854 (job commit db70c1a3): uv run python eval/jobs/place_release.py joint-search-v5-place-v2-rs2-e12-pin40-r1 --source placer --manifest eval/suites/rs/place-v2-rs2/place-v2-rs2.json --jobs 4 --cpus 8-15\\,24-31 --commit 3361f630 --cmd uv\\ run\\ python\\ -m\\ router.search.place_search\\ INPUT.kicad_pcb\\ FIXED.json\\ OUT.kicad_pcb\\ --budget-s\\ 300\\ --v4\\ --wide --pin-spec runs/referee/pcb-d90n/pin_v40.json",
+        "decided_by": "the provisional-champion plan (program.md, Promotion, approved by the human 2026-10-16; docs/PCB_PROVISIONAL_CHAMPION.md): a router champion's promotion moves the placement suites' inner-router pin at once, with no gain test. Router fr-keepout@v40 became the provisional router champion on dev-v2 (suites.dev-v2-rs2, pcb-d5az); its pin run (pcb-d90n) read joint-search@v5 19 of 35 clean (11/7/1) under pin40 vs 19 under pin37 (e11 run 1); gained none, lost none, recorded not judged (scoreboard/reports/e11-bar-place-v2-js5-pin40.md). Champion step pcb-d90n.",
+        "inner_router": {
+          "name": "fr-keepout v40",
+          "commit": "da9944fc",
+          "eval_commit": "88a24b80",
+          "budget_s": 300.0,
+          "seed": 0,
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-m",
+            "router.fr_keepout",
+            "{input}",
+            "{output}",
+            "{budget_s}",
+            "{seed}",
+            "--grid-net-width",
+            "--reroute-net-width",
+            "--mask-clearance",
+            "--grid-rules",
+            "--fr-ripup",
+            "--grid-legal",
+            "--dangling-clean",
+            "--power-pour-after",
+            "--retry-left"
+          ]
+        },
+        "champion_inner_router": "the v40 pin above (inner_router; runs/referee/pcb-d90n/pin_v40.json sha256 bbc17d68aa0f980566d9fb8b2d5f7f6b3d7844f74a033f4c43e0306c5beb50e3)"
+      }
     }
   },
   "previous": {

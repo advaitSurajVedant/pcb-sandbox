@@ -208,6 +208,9 @@ def route_one(info):
     e2e.input_rules(S / "input.kicad_pcb", placed)
     t0 = time.time()
     row = e2e.score(S / "input.kicad_pcb", S / "fixed.json", placed, work, pin)
+    if os.environ.get("PCB_FR_PASSLOG") == "1":   # E588: post-hoc read of Freerouting's own stamped logs
+        from router import passlog
+        out_pl = passlog.write(work, t0)
     t = row.get("tiers") or {}
     d = t.get("detail") or {}
     out = {"board": board, "arm": info["arm"], "setting": info["setting"], "opens": d.get("unconnected_legal"),
@@ -233,7 +236,11 @@ def main():
     ap.add_argument("--only", default="", help="ARM-SETTING,... (route mode)")
     ap.add_argument("--settings", default="", help="override setting list, e.g. state0,spread0,ch0.7")
     ap.add_argument("--jobs", type=int, default=3)
+    ap.add_argument("--passlog", action="store_true", help="E588: write fr_raw.log + fr_passes.jsonl per routed layout")
     a = ap.parse_args()
+    if a.passlog:
+        os.environ["PCB_FR_PASSLOG"] = "1"
+        print("passlog: ON (PCB_FR_PASSLOG=1)")
     OUT.mkdir(parents=True, exist_ok=True)
     plan_f = OUT / "plan.json"
     if a.route:

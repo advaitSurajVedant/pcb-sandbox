@@ -1,0 +1,53 @@
+{
+ "experiment": "E575",
+ "bead": "pcb-1sho4",
+ "suite": "place-v2-rs2",
+ "candidate": "joint-search@v10",
+ "pin_spec": {
+  "path": "data/e575_pin_v74.json",
+  "sha256": "e800987d7c03ee51f79cd29675fa8c8afc1da8e6e44af5560a2b5a66340d9a5f"
+ },
+ "runs": [
+  {
+   "dir": "runs/eval/joint-search-v10-place-v2-rs2-e14-pin74-r1/place-v2-rs2",
+   "rows_sha256": "0eafdf85df4702016bbdbc96c6d2a095565a6529c8746c0d346710d16e192450",
+   "clean": 21,
+   "mean_T2": 0.96718,
+   "T1_boards": [
+    "NavigationThing_NavigationThing"
+   ],
+   "evaluator": "e14"
+  },
+  {
+   "dir": "runs/eval/joint-search-v10-place-v2-rs2-e14-pin74-r2/place-v2-rs2",
+   "rows_sha256": "83580a8bf54fdc9c4250d188afd5aba8949322392b55a32c63704ec4e621ddb6",
+   "clean": 21,
+   "mean_T2": 0.962617,
+   "T1_boards": [
+    "NavigationThing_NavigationThing"
+   ],
+   "evaluator": "e14"
+  },
+  {
+   "dir": "runs/eval/joint-search-v10-place-v2-rs2-e14-pin74-r3/place-v2-rs2",
+   "rows_sha256": "a3013f03df35c3e604c567a4c9c2621a35fb7b101fc8081d8bbef8850aef34ff",
+   "clean": 21,
+   "mean_T2": 0.965557,
+   "T1_boards": [
+    "NavigationThing_NavigationThing"
+   ],
+   "evaluator": "e14"
+  }
+ ],
+ "clean_sets_equal": true,
+ "lost_vs_r1": {
+  "2": [],
+  "3": []
+ },
+ "gained_vs_r1": {
+  "2": [],
+  "3": []
+ },
+ "mean_T2": 0.965118,
+ "baseline": "joint-search@v5 pin40 19/35 (e12)"
+}
