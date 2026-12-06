@@ -9,7 +9,7 @@
 - Machine: Referee confirm pcb-1sho4 RUNNING since 08:14 (~6 h, job pcb-1sho4-v10-r23-20261206-081424) -> v75 scoring pcb-hes05 if registered (owner RFC open).
 - E585 stopped, word PLACER (RULE rejected): gap 81 (193 v 112), fail boards 39 (48%, 4.9/bd) v pass 42 (7.0/bd); bobc 19 + ExG 17 + 120ch 16 = 52; ExG own band 28-46 v designer 11. No P0 RFC.
 - E586 stopped, NO-PREDICT: dose rho 0.36 (<0.6), bobc crossings/conn below designer (-0.46), turned bobc 492 v 368 crossings yet 26 v 28 opens; ExG 0.67 = HPWL 0.67. Leads: ExG U1 +82 (120 v 38), L5/R45, 120ch P84/C84/P88/C88 0 -> 10-18.
-- Fable step (think asked 08:10; lab.py spaces them 3 h, last 06:22 -> earliest ~09:22): pick the placer main line for bobc/ExG/120ch from E584-E586 rows. No 2nd think, no filler diag, no builder bead until then.
+- Fable step (think asked 08:10; lab.py spaces them 3 h, last 06:22 -> earliest ~09:22): pick the placer main line for bobc/ExG/120ch from E584-E586 rows. No 2nd think, no filler diag, no builder bead until then (checked 08:37: nothing new; no STRATEGY prompt by ~09:30 = fault, flag supervisor).
 - E584 stopped: rotation 26 v 29 (bobc), ExG SPOT unreadable (141 parts differ), control 46 v 30 = placer draw spread; designer P0 26/35 fail, KiCad agrees.
 - E582/E583 stopped: stm32 = 0.5 mm width at U1 fine pitch (E231 narrow wires broke width rule; neck no rescue); paired opens per board.
 - E579 (layers, D012, 4/6): pcb-504r9 waits on owner (RFC 2026-12-06-version-add-permission).
