@@ -17,6 +17,12 @@
    "cycle": "20261206-032146-c1",
    "by": "builder",
    "note": "write + dry: --positions ours, table_ours, input check; dry on LiPoSensor ok"
+  },
+  {
+   "when": "2026-12-06T03:37:03",
+   "cycle": "20261206-033533-c1",
+   "by": "builder",
+   "note": "launch: gpu-run e581-ours-20261206-033658, ETA 4.4h"
   }
  ],
  "status": "running",
