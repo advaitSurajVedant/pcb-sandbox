@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [E2E rows flat across routers (10/14) + ExG 8 v 28 on designer placement -> designer-placement control diag E580 before any routing idea](plan_e2e_gap_designer_placement_control.md) — 12-06
 - [By-hand FR gain ≠ pipeline (E579 PSLab 85->7 v v74 8 open, 0 via) → gate on current champion per-cause rows, +3 budget](plan_byhand_fr_arm_not_pipeline_gate_on_current_rows.md) — 12-06
 - [Branch note from cut-off exp show ≠ registered check (E579) → print check in full; defer read bead to job ETA (ISO Z)](plan_branch_note_from_truncated_check.md) — 12-05
 - [Stale v5 time switch (NO_FANOUT) alone kills vias on epapercard (E578) → E579; bisect our switches by hand first](plan_stale_time_switch_kills_vias.md) — 12-05
