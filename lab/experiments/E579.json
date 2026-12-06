@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E004 (inconclusive, no lesson) turned fanout off to save time at the 300 s cap; board budgets now grow with the board (8.2) and E578 shows the switch alone removes all vias on epapercard. No experiment since E004 measured fanout on v off.",
  "bugfix": "a stale time switch from v5 (300 s cap) leaves a 2-layer board with no vias at all (E578)",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-05T22:47:02",
+   "cycle": "20261205-224305-c1",
+   "by": "builder",
+   "note": "run FR fanout on/off on 4 boards"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
