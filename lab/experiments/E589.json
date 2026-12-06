@@ -23,6 +23,12 @@
    "cycle": "20261206-093934-c1",
    "by": "builder",
    "note": "ExG legal 3-part arms + waived 6-part tiebreak, dry run"
+  },
+  {
+   "when": "2026-12-06T10:11:22",
+   "cycle": "20261206-101001-c1",
+   "by": "builder",
+   "note": "launch 24 layouts with --passlog"
   }
  ],
  "status": "running",
