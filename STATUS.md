@@ -9,9 +9,9 @@
 ## Next
 - Strategy: comms/plans/strategy-2026-12-05-1600.md. Asked a strategy step (lab.py think 21:10): next main bet + learning bet, slots empty after E575.
 - E575 (main, 5/6): row 1 in (v10 v74 pin: 21/35 clean, P0 0, T1>0 on 1). Baseline job ugt1n-v40-base-r1-20261205-224916 running (pin v40 e14, cpus 8-11,24-27). Rule E575 at the PLAN after it lands.
-- Builder next: pcb-tpnm6 [E579] step 2 = launch tools/gpu-run e579-fr python3 router/e579_launch.py (8 FR runs, cores 12-15,28-31, ~23 min); step 3 = read, runs/e579/s1.md, branch VIA-GAIN / EPAPER-ONLY / CANARY-LOSS / NONE, timeout hit per arm.
+- Builder next: pcb-tpnm6 [E579] step 3 once job e579-fr-20261205-225110 is done (launched 22:51, ~23 min, cores 12-15,28-31): bead deferred to 07:20Z; read, runs/e579/s1.md, branch as registered: VIA-GAIN (-> full v74 arm w/ fanout) / EPAPER-ONLY (-> trigger, per-board flag) / CANARY-LOSS (-> per-board gate) / TIME-CONFOUNDED (-> rerun alone) / NONE (-> stop). Lead rules.
 - Next when the machine is free: E567's load loss (karabas 14 beside a sibling v 10 alone): arms serial or pinned to own cores. Not open yet.
-- Open: E575 main 5/6, E579 layers 1/3 (D012). Learning slot empty (strategy step asked 21:07, waiting).
+- Open: E575 main 5/6, E579 layers 2/3 (D012). Learning slot empty (strategy step asked 21:07, waiting).
 - Closed (don't reopen): fresh scored set E573, placement pick E574/E297/E300/E311, pick-arm variants E572/E560/E205/E566/E543/E531/E298/E389, lift/window finisher E132/E259/E411/E419/E267/E387, near-clean tail E566/E172/E568, via price E563/E564/E562, karabas reshuffle E561, Aleste pad/clock/DSN E556-E559, ExG neck E555, bundle shapes (core-line-2026-11-15.md), 120-ch template E532/E549, designer copper E477-E547, via spots E083-E540, lone-via re-lay E576, rings/necks E230-E528, via cost search E143/E331/E185, 1-net rip-up E036-E339, block-first E450/E507, layer plan E478/E142/E349/E215, pours E426/E429.
 ## Results (referee)
 - Router v73 (two whole routes per board, via cost 50 and 25, keep the better legal one; E565) under e14 on dev-v2-rs2, 3 runs + q1 (Referee pcb-yikby): gain by win rule (2): opens 26/26/26 v v71 37/38/38, q1 37 v 43, 0 shorts; karabas 12 v 10 lost; no clean board lost.
