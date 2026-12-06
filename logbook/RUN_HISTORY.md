@@ -599,3 +599,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-17 12:19 | referee | ok | 3 | 6/682 (87.4k) | 0 | 0 | c00a8f67f | I had nothing to score this step, so I stopped without running anything. - **Tasks:** I h… |
 | | logbook | | | | | | d6e4ec784 | run history and failures updated |
 
+job-wait pcb-1sho4-v10-r23-20261206-081424 36
