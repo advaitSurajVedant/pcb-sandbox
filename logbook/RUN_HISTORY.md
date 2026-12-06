@@ -610,3 +610,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-15 12:41 | referee | ok | 14 | 24/4.1k (451.0k) | 2 | 0 | 921da2d2b | I claimed pcb-zikvz and launched the v72 screen (job `e14-v72-r123-20261115-124139`). The… |
 | | logbook | | | | | | e05b21ebd | run history and failures updated |
 
+near-cap builder 65
