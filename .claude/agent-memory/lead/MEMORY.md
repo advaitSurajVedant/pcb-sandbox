@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Branch note from cut-off exp show ≠ registered check (E579) → print check in full; defer read bead to job ETA (ISO Z)](plan_branch_note_from_truncated_check.md) — 12-05
 - [Stale v5 time switch (NO_FANOUT) alone kills vias on epapercard (E578) → E579; bisect our switches by hand first](plan_stale_time_switch_kills_vias.md) — 12-05
 - [Diag read plain export, not wrapper DSN (E577 FR-CHOICE unproven) → save tool's real input + diff first](plan_diag_read_plain_export_not_wrapper_input.md) — 12-05
 - [Control arm below stored record = launcher used pipeline default pin (E575 v21 not v40) → explicit pins, validity floor](plan_comparison_arm_below_stored_record.md) — 12-05
