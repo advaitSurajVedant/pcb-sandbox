@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E070 tested bus crossings, E292 spread across our own layouts, E388 board-level features from pads/ratsnest, E580 placediff per-board HPWL/crowding: none paired the same connection across our and the designer's layout, now possible with E581's alone runs",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-06T06:12:33",
+   "cycle": "20261206-060535-c1",
+   "by": "builder",
+   "note": "paired opens analysis start"
+  },
+  {
+   "when": "2026-12-06T06:14:10",
+   "cycle": "20261206-060535-c1",
+   "by": "builder",
+   "note": "WORD (registered rule, raw excess): CONCENTRATED; excess pts bobc 28.1, ExG 43.8, 120-ch 7.8. Against random-draw null: 14.7/25.2/-6.6 => only ExG clears 20 (MIXED). 60%-on-5 check fires on bobc only (64%). bobc parts all rotated 180 v designer; ExG = U1. runs/e583/paired.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
