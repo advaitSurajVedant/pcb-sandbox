@@ -3,7 +3,7 @@ positions (data/boards/placement/<id>/reference.kicad_pcb, copper-free) of the 1
 joint-search-v10-place-v2-rs2-e14-pin74-r1, 2 runs each, serial, at the row's route_s budget, seed 0, PCB_STAGES=1.
 Input form = the row's place/ dir (rs2 rule files, fixed.json) with the designer's board as the placed board.
 Measurement only: no router or placer change. Resumable (a done job in rows.jsonl is skipped).
-Default = dry run (job list, ETA). --go launches; --only B1,B2 limits boards; --runs N; --out DIR.
+Default = dry run (job list, ETA). --go launches; --only B1,B2 limits boards; --runs N (1 = run 1 only); --run-index K (only run K, later, same --out; done jobs skipped); --out DIR.
 At the end of a full run, writes <out>/table.md (opens e2e v designer placement, CALL).
 usage: uv run python router/e580_launch.py [--go] [--only BOARD,...] [--runs 2] [--out runs/e580/out] [--table]"""
 import argparse
@@ -97,16 +97,17 @@ def table(out):
         lines.append(f"| {b} | {r['tiers']['detail']['required']} | {e2e_o} | {o1} | {o2} | "
                      f"{(mine.get(1) or {}).get('vias')}/{(mine.get(2) or {}).get('vias')} | "
                      f"{m.get('wall_s')}/{r['budget_s']['route_s']} | {r['tiers']['detail'].get('hpwl_mm')} | {m.get('hpwl_mm')} |")
-        stats.append((b, e2e_o, o1, o2))
+        stats.append((b, e2e_o, o1, o2, m.get("P0_real"), m.get("required_ok")))
 
     def call(sel):
-        big = [s for s in sel if s[1] >= 5 and s[2] is not None and s[3] is not None]
+        sel = [s for s in sel if s[5] is not False]  # required_ok=false rows are left out
+        big = [s for s in sel if s[1] >= 5 and s[2] is not None]
         if not big:
             return "NO DATA"
         exg = [s for s in sel if "ExG" in s[0]]
-        if any(max(s[2], s[3]) >= 20 for s in exg):
+        if any(max(x for x in s[2:4] if x is not None) >= 20 for s in exg if s[2] is not None):
             return "VOID (ExG >= 20 on designer positions)"
-        half = sum(1 for s in big if max(s[2], s[3]) <= s[1] / 2)
+        half = sum(1 for s in big if max(x for x in s[2:4] if x is not None) <= s[1] / 2)
         quarter = len(big) / 4
         if half >= len(big) / 2:
             c = "PLACEMENT"
@@ -115,8 +116,12 @@ def table(out):
         else:
             c = "MIXED"
         return f"{c} ({half} of {len(big)} boards with >=5 opens have designer opens <= half in both runs)"
-    lines += ["", "CALL (all): " + call(stats),
-              "CALL (without 120-channel): " + call([s for s in stats if "120-channel" not in s[0]])]
+    nr = 2 if all(s[3] is not None for s in stats) else 1
+    p0 = [s for s in stats if s[4]]
+    lines += ["", f"runs counted per board: {nr} (CALL uses the worst of the runs present)",
+              "CALL (all): " + call(stats),
+              "CALL (without 120-channel): " + call([s for s in stats if "120-channel" not in s[0]]),
+              f"CALL (P0_real true only, {len(p0)} boards): " + call(p0)]
     (out / "table.md").write_text("\n".join(lines) + "\n")
     return lines[-2:]
 
@@ -127,6 +132,7 @@ def main():
     ap.add_argument("--only", default="")
     ap.add_argument("--runs", type=int, default=2)
     ap.add_argument("--out", default="runs/e580/out")
+    ap.add_argument("--run-index", type=int, default=0, help="run only this run number (2 = the second run, later, same --out)")
     ap.add_argument("--table", action="store_true")
     a = ap.parse_args()
     out = ROOT / a.out
@@ -136,7 +142,7 @@ def main():
         return
     only = set(filter(None, a.only.split(",")))
     done = {x["job"] for x in read_rows(out)}
-    js = [(r, k) for k in range(1, a.runs + 1) for r in boards()
+    js = [(r, k) for k in ([a.run_index] if a.run_index else range(1, a.runs + 1)) for r in boards()
           if (not only or any(o in r["board"] for o in only)) and f"r{k}/{r['board']}" not in done]
     eta = sum(r["budget_s"]["route_s"] * 1.1 + OVERHEAD_S for r, _ in js) / 3600
     print(json.dumps({"jobs": len(js), "eta_h": round(eta, 2), "boards": len(boards())}))
