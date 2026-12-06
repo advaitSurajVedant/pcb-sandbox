@@ -31,11 +31,11 @@
    "note": "step 3 word CONTROL-OFF-BASE: control moved 129/204 parts (fresh draw), 46 v 30 unexplained, no ExG band stored; bobc-turned 26 v 29 with exactly 5 parts moved (rotation not enough); designer P0: 60/91 pairs real v real, KiCad flags all our courtyard pairs. runs/e584/table.md p0_kinds.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Neither suspect pose is the part that fails. ROTATION fails its check: turning bobc's five 180-off parts (exactly 5 of 36 moved, P0 ok) gave 26 opens v 29 (needed <=15), although 180-off parts carry 66% of bobc's connection ends at open rate 0.21 v 0.04 for 0-degree parts: the correlation is real, the 5-part cause is not. SPOT fails as tested: ExG with U1 near the designer's spot (9.9 mm off) gav…",
  "created": "2026-12-06T06:18:59",
  "by": "lead",
  "cycle": "20261206-061555-c1",
@@ -63,6 +63,13 @@
    "by": "lead",
    "cycle": "20261206-063312-c1",
    "what": "budget +1: Step 1 hit the turn cap: ExG designer-spot arm void (U1 pad box overlaps fixed fiducial REF**_2, 1.05 mm2; 1 mm nudges fail) and rotation base rate not started. Step 2: launch 2 legal arms, P0 of the designer's own ExG layout, rotation.md, substitute arm (nearest legal U1 pose, designer…"
+  },
+  {
+   "when": "2026-12-06T08:17:57",
+   "by": "lead",
+   "cycle": "20261206-081500-c1",
+   "what": "stopped: Neither suspect pose is the part that fails. ROTATION fails its check: turning bobc's five 180-off parts (exactly 5 of 36 moved, P0 ok) gave 26 opens v 29 (needed <=15), although 180-off parts carry 66% of bobc's connection ends at open rate 0.21 v 0.04 for 0-degree parts: the correlation…"
   }
- ]
+ ],
+ "ended": "2026-12-06T08:17:57"
 }

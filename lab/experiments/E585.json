@@ -1,0 +1,47 @@
+{
+ "id": "E585",
+ "title": "P0 split: does the placement-gap sit on boards whose designer layout breaks our legality rule",
+ "directive": "",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Most of the 84-open gap between our layouts and the designer positions sits on boards whose designer layout breaks our P0 rule (real parts overlapping courtyards), so the rule, not the placer, holds our layouts sparser there.",
+ "change": "No router or placer change, no machine. Offline join of runs/e584/p0_kinds.json with per-board opens of E581 (ours alone) and E580 (designer positions): gap per board, split by designer P0 pass/fail and by real-v-real pair count; plus any ExG per-run rows already stored (E575 r1, pcb-1sho4 r2/r3 when done) as an own-layout band.",
+ "check": "Write runs/e585/split.md. RULE if >=70% of the 84-open gap sits on designer-P0-fail boards AND the gap per board on fail boards is >=2x that on pass boards; PLACER if pass boards carry >=50% of the gap; else MIXED. Also list ExG opens per stored run of our own pipeline (band) or say none exists.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E584 found designer layouts break our P0 on 26/35 boards (KiCad agrees); no step yet tied that to the open gap. E574 measured routing spread of stored layouts on place-v2 (not end-to-end, no P0 split). Offline only.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-12-06T08:18:06",
+ "by": "lead",
+ "cycle": "20261206-081500-c1",
+ "similar": [
+  {
+   "id": "E583",
+   "score": 0.39
+  },
+  {
+   "id": "E581",
+   "score": 0.35
+  },
+  {
+   "id": "E584",
+   "score": 0.34
+  }
+ ],
+ "tasks": [],
+ "target": "all causes on the 14 unclean end-to-end boards (place-v2-rs2): our layouts leave 196 opens, the designer positions 112 (84 more on ours, E580/E581); 26/35 designer layouts fail our P0 (60/91 pairs real v real, KiCad agrees)",
+ "history": [
+  {
+   "when": "2026-12-06T08:18:06",
+   "by": "lead",
+   "cycle": "20261206-081500-c1",
+   "what": "created"
+  }
+ ]
+}
