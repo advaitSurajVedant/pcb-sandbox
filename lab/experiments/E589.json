@@ -7,7 +7,7 @@
  "hypothesis": "The 52 extra opens on bobc, ExG and 120-channel sit either in where the big parts go or in how the small parts are arranged around them; pinning the big parts at the designer's poses against pinning them at our own separates the two",
  "change": "No pipeline change. A launcher builds per board three arms at 3 placer settings each: FREE (our placer), PIN-OURS (big parts, more than 8 signal pads, fixed at the FREE layout's own poses of the same setting), PIN-DES (the same parts fixed at the designer's poses; ExG U1 at E584's nearest legal pose); P0-checks all; routes each alone with fr-keepout-v74 pinned explicitly (data/e575_pin_v74.json)",
  "check": "Fixed now, per board on medians of 3 within this job (stored numbers not used). gap closed = (PIN-OURS median - PIN-DES median) / (PIN-OURS median - designer's count: bobc 9, ExG 11, 120ch 14). BIG if gap closed >= 0.5 and PIN-DES best < PIN-OURS best. SMALL if gap closed < 0.25. Unreadable if PIN-OURS's spread (max-min) exceeds the PIN-OURS minus PIN-DES median difference: say so, ask for 5 settings. Pinning cost = PIN-OURS median - FREE median, reported per board; if it is >= 8 on a board, say that a big-parts-first generator filling with today's placer inherits it. 120ch: if fewer than 3 big parts differ from the designer (offset > 1 mm or a different turn), its PIN arms are not routed and the board has no vote. Word: BIG-PARTS (bobc and ExG both BIG) -> main line = big-parts-first sea…",
- "budget": 3,
+ "budget": 4,
  "why_budget": "",
  "why_new": "E584 turned 5 parts in place on bobc and moved one chip on ExG (unreadable: one setting, control 46 v 30); E587 was withdrawn at 0 steps for lacking the ours-pinned control. No test has pinned the whole set of big parts with a pinned control and 3 settings. E574/E311 picked among our own layouts; this adds layouts our placer cannot generate",
  "bugfix": "",
@@ -17,6 +17,12 @@
    "cycle": "20261206-092312-c1",
    "by": "builder",
    "note": "build launcher router/e589_launch.py and dry-run three arms, no routing"
+  },
+  {
+   "when": "2026-12-06T09:43:14",
+   "cycle": "20261206-093934-c1",
+   "by": "builder",
+   "note": "ExG legal 3-part arms + waived 6-part tiebreak, dry run"
   }
  ],
  "status": "running",
@@ -49,6 +55,12 @@
    "by": "lead",
    "cycle": "20261206-092312-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-12-06T09:41:58",
+   "by": "lead",
+   "cycle": "20261206-093934-c1",
+   "what": "budget +1: ExG designer poses of U7/U8/U9 fail our pad-box rule (as the designer's own board does): one builder step adds a legal 3-part arm pair (U1,U5,U6 at designer v at ours) and a labelled waived 6-part tiebreak before the launch"
   }
  ]
 }

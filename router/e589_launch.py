@@ -120,7 +120,7 @@ def run_placer(d, inp, fixed, flags, req):
     return r.returncode
 
 
-def build_layout(board, arm, setting, targets, tdir_ref=None):
+def build_layout(board, arm, setting, targets, waive=None):
     """targets {ref: (x, y, rot)} pinned (empty for FREE). Returns info dict."""
     S = V10 / board / "place"
     d = OUT / "arms" / board / ("%s-%s" % (arm, setting))
@@ -145,6 +145,13 @@ def build_layout(board, arm, setting, targets, tdir_ref=None):
         r = placement.check(S / "input.kicad_pcb", pl, S / "fixed.json")
         info["p0"] = bool(r["P0_ok"])
         info["p0_reasons"] = [str(x)[:160] for x in r["reasons"][:4]]
+        if waive and not info["p0"]:
+            left = [str(x) for x in r["reasons"] if not re.match(waive, str(x))]
+            info["waived"] = True
+            info["waived_reasons"] = [str(x)[:160] for x in r["reasons"] if re.match(waive, str(x))]
+            info["p0_other_reasons"] = [x[:160] for x in left[:4]]
+            info["p0_strict"] = False
+            info["p0"] = not left   # routable only if the waived rule was the only failure
         got = poses(pl.read_text())
         info["pin_exact"] = all(abs(got[k][0] - v[0]) < 1e-4 and abs(got[k][1] - v[1]) < 1e-4
                                 and abs((got[k][2] - v[2] + 180) % 360 - 180) < 1e-4 for k, v in targets.items())
@@ -222,7 +229,7 @@ def route_one(info):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--route", action="store_true")
-    ap.add_argument("--boards", default="bobc,exg,120ch")
+    ap.add_argument("--boards", default="bobc,exg")
     ap.add_argument("--only", default="", help="ARM-SETTING,... (route mode)")
     ap.add_argument("--settings", default="", help="override setting list, e.g. state0,spread0,ch0.7")
     ap.add_argument("--jobs", type=int, default=3)
@@ -275,6 +282,13 @@ def main():
         nudged = {}
         pd = [build_des(board, s, dt, nudged) for s in sets]   # serial: the nudges found for one setting carry to the next
         res["boards"][key]["des_nudged"] = {k: list(v) for k, v in nudged.items()}
+        if key == "exg":   # E589 step 2: 6-part PIN-DES is blocked by the P0 pad-box rule; legal 3-part arms + waived 6-part tiebreak
+            sub = ["U1", "U5", "U6"]
+            d3 = [build_layout(board, "PIN-DES3", s_, {r: dt[r] for r in sub}) for s_ in sets]
+            o3 = [build_layout(board, "PIN-OURS3", s_, {r: ours_t[s_][r] for r in sub}) for s_ in sets]
+            w6 = [build_layout(board, "PIN-DES6W", s_, dt, waive=r"^U[789] overlaps P19 ") for s_ in sets]
+            res["boards"][key]["des_nudged"] = {}
+            pd = d3 + o3 + w6
         res["layouts"] += free + po + pd
         # distinct: per arm, parts that differ between settings; per setting, parts differing from FREE
         for info in po + pd:
@@ -284,7 +298,7 @@ def main():
                     poses((ROOT / fi["dir"] / "placed.kicad_pcb").read_text())
                 info["differs_from_free"] = sum(1 for k in a_ if k in b_ and (abs(a_[k][0] - b_[k][0]) > 0.01
                                                 or abs(a_[k][1] - b_[k][1]) > 0.01 or abs(a_[k][2] - b_[k][2]) > 0.5))
-        for arm in ARMS:
+        for arm in sorted({x["arm"] for x in res["layouts"] if x["board"] == board}):
             L = [x for x in res["layouts"] if x["board"] == board and x["arm"] == arm]
             pp = [poses((ROOT / x["dir"] / "placed.kicad_pcb").read_text()) for x in L if x["p0"]]
             pair = {}

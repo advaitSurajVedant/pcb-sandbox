@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Designer-pose arm fails our P0 (E589 ExG) → legal subset votes w/ same-subset control, waived full set = labelled tiebreak; patch = own step](plan_designer_pose_illegal_subset_vote.md) — 12-06
 - [No single culprit in placement (E584-E586) → split big-part floorplan v small-part fill w/ designer-pinned v ours-pinned arms, same-job medians (E589) before a generator bet; placer has no seed, reads no schematic](plan_local_or_global_split_before_generator.md) — 12-06
 - [Diag word by 2 pts on one-run rows (E585) → lead w/ rejected branch; think waits = driver 3 h gap → ETA in STATUS, no filler diag](plan_diag_word_by_margin_think_pending.md) — 12-06
 - [KiCad agrees w/ our P0 checker ≠ rule fits goal (E584) → split gap by designer pass/fail offline (E585) before RFC](plan_checker_right_not_rule_fits.md) — 12-06
