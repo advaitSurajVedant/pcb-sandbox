@@ -1,0 +1,43 @@
+{
+ "id": "E584",
+ "title": "Hybrid layouts: put only the suspect parts the designer's way on bobc and ExG, route, count",
+ "directive": "",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The extra opens are caused by the pose of a few parts: turning bobc's five parts 180 degrees, or pinning ExG U1 at the designer's spot, removes at least half of the board's opens with the rest of our layout kept.",
+ "change": "No router or placer change. Build 3 diagnostic layouts (bobc five parts turned 180 in place; ExG re-placed with U1 fixed at the designer's pose; ExG control re-placed with U1 fixed at our own pose), check P0, route each alone exactly as E581 did. Also count, over all parts of the 3 E583 boards, ours-only open rate by rotation difference v the designer (0/90/180).",
+ "check": "Opens per arm v E581 alone (bobc 29, ExG 30; same-layout spread <=2). ROTATION holds if bobc-turned <=15. SPOT holds if ExG-U1-designer <=15 and ExG control >=24. Control <=15 too = re-placing helps, U1 not the cause. Base rate: if >=50% of all parts are 180 off and their ours-only open rate is not above the 0-degree parts', rotation is NOT-DISCRIMINATING whatever bobc says. Every arm must pass P0; an arm that fails P0 is void, not a result.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E583/E581/E580 compared whole layouts (correlational); this changes only the named parts and keeps the rest of our layout, so it tests cause. E070 counted bus crossings, never turned a part and routed. E046 moved parts off open pads without a designer reference.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-12-06T06:18:59",
+ "by": "lead",
+ "cycle": "20261206-061555-c1",
+ "similar": [
+  {
+   "id": "E583",
+   "score": 0.42
+  },
+  {
+   "id": "E581",
+   "score": 0.22
+  }
+ ],
+ "tasks": [],
+ "target": "via and wires on bobc, ExG (end-to-end, place-v2-rs2): our layouts leave 29/30 opens v 9/11 on the designer's positions; bobc U2/U3/U4/DS3/DS4 (64% of ours-only opens) are turned 180 deg v the designer, ExG U1 carries 17.4 of 20 and sits 11 mm off",
+ "history": [
+  {
+   "when": "2026-12-06T06:18:59",
+   "by": "lead",
+   "cycle": "20261206-061555-c1",
+   "what": "created"
+  }
+ ]
+}
