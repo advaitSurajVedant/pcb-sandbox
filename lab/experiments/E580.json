@@ -17,6 +17,12 @@
    "cycle": "20261206-005650-c1",
    "by": "builder",
    "note": "write router/e580_launch.py + dry check on LiPoSensor"
+  },
+  {
+   "when": "2026-12-06T01:16:17",
+   "cycle": "20261206-011314-c1",
+   "by": "builder",
+   "note": "prep: required counts + cause split"
   }
  ],
  "status": "running",
