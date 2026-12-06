@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E292/E586 tested estimates computed from the layout (wire length, congestion, crossings); this tests the router's own early progress as the estimate, never measured",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-06T09:48:48",
+   "cycle": "20261206-094722-c1",
+   "by": "builder",
+   "note": "read stored logs offline for early-opens vs final-opens"
+  },
+  {
+   "when": "2026-12-06T09:49:19",
+   "cycle": "20261206-094722-c1",
+   "by": "builder",
+   "note": "NO-DATA word written"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
