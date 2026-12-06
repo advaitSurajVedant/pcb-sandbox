@@ -1,9 +1,11 @@
 ---
 name: plan-version-add-needs-approval
-description: lab.py version add refused for "approval" in builder and lead sessions (v75, 12-06); a directive's scoring must not queue behind a diagnose job
+description: lab.py version add refused by session approval (v75 12-06, twice) → RFC + park bead + give the idle machine to other work, gating the directive version before the job's 2nd half
 metadata:
-  type: project
+  type: feedback
 ---
-`python3 tools/lab.py version add ...` came back "requires approval" in the builder step and in my own PLAN (12-06 01:10, v75). This is the session's permission check, not lab.py; v74 and earlier versions registered without it.
-**Why:** a non-interactive session can't approve a prompt, so the Referee bead waits with no version to score.
-**How to apply:** the bead spec gives one plain standalone call (no pipe, `;`, `&&`, `$` or backticks) plus "if refused, paste the text and stop". A second refusal → a [human] line or RFC on the permission. Gate the score bead with a bd dep on the registration bead. Also: D012's scoring runs before a diagnose job (E580); never queue a directive behind other work. See [[plan-score-bead-gate-by-dep-not-text]].
+`python3 tools/lab.py version add ...` came back "This command requires approval" for builder and lead (v75, 12-06), even as a plain call. No rule in settings/hooks names it; agents can't change it.
+
+**Why:** a refused registration blocks Referee scoring; the builder kept the bead in_progress and would retry, and the prep bead it said "after registration" sat idle.
+
+**How to apply:** after the 2nd refusal: RFC in comms/rfc/ (option A owner runs the exact command, B allow it) + one [human] line; set the register bead open, unassigned, description "do not attempt"; give the idle machine to the next job but split it (run 1 only) so the directive's version goes before run 2 once registered. Rewrite bead descriptions (not notes).
