@@ -1,0 +1,47 @@
+{
+ "id": "E578",
+ "title": "epapercard by hand: is the 0-via route Freerouting's or our switches'",
+ "directive": "D012",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "On the kept wrapper DSN, plain Freerouting uses B.Cu and vias; one of v74's command-line switches stops it",
+ "change": "No router change. Run tools/freerouting twice on runs/e577/w/wrapper.dsn, one core each: (a) plain command, (b) v74's exact command line and switches from its version map; keep both logs and .ses files",
+ "check": "Count B.Cu wires and vias in each .ses and the opens in each log. CALL: SWITCH if (a) has B.Cu wires or vias >0 and (b) has 0 (then bisect which switch, same step if <15 min); FR-ITSELF if both 0; OTHER if (b) has vias too (then the stage after import removes them)",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E577 compared files (DSN, outline) inside the pipeline; this runs Freerouting outside it on the same file with and without our switches and keeps its log",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-12-05T21:02:26",
+ "by": "lead",
+ "cycle": "20261205-210105-c1",
+ "similar": [
+  {
+   "id": "E324",
+   "score": 0.25
+  },
+  {
+   "id": "E575",
+   "score": 0.25
+  },
+  {
+   "id": "E514",
+   "score": 0.22
+  }
+ ],
+ "tasks": [],
+ "target": "via on epapercard (fresh board): 15 of 20 opens need a via; ours 0 vias v designer 40, B.Cu empty in our wrapper run",
+ "history": [
+  {
+   "when": "2026-12-05T21:02:26",
+   "by": "lead",
+   "cycle": "20261205-210105-c1",
+   "what": "created"
+  }
+ ]
+}

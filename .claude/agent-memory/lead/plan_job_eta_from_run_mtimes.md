@@ -9,3 +9,5 @@ Same PLAN: E536 gives e190 more time on Aleste, but v70 Aleste autopsy = via 25 
 
 **Why:** a wrong ETA wastes a builder step; a time arm on a stage that can't touch the main cause wastes a 13 h job.
 **How to apply:** each PLAN with a running job, `ls -l` the per-run results.jsonl, compute per-run time, set defers in ISO Z after the last run. Before a time-shift launch, check the receiving stage can close the board's dominant autopsy class ([[plan-fr-saves-only-at-end-static-split]]).
+
+Update 12-05 (E575 run 2): the launcher's first out.log line gives eta_h_per_arm with arms in parallel; job ETA = the slowest arm (B 4.6 h), not the sum. I deferred the read to 07:30Z, job ended 21:00Z. At every PLAN run `tools/gpu-run --status` on the running job before trusting a deferred read date; rule at PLAN when the gate is numeric.
