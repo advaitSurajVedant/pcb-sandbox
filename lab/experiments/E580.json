@@ -29,6 +29,12 @@
    "cycle": "20261206-011835-c1",
    "by": "builder",
    "note": "launch run 1 of designer-placement runs"
+  },
+  {
+   "when": "2026-12-06T01:25:00",
+   "cycle": "20261206-012149-c1",
+   "by": "builder",
+   "note": "placement-difference measure"
   }
  ],
  "status": "running",
