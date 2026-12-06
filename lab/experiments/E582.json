@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E230 measured walled opens on ExG and pwm (power-class at the autopsy's clearance); E413 necked walled power pins on other boards. stm32f407riser has not been measured, and it is the largest single block (42 of 112) left on the designer's positions",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-06T03:38:28",
+   "cycle": "20261206-033533-c1",
+   "by": "builder",
+   "note": "walls table: WALL-RULE (38/38 Default-class 0.5mm nets; designer routed 0.25-0.3mm)"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
