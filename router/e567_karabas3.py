@@ -53,7 +53,7 @@ def main():
     p.add_argument("--board", default="pcbench__karabas-nano_karabas-nano-revB")
     p.add_argument("--budget", type=float, default=3599.72)
     p.add_argument("--only", default="v71,two,A")
-    p.add_argument("--mod-two", default="router.fr_keepout.v75")
+    p.add_argument("--mod-two", default="router.fr_keepout.e567_v75")
     p.add_argument("--out", default=str(ROOT / "runs/e567"))
     a = p.parse_args()
     inp, ways = plan(a)

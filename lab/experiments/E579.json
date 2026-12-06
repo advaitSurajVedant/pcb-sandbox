@@ -29,6 +29,12 @@
    "cycle": "20261205-231129-c1",
    "by": "builder",
    "note": "step 3: VIA-GAIN. unrouted on vs off: epaper 5/26, PSLab 7/85, P8000 0/2, 120ch 26/~32 (both at clock, confounded); FR within timeout on the other three. runs/e579/s1.md"
+  },
+  {
+   "when": "2026-12-06T00:40:57",
+   "cycle": "20261206-003714-c1",
+   "by": "builder",
+   "note": "build v75: v74 + fanout on, v75-only switch"
   }
  ],
  "status": "running",
