@@ -43,13 +43,13 @@
    "note": "step 3: v74 pin spec data/e575_pin_v74.json, version joint-search-v10 registered"
   }
  ],
- "status": "scoring",
+ "status": "done",
  "versions": [
   "joint-search-v10"
  ],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "gain",
+ "result": "place-v2-rs2 e14, Referee run: v10 (v74 inner) 21/35 clean v pin-v40 baseline 19/35; mean T2 .96718 v .96493; P0 0, T0 0 both; T1>0 on 1 board both. Gained bypass_crossmix, kitspace_Driverino-Shield; lost none. Builder run 2 (informational, same pins): 21 v 19, opens 181 v 206. Both runs +2, none lost. Placement runs have no autopsy causes.",
+ "lesson": "v74 inside the end-to-end pipeline cleans 2 more of 35 (21 v 19) in each run, none lost; remaining 14 unclean: 4 with shorts/DRC (LED_port, Navigation, clock_cb2) or low T2 (newer-motor-controllers .68)",
  "created": "2026-12-05T08:44:39",
  "by": "lead",
  "cycle": "20261205-084031-c1",
@@ -87,6 +87,13 @@
    "by": "builder",
    "cycle": "20261205-210105-c1",
    "what": "version joint-search-v10 registered"
+  },
+  {
+   "when": "2026-12-06T00:42:53",
+   "by": "referee",
+   "cycle": "20261206-003714-c1",
+   "what": "verdict gain: place-v2-rs2 e14, Referee run: v10 (v74 inner) 21/35 clean v pin-v40 baseline 19/35; mean T2 .96718 v .96493; P0 0, T0 0 both; T1>0 on 1 board both. Gained bypass_crossmix, kitspace_Driverino-Shield; lost none. Builder run 2 (informational, same pins): 21 v 19, opens 181 v 206. Both r…"
   }
- ]
+ ],
+ "ended": "2026-12-06T00:42:53"
 }
