@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-05T16:05:43",
+   "cycle": "20261205-160126-c1",
+   "by": "builder",
+   "note": "rerun epapercard v74, read DSN/outline/siblings"
+  },
+  {
+   "when": "2026-12-05T16:14:44",
+   "cycle": "20261205-160126-c1",
+   "by": "builder",
+   "note": "read done: FR-CHOICE, outline open, 0 siblings"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

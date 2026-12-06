@@ -29,6 +29,12 @@
    "cycle": "20261205-155215-c1",
    "by": "builder",
    "note": "step 2b: run 1 arm A used v21 default pin, not v40; launcher fixed, DasBlinkinput A clean; run 2 (both arms) launches next step after commit"
+  },
+  {
+   "when": "2026-12-05T16:05:34",
+   "cycle": "20261205-160126-c1",
+   "by": "builder",
+   "note": "run 2 launched (corrected arm A), job e575-run2-20261205-160523"
   }
  ],
  "status": "running",
