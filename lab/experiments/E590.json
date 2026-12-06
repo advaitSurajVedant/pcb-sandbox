@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E588 got 0 timed layouts because its reader looked for log files after the route and the pinned router leaves none; this captures the output at the call and reruns stored layouts, so it gets data",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-06T13:30:35",
+   "cycle": "20261206-131744-c1",
+   "by": "builder",
+   "note": "capture at the call via TMPDIR watcher; proved on bobc PIN-DES-state0 (6 pass rows); launcher router/e590_rerun.py"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
