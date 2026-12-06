@@ -31,11 +31,11 @@
    "note": "add flag-gated Freerouting passlog"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The part that failed is the log capture, not the idea: router/passlog.py reads <work>/**/freerouting*.log after the route, and E589's routes leave none there (fr_raw.log 1 byte, fr_passes.jsonl 0 rows on all 10 finished rows; the shared runs/freerouting/freerouting.log stopped at 10:17 with 0 pass lines for these routes). Whether opens after a few minutes rank layouts like the final count is stil…",
  "created": "2026-12-06T09:28:18",
  "by": "lead",
  "cycle": "20261206-092312-c1",
@@ -67,6 +67,13 @@
    "by": "lead",
    "cycle": "20261206-100050-c1",
    "what": "budget +3: NO-DATA: no stored timed opens (2/1 used). +1 step: env-gated, logging-only capture of Freerouting per-pass unrouted count + seconds from router start inside E589's job (24 layouts); +1 step: read; total 4. Rests on 2 boards (bobc 9, ExG 15 layouts), not 8; thresholds unchanged."
+  },
+  {
+   "when": "2026-12-06T13:22:14",
+   "by": "lead",
+   "cycle": "20261206-131744-c1",
+   "what": "stopped: The part that failed is the log capture, not the idea: router/passlog.py reads <work>/**/freerouting*.log after the route, and E589's routes leave none there (fr_raw.log 1 byte, fr_passes.jsonl 0 rows on all 10 finished rows; the shared runs/freerouting/freerouting.log stopped at 10:17 wit…"
   }
- ]
+ ],
+ "ended": "2026-12-06T13:22:14"
 }

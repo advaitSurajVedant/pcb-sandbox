@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Job ETA 6 h off + logging switch wrote 1-byte files (E589/E588) → row mtimes + wc -c one log at first PLAN; stop/redo dependent diag (E590), builder fixes while job runs](plan_job_eta_from_row_times.md) — 12-06
 - [Diag NO-DATA (E588 no timed opens) → extend once to 4, flag-gated per-pass log in next job (E589), launch never waits on it, deferred read](plan_diag_no_data_log_in_next_job.md) — 12-06
 - [Designer-pose arm fails our P0 (E589 ExG) → legal subset votes w/ same-subset control, waived full set = labelled tiebreak; patch = own step](plan_designer_pose_illegal_subset_vote.md) — 12-06
 - [No single culprit in placement (E584-E586) → split big-part floorplan v small-part fill w/ designer-pinned v ours-pinned arms, same-job medians (E589) before a generator bet; placer has no seed, reads no schematic](plan_local_or_global_split_before_generator.md) — 12-06

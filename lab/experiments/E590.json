@@ -1,0 +1,47 @@
+{
+ "id": "E590",
+ "title": "Short-route judge, with the log captured at the call: do Freerouting's opens after the first minutes rank one board's layouts like the final count",
+ "directive": "",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Freerouting's open count early in a run ranks layouts of one board the same as its final count, so a big-parts layout search can judge candidates in minutes instead of 13-33 min full routes",
+ "change": "Step 1: find where the pinned router's Freerouting output goes; capture per-pass unrouted counts with seconds from route start at the call, behind a new env flag the running E589 job does not set; prove on one stored E589 layout. Step 2: route-only rerun of bobc's 9 stored E589 layouts with the flag (gpu-run). Step 3: read.",
+ "check": "Fixed now, same as E588: per board with >= 4 routed layouts, Spearman of opens at 60 s, 180 s and 10% of wall time against final opens; SHORT-OK if the median over boards >= 0.7 at some cut <= 180 s or <= 10%, and the best and worst layouts keep their order; SHORT-NO if every cut < 0.5; else UNCLEAR. bobc's 9 layouts (FREE/PIN-OURS/PIN-DES x 3 settings) are the data; ExG layouts if their logs exist.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E588 got 0 timed layouts because its reader looked for log files after the route and the pinned router leaves none; this captures the output at the call and reruns stored layouts, so it gets data",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-12-06T13:22:14",
+ "by": "lead",
+ "cycle": "20261206-131744-c1",
+ "similar": [
+  {
+   "id": "E588",
+   "score": 0.67
+  },
+  {
+   "id": "E586",
+   "score": 0.36
+  },
+  {
+   "id": "E311",
+   "score": 0.33
+  }
+ ],
+ "tasks": [],
+ "target": "via and wires on bobc, ExG (end to end, place-v2-rs2): E589 same-job rows bobc PIN-DES 10/9/12 v PIN-OURS 45/67/65 opens; a full route costs 13.5 min on bobc, 33 min on ExG, so a layout search needs a cheaper judge",
+ "history": [
+  {
+   "when": "2026-12-06T13:22:14",
+   "by": "lead",
+   "cycle": "20261206-131744-c1",
+   "what": "created"
+  }
+ ]
+}
