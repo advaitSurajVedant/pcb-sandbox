@@ -19,11 +19,11 @@
    "note": "offline P0 split of placement gap"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "RULE rejected: the placement gap does not sit on boards whose designer layout breaks our part-placement rule. Designer-P0-fail boards carry 39 of 81 extra opens (48%, RULE needed 70%) at 4.9/board v 7.0/board on pass boards (ratio reversed); the six real-v-real fail boards hold 20 of 81. Totals 193 ours (E575 r1 rows via e580/causes.json; ExG 28 there v 30 in E581) v 112 designer = gap 81, not 19…",
  "created": "2026-12-06T08:18:06",
  "by": "lead",
  "cycle": "20261206-081500-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261206-081500-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-12-06T08:23:48",
+   "by": "lead",
+   "cycle": "20261206-082121-c1",
+   "what": "stopped: RULE rejected: the placement gap does not sit on boards whose designer layout breaks our part-placement rule. Designer-P0-fail boards carry 39 of 81 extra opens (48%, RULE needed 70%) at 4.9/board v 7.0/board on pass boards (ratio reversed); the six real-v-real fail boards hold 20 of 81. T…"
   }
- ]
+ ],
+ "ended": "2026-12-06T08:23:48"
 }
