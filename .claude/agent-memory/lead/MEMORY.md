@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Top-k concentration rule biased by the pick (E583 28/44/8 v null 15/25/-7) → rule per board, then causal hybrid layout diag w/ control + base rate (E584) before a placer bet](plan_concentration_rule_topk_bias_then_causal_hybrid.md) — 12-06
 - [Job done 2 h early but valid (E581 route s = r1) → rule same PLAN, undefer next machine bead; WALL-RULE needs base rate before RFC (E582)](plan_job_done_early_valid_check_columns.md) — 12-06
 - [Side bead dep'd on in_progress launch bead never goes ready (E580 55q16) → drop dep, rewrite as read-not-relaunch, open + --defer future ISO Z (UTC-8)](plan_side_bead_blocked_by_inprogress_launch.md) — 12-06
 - [lab.py version add "requires approval" (v75 12-06) → plain standalone call, 2nd refusal = [human]; directive scoring before diag job](plan_version_add_needs_approval.md) — 12-06

@@ -25,11 +25,11 @@
    "note": "WORD (registered rule, raw excess): CONCENTRATED; excess pts bobc 28.1, ExG 43.8, 120-ch 7.8. Against random-draw null: 14.7/25.2/-6.6 => only ExG clears 20 (MIXED). 60%-on-5 check fires on bobc only (64%). bobc parts all rotated 180 v designer; ExG = U1. runs/e583/paired.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Per board, not one word: the raw rule said CONCENTRATED (excess 28.1/43.8/7.8 points) but against a random-draw null only ExG clears 20 (14.7/25.2/-6.6). ExG: U1 carries 17.4 of 20 ours-only opens (11 mm off the designer's spot, same rotation). bobc: U2/U3/U4/DS3/DS4 carry 64%, all turned 180 degrees v the designer, 23 of 28 ours-only opens need a via. 120-channel: diffuse, 25 ours-only opens ove…",
  "created": "2026-12-06T06:08:56",
  "by": "lead",
  "cycle": "20261206-060535-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261206-060535-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-12-06T06:18:49",
+   "by": "lead",
+   "cycle": "20261206-061555-c1",
+   "what": "stopped: Per board, not one word: the raw rule said CONCENTRATED (excess 28.1/43.8/7.8 points) but against a random-draw null only ExG clears 20 (14.7/25.2/-6.6). ExG: U1 carries 17.4 of 20 ours-only opens (11 mm off the designer's spot, same rotation). bobc: U2/U3/U4/DS3/DS4 carry 64%, all turned…"
   }
- ]
+ ],
+ "ended": "2026-12-06T06:18:49"
 }
