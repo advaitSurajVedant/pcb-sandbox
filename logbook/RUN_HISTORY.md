@@ -600,3 +600,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-17 18:53 | supervisor | ok | 8 | 14/2.7k (154.4k) | 2 | 0 | 13d94fe4a | I found nothing to fix, so the verdict is **continue**. The driver flagged one problem: "… |
 | | logbook | | | | | | 4451d870f | run history and failures updated |
 
+job-wait pcb-1sho4-v10-r23-20261206-081424 10
