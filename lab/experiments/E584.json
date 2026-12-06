@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E583/E581/E580 compared whole layouts (correlational); this changes only the named parts and keeps the rest of our layout, so it tests cause. E070 counted bus crossings, never turned a part and routed. E046 moved parts off open pads without a designer reference.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-06T06:23:00",
+   "cycle": "20261206-061555-c1",
+   "by": "builder",
+   "note": "Build 3 hybrid layouts, P0, launcher dry-run, rotation base rate"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
