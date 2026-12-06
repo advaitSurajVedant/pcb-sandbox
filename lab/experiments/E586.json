@@ -1,0 +1,47 @@
+{
+ "id": "E586",
+ "title": "Whole-arrangement crossings: does a layout's count of crossing connections predict its failed connections, where the placer's own cost does not?",
+ "directive": "",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Our layouts fail 81 more connections than the designers' (193 v 112 on 14 end-to-end boards) and the loss is in the whole arrangement, not a few parts (E584). If the straight-line connections of our layouts cross each other more than the designer's, in proportion to the gap, a crossing term in the placer cost attacks the via opens (23 of 28 extra on bobc, 18 of 25 on 120-channel).",
+ "change": "Offline script, no machine: for each layout compute (a) crossings among all signal connections drawn as straight pin-to-pin lines (min spanning tree per net), total and per part; (b) the placer's current cost (router/place/placer.py) on the same layout. Layouts: ours v designer on the 14 boards; ExG's 4 own layouts (28, 30, 34, 46 opens) v designer 11; bobc turned (26) v ours (28).",
+ "check": "Fixed now. CROSSINGS-PREDICT if all three: (1) dose: Spearman rho >= 0.6 over 14 boards between (ours - designer crossings, normalised per connection) and the opens gap in runs/e585/table.md, with bobc, ExG and 120-channel each above the median difference and LED, clock_cb2, stm32 each below it; (2) same board: crossings order ExG's 4 own layouts plus designer with Spearman >= 0.8 against opens; (3) baseline: the placer's current cost reaches rho below 0.4 on (1), or crossings beat it by >= 0.2. Else NO-PREDICT: crossings are not the arrangement loss; name which test failed with its numbers.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E070 counted crossings inside buses only, on the old place-v2 placer and 11 boards, with no dose or same-board test. This counts all connections on the current pipeline's layouts paired with the designer's, tests dose against the measured per-board gap (E585) and order across ExG's own draws, against the placer's own cost as baseline. E584 tested 5 parts' rotation by routing, not an arrangement measure.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-12-06T08:28:06",
+ "by": "lead",
+ "cycle": "20261206-082554-c1",
+ "similar": [
+  {
+   "id": "E585",
+   "score": 0.47
+  },
+  {
+   "id": "E584",
+   "score": 0.43
+  },
+  {
+   "id": "E583",
+   "score": 0.38
+  }
+ ],
+ "tasks": [],
+ "target": "via on bobc_matrix_clock, OpenHardwareExG_Shield, 120-channel-test-board: our layouts 28/28/30 opens v designer positions 9/11/14 (E585, one run each); 23 of 28 extra on bobc and 18 of 25 on 120-channel need a via",
+ "history": [
+  {
+   "when": "2026-12-06T08:28:06",
+   "by": "lead",
+   "cycle": "20261206-082554-c1",
+   "what": "created"
+  }
+ ]
+}
