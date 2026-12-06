@@ -17,7 +17,8 @@ sys.path.insert(0, str(ROOT))
 OUT = ROOT / "runs/e575/out"
 V5 = ROOT / "runs/eval/joint-search-v5-place-v2-rs2-e12-pin40-r1/place-v2-rs2"
 V9 = ROOT / "runs/eval/joint-search-v9-place-v2-rs2-e14-pin40-r1/place-v2-rs2/rows.jsonl"
-OVERHEAD_S = 60.0   # keepout/DRC/scoring per job (estimate)
+STORED_PIN = json.loads(open(V5 / "rows.jsonl").readline())["inner_router"]
+OVERHEAD_S = 60.0  # keepout/DRC/scoring per job (estimate)
 V74_CMD = ["uv", "run", "python", "-m", "router.fr_keepout.v74", "{input}", "{output}", "{budget_s}", "{seed}",
            "--grid-net-width", "--reroute-net-width", "--mask-clearance", "--grid-rules", "--fr-ripup",
            "--grid-legal", "--dangling-clean", "--power-pour-after", "--retry-left"]
@@ -53,7 +54,10 @@ def run_job(j):
     b = j["board"]
     src = V5 / b
     work = OUT / j["arm"] / f"r{j['run']}" / b
-    pin = dict(e2e.INNER_ROUTER, budget_s=j["budget_s"])
+    # Arm A = the pin the stored v5 e12 run used (fr-keepout v40 + 7 switches, commit tree da9944fc), NOT
+    # e2e.INNER_ROUTER (v21 plain default: run 1 arm A used that by mistake, so run 1 A is not v40).
+    pin = {k: STORED_PIN[k] for k in e2e.PIN_KEYS}
+    pin["budget_s"] = j["budget_s"]
     route_fn = None
     if j["arm"] == "B":
         def route_b(placed, wk, p):
@@ -91,7 +95,11 @@ def main():
     ap.add_argument("--arms", default="A,B")
     ap.add_argument("--runs", type=int, default=2)
     ap.add_argument("--only", default="")
+    ap.add_argument("--out", default="")
     a = ap.parse_args()
+    if a.out:
+        global OUT
+        OUT = ROOT / a.out
     js = jobs(a.arms.split(","), a.runs, set(filter(None, a.only.split(","))))
     walls = {r["board"]: r["router"]["wall_s"] for r in map(json.loads, open(V9)) if r.get("router")}
     print(json.dumps({"jobs": len(js), "eta_h_per_arm": eta_h(js, walls), "parallel": {"A": 2, "B": 1}}))

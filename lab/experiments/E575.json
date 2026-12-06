@@ -23,6 +23,12 @@
    "cycle": "20261205-112109-c1",
    "by": "builder",
    "note": "step 2: smoke + launch run 1"
+  },
+  {
+   "when": "2026-12-05T16:00:13",
+   "cycle": "20261205-155215-c1",
+   "by": "builder",
+   "note": "step 2b: run 1 arm A used v21 default pin, not v40; launcher fixed, DasBlinkinput A clean; run 2 (both arms) launches next step after commit"
   }
  ],
  "status": "running",
