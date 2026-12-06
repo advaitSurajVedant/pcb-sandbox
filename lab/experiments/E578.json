@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E577 compared files (DSN, outline) inside the pipeline; this runs Freerouting outside it on the same file with and without our switches and keeps its log",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-05T21:11:52",
+   "cycle": "20261205-210642-c1",
+   "by": "builder",
+   "note": "Freerouting by hand on epapercard wrapper DSN: plain 34 B.Cu wires/50 vias/5 unrouted; v74 switches 0/0/26; bisect: --router.fanout.enabled=false alone causes it. CALL SWITCH."
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
