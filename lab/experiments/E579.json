@@ -23,6 +23,12 @@
    "cycle": "20261205-224958-c1",
    "by": "builder",
    "note": "step 2: launched 8 FR runs e579-fr-20261205-225110 (~23 min)"
+  },
+  {
+   "when": "2026-12-05T23:13:23",
+   "cycle": "20261205-231129-c1",
+   "by": "builder",
+   "note": "step 3: VIA-GAIN. unrouted on vs off: epaper 5/26, PSLab 7/85, P8000 0/2, 120ch 26/~32 (both at clock, confounded); FR within timeout on the other three. runs/e579/s1.md"
   }
  ],
  "status": "running",
