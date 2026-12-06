@@ -1,0 +1,47 @@
+{
+ "id": "E581",
+ "title": "Positions or conditions: route our own picked end-to-end positions alone, exactly as E580 routed the designer's",
+ "directive": "",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "E580 run 1 halved opens on 5 of 8 boards with designer positions (bobc 27->9, ExG 24->11, 120-channel 29->14), but those runs routed one layout alone, serial, under budget, while the pipeline routes 3 picks at once on a time share. If our own picked positions routed the same way also drop near the designer numbers, the loss is routing conditions, not part positions",
+ "change": "No router or placer change. Take each of the 14 boards' picked part positions from the E575 Referee run (joint-search-v10 pin74 r1 outputs: starter board with our positions, no tracks) and route them with router/e580_launch.py's exact settings (v74 pin, e14 budget, serial, alone), 1 run. Run the autopsy on the run-1 designer-position boards for their cause split",
+ "check": "On the 5 gap boards (bobc, ExG, 120-channel, avr_frs, USB-C; E580: ours 90 v designer 35 opens): CONDITIONS if ours-alone <= designer+25% (or <= designer+2) on >=3 of 5; POSITIONS if ours-alone >= 2x designer (and >= designer+3) on >=3 of 5; else MIXED. Void if any flat board (LED, TMC, stm32) moves by more than 50%. Plus the cause split (free/via/wires/walled) of the designer-position runs v causes.md",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E580 compared designer positions alone v our positions inside the pipeline (3 picks, time share): two variables at once. This holds conditions fixed and changes only the positions. E567 measured load on karabas only, not end to end",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-12-06T03:25:37",
+ "by": "lead",
+ "cycle": "20261206-032146-c1",
+ "similar": [
+  {
+   "id": "E580",
+   "score": 0.55
+  },
+  {
+   "id": "E300",
+   "score": 0.3
+  },
+  {
+   "id": "E204",
+   "score": 0.24
+  }
+ ],
+ "tasks": [],
+ "target": "via and wires on bobc, ExG, 120-channel, avr_frs, USB-C: 90 opens on our positions v 35 on the designer's (E580 r1; bobc via 23, 120-channel via 21)",
+ "history": [
+  {
+   "when": "2026-12-06T03:25:37",
+   "by": "lead",
+   "cycle": "20261206-032146-c1",
+   "what": "created"
+  }
+ ]
+}
