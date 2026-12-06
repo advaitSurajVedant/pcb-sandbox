@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E584 turned 5 parts in place on bobc and moved one chip on ExG (unreadable: one setting, control 46 v 30); E587 was withdrawn at 0 steps for lacking the ours-pinned control. No test has pinned the whole set of big parts with a pinned control and 3 settings. E574/E311 picked among our own layouts; this adds layouts our placer cannot generate",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-06T09:32:55",
+   "cycle": "20261206-092312-c1",
+   "by": "builder",
+   "note": "build launcher router/e589_launch.py and dry-run three arms, no routing"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
