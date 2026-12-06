@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E070 counted crossings inside buses only, on the old place-v2 placer and 11 boards, with no dose or same-board test. This counts all connections on the current pipeline's layouts paired with the designer's, tests dose against the measured per-board gap (E585) and order across ExG's own draws, against the placer's own cost as baseline. E584 tested 5 parts' rotation by routing, not an arrangement measure.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-06T08:29:13",
+   "cycle": "20261206-082554-c1",
+   "by": "builder",
+   "note": "crossings v placer cost, offline"
+  },
+  {
+   "when": "2026-12-06T08:30:17",
+   "cycle": "20261206-082554-c1",
+   "by": "builder",
+   "note": "NO-PREDICT: dose rho 0.36 (<0.6; bobc below median), ExG same-board rho 0.67 (<0.8), baseline HPWL rho -0.05 (passes). Files runs/e586/word.md, table.md"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
