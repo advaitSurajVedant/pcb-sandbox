@@ -1,0 +1,47 @@
+{
+ "id": "E582",
+ "title": "stm32f407riser: what walls 38 opens in, the same on our and the designer's positions",
+ "directive": "",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "stm32f407riser keeps 42-43 opens on both placements (E580: 42 v 42; causes.md walled 38), so the wall is in our input or rules (clearance, keep-out, pad shapes, net classes), not in part positions or the router's choices",
+ "change": "No change. Offline: for each walled open on the end-to-end routed board, name the pad and what walls it (other pads at which clearance, keep-out, edge, zone), and compare the clearance our DSN/rules give with the board's own design rules and with the designer's routed copper at that pad",
+ "check": "WALL-RULE if >=30 of 38 walled opens share one rule or input difference (our clearance or keep-out > the board's, a missing net class, a pad shape) that the designer's copper violates under our rules; REAL-WALL if the designer's copper reaches them within our rules (then the router lacks a move); else MIXED with the per-pad table",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E230 measured walled opens on ExG and pwm (power-class at the autopsy's clearance); E413 necked walled power pins on other boards. stm32f407riser has not been measured, and it is the largest single block (42 of 112) left on the designer's positions",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-12-06T03:26:08",
+ "by": "lead",
+ "cycle": "20261206-032146-c1",
+ "similar": [
+  {
+   "id": "E230",
+   "score": 0.53
+  },
+  {
+   "id": "E581",
+   "score": 0.37
+  },
+  {
+   "id": "E580",
+   "score": 0.33
+  }
+ ],
+ "tasks": [],
+ "target": "walled on stm32f407riser: 38 of 43 opens walled in (end-to-end, place-v2-rs2); 42 open on the designer's positions too (E580 r1)",
+ "history": [
+  {
+   "when": "2026-12-06T03:26:08",
+   "by": "lead",
+   "cycle": "20261206-032146-c1",
+   "what": "created"
+  }
+ ]
+}

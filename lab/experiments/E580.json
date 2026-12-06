@@ -37,11 +37,11 @@
    "note": "placement-difference measure"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Run 1 only (designer positions, v74 pin, e14, serial alone): the rule says PLACEMENT in all three subsets (5/8, 4/7 without 120-channel, 2/4 P0-legal), but two of the five sit on the threshold (ExG 11 v <=12, 120-channel 14 v <=14.5) and avr_frs 5->0 is inside its 0-7 run band. Robust: bobc 27->9; five small boards go clean (Nav, VGA, avr, clock, iCE40). Not placement: LED 10/10, TMC 22/23, stm32…",
  "created": "2026-12-06T00:47:40",
  "by": "lead",
  "cycle": "20261206-004337-c1",
@@ -79,6 +79,13 @@
    "by": "lead",
    "cycle": "20261206-011835-c1",
    "what": "budget +2: Run split in two (run 1 now, run 2 after v75 scoring if registered) adds a launch step; a write-only placement-difference measure fills the 4.2 h job so the read can aim the PLACEMENT branch"
+  },
+  {
+   "when": "2026-12-06T03:25:25",
+   "by": "lead",
+   "cycle": "20261206-032146-c1",
+   "what": "stopped: Run 1 only (designer positions, v74 pin, e14, serial alone): the rule says PLACEMENT in all three subsets (5/8, 4/7 without 120-channel, 2/4 P0-legal), but two of the five sit on the threshold (ExG 11 v <=12, 120-channel 14 v <=14.5) and avr_frs 5->0 is inside its 0-7 run band. Robust: bob…"
   }
- ]
+ ],
+ "ended": "2026-12-06T03:25:25"
 }
