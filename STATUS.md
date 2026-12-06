@@ -7,7 +7,7 @@
 - Your layer-change request (26 October): version 75 (version 74 with Freerouting's "fanout" setting back on, which drops surface pins to the other layer) is built; its first check run is running now (started 00:52), then the Referee scores it. By hand the setting cut failed connections on 3 of 4 boards. No answer needed.
 ## Next
 - Strategy: comms/plans/strategy-2026-12-06-0100.md.
-- E580 (diagnose, 0/2): builder pcb-n60ck writes router/e580_launch.py (v74, explicit pin, designer placement of the 14 boards, 2 runs serial, dry check); then pcb-zn4l2 launches + cause split; launcher writes runs/e580/table.md with the CALL PLACEMENT / ROUTER / MIXED / VOID, cause split via autopsy on the pin74 run.
+- E580 (diagnose, 0/2): builder writes it now, while the e579 smoke runs (no idle step); pcb-n60ck writes router/e580_launch.py (v74, explicit pin, designer placement of the 14 boards, 2 runs serial, dry check); then pcb-zn4l2 launches + cause split; launcher writes runs/e580/table.md with the CALL PLACEMENT / ROUTER / MIXED / VOID, cause split via autopsy on the pin74 run.
 - Machine order (in the beads): e579 smoke (running), E580 job, v75 scoring, then referee pcb-1sho4 (2 confirm runs of joint-search-v10 pin74, blocked on pcb-zn4l2); one job at a time.
 - E579 (layers, D012, 4/6): builder pcb-504r9 in progress: smoke e579-smoke-20261206-005231 running; next read s2, register v75, referee bead with the gate from its notes. v74 via-cause opens are small (Aleste 6, karabas 3, 120ch 6); E579's target line (v40: 136) is stale.
 - If PLACEMENT: open a place experiment aimed by what differs designer v ours on the gap boards; the learning slot gets its label (designer layout v ours). Until then the learning slot stays empty (86 in a row without a gain).
