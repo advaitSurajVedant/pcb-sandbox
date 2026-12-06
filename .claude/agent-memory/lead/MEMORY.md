@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Side bead dep'd on in_progress launch bead never goes ready (E580 55q16) → drop dep, rewrite as read-not-relaunch, open + --defer future ISO Z (UTC-8)](plan_side_bead_blocked_by_inprogress_launch.md) — 12-06
 - [lab.py version add "requires approval" (v75 12-06) → plain standalone call, 2nd refusal = [human]; directive scoring before diag job](plan_version_add_needs_approval.md) — 12-06
 - [Builder idles on running smoke (E579) → prepend "claim next write-only bead while job runs" to its bead](plan_builder_idles_on_running_smoke.md) — 12-06
 - [E2E rows flat across routers (10/14) + ExG 8 v 28 on designer placement -> designer-placement control diag E580 before any routing idea](plan_e2e_gap_designer_placement_control.md) — 12-06
