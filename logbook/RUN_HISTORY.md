@@ -612,3 +612,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 11-15 07:09 | referee | ok | 4 | 8/649 (122.5k) | 0 | 0 | 72d1b135a | Nothing to score. I found no in-progress or ready referee task, and the brief has nothing… |
 | | logbook | | | | | | eed515649 | run history and failures updated |
 
+job-wait e579-fr-20261205-225110 16
