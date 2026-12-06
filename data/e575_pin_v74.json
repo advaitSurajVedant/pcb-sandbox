@@ -1,0 +1,27 @@
+{
+ "name": "fr-keepout v74",
+ "commit": "281b7617eb02ebcf182d935df8314254d301b931",
+ "eval_commit": "88a24b80",
+ "budget_s": 600.0,
+ "seed": 0,
+ "command": [
+  "uv",
+  "run",
+  "python",
+  "-m",
+  "router.fr_keepout.v74",
+  "{input}",
+  "{output}",
+  "{budget_s}",
+  "{seed}",
+  "--grid-net-width",
+  "--reroute-net-width",
+  "--mask-clearance",
+  "--grid-rules",
+  "--fr-ripup",
+  "--grid-legal",
+  "--dangling-clean",
+  "--power-pour-after",
+  "--retry-left"
+ ]
+}
