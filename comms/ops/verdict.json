@@ -1,1 +1,1 @@
-{"cycle": "20261205-105318-c1", "action": "continue", "retry_step": "", "reason": "no_progress is planned idle: builder waits on healthy job e573 (heartbeat fresh, ETA ~12:30), referee has nothing to score", "human": ""}
+{"cycle": "20261206-061555-c1", "action": "continue", "retry_step": "", "reason": "builder hit turn cap 65/65 on planned 2-step E584 (pcb-ez7m3) but ended success with a handoff; first cap on this task, claim live", "human": ""}
