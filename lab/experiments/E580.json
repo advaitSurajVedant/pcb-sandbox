@@ -23,6 +23,12 @@
    "cycle": "20261206-011314-c1",
    "by": "builder",
    "note": "prep: required counts + cause split"
+  },
+  {
+   "when": "2026-12-06T01:20:34",
+   "cycle": "20261206-011835-c1",
+   "by": "builder",
+   "note": "launch run 1 of designer-placement runs"
   }
  ],
  "status": "running",
