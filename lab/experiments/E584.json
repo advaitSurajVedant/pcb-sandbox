@@ -17,6 +17,18 @@
    "cycle": "20261206-061555-c1",
    "by": "builder",
    "note": "Build 3 hybrid layouts, P0, launcher dry-run, rotation base rate"
+  },
+  {
+   "when": "2026-12-06T08:12:01",
+   "cycle": "20261206-080757-c1",
+   "by": "builder",
+   "note": "read 3 arms, explain control 46, write table.md and p0_kinds.md"
+  },
+  {
+   "when": "2026-12-06T08:13:47",
+   "cycle": "20261206-080757-c1",
+   "by": "builder",
+   "note": "step 3 word CONTROL-OFF-BASE: control moved 129/204 parts (fresh draw), 46 v 30 unexplained, no ExG band stored; bobc-turned 26 v 29 with exactly 5 parts moved (rotation not enough); designer P0: 60/91 pairs real v real, KiCad flags all our courtyard pairs. runs/e584/table.md p0_kinds.md"
   }
  ],
  "status": "running",
