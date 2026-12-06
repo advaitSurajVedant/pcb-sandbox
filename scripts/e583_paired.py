@@ -164,4 +164,5 @@ def main():
     print(word, exc)
 
 
-main()
+if __name__ == "__main__":
+    main()
