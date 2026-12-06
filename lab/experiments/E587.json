@@ -1,0 +1,54 @@
+{
+ "id": "E587",
+ "title": "Big parts or small parts: pin the designer's big parts (more than 8 signal pads), let our placer fill the rest, route against an all-free arm in the same job",
+ "directive": "",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The 52 extra opens on bobc, ExG and 120-channel sit either in where the big parts go or in how the small parts are arranged around them; pinning the designer's big parts and filling with our placer separates the two",
+ "change": "No pipeline change. A launcher builds, per board, arm FREE (our placer, settings state0, spread0, icm4) and arm PIN (same 3 settings, big parts added to the fixed list at the designer's pose; ExG U1 at E584's nearest legal pose), P0-checks all, routes each alone with fr-keepout-v74 pinned explicitly",
+ "check": "Fixed now, per board on medians of 3 within this job (stored numbers not used). BIG if PIN closes >= half the gap between FREE's median and the designer's count (bobc 9, ExG 11, 120ch 14) and PIN's best < FREE's best. SMALL if PIN closes < a quarter. 120ch: if fewer than 3 big parts differ from the designer by > 1 mm, PIN is not routed and the board counts SMALL by construction. Unreadable if FREE's own spread (max-min) exceeds the FREE-PIN median difference: say so, ask for 5 settings. Word: BIG-PARTS (bobc and ExG both BIG) -> main line = big-parts-first search judged by short routes; SMALL-PARTS (two boards SMALL) -> main line = groups-first fill from the schematic; else SPLIT -> big-parts-first for bobc first",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E584 turned 5 parts in place on bobc and moved one chip on ExG (unreadable: 141 parts re-placed, one setting); no test has pinned the whole set of big parts with a same-job free arm at 3 settings. E574/E311 picked among our own layouts; this adds layouts our placer cannot generate",
+ "bugfix": "",
+ "steps": [],
+ "status": "stopped",
+ "versions": [],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "Withdrawn at 0 steps, re-registered with a control arm: its gate compared designer-pinned against all-free, but E584 showed pinning alone re-places most parts and can cost 16 opens on ExG (46 v 30), so the comparison must be designer-pinned v ours-pinned",
+ "created": "2026-12-06T09:28:12",
+ "by": "lead",
+ "cycle": "20261206-092312-c1",
+ "similar": [
+  {
+   "id": "E584",
+   "score": 0.5
+  },
+  {
+   "id": "E583",
+   "score": 0.27
+  },
+  {
+   "id": "E586",
+   "score": 0.24
+  }
+ ],
+ "tasks": [],
+ "target": "via and wires on bobc, ExG, 120-channel (end to end, place-v2-rs2): our layouts 28/28/30 opens v 9/11/14 on the designer's positions, 52 of the 81-open placement gap",
+ "history": [
+  {
+   "when": "2026-12-06T09:28:12",
+   "by": "lead",
+   "cycle": "20261206-092312-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-12-06T09:31:23",
+   "by": "lead",
+   "cycle": "20261206-092312-c1",
+   "what": "stopped: Withdrawn at 0 steps, re-registered with a control arm: its gate compared designer-pinned against all-free, but E584 showed pinning alone re-places most parts and can cost 16 opens on ExG (46 v 30), so the comparison must be designer-pinned v ours-pinned"
+  }
+ ],
+ "ended": "2026-12-06T09:31:23"
+}

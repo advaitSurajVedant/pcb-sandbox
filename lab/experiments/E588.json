@@ -1,0 +1,47 @@
+{
+ "id": "E588",
+ "title": "Short route as the judge of a layout: do opens after the first minutes of routing order layouts like the final count",
+ "directive": "",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Freerouting's open count early in a run ranks layouts of one board the same as its final count, so a layout search can judge candidates in minutes",
+ "change": "No pipeline change; offline read of stored routing logs (E292's 101 routed layouts of 8 boards, E574, E580, E581, E584 arms)",
+ "check": "Fixed now. Per board with >= 4 routed layouts: Spearman between opens at 10% of the run's wall time (and at 60 s, 180 s) and final opens; SHORT-OK if the median over boards is >= 0.7 at some cut <= 180 s or <= 10%, and on ExG's own layouts plus designer the order of best and worst is kept; else SHORT-NO with the smallest cut that reaches 0.7. If the logs hold no open count over time, say which log line is missing and stop (no rerun)",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E292/E586 tested estimates computed from the layout (wire length, congestion, crossings); this tests the router's own early progress as the estimate, never measured",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-12-06T09:28:18",
+ "by": "lead",
+ "cycle": "20261206-092312-c1",
+ "similar": [
+  {
+   "id": "E586",
+   "score": 0.44
+  },
+  {
+   "id": "E574",
+   "score": 0.43
+  },
+  {
+   "id": "E585",
+   "score": 0.43
+  }
+ ],
+ "tasks": [],
+ "target": "via and wires on bobc, ExG, 120-channel (end to end, place-v2-rs2): 52 of the 81-open placement gap; a full route costs about 30 min a layout, too slow to search layouts",
+ "history": [
+  {
+   "when": "2026-12-06T09:28:18",
+   "by": "lead",
+   "cycle": "20261206-092312-c1",
+   "what": "created"
+  }
+ ]
+}
