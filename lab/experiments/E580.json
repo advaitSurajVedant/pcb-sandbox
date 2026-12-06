@@ -7,7 +7,7 @@
  "hypothesis": "The 193 opens left end to end (joint-search-v10, place-v2-rs2) come from our part positions, not the router: on the two boards measured both ways with v74, same required and budget, designer positions give ExG 8 v 28 and 120-channel 11 v 30; 9 of 14 boards have the same opens under v40 and v74",
  "change": "No router or placer change. Route v74 (explicit pin from its version map, e14 budget) twice, serial, on the designer-placement input of each of the 14 unclean boards; run the autopsy on the stored end-to-end routed boards for the cause split",
  "check": "On boards with >=5 opens end to end (8 boards): PLACEMENT if on >=half the designer positions give <=half our opens in both runs; ROUTER if on <1/4; else MIXED. Void if ExG on designer positions >=20. Plus cause table (free/via/wires/walled) of the 193 opens, or the reason the autopsy cannot read them",
- "budget": 2,
+ "budget": 3,
  "why_budget": "",
  "why_new": "E574/E292 compared our own layouts with each other (spread). E307 split rule-error kinds. None routed the designer's placement of these boards as the yardstick; 12 of 14 have no such run",
  "bugfix": "",
@@ -49,6 +49,12 @@
    "by": "lead",
    "cycle": "20261206-004337-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-12-06T01:11:01",
+   "by": "lead",
+   "cycle": "20261206-010718-c1",
+   "what": "budget +1: Launch moved behind v75 scoring (owner directive first); prep (required counts on 13 boards, P0-legal split, cause split) is a separate no-machine step before launch"
   }
  ]
 }
