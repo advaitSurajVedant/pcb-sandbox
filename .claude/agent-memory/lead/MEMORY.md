@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Builder idles on running smoke (E579) → prepend "claim next write-only bead while job runs" to its bead](plan_builder_idles_on_running_smoke.md) — 12-06
 - [E2E rows flat across routers (10/14) + ExG 8 v 28 on designer placement -> designer-placement control diag E580 before any routing idea](plan_e2e_gap_designer_placement_control.md) — 12-06
 - [By-hand FR gain ≠ pipeline (E579 PSLab 85->7 v v74 8 open, 0 via) → gate on current champion per-cause rows, +3 budget](plan_byhand_fr_arm_not_pipeline_gate_on_current_rows.md) — 12-06
 - [Branch note from cut-off exp show ≠ registered check (E579) → print check in full; defer read bead to job ETA (ISO Z)](plan_branch_note_from_truncated_check.md) — 12-05
