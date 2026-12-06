@@ -7,7 +7,7 @@
  "hypothesis": "The extra opens are caused by the pose of a few parts: turning bobc's five parts 180 degrees, or pinning ExG U1 at the designer's spot, removes at least half of the board's opens with the rest of our layout kept.",
  "change": "No router or placer change. Build 3 diagnostic layouts (bobc five parts turned 180 in place; ExG re-placed with U1 fixed at the designer's pose; ExG control re-placed with U1 fixed at our own pose), check P0, route each alone exactly as E581 did. Also count, over all parts of the 3 E583 boards, ours-only open rate by rotation difference v the designer (0/90/180).",
  "check": "Opens per arm v E581 alone (bobc 29, ExG 30; same-layout spread <=2). ROTATION holds if bobc-turned <=15. SPOT holds if ExG-U1-designer <=15 and ExG control >=24. Control <=15 too = re-placing helps, U1 not the cause. Base rate: if >=50% of all parts are 180 off and their ours-only open rate is not above the 0-degree parts', rotation is NOT-DISCRIMINATING whatever bobc says. Every arm must pass P0; an arm that fails P0 is void, not a result.",
- "budget": 2,
+ "budget": 3,
  "why_budget": "",
  "why_new": "E583/E581/E580 compared whole layouts (correlational); this changes only the named parts and keeps the rest of our layout, so it tests cause. E070 counted bus crossings, never turned a part and routed. E046 moved parts off open pads without a designer reference.",
  "bugfix": "",
@@ -45,6 +45,12 @@
    "by": "lead",
    "cycle": "20261206-061555-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-12-06T06:35:17",
+   "by": "lead",
+   "cycle": "20261206-063312-c1",
+   "what": "budget +1: Step 1 hit the turn cap: ExG designer-spot arm void (U1 pad box overlaps fixed fiducial REF**_2, 1.05 mm2; 1 mm nudges fail) and rotation base rate not started. Step 2: launch 2 legal arms, P0 of the designer's own ExG layout, rotation.md, substitute arm (nearest legal U1 pose, designer…"
   }
  ]
 }
