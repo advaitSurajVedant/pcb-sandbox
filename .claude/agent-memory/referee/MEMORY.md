@@ -108,3 +108,4 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [v73 screen](v73_screen.md) — E565 launched 11-17 12:40 (job e14-v73-r1234-20261117-123941); NEXT poll, autopsy, verdict
 - [v74 screen](v74_screen.md) — pcb-sc2qh launched 12-04 17:34 (job e14-v74-r1234-20261204-173441); NEXT early P8000 log check, poll, autopsy, verdict E571
 - [v10 e2e screen](v10_e2e_screen.md) — pcb-ugt1n job 1 launched 12-05 21:05; NEXT baseline job bare, compare, verdict E575
+- [v10 confirm](v10_confirm.md) — pcb-1sho4 launcher written 12-06; NEXT launch bare gpu-run (needs commit), poll, champion
