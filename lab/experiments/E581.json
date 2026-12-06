@@ -25,11 +25,11 @@
    "note": "launch: gpu-run e581-ours-20261206-033658, ETA 4.4h"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Part positions are the part that fails, not routing conditions: our picked layouts routed alone (v74 pin, e14, same budgets) leave 196 opens on the 14 boards v 193 inside the pipeline v 112 on the designer's positions (E580 r1). All 5 gap boards >=2x the designer (bobc 29 v 9, ExG 30 v 11, 120-ch 30 v 14 on the threshold, avr 6 v 0, USB-C 6 v 1); bobc, ExG and the sum carry it (designer side one…",
  "created": "2026-12-06T03:25:37",
  "by": "lead",
  "cycle": "20261206-032146-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261206-032146-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-12-06T06:08:44",
+   "by": "lead",
+   "cycle": "20261206-060535-c1",
+   "what": "stopped: Part positions are the part that fails, not routing conditions: our picked layouts routed alone (v74 pin, e14, same budgets) leave 196 opens on the 14 boards v 193 inside the pipeline v 112 on the designer's positions (E580 r1). All 5 gap boards >=2x the designer (bobc 29 v 9, ExG 30 v 11,…"
   }
- ]
+ ],
+ "ended": "2026-12-06T06:08:44"
 }

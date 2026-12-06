@@ -1,0 +1,60 @@
+{
+ "id": "E583",
+ "title": "Paired opens: which connections fail on our layout but route on the designer's, and on which parts",
+ "directive": "",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The ~70 extra opens of our layouts on bobc, ExG and 120-ch (88 v 34) sit on a few parts whose placement differs from the designer's, not spread across the board; per-board features missed them (placediff, E070 crossings, E388 pads+ratsnest) because they average over the board",
+ "change": "No change. Offline: for bobc, ExG, 120-ch, pair each required connection between our alone run (runs/e581/out/r1) and the designer run (E580 r1): ours-only opens (open on ours, routed on designer). Bucket them by autopsy cause on ours and by the parts their pins sit on; for the top parts, how they moved v the designer (offset mm, rotation, side, neighbours within 3 mm). First reconcile the autopsy cause rows (E580 227 v causes.md 193) on these 3 boards",
+ "check": "CONCENTRATED if on >=2 of 3 boards >=60% of ours-only opens touch <=5 parts (then the next test = hybrid layout: those parts at the designer's positions, rest ours, routed alone); DIFFUSE if on >=2 of 3 the top 5 parts carry <40% (then the placer's global spacing/density is the lever); else MIXED with the per-board table",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E070 tested bus crossings, E292 spread across our own layouts, E388 board-level features from pads/ratsnest, E580 placediff per-board HPWL/crowding: none paired the same connection across our and the designer's layout, now possible with E581's alone runs",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-12-06T06:12:33",
+   "cycle": "20261206-060535-c1",
+   "by": "builder",
+   "note": "paired opens analysis start"
+  },
+  {
+   "when": "2026-12-06T06:14:10",
+   "cycle": "20261206-060535-c1",
+   "by": "builder",
+   "note": "WORD (registered rule, raw excess): CONCENTRATED; excess pts bobc 28.1, ExG 43.8, 120-ch 7.8. Against random-draw null: 14.7/25.2/-6.6 => only ExG clears 20 (MIXED). 60%-on-5 check fires on bobc only (64%). bobc parts all rotated 180 v designer; ExG = U1. runs/e583/paired.md"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-12-06T06:08:56",
+ "by": "lead",
+ "cycle": "20261206-060535-c1",
+ "similar": [
+  {
+   "id": "E581",
+   "score": 0.32
+  },
+  {
+   "id": "E332",
+   "score": 0.24
+  },
+  {
+   "id": "E582",
+   "score": 0.24
+  }
+ ],
+ "tasks": [],
+ "target": "via and wires on bobc, ExG, 120-channel: our layouts leave 29/30/30 opens v 9/11/14 on the designer's positions (E581 alone v E580 r1); not yet known which connections or parts",
+ "history": [
+  {
+   "when": "2026-12-06T06:08:56",
+   "by": "lead",
+   "cycle": "20261206-060535-c1",
+   "what": "created"
+  }
+ ]
+}
