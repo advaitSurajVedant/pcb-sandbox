@@ -23,6 +23,12 @@
    "cycle": "20261206-094722-c1",
    "by": "builder",
    "note": "NO-DATA word written"
+  },
+  {
+   "when": "2026-12-06T10:05:48",
+   "cycle": "20261206-100050-c1",
+   "by": "builder",
+   "note": "add flag-gated Freerouting passlog"
   }
  ],
  "status": "running",
