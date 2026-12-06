@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E580 compared designer positions alone v our positions inside the pipeline (3 picks, time share): two variables at once. This holds conditions fixed and changes only the positions. E567 measured load on karabas only, not end to end",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-06T03:34:22",
+   "cycle": "20261206-032146-c1",
+   "by": "builder",
+   "note": "write + dry: --positions ours, table_ours, input check; dry on LiPoSensor ok"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
