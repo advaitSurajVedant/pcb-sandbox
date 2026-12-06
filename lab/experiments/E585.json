@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E584 found designer layouts break our P0 on 26/35 boards (KiCad agrees); no step yet tied that to the open gap. E574 measured routing spread of stored layouts on place-v2 (not end-to-end, no P0 split). Offline only.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-06T08:19:23",
+   "cycle": "20261206-081500-c1",
+   "by": "builder",
+   "note": "offline P0 split of placement gap"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
