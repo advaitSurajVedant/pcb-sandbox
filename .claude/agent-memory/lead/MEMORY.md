@@ -1,6 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
-- [Diag word by 2 pts on one-run rows (E585 PLACER) → lead w/ rejected branch; think pending 2 PLANs → flag supervisor, no filler diag](plan_diag_word_by_margin_think_pending.md) — 12-06
+- [Diag word by 2 pts on one-run rows (E585) → lead w/ rejected branch; think waits = driver 3 h gap → ETA in STATUS, no filler diag](plan_diag_word_by_margin_think_pending.md) — 12-06
 - [KiCad agrees w/ our P0 checker ≠ rule fits goal (E584) → split gap by designer pass/fail offline (E585) before RFC](plan_checker_right_not_rule_fits.md) — 12-06
 - [Control arm off base (E584 ExG 46 v 30) → count parts moved + own-layout band before word; build control by editing stored layout](plan_control_arm_off_base_count_moved.md) — 12-06
 - [bd update --notes overwrites (lost referee notes 12-06) → --append-notes; -t is type, use --title; dry-run all arms as one job](plan_bd_update_notes_replace.md) — 12-06
