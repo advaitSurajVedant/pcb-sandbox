@@ -25,11 +25,11 @@
    "note": "WALL-RULE-STANDS narrowed: 34/34 walled nets end at a U1 pad (gap 0.2 v 0.8 needed for 0.5 trace); 20 thin-designer nets route at 0.5 away from U1; power flag is a name regex, no width use; designer boards fail our P0 on 26/35"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The part that fails on stm32f407riser is our 0.5 mm Default track width at U1's fine-pitch pads, not width in general: 34 of 34 walled nets end at a U1 pad (pad gap 0.20 mm v 0.80 needed for 0.5 mm), while 20 nets the designer drew at <=0.3 mm route fine at 0.5 mm away from U1; a 0.2 mm neck at U1 did not rescue them (offline). Side finding: 26 of 35 designer boards of place-v2-rs2 fail our own P…",
  "created": "2026-12-06T03:26:08",
  "by": "lead",
  "cycle": "20261206-032146-c1",
@@ -61,6 +61,13 @@
    "by": "lead",
    "cycle": "20261206-060535-c1",
    "what": "budget +1: WALL-RULE lacks a base rate and a proof: (1) share of the ~96 routed stm32 connections that are also Default 0.5 mm nets the designer ran at 0.25-0.3; (2) per walled open the pad, pin pitch, gap to neighbours v 0.5+2x clearance, and why necks reach only U1 pads; (3) whether the power fla…"
+  },
+  {
+   "when": "2026-12-06T08:10:53",
+   "by": "lead",
+   "cycle": "20261206-080757-c1",
+   "what": "stopped: The part that fails on stm32f407riser is our 0.5 mm Default track width at U1's fine-pitch pads, not width in general: 34 of 34 walled nets end at a U1 pad (pad gap 0.20 mm v 0.80 needed for 0.5 mm), while 20 nets the designer drew at <=0.3 mm route fine at 0.5 mm away from U1; a 0.2 mm ne…"
   }
- ]
+ ],
+ "ended": "2026-12-06T08:10:53"
 }
