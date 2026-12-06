@@ -23,6 +23,12 @@
    "cycle": "20261205-160126-c1",
    "by": "builder",
    "note": "read done: FR-CHOICE, outline open, 0 siblings"
+  },
+  {
+   "when": "2026-12-05T19:25:11",
+   "cycle": "20261205-191601-c1",
+   "by": "builder",
+   "note": "wrapper DSN = plain (1 clearance line); outline closed rerun: 18 opens, 0 vias, B.Cu empty -> FR-CHOICE"
   }
  ],
  "status": "running",
