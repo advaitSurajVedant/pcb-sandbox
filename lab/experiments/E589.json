@@ -17,6 +17,12 @@
    "cycle": "20261206-092312-c1",
    "by": "builder",
    "note": "build launcher router/e589_launch.py and dry-run three arms, no routing"
+  },
+  {
+   "when": "2026-12-06T09:43:14",
+   "cycle": "20261206-093934-c1",
+   "by": "builder",
+   "note": "ExG legal 3-part arms + waived 6-part tiebreak, dry run"
   }
  ],
  "status": "running",
