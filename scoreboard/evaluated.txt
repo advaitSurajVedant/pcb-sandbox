@@ -63,3 +63,4 @@ fr-keepout-v71 e14 gain
 fr-keepout-v72 e14 no-gain
 fr-keepout-v73 e14 gain
 fr-keepout-v74 e14 gain
+joint-search-v10 e14 gain

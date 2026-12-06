@@ -26,7 +26,7 @@ STUB_MARGIN_S = 8.0
 FALLBACK_MARGIN_S = 25.0  # v18: the grid A* pass ends 25 s before the budget (v17: 27); bms-c1 total must stay <= 275 s
 # v5 lever (pcb-260): Freerouting fanout stage off (it took 100-210 s of the ~205 s job on coldfire/video).
 # `--fanout` on the command line restores v4 behaviour.
-NO_FANOUT = True
+NO_FANOUT = os.environ.get("PCB_E579_FANOUT") != "1"   # E579: v75 sets PCB_E579_FANOUT=1 (fanout on); every other version runs as before
 # v9 lever (pcb-bcv): second Freerouting pass on the cleaned board. `--no-reroute` gives v8 behaviour.
 REROUTE = True
 # v12: the reroute pass gets this much less than the remaining budget (video ended at 280 s of 300 in v11).
