@@ -599,3 +599,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 12-05 08:57 | referee | ok | 4 | 8/687 (126.5k) | 0 | 0 | d8bbe8dc1 | Nothing to score, so I stopped without scoring anything. I have no in-progress or ready r… |
 | | logbook | | | | | | 3f97332ae | run history and failures updated |
 
+job-wait e593-split-20261207-015204 180
