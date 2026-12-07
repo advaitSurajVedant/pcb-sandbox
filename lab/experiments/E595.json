@@ -1,0 +1,47 @@
+{
+ "id": "E595",
+ "title": "Put the placer's copper repair back into the end-to-end pipeline: pad-on-text contacts in picked layouts cause Nav's short and cb2's DRC",
+ "directive": "",
+ "line": "",
+ "lever": "place",
+ "hypothesis": "The record pipeline (joint-search v10) never passes --copper-contact, so picked layouts keep pad-on-text contacts (Nav 3, cb2 2) that become 1 short + 6 DRC on Nav and 7 DRC on cb2 in 3/3 runs; with the repair, our own placer was clean on cb2 3/3 and Nav 2/3 (e595 FREE)",
+ "change": "Step 1 offline: run only the repair on the record's picked layouts (all 35), KiCad DRC pre-route, list boards whose layout changed. Step 2 (after e596 ends): route the changed boards x3 with the v74 pin, serial; unchanged boards keep their record rows.",
+ "check": "GAIN if clean count over 35 rises from 21 (3/3) with no board lost (a changed board that was clean 3/3 in the record must stay clean 3/3); LOSS if any board lost; FLAT if Nav and cb2 stay unclean. Contacts before routing must be 0 on changed boards or the run is void.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E031 (joint-search-v3, Oct 13) added the flag with the Oct router and was inconclusive; the pipeline since dropped it (v10 has none). New: today's router v74 pin, a repair-only pass on the stored record layouts (not a new search), and e595 shows the repaired free placer is clean on both boards.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-12-07T07:54:05",
+ "by": "lead",
+ "cycle": "20261207-075318-c1",
+ "similar": [
+  {
+   "id": "E029",
+   "score": 0.39
+  },
+  {
+   "id": "E574",
+   "score": 0.27
+  },
+  {
+   "id": "E575",
+   "score": 0.26
+  }
+ ],
+ "tasks": [],
+ "target": "shorts/DRC on NavigationThing, clock_cb2 (place-v2-rs2, v74 pin): Nav 1 short + 6 DRC, cb2 7 DRC in 3/3 record runs; 3 and 2 pad-on-text contacts before routing",
+ "history": [
+  {
+   "when": "2026-12-07T07:54:05",
+   "by": "lead",
+   "cycle": "20261207-075318-c1",
+   "what": "created"
+  }
+ ]
+}
