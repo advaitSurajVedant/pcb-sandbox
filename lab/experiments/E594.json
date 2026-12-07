@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E591's generator is bobc by name (DS1-10, U1-5, fixed centre). This derives units and order from the netlist for any board and is judged by clean boards, not opens; layouts are generated, not picked among our placer's settings (E574/E292 closed).",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-07T01:52:19",
+   "cycle": "20261207-014913-c1",
+   "by": "builder",
+   "note": "write any-board big-part generator + bobc gate"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
