@@ -1,0 +1,11 @@
+# Handoff: E593 layouts built, job not launched
+- Task pcb-r3yta still in progress (bd notes updated). E593 step 1 logged.
+- router/e589_launch.py: BOARDS gained cb2, ice, nav, vga, avr (bobc/ExG defaults unchanged); NOVOTE hook added.
+- 45 layouts in runs/e593/arms, all P0 ok, PIN-DES pins exact, no nudges. plan.json, notes.md (big-part table) written.
+- Big parts / differ from designer: clock_cb2 3/3, NavigationThing 1/1, VGA 1/1, avr_frs 1/1, iCE40 0/0 -> NO VOTE (route=false).
+- scripts/e593_plan.py marks NO VOTE boards and writes the table.
+- 36 layouts to route, serial, 600-678 s budget each: ETA ~6.3 h (not 2-3 h as the brief said).
+- Launch refused: tools/gpu-run needs router/ committed; my launcher edit is uncommitted (driver commits at step end).
+- NEXT STEP: run alone, no cd/prefix: tools/gpu-run e593-split uv run python router/e589_launch.py --route --passlog --out runs/e593 ; then poll with tools/gpu-run --status <id>.
+- No separate dry run: only board names changed; first routed row proves the launcher.
+- After launch: claim pcb-87biy (E594, write-only). Referee reads the rows (pcb-zqkif).

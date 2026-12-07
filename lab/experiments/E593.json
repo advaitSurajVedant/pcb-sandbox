@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E589 ran the split on bobc/ExG (big boards, opens medians); E592 on 120-channel was void (0 big parts). This runs it on the small boards where the designer's placement is clean, judged by clean counts, with a per-board no-vote rule.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-07T01:46:52",
+   "cycle": "20261207-014017-c1",
+   "by": "builder",
+   "note": "count big parts, build layouts, P0, dry run, launch job"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
