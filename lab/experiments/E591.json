@@ -29,6 +29,12 @@
    "cycle": "20261207-000215-c1",
    "by": "builder",
    "note": "add arm/settings flags, build C009/C008 x3 fills, P0 check"
+  },
+  {
+   "when": "2026-12-07T00:11:19",
+   "cycle": "20261207-000947-c1",
+   "by": "builder",
+   "note": "launch x3 route job (C009,C008 x3 fills); check pass logs offline"
   }
  ],
  "status": "running",
