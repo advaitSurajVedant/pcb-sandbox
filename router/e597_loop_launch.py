@@ -1,7 +1,7 @@
 """E597 launcher: re-place on failure. Measurement only; one process, resumable (rows already in rows.jsonl are skipped).
 Per board (USB-C screen adapter, FlashProgrammer):
   1. rank: gated big-part spots (runs/e597/tableB_gate.json ok_ids, layouts runs/e597/arms/<board>/C###-state0), nearest to the
-     designer's big-part poses first; FlashProgrammer keeps 12 spread over that ranking. Fixed before any route:
+     spot id ascending (no designer data); FlashProgrammer keeps 12 spread over it. Fixed before any route:
      runs/e597loop/rank.json.
   2. phase "free": our placer's layout (FREE-state0, same placer command as E596 = router.e589_launch.build_layout, incl.
      --copper-contact) routed x3.
@@ -36,23 +36,9 @@ def sha(p):
 
 
 def rank_board(board):
-    """[(id, distance_mm)] nearest-designer first; sum over the chain's big parts of the offset to the designer's pose."""
-    from router.place import bigfirst_any as G, pcb_ops
-    S = L.V10 / board / "place"
-    d = pcb_ops.dump(str(S / "input.kicad_pcb"), str(S / "fixed.json"))
-    big = sorted(G.chain(d)["big"])
-    dp = L.poses((ROOT / "data/boards/placement" / board / "reference.kicad_pcb").read_text())
-    ids = json.load(open(GATE))[board]["ok_ids"]
-    out = []
-    for i in ids:
-        pl = L.poses((ARMS / board / ("C%03d-state0" % i) / "placed.kicad_pcb").read_text())
-        dist = 0.0
-        for r in big:
-            if r in pl and r in dp:
-                dist += ((pl[r][0] - dp[r][0]) ** 2 + (pl[r][1] - dp[r][1]) ** 2) ** 0.5
-        out.append((i, round(dist, 2)))
-    out.sort(key=lambda t: (t[1], t[0]))
-    return out
+    """[(id, 0.0)] in generator order (spot id ascending): a pipeline has no designer board to rank by."""
+    ids = sorted(json.load(open(GATE))[board]["ok_ids"])
+    return [(i, 0.0) for i in ids]
 
 
 def make_rank(out):
@@ -64,7 +50,7 @@ def make_rank(out):
         r = rank_board(board)
         if len(r) > FP_KEEP and key == "fp":   # spread over the ranking (even quantiles), rank order kept
             r = [r[round(k * (len(r) - 1) / (FP_KEEP - 1))] for k in range(FP_KEEP)]
-        rk[board] = [{"id": i, "arm": "C%03d" % i, "dist_mm": dm} for i, dm in r]
+        rk[board] = [{"id": i, "arm": "C%03d" % i} for i, dm in r]
     f.write_text(json.dumps(rk, indent=1))
     return rk
 
@@ -136,15 +122,21 @@ def main():
 
     for key in a.boards.split(","):
         board = BOARDS[key]
-        fdir = out / "arms" / board / "FREE-state0"
+        rdir = ROOT / "runs/e595-repair/out" / board   # record's picked layout (unrepaired), byte copy
+        if not (rdir / "placed.kicad_pcb").is_file():
+            print("RECORD layout missing", board)
+            continue
+        fdir = out / "arms" / board / "OWN-state0"
         if not (fdir / "placed.kicad_pcb").is_file():
-            info = L.build_layout(board, "FREE", "state0", {})
+            info = L.build_layout(board, "OWN", "state0", {})
             if not info.get("p0"):
-                print("FREE layout failed P0", board)
+                print("OWN layout failed P0", board)
                 continue
         spots = rk[board][:a.max_spots] if a.max_spots else rk[board]
         for run in range(a.free_runs):
-            go(board, "FREE", run, fdir, "free")
+            go(board, "RECORD", run, rdir, "free")
+        for run in range(a.free_runs):
+            go(board, "OWN", run, fdir, "own")
         sel = {}
         for s in spots:
             sel[s["arm"]] = go(board, s["arm"], 0, ARMS / board / (s["arm"] + "-state0"), "sel")

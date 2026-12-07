@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Launcher FREE ≠ record layout (E597 USB-C 38/42 parts moved) → sha + part diff v stored record before long launch; RECORD x3 band arm first, OWN x1](plan_launcher_free_not_record_layout.md) — 12-07
 - [Most generated spots clean, placer's own spot not (E594 avr_frs 7/10 v 0/6) → pose read + re-place-on-failure loop; budget-out bet ends on Referee read; exp new picks the id (job e596 ≠ E596)](plan_most_spots_clean_placer_lands_bad.md) — 12-07
 - [lab.py refusals per subcommand, change between cycles (exp new ok 12-07 07:56, version add still refused) → retry once each PLAN](plan_lab_permission_partial.md) — 12-07
 - [Unpinned control clean where record 0/3 (E595 cb2/Nav) → write-only record-v-launcher diff beside main-bet launch, not "gain"](plan_free_arm_beats_record_compare.md) — 12-07
