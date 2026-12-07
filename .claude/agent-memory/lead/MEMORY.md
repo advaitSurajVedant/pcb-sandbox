@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Search winner = designer shape at sep 8 (E591 C009 10 v record 26-29) → map ids to params; x3 gate excludes selection run](plan_search_winner_is_designer_shape.md) — 12-07
 - [HPWL pick put all 12 E591 candidates at sep 4, designer at 9.9 → read plan.json by parameter, stratify, preset branch](plan_hpwl_pick_excludes_designer_bucket.md) — 12-06
 - [Per-row TMPDIR env ignored after row 1 (E590 died) → launcher proof = 2 layouts in one process](plan_tmpdir_env_cached_multi_row_job.md) — 12-06
 - [Stored check cut at 800 chars (E589 branches only in strategy file) → copy branches into read bead; early job end = check void arms](plan_stored_check_cut_800_chars.md) — 12-06

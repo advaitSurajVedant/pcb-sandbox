@@ -23,6 +23,12 @@
    "cycle": "20261206-210212-c1",
    "by": "builder",
    "note": "launch; pick 6 sep4 + 6 sep8; fill at state0 (record placer settings not found)"
+  },
+  {
+   "when": "2026-12-07T00:07:48",
+   "cycle": "20261207-000215-c1",
+   "by": "builder",
+   "note": "add arm/settings flags, build C009/C008 x3 fills, P0 check"
   }
  ],
  "status": "running",
