@@ -19,11 +19,11 @@
    "note": "offline: IC1 pose table (FREE v 10 spots) and big-part candidates on 6 boards"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Placer pose, not a pose rule: IC1 sits at 136.3,87.0 turn 90 in 7 of 7 of our avr_frs layouts, 28-46 mm from the 3 failing generated spots and 6.6 mm from clean C008; no failing cell or turn explains it, so the fix is a loop (re-place big parts when the route is unclean), not a placer rule. Gated big-part spots on untried unclean boards: FlashProgrammer 52, USB-C 16, stm32riser 16, TMC261 8; LiPo…",
  "created": "2026-12-07T09:18:42",
  "by": "lead",
  "cycle": "20261207-091423-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261207-091423-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-12-07T09:29:38",
+   "by": "lead",
+   "cycle": "20261207-092731-c1",
+   "what": "stopped: Placer pose, not a pose rule: IC1 sits at 136.3,87.0 turn 90 in 7 of 7 of our avr_frs layouts, 28-46 mm from the 3 failing generated spots and 6.6 mm from clean C008; no failing cell or turn explains it, so the fix is a loop (re-place big parts when the route is unclean), not a placer rule…"
   }
- ]
+ ],
+ "ended": "2026-12-07T09:29:38"
 }

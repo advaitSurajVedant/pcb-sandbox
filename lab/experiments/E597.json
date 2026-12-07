@@ -1,0 +1,47 @@
+{
+ "id": "E597",
+ "title": "Re-place big parts only when the board routes unclean: route generated spots once, confirm the best 3 times",
+ "directive": "",
+ "line": "",
+ "lever": "place",
+ "hypothesis": "Our placer puts a board's big parts on a bad spot and most generated spots route clean (E594 avr_frs); a loop that, only on an unclean route, tries the gated generated big-part spots once each and confirms the best 3 times cleans record-unclean boards without touching clean ones.",
+ "change": "Committed launcher under router/: for each board, the record pipeline's exact placer command + explicit v74 router pin; route FREE x3 (control) and each gated big-part spot (E596 runs/e597/arms: USB-C 16, FlashProgrammer capped 12 spread over cells) x1; spots with 0 opens, 0 shorts, 0 DRC get 3 fresh confirm routes; the selection route is not counted.",
+ "check": "GAIN: USB-C or FlashProgrammer has a picked spot clean (0 opens, 0 shorts, 0 DRC) in 3 of 3 fresh confirm routes, FREE x3 in the record band (USB-C 6/6/6, Flash 4/4/4 +-2). FLAT: no spot clean 3/3. VOID: FREE outside the band or hash/pin mismatch. Clean boards are never re-placed (loop fires only on unclean), so none can be lost.",
+ "budget": 4,
+ "why_budget": "",
+ "why_new": "E594 judged a generator on one board by best-of-10 with the selection run counted; this adds the trigger (only on unclean routes), a x1 pick then 3 fresh confirms, and runs on two record-unclean boards never tried (USB-C, FlashProgrammer).",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-12-07T09:29:48",
+ "by": "lead",
+ "cycle": "20261207-092731-c1",
+ "similar": [
+  {
+   "id": "E596",
+   "score": 0.45
+  },
+  {
+   "id": "E591",
+   "score": 0.41
+  },
+  {
+   "id": "E593",
+   "score": 0.38
+  }
+ ],
+ "tasks": [],
+ "target": "wires on USB-C-Screen-Adapter, FlashProgrammer (place-v2-rs2, v74 record): 6/6/6 and 4/4/4 opens in 3/3 record runs, 0 shorts; e2e autopsy keeps no per-cause rows for them; avr_frs showed our placer's big-part pose is the failing part (E594: 7 of 10 generated spots clean 3/3, ours 6/5/5)",
+ "history": [
+  {
+   "when": "2026-12-07T09:29:48",
+   "by": "lead",
+   "cycle": "20261207-092731-c1",
+   "what": "created"
+  }
+ ]
+}
