@@ -1,1 +1,1 @@
-{"cycle": "20261206-101506-c1", "action": "continue", "retry_step": "", "reason": "planned idle: builder's E589 split job runs to ~14:00 with a live heartbeat; two idle rounds now let job_wait hold the driver; no stale claims", "human": ""}
+{"cycle": "20261206-164121-c1", "action": "continue", "retry_step": "", "reason": "planned idle: E589 split job live (heartbeat 24 s, ETA ~20:20); driver job_wait held its 180-min cap then woke as designed; no stale claims", "human": ""}
