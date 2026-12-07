@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E594 judged a generator on one board by best-of-10 with the selection run counted; this adds the trigger (only on unclean routes), a x1 pick then 3 fresh confirms, and runs on two record-unclean boards never tried (USB-C, FlashProgrammer).",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-07T09:53:31",
+   "cycle": "20261207-094901-c1",
+   "by": "builder",
+   "note": "offline diff record v launcher layout, 35 boards"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
