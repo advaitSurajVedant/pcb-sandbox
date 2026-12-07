@@ -1,0 +1,54 @@
+{
+ "id": "E592",
+ "title": "Big parts or small parts on 120-channel: does pinning the designer's big parts close its placement gap, as on bobc?",
+ "directive": "",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "120-channel's end-to-end loss (ours 30 opens, 21 via; designer placement 11, E580) sits in where its big parts (>8 signal pins) go, as bobc's did (E589); if so the E591 arrangement search can transfer there.",
+ "change": "No router change. Reuse router/e589_launch.py split on kitspace_120-channel-test-board: arm BIG = designer big-part poses pinned (P0-legal subset; illegal ones moved to nearest legal pose, count reported) + our fill; arm OURS = our own layout; 3 fills each (state0, spread0, ch0.7), one job, same router/budget as E589. Per-pass Freerouting log on (router/passlog.py) to test 60 s v final opens inside a cluster.",
+ "check": "Same-job medians of 3. BIG if BIG-arm median <= 20 (closes >= half the ours-v-designer gap 30 v 11) and OURS median >= 25: next = E591 generator on 120-channel. SMALL if BIG median >= 26: try TMC261 next. MIXED otherwise. VOID if OURS median off the record band (< 20 or > 40) or 2+ BIG fills fail P0. Also report the 60 s v final opens Spearman within each arm if pass logs exist.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E589 split was bobc and ExG only; ExG unreadable. 120-channel is the other via-heavy unclean end-to-end board (via 21 of 30) and was never split.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-12-07T01:38:06",
+   "cycle": "20261207-013301-c1",
+   "by": "builder",
+   "note": "build 120ch big-part split arms, P0 check, dry pass log"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-12-07T01:35:37",
+ "by": "lead",
+ "cycle": "20261207-013301-c1",
+ "similar": [
+  {
+   "id": "E587",
+   "score": 0.65
+  },
+  {
+   "id": "E589",
+   "score": 0.6
+  },
+  {
+   "id": "E591",
+   "score": 0.57
+  }
+ ],
+ "tasks": [],
+ "target": "",
+ "history": [
+  {
+   "when": "2026-12-07T01:35:37",
+   "by": "lead",
+   "cycle": "20261207-013301-c1",
+   "what": "created"
+  }
+ ]
+}
