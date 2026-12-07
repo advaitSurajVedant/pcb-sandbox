@@ -1,1 +1,1 @@
-{"cycle": "20261207-094624-c1", "action": "continue", "retry_step": "", "reason": "Planned idle: job e595-route live (5/12 rows, ETA ~10:25); two idle cycles logged, so driver's job_wait now holds until it ends.", "human": ""}
+{"cycle": "20261207-094901-c1", "action": "retry", "retry_step": "builder", "reason": "Builder idled 3 cycles while ready pcb-y62rp (write-only side task) sat unclaimed, so job_wait could not hold; notes on its waiting beads now point it there.", "human": ""}
