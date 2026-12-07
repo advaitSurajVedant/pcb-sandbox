@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E593/E589 pinned the designer's spots on boards the designer has clean; this measures where our own placer lands against generated spots that are clean, and counts candidates on 6 boards never given the generator. No routing.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-07T09:23:30",
+   "cycle": "20261207-091423-c1",
+   "by": "builder",
+   "note": "offline: IC1 pose table (FREE v 10 spots) and big-part candidates on 6 boards"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
