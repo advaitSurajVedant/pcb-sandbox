@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Diag own-placer arm off record band (E589 bobc FREE 43 v 28) → why in read bead description, bet bar = record band; no filler/prep bead](plan_split_baseline_off_record_band.md) — 12-06
 - [gpu-run = one builder job at a time (E590 exit 75 beside E589) → defer side launch to running job's ETA, launch before read](plan_one_builder_gpu_job_at_a_time.md) — 12-06
 - [In-progress bead title → closed side bead captures builder; within-cluster Spearman passes on split (E590)](plan_inprogress_title_and_cluster_spearman.md) — 12-06
 - [Job ETA 6 h off + logging switch wrote 1-byte files (E589/E588) → row mtimes + wc -c one log at first PLAN; stop/redo dependent diag (E590), builder fixes while job runs](plan_job_eta_from_row_times.md) — 12-06
