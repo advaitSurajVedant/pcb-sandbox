@@ -8,7 +8,7 @@
 - [human] Which router is the official best? Version 40 is still the written champion, because your Direction says it stays "until a core version beats it", and the bundle core that sentence waited for was retired as the main line on 11-14; since then the Referee ruled four versions a gain. A: make version 74 the provisional champion (costs one of the month's 4 hidden-test runs when you want it confirmed). B: keep version 40 until a bundle version beats it. I would pick A. Without an answer version 40 stays the written champion and version 74 the working best; nothing waits on this.
 ## Next
 - E594 closed GAIN (Referee). E596 stopped: word LOOP (runs/e597/word.md; IC1 136.3,87.0/90 in 7/7 layouts, 28-46 mm from failing spots).
-- E597 (place, 0/4) re-place-on-failure. Launcher fixed (builder 09:40): RECORD x3 (byte copy, sha bd5426 = record) then OWN x3 then spots by id; FlashProgrammer OWN v record 43/49 parts moved. pcb-ttkzp: launch after e595-route-20261207-092323 ends (4/12 rows at 09:44, ~10:25) and pcb-7k6l5 closed.
+- E597 (place, 0/4) re-place-on-failure. Launcher fixed (builder 09:40): RECORD x3 (byte copy, sha bd5426 = record) then OWN x3 then spots by id; FlashProgrammer OWN v record 43/49 parts moved. pcb-ttkzp: launch after e595-route-20261207-092323 ends (4/12 rows at 09:46, ~10:25) and pcb-7k6l5 closed.
 - E595 RECORD arm Nav row: 3 opens + 1 short + 6 DRC (stored record: 1 short + 6 DRC). Referee pcb-emru6 told to check RECORD arm v stored record first; REPAIRED v RECORD is the comparison that counts.
 - Builder side, write-only while job runs: pcb-y62rp record-v-launcher layout diff on 35 boards (flags + parts/big parts moved).
 - Next PLAN: read RECORD x3 rows (first ~1 h of job) v band 6/6/6, 4/4/4 +-2; outside -> stop job, VOID.
