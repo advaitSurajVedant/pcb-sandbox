@@ -19,11 +19,11 @@
    "note": "build 120ch big-part split arms, P0 check, dry pass log"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Void by construction: 120-channel has 0 parts over 8 signal pins among 258 (all 2-pad; its one big net CUR_SENSE has 126 pads, over the 40-pad cut), so the designer-pinned arm equals ours; 6 layouts built, none routed. Its gap (29 v designer 14, via 21) is not in big parts; count big parts before speccing a split.",
  "created": "2026-12-07T01:35:37",
  "by": "lead",
  "cycle": "20261207-013301-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261207-013301-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-12-07T01:44:37",
+   "by": "lead",
+   "cycle": "20261207-014017-c1",
+   "what": "stopped: Void by construction: 120-channel has 0 parts over 8 signal pins among 258 (all 2-pad; its one big net CUR_SENSE has 126 pads, over the 40-pad cut), so the designer-pinned arm equals ours; 6 layouts built, none routed. Its gap (29 v designer 14, via 21) is not in big parts; count big parts…"
   }
- ]
+ ],
+ "ended": "2026-12-07T01:44:37"
 }
