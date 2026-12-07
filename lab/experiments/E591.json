@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E450/E507 were routing by blocks (one layer per block), not placement; E587/E589 measured big v small parts and built nothing; E584 tested rotation and one chip spot only. This builds a search over big-part arrangements judged by real routes.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-06T19:14:34",
+   "cycle": "20261206-191101-c1",
+   "by": "builder",
+   "note": "build bobc big-part generator + snapped-designer falsifier + launcher (write-only)"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
