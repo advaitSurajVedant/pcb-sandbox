@@ -41,6 +41,12 @@
    "cycle": "20261207-052537-c1",
    "by": "builder",
    "note": "write-only: repair in fill, avr recheck, record contact count"
+  },
+  {
+   "when": "2026-12-07T07:41:38",
+   "cycle": "20261207-073650-c1",
+   "by": "builder",
+   "note": "route 10 avr_frs candidates x3 fills + FREE x3 in one job"
   }
  ],
  "status": "running",
