@@ -17,6 +17,12 @@
    "cycle": "20261206-191101-c1",
    "by": "builder",
    "note": "build bobc big-part generator + snapped-designer falsifier + launcher (write-only)"
+  },
+  {
+   "when": "2026-12-06T21:06:19",
+   "cycle": "20261206-210212-c1",
+   "by": "builder",
+   "note": "launch; pick 6 sep4 + 6 sep8; fill at state0 (record placer settings not found)"
   }
  ],
  "status": "running",
