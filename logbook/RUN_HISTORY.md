@@ -600,3 +600,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 12-04 17:38 | referee | ok | 4 | 6/541 (76.0k) | 0 | 0 | 924da4b3b | pcb-sc2qh is still running and nothing has finished yet. The job (e14-v74-r1234-20261204-… |
 | | logbook | | | | | | 559815446 | run history and failures updated |
 
+job-wait e589-split-20261206-101124 116
