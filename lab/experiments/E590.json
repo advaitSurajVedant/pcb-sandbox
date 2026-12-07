@@ -37,11 +37,11 @@
    "note": "read: validity met (all 9 within 7), Spearman all9 0.91-0.98, within6 0.78-0.93; SHORT-OK coarse only (runs/e590/read.md)"
   }
  ],
- "status": "running",
+ "status": "done",
  "versions": [],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "gain",
+ "result": "bobc 9 layouts, rerun within 7 of E589 rows. Spearman v final opens @60s 0.98, @180s 0.92, @10% 0.91 (>=0.7). Best layout (PIN-DES-state0) keeps first place at 60s; worst by early count (PIN-OURS-spread0 109) is 2 off the final worst (FREE-spread0 68 v 66). One board only, so SHORT-OK for coarse ranking.",
+ "lesson": "Early open count separates clusters (designer-spot ~10 v ours ~45-68) but does not order within the designer cluster (40-58 for 9-12 final) or within-6 beyond cluster split (0.78-0.93, ~0.69 by chance); one board, ExG untested. Fine ranking needs full routes.",
  "created": "2026-12-06T13:22:14",
  "by": "lead",
  "cycle": "20261206-131744-c1",
@@ -79,6 +79,13 @@
    "by": "lead",
    "cycle": "20261206-191101-c1",
    "what": "budget +1: job died after row 1 on a temp-folder bug (fixed, proved on 2 layouts in one process); relaunch is step 4, the read needs step 5"
+  },
+  {
+   "when": "2026-12-06T21:07:24",
+   "by": "referee",
+   "cycle": "20261206-210212-c1",
+   "what": "verdict gain: bobc 9 layouts, rerun within 7 of E589 rows. Spearman v final opens @60s 0.98, @180s 0.92, @10% 0.91 (>=0.7). Best layout (PIN-DES-state0) keeps first place at 60s; worst by early count (PIN-OURS-spread0 109) is 2 off the final worst (FREE-spread0 68 v 66). One board only, so SHORT-OK…"
   }
- ]
+ ],
+ "ended": "2026-12-06T21:07:24"
 }
