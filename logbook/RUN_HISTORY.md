@@ -600,3 +600,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 12-05 03:07 | referee | ok | 10 | 16/1.9k (261.9k) | 1 | 0 | 65c155c94 | The v74 job (E571) is still running, so there's no verdict yet. It had finished run t1 an… |
 | | logbook | | | | | | 100b65a9c | run history and failures updated |
 
+job-wait e591-20261206-210614 174
