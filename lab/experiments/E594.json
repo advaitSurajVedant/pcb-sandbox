@@ -55,11 +55,11 @@
    "note": "launch e596 avr_frs candidates x3 + FREE x3 job"
   }
  ],
- "status": "running",
+ "status": "done",
  "versions": [],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "gain",
+ "result": "avr_frs: 7 of 10 big-part spots clean 3/3, FREE 0/3 (opens 6/5/5, record band 5/5/4); designer-nearest C013 wins; 0 shorts, hash 33/33 ok; one board, bobc clause never run",
+ "lesson": "our placer's IC1 spot is the failing part on avr_frs; most other spots route clean (7/10 3/3)",
  "created": "2026-12-07T01:45:00",
  "by": "lead",
  "cycle": "20261207-014017-c1",
@@ -91,6 +91,13 @@
    "by": "lead",
    "cycle": "20261207-050557-c1",
    "what": "budget +2: E593's split was confounded by its launcher (no copper-contact repair); its rerun cannot be registered (exp new refused twice) and is carried here: 2 steps for rebuild and launch, 1 write-only, leaving 2 for the search on a BIG board."
+  },
+  {
+   "when": "2026-12-07T09:26:51",
+   "by": "referee",
+   "cycle": "20261207-091423-c1",
+   "what": "verdict gain: avr_frs: 7 of 10 big-part spots clean 3/3, FREE 0/3 (opens 6/5/5, record band 5/5/4); designer-nearest C013 wins; 0 shorts, hash 33/33 ok; one board, bobc clause never run"
   }
- ]
+ ],
+ "ended": "2026-12-07T09:26:51"
 }
