@@ -599,3 +599,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 12-05 08:40 | referee | ok | 13 | 26/3.5k (495.0k) | 3 | 0 | 2cdc9cf32 | Handoff written at `comms/handoffs/referee/2026-12-05-sc2qh-closed.md`. pcb-sc2qh was alr… |
 | | logbook | | | | | | 1fbb33547 | run history and failures updated |
 
+job-wait e591x3-20261207-001120 80
