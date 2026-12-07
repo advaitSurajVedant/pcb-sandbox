@@ -601,3 +601,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 12-05 22:51 | referee | ok | 3 | 6/389 (91.0k) | 0 | 0 | 9605f7e7b | E575 baseline job (`ugt1n-v40-base-r1-20261205-224916`) is still running. It launched at … |
 | | logbook | | | | | | ef25ac157 | run history and failures updated |
 
+job-wait e595-route-20261207-092323 32
