@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Unpinned control clean where record 0/3 (E595 cb2/Nav) → write-only record-v-launcher diff beside main-bet launch, not "gain"](plan_free_arm_beats_record_compare.md) — 12-07
 - [Gate stop fired only off the deciding boards (E595 7/36 cb2/VGA) → release clean 29 as NO VOTE, hash-check inputs, don't fix placer first](plan_gate_fires_off_decision_boards.md) — 12-07
 - [Diag launcher placer command ≠ pipeline's (E593 no --copper-contact, 18/36 pre-route contacts) → diff command, pre-route DRC gate, clean incl. DRC 0; exp new refused x2 → carry on open exp](plan_diag_launcher_command_not_pipeline.md) — 12-07
 - [0 opens + 1 short = unclean (E593 avr_frs PIN-DES x3) → print real row keys before word; read bead says short = unclean not void](plan_zero_opens_with_short_not_clean.md) — 12-07
