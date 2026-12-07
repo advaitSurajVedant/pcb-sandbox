@@ -22,7 +22,9 @@ sys.path.insert(0, str(ROOT))
 V10 = ROOT / "runs/eval/joint-search-v10-place-v2-rs2-e14-pin74-r1/place-v2-rs2"
 OUT = ROOT / "runs/e589"
 BOARDS = {"bobc": "bobc_matrix_clock", "exg": "OpenHardwareExG_Shield_OpenHardwareExG_Shield",
-          "120ch": "kitspace_120-channel-test-board"}
+          "120ch": "kitspace_120-channel-test-board", "cb2": "clock_cb2", "ice": "iCE40-IO_ICE40-IO_Rev_A",
+          "nav": "NavigationThing_NavigationThing", "vga": "VariableGainAmplifier_AnalogFrontEnd",
+          "avr": "avr_frs_shield_avr_frs"}   # last five: E593
 BASE = ["--channel", "1", "--spread", "2"]
 SETTINGS = {"state0": BASE, "spread0": ["--channel", "1", "--spread", "0"], "icm4": BASE + ["--ic-margin", "4"],
             "ch0.7": ["--channel", "0.7", "--spread", "2"], "ch1.5": ["--channel", "1.5", "--spread", "2"]}
@@ -32,6 +34,7 @@ SIDE = (".kicad_pro", ".kicad_dru", ".designer.json", ".required.json", ".layout
 PIN_FILE = ROOT / "data/e575_pin_v74.json"
 EXG_NEAR = ROOT / "runs/e584/arms/exg-u1-near/placed.kicad_pcb"   # ExG U1 at E584's nearest legal pose
 PLACER_S = 120
+NOVOTE = set()   # E593: boards with no vote (0 big parts / 0 differing / PIN-DES fails P0), set after the build
 
 
 def blocks(text):
@@ -323,7 +326,7 @@ def main():
             res["boards"][key].setdefault("pairwise_differ", {})[arm] = pair
         for x in res["layouts"]:
             if x["board"] == board:
-                x["route"] = x["p0"] and not (key == "120ch" and x["arm"] != "FREE" and res["boards"][key]["n_differ"] < 3)
+                x["route"] = x["p0"] and not (key in NOVOTE) and not (key == "120ch" and x["arm"] != "FREE" and res["boards"][key]["n_differ"] < 3)
     plan_f.write_text(json.dumps(res, indent=1))
     print(json.dumps({"layouts": len(res["layouts"]), "p0_fail": [(x["board"], x["arm"], x["setting"]) for x in res["layouts"] if not x["p0"]],
                       "n_differ": {k: v["n_differ"] for k, v in res["boards"].items()}}))

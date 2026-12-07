@@ -1,0 +1,54 @@
+{
+ "id": "E593",
+ "title": "Big parts or fill on the small designer-clean boards: pin big parts at designer v our spots, clean counts of 3 fills",
+ "directive": "",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "On clock_cb2, iCE40, NavigationThing, VGA, avr_frs (1-5 opens ours, 0 on the designer's placement) the loss sits in where the big parts go, as on bobc; then a big-part search can make them clean.",
+ "change": "No router or placer change. One job: per board FREE, PIN-OURS (control), PIN-DES (big parts, over 8 signal pins, at the designer's poses), 3 fills each (state0, spread0, ch0.7), record router and budget.",
+ "check": "Per board, clean counts of 3 in the same job. BIG: PIN-DES clean >=2/3 and PIN-OURS clean <=1/3. SMALL: PIN-DES clean <= PIN-OURS clean. NOISE: FREE clean >=2/3. NO VOTE: 0 big parts, none differing from designer (>1 mm or turned), or pinned layout fails P0; such a board is not routed and does not stop the job. Else MIXED.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E589 ran the split on bobc/ExG (big boards, opens medians); E592 on 120-channel was void (0 big parts). This runs it on the small boards where the designer's placement is clean, judged by clean counts, with a per-board no-vote rule.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-12-07T01:46:52",
+   "cycle": "20261207-014017-c1",
+   "by": "builder",
+   "note": "count big parts, build layouts, P0, dry run, launch job"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-12-07T01:44:46",
+ "by": "lead",
+ "cycle": "20261207-014017-c1",
+ "similar": [
+  {
+   "id": "E587",
+   "score": 0.68
+  },
+  {
+   "id": "E592",
+   "score": 0.65
+  },
+  {
+   "id": "E591",
+   "score": 0.59
+  }
+ ],
+ "tasks": [],
+ "target": "via/wires/free on clock_cb2, iCE40, NavigationThing, VGA, avr_frs: 13 opens ours (1,2,3,2,5) v 0 on the designer's placement; 5 boards of the 14 unclean end to end",
+ "history": [
+  {
+   "when": "2026-12-07T01:44:46",
+   "by": "lead",
+   "cycle": "20261207-014017-c1",
+   "what": "created"
+  }
+ ]
+}

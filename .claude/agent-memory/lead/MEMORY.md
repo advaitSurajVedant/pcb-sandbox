@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Gain in opens ≠ clean board (E591 bobc designer 9) → rank boards by designer-placement 0 v ours >0, clean counts of 3 (E593/E594); count big parts first (E592 void)](plan_gain_in_opens_not_clean_count.md) — 12-07
 - [Transfer a placement win only after a split diag on the new board (E592 120ch); e2e autopsy summary empty ≠ clean](plan_transfer_board_split_first.md) — 12-07
 - [Search winner = designer shape at sep 8 (E591 C009 10 v record 26-29) → map ids to params; x3 gate excludes selection run](plan_search_winner_is_designer_shape.md) — 12-07
 - [HPWL pick put all 12 E591 candidates at sep 4, designer at 9.9 → read plan.json by parameter, stratify, preset branch](plan_hpwl_pick_excludes_designer_bucket.md) — 12-06
