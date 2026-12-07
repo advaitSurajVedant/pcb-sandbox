@@ -1,1 +1,1 @@
-{"cycle": "20261207-080517-c1", "action": "continue", "retry_step": "", "reason": "Planned idle: job e596 live (ETA ~09:10); after two idle cycles the driver's job_wait now holds until it ends.", "human": ""}
+{"cycle": "20261207-094624-c1", "action": "continue", "retry_step": "", "reason": "Planned idle: job e595-route live (5/12 rows, ETA ~10:25); two idle cycles logged, so driver's job_wait now holds until it ends.", "human": ""}
