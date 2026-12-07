@@ -7,7 +7,7 @@
  "hypothesis": "E591's gain on bobc came from arranging the big parts in net-chain order with room between them; a generator that derives the same family from any board's netlist (no part names) makes small boards clean where the designer's placement is clean and ours is not.",
  "change": "Generalise router/place/bigfirst.py: big parts = over 8 signal pins (nets of 2..40 pads); chain them by shared nets; candidates = rows/grids in chain order, axis H/V, 4 turns per footprint class, order fwd/rev, spacing 4 and 8 mm always both; boards with 4 or fewer big parts: coarse spots x 4 turns; all P0-checked; fill with today's placer; at most 12 candidates per board routed with the record router.",
  "check": "Offline gate first (no machine): with no part names or board constants in the code, the candidate set on bobc contains E591's blind C008 poses (every big part within 0.5 mm, same turn); else stop. Then only on boards E593 calls BIG: best candidate rerun with 3 fills beside FREE x3 in one job. GAIN: a board clean 3/3 where FREE is unclean >=2/3, 0 shorts, P0 ok. FLAT: fewer opens (median) but no board clean 3/3. LOSS: median opens above FREE on any searched board. bobc regression: general generator's C008 x3 median <= 25.",
- "budget": 5,
+ "budget": 7,
  "why_budget": "",
  "why_new": "E591's generator is bobc by name (DS1-10, U1-5, fixed centre). This derives units and order from the netlist for any board and is judged by clean boards, not opens; layouts are generated, not picked among our placer's settings (E574/E292 closed).",
  "bugfix": "",
@@ -23,6 +23,12 @@
    "cycle": "20261207-045656-c1",
    "by": "builder",
    "note": "avr_frs short trace + P0 check of 24 big-part candidates, no launch"
+  },
+  {
+   "when": "2026-12-07T05:15:59",
+   "cycle": "20261207-050557-c1",
+   "by": "builder",
+   "note": "split rerun with --copper-contact: build 36 layouts + pre-route gate"
   }
  ],
  "status": "running",
@@ -55,6 +61,12 @@
    "by": "lead",
    "cycle": "20261207-014017-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-12-07T05:14:50",
+   "by": "lead",
+   "cycle": "20261207-050557-c1",
+   "what": "budget +2: E593's split was confounded by its launcher (no copper-contact repair); its rerun cannot be registered (exp new refused twice) and is carried here: 2 steps for rebuild and launch, 1 write-only, leaving 2 for the search on a BIG board."
   }
  ]
 }

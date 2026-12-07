@@ -28,6 +28,8 @@ BOARDS = {"bobc": "bobc_matrix_clock", "exg": "OpenHardwareExG_Shield_OpenHardwa
 BASE = ["--channel", "1", "--spread", "2"]
 SETTINGS = {"state0": BASE, "spread0": ["--channel", "1", "--spread", "0"], "icm4": BASE + ["--ic-margin", "4"],
             "ch0.7": ["--channel", "0.7", "--spread", "2"], "ch1.5": ["--channel", "1.5", "--spread", "2"]}
+CC = ["--copper-contact"]   # E595: the pipeline placer command ends in --copper-contact (placement.json)
+SETTINGS = {k: v + CC for k, v in SETTINGS.items()}
 SET3 = ["state0", "spread0", "ch0.7"]   # icm4 replaced (PIN-DES icm4 == state0: ic-margin acts on free big parts only)
 ARMS = ["FREE", "PIN-OURS", "PIN-DES"]
 SIDE = (".kicad_pro", ".kicad_dru", ".designer.json", ".required.json", ".layout.json")

@@ -25,11 +25,11 @@
    "note": "launched job e593-split-20261207-015204, ETA ~6.3h"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Confounded by the launcher, not answered: router/e589_launch.py runs the placer without the pipeline's --copper-contact repair, so 18 of 36 layouts had pad-on-copper contact before routing (Nav FREE 3/3 with 2/5/0 shorts, avr_frs PIN-DES 3/3 R16 on B.Cu text, VGA PIN-DES 3/3, clock_cb2 7/9). As counted (0 opens, 0 shorts) no board BIG: clock_cb2 1/2/2, Nav 0/2/3 MIXED, VGA 0/0/0, avr_frs 0/0/0 wi…",
  "created": "2026-12-07T01:44:46",
  "by": "lead",
  "cycle": "20261207-014017-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261207-014017-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-12-07T05:10:53",
+   "by": "lead",
+   "cycle": "20261207-050557-c1",
+   "what": "stopped: Confounded by the launcher, not answered: router/e589_launch.py runs the placer without the pipeline's --copper-contact repair, so 18 of 36 layouts had pad-on-copper contact before routing (Nav FREE 3/3 with 2/5/0 shorts, avr_frs PIN-DES 3/3 R16 on B.Cu text, VGA PIN-DES 3/3, clock_cb2 7/9…"
   }
- ]
+ ],
+ "ended": "2026-12-07T05:10:53"
 }

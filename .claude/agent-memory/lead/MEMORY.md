@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Diag launcher placer command ≠ pipeline's (E593 no --copper-contact, 18/36 pre-route contacts) → diff command, pre-route DRC gate, clean incl. DRC 0; exp new refused x2 → carry on open exp](plan_diag_launcher_command_not_pipeline.md) — 12-07
 - [0 opens + 1 short = unclean (E593 avr_frs PIN-DES x3) → print real row keys before word; read bead says short = unclean not void](plan_zero_opens_with_short_not_clean.md) — 12-07
 - [Gain in opens ≠ clean board (E591 bobc designer 9) → rank boards by designer-placement 0 v ours >0, clean counts of 3 (E593/E594); count big parts first (E592 void)](plan_gain_in_opens_not_clean_count.md) — 12-07
 - [Transfer a placement win only after a split diag on the new board (E592 120ch); e2e autopsy summary empty ≠ clean](plan_transfer_board_split_first.md) — 12-07
