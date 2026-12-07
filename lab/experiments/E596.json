@@ -1,0 +1,47 @@
+{
+ "id": "E596",
+ "title": "Why our avr_frs chip spot fails, and which unclean record boards a big-part re-place can reach",
+ "directive": "",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Our placer puts IC1 in or next to the one grid cell where 3 of 4 turns fail (e596: C012, C014, C015), and at least 2 of the 6 untried unclean record boards have big parts with 4 or more legal generated candidates.",
+ "change": "Offline only, no routes: (a) IC1 centre and turn in the 3 FREE and 3 PIN-OURS avr_frs layouts against the 10 e596 candidates; (b) for FlashProgrammer, LiPoSensor, USB-C adapter, LED_port-status, stm32f407riser, TMC261: big-part count, legal candidates of the E594 generator after the pre-route gate, record route seconds.",
+ "check": "POSE RULE: IC1 in the failing cell or within 5 mm of a failing spot in 3 of 3 FREE layouts. LOOP: anything else. Board table: a board joins the re-place loop with >=1 big part and >=4 gated candidates. Done = runs/e597/word.md with both tables and one word.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E593/E589 pinned the designer's spots on boards the designer has clean; this measures where our own placer lands against generated spots that are clean, and counts candidates on 6 boards never given the generator. No routing.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-12-07T09:18:42",
+ "by": "lead",
+ "cycle": "20261207-091423-c1",
+ "similar": [
+  {
+   "id": "E593",
+   "score": 0.39
+  },
+  {
+   "id": "E594",
+   "score": 0.34
+  },
+  {
+   "id": "E591",
+   "score": 0.32
+  }
+ ],
+ "tasks": [],
+ "target": "wires on avr_frs (record 5/5/4 opens, FREE 6/5/5, 7 of 10 generated spots clean 3/3) and the 6 untried unclean record boards (FlashProgrammer 4, LiPoSensor 4, USB-C 6, LED_port-status 10, stm32f407riser 47, TMC261 26-34 opens)",
+ "history": [
+  {
+   "when": "2026-12-07T09:18:42",
+   "by": "lead",
+   "cycle": "20261207-091423-c1",
+   "what": "created"
+  }
+ ]
+}
