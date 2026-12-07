@@ -29,6 +29,12 @@
    "cycle": "20261206-101001-c1",
    "by": "builder",
    "note": "launch 24 layouts with --passlog"
+  },
+  {
+   "when": "2026-12-06T18:50:00",
+   "cycle": "20261206-184427-c1",
+   "by": "builder",
+   "note": "word: bobc-BIG (gap closed 0.98), ExG-UNREADABLE (0.21, control spread 9>5) -> SPLIT; DES6W void (scorer P0 gate); bobc FREE differs from record layout; runs/e589/word.md"
   }
  ],
  "status": "running",
