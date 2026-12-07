@@ -599,3 +599,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 12-04 23:56 | referee | ok | 3 | 6/257 (70.0k) | 0 | 0 | 36fbd46f3 | Job e14-v74-r1234-20261204-173441 is still running; it should end around 10:30 on 12-05. … |
 | | logbook | | | | | | 545f9fe58 | run history and failures updated |
 
+job-wait e590-rerun-20261206-191425 102
