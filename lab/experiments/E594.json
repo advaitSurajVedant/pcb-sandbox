@@ -23,6 +23,12 @@
    "cycle": "20261207-045656-c1",
    "by": "builder",
    "note": "avr_frs short trace + P0 check of 24 big-part candidates, no launch"
+  },
+  {
+   "when": "2026-12-07T05:15:59",
+   "cycle": "20261207-050557-c1",
+   "by": "builder",
+   "note": "split rerun with --copper-contact: build 36 layouts + pre-route gate"
   }
  ],
  "status": "running",
