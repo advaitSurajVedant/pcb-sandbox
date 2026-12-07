@@ -52,7 +52,10 @@ def route_one(info, budget_s=0.0):
     tmp = OUT / "tmp" / work.name
     shutil.rmtree(tmp, ignore_errors=True)
     tmp.mkdir(parents=True)
+    import tempfile
+    old_env, old_td = os.environ.get("TMPDIR"), tempfile.tempdir
     os.environ["TMPDIR"] = str(tmp)   # the router's mkdtemp lands here, where the watcher sees it
+    tempfile.tempdir = str(tmp)       # tempfile caches its dir: set it too
     stop = threading.Event()
     th = threading.Thread(target=watch, args=(tmp, work / "frlog", stop), daemon=True)
     th.start()
@@ -65,6 +68,11 @@ def route_one(info, budget_s=0.0):
         stop.set()
         th.join(10)
         shutil.rmtree(tmp, ignore_errors=True)
+        tempfile.tempdir = old_td
+        if old_env is None:
+            os.environ.pop("TMPDIR", None)
+        else:
+            os.environ["TMPDIR"] = old_env
     t = row.get("tiers") or {}
     d = t.get("detail") or {}
     t0f = work / "frlog" / "t0.txt"

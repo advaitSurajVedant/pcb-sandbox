@@ -23,6 +23,12 @@
    "cycle": "20261206-133148-c1",
    "by": "builder",
    "note": "launch bobc 9-layout rerun; write read script"
+  },
+  {
+   "when": "2026-12-06T19:09:47",
+   "cycle": "20261206-190239-c1",
+   "by": "builder",
+   "note": "fix tempfile.tempdir reuse; 2-layout proof ok; relaunch waits for commit"
   }
  ],
  "status": "running",
