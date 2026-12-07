@@ -600,3 +600,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 12-04 17:44 | referee | ok | 2 | 4/281 (55.3k) | 0 | 0 | 6a6c00a9d | v74 job (pcb-sc2qh) is still running and started 10 minutes ago. The first P8000 run hasn… |
 | | logbook | | | | | | 4f561aee0 | run history and failures updated |
 
+job-wait e590-rerun-20261206-184852 12
