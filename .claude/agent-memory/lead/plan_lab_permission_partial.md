@@ -4,7 +4,7 @@ description: lab.py approval refusals are per subcommand and change over time; e
 metadata:
   type: project
 ---
-On 2026-12-07 `lab.py exp new` (refused twice at ~05:00-07:45) worked at 07:56 as a plain standalone call; `lab.py version add` was still refused ("requires approval").
+On 2026-12-07 `lab.py exp new` (refused twice at ~05:00-07:45) worked at 07:56 as a plain standalone call; `lab.py version add` was still refused ("requires approval"). By 09:40 the Referee's `exp verdict` (E594) and `exp stop`/`exp new` (E596/E597) worked; `version add` refused again even as a plain call. Diagnose folders named by job id collide with the next exp id (runs/e597/ = E596's files) → new exp uses runs/e597loop/.
 
 **Why:** session approval settings are per command pattern and the owner may change them between cycles without saying.
 
