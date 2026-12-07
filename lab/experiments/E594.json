@@ -29,6 +29,12 @@
    "cycle": "20261207-050557-c1",
    "by": "builder",
    "note": "split rerun with --copper-contact: build 36 layouts + pre-route gate"
+  },
+  {
+   "when": "2026-12-07T05:23:20",
+   "cycle": "20261207-051924-c1",
+   "by": "builder",
+   "note": "route the 29 gated layouts in one job"
   }
  ],
  "status": "running",
