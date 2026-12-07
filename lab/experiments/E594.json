@@ -47,6 +47,12 @@
    "cycle": "20261207-073650-c1",
    "by": "builder",
    "note": "route 10 avr_frs candidates x3 fills + FREE x3 in one job"
+  },
+  {
+   "when": "2026-12-07T07:47:07",
+   "cycle": "20261207-074358-c1",
+   "by": "builder",
+   "note": "launch e596 avr_frs candidates x3 + FREE x3 job"
   }
  ],
  "status": "running",
