@@ -37,11 +37,11 @@
    "note": "word: bobc-BIG (gap closed 0.98), ExG-UNREADABLE (0.21, control spread 9>5) -> SPLIT; DES6W void (scorer P0 gate); bobc FREE differs from record layout; runs/e589/word.md"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Word bobc-BIG / ExG-UNREADABLE (runs/e589/word.md, same-job medians of 3). bobc: big parts (10 displays + 5 chips) at the designer's spots 10/9/12 opens v ours pinned 45/67/65: 98% of the gap closed; the via cause drops 117 -> 28 (3-row sums), so bobc's loss is where its big parts go. ExG: designer spots for 3 big parts 30/26/30 v ours 41/35/32, difference 5 < own spread 9: unreadable; walled sta…",
  "created": "2026-12-06T09:31:31",
  "by": "lead",
  "cycle": "20261206-092312-c1",
@@ -73,6 +73,13 @@
    "by": "lead",
    "cycle": "20261206-093934-c1",
    "what": "budget +1: ExG designer poses of U7/U8/U9 fail our pad-box rule (as the designer's own board does): one builder step adds a legal 3-part arm pair (U1,U5,U6 at designer v at ours) and a labelled waived 6-part tiebreak before the launch"
+  },
+  {
+   "when": "2026-12-06T19:05:38",
+   "by": "lead",
+   "cycle": "20261206-190239-c1",
+   "what": "stopped: Word bobc-BIG / ExG-UNREADABLE (runs/e589/word.md, same-job medians of 3). bobc: big parts (10 displays + 5 chips) at the designer's spots 10/9/12 opens v ours pinned 45/67/65: 98% of the gap closed; the via cause drops 117 -> 28 (3-row sums), so bobc's loss is where its big parts go. ExG:…"
   }
- ]
+ ],
+ "ended": "2026-12-06T19:05:38"
 }

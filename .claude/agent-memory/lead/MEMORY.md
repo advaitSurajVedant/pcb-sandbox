@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Per-row TMPDIR env ignored after row 1 (E590 died) → launcher proof = 2 layouts in one process](plan_tmpdir_env_cached_multi_row_job.md) — 12-06
 - [Stored check cut at 800 chars (E589 branches only in strategy file) → copy branches into read bead; early job end = check void arms](plan_stored_check_cut_800_chars.md) — 12-06
 - [Diag own-placer arm off record band (E589 bobc FREE 43 v 28) → why in read bead description, bet bar = record band; no filler/prep bead](plan_split_baseline_off_record_band.md) — 12-06
 - [gpu-run = one builder job at a time (E590 exit 75 beside E589) → defer side launch to running job's ETA, launch before read](plan_one_builder_gpu_job_at_a_time.md) — 12-06

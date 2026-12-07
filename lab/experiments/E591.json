@@ -1,0 +1,47 @@
+{
+ "id": "E591",
+ "title": "Big parts first on bobc: search where the 15 big parts go (rows/arrays of the 10 displays, chip spots, turns), fill the rest with our placer, judge each by a r…",
+ "directive": "",
+ "line": "",
+ "lever": "place",
+ "hypothesis": "bobc's placement loss is where its big parts go (E589: designer's big-part spots 9-12 opens v ours 45-67, 98% of gap). A small search over big-part arrangements, judged by real routes, finds a layout that beats the record 26-29 without the designer's file.",
+ "change": "New generator: candidate poses for bobc's 15 big parts (>8 signal pins): the 10 displays as rows/arrays in net-chain order, 4 turns, chips on coarse spots near the pins they serve; each candidate P0-checked, pinned, rest filled by today's placer at the record settings; route each with the record router and budget.",
+ "check": "Falsifier first: the designer's big-part poses snapped to the generator's grid, filled, routed once: must stay <= 15 opens, else the search space cannot hold the answer (stop). Then at most 12 candidates routed (fixed budget ~810 s each); the best candidate rerun with 3 placer settings in one job: GAIN if its median <= 25 opens and its best < 26 (record 26-29), 0 shorts, P0 ok; FLAT if median 26-35; LOSS if > 35. Via cause must drop with it.",
+ "budget": 6,
+ "why_budget": "",
+ "why_new": "E450/E507 were routing by blocks (one layer per block), not placement; E587/E589 measured big v small parts and built nothing; E584 tested rotation and one chip spot only. This builds a search over big-part arrangements judged by real routes.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-12-06T19:05:46",
+ "by": "lead",
+ "cycle": "20261206-190239-c1",
+ "similar": [
+  {
+   "id": "E587",
+   "score": 0.57
+  },
+  {
+   "id": "E589",
+   "score": 0.49
+  },
+  {
+   "id": "E584",
+   "score": 0.33
+  }
+ ],
+ "tasks": [],
+ "target": "via on bobc_matrix_clock (end to end, place-v2-rs2): same-job our layouts 63-65 median opens (3-row sums via 117, free 58, wires 10) v designer's big-part spots 9-12 (via 28, free 8, wires 2); record 26-29",
+ "history": [
+  {
+   "when": "2026-12-06T19:05:46",
+   "by": "lead",
+   "cycle": "20261206-190239-c1",
+   "what": "created"
+  }
+ ]
+}
