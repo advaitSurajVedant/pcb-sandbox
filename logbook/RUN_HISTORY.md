@@ -598,3 +598,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 12-04 17:34 | referee | ok | 15 | 28/4.1k (552.4k) | 2 | 0 | b78e91633 | v74 is launched but not scored: job `e14-v74-r1234-20261204-173441` is running (pcb-sc2qh… |
 | | logbook | | | | | | c93cfe25e | run history and failures updated |
 
+job-wait e589-split-20261206-101124 180
