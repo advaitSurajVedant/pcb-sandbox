@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E589 split was bobc and ExG only; ExG unreadable. 120-channel is the other via-heavy unclean end-to-end board (via 21 of 30) and was never split.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-07T01:38:06",
+   "cycle": "20261207-013301-c1",
+   "by": "builder",
+   "note": "build 120ch big-part split arms, P0 check, dry pass log"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",

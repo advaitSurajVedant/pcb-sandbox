@@ -237,7 +237,13 @@ def main():
     ap.add_argument("--settings", default="", help="override setting list, e.g. state0,spread0,ch0.7")
     ap.add_argument("--jobs", type=int, default=3)
     ap.add_argument("--passlog", action="store_true", help="E588: write fr_raw.log + fr_passes.jsonl per routed layout")
+    ap.add_argument("--out", default="", help="E592: output folder (default runs/e589)")
+    ap.add_argument("--arms", default="", help="E592: build only these arms (FREE always built), e.g. FREE,PIN-DES")
     a = ap.parse_args()
+    global OUT
+    if a.out:
+        OUT = ROOT / a.out
+    arms_f = set(filter(None, a.arms.split(",")))
     if a.passlog:
         os.environ["PCB_FR_PASSLOG"] = "1"
         print("passlog: ON (PCB_FR_PASSLOG=1)")
@@ -285,9 +291,10 @@ def main():
         res["boards"][key] = {"big": sorted(big), "ours_v_designer": diff,
                               "n_differ": sum(1 for v in diff.values() if v.get("differs"))}
         with ThreadPoolExecutor(a.jobs) as ex:
-            po = list(ex.map(lambda s: build_layout(board, "PIN-OURS", s, ours_t[s]), sets))
+            po = [] if arms_f and "PIN-OURS" not in arms_f else \
+                list(ex.map(lambda s: build_layout(board, "PIN-OURS", s, ours_t[s]), sets))
         nudged = {}
-        pd = [build_des(board, s, dt, nudged) for s in sets]   # serial: the nudges found for one setting carry to the next
+        pd = [] if arms_f and "PIN-DES" not in arms_f else [build_des(board, s, dt, nudged) for s in sets]   # serial: the nudges found for one setting carry to the next
         res["boards"][key]["des_nudged"] = {k: list(v) for k, v in nudged.items()}
         if key == "exg":   # E589 step 2: 6-part PIN-DES is blocked by the P0 pad-box rule; legal 3-part arms + waived 6-part tiebreak
             sub = ["U1", "U5", "U6"]
