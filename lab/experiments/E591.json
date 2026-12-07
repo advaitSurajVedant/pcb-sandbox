@@ -37,11 +37,13 @@
    "note": "launch x3 route job (C009,C008 x3 fills); check pass logs offline"
   }
  ],
- "status": "running",
- "versions": [],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "status": "done",
+ "versions": [
+  "big-first-placer"
+ ],
+ "verdict": "gain",
+ "result": "bobc, C009 x3 placer settings (state0/spread0/ch0.7): opens 8/17/10, median 10 (<=25), best 8 (<26, record 26-29), 0 shorts, P0 ok all 3; spread 9. Via cause 5/13/8 (median 8; E589 ours 39/row). C008 info 14/14/6. FALS 8. Search: 13 rows, 15-35 opens; selection run C009 10 not counted. bobc not clean (still 6-17 open), so no clean-board gain; own count, not a scored version.",
+ "lesson": "Big-part arrangement is the lever: via cause fell 39->8/row; spread 9 shows setting noise; C009 selection run (10) fits the x3 range; no wires/walled change",
  "created": "2026-12-06T19:05:46",
  "by": "lead",
  "cycle": "20261206-190239-c1",
@@ -67,6 +69,13 @@
    "by": "lead",
    "cycle": "20261206-190239-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-12-07T01:39:36",
+   "by": "referee",
+   "cycle": "20261207-013301-c1",
+   "what": "verdict gain: bobc, C009 x3 placer settings (state0/spread0/ch0.7): opens 8/17/10, median 10 (<=25), best 8 (<26, record 26-29), 0 shorts, P0 ok all 3; spread 9. Via cause 5/13/8 (median 8; E589 ours 39/row). C008 info 14/14/6. FALS 8. Search: 13 rows, 15-35 opens; selection run C009 10 not counted…"
   }
- ]
+ ],
+ "ended": "2026-12-07T01:39:36"
 }
