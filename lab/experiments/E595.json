@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E031 (joint-search-v3, Oct 13) added the flag with the Oct router and was inconclusive; the pipeline since dropped it (v10 has none). New: today's router v74 pin, a repair-only pass on the stored record layouts (not a new search), and e595 shows the repaired free placer is clean on both boards.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-07T07:57:09",
+   "cycle": "20261207-075318-c1",
+   "by": "builder",
+   "note": "repair-only pass on 35 record layouts, contacts+DRC+P0 before/after, route plan"
+  },
+  {
+   "when": "2026-12-07T07:59:26",
+   "cycle": "20261207-075318-c1",
+   "by": "builder",
+   "note": "repair-only on 35 record layouts: 2 changed (Nav LED11,LED12; cb2 U3), contacts 0 after, P0 ok; route plan 12 layouts ready, not launched"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
