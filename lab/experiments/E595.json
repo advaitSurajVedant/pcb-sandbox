@@ -25,11 +25,11 @@
    "note": "repair-only on 35 record layouts: 2 changed (Nav LED11,LED12; cb2 U3), contacts 0 after, P0 ok; route plan 12 layouts ready, not launched"
   }
  ],
- "status": "running",
+ "status": "done",
  "versions": [],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "gain",
+ "result": "REPAIRED Nav and cb2 clean 3/3 (0 opens, 0 shorts, 0 DRC); RECORD arm unclean 3/3 (Nav 3 opens+1 short+6 DRC, cb2 1 open+7 DRC); 33 other boards identical, none lost; 21 -> 23 of 35. Nav RECORD opens 3 v stored 0: launcher differs, REPAIRED-v-RECORD counts.",
+ "lesson": "Copper repair (pad-on-text contacts) fixes the Nav short and cb2 DRC: contacts 6->0, both boards 3/3 clean",
  "created": "2026-12-07T07:54:05",
  "by": "lead",
  "cycle": "20261207-075318-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261207-075318-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-12-07T10:32:14",
+   "by": "referee",
+   "cycle": "20261207-102856-c1",
+   "what": "verdict gain: REPAIRED Nav and cb2 clean 3/3 (0 opens, 0 shorts, 0 DRC); RECORD arm unclean 3/3 (Nav 3 opens+1 short+6 DRC, cb2 1 open+7 DRC); 33 other boards identical, none lost; 21 -> 23 of 35. Nav RECORD opens 3 v stored 0: launcher differs, REPAIRED-v-RECORD counts."
   }
- ]
+ ],
+ "ended": "2026-12-07T10:32:14"
 }
