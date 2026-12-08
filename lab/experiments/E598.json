@@ -19,11 +19,11 @@
    "note": "autopsy 7 boards: USB-C spot opens all wires at J1 (L3_N shared by 2 of 3 spots, 1 shared net: not NOISE); Flash OWN 11/13 opens on nets RECORD routes (FILL); spots moved 38/42 and 43/49 parts v record"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Two parts, two causes: Flash spots lost in the fill (test placer alone 13 opens v record 4; 11 of 13 on nets the record routes; 43 of 49 parts moved v record), so Flash was not a fair spot test. USB-C was fair (test placer = record = 6) and its last 2 opens on 3 spots are all wires at connector J1's own pins (1.6-3.4 mm), U4/caps only near: connector escape, not small parts. Designer layout leave…",
  "created": "2026-12-08T07:03:12",
  "by": "lead",
  "cycle": "20261207-133259-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261207-133259-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-12-08T07:12:22",
+   "by": "lead",
+   "cycle": "20261208-070700-c1",
+   "what": "stopped: Two parts, two causes: Flash spots lost in the fill (test placer alone 13 opens v record 4; 11 of 13 on nets the record routes; 43 of 49 parts moved v record), so Flash was not a fair spot test. USB-C was fair (test placer = record = 6) and its last 2 opens on 3 spots are all wires at conn…"
   }
- ]
+ ],
+ "ended": "2026-12-08T07:12:22"
 }
