@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Lost board 'repair or load, not separable' (E599 Driverino) → equal shas + rg where the switch reaches = load on trial route; fallback over placed candidates E601, no gate/pin; trial jobs run alone](plan_lost_board_cause_check_switch_reach.md) — 12-08
 - [Check hole: GAIN 0 lost / LOSS 2+ lost, result 23 + 1 lost (E599 Driverino) → Referee words by letter, no clause after rows; cover every cell](plan_check_gap_between_gain_and_loss.md) — 12-08
 - [Referee wait gate 'N rows' ≠ launcher rows/board (E599 pick 3 searches) → gate by boards covered + bead closed + dep](plan_wait_gate_row_count_vs_launcher.md) — 12-08
 - [Own-pick check = stored argv, not function default (E599 v21 guess; record = kept js-v5, Referee copies 0.03 s) → step 0 argv, sha gate, exit](plan_own_pick_check_needs_stored_argv.md) — 12-08
