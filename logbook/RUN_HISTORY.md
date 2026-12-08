@@ -608,3 +608,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 12-06 06:43 | referee | ok | 5 | 10/631 (163.8k) | 0 | 0 | dfba4fe54 | Nothing to score now. pcb-1sho4 has a lead hold: don't launch before 17:30Z, and it is 14… |
 | | logbook | | | | | | 0f36849d8 | run history and failures updated |
 
+job-wait e599-pick-20261208-091552 61
