@@ -1,0 +1,47 @@
+{
+ "id": "E600",
+ "title": "Which connection the designer's layout leaves open on USB-C, Flash, LiPoSensor, and where the failed end parts sit on amplifier and iCE40",
+ "directive": "",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "On USB-C, Flash and LiPoSensor the designer layout's 1 open is on the same net or part as ours (router escape, not placement); on amplifier and iCE40 the failed connections' small end parts sit further from their partner pin than the designer's.",
+ "change": "Measurement only, offline, no jobs: autopsy the stored designer-placement routes (runs/e580/out/r1) and the record routes; table per open: net, cause, end parts, distance of each small end part to its partner pin, ours v designer.",
+ "check": "ESCAPE: designer open on the same net or same part (J1; A_OE_L/A_SER/A_RCK) as ours on >=2 of 3 boards -> no more placement jobs there, router side. NOISE-1: different -> spots on record layout, Flash only. ENDPART: on amplifier+iCE40, >=3 of 4 failed connections have a small end part >=2 mm further from its partner pin than the designer's -> end-part move bet opens; else those boards wait.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-12-08T07:12:45",
+ "by": "lead",
+ "cycle": "20261208-070700-c1",
+ "similar": [
+  {
+   "id": "E583",
+   "score": 0.39
+  },
+  {
+   "id": "E586",
+   "score": 0.32
+  },
+  {
+   "id": "E593",
+   "score": 0.32
+  }
+ ],
+ "tasks": [],
+ "target": "via and wires on USB-C-Screen-Adapter, FlashProgrammer, LiPoSensor, VariableGainAmplifier, iCE40-IO (place-v2-rs2, v74): ours 6, 4, 4, 2, 2-3 opens; designer layout 1, 1, 1, 0, 0 (E580 r1)",
+ "history": [
+  {
+   "when": "2026-12-08T07:12:45",
+   "by": "lead",
+   "cycle": "20261208-070700-c1",
+   "what": "created"
+  }
+ ]
+}

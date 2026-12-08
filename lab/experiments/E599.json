@@ -1,0 +1,47 @@
+{
+ "id": "E599",
+ "title": "Whole pipeline with both placement gains on all 35 boards: copper repair on, big-part re-place only on unclean routes; is any clean board lost",
+ "directive": "",
+ "line": "",
+ "lever": "place",
+ "hypothesis": "The copper repair and the on-unclean re-place loop, run as one pipeline on every board, keep all 21 record-clean boards clean and add NavigationThing, clock_cb2 and avr_frs: 24 of 35 clean in 3 of 3.",
+ "change": "One committed launcher under router/: per board the record pipeline's own placer setting (the variant the record picked) with the copper repair on; route with the v74 pin; only when a route is unclean and the board has a big part, try the gated big-part spots built by editing that layout (big parts moved only), x1 each, 3 fresh confirms for a clean spot. Boards whose placed layout hash equals the record's are not routed again (the record's rows stand).",
+ "check": "GAIN: boards clean (0 opens, 0 shorts, 0 DRC) in 3 of 3 >= 23 of 35 with at most 0 record-clean boards lost. LOSS: 2 or more record-clean boards unclean in 2 of 3 -> repair must be gated per board. FLAT: 21-22. VOID: a board with unchanged hash whose control re-route (3 such boards, x3) falls outside its record band, or router pin not v74.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E595 routed the repair on 4 boards and E594/E597 the loop on 3; none ran both as one pipeline on all 35 or checked that the 21 clean boards stay clean (13 of 35 layouts differ under the launcher)",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-12-08T07:12:33",
+ "by": "lead",
+ "cycle": "20261208-070700-c1",
+ "similar": [
+  {
+   "id": "E597",
+   "score": 0.62
+  },
+  {
+   "id": "E593",
+   "score": 0.47
+  },
+  {
+   "id": "E591",
+   "score": 0.45
+  }
+ ],
+ "tasks": [],
+ "target": "wires on avr_frs, NavigationThing, clock_cb2 (place-v2-rs2, v74 router): record opens avr_frs 5/5/4 (5 wires), Nav 3 (1 short), cb2 1 + DRC; spots clean avr_frs 7 of 10 (E594), repair cleans Nav and cb2 3/3 (E595); the 21 clean boards never routed with the repair, 13 of 35 layouts differ from the record under the test placer",
+ "history": [
+  {
+   "when": "2026-12-08T07:12:33",
+   "by": "lead",
+   "cycle": "20261208-070700-c1",
+   "what": "created"
+  }
+ ]
+}
