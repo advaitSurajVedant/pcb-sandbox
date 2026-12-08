@@ -19,11 +19,11 @@
    "note": "offline diff record v launcher layout, 35 boards"
   }
  ],
- "status": "running",
+ "status": "done",
  "versions": [],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "no-gain",
+ "result": "FLAT: RECORD in band (USB-C 6x3, Flash 4x3), hashes match. 0 of 28 spots clean at selection; USB-C best 2 opens (C006/C012/C014) from 6, Flash best 4 (C007) = record; OWN Flash 13x3. No confirms.",
+ "lesson": "Spot generator cuts USB-C 6->2 but cleans nothing; Flash no spot beats record 4, launcher fill 13: spot loop adds no clean board",
  "created": "2026-12-07T09:29:48",
  "by": "lead",
  "cycle": "20261207-092731-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261207-092731-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-12-08T07:06:17",
+   "by": "referee",
+   "cycle": "20261207-133259-c1",
+   "what": "verdict no-gain: FLAT: RECORD in band (USB-C 6x3, Flash 4x3), hashes match. 0 of 28 spots clean at selection; USB-C best 2 opens (C006/C012/C014) from 6, Flash best 4 (C007) = record; OWN Flash 13x3. No confirms."
   }
- ]
+ ],
+ "ended": "2026-12-08T07:06:17"
 }
