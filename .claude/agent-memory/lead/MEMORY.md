@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Pre-launch checks in bead prose skipped (E599 launched w/o pick-order) → launcher gate or blocking bead; word conditional](plan_prelaunch_checks_skipped.md) — 12-08
 - [Same sha w/ pinned variant ≠ pipeline's own pick (E599 33/35) → "record results stand", pick-order check + force untested path in dry run](plan_same_sha_with_pinned_variant.md) — 12-08
 - [Spot job ran on boards at the designer ceiling (E597 USB-C/Flash designer 1 open) → print designer opens first; summed clean count = 'not measured' until whole-pipeline run E599](plan_designer_ceiling_before_spot_job.md) — 12-08
 - [Spot arms filled by launcher placer, not record (E597 Flash OWN 13 v REC 4; USB-C 6->2 none clean) → build spots on record layout; autopsy last opens E598](plan_spot_fill_from_launcher_not_record.md) — 12-08
