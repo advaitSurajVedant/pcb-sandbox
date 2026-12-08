@@ -1,1 +1,1 @@
-{"cycle": "20261207-094901-c1", "action": "retry", "retry_step": "builder", "reason": "Builder idled 3 cycles while ready pcb-y62rp (write-only side task) sat unclaimed, so job_wait could not hold; notes on its waiting beads now point it there.", "human": ""}
+{"cycle": "20261208-074440-c1", "action": "retry", "retry_step": "builder", "reason": "Builder skipped lead-written write-only work (E579 dry run, pick-check mode) during job e599 on a question its spec half answers; notes on pcb-sqghq/pcb-q9b90 now point at it.", "human": ""}
