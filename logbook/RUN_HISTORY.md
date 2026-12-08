@@ -607,3 +607,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 12-06 08:14 | referee | ok | 4 | 6/726 (70.3k) | 1 | 0 | d05c8cf27 | Launched the confirm job for pcb-1sho4 (joint-search-v10, runs r2 and r3): `pcb-1sho4-v10… |
 | | logbook | | | | | | 819ee0637 | run history and failures updated |
 
+job-wait e579-20261208-102434 180
