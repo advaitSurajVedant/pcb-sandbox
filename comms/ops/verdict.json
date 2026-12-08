@@ -1,1 +1,1 @@
-{"cycle": "20261208-081807-c1", "action": "continue", "retry_step": "", "reason": "Ready builder bead pcb-7qpz8 (E579, to launch after e599 and the pick check) broke the driver's job wait; now depends on pcb-q9b90, builder ready queue empty.", "human": ""}
+{"cycle": "20261208-091401-c1", "action": "continue", "retry_step": "", "reason": "No-progress is planned waiting: builder launched pick-check job e599-pick-20261208-091552 (live), referee gated on it; ready queues empty so driver job wait engages.", "human": ""}
