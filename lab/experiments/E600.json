@@ -12,11 +12,11 @@
  "why_new": "",
  "bugfix": "",
  "steps": [],
- "status": "planned",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "ESCAPE holds by the letter, ENDPART does not. The designer's own layout leaves its one failure on the same part as ours on USB-C (connector J1, USB_N; 4 of our 5 failures touch J1) and Flash (chip U601, but a different net: ISP_MISO v our A_OE_L/A_SER/A_RCK, all 4 'via'); LiPoSensor no overlap. So on USB-C and Flash the failure is the router's escape from that part's pins, not placement: no more…",
  "created": "2026-12-08T07:12:45",
  "by": "lead",
  "cycle": "20261208-070700-c1",
@@ -42,6 +42,13 @@
    "by": "lead",
    "cycle": "20261208-070700-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-12-08T07:34:58",
+   "by": "lead",
+   "cycle": "20261208-073406-c1",
+   "what": "stopped: ESCAPE holds by the letter, ENDPART does not. The designer's own layout leaves its one failure on the same part as ours on USB-C (connector J1, USB_N; 4 of our 5 failures touch J1) and Flash (chip U601, but a different net: ISP_MISO v our A_OE_L/A_SER/A_RCK, all 4 'via'); LiPoSensor no ove…"
   }
- ]
+ ],
+ "ended": "2026-12-08T07:34:58"
 }
