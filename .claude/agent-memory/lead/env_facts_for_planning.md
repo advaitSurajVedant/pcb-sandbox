@@ -187,3 +187,4 @@ Checked 2026-10-07:
 - `find` is bfs here: `-newermt "-10 minutes"` fails (needs ISO time); hung checks in specs use `find <dir> -mmin -15 -type f | wc -l` (11-08).
 - Referee 3-run job on 6 boards (v69, 11-12): runs go one after another, ~6460 s each (~5.4 h total); defer waiting beads to the absolute ETA from record.json, not 1 h hops.
 - gpu-run --status (no id) lists ALL past jobs, not only running ones; machine free = no Freerouting in ps + low load (12-05).
+- Bash refuses `$(...)` and shell for-loops with vars ("variable cant be checked"); rewrite a bead description by piping python output to `bd update <id> --stdin` (12-08).
