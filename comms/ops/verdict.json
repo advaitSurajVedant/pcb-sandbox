@@ -1,1 +1,1 @@
-{"cycle": "20261208-074440-c1", "action": "retry", "retry_step": "builder", "reason": "Builder skipped lead-written write-only work (E579 dry run, pick-check mode) during job e599 on a question its spec half answers; notes on pcb-sqghq/pcb-q9b90 now point at it.", "human": ""}
+{"cycle": "20261208-081807-c1", "action": "continue", "retry_step": "", "reason": "Ready builder bead pcb-7qpz8 (E579, to launch after e599 and the pick check) broke the driver's job wait; now depends on pcb-q9b90, builder ready queue empty.", "human": ""}
