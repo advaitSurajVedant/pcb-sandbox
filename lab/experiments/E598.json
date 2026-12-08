@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "First look at the causes of the last opens after a big-part move; E597 only counted opens.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-08T07:05:21",
+   "cycle": "20261207-133259-c1",
+   "by": "builder",
+   "note": "autopsy 7 boards: USB-C spot opens all wires at J1 (L3_N shared by 2 of 3 spots, 1 shared net: not NOISE); Flash OWN 11/13 opens on nets RECORD routes (FILL); spots moved 38/42 and 43/49 parts v record"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
