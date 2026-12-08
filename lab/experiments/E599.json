@@ -19,11 +19,11 @@
    "note": "Build launcher, offline layout diff v record, launch one job"
   }
  ],
- "status": "running",
+ "status": "done",
  "versions": [],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "inconclusive",
+ "result": "Router pin fr-keepout-v74 on every row; controls Das, ESP07, Mini-Ultra 0/0/0 x3 = record band, no VOID. Own pick: 23 of 35 clean 3/3, 1 record-clean lost (kitspace_Driverino-Shield: pipeline picks v4-spread2, 4 opens x3; record icm4 clean). Pinned record variant: 24, 0 lost. Gained: NavigationThing, clock_cb2 (BV arm 0/0/0 x3; E595REP also clean), avr_frs (spots C006/C007/C008 clean 4 of 4 runs). 15 state0 boards stand; ThinkerShield, bee-light, fan_controller, WeatherSpot same sha as record, rgb-strip clean on spread3 and icm4. Registered check has no clause for 23 with 1 lost: not GAIN (needs 0 lost), not LOSS (needs 2+), not FLAT (21-22). Worded by the letter. Cause of Driverino pick change: repair or load, not separable (pcb-ncvwv); counted lost.",
+ "lesson": "Repair plus loop gains 3 boards (Nav, cb2, avr_frs) but changes the own pick on Driverino-Shield (4 opens x3); gate the repair or pin the variant per board; 23 own vs 24 pinned.",
  "created": "2026-12-08T07:12:33",
  "by": "lead",
  "cycle": "20261208-070700-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261208-070700-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-12-08T10:26:22",
+   "by": "referee",
+   "cycle": "20261208-101826-c1",
+   "what": "verdict inconclusive: Router pin fr-keepout-v74 on every row; controls Das, ESP07, Mini-Ultra 0/0/0 x3 = record band, no VOID. Own pick: 23 of 35 clean 3/3, 1 record-clean lost (kitspace_Driverino-Shield: pipeline picks v4-spread2, 4 opens x3; record icm4 clean). Pinned record variant: 24, 0 lost.…"
   }
- ]
+ ],
+ "ended": "2026-12-08T10:26:22"
 }
