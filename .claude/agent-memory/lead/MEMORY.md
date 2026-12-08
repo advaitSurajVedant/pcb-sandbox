@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Check hole: GAIN 0 lost / LOSS 2+ lost, result 23 + 1 lost (E599 Driverino) → Referee words by letter, no clause after rows; cover every cell](plan_check_gap_between_gain_and_loss.md) — 12-08
 - [Referee wait gate 'N rows' ≠ launcher rows/board (E599 pick 3 searches) → gate by boards covered + bead closed + dep](plan_wait_gate_row_count_vs_launcher.md) — 12-08
 - [Own-pick check = stored argv, not function default (E599 v21 guess; record = kept js-v5, Referee copies 0.03 s) → step 0 argv, sha gate, exit](plan_own_pick_check_needs_stored_argv.md) — 12-08
 - [Referee bead must wait for a follow-up check (E599 pick check) → bd dep add, rewrite desc; no made-up words; same sha = record stands, new layout x3](plan_referee_bead_block_on_pending_check.md) — 12-08
