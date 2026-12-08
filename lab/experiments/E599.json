@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E595 routed the repair on 4 boards and E594/E597 the loop on 3; none ran both as one pipeline on all 35 or checked that the 21 clean boards stay clean (13 of 35 layouts differ under the launcher)",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-08T07:16:20",
+   "cycle": "20261208-070700-c1",
+   "by": "builder",
+   "note": "Build launcher, offline layout diff v record, launch one job"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
