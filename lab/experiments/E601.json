@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E574 chose among October layouts from single old-router rows (run spread, 2/8). This fires only after an unclean final route, accepts only a clean board, uses v74 whose routes repeat exactly (6,6,6; 4,4,4), and Driverino icm4 is measured clean 3/3. E599 showed the trial pick moves with load.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-08T10:34:21",
+   "cycle": "20261208-102706-c1",
+   "by": "builder",
+   "note": "write fallback launcher, offline test, dry plan"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
