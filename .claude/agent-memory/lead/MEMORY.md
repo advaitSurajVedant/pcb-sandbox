@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Spot arms filled by launcher placer, not record (E597 Flash OWN 13 v REC 4; USB-C 6->2 none clean) → build spots on record layout; autopsy last opens E598](plan_spot_fill_from_launcher_not_record.md) — 12-08
 - [Launcher FREE ≠ record layout (E597 USB-C 38/42 parts moved) → sha + part diff v stored record before long launch; RECORD x3 band arm first, OWN x1](plan_launcher_free_not_record_layout.md) — 12-07
 - [Most generated spots clean, placer's own spot not (E594 avr_frs 7/10 v 0/6) → pose read + re-place-on-failure loop; budget-out bet ends on Referee read; exp new picks the id (job e596 ≠ E596)](plan_most_spots_clean_placer_lands_bad.md) — 12-07
 - [lab.py refusals per subcommand, change between cycles (exp new ok 12-07 07:56, version add still refused) → retry once each PLAN](plan_lab_permission_partial.md) — 12-07

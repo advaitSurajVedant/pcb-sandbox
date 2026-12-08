@@ -1,0 +1,47 @@
+{
+ "id": "E598",
+ "title": "What blocks the last opens on the near-clean big-part spots (USB-C, FlashProgrammer)",
+ "directive": "",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "E597's spots cut USB-C opens 6->2 (C006, C012, C014) but none went clean, and on FlashProgrammer no spot beat the record (best 4 = record 4) while our launcher's own fill gave 13. Either the last opens sit on the same nets walled by a few small parts next to the moved chip (a local nudge would close them), or they differ spot to spot (route noise), or the launcher's fill is the loss (spots should start from the record's layout).",
+ "change": "Offline, no GPU: run tools/autopsy.py on runs/e597loop/out/<board>/<arm>/routed.kicad_pcb for USB-C RECORD-r0, C006-r0, C012-r0, C014-r0 and FlashProgrammer RECORD-r0, OWN-r0, C007-r0; per open: net, cause, the parts and other-net wires in its way; plus parts moved v the record layout per arm.",
+ "check": "Branches, set now: LOCAL if on USB-C >=2 of the 3 spots share the open nets and >=1 small part (<=8 pins) sits in the way of each -> next step nudges those parts. FILL if on FlashProgrammer OWN's 13 opens are mostly wires/walled near parts the record placed elsewhere (>=60% of OWN opens on nets the RECORD routes) -> next step builds spots on the record layout. NOISE if the 3 USB-C spots share <1 open net. Report counts per branch.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "First look at the causes of the last opens after a big-part move; E597 only counted opens.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-12-08T07:03:12",
+ "by": "lead",
+ "cycle": "20261207-133259-c1",
+ "similar": [
+  {
+   "id": "E596",
+   "score": 0.32
+  },
+  {
+   "id": "E597",
+   "score": 0.3
+  },
+  {
+   "id": "E591",
+   "score": 0.26
+  }
+ ],
+ "tasks": [],
+ "target": "wires on USB-C-Screen-Adapter, FlashProgrammer (e597loop, v74 router): USB-C RECORD 6/6/6 opens, best spots 2 (C006/C012/C014); Flash RECORD 4/4/4, OWN 13/13/13, best spot 4 (C007)",
+ "history": [
+  {
+   "when": "2026-12-08T07:03:12",
+   "by": "lead",
+   "cycle": "20261207-133259-c1",
+   "what": "created"
+  }
+ ]
+}
