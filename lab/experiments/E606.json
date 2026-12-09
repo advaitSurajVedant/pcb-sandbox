@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-09T04:32:26",
+   "cycle": "20261209-042910-c1",
+   "by": "builder",
+   "note": "Offline per-connection cause table on 10 unclean boards"
+  },
+  {
+   "when": "2026-12-09T04:33:53",
+   "cycle": "20261209-042910-c1",
+   "by": "builder",
+   "note": "table + words written"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
