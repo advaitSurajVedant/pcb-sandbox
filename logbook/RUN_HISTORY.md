@@ -610,3 +610,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 12-06 08:30 | referee | ok | 3 | 4/247 (56.0k) | 0 | 0 | 982bd4312 | Job pcb-1sho4-v10-r23 is still running. It started at 08:14 and needs about 6 hours. I st… |
 | | logbook | | | | | | 9cd46e925 | run history and failures updated |
 
+job-wait e601-20261208-162236 180
