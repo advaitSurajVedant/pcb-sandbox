@@ -1,5 +1,6 @@
 """E579 read: runs/e579/dev/dev_rows.jsonl -> autopsy causes per routed board -> runs/e579/dev.md with the words.
 usage: uv run python scripts/e579_dev_table.py   (offline; run at the read step)"""
+import importlib.util
 import json
 import statistics
 import subprocess
@@ -17,20 +18,39 @@ def causes(r):
                        cwd=ROOT, capture_output=True, text=True)
     try:
         a, _ = json.JSONDecoder().raw_decode(p.stdout.lstrip())
-        return a.get("classes") or {}
-    except Exception:
-        return {}
+        c = a.get("classes") or {}
+    except Exception as e:
+        c = {}
+        print("FAIL autopsy parse", r.get("routed"), type(e).__name__, file=sys.stderr)
+    if not c:
+        print("FAIL empty causes", r.get("routed"), p.stderr[-600:], file=sys.stderr)
+    return c
+
+
+def needless(r):
+    """Needless vias = autopsy via_plan (vias on nets one layer could carry, D012); not e605_inner2.py (plane read blind)."""
+    try:
+        sp = importlib.util.spec_from_file_location("autopsy", ROOT / "tools/autopsy.py")
+        au = importlib.util.module_from_spec(sp)
+        sys.modules["autopsy"] = au
+        sp.loader.exec_module(au)
+        return au.via_plan_only(r["routed"], r["input"]).get("needless_vias")
+    except Exception as e:
+        print("FAIL needless", r.get("routed"), type(e).__name__, e, file=sys.stderr)
+        return None
 
 
 def main():
-    rows = [json.loads(x) for x in (OUT / "dev/dev_rows.jsonl").read_text().splitlines()]
+    src = Path(sys.argv[1]) if len(sys.argv) > 1 else OUT / "dev/dev_rows.jsonl"
+    rows = [json.loads(x) for x in src.read_text().splitlines()]
     for r in rows:
         r["causes"] = causes(r) if r.get("opens") is not None else {}
-    L = ["| board | run | arm | opens | free | via | wires | walled | vias | seconds | shorts | drc |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+        r["needless"] = needless(r) if r.get("opens") is not None else None
+    L = ["| board | run | arm | opens | free | via | wires | walled | vias | seconds | shorts | drc | needless vias (autopsy via_plan) |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in sorted(rows, key=lambda x: (x["board"], x["run"], x["arm"])):
         c = r["causes"]
         L.append(f"| {r['board'].replace('pcbench__', '')[:28]} | {r['run']} | {r['arm']} | {r['opens']} | {c.get('free')} | {c.get('via')} | "
-                 f"{c.get('wires')} | {c.get('walled')} | {r['vias']} | {r['seconds']} | {r['shorts']} | {r['drc_errors']} |")
+                 f"{c.get('wires')} | {c.get('walled')} | {r['vias']} | {r['seconds']} | {r['shorts']} | {r['drc_errors']} | {r['needless']} |")
     g = lambda b, a: sorted((x for x in rows if x["board"] == b and x["arm"] == a), key=lambda x: x["run"])
     ps = "pcbench__kitspace_PSLab"
     p74, p75 = g(ps, "v74"), g(ps, "v75")
