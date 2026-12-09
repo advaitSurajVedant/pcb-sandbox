@@ -614,3 +614,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 12-06 10:17 | supervisor | ok | 9 | 14/2.8k (179.5k) | 3 | 0 | db2f32005 | Verdict is **continue**. The only problem was no_progress, and it's a planned wait, not a… |
 | | logbook | | | | | | c5e74ced9 | run history and failures updated |
 
+job-wait e601-20261208-162236 100
