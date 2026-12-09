@@ -25,11 +25,11 @@
    "note": "table + words written"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Table done, causes sum to opens on all 10 boards (178 opens): via 70 (bobc 24, 120-ch 22, TMC261 12, ExG 7, Flash 4, LED 1), walled 49 (stm32 38 at the chip pins, ExG 11 at chip AVDD/AGND), wires 36, free 23 (LED 9 at 47% of budget). Word PER-BOARD: no mechanism shared by 3 boards; EARLY-STOP only on LED. Part that failed before: the stored row 'causes' field is not per connection (LED 35 v 10 op…",
  "created": "2026-12-09T04:22:32",
  "by": "lead",
  "cycle": "20261209-041808-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261209-041808-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-12-09T04:36:14",
+   "by": "lead",
+   "cycle": "20261209-043514-c1",
+   "what": "stopped: Table done, causes sum to opens on all 10 boards (178 opens): via 70 (bobc 24, 120-ch 22, TMC261 12, ExG 7, Flash 4, LED 1), walled 49 (stm32 38 at the chip pins, ExG 11 at chip AVDD/AGND), wires 36, free 23 (LED 9 at 47% of budget). Word PER-BOARD: no mechanism shared by 3 boards; EARLY-S…"
   }
- ]
+ ],
+ "ended": "2026-12-09T04:36:14"
 }

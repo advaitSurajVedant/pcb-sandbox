@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Closed line narrower than it reads (E579 fanout e2e = near-clean only; bobc/120-ch via 46/59 untested) → grep closing job's boards; exp new refused x5, exp stop ok](plan_closed_item_scope_check.md) — 12-09
 - [gpu-run refuses uncommitted code → fix+relaunch slips a step (E604); exp new refused x4 even bare; don't carry main bet under other exp](plan_gpurun_needs_committed_code.md) — 12-09
 - [Launch 'reported' but job died at import (E604 exit 1, 0 rows) → poll status before telling owner; dry run + 60 s check in launch beads; placement reach spent after E601 → E606 cause table](plan_launch_reported_but_died_at_import.md) — 12-09
 - [Fallback "didn't fire" (E601 LED) = candidates all "same placement" in search.json → lead reads log + skip rule itself](plan_fallback_not_fired_read_search_json.md) — 12-09
