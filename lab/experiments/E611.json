@@ -1,0 +1,54 @@
+{
+ "id": "E611",
+ "title": "Layer change at a through-hole pin: re-lay each pin-to-pin leg on its own layer instead of a via",
+ "directive": "D012",
+ "line": "",
+ "lever": "finish",
+ "hypothesis": "Our needless vias on through-hole boards sit mid-leg; the designer splits a net into pin-to-pin legs, each on one layer, and changes layer at a through-hole pin. A re-lay that frees the layer per leg finds paths the whole-net one-layer re-lay (E576, 20 of 435 vias) could not.",
+ "change": "Step 1 offline, no machine job: on stored v74 routed boards (t1 and q1, P8000 and srambo first, then every board with through-hole pins), for each net with our vias above the designer's, cut the net into pin-to-pin legs at its pins, rip the legs that hold a via, and re-lay each leg on top or bottom alone with the own finisher's maze search (hole clearance as E571), DRC-checked, neighbours fixed. Step 2, if GO: the pass as a last stage behind an env switch, one job on the 35 after E608 ends.",
+ "check": "Step 1 GO if vias removed on those nets reach a quarter or more on P8000 and on at least 1 other board, with 0 new opens and 0 new DRC errors (input errors excluded as in E610); else stop with per-via counts of what blocked it (no path on either layer, leg ends on an SMD pad, power net). Step 2: before and after on the same routed boards, Referee non-regression on opens and DRC, vias reported per board.",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E576 re-laid whole nets on one layer (20 of 435 vias). E142 and E145 held whole nets to one layer before routing and walled others in. Neither let a net use both layers with the change at a through-hole pin, which is what the P8000 designer does on 12 of 13 nets (E609 step 2).",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-12-09T15:29:22",
+   "cycle": "20261209-151528-c1",
+   "by": "builder",
+   "note": "STOP: P8000 2 of 61 vias removed (3.3 pct), srambo 3 of 58, Aleste 2, karabas 2; 0 new opens/DRC; blockers: no path either layer 29 of 36 P8000 legs, rest fail DRC. E608 pose check SAME 2 MOVED 0 PENDING 19"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-12-09T15:18:27",
+ "by": "lead",
+ "cycle": "20261209-151528-c1",
+ "similar": [
+  {
+   "id": "E224",
+   "score": 0.33
+  },
+  {
+   "id": "E356",
+   "score": 0.31
+  },
+  {
+   "id": "E467",
+   "score": 0.31
+  }
+ ],
+ "tasks": [],
+ "target": "via (needless, 8.4) on P8000, srambo: P8000 26 needless vias v designer 1 on the same 13 nets, designer carries 12 of 13 on both layers with 0 vias (changes layer at through-hole pins); srambo 37 v 8 on 25 nets, designer 19 of 25 on one layer",
+ "history": [
+  {
+   "when": "2026-12-09T15:18:27",
+   "by": "lead",
+   "cycle": "20261209-151528-c1",
+   "what": "created"
+  }
+ ]
+}
