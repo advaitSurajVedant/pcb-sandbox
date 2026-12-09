@@ -23,6 +23,12 @@
    "cycle": "20261208-195838-c1",
    "by": "builder",
    "note": "partial table script, job running"
+  },
+  {
+   "when": "2026-12-09T04:16:32",
+   "cycle": "20261209-041412-c1",
+   "by": "builder",
+   "note": "final table 72 rows; Driverino 3/3 clean via fallback, sha 12/12 equal"
   }
  ],
  "status": "running",

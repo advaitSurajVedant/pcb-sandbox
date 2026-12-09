@@ -41,6 +41,12 @@
    "cycle": "20261208-195553-c1",
    "by": "builder",
    "note": "step 1b: argv line diff done (runs/e604/argv_linediff.txt): flags+env equal v74 stored; E601 job still running, launch waits"
+  },
+  {
+   "when": "2026-12-09T04:16:21",
+   "cycle": "20261209-041412-c1",
+   "by": "builder",
+   "note": "launch E604 dearer-via job alone after E601 job exit"
   }
  ],
  "status": "running",
