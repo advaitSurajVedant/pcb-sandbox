@@ -608,3 +608,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 12-06 08:20 | referee | ok | 4 | 8/714 (125.6k) | 0 | 0 | 2487f5824 | pcb-1sho4 is still running, so I scored nothing this step. Job `pcb-1sho4-v10-r23-2026120… |
 | | logbook | | | | | | 40dcdf34d | run history and failures updated |
 
+job-wait e579-20261208-102434 156
