@@ -4,8 +4,8 @@
  "when": "2026-10-26T10:57:00",
  "source": "to Claude, Oct 26 (pcb 8.4)",
  "status": "planned",
- "reading": "Teach the program when a layer change is worth it and when not, and how to split signals between layers, so it uses every layer fully but adds no layer change a designer would not. Example: on the ExG board the designer spreads all the chip's signals out on the left without any layer change, while we add many. And find how the computer can tell which signals can and should run together as a group (bundles).",
- "plan": "E611 re-laid each pin-to-pin piece on its own layer after routing: it removed 2 of 61 needless layer changes on P8000 and 3 of 58 on srambo, because most pieces found no path. Before trusting that, E612 checks the tool on pieces that already sit on one layer (no machine time, next builder step). If the tool is sound, the needless layer changes must be prevented before routing, and the next experiment plans layers per group of signals before any wire is laid (the main bet's plan-first idea).",
+ "reading": "You want us to know when a via is needed and when not, and to split signals into groups that each keep one layer, as the designer of ExG did, instead of changing layer for no reason.",
+ "plan": "E612 checks the tool behind E611 (re-laying each pin-to-pin piece on one layer after routing). It failed to re-lay 21 of 40 pieces on P8000 that the router had already laid on one layer, so E611's claim that there is no room is not proven. First step: name and fix the tool's fault on all 41 failing pieces, pass a control gate, then rerun E611's count with the fixed tool. If needless layer changes still can't be removed after routing, the next experiment plans layers per group of signals before routing.",
  "question": "",
  "experiments": [
   "E142",
@@ -774,6 +774,12 @@
    "by": "lead",
    "cycle": "20261209-153033-c1",
    "what": "read: E611 re-laid each pin-to-pin piece on its own layer after routing: it removed 2 of 61 needless layer changes on P8000 and 3 of 58 on srambo, because most pieces found no path. Before trusting that, E612 checks the tool on pieces that already sit on one layer (no machine time, next builder ste…"
+  },
+  {
+   "when": "2026-12-09T15:41:28",
+   "by": "lead",
+   "cycle": "20261209-153902-c1",
+   "what": "read: E612 checks the tool behind E611 (re-laying each pin-to-pin piece on one layer after routing). It failed to re-lay 21 of 40 pieces on P8000 that the router had already laid on one layer, so E611's claim that there is no room is not proven. First step: name and fix the tool's fault on all 41 f…"
   }
  ]
 }
