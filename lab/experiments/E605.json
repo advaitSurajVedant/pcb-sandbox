@@ -23,6 +23,12 @@
    "cycle": "20261208-162440-c1",
    "by": "builder",
    "note": "EXG-GAP one run q1: 20 nets listed, 0 open, 20 counted, 12 with our vias and designer 0; needless AT-PIN karabas 15/90, srambo 7/40, P8000 0/26"
+  },
+  {
+   "when": "2026-12-08T19:43:33",
+   "cycle": "20261208-193753-c1",
+   "by": "builder",
+   "note": "PLANE-WIRE: 11 of 12 nets have 8-24mm track on Inner2 (157.8mm); autopsy _signal_mm misses it: In2.Cu v Inner2.Cu names"
   }
  ],
  "status": "running",
