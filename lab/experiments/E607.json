@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-09T14:58:38",
+   "cycle": "20261209-145658-c1",
+   "by": "builder",
+   "note": "Read DRC of stored e579 boards by type; nothing routed"
+  },
+  {
+   "when": "2026-12-09T14:59:40",
+   "cycle": "20261209-145658-c1",
+   "by": "builder",
+   "note": "Wrote runs/e607/drc.md: PSLab INPUT-DRC, bobc ONE-TYPE"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
