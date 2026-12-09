@@ -47,6 +47,12 @@
    "cycle": "20261209-044958-c1",
    "by": "builder",
    "note": "Smoke scripts/e579_dev_table.py on stored e581 r1 bobc/120-ch; causes() errors loud; add needless-via column"
+  },
+  {
+   "when": "2026-12-09T07:13:35",
+   "cycle": "20261209-070938-c1",
+   "by": "builder",
+   "note": "step 7: launch fanout dev job bare"
   }
  ],
  "status": "running",
