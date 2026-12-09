@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E576 re-laid whole nets on one layer (20 of 435 vias). E142 and E145 held whole nets to one layer before routing and walled others in. Neither let a net use both layers with the change at a through-hole pin, which is what the P8000 designer does on 12 of 13 nets (E609 step 2).",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-09T15:29:22",
+   "cycle": "20261209-151528-c1",
+   "by": "builder",
+   "note": "STOP: P8000 2 of 61 vias removed (3.3 pct), srambo 3 of 58, Aleste 2, karabas 2; 0 new opens/DRC; blockers: no path either layer 29 of 36 P8000 legs, rest fail DRC. E608 pose check SAME 2 MOVED 0 PENDING 19"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
