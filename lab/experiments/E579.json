@@ -61,11 +61,13 @@
    "note": "step 8 read, own numbers: DEV-LOSS (karabas 17 v 12; PSLab 0 v 7-9 apart, 5x faster, DRC 8 both). 120-ch EXTRA VOID (v74 run1=25 <band 28). E2E-VIA on bobc alone: opens 16 v 26-27, but DRC 47 v 0 (not cleaner). runs/e579/dev.md"
   }
  ],
- "status": "running",
- "versions": [],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "status": "done",
+ "versions": [
+  "fr-keepout-v74"
+ ],
+ "verdict": "no-gain",
+ "result": "Job e579dev-20261209-071336, 20 rows, recounted. DEV-LOSS: karabas v75 17 opens vs v74 12 (P8000 0 v 0, 335 DRC both). 120-ch dev 13 v 11. PSLab v75 0,0,0 v v74 8,9,7 (8 DRC both, 5x faster) - not clean, so no clean-board gain. EXTRA: bobc via-cause 11,11 v 21,22, total 16 v 26-27 but DRC 47 v 0; 120-ch own layout VOID (v74 25 below band 28), v75 41 v 25-29. Fanout not seen in logs (fanout_in_log empty all rows); effect inferred from results, argv diff not in rows.",
+ "lesson": "Fanout trades via-cause opens for fresh DRC errors and loses on karabas/120-ch: PSLab 8->0 opens but still 8 DRC, bobc 47 new DRC, 120-ch own 41 v 25-29 opens.",
  "created": "2026-12-05T22:45:41",
  "by": "lead",
  "cycle": "20261205-224305-c1",
@@ -95,6 +97,13 @@
    "by": "lead",
    "cycle": "20261209-044421-c1",
    "what": "budget +2: Launch and read are two builder steps (job runs 10.7 h after E604); the table script has never run on real rows, so the launch step smoke-runs it on stored v74 rows first. Last extension."
+  },
+  {
+   "when": "2026-12-09T14:33:58",
+   "by": "referee",
+   "cycle": "20261209-142823-c1",
+   "what": "verdict no-gain: Job e579dev-20261209-071336, 20 rows, recounted. DEV-LOSS: karabas v75 17 opens vs v74 12 (P8000 0 v 0, 335 DRC both). 120-ch dev 13 v 11. PSLab v75 0,0,0 v v74 8,9,7 (8 DRC both, 5x faster) - not clean, so no clean-board gain. EXTRA: bobc via-cause 11,11 v 21,22, total 16 v 26-27…"
   }
- ]
+ ],
+ "ended": "2026-12-09T14:33:58"
 }
