@@ -17,6 +17,12 @@
    "cycle": "20261208-102706-c1",
    "by": "builder",
    "note": "write fallback launcher, offline test, dry plan"
+  },
+  {
+   "when": "2026-12-08T20:00:38",
+   "cycle": "20261208-195838-c1",
+   "by": "builder",
+   "note": "partial table script, job running"
   }
  ],
  "status": "running",
