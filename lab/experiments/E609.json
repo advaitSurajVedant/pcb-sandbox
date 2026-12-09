@@ -25,11 +25,11 @@
    "note": "step 2 offline: srambo NO-SIGNAL, P8000 MIXED"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The crossing measure is the part that failed: it does not tell needless vias from clean nets. srambo: control nets crossed 23 of 27 (85 pct), needless 34 of 40 (85 pct), also at equal length (15 to 30 mm: 11 of 12 v 27 of 33): NO-SIGNAL. P8000: MIXED (needless 26 of 26 crossed, control only 9 lines, 6 crossed). Power, bus and through-hole-pin words all failed. What it did find, per net from step2…",
  "created": "2026-12-09T14:38:38",
  "by": "lead",
  "cycle": "20261209-143441-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261209-143441-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-12-09T15:18:14",
+   "by": "lead",
+   "cycle": "20261209-151528-c1",
+   "what": "stopped: The crossing measure is the part that failed: it does not tell needless vias from clean nets. srambo: control nets crossed 23 of 27 (85 pct), needless 34 of 40 (85 pct), also at equal length (15 to 30 mm: 11 of 12 v 27 of 33): NO-SIGNAL. P8000: MIXED (needless 26 of 26 crossed, control onl…"
   }
- ]
+ ],
+ "ended": "2026-12-09T15:18:14"
 }

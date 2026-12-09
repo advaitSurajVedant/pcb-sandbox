@@ -4,8 +4,8 @@
  "when": "2026-10-26T10:57:00",
  "source": "to Claude, Oct 26 (pcb 8.4)",
  "status": "planned",
- "reading": "You asked for a better way to know when to change layer and when not, and how to split signals up, as the designer does on the ExG board",
- "plan": "Price is closed both ways. Next, offline: for each needless layer change on srambo (40 against the designer's 10) and P8000 (26 against 2), read what crossed its path on the pad layer. If another one-layer signal did, test routing in two rounds by hand. First step runs this cycle or the next",
+ "reading": "Teach the program when a layer change is worth it and when not, and how to split signals between layers, so it uses every layer fully but adds no layer change a designer would not. Example: on the ExG board the designer spreads all the chip's signals out on the left without any layer change, while we add many. And find how the computer can tell which signals can and should run together as a group (bundles).",
+ "plan": "Crossing does not explain our needless layer changes (E609 stopped). On P8000 the designer changes layer at through-hole pins on 12 of 13 of these signals, with no vias. E611 tests, offline, re-laying each pin-to-pin piece on its own layer with the change at a pin; first step this cycle. Bundles stay with the main bet's plan-first core.",
  "question": "",
  "experiments": [
   "E142",
@@ -83,7 +83,8 @@
   "E603",
   "E604",
   "E605",
-  "E609"
+  "E609",
+  "E611"
  ],
  "result": "",
  "owner_note": "pcb 8.4's via plan (program.md, How we work (8.4); docs/PCB_VIAS.md): the autopsy's order test says which connections between two parts can run side by side on one layer with no via (a bundle) and which must change layer; it counts how many we and the designer kept on one layer, our vias on nets one layer could carry against the designer's, and signal wire on the designer's plane layers. Freerouting's via cost, directions and signal layers are unfrozen. Three experiments start: our bundle and layer plan, planes and via cost, and which signals the designers bundle.",
@@ -735,6 +736,24 @@
    "by": "lead",
    "cycle": "20261209-143441-c1",
    "what": "read: Price is closed both ways. Next, offline: for each needless layer change on srambo (40 against the designer's 10) and P8000 (26 against 2), read what crossed its path on the pad layer. If another one-layer signal did, test routing in two rounds by hand. First step runs this cycle or the next"
+  },
+  {
+   "when": "2026-12-09T15:18:27",
+   "by": "lead",
+   "cycle": "20261209-151528-c1",
+   "what": "experiment E611: Layer change at a through-hole pin: re-lay each pin-to-pin leg on its own layer instead of a via"
+  },
+  {
+   "when": "2026-12-09T15:19:03",
+   "by": "lead",
+   "cycle": "20261209-151528-c1",
+   "what": "read: Crossing does not explain our needless layer changes (E609 stopped). On P8000 the designer changes layer at through-hole pins on 12 of 13 of these signals, with no vias. E611 tests, offline, re-laying each pin-to-pin piece on its own layer with the change at a pin; first step this cycle."
+  },
+  {
+   "when": "2026-12-09T15:21:39",
+   "by": "lead",
+   "cycle": "20261209-151528-c1",
+   "what": "read: Crossing does not explain our needless layer changes (E609 stopped). On P8000 the designer changes layer at through-hole pins on 12 of 13 of these signals, with no vias. E611 tests, offline, re-laying each pin-to-pin piece on its own layer with the change at a pin; first step this cycle. Bund…"
   }
  ]
 }
