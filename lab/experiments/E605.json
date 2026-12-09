@@ -7,7 +7,7 @@
  "hypothesis": "The order test finds no groups on ExG, so our numbers can't show what the owner saw there; a per-net count on the chip's nets can. On the three gap boards, needless vias sit either at pins or mid-route.",
  "change": "None: offline read of stored v74 routed boards and the designers' boards.",
  "check": "ExG (v74 q1 board v designer): per net on the main chip's left-side pins, vias and layers, ours v designer. EXG-GAP = ours has vias on >=5 such nets where the designer has 0; EXG-MET = <=1; else EXG-SOME. karabas, srambo, P8000 (v74 t1): each needless via AT-PIN (<=2 mm from a pad of its net) or MID-ROUTE; report the share per board. Count the rows before writing a word.",
- "budget": 1,
+ "budget": 2,
  "why_budget": "",
  "why_new": "E539/E503 read opens; E576 tried removal. Nobody has compared the ExG chip-side nets per net on v74, or located the needless vias.",
  "bugfix": "",
@@ -55,6 +55,12 @@
    "by": "lead",
    "cycle": "20261208-162440-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-12-08T19:40:43",
+   "by": "lead",
+   "cycle": "20261208-193753-c1",
+   "what": "budget +1: E605's table says our ExG chip-side nets use Inner2.Cu on 12 of 20 nets; the autopsy says 0 mm of our signal on ExG's plane layers (Inner1/Inner2). One offline step: what copper we have on Inner2 on those nets (track mm per layer, via spans), and whether the autopsy's plane check misses…"
   }
  ]
 }
