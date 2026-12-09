@@ -7,7 +7,7 @@
  "hypothesis": "On a board v74 already routes clean, Freerouting at a dearer via still completes and drops vias on nets one layer could carry, because the whole board is routed again (E576 failed with the neighbours frozen).",
  "change": "Step 1: no router change; v74 with its existing --fr-via-cost flag at 50, 100, 200. If SQUEEZE: a switch, off by default, that after a clean result routes again dearer and keeps the result with fewer needless vias when still clean.",
  "check": "One job, alone, v74 x via cost 50/100/200 x P8000, srambo, tiny-8088, Control Board, 1 run each; per row opens, shorts, DRC, vias, needless vias (autopsy via_plan). Valid only if the cost-50 row is clean on >=3 of 4 boards. SQUEEZE = on >=2 boards a dearer row is clean and needless vias fall >=30% v that board's cost-50 row. COSTS-OPENS = dearer rows unclean on >=3 of 4 boards. FLAT = anything else.",
- "budget": 4,
+ "budget": 6,
  "why_budget": "",
  "why_new": "Every past via price test made the via cheaper to close opens on unclean boards (E331, E560, E562-E565); E576 removed vias after routing with neighbours fixed. This makes it dearer, only on boards already clean, and judges needless vias.",
  "bugfix": "",
@@ -69,6 +69,12 @@
    "by": "lead",
    "cycle": "20261208-193753-c1",
    "what": "budget +1: Step 0 showed P8000 keeps the cost-25 arm (cost-50 arm has 1 open), so the job needs a P8000 cost-25 row as baseline and one ExG cost-200 row (EXTRA, the owner's board, 27 min); launcher, launch and table still to come."
+  },
+  {
+   "when": "2026-12-08T19:56:31",
+   "by": "lead",
+   "cycle": "20261208-195553-c1",
+   "what": "budget +2: step 1 split in two (arms read, launcher); launch and table still due"
   }
  ]
 }
