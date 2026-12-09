@@ -84,24 +84,34 @@ def main():
         R[(r["board"], r["cost"], r["planes"])] = r
         L.append(f"| {r['row']} | {r['board']} | {r['cost']} | {r['planes']} | {r['opens']} | {r['shorts']} | "
                  f"{r['drc_errors']} | {r['new_drc']} | {r['vias']} | {nv} | {im} | {r['seconds']} |")
-    vote = ["srambo", "tiny8088", "P8000"]
-    c50 = {b: R.get((b, 50, False)) for b in vote}
-    if sum(1 for b in vote if not clean(c50[b])) >= 2:
+    vote = ["P8000", "srambo", "tiny8088", "Control"]
+    cost_rows = [R.get((bd, c, False)) for bd in vote for c in (50, 100, 200)]
+    c50 = {bd: R.get((bd, 50, False)) for bd in vote}
+    if not all(cost_rows):
+        word = f"WORD-PENDING ({sum(1 for x in cost_rows if x)}/12 cost rows)"
+    elif sum(1 for bd in vote if clean(c50[bd])) < 3:
         word = "VOID"
     else:
-        sq = 0
-        any_clean = False
-        for b in vote:
-            base = c50[b]
-            for c in (100, 200):
-                d = R.get((b, c, False))
-                if clean(d):
-                    any_clean = True
-                    if (isinstance(d["needless"], int) and base and isinstance(base["needless"], int)
-                            and base["needless"] > 0 and d["needless"] <= 0.7 * base["needless"]):
-                        sq += 1
-                        break
-        word = "SQUEEZE" if sq >= 2 else ("FLAT" if any_clean else "COSTS-OPENS")
+        sq = nclean_dearer_none = 0
+        for bd in vote:
+            base = c50[bd]
+            ds = [R[(bd, c, False)] for c in (100, 200)]
+            if not any(clean(d) for d in ds):
+                nclean_dearer_none += 1
+            for d in ds:
+                if (clean(d) and isinstance(d["needless"], int) and isinstance(base["needless"], int)
+                        and d["needless"] <= 0.7 * base["needless"]):
+                    sq += 1
+                    break
+        if sq >= 2:
+            word = "SQUEEZE"
+        elif nclean_dearer_none >= 3:
+            word = "COSTS-OPENS"
+        else:
+            word = "FLAT"
+        if all((R[(bd, c, False)]["vias"], R[(bd, c, False)]["opens"]) == (c50[bd]["vias"], c50[bd]["opens"])
+               for bd in vote for c in (100, 200)):
+            word += " + COST-VOID (c100/c200 = c50 in vias and opens on every board)"
     a, b = R.get(("ExG", 50, False)), R.get(("ExG", 50, True))
     if not (a and b) or a["inner"] is None or b["inner"] is None:
         pl = "PLANES-NA (row 15 or 16 missing)"
