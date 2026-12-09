@@ -611,3 +611,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 12-07 01:39 | referee | ok | 8 | 14/2.2k (231.4k) | 2 | 0 | 83070ecf1 | I wrote the handoff at `comms/handoffs/referee/2026-12-07-q8ftw-e591-verdict.md`. The E59… |
 | | logbook | | | | | | a57e50b33 | run history and failures updated |
 
+job-wait e604-20261209-043218 26
