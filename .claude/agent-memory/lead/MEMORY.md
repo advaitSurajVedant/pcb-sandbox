@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Launch 'reported' but job died at import (E604 exit 1, 0 rows) → poll status before telling owner; dry run + 60 s check in launch beads; placement reach spent after E601 → E606 cause table](plan_launch_reported_but_died_at_import.md) — 12-09
 - [Fallback "didn't fire" (E601 LED) = candidates all "same placement" in search.json → lead reads log + skip rule itself](plan_fallback_not_fired_read_search_json.md) — 12-09
 - [Diag re-found an accepted RFC never applied (E605 plane names; 10-26 fix lost in 8.5 rewrite) → rg comms/rfc + git log -S first; closed lever re-test = EXTRA rows + same-job control](plan_accepted_rfc_never_applied.md) — 12-08
 - [Summary metric blind where owner points (E605 ExG needless 2 v 12 nets on Inner2; In2 v Inner2 names) → per-net read column; bd --body-file](plan_summary_measure_blind_per_net.md) — 12-08

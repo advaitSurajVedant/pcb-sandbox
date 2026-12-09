@@ -47,6 +47,12 @@
    "cycle": "20261209-041412-c1",
    "by": "builder",
    "note": "launch E604 dearer-via job alone after E601 job exit"
+  },
+  {
+   "when": "2026-12-09T04:27:57",
+   "cycle": "20261209-041808-c1",
+   "by": "builder",
+   "note": "fixed import (sys.path), job writes runs/e604/table.md via scripts/e604_table.py; --dry exit 0; launch refused: gpu-run needs committed code, relaunch next step"
   }
  ],
  "status": "running",

@@ -1,0 +1,47 @@
+{
+ "id": "E606",
+ "title": "Why the last 10 end-to-end boards fail: one cause per failed connection on the kept layouts",
+ "directive": "",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The stored cause counts do not sum to the opens (LED 10 opens v 35 causes, TMC261 25 v 29), so we cannot say which cause holds the 10 unclean boards. A per-connection table on the stored routed boards will show whether 3 or more boards share one cause and mechanism.",
+ "change": "Offline, no routing: for each of the 10 unclean boards (amplifier, USB-C, Flash, LiPoSensor, LED, stm32 riser, TMC261, bobc, ExG, 120-channel) take the kept routed board of the E601 or E599 job, list every open connection once with net, end parts, one cause, Freerouting stop reason and route s v budget, and whether the designer-layout route (E580) leaves the same net or part open.",
+ "check": "Table with causes summing to opens on every board found. SHARED: >=3 boards have >=half their opens under one cause with one named mechanism. EARLY-STOP: >=2 boards have free-cause opens and route s under half the budget. PER-BOARD: neither. NOT-STORED lists boards with no stored routed board (no machine use). Both SHARED and EARLY-STOP may hold; report each.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-12-09T04:22:32",
+ "by": "lead",
+ "cycle": "20261209-041808-c1",
+ "similar": [
+  {
+   "id": "E600",
+   "score": 0.48
+  },
+  {
+   "id": "E580",
+   "score": 0.36
+  },
+  {
+   "id": "E583",
+   "score": 0.32
+  }
+ ],
+ "tasks": [],
+ "target": "",
+ "history": [
+  {
+   "when": "2026-12-09T04:22:32",
+   "by": "lead",
+   "cycle": "20261209-041808-c1",
+   "what": "created"
+  }
+ ]
+}
