@@ -1,0 +1,47 @@
+{
+ "id": "E610",
+ "title": "Fanout as a second route only where the first route is unclean, keep the better one, fanout via drill at the board minimum",
+ "directive": "",
+ "line": "",
+ "lever": "layers",
+ "hypothesis": "Fanout closes via-cause opens on some boards (PSLab 7-9 opens to 0, bobc 26-27 to 16) and loses on others (karabas 10-12 to 17). Routing it only after an unclean first route and keeping the better of the two by the evaluator's order keeps the gains, drops the losses, and never touches clean boards",
+ "change": "After the v74 route, if the board is not clean, route again with fanout on, fanout via drill at least the board minimum (bobc fanout vias were 0.3040 mm, minimum 0.3048 mm), then keep the route that is better by opens, then shorts, then rule errors not in the input board. Switch off unless set; v74 settings otherwise unchanged",
+ "check": "Step 1 offline: replay the pick on the 20 stored rows of job e579dev, table per board opens, new rule errors, needless vias for v74 alone and for the pick. Step 2 job on the unclean dev boards, 3 runs each, drill fixed. GAIN if the pick has fewer opens than v74 alone on at least 2 boards in all 3 runs, more on none, and no rule error beyond the input board; FLAT if no board gains; LOSS if any board gets more opens or new rule errors. Needless vias reported per board against v74 (D012)",
+ "budget": 3,
+ "why_budget": "",
+ "why_new": "E579 ran fanout as one setting for every board and lost on karabas and 120-channel. This routes fanout only after an unclean first route and keeps the better one per board, with the via drill fixed. Unlike E181 and E195, the pick uses the evaluator's order (opens, shorts, rule errors not in the input), not autopsy opens, and both routes run plain v74 settings with only the fanout switch different",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-12-09T15:03:45",
+ "by": "lead",
+ "cycle": "20261209-150054-c1",
+ "similar": [
+  {
+   "id": "E579",
+   "score": 0.58
+  },
+  {
+   "id": "E607",
+   "score": 0.51
+  },
+  {
+   "id": "E004",
+   "score": 0.35
+  }
+ ],
+ "tasks": [],
+ "target": "via on PSLab, bobc, karabas, 120-channel: v74 alone PSLab 7-9 opens, bobc 26-27, karabas 10-12, 120-channel 11-29; fanout alone PSLab 0 (8 input-board errors only), bobc 16 plus 47 drill errors, karabas 17. Ceiling: only PSLab may turn clean and it is a dev board, not one of the 35",
+ "history": [
+  {
+   "when": "2026-12-09T15:03:45",
+   "by": "lead",
+   "cycle": "20261209-150054-c1",
+   "what": "created"
+  }
+ ]
+}

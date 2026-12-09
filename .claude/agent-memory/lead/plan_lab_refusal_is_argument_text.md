@@ -13,3 +13,5 @@ passed first time. Trigger NOT isolated: several changes at once. `lab.py versio
 "!=", "->", braces, "$"), retry once; only then an owner question. Multi-line python -c and heredocs are refused too:
 Write a script file and run it. Before telling the owner a question is withdrawn, test each refused subcommand.
 Related: [[plan-lab-permission-partial]], [[plan-version-add-needs-approval]].
+
+12-09 15:05: exp stop E607 and exp new E610 both passed first try as bare commands (no cd prefix, no " = ", ">=", "->", "<" in text). Shell vars ($TMPDIR) in bd commands got refused ("variable can't be checked") → write spec files with Write tool, bd --body-file, rm after.

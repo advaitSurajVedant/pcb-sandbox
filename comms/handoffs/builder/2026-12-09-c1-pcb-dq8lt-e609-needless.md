@@ -1,0 +1,13 @@
+# Handoff pcb-dq8lt (E609 needless vias, c1, 2026-12-09)
+- Closed pcb-dq8lt. E609 step 1 of 2 counted. Word: MIXED on both boards (and overall).
+- Counts match stored: srambo ours 40 / designer 10; P8000 ours 26 / designer 2. Not VOID.
+- srambo: 34 of 40 have a crossing wire; 15 from a one-layer net, 19 from nets with vias; 3 have no wire within 1 mm; 0 vias within 1 mm of own pad.
+- P8000: 26 of 26 crossed; 4 from one-layer nets, 22 from nets with vias; 0 with room; 0 within 1 mm of own pad.
+- Designer: crossed by one-layer net 3 of 10 (srambo), 0 of 2 (P8000).
+- Route order unknown: no Freerouting log in these runs gives it.
+- P8000 input must be runs/suites/dev-v2-rs2/pcbench__P8000.../input.kicad_pcb (designer raw as input gives 0).
+- Crossing definition: other-net wire cutting the line between the via's two nearest own pads, on their shared layer.
+- Files: runs/e609/needless.md, needless.json; scripts/e609_needless.py, e609_report.py, e609_probe.py (probe is scratch).
+- E608 pose check this step: SAME 2, MOVED 0, PENDING 19. No ETA or pose_check.md line written.
+- Not done: pcb-j6tvh (E610) untouched, still ready. Fix is the lead's call from the word.
+- Own numbers informational.
