@@ -31,11 +31,11 @@
    "note": "PLANE-WIRE: 11 of 12 nets have 8-24mm track on Inner2 (157.8mm); autopsy _signal_mm misses it: In2.Cu v Inner2.Cu names"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "PLANE-WIRE: the autopsy's plane check is the part that failed. On ExG (v74 q1) 11 chip-side nets measured carry 8-24 mm of track each on an inner plane layer (157.8 mm; the 12th dropped by the script's filter), designer 0 vias, F.Cu only; tools/autopsy.py _signal_mm matches layer names (ours In1/In2, designer Inner1/Inner2) so it reads 0.0 mm. The 10-26 accepted RFC asked for stack-position match…",
  "created": "2026-12-08T16:28:19",
  "by": "lead",
  "cycle": "20261208-162440-c1",
@@ -67,6 +67,13 @@
    "by": "lead",
    "cycle": "20261208-193753-c1",
    "what": "budget +1: E605's table says our ExG chip-side nets use Inner2.Cu on 12 of 20 nets; the autopsy says 0 mm of our signal on ExG's plane layers (Inner1/Inner2). One offline step: what copper we have on Inner2 on those nets (track mm per layer, via spans), and whether the autopsy's plane check misses…"
+  },
+  {
+   "when": "2026-12-08T19:47:08",
+   "by": "lead",
+   "cycle": "20261208-194454-c1",
+   "what": "stopped: PLANE-WIRE: the autopsy's plane check is the part that failed. On ExG (v74 q1) 11 chip-side nets measured carry 8-24 mm of track each on an inner plane layer (157.8 mm; the 12th dropped by the script's filter), designer 0 vias, F.Cu only; tools/autopsy.py _signal_mm matches layer names (ou…"
   }
- ]
+ ],
+ "ended": "2026-12-08T19:47:08"
 }

@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Diag re-found an accepted RFC never applied (E605 plane names; 10-26 fix lost in 8.5 rewrite) → rg comms/rfc + git log -S first; closed lever re-test = EXTRA rows + same-job control](plan_accepted_rfc_never_applied.md) — 12-08
 - [Summary metric blind where owner points (E605 ExG needless 2 v 12 nets on Inner2; In2 v Inner2 names) → per-net read column; bd --body-file](plan_summary_measure_blind_per_net.md) — 12-08
 - [Brief WHERE IT FAILS = v40, not working best (E603 on 136 via opens; v74 has 15-18) → print v74 autopsy rows first; D012 = needless vias; E604/E605](plan_brief_where_it_fails_is_v40.md) — 12-08
 - [Job table FLAT w/ identical arms (E579) → grep switch in arm info first; FLAT on side set ≠ target, keep exp open; no dep on long launch bead](plan_job_ended_early_verify_arm_before_flat.md) — 12-08
