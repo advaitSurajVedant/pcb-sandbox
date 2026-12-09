@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Partial table word ≠ registered check (E604 COSTS-OPENS on c50 only, 3 of 4 vote) → diff word code v exp show check, WORD-PENDING, same-job control](plan_partial_table_word_rule_drift.md) — 12-09
 - [Job first rows: setting reach + DRC on record-clean boards (E604 via_costs_in_log [], DRC 335/96/8) → offline type check during job, VOID rule pre-set](plan_first_rows_check_switch_reach_and_drc.md) — 12-09
 - [Closed line narrower than it reads (E579 fanout e2e = near-clean only; bobc/120-ch via 46/59 untested) → grep closing job's boards; exp new refused x5, exp stop ok](plan_closed_item_scope_check.md) — 12-09
 - [gpu-run refuses uncommitted code → fix+relaunch slips a step (E604); exp new refused x4 even bare; don't carry main bet under other exp](plan_gpurun_needs_committed_code.md) — 12-09
