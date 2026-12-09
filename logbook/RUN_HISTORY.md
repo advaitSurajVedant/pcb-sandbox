@@ -610,3 +610,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 12-06 10:09 | referee | ok | 33 | 62/11.9k (1.5M) | 5 | 0 | 5c3ed7b29 | I wrote the handoff at `comms/handoffs/referee/2026-12-06-1sho4-confirm.md`. The bead pcb… |
 | | logbook | | | | | | 8978e6973 | run history and failures updated |
 
+job-wait e601-20261208-162236 92
