@@ -1,1 +1,1 @@
-{"cycle": "20261209-054508-c1", "action": "continue", "retry_step": "", "reason": "planned idle: builder bead pcb-h93uo deferred to 15:00Z while E604 job runs alone (heartbeat 12s, 10/16 rows); no stale claims, nothing ready", "human": ""}
+{"cycle": "20261209-070033-c1", "action": "continue", "retry_step": "", "reason": "planned idle: E604 job running alone (heartbeat 27s, 15/16 rows, last row ~15:20Z); builder claim pcb-h93uo live and intended; nothing to score", "human": ""}
