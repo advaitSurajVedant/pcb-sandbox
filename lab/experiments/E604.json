@@ -67,11 +67,11 @@
    "note": "step 9: SQUEEZE. opens/vias c50 P8000 1/75 srambo 0/75 tiny 0/50 Control 0/21; c100 1/67 0/61 0/30 0/4; c200 0/72 3/45 0/23 0/1. PLANES-COSTS: ExG planes closed 13 open/110 v vs 9/105 (inner 3.6 v 792 mm). Own numbers, informational."
   }
  ],
- "status": "running",
+ "status": "done",
  "versions": [],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "inconclusive",
+ "result": "Valid (c50 clean on 3 of 4; P8000 1 open). Table word SQUEEZE counts Control vacuously (needless 0->0). By the letter: tiny8088 c200 5 v 12 (-58%) yes; srambo c100 29 v 40 (-27.5%) misses, c200 3 open; P8000 c200 29 v 16 up; Control n/a. 1 board = FLAT by the letter. Raw vias fall on clean boards: srambo 75/61, tiny 50/30/23, Control 21/4/1. PLANES-COSTS: ExG planes closed 13 open/110 v vs 9/105, inner 3.6 v 792 mm. Referee recount, informational; no autopsy run (no scored version).",
+ "lesson": "Dearer via cuts vias on clean boards but needless-via fall >=30% holds on 1 board only (tiny8088); srambo breaks at c200 (3 open); closing ExG planes costs 4 opens.",
  "created": "2026-12-08T16:28:19",
  "by": "lead",
  "cycle": "20261208-162440-c1",
@@ -117,6 +117,13 @@
    "by": "lead",
    "cycle": "20261209-045349-c1",
    "what": "budget +2: Job runs 16 rows to ~08:30; step 8 = DRC-type and via-cost-reach check on rows 1-4 now (offline), step 9 = table and word. No relaunch."
+  },
+  {
+   "when": "2026-12-09T07:08:57",
+   "by": "referee",
+   "cycle": "20261209-070610-c1",
+   "what": "verdict inconclusive: Valid (c50 clean on 3 of 4; P8000 1 open). Table word SQUEEZE counts Control vacuously (needless 0->0). By the letter: tiny8088 c200 5 v 12 (-58%) yes; srambo c100 29 v 40 (-27.5%) misses, c200 3 open; P8000 c200 29 v 16 up; Control n/a. 1 board = FLAT by the letter. Raw vias…"
   }
- ]
+ ],
+ "ended": "2026-12-09T07:08:57"
 }
