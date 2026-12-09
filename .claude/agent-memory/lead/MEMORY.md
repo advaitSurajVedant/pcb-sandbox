@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Diag measure firing on ~all rows (E609 crossed 34/40, 26/26) → control rate + NO-SIGNAL word; read column meaning in script](plan_diag_measure_needs_control_rate.md) — 12-09
 - [Check "0 DIFF" with record column None on 18 of 21 (E608 sha from e599 rows, 6 boards) → count rows w/ a record value; record_layout()+moved()](plan_check_record_source_coverage.md) — 12-09
 - [lab.py "requires approval" was my argument text (" = ", "on by default", >=, ->, cd &&), not permission (E608 accepted reworded after x20) → write plain, retry reworded before asking owner](plan_lab_refusal_is_argument_text.md) — 12-09
 - [Job words only in lead files, not stored check (E579 DEV-LOSS by letter on karabas 17 v 12; 120-ch VOID; bobc DRC 47) → rg words, pre-set in read + Referee beads](plan_job_words_in_lead_files_not_check.md) — 12-09
