@@ -1,1 +1,1 @@
-{"cycle": "20261208-091401-c1", "action": "continue", "retry_step": "", "reason": "No-progress is planned waiting: builder launched pick-check job e599-pick-20261208-091552 (live), referee gated on it; ready queues empty so driver job wait engages.", "human": ""}
+{"cycle": "20261208-161813-c1", "action": "continue", "retry_step": "", "reason": "No-progress is planned waiting: builder launched fallback job e601-20261208-162236 (live, 95 output files), referee gated on its table; builder has ready offline task E603 next.", "human": ""}
