@@ -23,6 +23,18 @@
    "cycle": "20261208-162440-c1",
    "by": "builder",
    "note": "step 0 arms: srambo, tiny-8088, Control kept A (cost 50) 3/3; P8000 kept B (cost 25) 3/3 (A 1 open); arm boards not stored"
+  },
+  {
+   "when": "2026-12-08T19:53:41",
+   "cycle": "20261208-195151-c1",
+   "by": "builder",
+   "note": "step 1: offline launcher router/e604_arm.py + argv diff + row-16 proof"
+  },
+  {
+   "when": "2026-12-08T19:54:37",
+   "cycle": "20261208-195151-c1",
+   "by": "builder",
+   "note": "step 1 done offline: router/e604_rows.py (16 rows, one arm = v71 as v74 arm A; env diff only PCB_E143_VIA/PLANES), runs/e604/argv_diff.json, row-16 proof: In1/In2 closed via -dr rules (layer_type), C_ExG=50. Launch waits for E601 job."
   }
  ],
  "status": "running",
