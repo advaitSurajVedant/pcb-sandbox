@@ -7,7 +7,7 @@
  "hypothesis": "With the E601 fallback used for every board inside the whole pipeline, 25 of 35 boards are clean in 3 of 3 runs and no board the record holds clean is lost. Today 25 is a sum of two jobs: E599 23 with Driverino lost, E601 adds Driverino and iCE40",
  "change": "Pipeline launcher uses the fallback for every board, nothing else changes. One job, alone, router v74, own pick",
  "check": "N is boards clean in 3 of 3 runs (clean: 0 opens, 0 shorts, 0 DRC). L is boards among the 21 clean in the record that are not clean 3 of 3. GAIN: N at least 24 and L 0. PARTIAL: N 22 or 23 and L 0, lesson names which of Driverino, iCE40 failed and its candidate. MIXED: L 1 or more and N at least 22, lesson names each lost board, its pick and sha against the record. NO-GAIN: N 21 or less. VOID: another job beside it, or router not v74 on any row",
- "budget": 3,
+ "budget": 4,
  "why_budget": "",
  "why_new": "E601 ran the fallback on 8 boards only. E599 ran the whole pipeline without it and lost Driverino. No job has run all 35 boards with the fallback, so none-lost is unmeasured",
  "bugfix": "",
@@ -55,6 +55,12 @@
    "by": "lead",
    "cycle": "20261209-143441-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-12-09T14:51:12",
+   "by": "lead",
+   "cycle": "20261209-144859-c1",
+   "what": "budget +1: The layout check skipped at launch runs as its own short step while the job runs; the read becomes step 4"
   }
  ]
 }
