@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 26 (pcb 8.4)",
  "status": "planned",
  "reading": "You want us to know when a via is needed and when not, and to split signals into groups that each keep one layer, as the designer of ExG did, instead of changing layer for no reason.",
- "plan": "E612 checks the tool behind E611 (re-laying each pin-to-pin piece on one layer after routing). It failed to re-lay 21 of 40 pieces on P8000 that the router had already laid on one layer, so E611's claim that there is no room is not proven. First step: name and fix the tool's fault on all 41 failing pieces, pass a control gate, then rerun E611's count with the fixed tool. If needless layer changes still can't be removed after routing, the next experiment plans layers per group of signals before routing.",
+ "plan": "The check of our re-lay tool failed: it works on a fixed grid and cannot fit a wire as close to its neighbours as the router itself does, so it could not even re-lay pieces already on one layer. So we still don't know whether the extra layer changes can be removed after routing. Next: let the router itself (it has no grid) re-lay one signal at a time on one layer, with all other wires held in place. First step: prove it can re-lay signals already on one layer, then try the signals where we use vias and the designer used none. Planning one layer per group of signals before routing was tried several times and lost, so we go back to it only with a new idea if this shows there is truly no room.",
  "question": "",
  "experiments": [
   "E142",
@@ -86,7 +86,8 @@
   "E609",
   "E611",
   "E612",
-  "E613"
+  "E613",
+  "E614"
  ],
  "result": "",
  "owner_note": "pcb 8.4's via plan (program.md, How we work (8.4); docs/PCB_VIAS.md): the autopsy's order test says which connections between two parts can run side by side on one layer with no via (a bundle) and which must change layer; it counts how many we and the designer kept on one layer, our vias on nets one layer could carry against the designer's, and signal wire on the designer's plane layers. Freerouting's via cost, directions and signal layers are unfrozen. Three experiments start: our bundle and layer plan, planes and via cost, and which signals the designers bundle.",
@@ -780,6 +781,18 @@
    "by": "lead",
    "cycle": "20261209-153902-c1",
    "what": "read: E612 checks the tool behind E611 (re-laying each pin-to-pin piece on one layer after routing). It failed to re-lay 21 of 40 pieces on P8000 that the router had already laid on one layer, so E611's claim that there is no room is not proven. First step: name and fix the tool's fault on all 41 f…"
+  },
+  {
+   "when": "2026-12-09T15:52:44",
+   "by": "lead",
+   "cycle": "20261209-155021-c1",
+   "what": "experiment E614: Gridless one-layer re-lay: Freerouting re-routes one signal alone, all other wires fixed, no vias allowed"
+  },
+  {
+   "when": "2026-12-09T15:53:19",
+   "by": "lead",
+   "cycle": "20261209-155021-c1",
+   "what": "read: The check of our re-lay tool failed: it works on a fixed grid and cannot fit a wire as close to its neighbours as the router itself does, so it could not even re-lay pieces already on one layer. So we still don't know whether the extra layer changes can be removed after routing. Next: let the…"
   }
  ]
 }

@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Pre-set GATE-FAIL branch = closed dup (E612 -> bundle layer plan E142/E349/E478); tool fault voids 'no room' → gridless FR re-lay E614](plan_gate_fail_fallback_is_closed_dup.md) — 12-09
 - [Tool control TOOL-FAULT → cause test on all failing legs, gate 80/80, own-path-free diag only (E612)](plan_tool_control_fault_cause_all_legs.md) — 12-09
 - [exp new tail looks like refusal but created it → duplicate E613 (12-09) → exp list before retry, no tail pipe](plan_exp_new_output_looks_refused.md) — 12-09
 - [Conjunction column "1 layer AND 0 vias" 0/13 hid designer 2 layers 0 vias 12/13 (E609 P8000 → E611) → split stored json before stop lesson](plan_conjunction_measure_split_before_stop.md) — 12-09
