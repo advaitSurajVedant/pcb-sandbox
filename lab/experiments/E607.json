@@ -1,0 +1,47 @@
+{
+ "id": "E607",
+ "title": "Fanout as a second route: is PSLab clean with it, and what are the rule errors",
+ "directive": "",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "PSLab's 8 rule errors are in the input board, not our copper, so PSLab with fanout is clean; bobc's 47 are one error type at fanout vias",
+ "change": "Offline read of the 20 stored boards of job e579dev: rule errors by type and net, ours against the input board; nothing routed",
+ "check": "INPUT-DRC if all 8 PSLab errors sit on items present in the input board; OURS if any is on routed copper. bobc: ONE-TYPE if 40 of 47 share a type, else MIXED",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-12-09T14:38:07",
+ "by": "lead",
+ "cycle": "20261209-143441-c1",
+ "similar": [
+  {
+   "id": "E579",
+   "score": 0.44
+  },
+  {
+   "id": "E004",
+   "score": 0.31
+  },
+  {
+   "id": "E151",
+   "score": 0.29
+  }
+ ],
+ "tasks": [],
+ "target": "via on PSLab, bobc: PSLab 7-9 opens to 0 x3 with fanout, 8 rule errors both arms; bobc 26-27 to 16, rule errors 0 to 47",
+ "history": [
+  {
+   "when": "2026-12-09T14:38:07",
+   "by": "lead",
+   "cycle": "20261209-143441-c1",
+   "what": "created"
+  }
+ ]
+}

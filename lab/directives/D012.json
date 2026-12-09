@@ -4,8 +4,8 @@
  "when": "2026-10-26T10:57:00",
  "source": "to Claude, Oct 26 (pcb 8.4)",
  "status": "planned",
- "reading": "You asked for a better way to know when a signal should change layer and when it should stay, and how to split signals between layers, as the designer does on the ExG shield. Not narrowed: it covers both the layer changes we add without need and the connections that fail for want of one.",
- "plan": "The dearer-price test ended inconclusive (Referee): needless layer changes fell 30% on 1 board of 4. Price worked only where our gap to the designer was small (tiny-8088 12 against 8) and did not fix the two boards where we really use too many (srambo 40 against the designer's 10, P8000 26 against 2). So I drop the price ladder. Next: read, signal by signal on srambo and P8000, what pushed each off its layer; then test routing in two rounds (one-layer signals first, not fixed, the rest after). Tonight the fanout test (E579) reads on the boards where connections fail for want of a layer change. First step: the per-signal read, as soon as the record tool lets me record it.",
+ "reading": "You asked for a better way to know when to change layer and when not, and how to split signals up, as the designer does on the ExG board",
+ "plan": "Price is closed both ways. Next, offline: for each needless layer change on srambo (40 against the designer's 10) and P8000 (26 against 2), read what crossed its path on the pad layer. If another one-layer signal did, test routing in two rounds by hand. First step runs this cycle or the next",
  "question": "",
  "experiments": [
   "E142",
@@ -82,7 +82,8 @@
   "E602",
   "E603",
   "E604",
-  "E605"
+  "E605",
+  "E609"
  ],
  "result": "",
  "owner_note": "pcb 8.4's via plan (program.md, How we work (8.4); docs/PCB_VIAS.md): the autopsy's order test says which connections between two parts can run side by side on one layer with no via (a bundle) and which must change layer; it counts how many we and the designer kept on one layer, our vias on nets one layer could carry against the designer's, and signal wire on the designer's plane layers. Freerouting's via cost, directions and signal layers are unfrozen. Three experiments start: our bundle and layer plan, planes and via cost, and which signals the designers bundle.",
@@ -722,6 +723,18 @@
    "by": "lead",
    "cycle": "20261209-132022-c1",
    "what": "read: The dearer-price test ended inconclusive (Referee): needless layer changes fell 30% on 1 board of 4. Price worked only where our gap to the designer was small (tiny-8088 12 against 8) and did not fix the two boards where we really use too many (srambo 40 against the designer's 10, P8000 26 ag…"
+  },
+  {
+   "when": "2026-12-09T14:38:38",
+   "by": "lead",
+   "cycle": "20261209-143441-c1",
+   "what": "experiment E609: Needless vias per signal on srambo and P8000: what pushed each off its pad layer"
+  },
+  {
+   "when": "2026-12-09T14:39:00",
+   "by": "lead",
+   "cycle": "20261209-143441-c1",
+   "what": "read: Price is closed both ways. Next, offline: for each needless layer change on srambo (40 against the designer's 10) and P8000 (26 against 2), read what crossed its path on the pad layer. If another one-layer signal did, test routing in two rounds by hand. First step runs this cycle or the next"
   }
  ]
 }
