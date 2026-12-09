@@ -612,3 +612,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 12-06 10:12 | referee | ok | 3 | 4/505 (56.0k) | 0 | 0 | 7c1786e81 | Nothing to score. I have no in-progress or ready referee tasks, and `lab.py brief` lists … |
 | | logbook | | | | | | a3e5b0a22 | run history and failures updated |
 
+job-wait e601-20261208-162236 41
