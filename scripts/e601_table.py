@@ -15,6 +15,8 @@ if not final:
 else:
     out.append(f"Job e601-20261208-162236 exit code: {exit_code}; {len(rows)} rows")
 out += [head, "", "Trial value = (a,b,c) of the quick trial route, lower is better (first tried = picked).",
+        "Order rule (router code): router/e601_fallback_launch.py:43-44 trial_key = (0, tuple(val)), no value last; :58 sorted(res, key=trial_key) = ascending, lowest first; router/search/place_search.py:275 consider() keeps a trial only if strictly better = the pick.",
+        "Same-job check: runs/jobs has no other job from 16:22:36 (start) to now; previous job e579-20261208-102434 exited 0 at 16:17:41. Driverino shas: runs/e601/sha_check.md (12 of 12 EQUAL).",
         "Order match: candidate with best trial value (ties: first) is also the one with fewest final opens.", "",
         "| board | run | candidate | trial | opens | shorts | DRC | route s | kept |", "|---|---|---|---|---|---|---|---|---|"]
 tot = 0
@@ -29,7 +31,8 @@ for (b, run), v in g.items():
     best_f = min(v, key=lambda x: (x["shorts"], x["opens"], x["drc"]))
     ok = (best_t["opens"], best_t["shorts"], best_t["drc"]) == (best_f["opens"], best_f["shorts"], best_f["drc"])
     kept = [x["candidate"] for x in v if x["kept"]]
-    summ.append(f"| {b} | {run} | {tried} | {kept[0] if kept else '-'} | {extra} | {'match' if ok else 'MISMATCH'} |")
-out += ["", "| board | run | routes | kept | extra route s | trial v final order |", "|---|---|---|---|---|---|"] + summ
+    changed = "yes" if kept and kept[0] != v[0]["candidate"] else "no"
+    summ.append(f"| {b} | {run} | {tried} | {kept[0] if kept else '-'} | {extra} | {'match' if ok else 'MISMATCH'} | {changed} |")
+out += ["", "| board | run | routes | kept | extra route s | trial v final order | fallback changed kept |", "|---|---|---|---|---|---|---|"] + summ
 open("runs/e601/table.md", "w").write("\n".join(out) + "\n")
 print(head, len(rows), "rows")
