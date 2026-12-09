@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Check "0 DIFF" with record column None on 18 of 21 (E608 sha from e599 rows, 6 boards) → count rows w/ a record value; record_layout()+moved()](plan_check_record_source_coverage.md) — 12-09
 - [lab.py "requires approval" was my argument text (" = ", "on by default", >=, ->, cd &&), not permission (E608 accepted reworded after x20) → write plain, retry reworded before asking owner](plan_lab_refusal_is_argument_text.md) — 12-09
 - [Job words only in lead files, not stored check (E579 DEV-LOSS by letter on karabas 17 v 12; 120-ch VOID; bobc DRC 47) → rg words, pre-set in read + Referee beads](plan_job_words_in_lead_files_not_check.md) — 12-09
 - [Follow-up to inconclusive job: replay on its stored rows + designer column + t1-t3 band first (E604 via ladder withdrawn: needless 1 of 4 again; price misses srambo 40 v 10, P8000 26 v 2; own slip: designer via totals from a cut key path) → per-net read, full key paths](plan_replay_idea_on_stored_rows_and_designer_counts.md) — 12-09
