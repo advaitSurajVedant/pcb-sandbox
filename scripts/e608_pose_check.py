@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, ".")
 sys.path.insert(0, "router")
-from router.e599_pipeline_launch import record_layout, moved  # noqa: E402
+from router.e599_pipeline_launch import record_layout, moved, sha as fsha  # noqa: E402
 
 R = Path("runs/e608")
 sha = {}
@@ -21,6 +21,10 @@ same = mv = pend = 0
 for b, clean in plan.items():
     if not clean:
         continue
+    try:
+        sha[b] = fsha(record_layout(b))
+    except OSError:
+        sha[b] = None
     p = R / "pick" / b / "r0" / "placed.kicad_pcb"
     if not p.is_file():
         pend += 1

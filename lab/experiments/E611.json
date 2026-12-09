@@ -19,11 +19,11 @@
    "note": "STOP: P8000 2 of 61 vias removed (3.3 pct), srambo 3 of 58, Aleste 2, karabas 2; 0 new opens/DRC; blockers: no path either layer 29 of 36 P8000 legs, rest fail DRC. E608 pose check SAME 2 MOVED 0 PENDING 19"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The per-leg re-lay with neighbours fixed is the part that failed: there is no room. P8000 removed 2 of 61 vias on over-designer nets (3.3 pct, bar 25), srambo 3 of 58, Aleste 2 of 442, karabas 2 of 277; 0 new opens, 0 new DRC. 33 of 37 P8000 via legs have both ends on through-hole pins, so the pin idea applies, but 29 of 36 tried legs found no path on either layer and 5 of 7 found paths failed DR…",
  "created": "2026-12-09T15:18:27",
  "by": "lead",
  "cycle": "20261209-151528-c1",
@@ -49,6 +49,13 @@
    "by": "lead",
    "cycle": "20261209-151528-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-12-09T15:31:06",
+   "by": "lead",
+   "cycle": "20261209-153033-c1",
+   "what": "stopped: The per-leg re-lay with neighbours fixed is the part that failed: there is no room. P8000 removed 2 of 61 vias on over-designer nets (3.3 pct, bar 25), srambo 3 of 58, Aleste 2 of 442, karabas 2 of 277; 0 new opens, 0 new DRC. 33 of 37 P8000 via legs have both ends on through-hole pins, so…"
   }
- ]
+ ],
+ "ended": "2026-12-09T15:31:06"
 }

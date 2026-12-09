@@ -1,0 +1,54 @@
+{
+ "id": "E613",
+ "title": "Control for the per-leg re-lay tool: can it re-lay legs that already sit on one layer",
+ "directive": "D012",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "E611 found no path on either layer for 29 of 36 P8000 via legs and 5 of 7 found paths failed DRC. If the tool's obstacle map or width is wrong, it also fails on legs that the router already laid on one layer without a via, and the E611 stop is void.",
+ "change": "Offline, no machine job: with scripts/e611_legs.py on the same stored v74 boards (P8000, tiny-8088, srambo), rip legs that hold no via, one at a time, and re-lay each on its own layer with the same maze, width and hole clearance; count found and DRC-pass.",
+ "check": "TOOL-OK if found on 80 pct or more of the control legs and DRC-pass on 80 pct or more of those found, on each of the 3 boards: the E611 lesson (no room) stands. TOOL-FAULT if found under 50 pct or DRC-pass under 50 pct on any board: E611 is void, fix the tool and rerun its step 1. MIXED otherwise: report per board and per blocker.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "A control on the E611 tool itself: legs without a via, same boards and settings; E611 only tried legs with a via.",
+ "bugfix": "",
+ "steps": [],
+ "status": "stopped",
+ "versions": [],
+ "verdict": "inconclusive",
+ "result": "",
+ "lesson": "Duplicate of E612, made by a second exp new call; no work done. E612 carries the control.",
+ "created": "2026-12-09T15:32:37",
+ "by": "lead",
+ "cycle": "20261209-153033-c1",
+ "similar": [
+  {
+   "id": "E612",
+   "score": 1.0
+  },
+  {
+   "id": "E611",
+   "score": 0.43
+  },
+  {
+   "id": "E348",
+   "score": 0.33
+  }
+ ],
+ "tasks": [],
+ "target": "via (needless, 8.4) on P8000, srambo, tiny-8088: E611 removed 2 of 61, 3 of 58, 0 of 32 vias; no path either layer on 29 of 36, 23 of 35, 19 of 19 tried legs",
+ "history": [
+  {
+   "when": "2026-12-09T15:32:37",
+   "by": "lead",
+   "cycle": "20261209-153033-c1",
+   "what": "created"
+  },
+  {
+   "when": "2026-12-09T15:32:44",
+   "by": "lead",
+   "cycle": "20261209-153033-c1",
+   "what": "stopped: Duplicate of E612, made by a second exp new call; no work done. E612 carries the control."
+  }
+ ],
+ "ended": "2026-12-09T15:32:44"
+}
