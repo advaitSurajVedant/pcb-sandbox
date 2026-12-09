@@ -1,0 +1,47 @@
+{
+ "id": "E609",
+ "title": "Needless vias per signal on srambo and P8000: what pushed each off its pad layer",
+ "directive": "D012",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "On srambo (40 needless vias against the designer's 10) and P8000 (26 against 2) most needless vias sit where another net's wire crosses the signal's straight path on its pad layer, and that wire is itself a one-layer signal: an order fault, not a lack of room",
+ "change": "None to any router. Offline script on the stored v74 boards (srambo t1; P8000 from the E604 job, cost-25 arm) and the designer's boards: per needless via, the net, the via spot, the nearest other-net wire crossing the pad-to-pad line on the pad layer, that wire's net, whether that net is one-layer by the autopsy's via plan, and the route order if the Freerouting log has it, else order unknown",
+ "check": "Table, one row per needless via. CROSSED: at least 60 percent of rows on each board have a crossing wire from a one-layer net. ROOM: at least 60 percent have no crossing wire within 1 mm (the via is at the pin). MIXED: else. CROSSED leads to a two-round route test by hand on both boards (one-layer signals first with vias forbidden, wires not fixed; then the rest). ROOM leads to a pad-row exit layer read. VOID: row count differs from the stored needless count (40, 26)",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E604 and E562-E565 changed one price for the whole board. E142 and E145 held named nets to one layer as a hard rule on boards we do not finish. Nobody has read, per needless via on a finished board, what forced the layer change",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-12-09T14:38:38",
+ "by": "lead",
+ "cycle": "20261209-143441-c1",
+ "similar": [
+  {
+   "id": "E503",
+   "score": 0.39
+  },
+  {
+   "id": "E605",
+   "score": 0.38
+  },
+  {
+   "id": "E142",
+   "score": 0.34
+  }
+ ],
+ "tasks": [],
+ "target": "needless vias on srambo, P8000 (v74): ours 40 against designer 10 (same in t1-t3), 26 against 2 (one run); dearer via left srambo at 29-34, P8000 at 29-33 (E604)",
+ "history": [
+  {
+   "when": "2026-12-09T14:38:38",
+   "by": "lead",
+   "cycle": "20261209-143441-c1",
+   "what": "created"
+  }
+ ]
+}
