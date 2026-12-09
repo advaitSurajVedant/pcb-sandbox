@@ -23,13 +23,19 @@
    "cycle": "20261208-195838-c1",
    "by": "builder",
    "note": "partial table script, job running"
+  },
+  {
+   "when": "2026-12-09T04:16:32",
+   "cycle": "20261209-041412-c1",
+   "by": "builder",
+   "note": "final table 72 rows; Driverino 3/3 clean via fallback, sha 12/12 equal"
   }
  ],
- "status": "running",
+ "status": "done",
  "versions": [],
- "verdict": "",
- "result": "",
- "lesson": "",
+ "verdict": "gain",
+ "result": "Gates: job alone (e579 exit 16:17, e601 16:22 start, e604 started 04:16 after exit), router fr-keepout-v74 on 72/72 rows, Driverino sha EQUAL 12/12. Driverino clean 3/3 (picked v4-spread2 4 opens x3; fallback icm4 0/0/0 x3). Own pick 23 (E599) -> 25 of 35: +Driverino, +iCE40 (spread3 0/0/0 x3, first pick 3 opens). 0 lost: fallback fires only after an unclean route and no kept board is worse than the first pick. EXTRA: iCE40 3/3 (adds 1); amp 1 open x3, LiPo 3-4, USB-C 4, Flash 4, LED 10 (1 candidate only), TMC261 18-25 (first pick 28-31): not clean. Rows runs/e601/rows.jsonl, table.md.",
+ "lesson": "Trial order misleads on Driverino/iCE40/LiPo/TMC261 (MISMATCH, final-route winner differs); final-routing the other candidates costs 400-3400 s extra a board but turns 2 boards clean. Remaining unclean boards stay unclean on every candidate.",
  "created": "2026-12-08T10:30:19",
  "by": "lead",
  "cycle": "20261208-102706-c1",
@@ -61,6 +67,13 @@
    "by": "lead",
    "cycle": "20261208-223520-c1",
    "what": "budget +1: Job runs ~2 h past its 22:30 ETA (49 rows at 22:28; Flash r1-2, LED, TMC261 left). Step 3 = offline VOID checks while it runs (Driverino candidate shas v record's four, trial-value order in router code, partial table); step 4 = final table at job end."
+  },
+  {
+   "when": "2026-12-09T04:17:28",
+   "by": "referee",
+   "cycle": "20261209-041412-c1",
+   "what": "verdict gain: Gates: job alone (e579 exit 16:17, e601 16:22 start, e604 started 04:16 after exit), router fr-keepout-v74 on 72/72 rows, Driverino sha EQUAL 12/12. Driverino clean 3/3 (picked v4-spread2 4 opens x3; fallback icm4 0/0/0 x3). Own pick 23 (E599) -> 25 of 35: +Driverino, +iCE40 (spread3…"
   }
- ]
+ ],
+ "ended": "2026-12-09T04:17:28"
 }
