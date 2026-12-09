@@ -25,11 +25,11 @@
    "note": "Wrote runs/e607/drc.md: PSLab INPUT-DRC, bobc ONE-TYPE"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The fanout stage's via drill is the part that failed, not the fanout idea. PSLab: 8 of 8 rule errors are courtyard overlaps already in the input board, same in v74 and v75, none on our copper, so PSLab with fanout has 0 open connections and only input errors. bobc: 47 of 47 new errors are drill_out_of_range on fanout vias, hole 0.3040 mm below the board minimum 0.3048 mm; v74 vias on bobc are leg…",
  "created": "2026-12-09T14:38:07",
  "by": "lead",
  "cycle": "20261209-143441-c1",
@@ -55,6 +55,13 @@
    "by": "lead",
    "cycle": "20261209-143441-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-12-09T15:03:33",
+   "by": "lead",
+   "cycle": "20261209-150054-c1",
+   "what": "stopped: The fanout stage's via drill is the part that failed, not the fanout idea. PSLab: 8 of 8 rule errors are courtyard overlaps already in the input board, same in v74 and v75, none on our copper, so PSLab with fanout has 0 open connections and only input errors. bobc: 47 of 47 new errors are…"
   }
- ]
+ ],
+ "ended": "2026-12-09T15:03:33"
 }
