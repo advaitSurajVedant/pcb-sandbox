@@ -1,5 +1,6 @@
 # supervisor knowledge base
 One line per entry: recurring failure → cause → fix that worked. Newest first.
+- 2026-12-09 (001601) no_progress while the lead deliberately DEFERRED all builder beads until a live job ends (gpu-run heartbeat fresh, offline step done, bd ready empty) → no fix, continue (4 calls); recheck only if idle persists past the defer time.
 - 2026-12-06 no_progress on the round right after my own defer lifts, minutes before a spaced strategy step → expected; check `tools/pcb think status` says "next: at the next cycle" and the job heartbeat is fresh; don't re-defer or claim (would delay the strategy step); owner-wait sleep can't fire while a job is live (tools/pcb:4722); continue (about 6 calls).
 - 2026-11-08 until the driver-wait RFC lands: lead chains queued referee beads behind the running one (deps); verify the driver's nothing_ready() by hand: `bd ready -l role:referee --json` and `-l role:builder` both [], no builder bead in_progress → the next cycle should job-wait.
 - 2026-11-08 no_progress (builder+referee 0 files, 2 cycles), all steps success → both roles waiting on live gpu-run jobs (builder idle, referee's bead in_progress; bd "Lease: expired" is NOT a stale claim) → check `tools/gpu-run --status <job>` heartbeats, release nothing, verdict continue (about 5 calls).
