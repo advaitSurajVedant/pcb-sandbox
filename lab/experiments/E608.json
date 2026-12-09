@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E601 ran the fallback on 8 boards only. E599 ran the whole pipeline without it and lost Driverino. No job has run all 35 boards with the fallback, so none-lost is unmeasured",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-09T14:44:53",
+   "cycle": "20261209-143441-c1",
+   "by": "builder",
+   "note": "write e608 launcher, dry run, launch blocked until commit"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
