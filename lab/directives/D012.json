@@ -4,8 +4,8 @@
  "when": "2026-10-26T10:57:00",
  "source": "to Claude, Oct 26 (pcb 8.4)",
  "status": "planned",
- "reading": "The owner wants us to understand when a route should change layer and when not, and how to split signals between layers, the way the designer of the ExG shield clearly did; it covers every board, not only that one.",
- "plan": "E576 (put lone layer changes back after routing) failed at 20 of 435. Now E578: one hand run of Freerouting on the 2-layer board where we use no layer change at all against the designer's 40, to see whether our own settings stop it; first step this cycle.",
+ "reading": "The owner wants us to understand when a route should change layer and when not, and how to split signals between layers, the way the ExG shield designer did; it covers every board.",
+ "plan": "E579 (fanout back on) was flat on the six near-clean end-to-end layouts (no board cleaned) and its dev-board scoring waits on the owner's permission. New E603: an offline count of our via-labelled failures on PSLab, 120-channel, ExG, USB-C and Flash, split by whether the designer crosses layers on that net at all; first step this cycle. Its word picks the next lever (layer split/order v via room); the next lead step is a strategy step for that choice.",
  "question": "",
  "experiments": [
   "E142",
@@ -78,7 +78,9 @@
   "E576",
   "E577",
   "E578",
-  "E579"
+  "E579",
+  "E602",
+  "E603"
  ],
  "result": "",
  "owner_note": "pcb 8.4's via plan (program.md, How we work (8.4); docs/PCB_VIAS.md): the autopsy's order test says which connections between two parts can run side by side on one layer with no via (a bundle) and which must change layer; it counts how many we and the designer kept on one layer, our vias on nets one layer could carry against the designer's, and signal wire on the designer's plane layers. Freerouting's via cost, directions and signal layers are unfrozen. Three experiments start: our bundle and layer plan, planes and via cost, and which signals the designers bundle.",
@@ -664,6 +666,24 @@
    "by": "lead",
    "cycle": "20261205-224305-c1",
    "what": "experiment E579: Freerouting fanout back on: the v5 time switch may cost layer changes on scored boards"
+  },
+  {
+   "when": "2026-12-08T16:20:59",
+   "by": "lead",
+   "cycle": "20261208-161813-c1",
+   "what": "experiment E602: Via-cause opens: does the designer cross layers on that net, and where"
+  },
+  {
+   "when": "2026-12-08T16:21:06",
+   "by": "lead",
+   "cycle": "20261208-161813-c1",
+   "what": "experiment E603: Via-cause opens: does the designer cross layers on that net, and where"
+  },
+  {
+   "when": "2026-12-08T16:21:27",
+   "by": "lead",
+   "cycle": "20261208-161813-c1",
+   "what": "read: E579 (fanout back on) was flat on the six near-clean end-to-end layouts (no board cleaned) and its dev-board scoring waits on the owner's permission. New E603: an offline count of our via-labelled failures on PSLab, 120-channel, ExG, USB-C and Flash, split by whether the designer crosses laye…"
   }
  ]
 }

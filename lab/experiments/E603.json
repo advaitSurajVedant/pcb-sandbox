@@ -1,0 +1,47 @@
+{
+ "id": "E603",
+ "title": "Via-cause opens: does the designer cross layers on that net, and where",
+ "directive": "D012",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "Some 'via' opens are nets the designer routes on one layer (fix = layer split and order, not via room), others are nets the designer crosses with a via at a spot our copper fills. The share decides D012's next lever.",
+ "change": "None: offline read of stored autopsy JSONs and designer boards; no routing.",
+ "check": "Per via-cause open on PSLab, 120ch, ExG (v40-e14 dev autopsy) and USB-C, Flash (runs/e579e2e r1 record v74): designer vias on that net (0 or n), designer layers on it, and whether our copper covers the designer's via spot (within 0.5 mm). Words: ONE-LAYER = >=60% of via opens are nets the designer routes with 0 vias -> next lever layer split/order; VIA-ROOM = >=60% designer uses a via and our copper covers its spot -> next lever via room; MIXED = else.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E539 read only Aleste (after a finisher, MIXED) and E503 only P8000 wires opens; this reads via opens on PSLab, 120ch, ExG and the end-to-end USB-C/Flash layouts, and splits them by whether the designer needs a via on that net at all",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-12-08T16:21:06",
+ "by": "lead",
+ "cycle": "20261208-161813-c1",
+ "similar": [
+  {
+   "id": "E602",
+   "score": 1.0
+  },
+  {
+   "id": "E503",
+   "score": 0.4
+  },
+  {
+   "id": "E539",
+   "score": 0.39
+  }
+ ],
+ "tasks": [],
+ "target": "via on PSLab, 120-channel, ExG, USB-C, Flash: 136 of 280 dev opens labelled via (PSLab 14, 120ch 16, ExG 1); end-to-end record layouts USB-C 3, Flash 4; vias on nets one layer could carry ours 379 v designers 341",
+ "history": [
+  {
+   "when": "2026-12-08T16:21:06",
+   "by": "lead",
+   "cycle": "20261208-161813-c1",
+   "what": "created"
+  }
+ ]
+}
