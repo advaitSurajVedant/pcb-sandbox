@@ -35,6 +35,12 @@
    "cycle": "20261206-003714-c1",
    "by": "builder",
    "note": "build v75: v74 + fanout on, v75-only switch"
+  },
+  {
+   "when": "2026-12-09T04:43:05",
+   "cycle": "20261209-043514-c1",
+   "by": "builder",
+   "note": "step 5: launcher router/e579_fanout_rows.py (20 rows, dry ok, argv differs only in module) + read script scripts/e579_dev_table.py; launch after E604 job"
   }
  ],
  "status": "running",
