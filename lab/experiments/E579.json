@@ -53,6 +53,12 @@
    "cycle": "20261209-070938-c1",
    "by": "builder",
    "note": "step 7: launch fanout dev job bare"
+  },
+  {
+   "when": "2026-12-09T14:33:09",
+   "cycle": "20261209-142823-c1",
+   "by": "builder",
+   "note": "step 8 read, own numbers: DEV-LOSS (karabas 17 v 12; PSLab 0 v 7-9 apart, 5x faster, DRC 8 both). 120-ch EXTRA VOID (v74 run1=25 <band 28). E2E-VIA on bobc alone: opens 16 v 26-27, but DRC 47 v 0 (not cleaner). runs/e579/dev.md"
   }
  ],
  "status": "running",
