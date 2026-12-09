@@ -1,1 +1,1 @@
-{"cycle": "20261208-162440-c1", "action": "retry", "retry_step": "builder", "reason": "E601 job still runs (~6 h): keep pcb-ug53c in progress, but first claim ready offline bead pcb-0doir (E605) and then pcb-h93uo step 0 only (offline, launch no job); poll E601 once at the end", "human": ""}
+{"cycle": "20261208-223853-c1", "action": "retry", "retry_step": "builder", "reason": "builder read only the tail of pcb-ug53c, missed the lead's offline step 3 a-d at the top of its description and re-deferred it; bead undeferred with a pointing note", "human": ""}
