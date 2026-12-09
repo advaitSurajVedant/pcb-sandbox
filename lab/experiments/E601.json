@@ -7,7 +7,7 @@
  "hypothesis": "The trial route (v21, clock-capped, moves with load: Driverino v4-spread2 11 under load v 4 alone) misorders candidates the final router v74 would clean. Final-routing the other 3 candidates only when the picked one is unclean gives Driverino clean 3/3 in whole runs: 24 of 35 own pick, 0 lost.",
  "change": "place_search / pipeline launcher, switch off by default: after an unclean final route, final-route the remaining placed candidates in trial order with v74, return the first clean (0 opens, 0 shorts, 0 DRC), else the best; then the big-part loop as before. Log every candidate's trial value and final value.",
  "check": "3 whole-pipeline runs, own pick, job alone on the machine, router v74. GAIN: Driverino clean in 3 of 3 runs (24/35, 0 lost). NO-GAIN: Driverino clean in 0-2 of 3; lesson names fallback order, time or route. EXTRA (reported, does not change the word): each of amplifier, iCE40, LiPoSensor, USB-C, Flash, LED, TMC261 clean in 3 of 3 adds 1. VOID: another job beside it, router not v74, or a Driverino candidate sha differs from the record's four.",
- "budget": 3,
+ "budget": 4,
  "why_budget": "",
  "why_new": "E574 chose among October layouts from single old-router rows (run spread, 2/8). This fires only after an unclean final route, accepts only a clean board, uses v74 whose routes repeat exactly (6,6,6; 4,4,4), and Driverino icm4 is measured clean 3/3. E599 showed the trial pick moves with load.",
  "bugfix": "",
@@ -55,6 +55,12 @@
    "by": "lead",
    "cycle": "20261208-102706-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-12-08T22:36:22",
+   "by": "lead",
+   "cycle": "20261208-223520-c1",
+   "what": "budget +1: Job runs ~2 h past its 22:30 ETA (49 rows at 22:28; Flash r1-2, LED, TMC261 left). Step 3 = offline VOID checks while it runs (Driverino candidate shas v record's four, trial-value order in router code, partial table); step 4 = final table at job end."
   }
  ]
 }
