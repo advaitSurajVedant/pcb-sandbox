@@ -35,6 +35,12 @@
    "cycle": "20261208-195151-c1",
    "by": "builder",
    "note": "step 1 done offline: router/e604_rows.py (16 rows, one arm = v71 as v74 arm A; env diff only PCB_E143_VIA/PLANES), runs/e604/argv_diff.json, row-16 proof: In1/In2 closed via -dr rules (layer_type), C_ExG=50. Launch waits for E601 job."
+  },
+  {
+   "when": "2026-12-08T19:57:26",
+   "cycle": "20261208-195553-c1",
+   "by": "builder",
+   "note": "step 1b: argv line diff done (runs/e604/argv_linediff.txt): flags+env equal v74 stored; E601 job still running, launch waits"
   }
  ],
  "status": "running",
