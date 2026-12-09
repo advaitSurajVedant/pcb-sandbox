@@ -53,6 +53,18 @@
    "cycle": "20261209-041808-c1",
    "by": "builder",
    "note": "fixed import (sys.path), job writes runs/e604/table.md via scripts/e604_table.py; --dry exit 0; launch refused: gpu-run needs committed code, relaunch next step"
+  },
+  {
+   "when": "2026-12-09T07:07:57",
+   "cycle": "20261209-070610-c1",
+   "by": "builder",
+   "note": "step 8: word rule = registered check; P8000 control ARM-DIFFERS (stored = cost 25 clean, 26 needless; cost 50 = 1 open, 16); ExG plane names match"
+  },
+  {
+   "when": "2026-12-09T07:07:57",
+   "cycle": "20261209-070610-c1",
+   "by": "builder",
+   "note": "step 9: SQUEEZE. opens/vias c50 P8000 1/75 srambo 0/75 tiny 0/50 Control 0/21; c100 1/67 0/61 0/30 0/4; c200 0/72 3/45 0/23 0/1. PLANES-COSTS: ExG planes closed 13 open/110 v vs 9/105 (inner 3.6 v 792 mm). Own numbers, informational."
   }
  ],
  "status": "running",
