@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import re
 import sys
 import time
@@ -17,6 +18,9 @@ from e611_legs import A, MF, last_pass, mst, strip_keys  # noqa: E402
 OUT = E.ROOT / "runs/e612"
 OUT.mkdir(exist_ok=True)
 NMAX = 40
+if "fine" in sys.argv[1:]:
+    MF.FINE = True   # grid pitch = a quarter of (width + clearance)
+SHRINK = float(next((a.split(":")[1] for a in sys.argv[1:] if a.startswith("shrink:")), os.environ.get("E612_SHRINK", "0")))
 
 
 def run(name, routed, inp):
@@ -56,6 +60,7 @@ def run(name, routed, inp):
         base = work / "base.kicad_pcb"
         base.write_text(stripped)
         F = MF.Finisher(base, inp)
+        F.rules["clearance"] = F.rules["clearance"] - SHRINK   # E612 fix: grid gap = the gap the router lays at, less a cell fraction
         k = F.idx.get(n)
         ws = sorted(t[4] for t in rb["tracks"] if t[6] == ni)
         w = math.ceil(ws[len(ws) // 2] * 1000 - 1e-6) / 1000
@@ -101,16 +106,21 @@ def run(name, routed, inp):
     return row
 
 
-sel = sys.argv[1:]
-for name, r, i, d in E.boards():
-    if not any(s in name for s in ("P8000", "tiny-8088", "srambo")) or (sel and not any(s in name for s in sel)):
-        continue
-    try:
-        row = run(name, r, i)
-    except Exception as e:  # noqa: BLE001
-        import traceback
-        traceback.print_exc()
-        row = {"board": name, "error": repr(e)[:200]}
-    (OUT / (name + ".json")).write_text(json.dumps(row, indent=1))
-    print(json.dumps({k: row.get(k) for k in ("board", "tried", "found", "drc_pass", "blocked", "drc_fail", "error")}),
-          flush=True)
+def main():
+    sel = [a for a in sys.argv[1:] if not a.startswith("shrink:") and a != "fine"]
+    for name, r, i, d in E.boards():
+        if not any(s in name for s in ("P8000", "tiny-8088", "srambo")) or (sel and not any(s in name for s in sel)):
+            continue
+        try:
+            row = run(name, r, i)
+        except Exception as e:  # noqa: BLE001
+            import traceback
+            traceback.print_exc()
+            row = {"board": name, "error": repr(e)[:200]}
+        (OUT / (name + ("" if not SHRINK else "_shrink%g" % SHRINK) + ".json")).write_text(json.dumps(row, indent=1))
+        print(json.dumps({k: row.get(k) for k in ("board", "tried", "found", "drc_pass", "blocked", "drc_fail", "error")}),
+              flush=True)
+
+
+if __name__ == "__main__":
+    main()
