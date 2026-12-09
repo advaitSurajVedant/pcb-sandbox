@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E539/E503 read opens; E576 tried removal. Nobody has compared the ExG chip-side nets per net on v74, or located the needless vias.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-08T16:36:27",
+   "cycle": "20261208-162440-c1",
+   "by": "builder",
+   "note": "offline read of ExG chip-side nets and needless via sites"
+  },
+  {
+   "when": "2026-12-08T16:37:13",
+   "cycle": "20261208-162440-c1",
+   "by": "builder",
+   "note": "EXG-GAP one run q1: 20 nets listed, 0 open, 20 counted, 12 with our vias and designer 0; needless AT-PIN karabas 15/90, srambo 7/40, P8000 0/26"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
