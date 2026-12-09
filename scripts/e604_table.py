@@ -34,14 +34,40 @@ def inner_mm(path):
     return round(tot, 1)
 
 
+STORED = ROOT / "runs/eval/fr-keepout@v74-e14-t1/dev-v2-rs2"
+_bt = {}
+
+
+def by_type(board, inp):
+    key = str(board)
+    if key not in _bt:
+        sys.path.insert(0, str(ROOT))
+        from eval import drc, metrics
+        s = drc.run(board, rules_from=inp, severity_overrides=metrics.POLICY)
+        _bt[key] = {t: c.get("error", 0) for t, c in s["by_type"].items() if c.get("error", 0)}
+    return _bt[key]
+
+
+def new_drc(r):
+    """DRC error types/counts beyond the stored v74 t1 board's (inherited input errors do not count)."""
+    d = STORED / DIRS[r["board"]] / "s0"
+    try:
+        ours = by_type(r["routed"], d / "input.kicad_pcb")
+        st = by_type(d / "routed.kicad_pcb", d / "input.kicad_pcb")
+    except Exception:
+        return None
+    return {t: n for t, n in ours.items() if n > st.get(t, 0)}
+
+
 def clean(r):
-    return bool(r) and r["opens"] == 0 and not r["shorts"] and not r["drc_errors"]
+    """0 opens, 0 shorts, no DRC type/count beyond the stored board's."""
+    return bool(r) and r["opens"] == 0 and not r["shorts"] and r.get("new_drc") == {}
 
 
 def main():
     rows = [json.loads(x) for x in (ROOT / "runs/e604/rows.jsonl").read_text().splitlines()]
-    L = ["| row | board | cost | planes | opens | shorts | DRC | vias | needless | inner sig mm | s |",
-         "|---|---|---|---|---|---|---|---|---|---|---|"]
+    L = ["| row | board | cost | planes | opens | shorts | DRC | new DRC | vias | needless | inner sig mm | s |",
+         "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     R = {}
     for r in rows:
         nv = im = None
@@ -54,9 +80,10 @@ def main():
             if r["board"] == "ExG":
                 im = inner_mm(r["routed"])
         r["needless"], r["inner"] = nv, im
+        r["new_drc"] = new_drc(r) if r.get("rc") == 0 and Path(r["routed"]).is_file() else None
         R[(r["board"], r["cost"], r["planes"])] = r
         L.append(f"| {r['row']} | {r['board']} | {r['cost']} | {r['planes']} | {r['opens']} | {r['shorts']} | "
-                 f"{r['drc_errors']} | {r['vias']} | {nv} | {im} | {r['seconds']} |")
+                 f"{r['drc_errors']} | {r['new_drc']} | {r['vias']} | {nv} | {im} | {r['seconds']} |")
     vote = ["srambo", "tiny8088", "P8000"]
     c50 = {b: R.get((b, 50, False)) for b in vote}
     if sum(1 for b in vote if not clean(c50[b])) >= 2:
