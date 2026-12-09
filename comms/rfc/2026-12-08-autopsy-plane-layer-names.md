@@ -1,5 +1,7 @@
 # RFC: autopsy plane check misses our wire on inner layers (layer names)
 
+status: open (waiting for the owner). From: lead, 2026-12-08.
+
 In short: the diagnosis tool reports that we lay 0 mm of signal wire on the designer's power-plane layers, on every board where the designer names its inner layers "Inner1/Inner2" and our files say "In1/In2". The owner's ExG complaint (signals dropping to an inner layer) was real and the tool could not see it. No answer needed from the owner; the human who owns tools/ can apply the fix.
 
 ## Problem
