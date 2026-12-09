@@ -614,3 +614,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 12-07 05:25 | referee | ok | 3 | 6/568 (90.9k) | 0 | 0 | 18ecdc8cc | Nothing to score, so I stopped. I had no in-progress task and no ready tasks. `lab.py bri… |
 | | logbook | | | | | | 23df19700 | run history and failures updated |
 
+job-wait e579dev-20261209-071336 180
