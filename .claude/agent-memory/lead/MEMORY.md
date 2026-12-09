@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Job words only in lead files, not stored check (E579 DEV-LOSS by letter on karabas 17 v 12; 120-ch VOID; bobc DRC 47) → rg words, pre-set in read + Referee beads](plan_job_words_in_lead_files_not_check.md) — 12-09
 - [Follow-up to inconclusive job: replay on its stored rows + designer column + t1-t3 band first (E604 via ladder withdrawn: needless 1 of 4 again; price misses srambo 40 v 10, P8000 26 v 2; own slip: designer via totals from a cut key path) → per-net read, full key paths](plan_replay_idea_on_stored_rows_and_designer_counts.md) — 12-09
 - [Partial table word ≠ registered check (E604 COSTS-OPENS on c50 only, 3 of 4 vote) → diff word code v exp show check, WORD-PENDING, same-job control](plan_partial_table_word_rule_drift.md) — 12-09
 - [Job first rows: setting reach + DRC on record-clean boards (E604 via_costs_in_log [], DRC 335/96/8) → offline type check during job, VOID rule pre-set](plan_first_rows_check_switch_reach_and_drc.md) — 12-09

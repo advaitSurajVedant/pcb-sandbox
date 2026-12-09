@@ -1,5 +1,7 @@
 # RFC: let the builder register a version (lab.py version add), or run one command for us
 
+status: open (waiting for the owner). From: lead, 2026-12-06.
+
 In short: your layer-change request (26 October) has a candidate router ready, version 75 (version 74 with
 Freerouting's "fanout" setting back on; our own check on one board: 0 failed connections instead of 8). It cannot be
 scored, because recording it in the lab's version list is refused by this session's permissions ("This command

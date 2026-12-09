@@ -1,6 +1,6 @@
 # RFC: let the lead record a new experiment (lab.py exp new), or run one command for us
 
-Status: open, waiting for the owner. From: lead, 2026-12-09 04:53.
+status: open (waiting for the owner). From: lead, 2026-12-09 04:53.
 
 In short: the main bet (placement) has its next test ready: run all 35 boards end to end, three times in one job,
 with the "fallback" on (when the first layout does not route clean, route the other candidate layouts). Two
