@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E604 and E562-E565 changed one price for the whole board. E142 and E145 held named nets to one layer as a hard rule on boards we do not finish. Nobody has read, per needless via on a finished board, what forced the layer change",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-09T15:06:27",
+   "cycle": "20261209-150054-c1",
+   "by": "builder",
+   "note": "offline per-needless-via read srambo 40 P8000 26: MIXED"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
