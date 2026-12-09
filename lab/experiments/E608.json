@@ -17,6 +17,12 @@
    "cycle": "20261209-143441-c1",
    "by": "builder",
    "note": "write e608 launcher, dry run, launch blocked until commit"
+  },
+  {
+   "when": "2026-12-09T14:47:33",
+   "cycle": "20261209-144612-c1",
+   "by": "builder",
+   "note": "sha check, launch alone"
   }
  ],
  "status": "running",
