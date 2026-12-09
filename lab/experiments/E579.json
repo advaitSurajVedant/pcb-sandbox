@@ -7,7 +7,7 @@
  "hypothesis": "Fanout off (NO_FANOUT, v5, for a 300 s cap the time plan removed) stops Freerouting dropping SMD pins to vias; on epapercard it alone takes vias 50->0 and unrouted 5->26. If it also starves layer changes on scored boards, fanout on cuts their via-cause opens.",
  "change": "Freerouting run with fanout on v off (the --fanout flag), same DSN, same job_timeout; nothing else changed.",
  "check": "Step 1 (FR by hand, wrapper DSNs, 1 thread, v74's timeout per board): epapercard, PSLab, 120-channel, P8000 (canary). Branches: VIA-GAIN = unrouted falls >=10% on >=2 of PSLab/120ch/P8000 and FR time <= timeout -> step 2 full v74 arm with --fanout on dev boards; EPAPER-ONLY = only epapercard gains -> find the trigger (per-board flag); CANARY-LOSS = P8000 worse -> per-board gate; NONE = stop.",
- "budget": 6,
+ "budget": 8,
  "why_budget": "",
  "why_new": "E004 (inconclusive, no lesson) turned fanout off to save time at the 300 s cap; board budgets now grow with the board (8.2) and E578 shows the switch alone removes all vias on epapercard. No experiment since E004 measured fanout on v off.",
  "bugfix": "a stale time switch from v5 (300 s cap) leaves a 2-layer board with no vias at all (E578)",
@@ -71,6 +71,12 @@
    "by": "lead",
    "cycle": "20261206-003714-c1",
    "what": "budget +3: VIA-GAIN by hand (PSLab FR 85->7, P8000 2->0, epaper 26->5; off arm is not the pipeline: v74 PSLab has 8 opens, 0 via-cause). Full-router test needs 3 steps: wire --fanout as a v75-only flag + pipeline smoke on PSLab; register; read Referee. Gate vs v74 via-cause opens: Aleste 6, karabas…"
+  },
+  {
+   "when": "2026-12-09T04:45:01",
+   "by": "lead",
+   "cycle": "20261209-044421-c1",
+   "what": "budget +2: Launch and read are two builder steps (job runs 10.7 h after E604); the table script has never run on real rows, so the launch step smoke-runs it on stored v74 rows first. Last extension."
   }
  ]
 }
