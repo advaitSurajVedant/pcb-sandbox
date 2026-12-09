@@ -1,0 +1,60 @@
+{
+ "id": "E605",
+ "title": "ExG chip side and needless-via sites: what our measure misses on the owner's board",
+ "directive": "D012",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "The order test finds no groups on ExG, so our numbers can't show what the owner saw there; a per-net count on the chip's nets can. On the three gap boards, needless vias sit either at pins or mid-route.",
+ "change": "None: offline read of stored v74 routed boards and the designers' boards.",
+ "check": "ExG (v74 q1 board v designer): per net on the main chip's left-side pins, vias and layers, ours v designer. EXG-GAP = ours has vias on >=5 such nets where the designer has 0; EXG-MET = <=1; else EXG-SOME. karabas, srambo, P8000 (v74 t1): each needless via AT-PIN (<=2 mm from a pad of its net) or MID-ROUTE; report the share per board. Count the rows before writing a word.",
+ "budget": 1,
+ "why_budget": "",
+ "why_new": "E539/E503 read opens; E576 tried removal. Nobody has compared the ExG chip-side nets per net on v74, or located the needless vias.",
+ "bugfix": "",
+ "steps": [
+  {
+   "when": "2026-12-08T16:36:27",
+   "cycle": "20261208-162440-c1",
+   "by": "builder",
+   "note": "offline read of ExG chip-side nets and needless via sites"
+  },
+  {
+   "when": "2026-12-08T16:37:13",
+   "cycle": "20261208-162440-c1",
+   "by": "builder",
+   "note": "EXG-GAP one run q1: 20 nets listed, 0 open, 20 counted, 12 with our vias and designer 0; needless AT-PIN karabas 15/90, srambo 7/40, P8000 0/26"
+  }
+ ],
+ "status": "running",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-12-08T16:28:19",
+ "by": "lead",
+ "cycle": "20261208-162440-c1",
+ "similar": [
+  {
+   "id": "E320",
+   "score": 0.28
+  },
+  {
+   "id": "E198",
+   "score": 0.24
+  },
+  {
+   "id": "E476",
+   "score": 0.22
+  }
+ ],
+ "tasks": [],
+ "target": "needless vias on ExG, karabas, srambo, P8000 (v74): ExG 2 v 0 with 0 groups found by the order test, vias 108 v 147; karabas 90 v 24, srambo 40 v 10, P8000 26 v 2",
+ "history": [
+  {
+   "when": "2026-12-08T16:28:19",
+   "by": "lead",
+   "cycle": "20261208-162440-c1",
+   "what": "created"
+  }
+ ]
+}

@@ -12,11 +12,11 @@
  "why_new": "",
  "bugfix": "",
  "steps": [],
- "status": "planned",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "Double entry of E603 (created 7 s apart); no step run.",
  "created": "2026-12-08T16:20:59",
  "by": "lead",
  "cycle": "20261208-161813-c1",
@@ -42,6 +42,13 @@
    "by": "lead",
    "cycle": "20261208-161813-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-12-08T16:28:07",
+   "by": "lead",
+   "cycle": "20261208-162440-c1",
+   "what": "stopped: Double entry of E603 (created 7 s apart); no step run."
   }
- ]
+ ],
+ "ended": "2026-12-08T16:28:07"
 }

@@ -1,1 +1,1 @@
-{"cycle": "20261208-161813-c1", "action": "continue", "retry_step": "", "reason": "No-progress is planned waiting: builder launched fallback job e601-20261208-162236 (live, 95 output files), referee gated on its table; builder has ready offline task E603 next.", "human": ""}
+{"cycle": "20261208-162440-c1", "action": "retry", "retry_step": "builder", "reason": "E601 job still runs (~6 h): keep pcb-ug53c in progress, but first claim ready offline bead pcb-0doir (E605) and then pcb-h93uo step 0 only (offline, launch no job); poll E601 once at the end", "human": ""}

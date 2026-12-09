@@ -4,8 +4,8 @@
  "when": "2026-10-26T10:57:00",
  "source": "to Claude, Oct 26 (pcb 8.4)",
  "status": "planned",
- "reading": "The owner wants us to understand when a route should change layer and when not, and how to split signals between layers, the way the ExG shield designer did; it covers every board.",
- "plan": "E579 (fanout back on) was flat on the six near-clean end-to-end layouts (no board cleaned) and its dev-board scoring waits on the owner's permission. New E603: an offline count of our via-labelled failures on PSLab, 120-channel, ExG, USB-C and Flash, split by whether the designer crosses layers on that net at all; first step this cycle. Its word picks the next lever (layer split/order v via room); the next lead step is a strategy step for that choice.",
+ "reading": "You want the router to know when a layer change is needed and when it is not, to split signals across layers the way the ExG shield designer did, and to stop making messy, via-heavy routes; it covers every board, and it ties to which signals should run as a bundle.",
+ "plan": "Correction first: the '136 failures for want of a layer change' I kept reporting came from the old router (version 40). On the current router (version 74) about 15 of about 59 failed connections on the development boards are of that kind, and PSLab and ExG have none. What is left of your request is the layer changes we make that the designer did not need: karabas-nano 90 against 24, srambo 40 against 10, P8000 26 against 2; the other boards show no gap. New experiment E604 (the dearer-via test): on boards we already route clean, route again with layer changes made dearer and keep the result only if still clean with fewer needless ones. Past price tests, cheaper and twice dearer, were on failing boards and counted failures only; none was on clean boards or counted needless layer changes. First step this cycle (an offline read of the two routes the current router already makes per board, then the job tonight after the placement job, about 2 hours). Beside it, an offline read (E605) of the ExG chip's left side, net by net against the designer, because our measure finds no gap on ExG (2 against 0) and may be blind there; it runs now. The fanout test (E579) then finishes on the develop…",
  "question": "",
  "experiments": [
   "E142",
@@ -80,7 +80,9 @@
   "E578",
   "E579",
   "E602",
-  "E603"
+  "E603",
+  "E604",
+  "E605"
  ],
  "result": "",
  "owner_note": "pcb 8.4's via plan (program.md, How we work (8.4); docs/PCB_VIAS.md): the autopsy's order test says which connections between two parts can run side by side on one layer with no via (a bundle) and which must change layer; it counts how many we and the designer kept on one layer, our vias on nets one layer could carry against the designer's, and signal wire on the designer's plane layers. Freerouting's via cost, directions and signal layers are unfrozen. Three experiments start: our bundle and layer plan, planes and via cost, and which signals the designers bundle.",
@@ -684,6 +686,30 @@
    "by": "lead",
    "cycle": "20261208-161813-c1",
    "what": "read: E579 (fanout back on) was flat on the six near-clean end-to-end layouts (no board cleaned) and its dev-board scoring waits on the owner's permission. New E603: an offline count of our via-labelled failures on PSLab, 120-channel, ExG, USB-C and Flash, split by whether the designer crosses laye…"
+  },
+  {
+   "when": "2026-12-08T16:28:19",
+   "by": "lead",
+   "cycle": "20261208-162440-c1",
+   "what": "experiment E604: Dearer via on clean boards: route again at via cost 100 and 200, keep if still clean with fewer needless vias"
+  },
+  {
+   "when": "2026-12-08T16:28:19",
+   "by": "lead",
+   "cycle": "20261208-162440-c1",
+   "what": "experiment E605: ExG chip side and needless-via sites: what our measure misses on the owner's board"
+  },
+  {
+   "when": "2026-12-08T16:28:32",
+   "by": "lead",
+   "cycle": "20261208-162440-c1",
+   "what": "read: Correction first: the '136 failures for want of a layer change' I kept reporting came from the old router (version 40). On the current router (version 74) about 15 of about 59 failed connections on the development boards are of that kind, and PSLab and ExG have none. What is left of your requ…"
+  },
+  {
+   "when": "2026-12-08T16:31:37",
+   "by": "lead",
+   "cycle": "20261208-162440-c1",
+   "what": "read: Correction first: the '136 failures for want of a layer change' I kept reporting came from the old router (version 40). On the current router (version 74) about 15 of about 59 failed connections on the development boards are of that kind, and PSLab and ExG have none. What is left of your requ…"
   }
  ]
 }
