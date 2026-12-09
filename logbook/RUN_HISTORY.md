@@ -608,3 +608,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 12-06 09:46 | referee | ok | 4 | 8/647 (126.2k) | 0 | 0 | e6f0a7827 | pcb-1sho4 is now held in_progress. Its job, `pcb-1sho4-v10-r23-20261206-081424`, is still… |
 | | logbook | | | | | | a36390462 | run history and failures updated |
 
+job-wait e601-20261208-162236 153
