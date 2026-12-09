@@ -11,9 +11,10 @@ import sys
 import time
 from pathlib import Path
 
-from router.fr_keepout.two_arm import margin_s, score_arm
-
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from router.fr_keepout.two_arm import margin_s, score_arm  # noqa: E402
+
 OUT = ROOT / "runs/e604"
 SUITE = ROOT / "runs/suites/dev-v2-rs2"
 # board dir -> v74 wrapper budget (from the stored cpu.json cmd of the v74 runs)
@@ -120,6 +121,7 @@ def main():
                "routed": str(out), "via_costs_in_log": vc, "e143": info.get("e143")}
         with open(rf, "a") as f:
             f.write(json.dumps(rec) + "\n")
+    subprocess.run([sys.executable, str(ROOT / "scripts/e604_table.py")], cwd=ROOT)
 
 
 if __name__ == "__main__":
