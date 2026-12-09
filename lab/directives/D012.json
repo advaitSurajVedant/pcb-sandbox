@@ -4,8 +4,8 @@
  "when": "2026-10-26T10:57:00",
  "source": "to Claude, Oct 26 (pcb 8.4)",
  "status": "planned",
- "reading": "You want the router to know when a layer change is needed and when it is not, to split signals across layers the way the ExG shield designer did, and to stop making messy, via-heavy routes; it covers every board, and it ties to which signals should run as a bundle.",
- "plan": "Correction first: the '136 failures for want of a layer change' I kept reporting came from the old router (version 40). On the current router (version 74) about 15 of about 59 failed connections on the development boards are of that kind, and PSLab and ExG have none. What is left of your request is the layer changes we make that the designer did not need: karabas-nano 90 against 24, srambo 40 against 10, P8000 26 against 2; the other boards show no gap. New experiment E604 (the dearer-via test): on boards we already route clean, route again with layer changes made dearer and keep the result only if still clean with fewer needless ones. Past price tests, cheaper and twice dearer, were on failing boards and counted failures only; none was on clean boards or counted needless layer changes. First step this cycle (an offline read of the two routes the current router already makes per board, then the job tonight after the placement job, about 2 hours). Beside it, an offline read (E605) of the ExG chip's left side, net by net against the designer, because our measure finds no gap on ExG (2 against 0) and may be blind there; it runs now. The fanout test (E579) then finishes on the develop…",
+ "reading": "You asked for a better way to know when a signal should change layer and when it should stay, and how to split signals between layers, as the designer does on the ExG shield. Not narrowed: it covers both the layer changes we add without need and the connections that fail for want of one.",
+ "plan": "The dearer-price test ended inconclusive (Referee): needless layer changes fell 30% on 1 board of 4. Price worked only where our gap to the designer was small (tiny-8088 12 against 8) and did not fix the two boards where we really use too many (srambo 40 against the designer's 10, P8000 26 against 2). So I drop the price ladder. Next: read, signal by signal on srambo and P8000, what pushed each off its layer; then test routing in two rounds (one-layer signals first, not fixed, the rest after). Tonight the fanout test (E579) reads on the boards where connections fail for want of a layer change. First step: the per-signal read, as soon as the record tool lets me record it.",
  "question": "",
  "experiments": [
   "E142",
@@ -710,6 +710,18 @@
    "by": "lead",
    "cycle": "20261208-162440-c1",
    "what": "read: Correction first: the '136 failures for want of a layer change' I kept reporting came from the old router (version 40). On the current router (version 74) about 15 of about 59 failed connections on the development boards are of that kind, and PSLab and ExG have none. What is left of your requ…"
+  },
+  {
+   "when": "2026-12-09T13:24:28",
+   "by": "lead",
+   "cycle": "20261209-132022-c1",
+   "what": "read: The dearer-price test ended inconclusive (Referee): needless layer changes fell 30% on 1 board of 4, and the price mostly cut boards where the designer uses more layer changes than we do (Control 152 v our 21). On the two boards where we really use too many (srambo 40 v the designer's 10, P80…"
+  },
+  {
+   "when": "2026-12-09T13:28:03",
+   "by": "lead",
+   "cycle": "20261209-132022-c1",
+   "what": "read: The dearer-price test ended inconclusive (Referee): needless layer changes fell 30% on 1 board of 4. Price worked only where our gap to the designer was small (tiny-8088 12 against 8) and did not fix the two boards where we really use too many (srambo 40 against the designer's 10, P8000 26 ag…"
   }
  ]
 }
