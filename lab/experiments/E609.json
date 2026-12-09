@@ -17,6 +17,12 @@
    "cycle": "20261209-150054-c1",
    "by": "builder",
    "note": "offline per-needless-via read srambo 40 P8000 26: MIXED"
+  },
+  {
+   "when": "2026-12-09T15:14:12",
+   "cycle": "20261209-150831-c1",
+   "by": "builder",
+   "note": "step 2 offline: srambo NO-SIGNAL, P8000 MIXED"
   }
  ],
  "status": "running",
