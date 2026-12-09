@@ -43,7 +43,7 @@ Durable lessons only, newest first, under 150 lines. Merge duplicates instead of
 - [Job done 2 h early but valid (E581 route s = r1) → rule same PLAN, undefer next machine bead; WALL-RULE needs base rate before RFC (E582)](plan_job_done_early_valid_check_columns.md) — 12-06
 - [Side bead dep'd on in_progress launch bead never goes ready (E580 55q16) → drop dep, rewrite as read-not-relaunch, open + --defer future ISO Z (UTC-8)](plan_side_bead_blocked_by_inprogress_launch.md) — 12-06
 - [lab.py version add "requires approval" (v75 12-06) → plain standalone call, 2nd refusal = [human]; directive scoring before diag job](plan_version_add_needs_approval.md) — 12-06
-- [Builder idles on running smoke (E579) → prepend "claim next write-only bead while job runs" to its bead](plan_builder_idles_on_running_smoke.md) — 12-06
+- [Builder idles on running job (E579; E601 12-08) → defer wait bead to ETA, offline bead P0 + "NOW" line](plan_builder_idles_on_running_smoke.md)
 - [E2E rows flat across routers (10/14) + ExG 8 v 28 on designer placement -> designer-placement control diag E580 before any routing idea](plan_e2e_gap_designer_placement_control.md) — 12-06
 - [By-hand FR gain ≠ pipeline (E579 PSLab 85->7 v v74 8 open, 0 via) → gate on current champion per-cause rows, +3 budget](plan_byhand_fr_arm_not_pipeline_gate_on_current_rows.md) — 12-06
 - [Branch note from cut-off exp show ≠ registered check (E579) → print check in full; defer read bead to job ETA (ISO Z)](plan_branch_note_from_truncated_check.md) — 12-05
