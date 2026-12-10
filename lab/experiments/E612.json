@@ -31,11 +31,11 @@
    "note": "OBSTACLE-neighbour-track 37 of 41 (legs sit at exact clearance, grid blocks); GATE-FAIL: best P8000 23 of 40; shrink breaks DRC, finer grid no help"
   }
  ],
- "status": "running",
+ "status": "stopped",
  "versions": [],
- "verdict": "",
+ "verdict": "inconclusive",
  "result": "",
- "lesson": "",
+ "lesson": "The grid re-lay tool is the part that failed, not the room on the board: all 41 of 41 control legs it could not re-lay collide with its grid (37 next to a neighbour track, 4 at a pad), because the router laid them at exactly the clearance (slack 0.001 to 0.012 mm). Found by length: under 10 mm 18 of 18, over 60 mm 13 of 37. Two fixes tried on P8000 only: clearance less 0.03 mm found 23 of 40 but…",
  "created": "2026-12-09T15:32:31",
  "by": "lead",
  "cycle": "20261209-153033-c1",
@@ -67,6 +67,13 @@
    "by": "lead",
    "cycle": "20261209-153902-c1",
    "what": "budget +2: The control said TOOL-FAULT (P8000 found 19 of 40), so the E611 no-room lesson is unproven. Step 2 names the cause on all 41 failing control legs and fixes it with a control gate; step 3 reruns E611 step 1 with the fixed tool. Once only."
+  },
+  {
+   "when": "2026-12-09T15:52:28",
+   "by": "lead",
+   "cycle": "20261209-155021-c1",
+   "what": "stopped: The grid re-lay tool is the part that failed, not the room on the board: all 41 of 41 control legs it could not re-lay collide with its grid (37 next to a neighbour track, 4 at a pad), because the router laid them at exactly the clearance (slack 0.001 to 0.012 mm). Found by length: under 1…"
   }
- ]
+ ],
+ "ended": "2026-12-09T15:52:28"
 }
