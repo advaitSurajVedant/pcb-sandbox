@@ -1,0 +1,47 @@
+{
+ "id": "E615",
+ "title": "Which re-lay input stops Freerouting re-finding a known one-layer path",
+ "directive": "D012",
+ "line": "",
+ "lever": "diagnose",
+ "hypothesis": "One input of the one-signal re-lay harness, not the board, makes Freerouting miss 33 of 60 signals with a legal stored path: the 30 s limit, the signal's own no-via class, or other signals fixed with their pins dropped.",
+ "change": "Offline, the 60 E614 signals on P8000, srambo, tiny-8088: three arms, one input changed each: 120 s limit; no via ban and no own class; other signals protected with pins kept. Same stored boards and harness otherwise.",
+ "check": "Per arm: found and DRC-pass among the 33 failed and among the 27 found, per board, with seconds. Words: INPUT-NAMED when one arm re-finds 20 or more of the 33 and keeps 25 or more of the 27; NO-INPUT when no arm re-finds more than 10 of the 33, then re-lay after routing closes for D012 and a strategy step picks another way; PARTIAL otherwise, with counts per arm. DRC-pass counted apart from found.",
+ "budget": 2,
+ "why_budget": "",
+ "why_new": "E614 tested width, class and own path only; this changes the time limit, via ban and fixed-net inputs one at a time.",
+ "bugfix": "",
+ "steps": [],
+ "status": "planned",
+ "versions": [],
+ "verdict": "",
+ "result": "",
+ "lesson": "",
+ "created": "2026-12-09T17:04:23",
+ "by": "lead",
+ "cycle": "20261209-170109-c1",
+ "similar": [
+  {
+   "id": "E614",
+   "score": 0.56
+  },
+  {
+   "id": "E143",
+   "score": 0.33
+  },
+  {
+   "id": "E609",
+   "score": 0.33
+  }
+ ],
+ "tasks": [],
+ "target": "via (needless, 8.4) on P8000, srambo, tiny-8088: re-lay found 27 of 60 signals with a legal stored path (E614); vias on one-layer nets ours 379, designers 341",
+ "history": [
+  {
+   "when": "2026-12-09T17:04:23",
+   "by": "lead",
+   "cycle": "20261209-170109-c1",
+   "what": "created"
+  }
+ ]
+}
