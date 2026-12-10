@@ -11,8 +11,21 @@
  "why_budget": "",
  "why_new": "E576 and E611 re-laid with our grid maze, which E612 proved cannot reproduce the router's tight spacing; E339 and E411 ripped windows and lifted neighbours for opens. This keeps every neighbour fixed and uses Freerouting's gridless search, one signal at a time, for needless vias, not opens.",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-09T15:56:20",
+   "cycle": "20261209-155021-c1",
+   "by": "builder",
+   "note": "start: gridless one-net re-lay control gate, vias forbidden not one layer"
+  },
+  {
+   "when": "2026-12-09T16:39:44",
+   "cycle": "20261209-155021-c1",
+   "by": "builder",
+   "note": "GATE-FAIL informational. found: P8000 10/20, srambo 6/20, tiny-8088 11/20; DRC-pass of found 2/10, 6/6, 11/11; failed-41 row found 7/28 nets (25 pct, DRC-pass 6); rule is vias forbidden not one layer; 0 laid with via; 30 s cap, failures end on no progress"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
