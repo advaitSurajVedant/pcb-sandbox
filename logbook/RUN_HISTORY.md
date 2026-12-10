@@ -613,3 +613,4 @@ Step commits are `[<cycle>][<step>] <summary>`; `[...][logbook]` commits update 
 | 12-07 09:48 | supervisor | ok | 8 | 14/2.5k (159.8k) | 2 | 0 | 1c39e4d85 | Nothing needed fixing; verdict is **continue**. - **Problem:** no_progress. The builder a… |
 | | logbook | | | | | | 559f58156 | run history and failures updated |
 
+near-cap builder 70
