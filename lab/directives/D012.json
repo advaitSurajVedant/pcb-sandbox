@@ -5,7 +5,7 @@
  "source": "to Claude, Oct 26 (pcb 8.4)",
  "status": "planned",
  "reading": "The owner wants us to know when a via is needed and when it is not, and how to split routes across layers; ExG shows the designer keeping signals on one layer where we add vias.",
- "plan": "E614 step 1: Freerouting gridless one-signal re-lay found only 27 of 60 signals that already have a stored one-layer path, so the tool or its input is at fault, not the board. Step 3 now finds which (net width and class, input diff, own path accepted). Fixed harness then reruns the gate and tries the needless-via signals; if Freerouting truly cannot find known paths, a strategy step on 12-10 picks a new route to D012.",
+ "plan": "E614 stopped: the router re-laid 27 of 60 signals that already have a legal one-layer path; width and class are not the cause. E615 now tries three inputs one at a time (longer time limit, no via ban, other signals kept routable) on the same 60 signals. If one input brings most back, re-laying needless vias after routing is retried with it; if none does, a strategy step picks another way into the request.",
  "question": "",
  "experiments": [
   "E142",
@@ -87,7 +87,8 @@
   "E611",
   "E612",
   "E613",
-  "E614"
+  "E614",
+  "E615"
  ],
  "result": "",
  "owner_note": "pcb 8.4's via plan (program.md, How we work (8.4); docs/PCB_VIAS.md): the autopsy's order test says which connections between two parts can run side by side on one layer with no via (a bundle) and which must change layer; it counts how many we and the designer kept on one layer, our vias on nets one layer could carry against the designer's, and signal wire on the designer's plane layers. Freerouting's via cost, directions and signal layers are unfrozen. Three experiments start: our bundle and layer plan, planes and via cost, and which signals the designers bundle.",
@@ -799,6 +800,18 @@
    "by": "lead",
    "cycle": "20261209-164112-c1",
    "what": "read: E614 step 1: Freerouting gridless one-signal re-lay found only 27 of 60 signals that already have a stored one-layer path, so the tool or its input is at fault, not the board. Step 3 now finds which (net width and class, input diff, own path accepted). Fixed harness then reruns the gate and t…"
+  },
+  {
+   "when": "2026-12-09T17:04:23",
+   "by": "lead",
+   "cycle": "20261209-170109-c1",
+   "what": "experiment E615: Which re-lay input stops Freerouting re-finding a known one-layer path"
+  },
+  {
+   "when": "2026-12-09T17:04:26",
+   "by": "lead",
+   "cycle": "20261209-170109-c1",
+   "what": "read: E614 stopped: the router re-laid 27 of 60 signals that already have a legal one-layer path; width and class are not the cause. E615 now tries three inputs one at a time (longer time limit, no via ban, other signals kept routable) on the same 60 signals. If one input brings most back, re-layin…"
   }
  ]
 }

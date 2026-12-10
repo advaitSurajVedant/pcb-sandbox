@@ -11,8 +11,15 @@
  "why_budget": "",
  "why_new": "E579 ran fanout as one setting for every board and lost on karabas and 120-channel. This routes fanout only after an unclean first route and keeps the better one per board, with the via drill fixed. Unlike E181 and E195, the pick uses the evaluator's order (opens, shorts, rule errors not in the input), not autopsy opens, and both routes run plain v74 settings with only the fanout switch different",
  "bugfix": "",
- "steps": [],
- "status": "planned",
+ "steps": [
+  {
+   "when": "2026-12-09T17:08:21",
+   "cycle": "20261209-170109-c1",
+   "by": "builder",
+   "note": "replay on 20 stored e579 rows (runs/e610/replay.md), switch coded in router/e610_fanout_pick.py with drill fix, tests pass"
+  }
+ ],
+ "status": "running",
  "versions": [],
  "verdict": "",
  "result": "",
