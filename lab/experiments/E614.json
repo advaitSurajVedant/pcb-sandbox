@@ -7,7 +7,7 @@
  "hypothesis": "Our grid maze cannot sit at the router's exact clearance (E612: 41 of 41 failing legs collide with its grid). Freerouting is gridless. Strip one signal's wires, mark every other wire fixed, let Freerouting route only that signal with vias forbidden. If it finds one-layer paths for signals the designer kept on one layer, needless vias can be removed after routing.",
  "change": "A script (scripts/) that writes the whole stored board as Freerouting input with all other wires fixed and one signal free, via use forbidden, runs Freerouting on it, and reads back whether the signal was laid on one layer, its vias and new DRC marks against the input.",
  "check": "Control first: the 120 E612 control legs (already one layer) on P8000, srambo, tiny-8088; GATE-PASS if found 80 pct or more and DRC-pass 80 pct or more of found on each board (grid tool had 19, 24, 36 of 40). Then the needless-via signals (ours over 0 vias, designer 0) on the same boards: VIAS-REMOVABLE if 30 pct or more of them lay on one layer with no new DRC on 2 of 3 boards; NO-ROOM if under 10 pct on all 3; else SPLIT.",
- "budget": 2,
+ "budget": 3,
  "why_budget": "",
  "why_new": "E576 and E611 re-laid with our grid maze, which E612 proved cannot reproduce the router's tight spacing; E339 and E411 ripped windows and lifted neighbours for opens. This keeps every neighbour fixed and uses Freerouting's gridless search, one signal at a time, for needless vias, not opens.",
  "bugfix": "",
@@ -55,6 +55,12 @@
    "by": "lead",
    "cycle": "20261209-155021-c1",
    "what": "created"
+  },
+  {
+   "when": "2026-12-09T16:43:15",
+   "by": "lead",
+   "cycle": "20261209-164112-c1",
+   "what": "budget +1: Control nets already have a stored legal path with no vias, yet Freerouting found only 27 of 60, so the gate failure is a harness or search fault, not a fact about room on the board. One offline step tells which: net width and class in the harness input, input diff against the pipeline i…"
   }
  ]
 }

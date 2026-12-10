@@ -1,5 +1,6 @@
 # lead memory
 Durable lessons only, newest first, under 150 lines. Merge duplicates instead of appending.
+- [Control fails on nets w/ legal stored path (E614 FR 27/60 after grid E612) → extend once, harness-v-search cause step, not stop](plan_second_tool_fails_known_path.md) — 12-09
 - [Pre-set GATE-FAIL branch = closed dup (E612 -> bundle layer plan E142/E349/E478); tool fault voids 'no room' → gridless FR re-lay E614](plan_gate_fail_fallback_is_closed_dup.md) — 12-09
 - [Tool control TOOL-FAULT → cause test on all failing legs, gate 80/80, own-path-free diag only (E612)](plan_tool_control_fault_cause_all_legs.md) — 12-09
 - [exp new tail looks like refusal but created it → duplicate E613 (12-09) → exp list before retry, no tail pipe](plan_exp_new_output_looks_refused.md) — 12-09
