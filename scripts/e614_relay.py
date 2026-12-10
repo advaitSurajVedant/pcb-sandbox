@@ -88,7 +88,11 @@ def relay_net(routed, inp, net, work, job_s=60, base_cache=None):
         base_cache = _BASE[str(routed)] = (F.vkeys(bd), SR.open_by_net(bd))
     bk, bopen = base_cache
     lifted = work / "lifted.kicad_pcb"
-    res["lifted_items"] = R.lift(base_b, lifted, [net])
+    own = "--own" in sys.argv
+    if own:   # own path back: the net's stored wires stay in, type route (not fixed)
+        shutil.copyfile(base_b, lifted); F._sidecars(base_b, lifted); res["lifted_items"] = 0
+    else:
+        res["lifted_items"] = R.lift(base_b, lifted, [net])
     tree = sexpr.parse_file(inp)
     minima = keepout.board_minima(inp.with_suffix(".kicad_pro"))
     dsn, ses = work / "r.dsn", work / "r.ses"
@@ -96,6 +100,11 @@ def relay_net(routed, inp, net, work, job_s=60, base_cache=None):
     text, _ = keepout.strip_permissive_keepouts(dsn.read_text(), keepout.permissive_zone_polygons(tree))
     text, _ = keepout.power_layers_to_signal(text)
     text = text.replace("(type route)", "(type protect)")
+    if own:
+        q = '"' + net + '"'
+        text = re.sub(r"(\((?:wire|via)\b[^\n]*?\(net (?:" + re.escape(q) + "|" + re.escape(net) + r")\)\(type )protect",
+                      r"\1route", text)
+        res["own_route_items"] = len(re.findall(r"\(net (?:" + re.escape(q) + "|" + re.escape(net) + r")\)\(type route\)", text))
     text = keepout.clamp_dsn(keepout.patch_dsn(text, keepout.netless_items(tree)), minima)
     text = keepout.inflate_edge_keepouts(text, minima.get("min_copper_edge_clearance", 0))[0]
     text = rules.apply_board_rules(text, tree, minima)[0]
@@ -142,6 +151,11 @@ def relay_net(routed, inp, net, work, job_s=60, base_cache=None):
         f.write(f"{time.strftime('%H:%M:%S', time.localtime(t0))} {time.strftime('%H:%M:%S', time.localtime(t1))} "
                 f"{routed.parent.name[:40]} {net}\n")
     res["fr_s"] = round(t1 - t0, 1)
+    lg = (work / "fr.log").read_text(errors="replace")
+    sc = re.findall(r"final score: [\d.]+ \((\d+) unrouted and (\d+) violations", lg)
+    res["fr_unrouted_violations"] = sc[-1] if sc else None
+    st = re.findall(r"started with (\d+) unrouted", lg)
+    res["fr_start_unrouted"] = st[0] if st else None
     if not (ses.exists() and ses.stat().st_size > 0):
         res["error"] = "no session"
         return res

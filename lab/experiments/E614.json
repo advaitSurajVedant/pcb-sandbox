@@ -23,6 +23,18 @@
    "cycle": "20261209-155021-c1",
    "by": "builder",
    "note": "GATE-FAIL informational. found: P8000 10/20, srambo 6/20, tiny-8088 11/20; DRC-pass of found 2/10, 6/6, 11/11; failed-41 row found 7/28 nets (25 pct, DRC-pass 6); rule is vias forbidden not one layer; 0 laid with via; 30 s cap, failures end on no progress"
+  },
+  {
+   "when": "2026-12-09T16:46:47",
+   "cycle": "20261209-164112-c1",
+   "by": "builder",
+   "note": "step 3: why Freerouting cannot re-lay control nets: width/class check, input diff, own path back, stop point"
+  },
+  {
+   "when": "2026-12-09T16:59:52",
+   "cycle": "20261209-164112-c1",
+   "by": "builder",
+   "note": "MIXED informational: 60 of 60 own-OK; width mismatch 10/33 notlaid v 10/27 found; 23 of 33 no wire at all; stored P8000 has 0 PTH+Track mask marks; search fails, not harness"
   }
  ],
  "status": "running",
