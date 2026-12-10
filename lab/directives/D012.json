@@ -4,8 +4,8 @@
  "when": "2026-10-26T10:57:00",
  "source": "to Claude, Oct 26 (pcb 8.4)",
  "status": "planned",
- "reading": "You want us to know when a via is needed and when not, and to split signals into groups that each keep one layer, as the designer of ExG did, instead of changing layer for no reason.",
- "plan": "The check of our re-lay tool failed: it works on a fixed grid and cannot fit a wire as close to its neighbours as the router itself does, so it could not even re-lay pieces already on one layer. So we still don't know whether the extra layer changes can be removed after routing. Next: let the router itself (it has no grid) re-lay one signal at a time on one layer, with all other wires held in place. First step: prove it can re-lay signals already on one layer, then try the signals where we use vias and the designer used none. Planning one layer per group of signals before routing was tried several times and lost, so we go back to it only with a new idea if this shows there is truly no room.",
+ "reading": "The owner wants us to know when a via is needed and when it is not, and how to split routes across layers; ExG shows the designer keeping signals on one layer where we add vias.",
+ "plan": "E614 step 1: Freerouting gridless one-signal re-lay found only 27 of 60 signals that already have a stored one-layer path, so the tool or its input is at fault, not the board. Step 3 now finds which (net width and class, input diff, own path accepted). Fixed harness then reruns the gate and tries the needless-via signals; if Freerouting truly cannot find known paths, a strategy step on 12-10 picks a new route to D012.",
  "question": "",
  "experiments": [
   "E142",
@@ -793,6 +793,12 @@
    "by": "lead",
    "cycle": "20261209-155021-c1",
    "what": "read: The check of our re-lay tool failed: it works on a fixed grid and cannot fit a wire as close to its neighbours as the router itself does, so it could not even re-lay pieces already on one layer. So we still don't know whether the extra layer changes can be removed after routing. Next: let the…"
+  },
+  {
+   "when": "2026-12-09T16:43:47",
+   "by": "lead",
+   "cycle": "20261209-164112-c1",
+   "what": "read: E614 step 1: Freerouting gridless one-signal re-lay found only 27 of 60 signals that already have a stored one-layer path, so the tool or its input is at fault, not the board. Step 3 now finds which (net width and class, input diff, own path accepted). Fixed harness then reruns the gate and t…"
   }
  ]
 }
